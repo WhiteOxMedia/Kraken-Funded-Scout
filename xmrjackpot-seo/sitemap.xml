@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!--
+    Generated from ROUTES in seo.py — keep the two in sync (test_seo.py asserts
+    equality). Only real, 200, self-canonical pages belong here: no /signup or
+    /leaderboard fragments, and nothing that still returns the SPA shell.
+  -->
+  <url>
+    <loc>https://xmrjackpot.com/</loc>
+    <lastmod>2026-10-24</lastmod>
+  </url>
+  <url>
+    <loc>https://xmrjackpot.com/how-to-play</loc>
+    <lastmod>2026-10-24</lastmod>
+  </url>
+  <url>
+    <loc>https://xmrjackpot.com/winners</loc>
+    <lastmod>2026-10-24</lastmod>
+  </url>
+  <url>
+    <loc>https://xmrjackpot.com/download</loc>
+    <lastmod>2026-10-24</lastmod>
+  </url>
+</urlset>

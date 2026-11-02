@@ -1,0 +1,121 @@
+<section id="page-download" class="page seo-page">
+  <h1>Download the Miner and Start Earning Entries</h1>
+
+  <p class="lead">
+    The Kraken Scout Bundle carries the mining bot, the Scout console and the
+    pool view. Unzip it, start the miner, and your accepted shares begin
+    counting toward the daily drawing — one entry for every 100 shares.
+  </p>
+
+  <div class="card">
+    <h2>What you get</h2>
+    <ul>
+      <li>
+        <strong>The mining bot</strong> — connects to the pool and submits shares.
+        Each 100 accepted shares is one entry in the open drawing.
+      </li>
+      <li>
+        <strong>Kraken Scout console</strong> — the trading console the team built
+        around Kraken's funded challenge.
+      </li>
+      <li>
+        <strong>The pool view</strong> — your shares, your entries and the size of
+        the current pot, refreshed as the pool accepts work.
+      </li>
+    </ul>
+    <p>
+      <a class="btn btn-gold" href="/downloads/KrakenScoutBundle.zip" download>
+        Download KrakenScoutBundle.zip
+      </a>
+    </p>
+    <p class="seo-meta">
+      {{BUNDLE_SIZE}} · {{BUNDLE_VERSION}} · built {{BUNDLE_BUILT}} ·
+      SHA256 {{BUNDLE_SHA256}}
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Verify the file before you run it</h2>
+    <p>
+      The checksum published next to the download is the same one the dashboard
+      shows. After downloading, compute the SHA256 of the file and compare it
+      with the hash above:
+    </p>
+    <pre><code>certutil -hashfile KrakenScoutBundle.zip SHA256   # Windows
+shasum -a 256 KrakenScoutBundle.zip               # macOS / Linux</code></pre>
+    <p>
+      If the two do not match, do not run the file — delete it and download it
+      again. The same manifest, including the size and build time, is published
+      at <code>/api/downloads/bundle-info</code>.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>What the miner can and cannot do</h2>
+    <p>
+      It sends hashpower to the pool, one way. It never asks for wallet keys,
+      cannot move funds, and does not need a deposit or a wallet address before
+      it starts working. A wallet is only involved when you claim a prize.
+    </p>
+    <p>
+      The bundle's mining bot is on unless you clear the single opt-out checkbox
+      during setup. Nothing mines after you uncheck it, and closing the miner
+      stops it immediately.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Before you start</h2>
+    <ul>
+      <li>Mining needs no account and no deposit.</li>
+      <li>Claiming a prize does: log in, connect a Monero wallet, claim within seven days.</li>
+      <li>Entries are counted per drawing, so joining before a round closes still counts for that round.</li>
+    </ul>
+    <p>
+      <a href="/how-to-play">Read the four steps</a> ·
+      <a href="/winners">Past winners and proofs</a>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>If it does not start</h2>
+    <ul>
+      <li>Unzip the bundle first; the launcher expects its files beside it.</li>
+      <li>Allow the miner outbound access in your firewall so it can reach the pool.</li>
+      <li>Check the dashboard — shares appear once the pool accepts them, which can trail your miner slightly.</li>
+    </ul>
+  </div>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "@id": "https://xmrjackpot.com/download#bundle",
+      "name": "Kraken Scout Bundle",
+      "url": "https://xmrjackpot.com/download",
+      "brand": { "@id": "https://xmrjackpot.com/#organization" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://xmrjackpot.com/downloads/KrakenScoutBundle.zip"
+      }
+    }
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": "https://xmrjackpot.com/download#app",
+      "name": "Kraken Scout",
+      "applicationCategory": "UtilitiesApplication",
+      "isAccessibleForFree": true,
+      "softwareVersion": "v1.0.0-preprod-1-gec82f91",
+      "url": "https://xmrjackpot.com/download",
+      "downloadUrl": "https://xmrjackpot.com/downloads/KrakenScoutBundle.zip",
+      "publisher": { "@id": "https://xmrjackpot.com/#organization" }
+    }
+  </script>
+</section>

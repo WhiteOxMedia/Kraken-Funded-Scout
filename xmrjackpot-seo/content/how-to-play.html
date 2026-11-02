@@ -1,0 +1,160 @@
+<section id="page-howto" class="page seo-page">
+  <h1>How to Play: Mine Monero, Earn Entries, Win the Daily Pot</h1>
+
+  <p class="lead">
+    XMR Jackpot turns mining into a daily draw. You point a Monero miner at the
+    pool, every share you contribute counts toward entries, and once a day one
+    entry takes 90% of the pot. There is nothing to deposit and nothing to buy.
+  </p>
+
+  <div class="card">
+    <h2>What you need to start</h2>
+    <ul>
+      <li>A computer that can run the miner — the bundle is on the <a href="/download">download page</a>.</li>
+      <li>No Monero wallet to start mining. You need one only to receive a prize.</li>
+      <li>No deposit, no entry fee, no purchase. Mining is the only way in.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Step 1 — Run the miner</h2>
+    <p>
+      Download the bundle, unzip it, and start the miner. It connects to the
+      pool and begins submitting shares. There is no wallet address to enter
+      before you start and no configuration file to edit.
+    </p>
+    <p><a class="btn btn-gold" href="/download">Download the miner</a></p>
+  </div>
+
+  <div class="card">
+    <h2>Step 2 — Every 100 shares is one entry</h2>
+    <p>
+      The pool counts accepted shares, not hours online. For every 100 shares
+      your miner submits, you receive one free entry in the drawing that is
+      currently open. Entries stay with the round until it closes, so steady
+      mining compounds: the longer you contribute, the more entries you hold
+      when the draw runs.
+    </p>
+    <p>
+      Shares are credited as the pool accepts them, so a dashboard that trails
+      your miner by a few submissions is normal. The total is unaffected.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Step 3 — The drawing runs every 24 hours</h2>
+    <p>
+      Each drawing closes 24 hours after the previous one. One entry is selected
+      from the entries recorded for that round, and the winner takes 90% of the
+      pot. The remaining 10% covers servers and development, and seeds the next
+      pot when it runs short.
+    </p>
+    <p>
+      The pot carries over rather than resetting to nothing: an unclaimed prize
+      returns to the pool and grows the next drawing.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Step 4 — Claim within seven days</h2>
+    <p>
+      If your entry is drawn, log in, connect a Monero wallet, and claim the
+      prize. You have seven days. After that the prize returns to the pool for
+      the next drawing, so connecting a wallet before you win is the safer
+      order of operations.
+    </p>
+    <p><a href="/winners">See past drawings and winners</a></p>
+  </div>
+
+  <div class="card">
+    <h2>How the draw stays verifiable</h2>
+    <p>
+      The pool commits to a seed before the drawing and reveals it afterwards;
+      the seed is derived from Monero block hashes, so neither the operator nor
+      a miner can pick a winner after seeing the entries. Each result can be
+      checked at <code>/api/verify/{id}</code>, where the entry set, the seed
+      and the selected entry are published together.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>What it costs</h2>
+    <p>
+      Nothing. There is no deposit, no entry fee and no purchase of any kind.
+      The only cost is the electricity your miner uses, which varies with your
+      hardware and is not paid to the pool.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Questions people ask</h2>
+
+    <h3>Do I need a Monero wallet to mine?</h3>
+    <p>No. Mining works immediately; a wallet is only needed to receive a prize.</p>
+
+    <h3>Does the miner touch my wallet?</h3>
+    <p>
+      No. It sends hashpower to the pool and nothing else. It never asks for
+      keys and cannot move funds.
+    </p>
+
+    <h3>What happens if I stop mining mid-round?</h3>
+    <p>
+      Entries you already earned for the open drawing stay counted. You stop
+      earning new ones, but you can still win the round you are in.
+    </p>
+
+    <h3>Is this gambling?</h3>
+    <p>
+      No purchase is required and nothing is wagered — entries come from
+      contributed hashpower, not from stakes. Read the
+      <a href="/winners">payout rules</a> for how prizes are split.
+    </p>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need a Monero wallet to mine?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Mining works immediately; a wallet is only needed to receive a prize."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the miner touch my wallet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It sends hashpower to the pool and nothing else. It never asks for keys and cannot move funds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I stop mining mid-round?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Entries you already earned for the open drawing stay counted. You stop earning new ones, but you can still win the round you are in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this gambling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No purchase is required and nothing is wagered — entries come from contributed hashpower, not from stakes. Read the payout rules for how prizes are split."
+            }
+          }
+        ]
+      }
+    </script>
+  </div>
+
+  <p>
+    <a class="btn btn-gold" href="/download">Get the miner</a>
+    <a href="/winners">Past winners</a>
+  </p>
+</section>

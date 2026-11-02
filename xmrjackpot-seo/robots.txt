@@ -1,0 +1,12 @@
+# https://xmrjackpot.com/robots.txt
+# Must be served as text/plain with a 200 status, not as the SPA HTML.
+
+User-agent: *
+Allow: /
+
+# Auth-gated binary and machine-readable endpoints. A crawler can only get a
+# 401 or raw JSON from these, so crawling them spends budget for nothing.
+Disallow: /api/
+Disallow: /downloads/
+
+Sitemap: https://xmrjackpot.com/sitemap.xml

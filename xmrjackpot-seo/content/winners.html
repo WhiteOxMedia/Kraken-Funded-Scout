@@ -1,0 +1,93 @@
+<section id="page-leaderboard" class="page seo-page">
+  <h1>Winners and Past Drawings</h1>
+
+  <p class="lead">
+    One entry takes 90% of the pot every 24 hours. This page records each
+    drawing — when it ran, what it paid, which entry won, and the verification
+    link that lets anyone re-check the result.
+  </p>
+
+  <div class="card">
+    <h2>Latest drawing</h2>
+    <!-- Fill from the latest completed drawing. If none has completed, keep
+         the empty state below and drop the table. -->
+    <table>
+      <tbody>
+        <tr><th scope="row">Drawn</th><td>{{LATEST_DRAW_AT}}</td></tr>
+        <tr><th scope="row">Winner</th><td>{{LATEST_WINNER}}</td></tr>
+        <tr><th scope="row">Prize</th><td>{{LATEST_PRIZE_XMR}} XMR</td></tr>
+        <tr>
+          <th scope="row">Proof</th>
+          <td><a href="/api/verify/{{LATEST_VERIFY_ID}}">/api/verify/{{LATEST_VERIFY_ID}}</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="seo-empty">
+      <strong>No drawing has completed yet.</strong> The first result will appear
+      here with its proof as soon as the round closes.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>How a winner is chosen</h2>
+    <p>
+      Entries are counted per round: one entry for every 100 accepted shares a
+      miner contributes while the drawing is open. At the close, one entry is
+      selected from that round's entries. The winner receives 90% of the pot;
+      the remaining 10% covers servers and development and seeds the next pot.
+    </p>
+    <p>
+      Entries are not carried between rounds, and a miner who stops contributing
+      keeps the entries already earned for the round in progress.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Check a result yourself</h2>
+    <p>
+      Before each drawing the pool publishes a commitment to its seed. After the
+      close, the seed and the full entry list are revealed. The seed is derived
+      from Monero block hashes, so the winner is fixed before the drawing and
+      cannot be chosen after the entries are known.
+    </p>
+    <p>
+      Each proof page at <code>/api/verify/{id}</code> lists the commitment, the
+      revealed seed, the entries in the round and the selected entry. Recompute
+      the selection from the seed and the entry list, and it should name the
+      winner shown here.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Past drawings</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Drawing</th>
+          <th scope="col">Date</th>
+          <th scope="col">Prize (XMR)</th>
+          <th scope="col">Winner</th>
+          <th scope="col">Proof</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{DRAW_ROWS}}
+      </tbody>
+    </table>
+    <p class="seo-empty">Rows appear here once drawings complete.</p>
+  </div>
+
+  <div class="card">
+    <h2>Payout rules</h2>
+    <ul>
+      <li>The winner receives 90% of the pot for that drawing; 10% is the house tax.</li>
+      <li>A prize must be claimed within seven days by logging in and connecting a Monero wallet.</li>
+      <li>Unclaimed prizes return to the pool and carry into the next drawing.</li>
+      <li>No deposit or purchase is ever required to hold entries.</li>
+    </ul>
+    <p>
+      New here? <a href="/how-to-play">Read how entries and drawings work</a>, or
+      <a href="/download">get the miner</a> to start earning entries.
+    </p>
+  </div>
+</section>
