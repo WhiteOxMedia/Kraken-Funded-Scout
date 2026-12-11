@@ -58,3 +58,12 @@ def trade_id(pair: str, entry_ts: float) -> str:
     never mute a second trade the way `pair|kind` did.
     """
     return f"{coin(pair)}-{int(entry_ts)}"
+
+
+def short_entry(pair: str) -> str:
+    """Two words and a coin. Nothing else goes on the phone."""
+    return f"Buy {coin(pair)} Now"
+
+
+def short_exit(pair: str) -> str:
+    return f"Sell {coin(pair)} Now"

@@ -98,8 +98,7 @@ def check(restart: bool = True) -> dict:
         if a > 3600:
             last = st["alerted"].get(name, 0)
             if time.time() - last > 3600:
-                code = push(f"{name} missed a full hour (last beat "
-                            f"{a/60:.0f} min ago)", "Scout Down")
+                code = push(f"Scout Down: {name}", "Scout Down")
                 st["alerted"][name] = time.time()
                 print(f"  ALERT Scout Down: {name} ({code})")
     save_state(st)
@@ -156,12 +155,82 @@ def maybe_summary() -> None:
     st = load_state()
     day = now.date().isoformat()
     if now.hour >= 8 and st.get("summary_day") != day:
-        text = summary_text()
-        code = push(text, "Scout Paper")
+        yday = (now.date() - timedelta(days=1)).isoformat()
+        try:
+            daily_append(yday)
+        except Exception as exc:
+            print("  daily append failed:", exc)
+        # NO daily summary push (Dec 11): the record is the file, not the phone.
+        code = None
         st["summary_day"] = day
         save_state(st)
         print(f"  DAILY SUMMARY ({code}): {text}")
 
+
+# ── TWO PAPER BOOKS (Dec 11) ─────────────────────────────────────────
+# A is Anthony's wick, B is big moves. Each keeps its own state file. The
+# daily record is APPEND ONLY: one line per book per day, written once at
+# 08:00, and a day that already has a line is never rewritten.
+DAILY = HERE / "paper_daily.jsonl"
+
+
+def _book_state(key: str) -> dict:
+    try:
+        return json.loads((HERE / f"paper_{key.lower()}_state.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {"balance": 1000.0, "contest": 1, "trades": 0, "passes": 0,
+                "fails": 0, "record": [], "started": time.time()}
+
+
+def _book_line(key: str, day: str | None) -> tuple[str, dict]:
+    s = _book_state(key)
+    rec = s.get("record") or []
+    rows = [r for r in rec if day is None or str(r.get("at", ""))[:10] == day]
+    wins = sum(1 for r in rows if float(r.get("net") or 0) > 0)
+    net = sum(float(r.get("net") or 0) for r in rows)
+    totals_w = sum(1 for r in rec if float(r.get("net") or 0) > 0)
+    totals_net = sum(float(r.get("net") or 0) for r in rec)
+    mean = totals_net / len(rec) if rec else 0.0
+    days = max(1, int((time.time() - float(s.get("started") or time.time())) // 86400) + 1)
+    when = "today" if day else "since start"
+    text = (f"Book {key}: {when} {len(rows)} trades {wins}W {len(rows)-wins}L "
+            f"net ${net:+,.2f} | all {len(rec)} trades {totals_w}W {len(rec)-totals_w}L "
+            f"net ${totals_net:+,.2f} book ${float(s.get('balance') or 0):,.2f} "
+            f"contests {(s.get('passes') or 0)+(s.get('fails') or 0)} "
+            f"{s.get('passes') or 0}P {s.get('fails') or 0}F mean ${mean:+,.2f} | {days} days")
+    return text, {"day": day or "totals", "book": key, "trades": len(rows),
+                  "wins": wins, "losses": len(rows) - wins, "net": round(net, 2),
+                  "balance": round(float(s.get("balance") or 0), 2),
+                  "contests": (s.get("passes") or 0) + (s.get("fails") or 0),
+                  "passes": s.get("passes") or 0, "fails": s.get("fails") or 0,
+                  "mean_per_trade": round(mean, 4)}
+
+
+def books_summary() -> str:
+    day = datetime.now(MST).date().isoformat()
+    a, _ = _book_line("A", day)
+    b, _ = _book_line("B", day)
+    st_a = _book_state("A")
+    days = max(1, int((time.time() - float(st_a.get("started") or time.time())) // 86400) + 1)
+    return a + chr(10) + b + chr(10) + f"Days running: {days}"
+
+
+def daily_append(day: str) -> str | None:
+    """Append yesterday once. A day that already has a line is never rewritten."""
+    try:
+        for line in open(DAILY, encoding="utf-8"):
+            row = json.loads(line)
+            if row.get("day") == day:
+                return None
+    except OSError:
+        pass
+    lines = []
+    for key in ("A", "B", "C"):
+        _text, row = _book_line(key, day)
+        lines.append(json.dumps(row))
+    with open(DAILY, "a", encoding="utf-8") as fh:
+        fh.write(chr(10).join(lines) + chr(10))
+    return chr(10).join(lines)
 
 def main():
     ap = argparse.ArgumentParser()
