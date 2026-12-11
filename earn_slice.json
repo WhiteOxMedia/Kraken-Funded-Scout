@@ -1,0 +1,22 @@
+{
+ "generated_at": "2026-12-11T07:22:30.710108-07:00",
+ "source": "contest_trades.jsonl applied closes (3368 rows)",
+ "method": "slice by entry hour (Denver local), mean net after the round-trip cost; t = mean/(sd/sqrt(n))",
+ "disabled": true,
+ "disabled_at": "2026-12-11T07:42:00-07:00",
+ "disabled_why": "FAILED OUT OF SAMPLE. Fit on the first half, test on the last half: hour 15 on the test half is n=92, 34.8% win, mean +$0.56, t=1.36, median $0.00. The sign held but the edge did not clear noise, so the rule is dropped, not leaned on. Re-enable only with a fresh out-of-sample pass: delete the disabled keys.",
+ "conditions": {
+  "hour": [
+   "15"
+  ]
+ },
+ "n": 195,
+ "win_pct": 45.1,
+ "mean_net_usd": 1.6371,
+ "median_net_usd": 0.0,
+ "total_net_usd": 319.24,
+ "mean_gross_usd": 1.9723,
+ "t": 2.07,
+ "label": "entries opened in hour 15 (Denver)",
+ "min_n": 30
+}

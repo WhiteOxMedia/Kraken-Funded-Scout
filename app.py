@@ -2048,7 +2048,7 @@ def _boot_facts_voice(block, no_buy, vol) -> str:
         import contest_account as _ca_b
         _acct = _ca_b.load_state()
         _bal = float(_acct.get("current_balance") or 0.0)
-        _start = float(_acct.get("start_balance") or 0.0)
+        _start = float(_acct.get("contest_size") or 0.0)
         if _bal > 0:
             parts.append(f"{_bal:,.0f} dollars on the book")
             _buf = _bal - _start * (1 - _ca_b.MAX_LOSS_PCT / 100.0)
@@ -2060,7 +2060,7 @@ def _boot_facts_voice(block, no_buy, vol) -> str:
     try:
         import contest_account as _ca_b
         _acct = _ca_b.load_state()
-        _pace = (float(_acct.get("start_balance") or 0.0)
+        _pace = (float(_acct.get("contest_size") or 0.0)
                  * (_ca_b.WEEKLY_GOAL_PCT / 100.0) / _ca_b.TRADING_DAYS_PER_WEEK)
         if _pace > 0:
             parts.append(f"pace {_pace:,.0f} a day")
@@ -2633,6 +2633,7 @@ def render_master(cfg: TradingConfig, kraken):
     @st.fragment(run_every=30)
     def _card_tick():
         _pick_card(cfg, kraken)
+    render_three_books(kraken)
     _card_tick()
 
     # THE DISCIPLINE SCORE (user spec, Sep 4: "Did I leave money on the
@@ -7192,7 +7193,7 @@ def _render_weekly_projection_plate():
     nxt = c.get("next_checkpoint") or {}
     gov = None
     try:
-        import overwatch_governor as _og
+        import overwatch_optimizer as _og
         gov = _og.refresh()
     except Exception as _og_exc:
         logger.debug("overwatch governor plate read failed: %s", _og_exc)
@@ -7204,7 +7205,7 @@ def _render_weekly_projection_plate():
             return "—"
 
     lines = [
-        f"LIVE {_m(a.get('current_balance'))}  ·  TARGET "
+        f"PRACTICE {_m(a.get('current_balance'))}  ·  TARGET "
         f"{_m(a.get('target'))}  ·  TO GO {_m(a.get('remaining'))}",
         f"CONTEST PnL {_m(a.get('contest_pnl'), True)}  ·  "
         f"{a.get('n', 0)} closes  ·  start {str(a.get('contest_start') or '')[:16]}",
@@ -7278,12 +7279,12 @@ def _render_weekly_projection_plate():
         gt = gov.get("state") or {}
         ga = gov.get("adjustment")
         lines.append(
-            f"GOVERNOR ETA: current <b>{ge.get('current_text') or 'NO SAMPLE'}</b>"
+            f"OVERWATCH ETA: current <b>{ge.get('current_text') or 'NO SAMPLE'}</b>"
             f"  ·  required {ge.get('required_text') or '—'}"
             f"  ·  pace {_m(ge.get('current_daily_usd'), True)}/day vs "
             f"{_m(ge.get('required_daily_usd'))}/day required")
         lines.append(
-            f"GOVERNOR CHECKPOINT: "
+            f"OVERWATCH CHECKPOINT: "
             + (f"day {gc.get('day')} required {_m(gc.get('required_balance'))}"
                f" · gap {_m(gc.get('gap_usd'), True)} · "
                f"<span style='color:{'#4be38a' if gc.get('status') == 'AHEAD' else '#ff6b5e'};'>"
@@ -7456,7 +7457,7 @@ def _render_rolling_eta_plate():
         return
 
     lines = [
-        f"LIVE <span style='color:#ffc36b;'>${rep['current_balance']:,.2f}</span>"
+        f"PRACTICE <span style='color:#ffc36b;'>${rep['current_balance']:,.2f}</span>"
         f"   WIN <span class='dim'>......</span> ${rep['win_line']:,.2f}"
         f"   TO GO <span class='dim'>...</span> ${rep['remaining']:,.2f}"
         f"   <span class='dim'>{rep['applied_closes']} applied closes</span>",
@@ -7477,6 +7478,50 @@ def _render_rolling_eta_plate():
     _render_mover_ledger_plate()
 
 
+def render_three_books(kraken):
+    """Three true money records. They never add together."""
+    import ledger_truth as _lt
+    _w = wallet_snapshot(kraken)
+    _ct = _lt.contest_truth()
+    _bt = _lt.bot_truth()
+    _sig = _lt.signals_truth()
+    a, b, c = st.columns(3)
+    with a:
+        _hold = " · ".join(f"{k} ${v['usd']:,.0f}" for k, v in
+                           list((_w.get("holdings") or {}).items())[:4]) or "none"
+        st.markdown(plate("REAL KRAKEN SPOT — READ ONLY", (
+            led(f"TOTAL ${_w['total']:,.2f}", "g") + "<br>" +
+            led(f"CASH ${_w['cash']:,.2f}", "a") + "<br>" +
+            led(f"SPOT {_hold}", "a") + "<br>" +
+            "<span class='dim'>Spot only. Read-only. No contest P&L and no order.</span>"
+        )), unsafe_allow_html=True)
+    with b:
+        _rows = "".join(
+            f"<br>{r['pair']} <span class='dim'>{r['sold_at'][:16]}</span> "
+            f"{r['pnl_net']:+,.2f}" for r in _ct["recent"])
+        st.markdown(plate("CONTEST PRACTICE — NOT KRAKEN", (
+            led(f"BALANCE ${_ct['balance']:,.2f}", "g") + "<br>" +
+            led(f"CONTEST SIZE ${_ct['contest_size']:,.2f}", "a") + "<br>" +
+            led(f"CONTEST HIGH ${_ct['contest_high']:,.2f}", "a") + "<br>" +
+            led(f"LEDGER {_ct['rows']} rows {_ct['ledger_net']:+,.2f}", "a") + "<br>" +
+            led(f"RESIDUAL {_ct['residual']:+,.2f}", "a") +
+            f"<br><span class='dim'>Excluded: fake {_ct['excluded_fake']} "
+            f"({_ct['excluded_fake_usd']:+,.2f}), duplicate {_ct['excluded_duplicate']} "
+            f"({_ct['excluded_duplicate_usd']:+,.2f}). Old signals ledger manual "
+            f"{_sig['manual_count']} ({_sig['manual_net']:+,.2f}) is NOT counted here:</span>"
+            + "".join(f"<br><span class='dim'>{r['pair']} {r['pnl']:+,.2f} "
+                      f"{r['closed_at'][:10]}</span>" for r in _sig.get("manual", []))
+            + _rows
+        )), unsafe_allow_html=True)
+    with c:
+        st.markdown(plate("BOT — 5% BUCKET, SEPARATE", (
+            led(f"NET ${_bt['net']:+,.2f}", "g") + "<br>" +
+            led(f"TRADES {_bt['trades']}", "a") + "<br>" +
+            led(f"SIZE {_bt['size_frac']*100:.0f}% — separate bucket", "a") + "<br>" +
+            f"<span class='dim'>{_bt['note']}. Never added to spot or practice.</span>"
+        )), unsafe_allow_html=True)
+
+
 def render_master_bones(cfg: TradingConfig, kraken):
     sb = _bridge()
 
@@ -7484,7 +7529,11 @@ def render_master_bones(cfg: TradingConfig, kraken):
     rec = reconcile(kraken)
     wallet = rec["wallet"]
     bal = wallet["total"]
-    day_start = sb.get_daily_start_balance()
+    try:
+        import contest_account as _ca_mb
+        day_start = float(_ca_mb.load_state().get("contest_size") or 0.0)
+    except Exception:
+        day_start = 0.0
     pnl = (bal - day_start) if day_start else 0.0
     pnl_pct = (pnl / day_start * 100) if day_start else 0.0
 
@@ -7541,7 +7590,7 @@ def render_master_bones(cfg: TradingConfig, kraken):
             score_html = lcd(["Nothing being watched — a green light on a QUICK CHECK deep scan puts it here",
                               "<span class='dim'>score starts the moment you enter a trade</span>"],
                              tone="amber")
-        st.markdown(plate("My Contest Score — live", score_html), unsafe_allow_html=True)
+        st.markdown(plate("My Contest Score — practice", score_html), unsafe_allow_html=True)
 
         # ── reset: wipe the score (clears the watch list) ───────────────
         with st.popover("↺ RESET SCORE", help="Clears every watched contest position and zeroes the score"):
@@ -7901,6 +7950,20 @@ def render_tournament(cfg: TradingConfig, scan_cfg: TradingConfig, kraken):
                 lines.append(f"CONTEST BUY <span class='dim'>.......</span> "
                              f"<span style='color:#4be38a;'>{_chunk[0]:.0%} (${_chunk[1]:,.0f})</span>"
                              f" <span class='dim'>— pick this chunk in the app (25/50/75/100% only)</span>")
+    try:
+        import contest_account as _ca_pick
+        _acct_pick = _ca_pick.load_state()
+        _est_pick = _ca_pick.estimate_entry_usd(
+            float(cfg.challenge_balance), f"{asset}/USD",
+            contest_size=float(_acct_pick.get("contest_size") or 0.0),
+            size_frac=float(getattr(cfg, "contest_size_frac", 9.0) or 9.0) / 100.0,
+            confidence=float(sig.confidence),
+            volatility_rank=float(sig.volatility_rank or 0.0))
+        lines.append("<span style='color:#ffc36b;'>ESTIMATE</span> "
+                     f"<span class='dim'>.......</span> ~${_est_pick['estimate']:,.0f} "
+                     "<span class='dim'>— estimate, not a promise (book not read on this card)</span>")
+    except Exception as _estp_exc:
+        logger.debug("pick estimate skipped: %s", _estp_exc)
     lines.append(f"REGIME <span class='dim'>..........</span> {sig.regime or '—'}"
                  f"   VOLATILITY <span class='dim'>....</span> {sig.volatility_rank or 0:.0f}/100"
                  f"   <span class='dim'>{'🟢' if passes else '🔴'} {day} {block}</span>")
@@ -8165,7 +8228,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                     _acct = _ca.load_state()
                     _wdd = _ca.window_drawdown_pct(pair)
                     _risk_cap = _ca.max_entry_usd(
-                        _acct["current_balance"], _wdd, _acct["start_balance"])
+                        _acct["current_balance"], _wdd, _acct["contest_size"])
                     # ── THE HAIL MARY EXCEPTION (user rule, Sep 4 — KEPT
                     #    when the lock was removed, Sep 5: the QC AGREES
                     #    with the alert path, never disagree): when the
@@ -8238,7 +8301,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                                     # authority the alert feeds its door.
                                     _op_q, _op_why = _bs_opp._hail_mary_opp_qualifies(
                                         deep=sig, df=df, carry=_carry,
-                                        balance=float(_acct["start_balance"]),
+                                        balance=float(_acct["contest_size"]),
                                         floor=float(_ca.HAIL_MARY_OPP_FLOOR))
                                 except Exception:
                                     _op_q, _op_why = False, "fail-closed"
@@ -8332,7 +8395,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                         now_ts=_gb_time.time(),
                         last_fire_ts=_gbw_q.last_fire_ts())
                     _gb_plan = _ca_gbq.go_big_plan(
-                        _gb_bal, float(_gb_acct.get("start_balance") or 0.0),
+                        _gb_bal, float(_gb_acct.get("contest_size") or 0.0),
                         supported=bool(_gb_ok and not _qc_hm
                                        and not no_buy),
                         stopped=bool(_gb_acct.get("halted")))
@@ -9126,6 +9189,22 @@ def render_quick_check(cfg: TradingConfig, kraken):
     try:
         _notional = sizing.position_size_usd if (sig.entry_price and sizing) else 400.0
         snap = _qc_liquidity(pair, _notional)
+        try:
+            import contest_account as _ca_qc
+            _acct_qc = _ca_qc.load_state()
+            _ask_qc = ((snap.get("book") or {}).get("ask_tob")
+                       if snap.get("ok") else None)
+            _est_qc = _ca_qc.estimate_entry_usd(
+                float(cfg.challenge_balance), pair, book_ask_tob=_ask_qc,
+                contest_size=float(_acct_qc.get("contest_size") or 0.0),
+                size_frac=float(getattr(cfg, "contest_size_frac", 9.0) or 9.0) / 100.0,
+                confidence=float(sig.confidence),
+                volatility_rank=float(sig.volatility_rank or 0.0))
+            st.markdown(plate("SCOUT ESTIMATE — NOT A PROMISE",
+                              lcd([_est_qc["text"]])), unsafe_allow_html=True)
+        except Exception as _estqc_exc:
+            logger.debug("quick-check estimate skipped: %s", _estqc_exc)
+
         if snap.get("ok"):
             _b = snap["book"]
             _tn, _tname, _tcons = snap["tier"]
@@ -10493,6 +10572,13 @@ def render_auto_watch(cfg: TradingConfig, kraken):
                                         # the same helper (Nov 15) so neither
                                         # writer can drop a key the other keeps
                                         **_bst._family_fields(_sw),
+                                        # the fire's timing features AND the
+                                        # peak in dollars (Nov 25) — same
+                                        # helper as the GET-OUT close, so a
+                                        # manual SOLD stamps peak_net_usd /
+                                        # peak_ts too and the +$1.00 census
+                                        # never depends on WHO closed.
+                                        **_bst._timing_fields(_sw, _entry, _sp),
                                     }) + "\n")
                                     # durable: the append must survive the
                                     # process, not just the buffer, before
@@ -10613,7 +10699,7 @@ def render_auto_watch(cfg: TradingConfig, kraken):
                         # annotation too — recompute ETA/checkpoint and let
                         # the 3-loss micro gate tune land immediately.
                         try:
-                            import overwatch_governor as _og
+                            import overwatch_optimizer as _og
                             _og.refresh()
                         except Exception as _og_exc:
                             logger.debug("overwatch governor refresh skipped: %s",
@@ -11220,7 +11306,7 @@ def _pace_target_clock_leds() -> str:
         import contest_account as _ca_p
         _acct = _ca_p.load_state()
         _bal = float(_acct.get("current_balance") or 0)
-        _start = float(_acct.get("start_balance") or 0)
+        _start = float(_acct.get("contest_size") or 0)
         _target_bal = float(_ca_p.win_line(_acct))
         _remaining = max(0.0, _target_bal - _bal)
         _days_left = _ca_p.days_left(_acct)
@@ -11380,80 +11466,68 @@ def main():
     # ── sidebar: channel settings ────────────────────────────────────
     st.sidebar.markdown("### 🎛️ Console Settings")
     _cs = _load_console_state()
-    _tiers = ["$1,000", "$5,000", "$10,000"]
     import contest_account as _ca
+    # The Scout sets the contest itself (Dec 11): a new contest id, a reset
+    # ledger, or a one-step balance jump starts the next contest. There is
+    # no tier dial, no typed balance and no manual restart.
+    try:
+        _ca.observe_contest()
+    except Exception as _obs_exc:
+        logger.debug("contest observer skipped: %s", _obs_exc)
     _acct = _ca.load_state()
-    # (Sep 9) the tier widget DISPLAYS the file's contest -- always. The
-    # key carries the account's contest_id: a new window remounts the
-    # widget fresh, every rerun shows the file, and the reset fires ONLY
-    # on user interaction (on_change). (The old fixed key let a stale
-    # console pin its "$10,000" and re-fire the new-contest reset every
-    # rerun -- the 1k account kept snapping back to a phantom 10k.)
-    _tier_key = f"challenge_tier_{_acct.get('contest_id') or 'legacy'}"
-    # (Sep 9) the TIER select's key carries the window stamp: a new
-    # contest remounts it fresh. The BALANCE input deliberately has NO
-    # key -- see the number_input comment below.
-    tier = st.sidebar.selectbox(
-        "Contest account (the contest you're in)",
-        _tiers,
-        index=_tiers.index(_ca.TIERS[_acct["tier"]]["label"]),
-        on_change=_on_tier_change,
-        args=(_tier_key, _acct.get("contest_id")),
-        key=_tier_key,
-        help="Changing this STARTS A NEW CONTEST at that tier (balance resets, "
-             "fresh death line). It only fires when YOU change it -- never on a "
-             "rerun, never from another open console.")
-    # ── THE CONTEST ACCOUNT (Kraken Funded rules, encoded Sep 1): the
-    # current balance is the sizing base; the -3% DEATH LINE never moves.
-    _cur = st.sidebar.number_input(
-        "Current contest balance ($)", min_value=0.0,
-        value=float(_acct["current_balance"]), step=50.0,
-        # (Sep 9, Copilot [high]) NO explicit key: Streamlit's auto
-        # widget id includes the value parameter, so a file-side change
-        # (a SOLD auto-applying P&L, or another console) remounts this
-        # input showing the file's number -- an explicit key would pin
-        # the stale value and the next rerun's compare-and-save would
-        # silently UNDO the booked trade.
-        help="Update as the contest account moves. The -3% death line and every "
-             "position size are computed from this. SOLD trades of THIS contest "
-             "adjust it automatically; old-contest trades never touch it.")
-    if abs(_cur - float(_acct["current_balance"])) > 0.01:
-        try:
-            _acct = _ca.save_state(int(_acct["tier"]), _cur)
-        except RuntimeError:
-            # busy: the edit lands on the next honest rerun -- say so,
-            # never crash the rerun, never pretend it saved
+    tier = _ca.TIERS[int(_acct["tier"])]["label"]
+    _line = _ca.death_line(_acct)
+    _buf = _ca.buffer(_acct)
+    # ── THE CONTEST SELECTOR (back, Dec 11, by Anthony's rule) ───────
+    # A CHOICE OF CONTEST, not a balance box and not a dial. Selecting one
+    # starts the Scout's practice contest at that size, in real time. The
+    # choice is written to contest_selection.json and read at every process
+    # start, so a restart resumes the same contest, size, ledger and high.
+    try:
+        import contest_select as _csel
+        _pairs = _csel.choices()
+        _labels = [lab for _t, lab in _pairs]
+
+        def _on_contest_pick() -> None:
+            """START A CONTEST ONLY ON A USER PICK (Dec 11, one-writer rule).
+
+            The old code called select() whenever the widget's value differed
+            from the account. Two consoles (or any out-of-band change) then
+            reset each other: four contest ids in 18 minutes, each a fresh
+            $1,000. Streamlit fires this callback ONLY on user interaction, and
+            a pick of the tier already running does nothing.
+            """
+            lab = st.session_state.get("contest_selector")
             try:
-                st.toast("⏳ The account file is busy -- your balance edit will land in a moment.",
-                         icon="⏳", duration=8)
-            except Exception as exc:
-                logger.debug("balance-busy toast failed: %s", exc)
-    # ── WIN PATH (+12%): once the account reaches the win line the Console
-    # says so. "Score and restart" records the result, clears the board and
-    # starts the next contest from the won balance, so the death line and the
-    # +12% target recalculate from it. Console-triggered only; any tier.
-    if _ca.contest_won(_acct):
-        st.sidebar.success(
-            f"🏆 +12% reached: ${float(_acct['current_balance']):,.2f} "
-            f"(win line ${_ca.win_line(_acct):,.2f}). Score it and start the next contest.")
-        if st.sidebar.button("Score and restart",
-                             key=f"score_restart_{_acct.get('contest_id') or 'legacy'}",
-                             type="primary"):
+                tier = int(str(lab).replace("$", "").replace(",", ""))
+            except (TypeError, ValueError):
+                return
             try:
-                _ca.score_and_restart(int(_acct["tier"]))
-            except (RuntimeError, ValueError) as exc:
-                st.sidebar.error(f"Could not score the contest: {exc}")
-            else:
-                # (Nov 16) reuse the run's console state instead of reading the
-                # file again: this is an action-time handler inside main(), and
-                # a second pre-fragment read is exactly what the sidebar census
-                # exists to catch. dict() keeps the shared copy unmutated.
-                _cs_w = dict(_cs)
-                _cs_w["tier"] = _ca.TIERS[int(_acct["tier"])]["label"]
-                _save_console_state(_cs_w)
-                st.toast("🏆 Contest scored and recorded. Next contest started from the won balance.",
-                         icon="🏆", duration=10)
-                st.rerun()
+                if tier == int(_ca.load_state().get("tier") or 0):
+                    return                  # same contest — nothing to start
+                _csel.select(tier)
+            except Exception as _pick_exc:  # noqa: BLE001 - never kill the page
+                logger.warning("contest select failed: %s", _pick_exc)
+
+        _want = _ca.TIERS[int(_acct["tier"])]["label"]
+        _idx = _labels.index(_want) if _want in _labels else 0
+        st.sidebar.selectbox(
+            "Contest — selecting starts the Scout's practice contest",
+            _labels, index=_idx, key="contest_selector",
+            on_change=_on_contest_pick,
+            help="Select a contest and the Scout starts its own practice contest "
+                 "at that size now. The choice is saved, so every restart "
+                 "resumes this contest with the same ledger and high.")
+    except Exception as _sel_exc:
+        logger.debug("contest selector skipped: %s", _sel_exc)
+    st.sidebar.markdown(plate("CONTEST — SET BY THE SCOUT", (
+        led(f"BALANCE ${float(_acct['current_balance']):,.2f}", "g") + "<br>" +
+        led(f"CONTEST SIZE ${float(_acct['contest_size']):,.2f}", "a") + "<br>" +
+        led(f"CONTEST HIGH ${float(_acct.get('contest_high') or 0):,.2f}", "a") + "<br>" +
+        led(f"CONTESTS RUN {max(1, len(_acct.get('contests') or []))}", "a") + "<br>" +
+        led(f"DEATH LINE ${_line:,.0f}  ·  BUFFER ${_buf:,.0f}", "g") +
+        "<br><span class='dim'>Select a contest above to start one; a restart resumes it.</span>"
+    )), unsafe_allow_html=True)
     cfg.challenge_balance = float(_acct["current_balance"])
     # ── THE BALANCE, LIVE (Sep 22, the KAITO lesson): the +$0.77 from a
     # profit-guard close hit the FILE at 13:45 but the sidebar only
@@ -11505,7 +11579,7 @@ def main():
       _line_col = "r" if _buf <= 0 else ("a" if _buf < _ca.TIERS[_acct_l["tier"]]["start"] * 0.01 else "g")
       _rec = {}
       try:
-          import overwatch_governor as _og_bal
+          import overwatch_optimizer as _og_bal
           _rec = _og_bal.reconcile(state=_acct_l)
       except Exception as _rec_exc:
           logger.debug("account reconciliation skipped: %s", _rec_exc)
@@ -11560,7 +11634,7 @@ def main():
                   f" · {int(_edge_fwd.get('trades') or 0)} trades"
                   f" · {int(_edge_fwd.get('wins') or 0)} wins"
                   f" · {int(_edge_fwd.get('scratch') or 0)} scratch"
-                  f" · {'ROUTABLE' if _edge_fwd_ok else 'LIVE RISK REFUSED'}",
+                  f" · {'ROUTABLE' if _edge_fwd_ok else 'NOT SIZING · SCANNER UNAFFECTED'}",
                   "g" if _edge_fwd_ok else "r")
               if not _edge_fwd_ok and _edge_status.get("forward_refusal"):
                   _rec_line += "<br>" + led(
@@ -11585,7 +11659,7 @@ def main():
           led(f"DEATH LINE ${_line:,.0f}", _line_col) + "<br>" +
           led(f"BUFFER ${_buf:,.0f}", _line_col) + "<br>" +
           led(f"PACE ${_pace:,.0f}/DAY (12%/WK)", "a") + "<br>" +
-          led(f"TARGET +12% = ${float(_acct_l['start_balance']) * 1.12:,.0f}", "g") +
+          led(f"TARGET +12% = ${float(_acct_l['contest_size']) * 1.12:,.0f}", "g") +
           "<br>" + _rec_line
       )), unsafe_allow_html=True)
       # ── THE HAIL MARY WINDOW — REMOVED FROM THE CONSOLE (Oct 4 user

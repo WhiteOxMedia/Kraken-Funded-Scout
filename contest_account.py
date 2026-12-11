@@ -5,7 +5,7 @@ last updated Aug 28 2026 — the drift audit found none of this was modeled):
 
 - Tiers: $1,000 ($20 fee) / $5,000 ($50 fee) / $10,000 ($90 fee).
 - THE DEATH LINE: -3% from the STARTING balance. It never moves — not from
-  the peak, not after withdrawals. Touch it, even briefly, and the account
+  the contest high, not after withdrawals. Touch it, even briefly, and the account
   closes. There is NO daily limit; this is the only loss rule, in both the
   challenge and the funded state.
 - Challenge target: +12% from start.
@@ -33,6 +33,8 @@ by arithmetic, not by choice.
 from __future__ import annotations
 
 import json
+import logging
+import shutil
 import os
 import statistics
 import time
@@ -67,6 +69,21 @@ WEEKLY_DAYS = 7.0             # the contest bar is $1,200 cumulative by day 7
 TRADING_DAYS_PER_WEEK = 7     # crypto trades 7 days; normal pace = weekly/7
 ONE_DAY_SPRINT_PCT = PROFIT_TARGET_PCT  # 12%/day: separate one-day sprint
 COST_ROUNDTRIP_PCT = 0.08     # the platform spread: 0.04% each side
+
+# THE SMALLEST TICKET THAT CAN FILL (Dec 11). The old $100 floor was 5.5x the
+# practice cash ($18.10) and refused 98.9% of the signals that reached the bot.
+# $1 is the venue's practical minimum, so a small account can still take a
+# position; the SIZE stays the contest's own fraction of free cash.
+MIN_ORDER_USD = 1.0
+
+
+def practice_ticket_usd(free_usd: float, fraction: float = 0.25) -> float:
+    """One ticket on a small practice balance: a quarter of free cash, at least
+    the venue minimum. Returns 0.0 when even the minimum cannot be paid."""
+    free = float(free_usd or 0.0)
+    if free < MIN_ORDER_USD:
+        return 0.0
+    return round(max(MIN_ORDER_USD, free * float(fraction)), 2)
 
 # ── THE HAIL MARY EXCEPTION (user rule, Sep 4 — KEPT when the lock was
 # removed, Sep 5: "Keep the 'Hail Mary'"): the account-in-danger
@@ -146,8 +163,86 @@ class AccountStateMissing(RuntimeError):
     a real-money engine must never size against."""
 
 
+def _backup_state_file() -> None:
+    """Keep a copy of the old state before a rename or an automatic contest reset."""
+    try:
+        bdir = STATE_FILE.parent / "backups"
+        bdir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now(MST).strftime("%Y%m%d_%H%M%S")
+        shutil.copy2(STATE_FILE, bdir / f"contest_account_before_{stamp}.json")
+    except Exception:
+        pass
+
+
+def _migrate_state(s: dict) -> tuple[dict, bool]:
+    """Rename the old fields once. The old values stay in a migration record."""
+    if not isinstance(s, dict):
+        return s, False
+    changed = False
+    old = {}
+    if "contest_size" not in s and "start_balance" in s:
+        s["contest_size"] = float(s.get("start_balance") or 0.0)
+        old["start_balance"] = s.get("start_balance")
+        changed = True
+    # `peak_balance` / `peak_at` are the LEGACY field names of the same fact;
+    # they are read once here and replaced by the owner's names.
+    if "contest_high" not in s and "peak_balance" in s:
+        s["contest_high"] = float(s.get("peak_balance") or s.get("contest_size") or 0.0)
+        old["peak_balance"] = s.get("peak_balance")
+        changed = True
+    if "contest_high_at" not in s and "peak_at" in s:
+        s["contest_high_at"] = s.get("peak_at")
+        old["peak_at"] = s.get("peak_at")
+        changed = True
+    for k in ("start_balance", "peak_balance", "peak_at"):
+        if k in s:
+            s.pop(k, None)
+            changed = True
+    if "contest_size" not in s:
+        s["contest_size"] = float(s.get("current_balance") or 0.0)
+        changed = True
+    if "contest_high" not in s:
+        s["contest_high"] = float(s.get("current_balance") or s.get("contest_size") or 0.0)
+        changed = True
+    if "contest_high_at" not in s:
+        s["contest_high_at"] = s.get("updated_at") or datetime.now(MST).isoformat()
+        changed = True
+    if old:
+        s.setdefault("migration", []).append({
+            "at": datetime.now(MST).isoformat(),
+            "reason": "rename to contest_size and contest_high",
+            "old": old,
+            "contest_size": s.get("contest_size"),
+            "contest_high": s.get("contest_high"),
+        })
+    return s, changed
+
+
+_SELECTION_READ = False
+
+
+def _resume_selection_once() -> None:
+    """Apply the console's saved contest choice at process start (Dec 11).
+
+    This is what the old selector did not do: the choice is a file, and every
+    start reads it, so a restart resumes the SAME contest, size, ledger and
+    high. Fail-soft: a broken selector never stops the account from loading.
+    """
+    global _SELECTION_READ
+    if _SELECTION_READ:
+        return
+    _SELECTION_READ = True
+    try:
+        import contest_select as _cs
+        _cs.resume()
+    except Exception as exc:                # noqa: BLE001 - never block the boot
+        import logging as _logging
+        _logging.getLogger(__name__).debug(
+            "contest selection not applied: %s", exc)
+
+
 def load_state() -> dict:
-    """{tier, start_balance, current_balance, updated_at} — defaults to the
+    """{tier, contest_size, current_balance, updated_at} — defaults to the
     10k tier at full balance when no state exists yet.
 
     THE ARMED CONTRACT (Nov 5, the phantom-10k lesson): a process that
@@ -156,8 +251,13 @@ def load_state() -> dict:
     file is gone/unusable — a calibrated engine must never silently
     re-arm sizing on a balance nobody knows. Sandboxed tests never
     call the boot guard, so their fail-soft contract is untouched."""
+    _resume_selection_once()
     try:
         s = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        s, _migrated = _migrate_state(s)
+        if _migrated:
+            _backup_state_file()
+            _write_state(s)
         if s.get("tier") in TIERS and float(s.get("current_balance") or 0) > 0:
             return s
     except Exception:
@@ -168,13 +268,20 @@ def load_state() -> dict:
             "guard had verified it — refusing to fabricate the phantom full "
             "balance. Restore the real account state (funded dashboard "
             "figure, the console's balance field) and restart.")
+    # THE MISSING-FILE RULE (Dec 11, user rule): a missing or unreadable state
+    # keeps the current contest. It never mints a new contest id — the old
+    # `datetime.now()` id here let a boot stamp a brand-new contest out of
+    # nothing. One line, no reset, empty id (a reader can see it is unknown).
+    logging.getLogger(__name__).warning(
+        "CONTEST STATE unreadable or missing (%s) — keeping the current "
+        "contest, no reset and no new id", STATE_FILE.name)
     return {
         "tier": DEFAULT_TIER,
-        "start_balance": TIERS[DEFAULT_TIER]["start"],
+        "contest_size": TIERS[DEFAULT_TIER]["start"],
         "current_balance": TIERS[DEFAULT_TIER]["start"],
-        "peak_balance": TIERS[DEFAULT_TIER]["start"],
-        "peak_at": datetime.now(MST).isoformat(),
-        "contest_id": datetime.now(MST).isoformat(),
+        "contest_high": TIERS[DEFAULT_TIER]["start"],
+        "contest_high_at": datetime.now(MST).isoformat(),
+        "contest_id": "",
         "updated_at": datetime.now(MST).isoformat(),
     }
 
@@ -211,13 +318,13 @@ def assert_state_on_boot(context: str = "boot") -> dict:
     _BOOT_ARMED = True
     return (s if isinstance(s, dict)
             else {"tier": DEFAULT_TIER,
-                  "start_balance": TIERS[DEFAULT_TIER]["start"],
+                  "contest_size": TIERS[DEFAULT_TIER]["start"],
                   "current_balance": TIERS[DEFAULT_TIER]["start"],
                   "contest_id": datetime.now(MST).isoformat(),
                   "updated_at": datetime.now(MST).isoformat()})
 
 
-def _peak_of(s: dict) -> float:
+def _contest_high_of(s: dict) -> float:
     """The high-water mark recorded in a state dict, never below its balance.
 
     `max_balance` is read as well: it is the name the missing field was asked
@@ -225,14 +332,14 @@ def _peak_of(s: dict) -> float:
     """
     cur = float(s.get("current_balance") or 0.0)
     try:
-        peak = max(float(s.get("peak_balance") or 0.0),
+        high = max(float(s.get("contest_high") or 0.0),
                    float(s.get("max_balance") or 0.0))
     except (TypeError, ValueError):
-        peak = 0.0
-    return max(peak, cur)
+        high = 0.0
+    return max(high, cur)
 
 
-def peak_balance(state: dict | None = None) -> float:
+def contest_high(state: dict | None = None) -> float:
     """THE HIGH-WATER MARK of this contest window (never moves down).
 
     The pass condition is a TOUCH, not a resting balance: +12% reached at any
@@ -241,10 +348,10 @@ def peak_balance(state: dict | None = None) -> float:
     cycle and every close rolls this mark forward and the crossing checks read
     it instead of the spot balance.
     """
-    return _peak_of(state or load_state())
+    return _contest_high_of(state or load_state())
 
 
-def capture_peak(state: dict | None = None, at: str | None = None,
+def capture_contest_high(state: dict | None = None, at: str | None = None,
                  persist: bool = True) -> dict:
     """Roll the high-water mark forward to the current balance.
 
@@ -256,21 +363,21 @@ def capture_peak(state: dict | None = None, at: str | None = None,
     """
     s = state or load_state()
     cur = float(s.get("current_balance") or 0.0)
-    if cur <= _peak_of(s) + 1e-9:
+    if cur <= _contest_high_of(s) + 1e-9:
         return s
     if not persist:
         out = dict(s)
-        out["peak_balance"] = cur
-        out["peak_at"] = at or _now_iso()
+        out["contest_high"] = cur
+        out["contest_high_at"] = at or _now_iso()
         return out
     with _StateLock() as _lk:
         if not _lk.held:
             return s                      # next cycle retries the capture
         s = load_state()
         cur = float(s.get("current_balance") or 0.0)
-        if cur > _peak_of(s) + 1e-9:
-            s["peak_balance"] = cur
-            s["peak_at"] = at or _now_iso()
+        if cur > _contest_high_of(s) + 1e-9:
+            s["contest_high"] = cur
+            s["contest_high_at"] = at or _now_iso()
             _write_state(s)
         return s
 
@@ -278,28 +385,30 @@ def capture_peak(state: dict | None = None, at: str | None = None,
 def save_state(tier: int, current_balance: float) -> dict:
     """Write the account state (the console owns this — the user sets the
     tier and updates the balance as the contest account moves). The daily
-    lock's peak fields are gone (Sep 5) — a rebuild here also scrubs any
+    lock's legacy high fields are gone (Sep 5) — a rebuild here also scrubs any
     legacy lock keys out of the JSON on the next write; the Hail Mary's
     window fields ride along (a balance write mid-window must not close
     it)."""
     tier = int(tier) if int(tier) in TIERS else DEFAULT_TIER
+    prev = load_state()
     s = {
         "tier": tier,
-        "start_balance": TIERS[tier]["start"],
+        "contest_size": float(prev.get("contest_size") or TIERS[tier]["start"]),
         "current_balance": max(float(current_balance or 0), 0.0),
         "updated_at": datetime.now(MST).isoformat(),
     }
-    prev = load_state()
     for _k in ("hail_mary_until", "hail_mary_date", "hail_mary_rot",
-               "hail_mary_count", "hail_mary_mode", "contest_id"):
+               "hail_mary_count", "hail_mary_mode", "contest_id",
+               "applied_trades", "applied_pnl_total", "applied_closes",
+               "migration", "contest_high", "contest_high_at"):
         if prev.get(_k) is not None:
             s[_k] = prev[_k]
     # THE HIGH-WATER MARK SURVIVES A CONSOLE BALANCE EDIT: a hand-entered
-    # figure is a new observation, never a history rewrite -- a peak already
+    # figure is a new observation, never a history rewrite -- a high already
     # touched stays touched (the pass it records cannot be undone by typing).
-    s["peak_balance"] = max(_peak_of(prev), s["current_balance"])
-    s["peak_at"] = (prev.get("peak_at")
-                     if s["peak_balance"] <= _peak_of(prev) + 1e-9
+    s["contest_high"] = max(_contest_high_of(prev), s["current_balance"])
+    s["contest_high_at"] = (prev.get("contest_high_at")
+                     if s["contest_high"] <= _contest_high_of(prev) + 1e-9
                      else datetime.now(MST).isoformat())
     # a USER action never drops silently (Sep 9, the phantom-1k lesson):
     # a busy lock must RAISE so the caller can say "try again" -- the
@@ -312,10 +421,95 @@ def save_state(tier: int, current_balance: float) -> dict:
     return s
 
 
+def contest_ledger() -> dict:
+    """THE single read of the contest money record (Dec 11, user rule).
+
+    Balance, size, high and the ledger count come from HERE and nowhere else.
+    A panel that reads a second file can disagree with the contest; that is
+    how the console showed $5,000 and 0 rows while the contest was $1,000 with
+    3,412 rows. The ledger count is every clean applied row (the ledger is
+    shared across contests, so a new contest does not hide it).
+    """
+    s = load_state()
+    rows = []
+    try:
+        with open(TRADES_FILE, "r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(row, dict):
+                    rows.append(row)
+    except OSError:
+        rows = []
+    seen = set()
+    clean, fake, dup = [], [], []
+    for row in rows:
+        if str(row.get("pair") or "").upper().startswith("FAKE"):
+            fake.append(row)
+            continue
+        key = (row.get("pair"), row.get("sold_at"), row.get("entry"),
+               row.get("exit"), row.get("size"))
+        if key in seen:
+            dup.append(row)
+            continue
+        seen.add(key)
+        clean.append(row)
+
+    def _net(rs):
+        return round(sum(float(r.get("pnl_net") or 0.0) for r in rs), 2)
+
+    start = float(s.get("contest_size") or 0.0)
+    bal = float(s.get("current_balance") or 0.0)
+    return {
+        "contest_id": s.get("contest_id"),
+        "tier": s.get("tier"),
+        "contest_size": round(start, 2),
+        "balance": round(bal, 2),
+        "contest_high": round(float(s.get("contest_high") or 0.0), 2),
+        "contest_high_at": s.get("contest_high_at"),
+        "balance_net": round(bal - start, 2),
+        "ledger_net": _net(clean),
+        "residual": round((bal - start) - _net(clean), 2),
+        "rows": len(clean),
+        "excluded_fake": len(fake),
+        "excluded_duplicate": len(dup),
+        "excluded_fake_usd": _net(fake),
+        "excluded_duplicate_usd": _net(dup),
+        "recent": [
+            {"pair": str(r.get("pair") or "?"),
+             "pnl_net": round(float(r.get("pnl_net") or 0.0), 2),
+             "sold_at": str(r.get("sold_at") or "")}
+            for r in clean[-5:]
+        ],
+    }
+
+
+# ── THE SLOT RULE (Anthony, Dec 11) — COMMENT ONLY, NOT WIRED ───────────
+# THE DEFAULT IS TWO SLOTS of half the contest size: two of $500 at the $1,000
+# level, two of $5,000 at the $10,000 level. That is the normal way to go big.
+# ONE slot of the full size ($10,000) is the RARE case: only when one coin's
+# book can fill the whole amount inside the liquidity cap. If the balance does
+# not hold the cash for it, the Scout sells a holding to fund it — the cap
+# still stands: never more money in open trades than the balance.
+# Kraken allows ONE challenge at a time, so it is one slot OR two slots, never
+# both. Nothing reads this yet; it is the rule the live wiring must follow.
+# ────────────────────────────────────────────────────────────────────────
+
+
+def win_rate_line_placeholder() -> None:
+    """Kept so this comment block sits above the money functions."""
+    return None
+
+
 def win_line(state: dict | None = None) -> float:
     """The win line: the contest start +12% (11,200 on the 10k tier)."""
     s = state or load_state()
-    return round(float(s["start_balance"]) * (1.0 + PROFIT_TARGET_PCT / 100.0), 2)
+    return round(float(s["contest_size"]) * (1.0 + PROFIT_TARGET_PCT / 100.0), 2)
 
 
 def contest_won(state: dict | None = None) -> bool:
@@ -326,7 +520,7 @@ def contest_won(state: dict | None = None) -> bool:
     dict from before the mark existed grades exactly as it used to.
     """
     s = state or load_state()
-    return _peak_of(s) >= win_line(s)
+    return _contest_high_of(s) >= win_line(s)
 
 
 def standing(state: dict | None = None) -> dict:
@@ -338,17 +532,17 @@ def standing(state: dict | None = None) -> dict:
     so every surface (scanner log, console) grades the contest the same way.
     """
     s = state or load_state()
-    start = float(s["start_balance"])
+    start = float(s["contest_size"])
     now = float(s["current_balance"])
     win = round(start * (1.0 + PROFIT_TARGET_PCT / 100.0), 2)
     dead = round(start * (1.0 - MAX_LOSS_PCT / 100.0), 2)
     prog = ((now / start - 1.0) * 100.0) if start > 0 else 0.0
-    peak = _peak_of(s)
+    high = _contest_high_of(s)
     return {
-        "start_balance": round(start, 2),
+        "contest_size": round(start, 2),
         "current_balance": round(now, 2),
-        "peak_balance": round(peak, 2),
-        "peak_at": s.get("peak_at"),
+        "contest_high": round(high, 2),
+        "contest_high_at": s.get("contest_high_at"),
         "win_line": win,
         "death_line": dead,
         "target_pct": PROFIT_TARGET_PCT,
@@ -357,9 +551,9 @@ def standing(state: dict | None = None) -> dict:
                            if PROFIT_TARGET_PCT else 0.0),
         "to_go_usd": round(max(win - now, 0.0), 2),
         "buffer_usd": round(now - dead, 2),
-        "won": peak >= win,
+        "won": high >= win,
         # the touch-and-fall-back tell: the line was crossed, the money is back
-        "won_on_touch": peak >= win and now < win,
+        "won_on_touch": high >= win and now < win,
         "contest_id": s.get("contest_id"),
     }
 
@@ -512,7 +706,7 @@ def rolling_eta_report(state: dict | None = None,
     NEGATIVE; a CI that includes zero is reported separately from the sign.
     """
     s = state or load_state()
-    start = float(s.get("start_balance") or 0.0)
+    start = float(s.get("contest_size") or 0.0)
     current = float(s.get("current_balance") or 0.0)
     win = round(start * (1.0 + PROFIT_TARGET_PCT / 100.0), 2)
     remaining = max(win - current, 0.0)
@@ -566,7 +760,7 @@ def rolling_eta_report(state: dict | None = None,
     return {
         "generated_at": datetime.now(MST).isoformat(),
         "current_balance": round(current, 2),
-        "start_balance": round(start, 2),
+        "contest_size": round(start, 2),
         "win_line": win,
         "remaining": round(remaining, 2),
         "applied_closes": len(rows),
@@ -594,9 +788,9 @@ def score_and_restart(tier: int | None = None) -> dict:
     record = {
         "contest_id": s.get("contest_id"),
         "tier": s.get("tier"),
-        "start_balance": float(s["start_balance"]),
+        "contest_size": float(s["contest_size"]),
         "final_balance": float(s["current_balance"]),
-        "peak_balance": round(_peak_of(s), 2),
+        "contest_high": round(_contest_high_of(s), 2),
         "win_line": round(win_line(s), 2),
         "result": "won",
         "scored_at": _now_iso(),
@@ -604,7 +798,7 @@ def score_and_restart(tier: int | None = None) -> dict:
     with open(CONTEST_HISTORY_FILE, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(record) + "\n")
     return new_contest(int(tier or s.get("tier") or DEFAULT_TIER),
-                       start_balance=float(s["current_balance"]))
+                       contest_size=float(s["current_balance"]), reason="win")
 
 
 def reanchor_after_win(state: dict | None = None) -> dict:
@@ -622,19 +816,19 @@ def reanchor_after_win(state: dict | None = None) -> dict:
     s = dict(state) if state else load_state()
     # the TOUCH is the win: read the high-water mark, not the spot balance, so
     # a line crossed and given back still re-anchors instead of being refused
-    if _peak_of(s) < win_line(s):
+    if _contest_high_of(s) < win_line(s):
         raise ValueError(
-            f"contest not won yet: peak {_peak_of(s):,.2f} (balance "
+            f"contest not won yet: high {_contest_high_of(s):,.2f} (balance "
             f"{float(s['current_balance']):,.2f}) is below the win line "
             f"{win_line(s):,.2f}")
-    peak = _peak_of(s)
+    high = _contest_high_of(s)
     record = {
         "contest_id": s.get("contest_id"),
         "tier": s.get("tier"),
-        "start_balance": float(s["start_balance"]),
+        "contest_size": float(s["contest_size"]),
         "final_balance": float(s["current_balance"]),
-        "peak_balance": round(peak, 2),
-        "won_on_touch": peak >= win_line(s) and float(s["current_balance"]) < win_line(s),
+        "contest_high": round(high, 2),
+        "won_on_touch": high >= win_line(s) and float(s["current_balance"]) < win_line(s),
         "win_line": round(win_line(s), 2),
         "result": "won",
         "scored_at": _now_iso(),
@@ -642,23 +836,32 @@ def reanchor_after_win(state: dict | None = None) -> dict:
     with open(CONTEST_HISTORY_FILE, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(record) + "\n")
     out = dict(s)
-    out["start_balance"] = float(s["current_balance"])
+    out["contest_size"] = float(s["current_balance"])
     # THE MARK RESETS WITH THE WINDOW: the new contest starts at the balance
     # the win left behind, so its own high-water mark starts there too -- a
-    # peak carried across windows would make the NEXT +12% a comparison
+    # high carried across windows would make the NEXT +12% a comparison
     # against the old contest's money.
-    out["peak_balance"] = float(s["current_balance"])
-    out["peak_at"] = datetime.now(MST).isoformat()
+    out["contest_high"] = float(s["current_balance"])
+    out["contest_high_at"] = datetime.now(MST).isoformat()
     out["contest_id"] = datetime.now(MST).isoformat()
     out["updated_at"] = datetime.now(MST).isoformat()
     with _StateLock() as _lk:
         if not _lk.held:
             raise RuntimeError("account state busy -- retry in a moment")
         _write_state(out)
+    try:
+        import survival_guard as _sg_new
+        _sg_new.reset_for_new_contest(float(out["contest_size"]),
+                                      contest_id=out.get("contest_id"),
+                                      reason="reanchor_after_win")
+    except Exception as _sg_new_exc:
+        logging.getLogger(__name__).warning("guard reset after new contest failed: %s", _sg_new_exc)
+    _observer_mark(out, [])
     return out
 
 
-def new_contest(tier: int, start_balance: float | None = None) -> dict:
+def new_contest(tier: int, contest_size: float | None = None, *,
+                reason: str = "user") -> dict:
     """Start a NEW contest window (user rule, Sep 9: the account knows
     which contest it is). The ONLY path that resets the balance to a
     tier's starting amount -- the sidebar's tier select calls this on
@@ -674,27 +877,40 @@ def new_contest(tier: int, start_balance: float | None = None) -> dict:
     TIA ghost lesson (a Sep 6 position outlived its contest and shouted
     GET OUT for 3 days into the next one). Position tracking is the old
     contest's business; this window starts clean."""
+    # DEC 11 (user rule): a new contest is created ONLY by an explicit user
+    # choice or by a won contest. A boot, a loop, a timer or a missing file
+    # must never mint one — that is how the contest reset 4 times in 18
+    # minutes and made every number built on it wrong.
+    if reason not in ("user", "win", "won"):
+        raise RuntimeError(
+            f"new_contest REFUSED: reason {reason!r} is not a user choice or "
+            "a won contest — no new contest is created by a boot, loop, "
+            "timer or missing file")
     tier = int(tier) if int(tier) in TIERS else DEFAULT_TIER
     # a restart after a win starts from the balance it was won at; a plain
     # new contest starts at the tier amount
-    start = (float(start_balance) if start_balance is not None
+    start = (float(contest_size) if contest_size is not None
              else TIERS[tier]["start"])
     s = {
         "tier": tier,
-        "start_balance": start,
+        "contest_size": start,
         "current_balance": start,
-        "peak_balance": start,
-        "peak_at": datetime.now(MST).isoformat(),
+        "contest_high": start,
+        "contest_high_at": datetime.now(MST).isoformat(),
         "contest_id": datetime.now(MST).isoformat(),
         "updated_at": datetime.now(MST).isoformat(),
     }
     # same rule as save_state: a busy lock raises -- a new contest that
     # silently skipped would leave the file in the OLD window while the
     # user believes a new one started
-    with _StateLock() as _lk:
-        if not _lk.held:
-            raise RuntimeError("account state busy -- retry in a moment")
-        _write_state(s)
+    write_state(s, reason=f"new_contest:{reason}")
+    try:
+        import survival_guard as _sg_new
+        _sg_new.reset_for_new_contest(float(s["contest_size"]),
+                                      contest_id=s.get("contest_id"),
+                                      reason="new_contest")
+    except Exception as _sg_new_exc:
+        logging.getLogger(__name__).warning("guard reset after new contest failed: %s", _sg_new_exc)
     # THE WIPE (user rule, Sep 9): the old contest's positions are not
     # this window's business. The TIA ghost (Sep 6 position shouting GET
     # OUT into the Sep 9 contest) is what this kills.
@@ -788,6 +1004,7 @@ def new_contest(tier: int, start_balance: float | None = None) -> dict:
         # caught a whole wipe silently skipped behind this bare pass,
         # and the skip was undiagnosable. Loud beats silent here.
         pass  # the watch panel would still show the ghost card -- tappable SOLD
+    _observer_mark(s, [])
     return s
 
 
@@ -869,16 +1086,18 @@ def _apply_pnl(net, contest_id, dedupe_key, journal):
         # happens here must be recorded here -- a later read of a fallen-back
         # balance would erase it. Inside the lock: the mark moves with the
         # balance it was measured from, never on a concurrent writer's figure.
-        if nb > _peak_of(s) + 1e-9:
-            s["peak_balance"] = nb
-            s["peak_at"] = _now_iso()
+        if nb > _contest_high_of(s) + 1e-9:
+            s["contest_high"] = nb
+            s["contest_high_at"] = _now_iso()
         # THE RECEIPT FIRST (Nov 6). It runs inside the lock so no other
         # writer can move the balance between the receipt and its commit;
         # a raise here aborts before any state is written.
         if journal is not None:
             journal(True, nb, "")
         seen[key] = round(float(net or 0), 2)
-        s["applied_trades"] = dict(list(seen.items())[-50:])
+        s["applied_trades"] = dict(seen)
+        s["applied_pnl_total"] = round(sum(float(v or 0) for v in seen.values()), 2)
+        s["applied_closes"] = len(seen)
         s["current_balance"] = nb
         s["updated_at"] = _now_iso()
         _write_state(s)
@@ -890,6 +1109,31 @@ def _write_state(s: dict) -> None:
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(json.dumps(s, indent=1))
     os.replace(tmp, STATE_FILE)
+
+
+def write_state(doc: dict, *, reason: str) -> dict:
+    """THE GUARDED WRITER of contest_account.json (Dec 11, user rule).
+
+    One function writes this file. `contest_select` used to carry its own
+    writer and its own contest id — a second path that could reset the
+    contest without the account knowing. It goes through here now, and the
+    document must name its contest and its balance: a write can never blank
+    the record.
+    """
+    if not isinstance(doc, dict):
+        raise ValueError("write_state: not a state document")
+    if not str(doc.get("contest_id") or ""):
+        raise ValueError("write_state: refusing to write a state with no "
+                         "contest id — a write never starts a contest")
+    if float(doc.get("current_balance") or 0) <= 0:
+        raise ValueError("write_state: refusing to write a balance of zero")
+    with _StateLock() as _lk:
+        if not _lk.held:
+            raise RuntimeError("account state busy -- retry in a moment")
+        out = dict(doc)
+        out["updated_at"] = _now_iso()
+        _write_state(out)
+    return out
 
 
 # -- THE STATE LOCK (Copilot round 3, Sep 9): the account file is written
@@ -1037,7 +1281,7 @@ def hail_mary_available(state: dict | None = None) -> tuple[bool, str]:
     on any doubt."""
     s = state or load_state()
     bal = float(s.get("current_balance") or 0.0)
-    start = float(s.get("start_balance") or 0.0)
+    start = float(s.get("contest_size") or 0.0)
     if bal <= 0 or start <= 0:
         return False, "no account"
     if bal > start:
@@ -1101,7 +1345,7 @@ def hail_mary_minutes_left(state: dict | None = None) -> float:
 def death_line(state: dict | None = None) -> float:
     """The line: start - 3%. It NEVER moves."""
     s = state or load_state()
-    return float(s["start_balance"]) * (1.0 - MAX_LOSS_PCT / 100.0)
+    return float(s["contest_size"]) * (1.0 - MAX_LOSS_PCT / 100.0)
 
 
 def buffer(state: dict | None = None) -> float:
@@ -1119,7 +1363,7 @@ def daily_pace_usd(state: dict | None = None) -> float:
     a separate stretch target (see `one_day_sprint_usd`).
     """
     s = state or load_state()
-    return (float(s["start_balance"]) * WEEKLY_GOAL_PCT / 100.0
+    return (float(s["contest_size"]) * WEEKLY_GOAL_PCT / 100.0
             / WEEKLY_DAYS)
 
 
@@ -1153,7 +1397,7 @@ def days_left(state: dict | None = None, now=None) -> float | None:
 def weekly_target_usd(state: dict | None = None) -> float:
     """The cumulative +12% dollar target from the contest anchor."""
     s = state or load_state()
-    return round(win_line(s) - float(s["start_balance"]), 2)
+    return round(win_line(s) - float(s["contest_size"]), 2)
 
 
 def daily_checkpoint_usd(state: dict | None = None, now=None) -> float | None:
@@ -1175,7 +1419,7 @@ def daily_checkpoint_usd(state: dict | None = None, now=None) -> float | None:
 def one_day_sprint_usd(state: dict | None = None) -> float:
     """The separate 12%/day sprint: the whole +12% target in one day."""
     s = state or load_state()
-    return round(float(s["start_balance"]) * ONE_DAY_SPRINT_PCT / 100.0, 2)
+    return round(float(s["contest_size"]) * ONE_DAY_SPRINT_PCT / 100.0, 2)
 
 
 def realized_pnl_today(state: dict | None = None, now=None) -> float:
@@ -1237,7 +1481,7 @@ def pnl_net_usd(entry_price: float, exit_price: float, size_usd: float,
 #   speak   0.10% of start  ($10 @ 10k, $5 @ 5k, $1 @ 1k)
 # 0.20% is the calibration the study justifies: at the $20 line the
 # crossing table keeps its PERFECT separation (every crossing day
-# closed >= $10 under its own peak — 2.0x the base rate) AND both
+# closed >= $10 under its own high — 2.0x the base rate) AND both
 # missed days now arm. The helper lives HERE because the thresholds
 # are contest-account math (tier-scaled) — the scanner's tracker, the
 # voice lead, and the console's gauge all read this one function.
@@ -1286,14 +1530,14 @@ def window_drawdown_pct(pair: str, rot_key: str | None = None,
 
 
 def max_entry_usd(current_balance: float, window_dd_pct: float,
-                  start_balance: float | None = None) -> float:
+                  contest_size: float | None = None) -> float:
     """THE 3% GUARD (PLATFORM-ONLY, Sep 5 — the daily lock removed): the
     largest entry whose WORST NORMAL CASE (the coin's profiled window
     drawdown) consumes at most RISK_PER_TRADE_FRAC of the remaining
     death-line buffer. Returns 0 when the buffer is gone — no new risk.
     The only loss rule is Kraken's own -3% from start; it never moves
     and nothing is layered above it."""
-    start = start_balance if start_balance is not None else TIERS[DEFAULT_TIER]["start"]
+    start = contest_size if contest_size is not None else TIERS[DEFAULT_TIER]["start"]
     buf = float(current_balance) - start * (1.0 - MAX_LOSS_PCT / 100.0)
     if buf <= 0:
         return 0.0
@@ -1302,7 +1546,7 @@ def max_entry_usd(current_balance: float, window_dd_pct: float,
 
 
 def sized_entry_usd(current_balance: float, window_dd_pct: float,
-                    start_balance: float | None = None,
+                    contest_size: float | None = None,
                     size_frac: float = 1.0) -> float:
     """WHAT LIVE SPENDS ON ONE ENTRY: `size_frac` of the balance, capped by the
     3% guard. THE single sizing rule (Nov 11).
@@ -1325,7 +1569,7 @@ def sized_entry_usd(current_balance: float, window_dd_pct: float,
     want = bal * frac
     if want <= 0.0:
         return 0.0
-    cap = max_entry_usd(bal, window_dd_pct, start_balance)
+    cap = max_entry_usd(bal, window_dd_pct, contest_size)
     return float(min(want, cap, bal))
 
 
@@ -1432,17 +1676,17 @@ def go_big_supported(*, action: str, tide_state: str | None,
         return False, f"GO BIG support unreadable ({exc})"
 
 
-def go_big_marks(start_balance: float) -> tuple[float, float]:
+def go_big_marks(contest_size: float) -> tuple[float, float]:
     """(stop_usd, take_usd) for a GO BIG entry at this contest start."""
     try:
-        start = max(0.0, float(start_balance or 0.0))
+        start = max(0.0, float(contest_size or 0.0))
     except (TypeError, ValueError):
         start = 0.0
     return (round(start * GO_BIG_STOP_FRAC, 2),
             round(start * GO_BIG_TAKE_FRAC, 2))
 
 
-def go_big_plan(current_balance: float, start_balance: float, *,
+def go_big_plan(current_balance: float, contest_size: float, *,
                 supported: bool, stopped: bool = False,
                 stop_usd: float | None = None,
                 take_usd: float | None = None,
@@ -1473,7 +1717,7 @@ def go_big_plan(current_balance: float, start_balance: float, *,
         return v
 
     bal = max(0.0, _fin(current_balance))
-    start = max(0.0, _fin(start_balance))
+    start = max(0.0, _fin(contest_size))
     _d_stop, _d_take = go_big_marks(start)
     stop = _d_stop if stop_usd is None else max(0.0, _fin(stop_usd))
     take = _d_take if take_usd is None else max(0.0, _fin(take_usd))
@@ -1506,7 +1750,7 @@ def go_big_plan(current_balance: float, start_balance: float, *,
     return out
 
 
-def hard_death_entry_usd(current_balance: float, start_balance: float,
+def hard_death_entry_usd(current_balance: float, contest_size: float,
                          stop_pct: float, size_frac: float = 1.0, *,
                          fee_pct: float | None = None,
                          pair: str | None = None,
@@ -1546,7 +1790,7 @@ def hard_death_entry_usd(current_balance: float, start_balance: float,
     if fee_pct is None:
         fee_pct = _st.roundtrip_pct(pair)
     bal = float(current_balance or 0.0)
-    start = float(start_balance or 0.0)
+    start = float(contest_size or 0.0)
     if halted or bal <= 0.0 or start <= 0.0:
         return 0.0
     room = bal - start * (1.0 - MAX_LOSS_PCT / 100.0)
@@ -1565,7 +1809,7 @@ def hard_death_entry_usd(current_balance: float, start_balance: float,
 
 
 def stress_book_cap_usd(current_balance: float,
-                        start_balance: float | None = None,
+                        contest_size: float | None = None,
                         gap_pct: float | None = None,
                         frac: float | None = None) -> float:
     """THE GAP-STRESS CAP: the largest WHOLE BOOK — every open row's cost
@@ -1581,7 +1825,7 @@ def stress_book_cap_usd(current_balance: float,
     Returns 0.0 at or below the death line — a dead account gets no book
     (the sizing guard returns 0 there too; this one says it in book terms).
     """
-    start = (start_balance if start_balance is not None
+    start = (contest_size if contest_size is not None
              else TIERS[DEFAULT_TIER]["start"])
     buf = float(current_balance) - start * (1.0 - MAX_LOSS_PCT / 100.0)
     if buf <= 0:
@@ -1592,14 +1836,14 @@ def stress_book_cap_usd(current_balance: float,
 
 
 def stress_allowance_usd(current_balance: float,
-                         start_balance: float | None = None,
+                         contest_size: float | None = None,
                          frac: float | None = None) -> float:
     """The DOLLARS of whole-book stress loss this window may carry — half
     the remaining buffer ($150 at the fresh $10k line).
     `stress_book_cap_usd` states the same allowance as a book size; this one
     states it in the currency the per-row model adds up, and at frac=1.0 it
     is the buffer itself (the hard stop's half-buffer input)."""
-    start = (start_balance if start_balance is not None
+    start = (contest_size if contest_size is not None
              else TIERS[DEFAULT_TIER]["start"])
     buf = float(current_balance) - start * (1.0 - MAX_LOSS_PCT / 100.0)
     frac = float(MAX_BUFFER_STRESS_FRAC if frac is None else frac)
@@ -1888,6 +2132,7 @@ def hold_reachable_goal_pct(hold_cap_min, margin_min: float = 5.0,
 def paying_tranche_usd(base_spend_usd: float, *, goal_pct: float,
                        pace_bar_usd: float = 0.0,
                        ceiling_usd: float | None = None,
+                       max_usd: float | None = None,
                        allowance_usd: float | None = None,
                        beta: float | None = None,
                        book_room_usd: float | None = None,
@@ -1907,20 +2152,31 @@ def paying_tranche_usd(base_spend_usd: float, *, goal_pct: float,
     So when a bar is set and the base cannot pay it, the tranche is RAISED
     to the smallest entry that pays, capped by:
 
+      * the CONFIGURED per-entry size (`max_usd`) — the funnel's own sized
+        entry, which `configured_base_spend` already calls "the ONE configured
+        sizing number … this is the ceiling",
       * the guard's own ceiling — the raised tranche never exceeds what the
         -3% line already priced as affordable,
       * the allowance left, priced at this row's beta and real stop,
       * the book room left under the aggregate cap.
 
-    Returns {"size", "ok", "raised", "why", "pace_min", "cap"}.
+    (Nov 24) The configured cap is the one that binds on a WEAKENED fire: the
+    raise exists so the brain's confidence vote cannot BURY a fire the bar can
+    pay, never as permission to risk more than the funnel decided. Without it
+    a $9 spend was raised to $1,061 on a $898 configured entry — a fire marked
+    "minimum size" booking 118% of the configured spend.
+
+    Returns {"size", "ok", "raised", "why", "pace_min", "cap", "capped"}.
       ok False  -> the raise cannot reach the paying size; the caller says
                    so with the arithmetic (never a silent minimum).
       raised    -> True only when the size actually moved.
+      capped    -> the configured ceiling that forbade the raise (0.0 when it
+                   did not bind), so the caller can book the weakened floor.
       A missing ceiling, allowance or book room is NOT permission to raise
       blind: no ceiling at all means the base is left exactly as it was.
     """
     out = {"size": 0.0, "ok": False, "raised": False, "why": "",
-           "pace_min": 0.0, "cap": 0.0}
+           "pace_min": 0.0, "cap": 0.0, "capped": 0.0}
 
     def _fin(x) -> float:
         """A dollar figure or 0.0 — NaN and the infinities are NEVER a size."""
@@ -1960,6 +2216,21 @@ def paying_tranche_usd(base_spend_usd: float, *, goal_pct: float,
                           "raised blind")
             return out
         size = min(pace_min, ceiling)
+        # THE CONFIGURED CEILING (Nov 24): the raise may reach the funnel's own
+        # sized entry, never past it. Reported in "capped" so the caller can
+        # book the weakened floor (10% of that same base) instead of the spend
+        # the weaken markers gutted.
+        cap_usd = None
+        if max_usd is not None:
+            _mu = _fin(max_usd)
+            # only when the fire sits INSIDE the configured size: a base the
+            # funnel already sized above it (the weekly target tranche) is
+            # judged by that mechanism, and a cap must never SHRINK a fire.
+            if _mu > 0.0 and _mu >= base:
+                cap_usd = _mu
+                size = min(size, cap_usd)
+                if cap_usd + 1e-9 < min(pace_min, ceiling):
+                    out["capped"] = cap_usd
         _b = 1.0 if beta is None else float(beta)
         allow_cap = None
         if allowance_usd is not None:
@@ -1970,9 +2241,17 @@ def paying_tranche_usd(base_spend_usd: float, *, goal_pct: float,
         if book_room_usd is not None:
             size = min(size, max(float(book_room_usd or 0.0), 0.0))
         size = max(0.0, size)
-        out["size"], out["cap"] = size, min(pace_min, ceiling)
+        out["size"], out["cap"] = size, min(
+            [v for v in (pace_min, ceiling, cap_usd) if v is not None])
         if not pays_the_bar(size * (goal / 100.0), bar):
-            if ceiling + 1e-9 < pace_min and (
+            if (cap_usd is not None and cap_usd + 1e-9 < pace_min
+                    and cap_usd <= ceiling + 1e-9
+                    and (allow_cap is None or cap_usd <= allow_cap + 1e-9)):
+                out["why"] = (f"the ${bar:,.0f} pace bar needs ${pace_min:,.0f} "
+                              f"at +{goal:.1f}%, above the configured "
+                              f"${cap_usd:,.0f} per-entry ceiling — the tranche "
+                              f"may not be raised past the configured spend")
+            elif ceiling + 1e-9 < pace_min and (
                     allow_cap is None or ceiling <= allow_cap + 1e-9):
                 out["why"] = (f"the ${bar:,.0f} pace bar needs ${pace_min:,.0f} "
                               f"at +{goal:.1f}%, but the -3% line's own ceiling "
@@ -2098,9 +2377,160 @@ def weakened_size_usd(base_spend_usd: float, *, goal_pct: float,
 
 def entry_size_usd(current_balance: float, book_carry_usd: float | None,
                    window_dd_pct: float,
-                   start_balance: float | None = None) -> float:
+                   contest_size: float | None = None) -> float:
     """The entry size: min(the account, the book's carry, the 3% guard)."""
-    cap = max_entry_usd(current_balance, window_dd_pct, start_balance)
+    cap = max_entry_usd(current_balance, window_dd_pct, contest_size)
     if book_carry_usd is not None:
         cap = min(cap, book_carry_usd)
     return max(min(cap, float(current_balance)), 0.0)
+
+
+def estimate_entry_usd(current_balance: float, pair: str, *,
+                       book_ask_tob: float | None = None,
+                       contest_size: float | None = None,
+                       size_frac: float = 0.09,
+                       confidence: float | None = None,
+                       volatility_rank: float | None = None) -> dict:
+    """One labelled Scout estimate. It is not a promise and not a fill."""
+    bal = max(float(current_balance or 0.0), 0.0)
+    size = float(contest_size or bal)
+    frac = min(max(float(size_frac or 0.09), 0.0), 1.0)
+    dd = window_drawdown_pct(pair)
+    guard = max_entry_usd(bal, dd, size)
+    base = bal * frac                      # the 9% contest ceiling
+    ceiling = base
+    scout_cap = bal * MAX_LOSS_PCT / 100.0  # the 3% Scout cap
+    book_cap = (float(book_ask_tob) * 0.20) if book_ask_tob else None
+    caps = [x for x in (scout_cap, guard, book_cap) if x is not None and x >= 0]
+    cap = min(caps) if caps else 0.0
+    market = 1.0
+    note = "confidence not read; market input 1.0"
+    if confidence is not None:
+        try:
+            c = min(max(float(confidence), 0.0), 100.0)
+            market = 0.5 + 0.5 * c / 100.0
+            note = f"confidence {c:.0f}%"
+        except (TypeError, ValueError):
+            market = 1.0
+    if volatility_rank is not None:
+        try:
+            v = min(max(float(volatility_rank), 0.0), 100.0)
+            market *= 1.0 - 0.20 * v / 100.0
+        except (TypeError, ValueError):
+            pass
+    est = max(cap * market, 0.0)
+    low = est * 0.75
+    high = est
+    buffer = max(bal - size * (1.0 - MAX_LOSS_PCT / 100.0), 0.0)
+    book_txt = f"${book_cap:,.2f}" if book_cap is not None else "book not read"
+    text = (f"ESTIMATE ~${est:,.2f} (planning range ${low:,.2f}-${high:,.2f}; "
+            f"3% Scout cap ${scout_cap:,.2f}; hard cap ${cap:,.2f}; "
+            f"9% ceiling ${ceiling:,.2f}; 20% book {book_txt}; contest size ${size:,.2f}; "
+            f"death-line buffer ${buffer:,.2f}; rotation dd {dd:.2f}%; {note}) — "
+            "estimate, not a promise.")
+    return {"estimate": round(est, 2), "low": round(low, 2), "high": round(high, 2),
+            "cap": round(cap, 2), "scout_cap": round(scout_cap, 2),
+            "ceiling": round(ceiling, 2),
+            "book_cap": None if book_cap is None else round(book_cap, 2),
+            "buffer": round(buffer, 2), "rotation_dd": round(dd, 3),
+            "market": round(market, 4), "text": text}
+
+
+CONTEST_OBSERVER_FILE = STATE_FILE.parent / "contest_observer.json"
+
+
+def _observer_load() -> dict:
+    try:
+        d = json.loads(CONTEST_OBSERVER_FILE.read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def _observer_save(d: dict) -> None:
+    try:
+        tmp = str(CONTEST_OBSERVER_FILE) + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(d, fh, indent=1)
+        os.replace(tmp, CONTEST_OBSERVER_FILE)
+    except Exception:
+        pass
+
+
+def _observer_mark(s: dict, rows: list[dict] | None = None) -> None:
+    rows = rows or []
+    _observer_save({
+        "contest_id": s.get("contest_id"),
+        "contest_size": float(s.get("contest_size") or 0.0),
+        "balance": float(s.get("current_balance") or 0.0),
+        "ledger_count": len(rows),
+        "updated_at": datetime.now(MST).isoformat(),
+    })
+
+
+def _nearest_tier(balance: float) -> int:
+    return min(TIERS, key=lambda k: abs(float(TIERS[k]["start"]) - float(balance)))
+
+
+def observe_contest() -> dict:
+    """Notice a new contest with no setting. Log what changed and why."""
+    s = load_state()
+    try:
+        start = datetime.fromisoformat(str(s.get("contest_id") or "").replace("Z", "+00:00"))
+    except Exception:
+        start = None
+    try:
+        all_rows = _rolling_trade_rows()
+    except Exception:
+        all_rows = []
+    rows = []
+    for r in all_rows:
+        try:
+            if r.get("pair", "").upper().startswith("FAKE/"):
+                continue
+            if start is not None and r.get("_ts") < start:
+                continue
+            rows.append(r)
+        except Exception:
+            continue
+    net = sum(float(r.get("_net") or 0.0) for r in rows)
+    size = float(s.get("contest_size") or 0.0)
+    bal = float(s.get("current_balance") or 0.0)
+    residual = bal - (size + net)
+    tol = max(5.0, size * 0.02)
+    obs = _observer_load()
+    if not obs:
+        _observer_mark(s, rows)
+        return {"changed": False, "reason": "observer initialized"}
+    reasons = []
+    if str(obs.get("contest_id") or "") != str(s.get("contest_id") or ""):
+        reasons.append("new contest id")
+    try:
+        if len(rows) < int(obs.get("ledger_count") or 0):
+            reasons.append("contest ledger reset")
+    except Exception:
+        pass
+    if abs(residual) > tol:
+        reasons.append(f"balance jump {residual:+.2f}")
+    if contest_won(s):
+        try:
+            out = reanchor_after_win(s)
+            _observer_mark(out, [])
+            logging.getLogger(__name__).warning(
+                "CONTEST CHANGE: contest won — re-anchored. contest_size=%.2f contest_high=%.2f",
+                float(out.get("contest_size") or 0), float(out.get("contest_high") or 0))
+            return {"changed": True, "reason": "contest won", "state": out}
+        except Exception as exc:
+            logging.getLogger(__name__).warning("auto re-anchor failed: %s", exc)
+    if not reasons:
+        _observer_mark(s, rows)
+        return {"changed": False, "reason": "no change"}
+    new_size = bal
+    tier = _nearest_tier(new_size)
+    out = new_contest(tier, start_balance=new_size)
+    _observer_mark(out, [])
+    logging.getLogger(__name__).warning(
+        "CONTEST CHANGE: %s — set contest_size=%.2f contest_high=%.2f. No setting was touched.",
+        "; ".join(reasons), float(out.get("contest_size") or 0), float(out.get("contest_high") or 0))
+    return {"changed": True, "reason": "; ".join(reasons), "state": out}
+

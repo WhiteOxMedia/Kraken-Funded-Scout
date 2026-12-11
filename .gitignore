@@ -56,6 +56,10 @@ stop_stack.lock
 *-wal
 # scanner log rotations (the live scanner.log is committed as evidence)
 scanner.log.20*
+# the breakout gate's journal watermark (how many rows / which row it last
+# wrote — the reset tripwire's memory; runtime state, never committed)
+contest_gate_log.jsonl.watermark.json
+contest_gate_log.jsonl.watermark.json.tmp
 # the live voice wav the speech queue renders
 speech_queue/*.wav
 # cache scratch dirs from diag runs
@@ -164,3 +168,36 @@ KNIFE_BLOCK.dial
 
 # monitor look record (runtime state, not source)
 monitor_strategy_looks.json
+
+# ── Dec 11: nothing secret, nothing big ──────────────────────────────
+# keys, topics and live state never go in the repo
+.env
+.env.*
+*.key
+*.pem
+secrets*.json
+push_topic.txt
+push_sent.json
+push_results.jsonl
+wick_paper.jsonl
+wick_paper_push.jsonl
+wick_paper_state.json
+watchdog_state.json
+watchdog_push.jsonl
+contest_account.json
+contest_selection.json
+contest_trades.jsonl
+contest_watch.json
+# databases are far too big for a repo
+*.db
+*.sqlite
+*.sqlite3
+# logs, heartbeats and the 576 MB Kraken zip
+*.log
+*.zip
+*.hb
+logs/*.hb
+# wallets and seeds are never committed
+wallet*
+seed*
+*xmr_wallet*

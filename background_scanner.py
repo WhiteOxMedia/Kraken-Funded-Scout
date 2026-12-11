@@ -27,6 +27,7 @@ import logging.handlers
 import atexit
 import threading
 import os
+import json
 import sys
 import time
 import re
@@ -1142,7 +1143,7 @@ def contest_standing_text(acct=None) -> str:
     return ("CONTEST STANDING: start $%s | win $%s (+%.0f%%) | "
             "death $%s (-%.0f%%, anchored) | now $%s | "
             "progress %+.2f%% of +%.0f%% (%.1f%% there, $%s to go) | %s"
-            % (f"{st['start_balance']:,.2f}", f"{st['win_line']:,.2f}",
+            % (f"{st['contest_size']:,.2f}", f"{st['win_line']:,.2f}",
                st["target_pct"], f"{st['death_line']:,.2f}",
                _ca.MAX_LOSS_PCT, f"{st['current_balance']:,.2f}",
                st["progress_pct"], st["target_pct"], st["percent_to_win"],
@@ -1161,7 +1162,7 @@ def contest_paycheck_check(acct=None) -> dict:
     import contest_account as _ca
     # the crossing check reads the MARK, so roll it first: a touch that came
     # and went between the last cycle and this one still counts as won
-    s = _ca.capture_peak(acct) if acct is not None else _ca.capture_peak()
+    s = _ca.capture_contest_high(acct) if acct is not None else _ca.capture_contest_high()
     st = _ca.standing(s)
     if not st["won"]:
         return {"prompted": False, "won": False, "standing": st}
@@ -1178,16 +1179,16 @@ def contest_paycheck_check(acct=None) -> dict:
     logger.info("💰 PAYCHECK: CONTEST WON — peak $%s reached the win line $%s "
                 "(+%.0f%% of the $%s contest start)%s. TAKE A PAYCHECK and "
                 "start the next contest.",
-                f"{st.get('peak_balance', st['current_balance']):,.2f}",
+                f"{st.get('contest_high', st['current_balance']):,.2f}",
                 f"{st['win_line']:,.2f}",
-                st["target_pct"], f"{st['start_balance']:,.2f}",
+                st["target_pct"], f"{st['contest_size']:,.2f}",
                 (f" and the balance has since stepped back to "
                  f"${st['current_balance']:,.2f} — the touch is the win"
                  if st.get("won_on_touch") else ""))
     nst = _ca.standing(new)
     logger.info("  CONTEST RE-ANCHORED: new start $%s | new win $%s (+%.0f%%) "
                 "| new death $%s (-%.0f%%, anchored) — the profit is the buffer",
-                f"{nst['start_balance']:,.2f}", f"{nst['win_line']:,.2f}",
+                f"{nst['contest_size']:,.2f}", f"{nst['win_line']:,.2f}",
                 nst["target_pct"], f"{nst['death_line']:,.2f}",
                 _ca.MAX_LOSS_PCT)
     # THE ALERT (not just a log line): the crossing is the one event the user
@@ -1201,10 +1202,10 @@ def contest_paycheck_check(acct=None) -> dict:
         # called directly, because a crossed win line is exactly the alert
         # that must reach the phone.
         _send_ntfy(
-            f"CONTEST WON — peak ${st.get('peak_balance', st['current_balance']):,.2f} crossed the "
+            f"CONTEST WON — peak ${st.get('contest_high', st['current_balance']):,.2f} crossed the "
             f"+{st['target_pct']:.0f}% win line (${st['win_line']:,.2f}). "
             f"TAKE A PAYCHECK now — the next contest starts at "
-            f"${nst['start_balance']:,.2f} (win ${nst['win_line']:,.2f}, "
+            f"${nst['contest_size']:,.2f} (win ${nst['win_line']:,.2f}, "
             f"death ${nst['death_line']:,.2f}).",
             "high", "paycheck", tag="moneybag",
             title="Kraken Scout - CONTEST WON - take a paycheck")
@@ -1219,7 +1220,7 @@ def contest_paycheck_check(acct=None) -> dict:
     try:
         import contest_watchdog as _cw
         _cwrec = _cw.report_win(
-            contest_id=cid, start_balance=st["start_balance"],
+            contest_id=cid, contest_size=st["contest_size"],
             final_balance=st["current_balance"],
             won_at=new.get("updated_at"), closes_path=CONTEST_TRADES_FILE)
         logger.info("📊 WATCHDOG REPORT: %s", _cw.report_text(_cwrec))
@@ -1301,7 +1302,7 @@ def death_floor_boot() -> dict:
         import contest_account as _ca
         st = death_floor_gate()
         _acct = _ca.load_state()
-        pr = _df.floor_proof(float(_acct.get("start_balance") or 10000.0))
+        pr = _df.floor_proof(float(_acct.get("contest_size") or 10000.0))
         logger.info(
             "🛑 DEATH FLOOR: halt at $%s (%.1f%% band above the $%s death "
             "line, $%.2f of buffer) | one worst-sized loss from the floor "
@@ -2680,7 +2681,7 @@ def _worth_buffer_factor(now=None) -> float:
         import contest_account as _ca_b
         _acct = _ca_b.load_state()
         _buf = float(_ca_b.buffer(_acct))
-        _start = float(_acct.get("start_balance") or 0.0)
+        _start = float(_acct.get("contest_size") or 0.0)
         if _start <= 0:
             return 1.0
         _pos = max(0.0, min(1.0, _buf / (_start * 0.03)))
@@ -2781,7 +2782,7 @@ def _window_goal_pct(pair: str) -> float:
         logger.warning("move_threshold read failed for %s (%s) — the "
                        "goal ships at the moderate default", pair, exc)
     try:
-        import overwatch_governor as _og
+        import overwatch_optimizer as _og
         base = float(base) + _og.goal_bias_pct()
     except Exception:
         pass
@@ -3076,7 +3077,7 @@ def _hail_mary_opp_qualifies(deep, df, carry, balance, floor,
          than the one before — a single down-step in the lookback
          declines (trending up means up, not up-dip-up)
       5. MAJOR BOOK: the book carries the WHOLE contest balance — the
-         WINDOW's own size (start_balance: the 1k/5k/10k tier), not the
+         WINDOW's own size (contest_size: the 1k/5k/10k tier), not the
          live remainder (the 'big book — all in fine' standard)
     THE STRICT CONTROLS (unchanged): a $300 hard spend cap
     (OPP_HARD_SPEND_USD) on top of the 3% guard, and the position's
@@ -3612,7 +3613,7 @@ def _climb_out_check(exchange, pair: str, entry: float, goal_pct: float,
             _acct = _ca_co.load_state()
             _balance = float(_acct["current_balance"])
             _buf = _balance - _ca_co.death_line(_acct)
-            _near_death = _buf < 0.5 * 0.03 * float(_acct["start_balance"])
+            _near_death = _buf < 0.5 * 0.03 * float(_acct["contest_size"])
         except Exception as exc:
             # _near_death stays False = the DEATH GUARD disarms — the
             # riskiest fail-open in the gate; it must be visible
@@ -4161,7 +4162,7 @@ def _economics_plan_for(pair: str, goal_pct: float, stop_pct: float):
         try:
             _cap = float(_ca_e.max_entry_usd(
                 _bal, _ca_e.window_drawdown_pct(pair),
-                float(_acct.get("start_balance") or _bal)))
+                float(_acct.get("contest_size") or _bal)))
         except Exception:
             _cap = None
         _rows = _ca_e._rolling_trade_rows()
@@ -4512,6 +4513,29 @@ SETUP_TAGS_VERSION = 1
 # ran the bracket), so a study can skip it instead of reading a hole as "the
 # low".
 ENTRY_QUALITY_STAMP_VERSION = 1
+
+def time_expired_exit(row, live, goal_pct=None, now=None):
+    """The expected breakout did not happen and the planned time is over.
+
+    This is the third exit. The clock may not end an ENTRY (the old rule);
+    this is an approved EXIT. It does not wait for the trend to break.
+    """
+    _d = plan_drift(row, now=now)
+    if not _d or _d.get("band") != "overdue":
+        return None
+    try:
+        entry = float((row or {}).get("entry") or 0.0)
+        live = float(live or 0.0)
+        goal = float(goal_pct or (row or {}).get("goal_pct") or 0.0)
+    except (TypeError, ValueError):
+        return None
+    if entry <= 0 or live <= 0 or goal <= 0:
+        return None
+    pct = (live / entry - 1.0) * 100.0
+    if pct >= goal:
+        return None  # the breakout happened; the goal exit owns it
+    return {"plan": _d, "pct": pct, "goal": goal}
+
 
 # THE STRATEGY'S OWN VERSION (STRATEGY_MVP.md §4, Nov 6): the setup tags
 # describe WHAT fired; this describes the RULES it fired under. The MVP's
@@ -4911,7 +4935,7 @@ def _danger_zone_panel(exchange, pair: str, spend: float, goal_pct: float,
         import contest_account as _ca
         _acct = _ca.load_state()
         _bal = float(_acct["current_balance"])
-        _start = float(_acct["start_balance"])
+        _start = float(_acct["contest_size"])
         _line = _ca.death_line(_acct)
         _buf = _bal - _line
         _pace = _ca.daily_pace_usd(_acct)
@@ -5082,6 +5106,42 @@ _PENDING_BUY_MAX = 50
 _PENDING_BUY_TTL_S = 6 * 3600    # a held call nobody ever priced is not news
 _PENDING_BUY_GRACE_S = 120        # hold -> track is two steps; let them land
 
+_PENDING_BUY_STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                       "scout_pending_buys.json")
+_PENDING_BUY_HISTORY: list = []
+
+
+def _pending_buy_save() -> None:
+    try:
+        tmp = _PENDING_BUY_STATE_FILE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump({"holds": _PENDING_BUY_POPUPS,
+                       "history": _PENDING_BUY_HISTORY[-200:]}, fh, indent=1)
+        os.replace(tmp, _PENDING_BUY_STATE_FILE)
+    except Exception as exc:
+        logger.debug("pending buy save failed: %s", exc)
+
+
+def _pending_buy_load() -> None:
+    try:
+        with open(_PENDING_BUY_STATE_FILE, "r", encoding="utf-8") as fh:
+            d = json.load(fh)
+        holds = d.get("holds") if isinstance(d, dict) else None
+        if isinstance(holds, dict):
+            for k, v in holds.items():
+                if isinstance(v, dict):
+                    _PENDING_BUY_POPUPS[k] = v
+        hist = d.get("history") if isinstance(d, dict) else None
+        if isinstance(hist, list):
+            _PENDING_BUY_HISTORY.extend(hist)
+        logger.info("BUY holds restored: %d active, %d history",
+                    len(_PENDING_BUY_POPUPS), len(_PENDING_BUY_HISTORY))
+    except Exception:
+        pass
+
+
+_pending_buy_load()
+
 
 def _net_pnl_usd(entry, live, size, pair: str | None = None):
     """THE REAL PnL for a live row — the same dollars the balance books."""
@@ -5110,9 +5170,9 @@ def _popup_box(title: str, message: str) -> None:
         logger.debug("popup box failed: %s", exc)
 
 
-def _hold_buy_popup(pair: str, title: str, message: str, spoken) -> bool:
-    """Hold a BUY popup for +$1.00. True = held, so the caller must not fire
-    it now. Only BUY-class titles are held — a SELL never waits on PnL."""
+def _hold_buy_popup(pair: str, title: str, message: str, spoken,
+                    ref_price=None, size=None, estimate_text: str = "") -> bool:
+    """Hold a BUY popup for +$1.00. The hold survives a restart."""
     if not pair or SCOUT_PRO_PNL_USD <= 0:
         return False
     if not _PUSH_BUY_RE.search(str(title).lower()):
@@ -5121,30 +5181,38 @@ def _hold_buy_popup(pair: str, title: str, message: str, spoken) -> bool:
     for _p in [p for p, v in _PENDING_BUY_POPUPS.items()
                if now - float(v.get("epoch") or 0) > _PENDING_BUY_TTL_S]:
         _PENDING_BUY_POPUPS.pop(_p, None)
-        logger.info("BUY popup hold expired un-priced: %s (never reached "
-                    "+$%.2f net)", _p, SCOUT_PRO_PNL_USD)
+        _PENDING_BUY_HISTORY.append({"pair": _p, "fired": False,
+                                     "dropped_at": _now_mst().isoformat(),
+                                     "why": "hold expired before +$1.00"})
+        logger.info("BUY popup hold expired un-priced: %s", _p)
     if len(_PENDING_BUY_POPUPS) >= _PENDING_BUY_MAX:
         _old = min(_PENDING_BUY_POPUPS,
                    key=lambda p: float(_PENDING_BUY_POPUPS[p].get("epoch") or 0))
         _PENDING_BUY_POPUPS.pop(_old, None)
-        logger.warning("BUY popup hold queue full — dropped the oldest call "
-                       "(%s, never reached +$%.2f net)", _old, SCOUT_PRO_PNL_USD)
-    _PENDING_BUY_POPUPS[pair] = {"title": title, "message": message,
-                                 "spoken": spoken, "epoch": now,
-                                 "ts": _now_mst().isoformat()}
-    logger.info("⏳ BUY NOW HELD for +$%.2f: %s — the signal is tracked NOW; "
-                "the popup and the %s push fire when the coin's real net PnL "
-                "reaches the bar", SCOUT_PRO_PNL_USD, pair, SCOUT_PRO_TITLE)
+        _PENDING_BUY_HISTORY.append({"pair": _old, "fired": False,
+                                     "dropped_at": _now_mst().isoformat(),
+                                     "why": "hold queue full"})
+        logger.warning("BUY popup hold queue full — dropped %s", _old)
+    _PENDING_BUY_POPUPS[pair] = {
+        "title": title, "message": message, "spoken": spoken, "epoch": now,
+        "ts": _now_mst().isoformat(), "armed_at": _now_mst().isoformat(),
+        "ref_price": ref_price, "size": size,
+        "estimate_text": str(estimate_text or ""), "fired": False,
+    }
+    _pending_buy_save()
+    logger.info("⏳ BUY NOW HELD for +$%.2f: %s", SCOUT_PRO_PNL_USD, pair)
     return True
 
 
 def _scout_pro_profit_stamp(w: dict, pair: str, live) -> dict | None:
-    """Stamp the row the first moment its real net PnL reaches +$1.00.
-
-    Latched: one stamp per entry. Returns the stamp on that crossing, else
-    None. This is the timestamp the balance tracking and the console use.
-    """
-    if not isinstance(w, dict) or w.get("profit_ts"):
+    """Stamp the row the first moment its real net PnL reaches +$1.00."""
+    if not isinstance(w, dict):
+        return None
+    if w.get("profit_ts"):
+        if pair in _PENDING_BUY_POPUPS:
+            return {"profit_ts": w.get("profit_ts"),
+                    "profit_pnl_usd": w.get("profit_pnl_usd"),
+                    "profit_min": w.get("profit_min")}
         return None
     net = _net_pnl_usd(w.get("entry"), live, w.get("size"), pair)
     if net is None or net < SCOUT_PRO_PNL_USD:
@@ -5155,31 +5223,53 @@ def _scout_pro_profit_stamp(w: dict, pair: str, live) -> dict | None:
         added = datetime.fromisoformat(str(w.get("added")))
         stamp["profit_min"] = round((now - added).total_seconds() / 60.0, 1)
     except (TypeError, ValueError):
-        stamp["profit_min"] = None      # no signal stamp: the crossing stands
+        stamp["profit_min"] = None
     w.update(stamp)
     return stamp
 
 
-def _fire_pending_buy(pair: str, w: dict, stamp: dict) -> None:
-    """Deliver the BUY popup / Scout Pro push that +$1.00 just earned."""
+def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
+    """Deliver the one BUY push earned at +$1.00. The message is Buy X Now."""
     pend = _PENDING_BUY_POPUPS.pop(pair, None)
-    mins = stamp.get("profit_min")
-    when = f"{mins:.0f} min after the signal" if mins else "after the signal"
-    logger.info("🎯 %s +$%.2f NET: %s — signal %s → profit %s (%s)",
-                SCOUT_PRO_TITLE, stamp["profit_pnl_usd"], pair, w.get("added"),
-                stamp["profit_ts"], when)
+    logger.info("🎯 %s trigger: %s — signal %s -> profit %s",
+                SCOUT_PRO_TITLE, pair, w.get("added"), stamp.get("profit_ts"))
     if not pend:
-        return                      # never held, or another path delivered it
+        return
+    now = _now_mst()
+    push_price = None
+    try:
+        push_price = float(live) if live is not None else None
+    except (TypeError, ValueError):
+        push_price = None
+    if push_price is None or push_price <= 0:
+        try:
+            push_price = float(w.get("last") or 0.0) or None
+        except (TypeError, ValueError):
+            push_price = None
+    w["push_ts"] = now.isoformat()
+    if push_price is not None:
+        w["push_price"] = round(push_price, 10)
+    w["signal_entry"] = w.get("signal_entry") or w.get("entry")
+    w["entry_source"] = "signal_simulation"
+    w.setdefault("real_entry", None)
     asset = pair.split("/")[0]
-    msg = (f"{pend['message']}\n{'-' * 30}\n"
-           f" +${stamp['profit_pnl_usd']:,.2f} NET {when}\n"
-           f" signal {pend['ts']} → +$1.00 {stamp['profit_ts']}")
-    _popup_box(pend["title"], msg)
-    popup_journal("BUY", pend["title"], msg)
-    _push_to_phone(
-        f"Buy {asset} now! +${stamp['profit_pnl_usd']:,.2f} net {when} "
-        f"(signal {pend['ts']}, profit {stamp['profit_ts']}).",
-        title=SCOUT_PRO_TITLE)
+    est = str(pend.get("estimate_text") or "").strip()
+    popup = f"Buy {asset} Now"
+    if est:
+        popup += chr(10) + est
+    if push_price is not None:
+        popup += (chr(10) + "Push " + now.isoformat() + " at " + f"{push_price:.8g}" +
+                  ". Your real entry is separate.")
+    _popup_box(pend["title"], popup)
+    popup_journal("BUY", pend["title"], popup)
+    _push_to_phone(f"Buy {asset} Now", title=SCOUT_PRO_TITLE)
+    _PENDING_BUY_HISTORY.append({
+        "pair": pair, "fired": True, "armed_at": pend.get("armed_at"),
+        "ref_price": pend.get("ref_price"), "size": pend.get("size"),
+        "push_ts": w["push_ts"], "push_price": w.get("push_price"),
+        "profit_ts": stamp.get("profit_ts"), "real_entry": w.get("real_entry"),
+    })
+    _pending_buy_save()
 
 
 def _drop_held_buy(pair: str, why: str, force: bool = False) -> bool:
@@ -5195,9 +5285,11 @@ def _drop_held_buy(pair: str, why: str, force: bool = False) -> bool:
     if not force and time.time() - float(pend.get("epoch") or 0) < _PENDING_BUY_GRACE_S:
         return False
     _PENDING_BUY_POPUPS.pop(pair, None)
-    logger.info("BUY popup DROPPED CLOSED: %s — %s; the held %s call never "
-                "reached +$%.2f net (signal %s)", pair, why, SCOUT_PRO_TITLE,
-                SCOUT_PRO_PNL_USD, pend.get("ts"))
+    _PENDING_BUY_HISTORY.append({"pair": pair, "fired": False,
+                                 "dropped_at": _now_mst().isoformat(),
+                                 "why": why, "armed_at": pend.get("armed_at")})
+    _pending_buy_save()
+    logger.info("BUY popup DROPPED CLOSED: %s — %s; it never fired", pair, why)
     return True
 
 
@@ -5406,9 +5498,108 @@ def _push_unarm(pk: str | None) -> None:
 _push_retry_q = []  # [{"text":…, "prio":…, "due": epoch, "why":…}]
 
 
+# ── THE PUSH RESULT RECORD (Dec 11) ─────────────────────────────────
+# One line per phone-push attempt, on success AND on failure. A send the
+# server refused and a send that never happened must never look the same
+# again: "the push failed" and "no signal came" were indistinguishable
+# from the phone, and that ambiguity is what this file ends. It carries
+# no secret: the topic is recorded only as set / not set.
+PUSH_RESULTS_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "push_results.jsonl")
+
+
+# ── ONE PUSH PER TRADE (Dec 11, user rule) ────────────────────────────
+# The phone buzzed 16 times in 20 minutes while the money did not move: the
+# same trade's get-out was pushed again on every cycle it stayed open. A trade
+# is pushed ONCE, at the close, naming its cause. The claim is persisted, so a
+# restart does not re-push a trade that already rang.
+PUSH_SENT_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "push_sent.json")
+_PUSH_SENT: dict = {}
+_PUSH_SENT_LOADED = {"done": False}
+_LAST_TRADE_KEY = {"k": None}
+PUSH_SENT_KEEP_S = 48 * 3600
+
+
+def _push_sent_load() -> None:
+    if _PUSH_SENT_LOADED["done"]:
+        return
+    _PUSH_SENT_LOADED["done"] = True
+    try:
+        with open(PUSH_SENT_FILE, "r", encoding="utf-8") as fh:
+            doc = json.load(fh)
+        if isinstance(doc, dict):
+            _PUSH_SENT.update({str(k): float(v) for k, v in doc.items()})
+    except Exception:
+        pass
+
+
+def _push_sent_save() -> None:
+    try:
+        cut = time.time() - PUSH_SENT_KEEP_S
+        keep = {k: v for k, v in _PUSH_SENT.items() if v >= cut}
+        _PUSH_SENT.clear()
+        _PUSH_SENT.update(keep)
+        tmp = PUSH_SENT_FILE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(keep, fh, indent=1)
+        os.replace(tmp, PUSH_SENT_FILE)
+    except Exception as exc:
+        logger.warning("push_sent write failed: %s", exc)
+
+
+def _claim_trade_push(key: str) -> bool:
+    """True only for the first push of this trade. One trade, one buzz."""
+    _push_sent_load()
+    if not key:
+        return True
+    now = time.time()
+    if now - float(_PUSH_SENT.get(key) or 0.0) < PUSH_SENT_KEEP_S:
+        logger.info("📵 ONE PUSH PER TRADE: %s already pushed — no repeat", key)
+        return False
+    _PUSH_SENT[key] = now
+    _push_sent_save()
+    return True
+
+
+def _record_push_result(kind: str, ok: bool, http_code, error,
+                        attempt: str = "", title: str | None = None,
+                        trade_key: str | None = None) -> dict:
+    """Append one push result and write the same line to the log.
+
+    Never raises: a record that cannot be written must not stop a push.
+    """
+    row = {
+        "time": _now_mst().isoformat(),
+        "kind": str(kind or "other"),
+        "topic_set": bool(_push_topic()),
+        "http_code": (int(http_code) if http_code is not None else None),
+        "ok": bool(ok),
+        "error": (str(error)[:300] if error else None),
+        "attempt": str(attempt or ""),
+        "title": str(title or "")[:80],
+        "trade_key": (trade_key or _LAST_TRADE_KEY.get("k")),
+    }
+    try:
+        with open(PUSH_RESULTS_FILE, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row) + "\n")
+    except Exception as exc:
+        logger.warning("push result write FAILED (%s) — the record is lost: %s",
+                       PUSH_RESULTS_FILE, exc)
+    if row["ok"]:
+        logger.info("📲 PUSH RESULT ok: %s, HTTP %s, %s",
+                    row["kind"], row["http_code"], row["time"])
+    else:
+        logger.warning("📵 PUSH RESULT FAIL: %s, HTTP %s, %s, %s",
+                       row["kind"], row["http_code"], row["error"], row["time"])
+    return row
+
+
 def _send_ntfy(text: str, prio: str, attempt: str, tag: str | None = None,
                attach_path: str | None = None,
-               title: str | None = None) -> bool:
+               title: str | None = None,
+               kind: str = "other",
+               trade_key: str | None = None) -> bool:
     """One logged ntfy attempt. True only on an HTTP accept — which is
     delivery to the server, never proof the PHONE received it.
     attach_path: when given and readable, the call rides ntfy's file
@@ -5416,10 +5607,13 @@ def _send_ntfy(text: str, prio: str, attempt: str, tag: str | None = None,
     a Filename header) — the text becomes the notification's title-side
     context and the phone gets the rendered voice as tap-to-play audio
     (the out-of-coverage leg: service returns, the play button is there)."""
+    _LAST_TRADE_KEY["k"] = trade_key
     topic = _push_topic()
     if not topic:
         logger.warning("phone push skipped (%s) — no push_topic.txt", attempt)
+        _record_push_result(kind, False, None, "no push_topic.txt", attempt, title)
         return False
+    _status = None
     try:
         import urllib.request, urllib.parse, os as _os
         _headers = {"Title": title or "Kraken Scout", "Priority": prio,
@@ -5451,17 +5645,21 @@ def _send_ntfy(text: str, prio: str, attempt: str, tag: str | None = None,
         if _status and not (200 <= _status < 300):
             logger.warning("phone push REJECTED HTTP %s (%s) — the phone "
                            "missed: %s", _status, attempt, str(text)[:90])
+            _record_push_result(kind, False, _status, f"HTTP {_status}",
+                                attempt, title)
             return False
         logger.info("📲 PUSHED (%s, %s, HTTP %s, id %s, title %r)%s: %s",
                     prio, attempt, _status or "?", _mid,
                     _headers.get("Title", ""),
                     " +voice" if attach_path else "", str(text)[:90])
+        _record_push_result(kind, True, _status, None, attempt, title)
         return True
     except Exception as exc:
         # push is best-effort — the PC voice already spoke — but it is
         # never SILENT: the scanner log carries every failure
         logger.warning("phone push failed (%s, %s) — the phone missed: %s",
                        exc, attempt, str(text)[:90])
+        _record_push_result(kind, False, _status, exc, attempt, title)
         return False
 
 
@@ -5479,7 +5677,8 @@ def _process_push_retries():
         _push_retry_q.remove(_r)
         _send_ntfy(_r["text"], _r["prio"],
                    f"attempt 2/2, first sent {now - _r['why']:.0f}s earlier",
-                   attach_path=_r.get("attach"), title=_r.get("title"))
+                   attach_path=_r.get("attach"), title=_r.get("title"),
+                   kind=_r.get("kind") or "other")
     if len(_push_retry_q) > 8:
         del _push_retry_q[8:]
 
@@ -5662,49 +5861,55 @@ def _push_to_phone(text: str, wav_path: str | None = None,
         return
     _push_state["text"] = _t
     _push_state["ts"] = now
-    # charter emit (Sep 25): independent of ntfy config; returns whether
-    # a destination actually accepted the event
-    native_ok = _charter_push("signal_exit" if is_sell else "signal_buy")
-    topic = _push_topic()
-    if not topic:
-        _warn_push_no_topic("_push_to_phone")
-        if not native_ok:
-            _push_unarm(_pk)   # REVIEW TRIAGE (Sep 25, the hook's own major):
-                               # reached nowhere — un-arm the throttle and the
-                               # pair window, retry allowed
+    # ntfy is the primary phone leg. The native charter push is a fallback
+    # only, so one event cannot arrive twice.
+    prio = "urgent" if is_sell else "high"
+    # WHICH CALL IS IT (Dec 11): the entry and each of the three exits get
+    # their own record name, so push_results.jsonl says which one fired.
+    if is_sell:
+        _up = str(text).upper()
+        if "BREAKOUT REACHED" in _up:
+            _kind = "exit-breakout"
+        elif "TIME EXPIRED" in _up:
+            _kind = "exit-time"
+        elif "TREND BROKE" in _up:
+            _kind = "exit-trend"
         else:
-            _push_arm_pair(_pk, is_sell, now)   # the native leg carried it
-        return  # the ntfy leg needs its topic — the native leg already went
-    try:
-        prio = "urgent" if is_sell else "high"
-        _send_ntfy(str(text), prio, "attempt 1/2", attach_path=wav_path,
-                   title=title)
-        # THE BUY GETS THE SAME DOUBT (Sep 29, her ask): the retry queue
-        # used to be GET-OUT-only, but a missed BUY is the missed entry —
-        # the one call the desk can least afford to never hear. A missed
-        # GET OUT is a position held too long; a missed BUY is the whole
-        # trade. From tonight, EVERY classified phone call (BUY and GET
-        # OUT alike) arms ONE second attempt ~60s later, whether or not
-        # ntfy accepted attempt 1 (a 200 says nothing about the phone;
-        # a failed send is the most doubt of all). Not deduped (attempt 2
-        # must survive even when the phone DID get attempt 1 — a
-        # duplicate alert is the cheap failure); bounded by the 8-deep
-        # queue cap.
-        _push_retry_q.append({"text": str(text), "prio": prio,
-                              "due": now + 60.0,
-                              "why": now,
-                              "attach": wav_path, "title": title})
-    except Exception as exc:
-        # push is best-effort — the PC voice already spoke — but it is
-        # never SILENT: the scanner log carries every failure
-        logger.warning("phone push failed (%s) — the phone missed: %s",
-                       exc, str(text)[:90])
-        # Nov 26: re-arm exactly like the no-topic path — an alert that
-        # reached NO destination may not silence its own retry
-        if not native_ok:
-            _push_unarm(_pk)
+            _kind = "exit"
+    else:
+        _kind = "entry"
+    # ONE PUSH PER TRADE (Dec 11): the key is the pair plus the cause. A
+    # trade that already buzzed — even across a restart — never buzzes again.
+    _tkey = f"{_push_pair_key(str(text), is_sell) or 'unknown'}|{_kind}"
+    if not _claim_trade_push(_tkey):
         return
-    _push_arm_pair(_pk, is_sell, now)   # every gate passed: commit
+    topic = _push_topic()
+    ntfy_ok = False
+    if topic:
+        try:
+            ntfy_ok = bool(_send_ntfy(str(text), prio, "attempt 1/2",
+                                      attach_path=wav_path, trade_key=_tkey, title=title,
+                                      kind=_kind))
+        except Exception as exc:
+            logger.warning("phone push failed (%s) — the phone missed: %s",
+                           exc, str(text)[:90])
+            _record_push_result(_kind, False, None, exc, "attempt 1/2", title)
+    native_ok = False
+    if not ntfy_ok:
+        native_ok = _charter_push("signal_exit" if is_sell else "signal_buy")
+    if ntfy_ok or native_ok:
+        _push_arm_pair(_pk, is_sell, now)
+        return
+    _push_unarm(_pk)
+    if topic:
+        _push_retry_q.append({"text": str(text), "prio": prio,
+                              "due": now + 60.0, "why": now,
+                              "attach": wav_path, "title": title,
+                              "kind": _kind})
+    else:
+        _warn_push_no_topic("_push_to_phone")
+        _record_push_result(_kind, False, None, "no push_topic.txt",
+                            "attempt 1/2", title)
 
 
 # THE AA-BOX WATERMARK WATCH (Oct 3): grace past the watermark's
@@ -6182,7 +6387,7 @@ def auto_track_popup(pair: str, entry: float, size: float, goal_pct: float,
                 # GO BIG books the scaled take: 5% of the contest start
                 # (500 at the $10k tier) — never a fixed $20.
                 _goal_usd_e = float(_ca_gs.go_big_marks(
-                    (_ca_gs.load_state() or {}).get("start_balance") or 0.0)[1])
+                    (_ca_gs.load_state() or {}).get("contest_size") or 0.0)[1])
             else:
                 _risk_e = _hard_stop_usd(float(entry or 0.0),
                                          float(size or 0.0), _ca_gs.buffer())
@@ -6753,6 +6958,11 @@ def _light_watchdog(exchange, cfg, stop: threading.Event, episode=None):
         try:
             stop.wait(min(LIGHT_WATCH_POLL_S,
                           max(LIGHT_TICK_S / 5.0, 0.02)))
+            try:
+                import contest_account as _ca_obs
+                _ca_obs.observe_contest()
+            except Exception as _obs_exc:
+                logger.debug("contest observer skipped: %s", _obs_exc)
             if _light_pass_due() >= (LIGHT_TICK_S + LIGHT_STARVE_SLACK_S):
                 _run_light_pass(exchange, cfg, source="watch", episode=episode)
                 # The 5m entry path also survives a scan holding the loop:
@@ -7660,7 +7870,7 @@ def contest_light(exchange, cfg):
             _spro = _scout_pro_profit_stamp(w, pair, live)
             if _spro:
                 dirty = True
-                _fire_pending_buy(pair, w, _spro)
+                _fire_pending_buy(pair, w, _spro, live)
         except Exception as _spro_exc:
             logger.warning("Scout Pro +$1.00 stamp failed for %s: %s",
                            pair, _spro_exc)
@@ -7929,7 +8139,7 @@ def contest_light(exchange, cfg):
                     sig = evaluate_strategy(df, cfg)
                     if sig.action == "sell" and sig.confidence >= CONTEST_SELL_BAR:
                         should_exit = True
-                        reason = f"Trend broke — {sig.confidence:.0f}% bearish, past the {CONTEST_SELL_BAR}% bar"
+                        reason = f"TREND BROKE — {sig.confidence:.0f}% bearish, past the {CONTEST_SELL_BAR}% bar"
                     elif any("exhaustion" in r.lower() for r in sig.reasons) and sig.action != "buy":
                         should_exit = True
                         reason = "Climax candle — this move looks done"
@@ -8011,7 +8221,7 @@ def contest_light(exchange, cfg):
                 if _goal_take > 0 and _pct_take >= _goal_take:
                     should_exit = True
                     reason = (
-                        f"TAKE IT — the +{_goal_take:.1f}% goal is paid "
+                        f"BREAKOUT REACHED — the +{_goal_take:.1f}% goal is paid "
                         f"({_pct_take:+.1f}%). Bank it, clear the watch, "
                         "and wait for the next clean setup to re-enter.")
                     _save_take_payout(
@@ -8019,6 +8229,25 @@ def contest_light(exchange, cfg):
             except Exception as _take_exc:
                 logger.debug("TAKE IT goal gate skipped for %s: %s",
                              pair, _take_exc)
+
+        # ── 4b. TIME EXPIRED — the expected breakout did not happen (Dec 11).
+        #    The clock may not end an ENTRY; this is the approved third EXIT.
+        #    It does not wait for the trend to break.
+        if not should_exit and not _edge_row:
+            try:
+                _goal_tx = (float(w.get("goal_pct") or 0) or _window_goal_pct(pair))
+                _tx = time_expired_exit(w, live, _goal_tx)
+                if _tx:
+                    should_exit = True
+                    reason = (
+                        f"TIME EXPIRED — NO BREAKOUT: {_tx['plan']['elapsed_min']:.0f} min "
+                        f"of a {_tx['plan']['planned_min']:.0f}-minute plan; "
+                        f"price {_tx['pct']:+.1f}% vs the +{_tx['goal']:.1f}% breakout goal.")
+                    logger.info("  TIME EXPIRED — NO BREAKOUT: %s — %.0f/%.0f min, %.1f%% vs goal %.1f%%",
+                                pair.split("/")[0], _tx["plan"]["elapsed_min"],
+                                _tx["plan"]["planned_min"], _tx["pct"], _tx["goal"])
+            except Exception as _tx_exc:
+                logger.debug("time-expired gate skipped for %s: %s", pair, _tx_exc)
 
         # ── 5. THE PLAN-SPENT TREND GATE (Nov 7, user ask): the drift report
         #    makes a spent plan VISIBLE; this lets a fire act on it — but only
@@ -8211,7 +8440,11 @@ def contest_light(exchange, cfg):
                 # carries its WHY, spoken
                 _why = ""
                 _r = reason.lower()
-                if "take it" in _r:
+                if "breakout reached" in _r:
+                    _why = "The breakout happened — bank it!"
+                elif "time expired" in _r:
+                    _why = "Time is up and the breakout did not happen!"
+                elif "take it" in _r:
                     _why = ("The goal is paid — taking it, clearing the "
                             "watch, and waiting for the next setup!")
                 elif "profit guard" in _r:
@@ -8341,6 +8574,11 @@ def contest_light(exchange, cfg):
                             "held_min": _held_min,
                             "closed_by": "getout",
                             "exit_reason": reason[:200],
+                            "push_ts": w.get("push_ts"),
+                            "push_price": w.get("push_price"),
+                            "signal_entry": w.get("signal_entry"),
+                            "entry_source": w.get("entry_source"),
+                            "real_entry": w.get("real_entry"),
                             # THE FAMILY RIDES THE CLOSE (Nov 6): the row
                             # was stamped at fire time; the ledger keeps
                             # it, so the study never joins popup text. The
@@ -8356,7 +8594,7 @@ def contest_light(exchange, cfg):
                     # ETA, checkpoint and any 3-loss micro gate tune update
                     # from the row just written, before the next scan.
                     try:
-                        import overwatch_governor as _og
+                        import overwatch_optimizer as _og
                         _og.refresh()
                     except Exception as _og_exc:
                         logger.debug("overwatch governor refresh skipped: %s",
@@ -8715,7 +8953,7 @@ def main():
 
     try:
         import contest_account as _ca
-        _ca.capture_peak()
+        _ca.capture_contest_high()
         logger.info("  %s", contest_standing_text())
         contest_paycheck_check()
     except Exception as _cs_boot_exc:
@@ -8891,11 +9129,14 @@ def main():
 
     # ── Notification ──────────────────────────────────────────────────
     def notify_big(title: str, message: str, spoken: str | None = None,
-                   pair: str | None = None):
+                   pair: str | None = None, ref_price=None, size=None,
+                   estimate_text: str = ""):
         # ── THE SCOUT PRO HOLD (Nov 25 user rule): the row is already
         # tracked at signal time; the BUY popup and its phone push wait for
         # the coin's real net PnL to reach +$1.00 (contest_light fires it).
-        if _hold_buy_popup(pair or "", title, message, spoken):
+        if _hold_buy_popup(pair or "", title, message, spoken,
+                           ref_price=ref_price, size=size,
+                           estimate_text=estimate_text):
             return
         # THE DEATH FLOOR is advisory for popups: it never silences a BUY.
         # At/below the halt line it says its piece and the signal still lands.
@@ -9935,7 +10176,7 @@ def main():
                 try:
                     _g_cap = float(_ca_g.max_entry_usd(
                         _g_bal, _ca_g.window_drawdown_pct(pair),
-                        float(_g_acct.get("start_balance") or _g_bal)))
+                        float(_g_acct.get("contest_size") or _g_bal)))
                 except Exception:
                     _g_cap = None
                 _g_rows = _ca_g._rolling_trade_rows()
@@ -9952,7 +10193,8 @@ def main():
                     _g_rows, remaining_usd=_g_remaining, days_left=_g_days,
                     cadence=_g_cadence, goal_pct=_goal_pct,
                     stop_pct=_g_stop, max_size_usd=_g_cap,
-                    max_cadence=float(MAX_FIRES_PER_DAY))
+                    max_cadence=float(MAX_FIRES_PER_DAY),
+                    entry_ctx={"pair": pair, "hour": _now_mst().hour})
                 if not _econ_plan.get("allow_new_risk"):
                     if _econ_plan.get("allow_probe"):
                         # LIVE PROBE: the edge is still negative, so this is
@@ -10257,7 +10499,7 @@ def main():
             if _acct_bal > 0:
                 _bal = _acct_bal  # the sizing base = the LIVE contest account
             _wdd = _ca.window_drawdown_pct(pair)
-            _risk_cap = _ca.max_entry_usd(_acct_bal, _wdd, float(_acct["start_balance"]))
+            _risk_cap = _ca.max_entry_usd(_acct_bal, _wdd, float(_acct["contest_size"]))
             # ── THE HAIL MARY EXCEPTION (user rule, Sep 4 — KEPT when the
             #    lock was removed, Sep 5: "Keep the 'Hail Mary'"): when the
             #    account is UNDER break-even (the contest is in danger) with
@@ -10307,7 +10549,7 @@ def main():
                         # says no. One window per rotation, shared.
                         _op_q, _op_why = _hail_mary_opp_qualifies(
                             deep=_deep, df=_df, carry=_carry,
-                            balance=float(_acct["start_balance"]),
+                            balance=float(_acct["contest_size"]),
                             floor=_ca.HAIL_MARY_OPP_FLOOR)
                         if _op_q:
                             _acct = _ca.activate_hail_mary(_acct, mode="opportunistic")
@@ -10404,6 +10646,18 @@ def main():
                 _sg_mult = 1.0
             else:
                 _sg_mult = float(_sg_gate.get("size_multiplier") or 1.0)
+            # THE OVERWATCH SIZES TOO (Dec 11): a result-proven 3-win run may go
+            # bigger (to 1.5x), a 3-loss run smaller (to 0.5x). It is an
+            # optimizer, not only a brake.
+            try:
+                import overwatch_optimizer as _ow
+                _ow_mult = float(_ow.size_multiplier())
+                if _ow_mult != 1.0:
+                    _spend = _spend * _ow_mult
+                    logger.info("  OVERWATCH SIZE: %.2fx → $%.0f (its own results)",
+                                _ow_mult, _spend)
+            except Exception:
+                pass
             if _sg_mult < 1.0:
                 _spend = _spend * _sg_mult
                 logger.info("  SURVIVABILITY GUARD: probe size %.2fx → $%.0f "
@@ -10763,11 +11017,32 @@ def main():
             # the maximum and minimum viable spend amounts"): MAX rides the
             # full sized base (pre-weaken), MIN is the 0.10x floor the brain
             # scaler already trades on - both live in the title + voice.
+            # ONE LABELLED ESTIMATE (user rule, Dec 11): live balance,
+            # rotation drawdown, 20% book depth, 3% Scout cap, 9% ceiling
+            # and the confidence market input. One number, not a promise.
+            _est = None
+            try:
+                import contest_account as _ca_est
+                from execution_tiers import liquidity_snapshot as _liq_snap
+                _snap_e = _liq_snap(exchange, pair, float(_spend or 0.0))
+                _ask_e = ((_snap_e.get("book") or {}).get("ask_tob")
+                          if _snap_e.get("ok") else None)
+                _acct_e = _ca_est.load_state()
+                _est = _ca_est.estimate_entry_usd(
+                    float(_bal or 0.0), pair, book_ask_tob=_ask_e,
+                    contest_size=float(_acct_e.get("contest_size") or 0.0),
+                    size_frac=float(getattr(cfg, "contest_size_frac", 9.0) or 9.0) / 100.0,
+                    confidence=float(signal.confidence))
+            except Exception as _est_exc:
+                logger.debug("entry estimate unavailable: %s", _est_exc)
+                _est = None
             _max_spend_say = (f"${_base_spend:,.0f}" if _base_spend > 0 else "")
             # (Nov 7) MIN is what a weakened fire ACTUALLY books — the paid
             # size the resize found, not a 10% floor that never pays.
             _min_spend_say = (f"${_weak_min_usd:,.0f}" if _base_spend > 0 else "")
-            _title_spend = (f"MAX: ${_base_spend:,.0f} — MIN: ${_weak_min_usd:,.0f}"
+            _title_spend = (f"EST: ${_est['estimate']:,.0f} — estimate, not a promise"
+                            if _est and _est.get("estimate", 0) > 0 else
+                            f"MAX: ${_base_spend:,.0f} — MIN: ${_weak_min_usd:,.0f}"
                             if _base_spend > 0 else
                             "SIZE YOUR OWN — sizing unavailable")
             # THE UNIFIED-RULE MARK (user decree, Oct 9): a weakened fire
@@ -10797,7 +11072,10 @@ def main():
                        else "Lone wolf! Moving on her own while the fleet sits still! " if _lw_pts
                        else "")
             _spoken = (f"Buy {asset}! "
-                       + (f"Recommended {(_spend):,.0f} — "
+                       + (f"Estimated {_est['estimate']:,.0f} dollars — "
+                          "estimate, not a promise — "
+                          if _est and _est.get("estimate", 0) > 0 else
+                          f"Recommended {(_spend):,.0f} — "
                           f"the range is max {_max_spend_say}"
                           f", min {_min_spend_say} dollars — " if _spend > 0 else
                           "Sizing unavailable — size your own! ")
@@ -10903,7 +11181,7 @@ def main():
                     _gb_why = ("the book is already open — GO BIG declines, "
                                "the fire lands at its normal size")
                 _gb_start = float(
-                    _ca_gb.load_state().get("start_balance") or 0.0)
+                    _ca_gb.load_state().get("contest_size") or 0.0)
                 _gb_stop, _gb_take = _ca_gb.go_big_marks(_gb_start)
                 _gb = _ca_gb.go_big_plan(
                     float(_bal or 0.0), _gb_start,
@@ -11025,7 +11303,9 @@ def main():
         if _popup_already_watched(pair):
             return
         notify_big(title, message, spoken=_spoken if is_buy else None,
-                   pair=pair)
+                   pair=pair, ref_price=signal.entry_price,
+                   size=sizing.position_size_usd,
+                   estimate_text=(_est.get("text") if _est else ""))
         if is_buy:
             # ROTATION LOCKOUT: the alert fired — this asset is now cold
             # until the next rotation boundary (no back-to-back re-entry).
@@ -11241,7 +11521,7 @@ def main():
         # moves the confidence gate one point, then keeps trading at full
         # speed. No pause, no suspension, no risk cut.
         try:
-            import overwatch_governor as _og
+            import overwatch_optimizer as _og
             min_conf = max(1, min(99, int(round(
                 float(min_conf) + _og.confidence_bias_points()))))
         except Exception:
@@ -12110,7 +12390,7 @@ def main():
                                     else:
                                         _m_wdd = _ca.window_drawdown_pct(pair)
                                         _m_risk = _ca.max_entry_usd(
-                                            _m_bal, _m_wdd, float(_m_acct["start_balance"]))
+                                            _m_bal, _m_wdd, float(_m_acct["contest_size"]))
                                         if _m_risk <= 0:
                                             # WATCH-ONLY (Nov 12): the mover signal is
                                             # never buried at the floor.  It lands at a
@@ -12902,22 +13182,36 @@ def main():
             # so the mark is rolled before the standing reads it -- a crossing
             # that happens between two cycles is never lost to a fall-back.
             import contest_account as _ca
-            _ca.capture_peak()
+            _ca.capture_contest_high()
             # THE CONTROLLER'S CYCLE (Nov 16): refresh the edge read and say
             # what it decides. Advisory while ARMED is False.
             try:
                 import contest_control as _cc_cyc
                 _cc_snap = _cc_cyc.scanner_cycle()
-                logger.info("  CONTEST CONTROL: %s | edge t %s (mu %s%%) | "
-                            "size x%s | %s",
-                            "TRADE" if _cc_snap["trade"] else "STOP",
-                            f"{_cc_snap['short_t']:+.2f}"
-                            if _cc_snap.get("short_t") is not None else "n/a",
-                            f"{_cc_snap['short_mu']:+.4f}"
-                            if _cc_snap.get("short_mu") is not None else "n/a",
-                            _cc_snap["size_mult"],
-                            ("ADVISORY" if not _cc_snap["armed"]
-                             else _cc_snap["why"]))
+                _cc_t = (f"{_cc_snap['short_t']:+.2f}"
+                         if _cc_snap.get("short_t") is not None else "n/a")
+                _cc_mu = (f"{_cc_snap['short_mu']:+.4f}"
+                          if _cc_snap.get("short_mu") is not None else "n/a")
+                if not _cc_snap["armed"]:
+                    # WORDS ON SCREEN MUST BE TRUE (Dec 11): a bare STOP that
+                    # changes nothing is a lie. Disarmed means advisory, and
+                    # the line says exactly what it does an entry.
+                    _cc_age = _cc_snap.get("stale_days")
+                    _cc_state = ("STALE — ignored, the Scout decides"
+                                 if _cc_age is not None
+                                 and _cc_age > _cc_cyc.STALE_MAX_DAYS
+                                 else ("TRADE" if _cc_snap["trade"] else "STOP"))
+                    logger.info("  CONTEST CONTROL: ADVISORY ONLY — ARMED is off, so "
+                                "nothing here changes an entry | edge t %s "
+                                "(mu %s%%) | size x%s is a forecast, not applied | "
+                                "its own verdict is %s",
+                                _cc_t, _cc_mu, _cc_snap["size_mult"], _cc_state)
+                else:
+                    logger.info("  CONTEST CONTROL: %s | edge t %s (mu %s%%) | "
+                                "size x%s | %s",
+                                "TRADE" if _cc_snap["trade"] else "STOP",
+                                _cc_t, _cc_mu, _cc_snap["size_mult"],
+                                _cc_snap["why"])
             except Exception as _cc_cyc_exc:
                 logger.debug("contest controller cycle failed: %s", _cc_cyc_exc)
             logger.info("  %s", contest_standing_text())
