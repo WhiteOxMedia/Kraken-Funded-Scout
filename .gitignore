@@ -9,114 +9,195 @@ wheels/
 # Virtual environments
 .venv
 
-# Node dependencies for the devnet E2E suite (tests/xmrj_devnet_e2e.ts).
-# package.json + package-lock.json ARE committed: the lockfile is what makes a
-# fresh clone install the same client the workspace pins (Anchor.toml
-# [toolchain] anchor_version / @anchor-lang/core), exactly as Cargo.lock will
-# do for the crates once a build has produced one.
-node_modules/
+# console watchdog runtime timestamp - rewritten on every heal
+.console_watchdog.grace
 
-# Rust / Anchor build output. target/deploy/ holds the PROGRAM KEYPAIRS
-# (target/deploy/<program>-keypair.json) — the private half of every program
-# address in Anchor.toml. They are local identity material: never committed,
-# and losing them loses the ability to upgrade at that address.
-target/
+# Sure Thing backtest harness runtime data (bt_surething.py download)
+surething_data/
+_bt_download_summary.json
+# the goal-tilt evidence the weekly diag writes for the fire seam
+surething_goal_tilt.json
+surething_goal_tilt.json.tmp*
+exit_extension.dial.json
+exit_extension.dial.json.tmp*
+auto_adjust_canary.json
+auto_adjust_canary.json.tmp*
+# the single-instance guard's pid file
+.scanner.pid
+# the volatility engine's singleton pid file (Oct 8: the engine claims
+# .volatility.pid before any boot work — a live-python double is
+# refused, a dead lock retaken; runtime state, never committed)
+.volatility.pid
+# the hindsight service's pid file (runner CLI bookkeeping; the live
+# ownership contract is the port)
+.hindsight.pid
+# the console boot-greeting's machine-wide marker (one spoken greeting
+# per 30 min — duplicate browser tabs can never chorus)
+.last_boot_greet
+# sqlite WAL sidecars of the live bridge db (the db itself is committed
+# after a checkpoint) + the backfill's safety copy
+signals.db-shm
+signals.db-wal
+signals.db.bak_botstrategy
+# the contest account's writer lockfile (written on every balance save)
+contest_account.json.lock
+contest_account.json.lock.tmp*
+stop_stack.lock
 
-# field_crypto at-rest encryption keys (NEVER commit)
-.keys/
-*.retired.*
+# ── fleet runtime state (Sep 20) ─────────────────────────────────────
+# single-instance lock files (pid journals rewritten on every boot)
+*.lock
+# atomic-write tmp suffixes (json/tmp churn from every live writer)
+*.tmp
+*.tmp.*
+# sqlite WAL sidecars of every live store (the .db itself is committed
+# after a checkpoint; the sidecars are fleet-owned)
+*-shm
+*-wal
+# scanner log rotations (the live scanner.log is committed as evidence)
+scanner.log.20*
+# the breakout gate's journal watermark (how many rows / which row it last
+# wrote — the reset tripwire's memory; runtime state, never committed)
+contest_gate_log.jsonl.watermark.json
+contest_gate_log.jsonl.watermark.json.tmp
+# the live voice wav the speech queue renders
+speech_queue/*.wav
+# cache scratch dirs from diag runs
+_test_*/
 
-# fleet telemetry: churns on every run, including inside commit gates
-fleet_history.jsonl
-
-# runtime state (RUNTIME_INVARIANTS idiom): the review-receipt ledger
-# is live coverage state — never committed (a committed ledger would
-# lie about coverage after a clone)
-scratch/
-
-# ── live state: preserved on disk, NEVER committed ────────────────────
-# The pool's SQLite database is the running site's real state (accounts,
-# tickets, drawings). A committed copy would be a stale snapshot that a
-# clone could mistake for its own ledger, so it is local-only — but it is
-# also never deleted by cleanup: the -wal/-shm sidecars belong to it.
-pool/jackpot.db
-pool/jackpot.db-wal
-pool/jackpot.db-shm
-pool/push_events.jsonl
-.signal_runtime_state.json
-.signal_runtime_state.json.tmp
-.signal_runtime_watcher.instance.txt
-
-# ── the review bundle: only the artifact and its checksum ship ────────
-# dist_site_review/xmrjackpot_review/ is make_bundle.py's EXPANDED copy of
-# pool/templates + pool/static (rebuilt wholesale every run), so committing
-# it duplicates the sources and invites drift. The zip is the artifact and
-# the .sha256 is how a reviewer verifies it. Oct 29: the checkout stopped
-# TRACKING the binary artifact — it is rebuilt by make_bundle.py in one
-# command, so a fresh clone regenerates it instead of importing a stale
-# snapshot. The files stay on disk locally; only git forgets them.
-dist_site_review/*
-
-# ── installed toolchains, not vendored sources ────────────────────────
-# monero/ (node + build tree), p2pool/ and xmrig/ are downloaded/installed
-# locally (gigabytes); the repo ships the scripts that use them, not the
-# binaries. setup_kraken.py / install.ps1 fetch what is missing.
-monero/
-p2pool/
-xmrig/
-
-# ── runtime logs and local-only workspaces ────────────────────────────
+# ── RUNTIME STATE (RUNTIME_INVARIANTS.md, Sep 21) ──
+# Owned exclusively by the running scanner/console: never committed,
+# never revertable by a git operation (the 2026-09-21 hook-dance lesson:
+# a stash/checkout of tracked state files silently reverted the live
+# contest tier and hid an open position).
+contest_account.json
+push_canary.json
+push_canary.json.tmp*
+price_alert.lock
+price_alert_state.json
+price_alert_state.json.tmp*
+# the payer-recovery watcher's runtime state (same idiom as price_alert)
+payer_alert.lock
+payer_alert_state.json
+payer_alert_state.json.tmp*
+payer_alert_metrics.csv
+# the stale-release tripwire runtime state (the ops-watcher idiom, Oct 8)
+stale_release_alert_state.json
+stale_release_alert_state.json.tmp*
+console_state.json
+contest_watch.json
+discipline_state.json
+scanner_state.json
+rotation_lockout.json
+rotation_thresholds.json
+sure_thing_autoweights.json
+climb_levels.json
+take_payouts.json
+popup_suppressions.jsonl
+popups.jsonl
+contest_trades.jsonl
+signal_snapshots.jsonl
+snapshot_outcomes.jsonl
+tide_bar_flip_events.jsonl
+tide_bar_reckoning_window.jsonl
+# the opp verdict's scheduled report (the prepended keep/kill sections)
+opp_hindsight_report.txt
+# the tide-retune valve's persisted day ledger (a restart must not
+# refill the daily cap) + its lock anchor (PERSISTS — only the
+# kernel's byte-range on it is the lock; the file itself is just the
+# handle's anchor and stays beside the ledger)
+tide_retune_state.json
+tide_retune_state.json.tmp*
+tide_retune_state.json.lock
+# the opp class's first-fire reminder marker (one-shot, the reminders/
+# idiom — a repo operation must never re-fire the toast)
+_opp_first_fire_reminder.done
+voice_log.jsonl
+*.db
+scanner.log
+scanner.lock
+scanner_stderr.log
+scanner_stdout.log
 logs/
-pool_server.log
-pool_server.err.log
-logs_server_restart.txt
+speech_queue/
+hype_now.txt
+why_rejected.txt
+kii_woulda.txt
+liq_cal.txt
+one_asset.txt
+zec_trace.txt
+
+# battery health reports: machine-written run history (never committed)
+battery_history/
+
+# scratch policy (Sep 24): volatile artifacts live in scratch/*
+!scratch/bot_mutation_audit.py
+!scratch/bot_mutation_journal.json
+!scratch/bot_mutation_report.txt
+!scratch/journal_reverified_20260930.json
+!scratch/journal_reverified_20260930_run2.json
+!scratch/apptest_phase.py
+!scratch/sweep_batches.py
+!scratch/sbx_integrity.py
+!scratch/launch_committed_sweep.py, swept
+# by kraken_stalewatch; the repo root stops being a scratch destination
+
+# policy summaries (stale purges, hygiene) are runtime state, like battery_history
+reports/
+
+# task 8: rotation evidence bundles stay on disk (15MB+ db images,
+# retention 90d) — the manifest pins their checksums
+artifacts/evidence/rotations/
+
+# ── the private ntfy push topic (Oct 7, Phase 0 rotation hygiene) ──
+# All three were TRACKED until today, and the monero bundle builder
+# ships `git archive kraken_scout HEAD` — so the public zip served at
+# pool /downloads/KrakenScoutBundle.zip carried the topic in 3 entries
+# (anyone with the URL could subscribe and read every BUY / GET OUT).
+# Untracked + denied means the archive door (the commit itself) can
+# never carry them again. The live files STAY on disk: the scanner
+# re-reads push_topic.txt on every send, no restart needed.
+push_topic.txt
+_ntfydiag.txt
 .workshop/
 
-# dated working plans: historical notes, kept locally, not part of the
-# product a clone builds
-plans/
+# the KNIFE_BLOCK dial: runtime state the running scanner re-reads every
+# cycle. It must never be committed -- a stale "0" in the repo would
+# silently disarm the downtrend gate on the next boot (Nov 10).
+KNIFE_BLOCK.dial
 
-# local audit workspace (scratch reports, one marker file)
-auditors/
+# monitor look record (runtime state, not source)
+monitor_strategy_looks.json
 
-# ── probe / scratch output: one-off artefacts of a live investigation ──
-# Every pattern here existed in the working tree at the launch cleanup and
-# was deleted (curl dumps, probe scripts, pre-change database copies,
-# stitched HTML). The rules are anchored to the repo root so a real source
-# file one directory down cannot be swallowed by accident, and they are the
-# reason the next investigation cannot re-enter the tree by habit.
-/_*
-/*_report*.txt
-/*_scan*.txt
-/*.log
-/fix_*.py
-/session.yml
-/*_backup_*.db*
-/*.bak
-
-# the same debris when it lands next to the statics it probes
-pool/static/_*
-tools/_*
-pool/static/*.new
-pool/static/*.new.*
-pool/static/*.checker.txt
-pool/static/*.missing.txt
-pool/static/*.report.txt
-pool/static/session.yml
-pool/jackpot.db.pre-*.bak
-pool/_backup_*.db*
-
-# smoke-probe output the readiness checklist reads back (run artifact, never shipped)
-smoke_probe*
-**/smoke_probe*
-
-# relay deployment scratch: admin keypair, downloaded tools, session logs.
-# The private key must never be committed.
-.relay/
-
-# fleet timing artifacts (run telemetry, churns every run — never shipped.
-# .archive.jsonl is the rotated ledger run_fleet.py writes past 200 runs)
-fleet_timings.json
-fleet_timings.jsonl
-fleet_timings.archive.jsonl
-fleet_timings.json.tmp
+# ── Dec 11: nothing secret, nothing big ──────────────────────────────
+# keys, topics and live state never go in the repo
+.env
+.env.*
+*.key
+*.pem
+secrets*.json
+push_topic.txt
+push_sent.json
+push_results.jsonl
+wick_paper.jsonl
+wick_paper_push.jsonl
+wick_paper_state.json
+watchdog_state.json
+watchdog_push.jsonl
+contest_account.json
+contest_selection.json
+contest_trades.jsonl
+contest_watch.json
+# databases are far too big for a repo
+*.db
+*.sqlite
+*.sqlite3
+# logs, heartbeats and the 576 MB Kraken zip
+*.log
+*.zip
+*.hb
+logs/*.hb
+# wallets and seeds are never committed
+wallet*
+seed*
+*xmr_wallet*

@@ -1,0 +1,60 @@
+"""scout_push.py — the whole instruction in one phone push (Dec 11).
+
+The real contest is traded by hand in the Kraken app. The Scout cannot place
+that order, so the PUSH is the product. One entry push must carry everything a
+person needs on a lock screen: the coin, the exact dollars, the entry, the
+target, the stop, and the time to get out.
+
+Three short lines. No jargon. No percentages alone.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+MST = ZoneInfo("America/Denver")
+
+
+def px(x: float) -> str:
+    """A price a person can read: 6 places under $1, 2 places above."""
+    if x is None:
+        return "—"
+    if abs(x) < 1:
+        return f"{x:.6f}".rstrip("0").rstrip(".")
+    return f"{x:,.2f}"
+
+
+def coin(pair: str) -> str:
+    return str(pair).replace("/", "").replace("USD", "").replace("USDT", "")
+
+
+def entry_text(pair: str, usd: float, entry: float, target: float,
+               stop: float, clock_min: int = 120, at: datetime | None = None,
+               paper: bool = False) -> str:
+    """The entry instruction. `usd` is the whole size, not a fraction."""
+    at = at or datetime.now(MST)
+    out_by = at + timedelta(minutes=int(clock_min))
+    tag = " PAPER" if paper else ""
+    return (f"BUY {coin(pair)} ${usd:,.0f}{tag}\n"
+            f"in {px(entry)} · out {px(target)} · stop {px(stop)}\n"
+            f"get out by {out_by:%H:%M} ({int(clock_min)} min)")
+
+
+def exit_text(pair: str, cause: str, exit_px: float, net: float,
+              balance: float, paper: bool = False) -> str:
+    """The exit instruction, naming the cause: target, stop or time."""
+    word = {"target": "target hit", "stop": "stop hit",
+            "clock": "time up", "time": "time up"}.get(str(cause).lower(), cause)
+    tag = " PAPER" if paper else ""
+    money = ("+" if net >= 0 else "-") + f"${abs(net):,.2f}"
+    return (f"SELL {coin(pair)} — {word}{tag}\n"
+            f"out {px(exit_px)} · {money} · book ${balance:,.2f}")
+
+
+def trade_id(pair: str, entry_ts: float) -> str:
+    """The identity of ONE trade: the coin and the minute it was entered.
+
+    Two trades on the same coin are two ids. A push key built from this can
+    never mute a second trade the way `pair|kind` did.
+    """
+    return f"{coin(pair)}-{int(entry_ts)}"
