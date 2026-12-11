@@ -10,6 +10,14 @@ midpoint within two minutes, 1.5% target, 0.3% stop ($3 at $1,000),
 
 State: wick_paper_state.json   Events: wick_paper.jsonl
 Usage: python wick_paper.py --loop
+
+THE HONEST NOTE (Dec 11). The wick rule does not pay its spread. On the
+September tape with each coin's real round-trip spread it lost $0.93 a trade
+on the 9 cheapest coins, and 0 of 12 contests passed. With Anthony's
+two-hour cooldown it made +$0.18 a trade over the full month and -$0.22 on
+the held-back half: noise around zero, not an edge. The paper book runs the
+rule anyway, because a live record is the only number that is not fitted to
+a tape. Do not read a good week as proof.
 """
 import argparse
 import json
@@ -32,9 +40,7 @@ EVENTS = Path("wick_paper.jsonl")
 def _gated_pairs():
     try:
         import spread_book as sb
-        ok, _bad = sb.gate(0.3)   # the 0.3% stop, one third = 0.1%
-        if ok:
-            return [p for p, _s in ok]
+        return list(sb.pairs()) or ["SOLUSD", "NEARUSD"]
     except Exception:
         pass
     return ["SOLUSD", "NEARUSD", "UNIUSD", "AVAXUSD", "XRPUSD"]
@@ -139,6 +145,8 @@ def tick(s, con):
                     break
         if s["open"]:
             continue
+        if now < float(s.get("cooldown_until") or 0):
+            continue          # Anthony: no new entry for 120 minutes after a buy
         # a setup: the newest closed thrust bar, then a pullback to its mid
         for idx in range(len(rows) - 1):
             ts, op, hi, lo, cl = rows[idx]
@@ -150,6 +158,7 @@ def tick(s, con):
             for j in (idx + 1, idx + 2):
                 if j < len(rows) and rows[j][3] <= mid:
                     s["seen"].append(ts)
+                    s["cooldown_until"] = rows[j][0] + CLOCK * 60
                     tid = sp.trade_id(p, rows[j][0])
                     s["open"] = {"pair": p, "entry": mid, "ts": rows[j][0],
                                  "id": tid,
