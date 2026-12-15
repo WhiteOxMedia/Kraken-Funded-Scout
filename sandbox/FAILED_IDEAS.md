@@ -26,6 +26,11 @@ Scout was cleared. Old scripts and results stay as record only.
   one-trade rules, the old coin list, the old flags, survival guard, streak
   protection, breakout gate, depth gate, evidence gate, and every old bar and
   threshold. All are CLOSED - OLD RULES, DO NOT RESTART.
+- **Learning cherry picker v2 (blame separated, 2026-12-15)**: pick/exit labels separated; none beat same-exit all-coin baseline in tier 1 and held 10k/25k/100k. See the v2 cherry-picker section below.
+- **Learning cherry picker and breakout-hold versions (2026-12-15)**: causal daily-learning picker and breakout entries tested under Scout normal exits and bot small-balance exits on the 224 unseen back-tape days. None beat the same-exit all-coin baseline in tier 1 and held 10k/25k/100k. See the cherry-picker section below.
+- **Hot-coin filter versions (2026-12-15)**: 23 move/top-k/spike/win-record
+  filters tested on the 224 unseen back-tape days. None beat the all-coin
+  baseline in tier 1 and the other tiers. See the hot-coin section below.
 
 ## Every round and gate, one line each
 
@@ -110,3 +115,64 @@ trade WR > 75% at 1k.
 Hit-rate conclusion: the pattern detector did not predict direction reliably.
 Every pattern type sat near 50% and most flipped between learned and tune
 (hammer 54.5%->42.4%, at_support 53.6%->45.1%, bullish engulfing 51.7%->45.4%, morning_star 51.1%->42.5%), while several bearish types pointed the wrong way in learned (double_top hit 46.5%, avg -0.267%; evening_star 46.2%, avg -0.188%; head_and_shoulders 48.6%, avg -0.169%). Coin-history features were the same: hour_bias_pos 51.4%->46.8%, hour_up_low 53.4%->46.2%, own_move_4h_up 50.9%->44.4%, capacity_pass 48.5%->48.3%, spread_low 49.1%->48.1%, combo_long 50.9%->49.2%; average moves after were only 0.03-0.18%, often below round-trip cost. Full tables are in `sandbox/pattern_hit_rows.csv`, `sandbox/history_hit_rows.csv`, `sandbox/pattern_hit_table.json`, `sandbox/history_hit_table.json`, and `sandbox/PATTERN_HISTORY_REPORT.md`. Do not retest these pattern or coin-history families/vetoes.
+
+## Hot-coin filters (tested 2026-12-15)
+
+Anthony asked whether the Scout should take only "hot coins" instead of every
+coin's push. 24 versions (1 all-coin baseline + 23 filters) were scored by
+`sandbox/race_hot_coin.py` on the strict unseen back tape (2026-01-01..2026-08-12,
+224 start days, all four tiers; front days 92-122 were not read). Every version
+kept the same active exits, stops, costs and tiers; only the coin pushes were
+filtered. Every hot-coin rule uses data known at the push bar only: closes up
+to bar t-1 for move/spike/top-k, and trades closed at or before t-1 for the
+win-record versions. **Nothing was kept.** The current all-coin flow stays
+active and no live setting was changed.
+
+Baseline tier 1: 748 wins / 2,960 paths (25.27% path win rate), median 11.15
+days to +12%, 124,087 trades, 70.74% trade win rate. No version had more than
+748 tier-1 wins. Best tier-1 win counts: move_15_pos 652, move_120_pos 637,
+winrec_last10_50 632, move_60_pos 627, top3_move_60 625, move_5_pos 624,
+winrec_last5_50 605. move_15_pos had a higher tier-1 path win rate (32.88%)
+and faster median (3.77 days), but fewer total wins and it lost on 10k
+(444 vs 597 wins) and 25k (124 vs 223). Spike versions almost always failed
+(0-41 tier-1 wins). Win-record versions kept 4,718-7,307 of 8,220 tier-1
+entries and scored 392-632 wins. Baseline other tiers: 10k 597 wins, 25k 223,
+100k 0; no version beat tier 1 first and then the other tiers. Full table:
+`sandbox/HOT_COIN_RESULTS.md` and `sandbox/hot_coin_score.json`.
+
+## Learning cherry picker (tested 2026-12-15)
+
+Anthony asked for a self-learning cherry picker that picks coins at the push bar, improves daily from its own closed trades only, aims at breakouts, and is tested under the Scout normal exits and the bot small-balance exits. Versions were scored by `sandbox/race_cherry_picker.py` on the strict unseen back tape (2026-01-01..2026-08-12, 224 start days, all four tiers; front days 92-122 not read). **Nothing was kept.** The current all-coin flow stays active and no live setting was changed.
+
+| version | exit set | tier-1 wins / paths | path WR | median days | 10k wins | 25k wins | 100k wins | vs same-exit baseline |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| **baseline_higher_high_hold (baseline)** | higher_high_hold | 268 / 1370 | 0.1956 | 25.70 | 66 | 42 | 0 | — |
+| **baseline_normal (baseline)** | normal | 748 / 2960 | 0.2527 | 11.15 | 597 | 223 | 0 | — |
+| **baseline_small (baseline)** | small | 1141 / 8814 | 0.1295 | 4.63 | 529 | 334 | 1 | — |
+| breakout_hold_higher_high_hold | higher_high_hold | 0 / 1 | 0.0000 | n/a | 0 | 0 | 0 | no tier-1 win beat; collapse at 10k/25k |
+| cherry_learn_move_normal | normal | 213 / 628 | 0.3392 | 36.63 | 36 | 0 | 0 | no tier-1 win beat; collapse at 10k/25k |
+| cherry_breakout_30_normal | normal | 207 / 470 | 0.4404 | 64.70 | 36 | 0 | 0 | no tier-1 win beat; collapse at 10k/25k |
+| cherry_breakout_60_normal | normal | 0 / 114 | 0.0000 | n/a | 0 | 0 | 0 | no tier-1 win beat; collapse at 10k/25k |
+| cherry_learn_move_small | small | 275 / 3865 | 0.0712 | 26.04 | 169 | 44 | 0 | no tier-1 win beat; collapse at 10k/25k/100k |
+| cherry_breakout_60_small | small | 47 / 510 | 0.0922 | 65.36 | 8 | 0 | 0 | no tier-1 win beat; collapse at 10k/25k/100k |
+| cherry_breakout_30_small | small | 4 / 1165 | 0.0034 | 29.78 | 0 | 0 | 0 | no tier-1 win beat; collapse at 10k/25k/100k |
+
+The daily learner was causal: at each UTC day start it read only its own picked trades whose exit bar was strictly before that day start, raised per-coin and global feature thresholds on losing records, cooldown-dropped coins/rule, and eased thresholds on winning breakout picks. Full table: `sandbox/CHERRY_PICKER_RESULTS.md` and `sandbox/cherry_picker_score.json`.
+
+## Learning cherry picker v2 (blame separated, tested 2026-12-15)
+
+Anthony separated pick blame from exit blame and asked for dual-side learning plus gap checks. Every picked entry got an exit-free pick label (+1%/+2%/+4% before -3% in 120 min) and an exit capture label (net kept / best 120-min gain). Version results are on the strict unseen back tape (2026-01-01..2026-08-12, 224 start days, all four tiers). **Nothing was kept.** Current flow stays active; live settings were not changed.
+
+| version | exit set | tier-1 wins/paths | path WR | median days | RR/RW/WR/WW (+1%) | vs baseline |
+|---|---|---:|---:|---:|---|---|
+| **baseline_normal_v2 (baseline)** | normal | 748/2959 | 0.2528 | 11.15 | 120/3833/1109/1509 | — |
+| **baseline_small_v2 (baseline)** | small | 1141/8810 | 0.1295 | 4.63 | 1077/2876/432/2186 | — |
+| blame_learn_move_normal | normal | 341/857 | 0.3979 | 42.37 | 188/774/89/463 | no tier-1 win beat |
+| blame_learn_move_small | small | 550/5802 | 0.0948 | 5.82 | 214/844/115/511 | no tier-1 win beat |
+| blame_breakout_30_normal | normal | 121/294 | 0.4116 | 62.15 | 80/285/47/219 | no tier-1 win beat |
+| blame_breakout_60_normal | normal | 0/538 | 0.0000 | n/a | 23/93/19/87 | no tier-1 win beat |
+| blame_breakout_30_small | small | 126/1888 | 0.0667 | 58.42 | 76/246/44/190 | no tier-1 win beat |
+| blame_breakout_60_small | small | 0/421 | 0.0000 | n/a | 24/84/10/89 | no tier-1 win beat |
+
+Merge check: duplicate rows = 0; missing versions = none. Full table and gap checks: `sandbox/CHERRY_PICKER_V2_RESULTS.md` and `sandbox/cherry_picker_v2_score.json`.
+

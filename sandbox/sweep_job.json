@@ -24,7 +24,10 @@
   "merge": {
     "race_grid": "race_grid_results.jsonl",
     "race_push": "race_push_results.jsonl",
-    "race_contest": "group_contest_results.jsonl"
+    "race_contest": "group_contest_results.jsonl",
+    "race_hot_coin": "hot_coin_results.jsonl",
+    "race_cherry_picker": "cherry_picker_results.jsonl",
+    "race_cherry_picker_v2": "cherry_picker_v2_results.jsonl"
   },
   "coordinator": {
     "groups": {
@@ -6411,6 +6414,962 @@
       "seed": 0,
       "offset": 1162,
       "rows": 7
+    },
+    {
+      "shard": 228,
+      "runner": "race_hot_coin",
+      "version": "baseline_all",
+      "tier": "all",
+      "group": "baseline_all",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "all"
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_228.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_228__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_228.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_228__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 229,
+      "runner": "race_hot_coin",
+      "version": "move_5_pos",
+      "tier": "all",
+      "group": "move_5_pos",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "move",
+        "minutes": 5,
+        "min_move": 0.0,
+        "strict": true
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_229.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_229__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_229.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_229__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 230,
+      "runner": "race_hot_coin",
+      "version": "move_15_pos",
+      "tier": "all",
+      "group": "move_15_pos",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "move",
+        "minutes": 15,
+        "min_move": 0.0,
+        "strict": true
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_230.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_230__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_230.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_230__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 231,
+      "runner": "race_hot_coin",
+      "version": "move_30_pos",
+      "tier": "all",
+      "group": "move_30_pos",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "move",
+        "minutes": 30,
+        "min_move": 0.0,
+        "strict": true
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_231.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_231__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_231.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_231__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 232,
+      "runner": "race_hot_coin",
+      "version": "move_60_pos",
+      "tier": "all",
+      "group": "move_60_pos",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "move",
+        "minutes": 60,
+        "min_move": 0.0,
+        "strict": true
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_232.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_232__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_232.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_232__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 233,
+      "runner": "race_hot_coin",
+      "version": "move_120_pos",
+      "tier": "all",
+      "group": "move_120_pos",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "move",
+        "minutes": 120,
+        "min_move": 0.0,
+        "strict": true
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_233.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_233__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_233.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_233__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 234,
+      "runner": "race_hot_coin",
+      "version": "move_240_pos",
+      "tier": "all",
+      "group": "move_240_pos",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "move",
+        "minutes": 240,
+        "min_move": 0.0,
+        "strict": true
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_234.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_234__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_234.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_234__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 235,
+      "runner": "race_hot_coin",
+      "version": "top3_move_30",
+      "tier": "all",
+      "group": "top3_move_30",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "topk",
+        "minutes": 30,
+        "top_k": 3
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_235.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_235__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_235.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_235__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 236,
+      "runner": "race_hot_coin",
+      "version": "top5_move_30",
+      "tier": "all",
+      "group": "top5_move_30",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "topk",
+        "minutes": 30,
+        "top_k": 5
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_236.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_236__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_236.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_236__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 237,
+      "runner": "race_hot_coin",
+      "version": "top3_move_60",
+      "tier": "all",
+      "group": "top3_move_60",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "topk",
+        "minutes": 60,
+        "top_k": 3
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_237.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_237__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_237.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_237__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 238,
+      "runner": "race_hot_coin",
+      "version": "spike_1m_1pct",
+      "tier": "all",
+      "group": "spike_1m_1pct",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "spike",
+        "minutes": 1,
+        "min_move": 0.01
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_238.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_238__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_238.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_238__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 239,
+      "runner": "race_hot_coin",
+      "version": "spike_3m_1pct",
+      "tier": "all",
+      "group": "spike_3m_1pct",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "spike",
+        "minutes": 3,
+        "min_move": 0.01
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_239.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_239__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_239.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_239__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 240,
+      "runner": "race_hot_coin",
+      "version": "spike_5m_1pct",
+      "tier": "all",
+      "group": "spike_5m_1pct",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "spike",
+        "minutes": 5,
+        "min_move": 0.01
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_240.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_240__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_240.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_240__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 241,
+      "runner": "race_hot_coin",
+      "version": "spike_5m_2pct",
+      "tier": "all",
+      "group": "spike_5m_2pct",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "spike",
+        "minutes": 5,
+        "min_move": 0.02
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_241.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_241__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_241.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_241__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 242,
+      "runner": "race_hot_coin",
+      "version": "spike_10m_2pct",
+      "tier": "all",
+      "group": "spike_10m_2pct",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "spike",
+        "minutes": 10,
+        "min_move": 0.02
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_242.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_242__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_242.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_242__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 243,
+      "runner": "race_hot_coin",
+      "version": "spike_15m_3pct",
+      "tier": "all",
+      "group": "spike_15m_3pct",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "spike",
+        "minutes": 15,
+        "min_move": 0.03
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_243.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_243__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_243.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_243__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 244,
+      "runner": "race_hot_coin",
+      "version": "winrec_last3_50",
+      "tier": "all",
+      "group": "winrec_last3_50",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "winrec",
+        "closed_n": 3,
+        "min_closed": 3,
+        "min_win_rate": 0.5
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_244.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_244__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_244.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_244__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 245,
+      "runner": "race_hot_coin",
+      "version": "winrec_last5_50",
+      "tier": "all",
+      "group": "winrec_last5_50",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "winrec",
+        "closed_n": 5,
+        "min_closed": 3,
+        "min_win_rate": 0.5
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_245.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_245__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_245.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_245__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 246,
+      "runner": "race_hot_coin",
+      "version": "winrec_last10_50",
+      "tier": "all",
+      "group": "winrec_last10_50",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "winrec",
+        "closed_n": 10,
+        "min_closed": 3,
+        "min_win_rate": 0.5
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_246.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_246__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_246.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_246__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 247,
+      "runner": "race_hot_coin",
+      "version": "winrec_last20_50",
+      "tier": "all",
+      "group": "winrec_last20_50",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "winrec",
+        "closed_n": 20,
+        "min_closed": 3,
+        "min_win_rate": 0.5
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_247.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_247__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_247.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_247__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 248,
+      "runner": "race_hot_coin",
+      "version": "winrec_last10_60",
+      "tier": "all",
+      "group": "winrec_last10_60",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "winrec",
+        "closed_n": 10,
+        "min_closed": 5,
+        "min_win_rate": 0.6
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_248.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_248__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_248.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_248__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 249,
+      "runner": "race_hot_coin",
+      "version": "winrec_7d_50",
+      "tier": "all",
+      "group": "winrec_7d_50",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "winrec",
+        "days": 7,
+        "min_closed": 3,
+        "min_win_rate": 0.5
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_249.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_249__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_249.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_249__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 250,
+      "runner": "race_hot_coin",
+      "version": "winrec_14d_50",
+      "tier": "all",
+      "group": "winrec_14d_50",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "winrec",
+        "days": 14,
+        "min_closed": 3,
+        "min_win_rate": 0.5
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_250.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_250__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_250.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_250__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 251,
+      "runner": "race_hot_coin",
+      "version": "winrec_30d_50",
+      "tier": "all",
+      "group": "winrec_30d_50",
+      "window": "back_unseen",
+      "filter": {
+        "mode": "winrec",
+        "days": 30,
+        "min_closed": 3,
+        "min_win_rate": 0.5
+      },
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_251.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_251__race_hot_coin.json",
+      "cmd": [
+        "python",
+        "race_hot_coin.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_251.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_251__race_hot_coin.json"
+      ]
+    },
+    {
+      "shard": 252,
+      "runner": "race_cherry_picker",
+      "version": "baseline_normal",
+      "tier": "all",
+      "group": "baseline_normal",
+      "window": "back_unseen",
+      "strategy": "baseline_all",
+      "exit_set": "normal",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_252.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_252__race_cherry_picker.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_252.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_252__race_cherry_picker.json"
+      ]
+    },
+    {
+      "shard": 253,
+      "runner": "race_cherry_picker",
+      "version": "cherry_learn_move_normal",
+      "tier": "all",
+      "group": "cherry_learn_move_normal",
+      "window": "back_unseen",
+      "strategy": "cherry_learn_move",
+      "exit_set": "normal",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_253.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_253__race_cherry_picker.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_253.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_253__race_cherry_picker.json"
+      ]
+    },
+    {
+      "shard": 254,
+      "runner": "race_cherry_picker",
+      "version": "cherry_learn_move_small",
+      "tier": "all",
+      "group": "cherry_learn_move_small",
+      "window": "back_unseen",
+      "strategy": "cherry_learn_move",
+      "exit_set": "small",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_254.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_254__race_cherry_picker.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_254.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_254__race_cherry_picker.json"
+      ]
+    },
+    {
+      "shard": 255,
+      "runner": "race_cherry_picker",
+      "version": "cherry_breakout_30_normal",
+      "tier": "all",
+      "group": "cherry_breakout_30_normal",
+      "window": "back_unseen",
+      "strategy": "cherry_breakout_30",
+      "exit_set": "normal",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_255.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_255__race_cherry_picker.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_255.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_255__race_cherry_picker.json"
+      ]
+    },
+    {
+      "shard": 256,
+      "runner": "race_cherry_picker",
+      "version": "cherry_breakout_30_small",
+      "tier": "all",
+      "group": "cherry_breakout_30_small",
+      "window": "back_unseen",
+      "strategy": "cherry_breakout_30",
+      "exit_set": "small",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_256.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_256__race_cherry_picker.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_256.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_256__race_cherry_picker.json"
+      ]
+    },
+    {
+      "shard": 257,
+      "runner": "race_cherry_picker",
+      "version": "cherry_breakout_60_normal",
+      "tier": "all",
+      "group": "cherry_breakout_60_normal",
+      "window": "back_unseen",
+      "strategy": "cherry_breakout_60",
+      "exit_set": "normal",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_257.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_257__race_cherry_picker.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_257.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_257__race_cherry_picker.json"
+      ]
+    },
+    {
+      "shard": 258,
+      "runner": "race_cherry_picker",
+      "version": "cherry_breakout_60_small",
+      "tier": "all",
+      "group": "cherry_breakout_60_small",
+      "window": "back_unseen",
+      "strategy": "cherry_breakout_60",
+      "exit_set": "small",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_258.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_258__race_cherry_picker.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_258.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_258__race_cherry_picker.json"
+      ]
+    },
+    {
+      "shard": 259,
+      "runner": "race_cherry_picker",
+      "version": "baseline_small",
+      "tier": "all",
+      "group": "baseline_small",
+      "window": "back_unseen",
+      "strategy": "baseline_all",
+      "exit_set": "small",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_259.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_259__race_cherry_picker.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_259.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_259__race_cherry_picker.json"
+      ]
+    },
+    {
+      "shard": 260,
+      "runner": "race_cherry_picker",
+      "version": "baseline_higher_high_hold",
+      "tier": "all",
+      "group": "baseline_higher_high_hold",
+      "window": "back_unseen",
+      "strategy": "baseline_all",
+      "exit_set": "higher_high_hold",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_260.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_260__race_cherry_picker.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_260.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_260__race_cherry_picker.json"
+      ]
+    },
+    {
+      "shard": 261,
+      "runner": "race_cherry_picker",
+      "version": "breakout_hold_higher_high_hold",
+      "tier": "all",
+      "group": "breakout_hold_higher_high_hold",
+      "window": "back_unseen",
+      "strategy": "breakout_hold",
+      "exit_set": "higher_high_hold",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_261.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_261__race_cherry_picker.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_261.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_261__race_cherry_picker.json"
+      ]
+    },
+    {
+      "shard": 262,
+      "runner": "race_cherry_picker_v2",
+      "version": "baseline_normal_v2",
+      "tier": "all",
+      "group": "baseline_normal_v2",
+      "window": "back_unseen",
+      "strategy": "baseline_all",
+      "exit_set": "normal",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_262.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_262__race_cherry_picker_v2.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker_v2.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_262.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_262__race_cherry_picker_v2.json"
+      ]
+    },
+    {
+      "shard": 263,
+      "runner": "race_cherry_picker_v2",
+      "version": "baseline_small_v2",
+      "tier": "all",
+      "group": "baseline_small_v2",
+      "window": "back_unseen",
+      "strategy": "baseline_all",
+      "exit_set": "small",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_263.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_263__race_cherry_picker_v2.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker_v2.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_263.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_263__race_cherry_picker_v2.json"
+      ]
+    },
+    {
+      "shard": 264,
+      "runner": "race_cherry_picker_v2",
+      "version": "blame_learn_move_normal",
+      "tier": "all",
+      "group": "blame_learn_move_normal",
+      "window": "back_unseen",
+      "strategy": "blame_learn_move",
+      "exit_set": "normal",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_264.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_264__race_cherry_picker_v2.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker_v2.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_264.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_264__race_cherry_picker_v2.json"
+      ]
+    },
+    {
+      "shard": 265,
+      "runner": "race_cherry_picker_v2",
+      "version": "blame_learn_move_small",
+      "tier": "all",
+      "group": "blame_learn_move_small",
+      "window": "back_unseen",
+      "strategy": "blame_learn_move",
+      "exit_set": "small",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_265.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_265__race_cherry_picker_v2.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker_v2.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_265.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_265__race_cherry_picker_v2.json"
+      ]
+    },
+    {
+      "shard": 266,
+      "runner": "race_cherry_picker_v2",
+      "version": "blame_breakout_30_normal",
+      "tier": "all",
+      "group": "blame_breakout_30_normal",
+      "window": "back_unseen",
+      "strategy": "blame_breakout_30",
+      "exit_set": "normal",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_266.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_266__race_cherry_picker_v2.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker_v2.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_266.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_266__race_cherry_picker_v2.json"
+      ]
+    },
+    {
+      "shard": 267,
+      "runner": "race_cherry_picker_v2",
+      "version": "blame_breakout_30_small",
+      "tier": "all",
+      "group": "blame_breakout_30_small",
+      "window": "back_unseen",
+      "strategy": "blame_breakout_30",
+      "exit_set": "small",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_267.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_267__race_cherry_picker_v2.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker_v2.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_267.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_267__race_cherry_picker_v2.json"
+      ]
+    },
+    {
+      "shard": 268,
+      "runner": "race_cherry_picker_v2",
+      "version": "blame_breakout_60_normal",
+      "tier": "all",
+      "group": "blame_breakout_60_normal",
+      "window": "back_unseen",
+      "strategy": "blame_breakout_60",
+      "exit_set": "normal",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_268.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_268__race_cherry_picker_v2.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker_v2.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_268.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_268__race_cherry_picker_v2.json"
+      ]
+    },
+    {
+      "shard": 269,
+      "runner": "race_cherry_picker_v2",
+      "version": "blame_breakout_60_small",
+      "tier": "all",
+      "group": "blame_breakout_60_small",
+      "window": "back_unseen",
+      "strategy": "blame_breakout_60",
+      "exit_set": "small",
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_269.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_269__race_cherry_picker_v2.json",
+      "cmd": [
+        "python",
+        "race_cherry_picker_v2.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_269.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_269__race_cherry_picker_v2.json"
+      ]
     }
-  ]
+  ],
+  "hot_coin_test": {
+    "added_at": "2026-12-15T20:37:14.096586+00:00",
+    "versions": 24,
+    "unseen_window": "back tape 2026-01-01..2026-08-12, 224 start days",
+    "read_days_92_122": false,
+    "rule": "same exits, stops, costs and tiers; only coin pushes filtered"
+  },
+  "cherry_picker_test": {
+    "added_at": "2026-12-15T21:03:31.781238+00:00",
+    "versions": 10,
+    "unseen_window": "back tape 2026-01-01..2026-08-12, 224 start days",
+    "read_days_92_122": false,
+    "learning": "daily online thresholds from own closed trades only",
+    "exit_sets": [
+      "normal",
+      "small",
+      "higher_high_hold"
+    ]
+  },
+  "cherry_picker_v2_test": {
+    "added_at": "2026-12-15T21:28:07.573165+00:00",
+    "versions": 8,
+    "unseen_window": "back tape 2026-01-01..2026-08-12, 224 start days",
+    "read_days_92_122": false,
+    "labels": "pick = raw move (+1%/+2%/+4% before -3%, 120m); exit = capture ratio of net kept to best gain",
+    "learning": "causal daily; RR rewards, pick-wrong corrects, RW tunes exits only",
+    "exit_sets": [
+      "normal",
+      "small"
+    ],
+    "audit": "$100 real size with bot $100 min ticket and Kraken min order amounts"
+  }
 }

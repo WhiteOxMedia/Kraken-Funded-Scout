@@ -21,6 +21,9 @@ RUNNERS = {
     "race_push": "race_push.py",
     "race_split_tune": "race_split_tune.py",
     "race_contest": "race_unseen_offsets.py",
+    "race_hot_coin": "race_hot_coin.py",
+    "race_cherry_picker": "race_cherry_picker.py",
+    "race_cherry_picker_v2": "race_cherry_picker_v2.py",
 }
 
 
@@ -266,17 +269,42 @@ def merge_output(job, base, runner, out):
     if not got:
         raise RuntimeError(f"merge lock timeout: {lock}")
     try:
-        if runner == "race_contest":
-            doc = json.loads(out.read_text(encoding="utf-8"))
-            data = json.dumps(doc, separators=(",", ":")) + "\n"
+        if runner in ("race_cherry_picker", "race_cherry_picker_v2"):
+            # JSON-line results keyed by version: replace an old row on rerun
+            # so merged results never contain doubled rows or miss the latest.
+            new_doc = json.loads(out.read_text(encoding="utf-8"))
+            ver = new_doc.get("version")
+            fmt = new_doc.get("format")
+            kept = []
+            if target.exists():
+                for line in target.read_text(encoding="utf-8").splitlines():
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        old = json.loads(line)
+                    except Exception:
+                        kept.append(line)
+                        continue
+                    if old.get("format") == fmt and old.get("version") == ver:
+                        continue
+                    kept.append(line)
+            kept.append(json.dumps(new_doc, separators=(",", ":")))
+            tmp_target = target.with_name(target.name + ".tmp")
+            tmp_target.write_text("\n".join(kept) + "\n", encoding="utf-8")
+            os.replace(tmp_target, target)
         else:
-            data = out.read_text(encoding="utf-8")
-            if data and not data.endswith("\n"):
-                data += "\n"
-        with target.open("a", encoding="utf-8") as f:
-            f.write(data)
-            f.flush()
-            os.fsync(f.fileno())
+            if runner == "race_contest":
+                doc = json.loads(out.read_text(encoding="utf-8"))
+                data = json.dumps(doc, separators=(",", ":")) + "\n"
+            else:
+                data = out.read_text(encoding="utf-8")
+                if data and not data.endswith("\n"):
+                    data += "\n"
+            with target.open("a", encoding="utf-8") as f:
+                f.write(data)
+                f.flush()
+                os.fsync(f.fileno())
     finally:
         try:
             lock.unlink()
@@ -319,6 +347,7 @@ def run_shard(job, base, shard, workers, worker_id, force_claim=False):
         "runner": shard["runner"], "offset": shard.get("offset"),
         "rows": shard.get("rows"), "tier": shard.get("tier"),
         "group": shard.get("group"), "window": shard.get("window"),
+        "version": shard.get("version"),
         "starts": shard.get("starts"), "coin_rule": shard.get("coin_rule"),
         "cmd": shard.get("cmd"), "out": shard.get("out"),
         "worker_id": worker_id,
