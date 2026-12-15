@@ -1,0 +1,278 @@
+{
+  "format": "scout_exit_sweep_spec_v1",
+  "job_id": "job_20261215T170707_group_speed",
+  "shard": 278,
+  "version_ids": [
+    "ladder_2step_40_30_30_g0p50_s0p75_h180_tr0p50",
+    "ladder_2step_40_30_30_g1p00_s0p40_h180_tr0p50",
+    "ladder_2step_40_30_30_g1p00_s0p75_h180_tr0p50",
+    "ladder_2step_40_30_30_g2p00_s0p40_h180_tr0p50",
+    "ladder_2step_40_30_30_g2p00_s0p75_h180_tr0p50",
+    "ladder_2step_30_30_40_g0p25_s0p40_h180_tr0p50",
+    "ladder_2step_30_30_40_g0p25_s0p75_h180_tr0p50",
+    "ladder_2step_30_30_40_g0p50_s0p40_h180_tr0p50",
+    "ladder_2step_30_30_40_g0p50_s0p75_h180_tr0p50",
+    "ladder_2step_30_30_40_g1p00_s0p40_h180_tr0p50",
+    "ladder_2step_30_30_40_g1p00_s0p75_h180_tr0p50",
+    "ladder_2step_30_30_40_g2p00_s0p40_h180_tr0p50",
+    "ladder_2step_30_30_40_g2p00_s0p75_h180_tr0p50",
+    "ladder_3step_40_30_20_10_g0p25_s0p40_h180_tr0p50"
+  ],
+  "versions": [
+    {
+      "version": "ladder_2step_40_30_30_g0p50_s0p75_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "2step_40_30_30",
+      "parts": [
+        0.4,
+        0.3
+      ],
+      "steps_mult": [
+        1.0,
+        2.0
+      ],
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": 0.005,
+      "hold": 180
+    },
+    {
+      "version": "ladder_2step_40_30_30_g1p00_s0p40_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "2step_40_30_30",
+      "parts": [
+        0.4,
+        0.3
+      ],
+      "steps_mult": [
+        1.0,
+        2.0
+      ],
+      "goal": 0.01,
+      "stop": 0.004,
+      "trail": 0.005,
+      "hold": 180
+    },
+    {
+      "version": "ladder_2step_40_30_30_g1p00_s0p75_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "2step_40_30_30",
+      "parts": [
+        0.4,
+        0.3
+      ],
+      "steps_mult": [
+        1.0,
+        2.0
+      ],
+      "goal": 0.01,
+      "stop": 0.0075,
+      "trail": 0.005,
+      "hold": 180
+    },
+    {
+      "version": "ladder_2step_40_30_30_g2p00_s0p40_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "2step_40_30_30",
+      "parts": [
+        0.4,
+        0.3
+      ],
+      "steps_mult": [
+        1.0,
+        2.0
+      ],
+      "goal": 0.02,
+      "stop": 0.004,
+      "trail": 0.005,
+      "hold": 180
+    },
+    {
+      "version": "ladder_2step_40_30_30_g2p00_s0p75_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "2step_40_30_30",
+      "parts": [
+        0.4,
+        0.3
+      ],
+      "steps_mult": [
+        1.0,
+        2.0
+      ],
+      "goal": 0.02,
+      "stop": 0.0075,
+      "trail": 0.005,
+      "hold": 180
+    },
+    {
+      "version": "ladder_2step_30_30_40_g0p25_s0p40_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "2step_30_30_40",
+      "parts": [
+        0.3,
+        0.3
+      ],
+      "steps_mult": [
+        1.0,
+        2.0
+      ],
+      "goal": 0.0025,
+      "stop": 0.004,
+      "trail": 0.005,
+      "hold": 180
+    },
+    {
+      "version": "ladder_2step_30_30_40_g0p25_s0p75_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "2step_30_30_40",
+      "parts": [
+        0.3,
+        0.3
+      ],
+      "steps_mult": [
+        1.0,
+        2.0
+      ],
+      "goal": 0.0025,
+      "stop": 0.0075,
+      "trail": 0.005,
+      "hold": 180
+    },
+    {
+      "version": "ladder_2step_30_30_40_g0p50_s0p40_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "2step_30_30_40",
+      "parts": [
+        0.3,
+        0.3
+      ],
+      "steps_mult": [
+        1.0,
+        2.0
+      ],
+      "goal": 0.005,
+      "stop": 0.004,
+      "trail": 0.005,
+      "hold": 180
+    },
+    {
+      "version": "ladder_2step_30_30_40_g0p50_s0p75_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "2step_30_30_40",
+      "parts": [
+        0.3,
+        0.3
+      ],
+      "steps_mult": [
+        1.0,
+        2.0
+      ],
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": 0.005,
+      "hold": 180
+    },
+    {
+      "version": "ladder_2step_30_30_40_g1p00_s0p40_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "2step_30_30_40",
+      "parts": [
+        0.3,
+        0.3
+      ],
+      "steps_mult": [
+        1.0,
+        2.0
+      ],
+      "goal": 0.01,
+      "stop": 0.004,
+      "trail": 0.005,
+      "hold": 180
+    },
+    {
+      "version": "ladder_2step_30_30_40_g1p00_s0p75_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "2step_30_30_40",
+      "parts": [
+        0.3,
+        0.3
+      ],
+      "steps_mult": [
+        1.0,
+        2.0
+      ],
+      "goal": 0.01,
+      "stop": 0.0075,
+      "trail": 0.005,
+      "hold": 180
+    },
+    {
+      "version": "ladder_2step_30_30_40_g2p00_s0p40_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "2step_30_30_40",
+      "parts": [
+        0.3,
+        0.3
+      ],
+      "steps_mult": [
+        1.0,
+        2.0
+      ],
+      "goal": 0.02,
+      "stop": 0.004,
+      "trail": 0.005,
+      "hold": 180
+    },
+    {
+      "version": "ladder_2step_30_30_40_g2p00_s0p75_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "2step_30_30_40",
+      "parts": [
+        0.3,
+        0.3
+      ],
+      "steps_mult": [
+        1.0,
+        2.0
+      ],
+      "goal": 0.02,
+      "stop": 0.0075,
+      "trail": 0.005,
+      "hold": 180
+    },
+    {
+      "version": "ladder_3step_40_30_20_10_g0p25_s0p40_h180_tr0p50",
+      "style": "ladder",
+      "ladder": "3step_40_30_20_10",
+      "parts": [
+        0.4,
+        0.3,
+        0.2
+      ],
+      "steps_mult": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "goal": 0.0025,
+      "stop": 0.004,
+      "trail": 0.005,
+      "hold": 180
+    }
+  ],
+  "window": "back_unseen",
+  "unseen_days": 224,
+  "read_days_92_122": false,
+  "entry": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.025
+    },
+    "push_usd": 0.1,
+    "gate": "btc_trend",
+    "coins": "all 13",
+    "timing": null
+  },
+  "include_audit_at_100": false
+}

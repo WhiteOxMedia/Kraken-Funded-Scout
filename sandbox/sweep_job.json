@@ -27,7 +27,8 @@
     "race_contest": "group_contest_results.jsonl",
     "race_hot_coin": "hot_coin_results.jsonl",
     "race_cherry_picker": "cherry_picker_results.jsonl",
-    "race_cherry_picker_v2": "cherry_picker_v2_results.jsonl"
+    "race_cherry_picker_v2": "cherry_picker_v2_results.jsonl",
+    "race_exit_sweep": "exit_sweep_results.jsonl"
   },
   "coordinator": {
     "groups": {
@@ -7338,6 +7339,215 @@
         "--out",
         "sweep_out/job_20261215T170707_group_speed__shard_269__race_cherry_picker_v2.json"
       ]
+    },
+    {
+      "shard": 270,
+      "runner": "race_exit_sweep",
+      "version": "exit_chunk_0",
+      "tier": "all",
+      "group": "exit",
+      "window": "back_unseen",
+      "versions": 14,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_270.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_270__race_exit_sweep.json",
+      "cmd": [
+        "python",
+        "race_exit_sweep.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_270.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_270__race_exit_sweep.json"
+      ]
+    },
+    {
+      "shard": 271,
+      "runner": "race_exit_sweep",
+      "version": "exit_chunk_1",
+      "tier": "all",
+      "group": "exit",
+      "window": "back_unseen",
+      "versions": 14,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_271.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_271__race_exit_sweep.json",
+      "cmd": [
+        "python",
+        "race_exit_sweep.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_271.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_271__race_exit_sweep.json"
+      ]
+    },
+    {
+      "shard": 272,
+      "runner": "race_exit_sweep",
+      "version": "exit_chunk_2",
+      "tier": "all",
+      "group": "exit",
+      "window": "back_unseen",
+      "versions": 14,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_272.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_272__race_exit_sweep.json",
+      "cmd": [
+        "python",
+        "race_exit_sweep.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_272.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_272__race_exit_sweep.json"
+      ]
+    },
+    {
+      "shard": 273,
+      "runner": "race_exit_sweep",
+      "version": "exit_chunk_3",
+      "tier": "all",
+      "group": "exit",
+      "window": "back_unseen",
+      "versions": 14,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_273.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_273__race_exit_sweep.json",
+      "cmd": [
+        "python",
+        "race_exit_sweep.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_273.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_273__race_exit_sweep.json"
+      ]
+    },
+    {
+      "shard": 274,
+      "runner": "race_exit_sweep",
+      "version": "exit_chunk_4",
+      "tier": "all",
+      "group": "exit",
+      "window": "back_unseen",
+      "versions": 14,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_274.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_274__race_exit_sweep.json",
+      "cmd": [
+        "python",
+        "race_exit_sweep.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_274.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_274__race_exit_sweep.json"
+      ]
+    },
+    {
+      "shard": 275,
+      "runner": "race_exit_sweep",
+      "version": "exit_chunk_5",
+      "tier": "all",
+      "group": "exit",
+      "window": "back_unseen",
+      "versions": 14,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_275.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_275__race_exit_sweep.json",
+      "cmd": [
+        "python",
+        "race_exit_sweep.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_275.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_275__race_exit_sweep.json"
+      ]
+    },
+    {
+      "shard": 276,
+      "runner": "race_exit_sweep",
+      "version": "exit_chunk_6",
+      "tier": "all",
+      "group": "exit",
+      "window": "back_unseen",
+      "versions": 14,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_276.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_276__race_exit_sweep.json",
+      "cmd": [
+        "python",
+        "race_exit_sweep.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_276.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_276__race_exit_sweep.json"
+      ]
+    },
+    {
+      "shard": 277,
+      "runner": "race_exit_sweep",
+      "version": "exit_chunk_7",
+      "tier": "all",
+      "group": "exit",
+      "window": "back_unseen",
+      "versions": 14,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_277.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_277__race_exit_sweep.json",
+      "cmd": [
+        "python",
+        "race_exit_sweep.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_277.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_277__race_exit_sweep.json"
+      ]
+    },
+    {
+      "shard": 278,
+      "runner": "race_exit_sweep",
+      "version": "exit_chunk_8",
+      "tier": "all",
+      "group": "exit",
+      "window": "back_unseen",
+      "versions": 14,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_278.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_278__race_exit_sweep.json",
+      "cmd": [
+        "python",
+        "race_exit_sweep.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_278.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_278__race_exit_sweep.json"
+      ]
+    },
+    {
+      "shard": 279,
+      "runner": "race_exit_sweep",
+      "version": "exit_chunk_9",
+      "tier": "all",
+      "group": "exit",
+      "window": "back_unseen",
+      "versions": 14,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_279.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_279__race_exit_sweep.json",
+      "cmd": [
+        "python",
+        "race_exit_sweep.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_279.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_279__race_exit_sweep.json"
+      ]
+    },
+    {
+      "shard": 280,
+      "runner": "race_exit_sweep",
+      "version": "exit_chunk_10",
+      "tier": "all",
+      "group": "exit",
+      "window": "back_unseen",
+      "versions": 9,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_280.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_280__race_exit_sweep.json",
+      "cmd": [
+        "python",
+        "race_exit_sweep.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_280.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_280__race_exit_sweep.json"
+      ]
     }
   ],
   "hot_coin_test": {
@@ -7371,5 +7581,18 @@
       "small"
     ],
     "audit": "$100 real size with bot $100 min ticket and Kraken min order amounts"
+  },
+  "exit_sweep_test": {
+    "added_at": "2026-12-15T22:37:37.376136+00:00",
+    "versions": 149,
+    "shards": 11,
+    "window": "back unseen 2026-01-01..2026-08-12, 224 start days",
+    "entry": "thrust mins24 mv0.025 all coins push $0.10 gate btc_trend",
+    "round_trip_cost_pct": 0.08,
+    "single_goals": "0.25% up through 8%",
+    "ladders": "2-step and 3-step, six part plans, trail 0.50%",
+    "stops": "0.28%, 0.40%, 0.55%, 0.75%, 1.00% (single); 0.40%, 0.75% (ladder)",
+    "time_stops": "60, 180 min (single); 180 min (ladder)",
+    "read_days_92_122": false
   }
 }

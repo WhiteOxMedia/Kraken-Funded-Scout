@@ -24,6 +24,7 @@ RUNNERS = {
     "race_hot_coin": "race_hot_coin.py",
     "race_cherry_picker": "race_cherry_picker.py",
     "race_cherry_picker_v2": "race_cherry_picker_v2.py",
+    "race_exit_sweep": "race_exit_sweep.py",
 }
 
 
