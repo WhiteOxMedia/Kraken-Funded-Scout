@@ -1,0 +1,109 @@
+{
+  "note": "The jobs the start script and the down alert both read. One table, so a boot start and an alert restart cannot disagree. Set enabled=false to keep a job off. stuck_s is the heartbeat age that counts as down. | RESET 2026-12-15: old rule jobs disabled; data jobs kept.",
+  "jobs": {
+    "books": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Python314\\python.exe",
+      "script": "paper_books.py",
+      "args": [
+        "--loop"
+      ],
+      "heartbeat": "logs/paper_A.hb",
+      "pid": "paper_books.pid",
+      "log": "logs/paper_books.log",
+      "err": "logs/paper_books.err",
+      "bar": "logs/paper_books_bar.json",
+      "bar_max_s": 300,
+      "stuck_s": 120,
+      "enabled": false,
+      "reset_note": "CLOSED - OLD RULES, DO NOT RESTART (Round 12 reset)"
+    },
+    "collector": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Python314\\python.exe",
+      "script": "collect_1m.py",
+      "args": [
+        "--loop"
+      ],
+      "heartbeat": "logs/collect_1m.hb",
+      "pid": "collect_1m.pid",
+      "log": "logs/collect_1m.log",
+      "err": "logs/collect_1m.err",
+      "stuck_s": 120,
+      "enabled": true
+    },
+    "new_coins": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Python314\\python.exe",
+      "script": "collect_new_coins.py",
+      "args": [
+        "--loop"
+      ],
+      "heartbeat": "logs/collect_new_coins.hb",
+      "pid": "collect_new_coins.pid",
+      "log": "logs/collect_new_coins.log",
+      "err": "logs/collect_new_coins.err",
+      "stuck_s": 120,
+      "enabled": true
+    },
+    "wick_paper": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Python314\\python.exe",
+      "script": "wick_paper.py",
+      "args": [
+        "--loop"
+      ],
+      "heartbeat": "logs/wick_paper.hb",
+      "pid": "",
+      "log": "logs/wick_paper.log",
+      "err": "logs/wick_paper.err",
+      "stuck_s": 120,
+      "enabled": false,
+      "reset_note": "CLOSED - OLD RULES, DO NOT RESTART (Round 12 reset)"
+    },
+    "backfill": {
+      "cwd": "C:\\Users\\birds\\OneDrive\\Documents\\WindowsPowerShell",
+      "python": "C:\\Python314\\python.exe",
+      "script": "sandbox/backfill_1m.py",
+      "args": [],
+      "heartbeat": "sandbox/logs/backfill.hb",
+      "pid": "sandbox/logs/backfill.pid",
+      "log": "sandbox/logs/backfill.log",
+      "err": "sandbox/logs/backfill.err",
+      "stuck_s": 120,
+      "enabled": false,
+      "reset_note": "CLOSED - back tape complete; do not restart (Dec 15)"
+    },
+    "controller": {
+      "cwd": "C:\\Users\\birds\\OneDrive\\Documents\\WindowsPowerShell\\sandbox",
+      "python": "C:\\Python314\\python.exe",
+      "script": "C:\\Users\\birds\\Workspace\\kraken_scout\\overwatch_governor.py",
+      "args": [
+        "--run",
+        "--interval",
+        "30"
+      ],
+      "heartbeat": "overwatch_state.json",
+      "pid": "",
+      "log": "overwatch.log",
+      "err": "overwatch_stderr.log",
+      "stuck_s": 120,
+      "enabled": true
+    },
+    "watchdog": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Python314\\python.exe",
+      "script": "watchdog_jobs.py",
+      "args": [
+        "--loop"
+      ],
+      "heartbeat": "logs/watchdog_jobs.hb",
+      "pid": "watchdog_jobs.pid",
+      "log": "logs/watchdog_jobs.log",
+      "err": "logs/watchdog_jobs.err",
+      "stuck_s": 180,
+      "restart": false,
+      "enabled": true
+    }
+  }
+}

@@ -82,6 +82,11 @@ check("1.3 an unreadable frame degrades to Nones, never raises",
 print("== 2. recording a cycle's near-misses")
 _tmp = pathlib.Path(tempfile.mkdtemp()) / "nm.jsonl"
 _cfg = config.TradingConfig()
+# Grade the near-miss MECHANISM at the study's fitted threshold. Dec 11: the
+# live floor is LEARNED (`breakout_gate.floor()`), so the test patches that one
+# owner instead of setting a config value that no longer exists.
+import breakout_gate as _bg
+_bg.floor = lambda *a, **k: 0.85
 cands = {"LOW/USD": _Res("LOW/USD", 0.40, 60.0),
          "NEAR/USD": _Res("NEAR/USD", 0.79, 70.0),
          "HIGH/USD": _Res("HIGH/USD", 0.95, 80.0)}

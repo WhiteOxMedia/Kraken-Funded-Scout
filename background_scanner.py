@@ -5099,8 +5099,34 @@ def _danger_zone_panel(exchange, pair: str, spend: float, goal_pct: float,
 # The PnL is contest_account's own arithmetic (the pair's measured round trip
 # included), i.e. exactly the dollars apply_pnl books into the balance.
 # SCOUT_PRO_PNL_USD = 0.0 disables the hold (popups fire at signal time).
-SCOUT_PRO_PNL_USD = 1.00
+SCOUT_PRO_PNL_USD = 1.00        # the default dollar: every tier but the 1k
 SCOUT_PRO_TITLE = "Scout Pro"
+
+
+def _scout_push_usd() -> float:
+    """THE TIER'S FIGURE (user rule, Dec 11): the push figure for the live
+    contest tier. The number lives in push_rule.py and racer_config.json, so a
+    new tier is one line there and nothing here changes.
+
+    Dec 12: the tier is read from the LIVE contest account, not from a default
+    that only existed inside main() — that name was undefined here, so the bar
+    silently fell back to a dollar while the contest ran at the 1k tier.
+    """
+    try:
+        import push_rule as _pr
+        tier = None
+        try:
+            import contest_account as _ca_usd
+            tier = _ca_usd.load_state().get("tier")
+        except Exception as _ca_exc:
+            logger.debug("tier read unavailable (%s) — the default tier stands",
+                         _ca_exc)
+        if not tier:
+            from config import DEFAULT_CONFIG as _dc_usd
+            tier = float(_dc_usd.challenge_balance)
+        return _pr.push_usd(float(tier))
+    except Exception:
+        return SCOUT_PRO_PNL_USD
 _PENDING_BUY_POPUPS: dict = {}   # pair -> the BUY popup held for the bar
 _PENDING_BUY_MAX = 50
 _PENDING_BUY_TTL_S = 6 * 3600    # a held call nobody ever priced is not news
@@ -5171,9 +5197,16 @@ def _popup_box(title: str, message: str) -> None:
 
 
 def _hold_buy_popup(pair: str, title: str, message: str, spoken,
-                    ref_price=None, size=None, estimate_text: str = "") -> bool:
-    """Hold a BUY popup for +$1.00. The hold survives a restart."""
-    if not pair or SCOUT_PRO_PNL_USD <= 0:
+                    ref_price=None, size=None, estimate_text: str = "",
+                    rules=None) -> bool:
+    """Hold a BUY popup for the tier figure. The hold survives a restart.
+
+    rules: the rule engine's own reasons for this buy, in plain words. They ride
+    the buy push so the phone says why it fired (breakout, move size), not just
+    the coin.
+    """
+    _bar = _scout_push_usd()
+    if not pair or not _bar or _bar <= 0:
         return False
     if not _PUSH_BUY_RE.search(str(title).lower()):
         return False
@@ -5193,14 +5226,23 @@ def _hold_buy_popup(pair: str, title: str, message: str, spoken,
                                      "dropped_at": _now_mst().isoformat(),
                                      "why": "hold queue full"})
         logger.warning("BUY popup hold queue full — dropped %s", _old)
+    # THE TRADE'S BUY-PUSH RECORD (Dec 12): the trade exists from now and has
+    # NOT sent its buy push yet. The exit gate reads this flag — no buy push,
+    # no exit push — so the record must open before the tier figure is reached.
+    _bpk = "BUY:" + str(pair).split("/")[0].upper()
+    _trade_open_load()
+    _TRADE_OPEN[_bpk] = {"id": f"{_bpk}-{int(now)}", "ts": now,
+                         "pushed": False}
+    _trade_open_save()
     _PENDING_BUY_POPUPS[pair] = {
         "title": title, "message": message, "spoken": spoken, "epoch": now,
         "ts": _now_mst().isoformat(), "armed_at": _now_mst().isoformat(),
         "ref_price": ref_price, "size": size,
         "estimate_text": str(estimate_text or ""), "fired": False,
+        "rules": [str(r)[:200] for r in (rules or [])][:4],
     }
     _pending_buy_save()
-    logger.info("⏳ BUY NOW HELD for +$%.2f: %s", SCOUT_PRO_PNL_USD, pair)
+    logger.info("⏳ BUY NOW HELD for +$%.2f: %s", _scout_push_usd(), pair)
     return True
 
 
@@ -5214,8 +5256,11 @@ def _scout_pro_profit_stamp(w: dict, pair: str, live) -> dict | None:
                     "profit_pnl_usd": w.get("profit_pnl_usd"),
                     "profit_min": w.get("profit_min")}
         return None
+    _bar_usd = _scout_push_usd()
+    if not _bar_usd or _bar_usd <= 0:
+        return None
     net = _net_pnl_usd(w.get("entry"), live, w.get("size"), pair)
-    if net is None or net < SCOUT_PRO_PNL_USD:
+    if net is None or net < _bar_usd:
         return None
     now = _now_mst()
     stamp = {"profit_ts": now.isoformat(), "profit_pnl_usd": round(net, 2)}
@@ -5228,8 +5273,48 @@ def _scout_pro_profit_stamp(w: dict, pair: str, live) -> dict | None:
     return stamp
 
 
+def _buy_push_reason(pair: str, pend: dict) -> str:
+    """Why this buy fired, in plain words, and what the spread takes.
+
+    The rule engine's own reason line comes first (a breakout with its move
+    size and volume, a rebirth, a momentum push). The coin's measured round
+    trip is added as the cost on this size, so the phone shows what the trade
+    must earn back before it is green.
+    """
+    pick = ""
+    for r in (pend.get("rules") or []):
+        s = "".join(ch for ch in str(r) if 32 <= ord(ch) < 127).strip()
+        low = s.lower()
+        if not s or low.startswith("regime:") or low.startswith("signal confidence"):
+            continue
+        pick = s
+        break
+    parts = []
+    if pick:
+        parts.append(pick)
+    try:
+        import spread_book as _sb
+        pct = float(_sb.round_trip(pair, 0.08))
+        usd = abs(float(pend.get("size") or 0.0)) * pct / 100.0
+        parts.append(f"spread {pct:.3f}% (about ${usd:,.2f} on this size)")
+    except Exception as exc:
+        logger.debug("buy reason spread unavailable (%s): %s", pair, exc)
+    return " · ".join(parts)
+
+
+def _buy_push_text(pair: str, pend: dict) -> str:
+    """The entry push: Buy X Now, then the rule that fired and its cost."""
+    asset = str(pair).split("/")[0]
+    out = f"Buy {asset} Now"
+    why = _buy_push_reason(pair, pend)
+    if why:
+        out += chr(10) + "why: " + why
+    return out
+
+
 def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
-    """Deliver the one BUY push earned at +$1.00. The message is Buy X Now."""
+    """Deliver the one BUY push earned at the tier figure. The message is
+    Buy X Now, with the entry, the size, the stop and the rule that fired."""
     pend = _PENDING_BUY_POPUPS.pop(pair, None)
     logger.info("🎯 %s trigger: %s — signal %s -> profit %s",
                 SCOUT_PRO_TITLE, pair, w.get("added"), stamp.get("profit_ts"))
@@ -5262,7 +5347,7 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
                   ". Your real entry is separate.")
     _popup_box(pend["title"], popup)
     popup_journal("BUY", pend["title"], popup)
-    _push_to_phone(f"Buy {asset} Now", title=SCOUT_PRO_TITLE)
+    _push_to_phone(_buy_push_text(pair, pend), title=SCOUT_PRO_TITLE)
     _PENDING_BUY_HISTORY.append({
         "pair": pair, "fired": True, "armed_at": pend.get("armed_at"),
         "ref_price": pend.get("ref_price"), "size": pend.get("size"),
@@ -5284,6 +5369,20 @@ def _drop_held_buy(pair: str, why: str, force: bool = False) -> bool:
         return False
     if not force and time.time() - float(pend.get("epoch") or 0) < _PENDING_BUY_GRACE_S:
         return False
+    # THE BUY NEVER WENT OUT (Dec 12, found live on ALGO): the trade's record
+    # must say so BEFORE the hold vanishes. The exit that closes this position
+    # drops the hold first, so without this the gate would find no flag and the
+    # phone would buzz for a trade it was never told about.
+    _dpk = "BUY:" + str(pair).split("/")[0].upper()
+    _trade_open_load()
+    _drec = dict(_TRADE_OPEN.get(_dpk) or {})
+    if _drec.get("pushed") is not True:
+        _drec.setdefault("id", f"{_dpk}-{int(time.time())}")
+        _drec.setdefault("ts", time.time())
+        _drec["pushed"] = False
+        _drec["buy_dropped"] = str(why)[:200]
+        _TRADE_OPEN[_dpk] = _drec
+        _trade_open_save()
     _PENDING_BUY_POPUPS.pop(pair, None)
     _PENDING_BUY_HISTORY.append({"pair": pair, "fired": False,
                                  "dropped_at": _now_mst().isoformat(),
@@ -5378,6 +5477,12 @@ def _speak_server(text: str, rate: int = 2, push_text: str | None = None,
     _push_to_phone(push_text if push_text else text,
                    wav_path=_wav_path if _render_fresh else None,
                    title=push_title)
+
+
+def _push_dry_run() -> bool:
+    """True when test pushes must go through the real path with no phone send."""
+    return str(os.environ.get("SCOUT_PUSH_DRY_RUN", "")).strip().lower() in (
+        "1", "true", "yes", "on", "dry")
 
 
 def _push_topic() -> str | None:
@@ -5562,9 +5667,127 @@ def _claim_trade_push(key: str) -> bool:
     return True
 
 
+# ── THE TRADE ID (Dec 11, user rule) ──────────────────────────────────
+# The key used to be `pair|kind`, so two different trades on one coin that
+# closed for the same reason shared one key and the second push was muted.
+# A trade now has an id: the coin and the minute it was entered. The entry
+# push claims the id; the exit push claims the id plus its cause. Two trades
+# on one coin are two ids and both buzz.
+TRADE_OPEN_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "trade_ids.json")
+_TRADE_OPEN: dict = {}
+_TRADE_OPEN_LOADED = {"done": False}
+
+
+def _trade_open_load() -> None:
+    if _TRADE_OPEN_LOADED["done"]:
+        return
+    _TRADE_OPEN_LOADED["done"] = True
+    try:
+        with open(TRADE_OPEN_FILE, "r", encoding="utf-8") as fh:
+            doc = json.load(fh)
+        if isinstance(doc, dict):
+            _TRADE_OPEN.update(doc)
+    except Exception:
+        pass
+
+
+def _trade_open_save() -> None:
+    try:
+        cut = time.time() - 48 * 3600
+        keep = {k: v for k, v in _TRADE_OPEN.items()
+                if float((v or {}).get("ts") or 0) >= cut}
+        _TRADE_OPEN.clear()
+        _TRADE_OPEN.update(keep)
+        tmp = TRADE_OPEN_FILE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(keep, fh, indent=1)
+        os.replace(tmp, TRADE_OPEN_FILE)
+    except Exception as exc:
+        logger.warning("trade_ids write failed: %s", exc)
+
+
+def _buy_rec_key(pk: str | None) -> str | None:
+    """The trade's OWN record key for a push key, whichever side it names.
+
+    A trade row is opened on the buy side and closed on the sell side; looking
+    it up by "SELL:X" found nothing, which is how exits used to lose their
+    trade id (and, after Dec 12, how they lost their buy-push flag).
+    """
+    if not pk or ":" not in str(pk):
+        return None
+    return "BUY:" + str(pk).split(":", 1)[1]
+
+
+def _trade_key_for(pk: str | None, is_sell: bool, now: float,
+                   kind: str = "") -> str:
+    """The trade id for this push. Entry opens one; exit closes that one."""
+    _trade_open_load()
+    if not pk:
+        return f"unknown-{int(now)}"
+    if not is_sell:
+        # KEEP THE ROW (Dec 12): the entry text is stamped into this record
+        # before the id is asked for, and pushed must survive the same write.
+        rec = dict(_TRADE_OPEN.get(pk) or {})
+        tid = rec.get("id")
+        if not tid or now - float(rec.get("ts") or 0.0) > 6 * 3600:
+            tid = f"{pk}-{int(now)}"
+            rec = {"id": tid, "ts": now, "pushed": False}
+        rec.setdefault("pushed", False)
+        _TRADE_OPEN[pk] = rec
+        _trade_open_save()
+        return tid
+    rec = _TRADE_OPEN.get(_buy_rec_key(pk)) or {}
+    tid = rec.get("id")
+    if not tid or now - float(rec.get("ts") or 0) > 24 * 3600:
+        tid = f"{pk}-orphan-{int(now // 3600)}"
+    return f"{tid}|{kind or 'exit'}"
+
+
+def _mark_trade_pushed(pk: str | None, trade_id: str | None = None) -> None:
+    """THE BUY PUSH LANDED (Dec 12): the trade's buy push went out, so its
+    exit may buzz the phone. Set only after the send was accepted."""
+    if not pk:
+        return
+    _trade_open_load()
+    rec = dict(_TRADE_OPEN.get(pk) or {})
+    if trade_id and rec.get("id") and rec.get("id") != trade_id:
+        return
+    rec["pushed"] = True
+    rec["pushed_at"] = _now_mst().isoformat()
+    _TRADE_OPEN[pk] = rec
+    _trade_open_save()
+
+
+def _exit_push_gate(pk: str | None) -> str | None:
+    """ANTHONY'S RULE (Dec 12): no buy push, no exit push.
+
+    Returns "no_buy_push" when this trade never sent its buy push — the exit
+    then goes to the record only. A trade that opened before this rule carries
+    no flag and is judged as it always was; an unreadable alert (no coin) is
+    never silenced.
+    """
+    if not pk:
+        return None
+    _trade_open_load()
+    _key = _buy_rec_key(pk) or ""
+    rec = _TRADE_OPEN.get(_key) or {}
+    if "pushed" not in rec:
+        # a trade armed before this rule has no flag. If its buy is still held
+        # (the hold survives a restart), the buy never reached the bar: the
+        # exit is held back. A genuinely old row is judged as it always was.
+        _coin = _key.split(":", 1)[1] if ":" in _key else ""
+        if _coin and any(str(p).split("/")[0].upper() == _coin
+                         for p in _PENDING_BUY_POPUPS):
+            return "no_buy_push"
+        return None
+    return None if rec.get("pushed") is True else "no_buy_push"
+
+
 def _record_push_result(kind: str, ok: bool, http_code, error,
                         attempt: str = "", title: str | None = None,
-                        trade_key: str | None = None) -> dict:
+                        trade_key: str | None = None,
+                        skipped: str | None = None) -> dict:
     """Append one push result and write the same line to the log.
 
     Never raises: a record that cannot be written must not stop a push.
@@ -5580,6 +5803,8 @@ def _record_push_result(kind: str, ok: bool, http_code, error,
         "title": str(title or "")[:80],
         "trade_key": (trade_key or _LAST_TRADE_KEY.get("k")),
     }
+    if skipped:
+        row["phone_skipped"] = str(skipped)
     try:
         with open(PUSH_RESULTS_FILE, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row) + "\n")
@@ -5608,6 +5833,12 @@ def _send_ntfy(text: str, prio: str, attempt: str, tag: str | None = None,
     context and the phone gets the rendered voice as tap-to-play audio
     (the out-of-coverage leg: service returns, the play button is there)."""
     _LAST_TRADE_KEY["k"] = trade_key
+    if _push_dry_run():
+        logger.info("🧪 DRY RUN phone push skipped (%s, %s): %s",
+                    kind, attempt, str(text)[:90])
+        _record_push_result(kind, True, None, "dry_run", attempt, title,
+                            trade_key=trade_key)
+        return True
     topic = _push_topic()
     if not topic:
         logger.warning("phone push skipped (%s) — no push_topic.txt", attempt)
@@ -5675,10 +5906,14 @@ def _process_push_retries():
         if now < _r["due"]:
             continue
         _push_retry_q.remove(_r)
-        _send_ntfy(_r["text"], _r["prio"],
-                   f"attempt 2/2, first sent {now - _r['why']:.0f}s earlier",
-                   attach_path=_r.get("attach"), title=_r.get("title"),
-                   kind=_r.get("kind") or "other")
+        _ok = _send_ntfy(_r["text"], _r["prio"],
+                         f"attempt 2/2, first sent {now - _r['why']:.0f}s earlier",
+                         attach_path=_r.get("attach"), title=_r.get("title"),
+                         kind=_r.get("kind") or "other",
+                         trade_key=_r.get("trade_key"))
+        # a retry that lands is the buy push going out — the exit gate must see it
+        if _ok and _r.get("pk") and not _r.get("sell"):
+            _mark_trade_pushed(_r["pk"], _r.get("trade_key"))
     if len(_push_retry_q) > 8:
         del _push_retry_q[8:]
 
@@ -5812,6 +6047,94 @@ def _charter_push(event: str) -> bool:
         return False
 
 
+
+def _scout_instruction(text: str, is_sell: bool, kind: str) -> str:
+    """THE WHOLE INSTRUCTION (Dec 11): the phone gets three lines, not a slogan.
+
+    The real contest is traded by hand in the Kraken app, so the push must
+    carry the coin, the exact dollars, the entry, the target, the stop and the
+    clock. The balance comes from the contest account, the price from the live
+    1-minute store. If anything is missing, the old text goes out unchanged —
+    a push is never lost because a number was unavailable.
+    """
+    try:
+        import sqlite3
+        import scout_push as sp
+        pk = _push_pair_key(str(text), is_sell)
+        if not pk:
+            return str(text)
+        pair = pk.split(":", 1)[1] + "USD"
+        import contest_account as ca
+        bal = float(ca.load_state().get("current_balance") or 0.0)
+        if bal <= 0:
+            return str(text)
+        con = sqlite3.connect("file:ohlcv_cache.db?mode=ro", uri=True)
+        try:
+            row = con.execute("select close from ohlcv1m where pair=? "
+                              "order by ts desc limit 1", (pair,)).fetchone()
+        finally:
+            con.close()
+        if not row:
+            return str(text)
+        last = float(row[0])
+        if not is_sell:
+            # THE WICK MIDPOINT (Dec 11): the same entry the paper book takes.
+            # The newest thrust bar's midpoint, not the last close, so the two
+            # pushes cannot disagree about the price.
+            entry = last
+            try:
+                con2 = sqlite3.connect("file:ohlcv_cache.db?mode=ro", uri=True)
+                try:
+                    bars = con2.execute(
+                        "select ts, open, high, low, close from ohlcv1m "
+                        "where pair=? order by ts desc limit 12", (pair,)).fetchall()[::-1]
+                finally:
+                    con2.close()
+                # the SAME setup the paper book takes: a thrust bar, then a
+                # pullback to its midpoint within two bars. The entry is that
+                # midpoint, so the two pushes agree to the cent.
+                for _i in range(len(bars) - 1, -1, -1):
+                    _ts, _op, _hi, _lo, _cl = bars[_i]
+                    if _op <= 0 or (_cl - _op) / _op < 0.005:
+                        continue
+                    _mid = (_hi + _lo) / 2.0
+                    _pull = any(bars[_j][3] <= _mid
+                                for _j in (_i + 1, _i + 2) if _j < len(bars))
+                    if _pull:
+                        entry = _mid
+                        break
+            except Exception:
+                entry = last
+            out = sp.entry_text(pair, bal, entry, entry * 1.015, entry * 0.997, 120)
+            # THE CALL IS NAMED FIRST (Dec 12, Anthony's rule): the push opens
+            # with Buy X Now, then the size, the entry, the stop and the clock.
+            _lines = out.split(chr(10))
+            if len(_lines) > 1:
+                out = chr(10).join(_lines[1:])
+            out = f"Buy {sp.coin(pair)} Now — ${bal:,.0f}" + chr(10) + out
+            # THE REASON RIDES ALONG (Dec 12): the rule that fired and the
+            # spread it costs, carried through from the held BUY.
+            for _ln in str(text).splitlines():
+                if _ln.strip().lower().startswith("why:"):
+                    out += chr(10) + _ln.strip()
+                    break
+            _trade_open_load()
+            rec = _TRADE_OPEN.get(pk) or {}
+            rec["entry"] = entry
+            _TRADE_OPEN[pk] = rec
+            _trade_open_save()
+            return out
+        rec = _TRADE_OPEN.get(_buy_rec_key(pk)) or {}
+        entry = float(rec.get("entry") or last)
+        net = (last / entry - 1.0) * bal - bal * 0.0008
+        cause = kind.replace("exit-", "") if kind.startswith("exit-") else "stop"
+        cause = {"breakout": "target", "time": "clock", "trend": "stop"}.get(cause, cause)
+        return sp.exit_text(pair, cause, last, net, bal + net)
+    except Exception as exc:
+        logger.warning("scout instruction fell back to the old text: %s", exc)
+        return str(text)
+
+
 def _push_to_phone(text: str, wav_path: str | None = None,
                    title: str | None = None):
     """BUY NOW / GET OUT NOW only on the phone (user rule, Aug 30: 'Just
@@ -5878,14 +6201,42 @@ def _push_to_phone(text: str, wav_path: str | None = None,
             _kind = "exit"
     else:
         _kind = "entry"
-    # ONE PUSH PER TRADE (Dec 11): the key is the pair plus the cause. A
-    # trade that already buzzed — even across a restart — never buzzes again.
-    _tkey = f"{_push_pair_key(str(text), is_sell) or 'unknown'}|{_kind}"
+    # Preserve the original message (WHY line) for the append-only ledger
+    # before _scout_instruction rewrites the exit text.
+    _orig_text = str(text)
+    # THE WHOLE INSTRUCTION (Dec 11): three lines a person can act on.
+    text = _scout_instruction(str(text), is_sell, _kind)
+    # ONE PUSH PER TRADE (Dec 11): the key is the TRADE ID — the coin and the
+    # minute it was entered — not the pair plus the cause. Two trades on one
+    # coin are two ids, so the second one still buzzes.
+    _tkey = _trade_key_for(_pk, is_sell, now, _kind)
+    # ANTHONY'S RULE (Dec 12): no buy push, no exit push. The exit is still
+    # written to the push record, with the reason, and ntfy is never called.
+    if is_sell:
+        _skip = _exit_push_gate(_pk)
+        if _skip:
+            logger.info("📵 EXIT PUSH HELD BACK (%s): %s — this trade sent no "
+                        "buy push; the exit is recorded only",
+                        _skip, _pk.split(":", 1)[1] if _pk else "?")
+            _record_push_result(_kind, False, None,
+                                "held back: no buy push went out",
+                                "not sent", title, trade_key=_tkey, skipped=_skip)
+            return
     if not _claim_trade_push(_tkey):
         return
-    topic = _push_topic()
+    _dry = _push_dry_run()
+    topic = None if _dry else _push_topic()
     ntfy_ok = False
-    if topic:
+    native_ok = False
+    _delivery = "failed"
+    if _dry:
+        ntfy_ok = True
+        _delivery = "dry_run"
+        logger.info("🧪 DRY RUN push accepted (%s, %s): %s",
+                    _kind, _pk or "?", str(text)[:90])
+        _record_push_result(_kind, True, None, "dry_run", "dry run",
+                            title, trade_key=_tkey)
+    elif topic:
         try:
             ntfy_ok = bool(_send_ntfy(str(text), prio, "attempt 1/2",
                                       attach_path=wav_path, trade_key=_tkey, title=title,
@@ -5894,22 +6245,73 @@ def _push_to_phone(text: str, wav_path: str | None = None,
             logger.warning("phone push failed (%s) — the phone missed: %s",
                            exc, str(text)[:90])
             _record_push_result(_kind, False, None, exc, "attempt 1/2", title)
-    native_ok = False
-    if not ntfy_ok:
+    if not ntfy_ok and not _dry:
         native_ok = _charter_push("signal_exit" if is_sell else "signal_buy")
     if ntfy_ok or native_ok:
+        _delivery = "sent" if not _dry else "dry_run"
+        if not is_sell:
+            # the buy push landed: this trade's exit may now reach the phone
+            _mark_trade_pushed(_pk, _tkey)
         _push_arm_pair(_pk, is_sell, now)
-        return
-    _push_unarm(_pk)
-    if topic:
-        _push_retry_q.append({"text": str(text), "prio": prio,
-                              "due": now + 60.0, "why": now,
-                              "attach": wav_path, "title": title,
-                              "kind": _kind})
     else:
-        _warn_push_no_topic("_push_to_phone")
-        _record_push_result(_kind, False, None, "no push_topic.txt",
-                            "attempt 1/2", title)
+        _push_unarm(_pk)
+        if topic:
+            _delivery = "retry_queued"
+            _push_retry_q.append({"text": str(text), "prio": prio,
+                                  "due": now + 60.0, "why": now,
+                                  "attach": wav_path, "title": title,
+                                  "kind": _kind, "pk": _pk, "sell": is_sell,
+                                  "trade_key": _tkey})
+        else:
+            _delivery = "no_topic"
+            _warn_push_no_topic("_push_to_phone")
+            _record_push_result(_kind, False, None, "no push_topic.txt",
+                                "attempt 1/2", title)
+    # THE SCOUT'S OWN APPEND-ONLY LEDGER (Dec 15): every push that passed the
+    # one-push gates writes its own trade row. No tap, no fill inference, no
+    # row for a suppressed duplicate or a held-back exit. This is fail-soft:
+    # a ledger problem must not break the push path, but it is never silent.
+    try:
+        import scout_trade_ledger as _ld
+        _why = ""
+        for _ln in _orig_text.splitlines():
+            _ls = _ln.strip()
+            if _ls.lower().startswith("why:"):
+                _why = _ls.split(":", 1)[1].strip()
+                break
+        if not _why:
+            _why = (_orig_text.splitlines()[0].strip() if _orig_text.strip()
+                    else _kind)
+        _ledger_price = None
+        _ledger_price_src = None
+        if not is_sell:
+            _tr_rec = _TRADE_OPEN.get(_buy_rec_key(_pk)) or {}
+            try:
+                _ep = float(_tr_rec.get("entry") or 0.0)
+                if _ep > 0:
+                    _ledger_price = _ep
+                    _ledger_price_src = "kraken_ohlcv1m_wick_midpoint"
+            except (TypeError, ValueError):
+                pass
+        _ctx = _ld.live_context()
+        _ld.record_push(
+            side="exit" if is_sell else "buy",
+            pair=(_pk.split(":", 1)[1] + "USD" if _pk else ""),
+            ts=now,
+            price=_ledger_price,
+            price_source=_ledger_price_src,
+            rule=_why,
+            rule_detail=_orig_text,
+            kind=_kind,
+            trade_id=(_tkey.split("|", 1)[0] if is_sell else _tkey),
+            trade_key=_tkey,
+            context=_ctx,
+            delivery=_delivery,
+            dry_run=_dry,
+        )
+    except Exception as _ld_exc:
+        logger.warning("SCOUT TRADE LEDGER write failed (%s, %s): %s",
+                       _kind, _pk or "?", _ld_exc)
 
 
 # THE AA-BOX WATERMARK WATCH (Oct 3): grace past the watermark's
@@ -9130,13 +9532,14 @@ def main():
     # ── Notification ──────────────────────────────────────────────────
     def notify_big(title: str, message: str, spoken: str | None = None,
                    pair: str | None = None, ref_price=None, size=None,
-                   estimate_text: str = ""):
+                   estimate_text: str = "", rules=None):
         # ── THE SCOUT PRO HOLD (Nov 25 user rule): the row is already
         # tracked at signal time; the BUY popup and its phone push wait for
-        # the coin's real net PnL to reach +$1.00 (contest_light fires it).
+        # the coin's real net PnL to reach the tier figure (contest_light
+        # fires it).
         if _hold_buy_popup(pair or "", title, message, spoken,
                            ref_price=ref_price, size=size,
-                           estimate_text=estimate_text):
+                           estimate_text=estimate_text, rules=rules):
             return
         # THE DEATH FLOOR is advisory for popups: it never silences a BUY.
         # At/below the halt line it says its piece and the signal still lands.
@@ -11305,7 +11708,8 @@ def main():
         notify_big(title, message, spoken=_spoken if is_buy else None,
                    pair=pair, ref_price=signal.entry_price,
                    size=sizing.position_size_usd,
-                   estimate_text=(_est.get("text") if _est else ""))
+                   estimate_text=(_est.get("text") if _est else ""),
+                   rules=(list(signal.reasons or []) if is_buy else None))
         if is_buy:
             # ROTATION LOCKOUT: the alert fired — this asset is now cold
             # until the next rotation boundary (no back-to-back re-entry).

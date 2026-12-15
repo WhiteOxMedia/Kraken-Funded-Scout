@@ -126,8 +126,9 @@ check("QC: at-the-line rejection (the platform death line = no new risk)",
       and "AT THE DAILY LOCK" not in ap)
 check("QC: NO GREEN line names the death line (the only floor, Sep 5)",
       "NO GREEN — AT THE DEATH LINE" in ap)
-check("popup: the guard caps the alert's spend and can suppress",
-      "_spend = _risk_cap" in sc and "no buy popup" in sc)
+check("popup: the guard caps the alert's spend and is ADVISORY (Nov 24)",
+      "_spend = _risk_cap" in sc and "SURVIVABILITY GUARD" in sc
+      and "ADVISORY, fire lands " in sc)
 check("popup: the sizing base is the LIVE contest account",
       "_bal = _acct_bal" in sc)
 check("popup: the guard's message explains the cap",

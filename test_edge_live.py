@@ -72,6 +72,7 @@ def test_a_promoted_policy_produces_the_intended_entry(tmp_path: Path):
                                  "current_balance": 10050},
                         forward_path=fwd)
     assert plan["active"] is True and plan["allow"] is True
+    assert plan["applies"] is True
     assert plan["size_frac"] == 0.06 and plan["side"] == "long"
     assert plan["policy"] == "live.policy"
     # the paper lane's numbers travel with the decision
@@ -100,22 +101,25 @@ def test_demotion_stops_policy_entries(tmp_path: Path):
     assert plan["policy"] is None
 
 
-def test_spot_short_is_refused_even_at_three_of_three(tmp_path: Path):
+def test_spot_short_steps_aside_without_touching_the_scanner(tmp_path: Path):
     path = tmp_path / "reg.json"
     short = dict(LONG_SPEC, side="short", entry="downtrend")
     _registry(path, [_row("short", spec=short)])
     plan = el.live_plan("BTC/USD", features=LONG_F, registry_path=path)
-    assert plan["active"] is True and plan["allow"] is False
+    # a row the registry cannot route never speaks for the scanner
+    assert plan["active"] is True and plan["allow"] is True
+    assert plan["applies"] is False and plan["size_frac"] is None
     assert "short" in plan["reason"]
 
 
-def test_promoted_row_without_three_clean_passes_is_refused(tmp_path: Path):
+def test_promoted_row_without_three_clean_passes_steps_aside(tmp_path: Path):
     path = tmp_path / "reg.json"
     row = _row("stale.policy")
     row["chain"]["passes"] = 2
     _registry(path, [row])
     plan = el.live_plan("BTC/USD", features=LONG_F, registry_path=path)
-    assert plan["active"] is True and plan["allow"] is False
+    assert plan["active"] is True and plan["allow"] is True
+    assert plan["applies"] is False and plan["size_frac"] is None
     assert "three clean" in plan["reason"]
 
 
@@ -126,33 +130,38 @@ def test_exhausted_death_buffer_preempts_a_registry_entry(tmp_path: Path):
     plan = el.live_plan(
         "BTC/USD", features=LONG_F, registry_path=path, forward_path=fwd,
         account={"start_balance": 10000, "current_balance": 9700})
-    assert plan["active"] is True and plan["allow"] is False
+    # the one refusal left: a signal this policy WOULD have taken, below its floor
+    assert plan["active"] is True and plan["applies"] is True
+    assert plan["allow"] is False and plan["size_frac"] is None
     assert "death-line" in plan["reason"]
 
 
-def test_a_negative_paper_lane_refuses_live_routing(tmp_path: Path):
+def test_a_negative_paper_lane_does_not_block_the_scanner(tmp_path: Path):
+    """Nov 21's failure: one underwater lane refused 275/275 gate buys."""
     path = tmp_path / "reg.json"
     _registry(path, [_row("bleeding.policy")])
     fwd = _forward(tmp_path / "fwd.json",
                    [_lane("bleeding.policy", net=-160.42, trades=10, wins=0)])
     plan = el.live_plan("BTC/USD", features=LONG_F, registry_path=path,
                         forward_path=fwd)
-    assert plan["active"] is True and plan["allow"] is False
-    assert plan["size_frac"] is None
+    # the lane withholds the registry's SIZE; it does not withhold the buy
+    assert plan["active"] is True and plan["allow"] is True
+    assert plan["applies"] is False and plan["size_frac"] is None
     assert "forward paper lane is -160.42" in plan["reason"]
     assert "10 trades" in plan["reason"] and "0 wins" in plan["reason"]
     assert plan["forward"]["net"] == -160.42
     assert plan["forward"]["trades"] == 10
 
 
-def test_missing_forward_evidence_refuses_live_routing(tmp_path: Path):
+def test_missing_forward_evidence_does_not_block_the_scanner(tmp_path: Path):
     path = tmp_path / "reg.json"
     _registry(path, [_row("unproven.policy")])
     # a report that exists but has no row for this policy is still no evidence
     fwd = _forward(tmp_path / "fwd.json", [_lane("some.other.policy")])
     plan = el.live_plan("BTC/USD", features=LONG_F, registry_path=path,
                         forward_path=fwd)
-    assert plan["allow"] is False and plan["forward"] is None
+    assert plan["allow"] is True and plan["applies"] is False
+    assert plan["forward"] is None
     assert "no forward paper evidence" in plan["reason"]
 
     # and a lane that exists but never closed a trade is no evidence either
@@ -160,8 +169,31 @@ def test_missing_forward_evidence_refuses_live_routing(tmp_path: Path):
                     [{"id": "unproven.policy", "net": 0.0, "trades": 0}])
     plan2 = el.live_plan("BTC/USD", features=LONG_F, registry_path=path,
                          forward_path=fwd2)
-    assert plan2["allow"] is False
+    assert plan2["allow"] is True and plan2["applies"] is False
     assert "no forward paper evidence" in plan2["reason"]
+
+
+def test_a_non_matching_buy_falls_through_to_the_normal_path(tmp_path: Path):
+    """A buy the policy would not take is not the registry's to refuse."""
+    path = tmp_path / "reg.json"
+    spec = dict(LONG_SPEC, entry="break20", regime="all",
+                vol_gate="any", hour_gate="any")
+    _registry(path, [_row("narrow.policy", spec=spec)])
+    fwd = _forward(tmp_path / "fwd.json", [_lane("narrow.policy")])
+
+    no_break = dict(LONG_F, break20=False)
+    plan = el.live_plan("BTC/USD", features=no_break, registry_path=path,
+                        forward_path=fwd)
+    assert plan["active"] is True and plan["allow"] is True
+    assert plan["applies"] is False and plan["size_frac"] is None
+    assert "does not match" in plan["reason"]
+
+    # the same policy DOES size its own signal (break20 needs vol_surge >= 1.2)
+    plan2 = el.live_plan("BTC/USD",
+                         features=dict(LONG_F, break20=True, vol_surge=1.5),
+                         registry_path=path, forward_path=fwd)
+    assert plan2["allow"] is True and plan2["applies"] is True
+    assert plan2["size_frac"] == 0.09
 
 
 def test_status_surfaces_the_paper_lane_beside_the_active_policy(

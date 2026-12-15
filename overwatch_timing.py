@@ -188,7 +188,8 @@ def death_context(acct: dict | None = None) -> dict:
     """
     st = acct or ca.load_state()
     floor = df.state(st)
-    return {"start": float(st["start_balance"]),
+    return {"start": float(st.get("start_balance")
+                       or st.get("contest_size") or 0.0),
             "balance": float(st["current_balance"]),
             "death_line": floor["death_line"],
             "halt_line": floor["halt_line"],

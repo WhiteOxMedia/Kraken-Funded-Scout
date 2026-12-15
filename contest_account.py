@@ -48,11 +48,24 @@ TRADES_FILE = Path(__file__).parent / "contest_trades.jsonl"
 ROLLING_ETA_WINDOWS = (3, 5, 10, 20, 50, 100)
 
 # ── The platform's rules (one source of truth) ─────────────────────────
+# THE FOUR FUNDED SIZES (Dec 13, Anthony: Kraken Funded now has $1,000,
+# $10,000, $25,000 and $100,000). The $5,000 is a KRAKEN PROP size, not a
+# Funded one. It stays in the table because the console, the saved selection
+# and the tests still read it, but `funded` is False and FUNDED_TIERS leaves it
+# out, so nothing offers it as a Funded contest.
+#
+# Fee is the platform's one-off challenge fee: $20 at $1,000 and $90 at
+# $10,000 are the published Funded figures. The $25,000 and $100,000 fees are
+# not published here, so they are None (nothing in the Scout formats it).
 TIERS = {
-    1000: {"start": 1_000.0, "fee": 20.0, "label": "$1,000"},
-    5000: {"start": 5_000.0, "fee": 50.0, "label": "$5,000"},
-    10000: {"start": 10_000.0, "fee": 90.0, "label": "$10,000"},
+    1000: {"start": 1_000.0, "fee": 20.0, "label": "$1,000", "funded": True},
+    5000: {"start": 5_000.0, "fee": 50.0, "label": "$5,000", "funded": False},
+    10000: {"start": 10_000.0, "fee": 90.0, "label": "$10,000", "funded": True},
+    25000: {"start": 25_000.0, "fee": None, "label": "$25,000", "funded": True},
+    100000: {"start": 100_000.0, "fee": None, "label": "$100,000",
+             "funded": True},
 }
+FUNDED_TIERS = (1000, 10000, 25000, 100000)   # the sizes the selector offers
 DEFAULT_TIER = 10000          # user, Sep 1: "set the default around the 10k contest"
 
 MAX_LOSS_PCT = 3.0            # the death line: -3% from start, never moves
@@ -68,6 +81,14 @@ WEEKLY_GOAL_PCT = 12.0        # the user's pace: 12%/week ($1,200 on 10k)
 WEEKLY_DAYS = 7.0             # the contest bar is $1,200 cumulative by day 7
 TRADING_DAYS_PER_WEEK = 7     # crypto trades 7 days; normal pace = weekly/7
 ONE_DAY_SPRINT_PCT = PROFIT_TARGET_PCT  # 12%/day: separate one-day sprint
+
+# THE FUNDED LINES IN DOLLARS (Dec 13). Every tier carries its own floor and
+# target, taken from the two percentages above so there is one source:
+#   floor  3%  -> $30 / $300 / $750 / $3,000   (5000: $150, not Funded)
+#   target 12% -> $120 / $1,200 / $3,000 / $12,000 (5000: $600)
+for _t in TIERS.values():
+    _t["floor_usd"] = round(_t["start"] * MAX_LOSS_PCT / 100.0, 2)
+    _t["target_usd"] = round(_t["start"] * PROFIT_TARGET_PCT / 100.0, 2)
 COST_ROUNDTRIP_PCT = 0.08     # the platform spread: 0.04% each side
 
 # THE SMALLEST TICKET THAT CAN FILL (Dec 11). The old $100 floor was 5.5x the
@@ -333,6 +354,7 @@ def _contest_high_of(s: dict) -> float:
     cur = float(s.get("current_balance") or 0.0)
     try:
         high = max(float(s.get("contest_high") or 0.0),
+                   float(s.get("peak_balance") or 0.0),
                    float(s.get("max_balance") or 0.0))
     except (TypeError, ValueError):
         high = 0.0
@@ -427,8 +449,10 @@ def contest_ledger() -> dict:
     Balance, size, high and the ledger count come from HERE and nowhere else.
     A panel that reads a second file can disagree with the contest; that is
     how the console showed $5,000 and 0 rows while the contest was $1,000 with
-    3,412 rows. The ledger count is every clean applied row (the ledger is
-    shared across contests, so a new contest does not hide it).
+    3,412 rows. The ledger is shared across contests, so this read keeps only
+    rows from the current contest and only rows the book applied. Older rows
+    and `applied is False` rows stay in the file as history, not as this
+    balance's explanation.
     """
     s = load_state()
     rows = []
@@ -447,8 +471,16 @@ def contest_ledger() -> dict:
     except OSError:
         rows = []
     seen = set()
-    clean, fake, dup = [], [], []
+    clean, fake, dup, old, not_applied = [], [], [], [], []
+    start_iso = str(s.get("contest_id") or "")
     for row in rows:
+        sold = str(row.get("sold_at") or row.get("ts") or "")
+        if start_iso and sold and sold < start_iso:
+            old.append(row)
+            continue
+        if row.get("applied") is False:
+            not_applied.append(row)
+            continue
         if str(row.get("pair") or "").upper().startswith("FAKE"):
             fake.append(row)
             continue
@@ -478,6 +510,8 @@ def contest_ledger() -> dict:
         "rows": len(clean),
         "excluded_fake": len(fake),
         "excluded_duplicate": len(dup),
+        "excluded_old": len(old),
+        "excluded_not_applied": len(not_applied),
         "excluded_fake_usd": _net(fake),
         "excluded_duplicate_usd": _net(dup),
         "recent": [
@@ -532,16 +566,43 @@ def standing(state: dict | None = None) -> dict:
     so every surface (scanner log, console) grades the contest the same way.
     """
     s = state or load_state()
-    start = float(s["contest_size"])
+    start = float(s.get("contest_size") or s.get("start_balance") or 0.0)
     now = float(s["current_balance"])
     win = round(start * (1.0 + PROFIT_TARGET_PCT / 100.0), 2)
     dead = round(start * (1.0 - MAX_LOSS_PCT / 100.0), 2)
     prog = ((now / start - 1.0) * 100.0) if start > 0 else 0.0
     high = _contest_high_of(s)
+    window_days = 30
+    window_start = window_end = None
+    days_remaining = None
+    window_closed = False
+    try:
+        began = datetime.fromisoformat(
+            str(s.get("contest_id") or "").replace("Z", "+00:00"))
+        if began.tzinfo is None:
+            began = began.replace(tzinfo=MST)
+        ended = began + timedelta(days=window_days)
+        window_start = began.isoformat(timespec="seconds")
+        window_end = ended.isoformat(timespec="seconds")
+        left = (ended - datetime.now(MST)).total_seconds() / 86400.0
+        days_remaining = round(max(0.0, left), 1)
+        window_closed = left <= 0
+    except (TypeError, ValueError, OverflowError):
+        pass
+    won = high >= win
+    if won:
+        result = "WON"
+    elif now <= dead:
+        result = "DEAD"
+    elif window_closed:
+        result = "PASSED"
+    else:
+        result = "ALIVE"
     return {
         "contest_size": round(start, 2),
         "current_balance": round(now, 2),
         "contest_high": round(high, 2),
+        "peak_balance": round(high, 2),
         "contest_high_at": s.get("contest_high_at"),
         "win_line": win,
         "death_line": dead,
@@ -551,9 +612,17 @@ def standing(state: dict | None = None) -> dict:
                            if PROFIT_TARGET_PCT else 0.0),
         "to_go_usd": round(max(win - now, 0.0), 2),
         "buffer_usd": round(now - dead, 2),
-        "won": high >= win,
+        "won": won,
         # the touch-and-fall-back tell: the line was crossed, the money is back
-        "won_on_touch": high >= win and now < win,
+        "won_on_touch": won and now < win,
+        "result": result,
+        "survived": result != "DEAD",
+        "passed_window": result in ("WON", "PASSED"),
+        "window_days": window_days,
+        "window_start": window_start,
+        "window_end": window_end,
+        "days_remaining": days_remaining,
+        "window_closed": window_closed,
         "contest_id": s.get("contest_id"),
     }
 

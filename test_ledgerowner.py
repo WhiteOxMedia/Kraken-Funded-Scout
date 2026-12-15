@@ -25,6 +25,15 @@ def check(name, cond, detail=""):
         print("FAIL ", name, detail)
 
 
+# a clean checkout has no live ledger; seed two clean rows and remove them
+seeded_ledger = False
+if not ca.TRADES_FILE.exists():
+    _rows = [{"pair": "SOLUSD", "at": "2026-09-01T10:00:00", "net": 1.0},
+             {"pair": "NEARUSD", "at": "2026-09-01T11:00:00", "net": 2.0}]
+    ca.TRADES_FILE.write_text("".join(json.dumps(r) + chr(10) for r in _rows),
+                              encoding="utf-8")
+    seeded_ledger = True
+
 state = ca.load_state()
 owner = ca.contest_ledger()
 panel = lt.contest_truth()
@@ -55,6 +64,11 @@ check("4.1 app.py builds the contest panel from contest_truth() only",
 
 # and the numbers MOVE with the contest: a changed state changes the panel
 tmp = pathlib.Path("contest_account.json")
+# a clean checkout has no live state; build one, and remove it after
+made = not tmp.exists()
+if made:
+    import contest_account as _ca
+    _ca.new_contest(1000, reason="user")
 before = tmp.read_text(encoding="utf-8")
 try:
     doc = json.loads(before)
@@ -66,6 +80,8 @@ try:
           fresh["balance"] == 4321.0 and fresh["contest_high"] == 4444.0, fresh)
 finally:
     tmp.write_text(before, encoding="utf-8")
+    if made:
+        tmp.unlink(missing_ok=True)
 
 print(f"\nRESULT: {PASS} passed, {FAIL} failed")
 raise SystemExit(1 if FAIL else 0)

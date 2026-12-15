@@ -42,6 +42,8 @@ MIN_DAYS = 7.0              # "about once a week"
 PAIR_COOLDOWN_FRAC = 1.0    # a pair that took the slot waits the same week
 STALE_DAYS = 14.0           # an "open" nobody closed cannot block forever
 UNCONFIRMED_S = 600.0       # a write that never became a position is unspent
+GOBIG_MIN_ORDER_USD = 50.0  # below this the market cannot take a real order
+GOBIG_GOAL_PCT = 12.0       # the weekly goal when the caller gives no goal
 
 
 def _blank() -> dict:
@@ -158,6 +160,111 @@ def can_fire(now: float | None = None, pair: str | None = None,
     except (TypeError, ValueError) as exc:
         # a broken read must not become an all-in
         return False, f"the GO BIG calendar is unreadable ({exc})"
+
+
+def biggest(pair: str | None, usd: float, table: dict | None = None, *,
+            headroom_usd: float | None = None,
+            worst_move_pct: float | None = None,
+            goal_usd: float | None = None) -> dict:
+    """The biggest order the coin's market takes, bounded by the goal and safety.
+
+    The order is the smallest of four terms: the balance, the coin's measured
+    capacity, the size its measured move needs to earn the missing dollars, and
+    half the death-line headroom. The binding term is named in `limit`. A coin
+    that cannot take what the goal needs is still traded at its market's
+    biggest ticket and marked `over_capacity`; it is never silently capped.
+    """
+    try:
+        import coin_history as chist
+
+        rec = chist.coin(pair, table)
+        if not rec:
+            return {"ok": False, "usd": 0.0, "capacity_usd": None,
+                    "limit": "unmeasured", "capped": False,
+                    "over_capacity": False, "goal_reachable": False,
+                    "shortfall_usd": 0.0,
+                    "why": f"no measured book for {pair}; nothing can be placed"}
+        cap = rec.get("capacity_median_usd") or rec.get("capacity_usd")
+        try:
+            cap = float(cap)
+        except (TypeError, ValueError):
+            cap = 0.0
+        if cap < GOBIG_MIN_ORDER_USD:
+            return {"ok": False, "usd": 0.0, "capacity_usd": round(cap, 2),
+                    "limit": "book floor", "capped": False,
+                    "over_capacity": False, "goal_reachable": False,
+                    "shortfall_usd": 0.0,
+                    "why": (f"the ${cap:,.0f} book is under the "
+                            f"${GOBIG_MIN_ORDER_USD:,.0f} order floor")}
+        move = worst_move_pct if worst_move_pct is not None else rec.get(
+            "worst_move_pct")
+        try:
+            move = float(move)
+        except (TypeError, ValueError):
+            move = 0.0
+        if move <= 0:
+            return {"ok": False, "usd": 0.0, "capacity_usd": round(cap, 2),
+                    "limit": "unmeasured move", "capped": False,
+                    "over_capacity": False, "goal_reachable": False,
+                    "shortfall_usd": 0.0,
+                    "why": ("go big replaced the old balance sizing; this "
+                            "coin has no measured move")}
+        balance = float(usd or 0.0)
+        goal = (float(goal_usd) if goal_usd is not None
+                else balance * GOBIG_GOAL_PCT / 100.0)
+        if goal <= 0:
+            return {"ok": False, "usd": 0.0, "capacity_usd": round(cap, 2),
+                    "limit": "goal met", "capped": False,
+                    "over_capacity": False, "goal_reachable": True,
+                    "shortfall_usd": 0.0, "why": "the goal is already met"}
+        goal_size = goal / (move / 100.0)
+        terms = [("balance", balance), ("capacity", cap), ("goal", goal_size)]
+        headroom_size = None
+        if headroom_usd is not None:
+            headroom_size = max(0.0, float(headroom_usd)) * 0.5 / (move / 100.0)
+            terms.append(("headroom", headroom_size))
+        limit, order = min(terms, key=lambda item: item[1])
+        if order < GOBIG_MIN_ORDER_USD:
+            return {"ok": False, "usd": 0.0, "capacity_usd": round(cap, 2),
+                    "limit": "book floor", "capped": False,
+                    "over_capacity": False, "goal_reachable": False,
+                    "shortfall_usd": round(max(0.0, goal_size - order), 2),
+                    "why": (f"the ${order:,.0f} order is under the "
+                            f"${GOBIG_MIN_ORDER_USD:,.0f} order floor")}
+        over_capacity = cap < goal_size - 1e-9
+        goal_reachable = order >= goal_size - 1e-9
+        shortfall = max(0.0, goal_size - order)
+        if limit == "capacity":
+            why = (f"the goal ${goal:,.2f} cannot be reached: the "
+                   f"${cap:,.0f} capacity is the biggest order this market takes")
+        elif limit == "headroom":
+            why = (f"the headroom limit allows ${order:,.0f}; the goal "
+                   f"${goal:,.2f} needs ${goal_size:,.0f}")
+        elif limit == "balance":
+            why = (f"the balance allows ${order:,.0f}; the goal "
+                   f"${goal:,.2f} needs ${goal_size:,.0f}")
+        else:
+            why = (f"the goal ${goal:,.2f} needs a ${goal_size:,.0f} order "
+                   f"at a {move:.2f}% move")
+        return {"ok": True, "usd": round(order, 2),
+                "capacity_usd": round(cap, 2), "limit": limit,
+                "capped": order < balance - 1e-9,
+                "over_balance": limit == "balance",
+                "headroom_usd": (None if headroom_usd is None
+                                 else round(float(headroom_usd), 2)),
+                "headroom_applied": limit == "headroom",
+                "worst_move_pct": round(move, 4),
+                "goal_usd": round(goal, 2),
+                "goal_size_usd": round(goal_size, 2),
+                "goal_reachable": goal_reachable,
+                "over_capacity": over_capacity,
+                "shortfall_usd": round(shortfall, 2), "why": why}
+    except Exception as exc:          # a broken read must not size blind
+        return {"ok": False, "usd": 0.0, "capacity_usd": None,
+                "limit": "unmeasured", "capped": False,
+                "over_capacity": False, "goal_reachable": False,
+                "shortfall_usd": 0.0,
+                "why": f"the coin history is unreadable ({exc})"}
 
 
 def note_fire(pair: str, usd: float, why: str = "", now: float | None = None,

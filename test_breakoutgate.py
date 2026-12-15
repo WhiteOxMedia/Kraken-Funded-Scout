@@ -22,6 +22,22 @@ PASS = FAIL = 0
 lines = []
 
 
+def _gate_on():
+    """The measured gate, switched on explicitly.
+
+    The shipped default is OFF (Nov 24: it is the last rule that deletes a
+    buy, and a deleted buy is a popup that never happens). Every check below
+    that grades the rule itself turns it on rather than leaning on a default,
+    so flipping the ship-state can never silently hollow out the contract.
+    """
+    c = config.TradingConfig()
+    c.champion_breakout_gate = True
+    # Dec 11: the floor is LEARNED (`breakout_gate.floor()`), not a config
+    # field. A test that needs a specific floor patches `bg.floor` for the
+    # duration of the call instead of setting a value that no longer exists.
+    return c
+
+
 def check(name, cond, detail=""):
     global PASS, FAIL
     if cond:
@@ -33,17 +49,44 @@ def check(name, cond, detail=""):
 
 
 print("== 1. the rule: a breakout in its own hour range, and nothing else")
-check("1.1 the gate is 0.85 by default", bg.BREAKOUT_MIN == 0.85, bg.BREAKOUT_MIN)
+check("1.1 the study's 0.85 is kept as HISTORY and no typed floor is shipped",
+      bg.STUDY_GATE_MEASURED == 0.85 and not hasattr(bg, "BREAKOUT_MIN")
+      and not hasattr(config.TradingConfig(), "champion_breakout_min"))
 check("1.2 an unmeasured fire (None) proceeds — the gate can only remove fires",
       bg.passes(None) is True)
-check("1.3 a top-of-range champion passes", bg.passes(0.85) and bg.passes(0.99))
-check("1.4 a coin mid-range does not", bg.passes(0.849) is False and bg.passes(0.2) is False)
+check("1.3 a top-of-range champion passes the study rule",
+      bg.passes(0.85, 0.85) and bg.passes(0.99, 0.85))
+check("1.4 against that study rule a mid-range coin does not",
+      bg.passes(0.849, 0.85) is False and bg.passes(0.2, 0.85) is False)
 check("1.5 garbage fails open, never closed", bg.passes("n/a") is True)
 
 print("== 2. it is switchable, and its shape cannot relax anything")
-check("2.1 the config ships the gate ON and names the threshold",
+check("2.1 the config ships the gate ON and owns no floor of its own",
       config.TradingConfig().champion_breakout_gate is True
-      and config.TradingConfig().champion_breakout_min == 0.85)
+      and not hasattr(config.TradingConfig(), "champion_breakout_min"))
+import types as _types
+_dflt_log = pathlib.Path(tempfile.mkdtemp()) / "default_gate.jsonl"
+
+
+def _dflt(eq):
+    ok, _ = bg.evaluate(
+        "DIP/USD", _types.SimpleNamespace(entry_quality=eq, confidence=70.0),
+        cfg=config.TradingConfig(), route="test-default", path=_dflt_log)
+    rows = [json.loads(l) for l in
+            _dflt_log.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return ok, rows[-1]
+
+
+_ok_hi, _row_hi = _dflt(0.40)
+check("2.1b a 0.40 buy fires at the LEARNED floor",
+      _ok_hi is (0.40 >= bg.floor()) and _row_hi["decision"] in ("fire", "veto"),
+      _row_hi)
+check("2.1b2 the journal stamps the floor that actually judged it",
+      _row_hi["gate_min"] == bg.floor(), _row_hi.get("gate_min"))
+_ok_lo, _row_lo = _dflt(0.30)
+check("2.1c the bottom-third verdict follows the same learned floor",
+      _ok_lo is (0.30 >= bg.floor()) and _row_lo["decision"] in ("fire", "veto"),
+      _row_lo)
 _cc = open("background_scanner.py", encoding="utf-8").read()
 _cc = _cc[_cc.index("def crown_cycle("):_cc.index("def bounce_tournament(")]
 check("2.2 only buys reach the gate, and only once a crown exists",
@@ -74,7 +117,8 @@ check("3.4 the rejected crown rules are recorded with their numbers",
       set(st["rejected"]) == {"crown_by_pos_hour", "crown_by_conf_plus_timing",
                               "veto_high_pos_hour"}
       and st["rejected"]["crown_by_pos_hour"]["oos_ci"][1] < 0)
-check("3.5 the verdict says what ships", "entry_quality >= 0.85" in st["verdict"])
+check("3.5 the verdict keeps the study's number and names the live floor",
+      "0.85" in st["verdict"] and "learned" in st["verdict"])
 
 print("== 4. the live cycle function obeys it (the real function, not a copy)")
 _orig_eq = sc._entry_quality
@@ -96,12 +140,15 @@ def _cycle(eq, cfg=None, want_fire=True):
     res = {"DIP/USD": sc.Signal(action="buy", confidence=70, price=1.0, reasons=["r"])}
     fired = []
     out = bs.crown_cycle(_DeadEx(), res, {"DIP/USD": object()},
-                         cfg or config.TradingConfig(), 50,
+                         cfg or _gate_on(), 50,
                          fire=(lambda p, s, t: fired.append(p)) if want_fire else None)
     return out, res, fired
 
 
+_orig_floor4 = bg.floor
 try:
+    # the veto path is tested at the study's 0.85 floor, explicitly patched
+    bg.floor = lambda *a, **k: 0.85
     _o1, _r1, _f1 = _cycle(0.40)
     check("4.1 a champion mid-range is NOT crowned and does NOT fire",
           _o1["pair"] is None and _o1["signal"] is None and _f1 == []
@@ -110,6 +157,7 @@ try:
           [r["decision"] for r in
            [json.loads(l) for l in bg.GATE_LOG.read_text(encoding="utf-8").splitlines()]]
           [-1] == "veto")
+    bg.floor = _orig_floor4
     _o2, _r2, _f2 = _cycle(0.93)
     check("4.3 a champion at the top of its hour range is crowned, and fired once",
           _o2["pair"] == "DIP/USD" and _o2["signal"] is not None
@@ -127,6 +175,7 @@ try:
 finally:
     sc._entry_quality = _orig_eq
     bg.GATE_LOG = _orig_gate_log
+    bg.floor = _orig_floor4
 
 print("== 5. the evidence rides the fire and the close")
 print("== 5. the evidence rides the fire and the close")
@@ -158,7 +207,9 @@ try:
     bg.GATE_LOG = _tmp
     _sig_low = sc.Signal(action="buy", confidence=70, price=1.0, reasons=["r"])
     _sig_low.entry_quality = 0.40
-    _ok1, _eq1 = bg.evaluate("DIP/USD", _sig_low, cfg=config.TradingConfig(), route="test")
+    _orig_floor6 = bg.floor
+    bg.floor = lambda *a, **k: 0.85      # the study rule, patched for this path
+    _ok1, _eq1 = bg.evaluate("DIP/USD", _sig_low, cfg=_gate_on(), route="test")
     _rows1 = [json.loads(l) for l in _tmp.read_text(encoding="utf-8").splitlines()]
     check("6.1 a sub-gate buy is refused at the choke point", _ok1 is False and _eq1 == 0.40)
     check("6.2 the refusal is a journal row with gate v, entry_quality and pooled/OOS",
@@ -168,12 +219,13 @@ try:
           and len(_rows1[-1]["oos_ci"]) == 2, _rows1[-1])
     _sig_high = sc.Signal(action="buy", confidence=70, price=1.0, reasons=["r"])
     _sig_high.entry_quality = 0.95
-    _ok2, _ = bg.evaluate("RIP/USD", _sig_high, cfg=config.TradingConfig(), route="test")
+    bg.floor = _orig_floor6
+    _ok2, _ = bg.evaluate("RIP/USD", _sig_high, cfg=_gate_on(), route="test")
     _rows2 = [json.loads(l) for l in _tmp.read_text(encoding="utf-8").splitlines()]
     check("6.3 a breakout buy is allowed and journalled as a fire",
           _ok2 is True and _rows2[-1]["decision"] == "fire" and _rows2[-1]["pair"] == "RIP/USD")
     _sig_none = sc.Signal(action="buy", confidence=70, price=1.0, reasons=["r"])
-    _ok3, _ = bg.evaluate("NEW/USD", _sig_none, cfg=config.TradingConfig(), route="test")
+    _ok3, _ = bg.evaluate("NEW/USD", _sig_none, cfg=_gate_on(), route="test")
     _rows3 = [json.loads(l) for l in _tmp.read_text(encoding="utf-8").splitlines()]
     check("6.4 an unmeasurable buy keeps the old behaviour, and says so",
           _ok3 is True and _rows3[-1]["decision"] == "unmeasured-fire")
@@ -204,6 +256,10 @@ try:
           bg.measure(_DeadBars(), "X/USD") is None)
 finally:
     bg.GATE_LOG = _real_log
+    try:
+        bg.floor = _orig_floor6
+    except NameError:
+        pass
 
 _src = open("background_scanner.py", encoding="utf-8").read()
 _send = _src[_src.index("def send_alert("):]
@@ -220,6 +276,87 @@ check("6.10 the crown's refusal is journalled by the same choke, under its own r
       'route="champion"' in _src
       and "_bk_gate.evaluate(" in _src[_src.index("def crown_cycle("):
                                          _src.index("def bounce_tournament(")])
+
+print("== 7. the journal cannot be silently reset underneath the gate")
+import logging as _logging
+
+
+class _Capture(_logging.Handler):
+    def __init__(self):
+        super().__init__(level=_logging.DEBUG)
+        self.records = []
+
+    def emit(self, rec):
+        self.records.append(rec)
+
+
+_cap = _Capture()
+_prev_level = bg.log.level
+bg.log.addHandler(_cap)
+bg.log.setLevel(_logging.DEBUG)
+_keep_gate_log7 = bg.GATE_LOG
+_j = pathlib.Path(tempfile.mkdtemp()) / "journal.jsonl"
+_wmp = bg._watermark_path(_j)
+try:
+    bg.GATE_LOG = _j
+    for _i in range(3):
+        bg.record("DIP/USD", "fire", 0.9)
+    _wm1 = json.loads(_wmp.read_text(encoding="utf-8"))
+    check("7.1 every recorded row leaves a watermark beside the journal",
+          _wmp.exists() and _wm1["bytes"] == _j.stat().st_size
+          and bool(_wm1["last_ts"]), _wm1)
+    check("7.2 a growing journal raises nothing",
+          not [r for r in _cap.records if r.levelno >= _logging.ERROR])
+
+    _kept = _j.read_text(encoding="utf-8").splitlines()
+    _j.write_text(_kept[0] + "\n", encoding="utf-8")     # the Nov 20 reset
+    _cap.records.clear()
+    bg.record("DIP/USD", "veto", 0.20)
+    _errs = [r for r in _cap.records if r.levelno >= _logging.ERROR]
+    check("7.3 a journal swapped back to its committed rows is an ERROR naming "
+          "the loss",
+          len(_errs) == 1 and "LOST ROWS" in _errs[0].getMessage()
+          and "shorter than" in _errs[0].getMessage()
+          and "bytes" in _errs[0].getMessage(),
+          [r.getMessage() for r in _errs])
+    _wm2 = json.loads(_wmp.read_text(encoding="utf-8"))
+    _last_reset = _wm2["resets"][-1]
+    check("7.4 ... and the reset is kept on the record, not just printed",
+          _last_reset["bytes_before"] > _last_reset["bytes_now"] > 0
+          and bool(_last_reset["last_ts_before"]), _wm2)
+
+    _cap.records.clear()
+    _old = [json.loads(l) for l in _j.read_text(encoding="utf-8").splitlines()]
+    for _r in _old:
+        _r["ts"] = "2020-01-01T00:00:00+00:00"
+    _j.write_text("".join(json.dumps(r) + "\n" for r in _old) * 2, encoding="utf-8")
+    bg.record("DIP/USD", "fire", 0.95)
+    _errs = [r for r in _cap.records if r.levelno >= _logging.ERROR]
+    check("7.5 a journal restored to an older copy (same size, older last row) "
+          "is caught too",
+          len(_errs) == 1 and "rolled back" in _errs[0].getMessage(),
+          [r.getMessage() for r in _errs])
+
+    _j.unlink()
+    _cap.records.clear()
+    bg.record("JUP/USD", "fire", 0.95)
+    _errs = [r for r in _cap.records if r.levelno >= _logging.ERROR]
+    check("7.6 a journal that vanishes is an ERROR, not a fresh start",
+          len(_errs) == 1 and "gone" in _errs[0].getMessage(),
+          [r.getMessage() for r in _errs])
+
+    _cap.records.clear()
+    bg.record("JUP/USD", "fire", 0.95)
+    bg.record("JUP/USD", "fire", 0.95)
+    check("7.7 one reset is reported once, not on every later row",
+          not [r for r in _cap.records if r.levelno >= _logging.ERROR])
+    check("7.8 the tripwire never blocks the append it guards",
+          len([l for l in _j.read_text(encoding="utf-8").splitlines()
+               if l.strip()]) == 3)
+finally:
+    bg.log.removeHandler(_cap)
+    bg.log.setLevel(_prev_level)
+    bg.GATE_LOG = _keep_gate_log7
 
 print("\n".join(lines))
 print(f"\nRESULT: {PASS} passed, {FAIL} failed")
