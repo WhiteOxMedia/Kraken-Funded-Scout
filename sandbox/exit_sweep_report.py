@@ -116,6 +116,15 @@ def _best_path_wr(rows, style):
     return sorted(rs, key=lambda r: (-(r["t1_path_wr"] or 0), -(r["t1_paths"] or 0)))[0]
 
 
+def _best_trade_wr(rows, style):
+    rs = [r for r in rows if r["style"] == style and (r["t1_paths"] or 0) > 0]
+    if not rs:
+        return None
+    return sorted(rs, key=lambda r: (-(r["t1_trade_wr"] or 0),
+                                     -(r["t1_above_cost"] or 0),
+                                     -(r["t1_wins"] or 0)))[0]
+
+
 def _line(r):
     if not r:
         return "  (none)"
@@ -144,8 +153,10 @@ def main():
     rows.sort(key=_sort_key)
     best_single_wins = _pick(rows, "single")
     best_single_wr = _best_path_wr(rows, "single")
+    best_single_trade = _best_trade_wr(rows, "single")
     best_ladder_wins = _pick(rows, "ladder")
     best_ladder_wr = _best_path_wr(rows, "ladder")
+    best_ladder_trade = _best_trade_wr(rows, "ladder")
     current = next((r for r in rows if r["style"] == "current"), None)
     all_positive = [r for r in rows if r["all_tiers_win"]]
     # A candidate must beat current on tier-1 path WR and trade WR without
@@ -170,8 +181,10 @@ def main():
         "current": current,
         "best_single_by_wins": best_single_wins,
         "best_single_by_path_wr": best_single_wr,
+        "best_single_by_trade_wr": best_single_trade,
         "best_ladder_by_wins": best_ladder_wins,
         "best_ladder_by_path_wr": best_ladder_wr,
+        "best_ladder_by_trade_wr": best_ladder_trade,
         "better_than_current_on_t1_wr_and_trade_wr": better_than_current[:10],
         "all_tiers_win_count": len(all_positive),
         "top20_by_tier1_wins": rows[:20],
@@ -204,8 +217,14 @@ def main():
     lines.append("## Best ladder (by tier-1 wins)")
     lines.append(_line(best_ladder_wins))
     lines.append("")
+    lines.append("## Best single sell (by tier-1 trade win rate)")
+    lines.append(_line(best_single_trade))
+    lines.append("")
     lines.append("## Best ladder (by tier-1 path win rate)")
     lines.append(_line(best_ladder_wr))
+    lines.append("")
+    lines.append("## Best ladder (by tier-1 trade win rate)")
+    lines.append(_line(best_ladder_trade))
     lines.append("")
     lines.append(f"Versions with wins in all four tiers: {len(all_positive)} / {len(rows)}")
     lines.append("")
