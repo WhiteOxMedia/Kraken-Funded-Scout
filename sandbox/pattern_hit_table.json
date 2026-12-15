@@ -1,0 +1,4321 @@
+{
+  "meta": {
+    "source": "pattern_front_events.json",
+    "detector": "kraken_scout/patterns.py",
+    "sample": "15m bars, hourly sample, lookback 50 bars, live detector",
+    "forward": "4 hours (16 x 15m bars) after sampled pattern close",
+    "hit": "direction * forward_return > 0; neutral patterns count fwd > 0",
+    "duration": "consecutive hourly samples until the detector stops seeing it",
+    "read_days_92_122": false
+  },
+  "by_pattern": {
+    "learned": {
+      "at_resistance": {
+        "occurrences": 2353,
+        "hit_rate": 0.487,
+        "avg_move_after_pct": -0.1329,
+        "avg_raw_forward_pct": 0.1329,
+        "avg_duration_min": 237.7,
+        "avg_confidence": 71.4
+      },
+      "at_support": {
+        "occurrences": 2305,
+        "hit_rate": 0.5362,
+        "avg_move_after_pct": 0.1663,
+        "avg_raw_forward_pct": 0.1663,
+        "avg_duration_min": 250.9,
+        "avg_confidence": 69.8
+      },
+      "bearish_engulfing": {
+        "occurrences": 1110,
+        "hit_rate": 0.4982,
+        "avg_move_after_pct": 0.0093,
+        "avg_raw_forward_pct": -0.0093,
+        "avg_duration_min": 64.2,
+        "avg_confidence": 90.2
+      },
+      "bullish_engulfing": {
+        "occurrences": 1054,
+        "hit_rate": 0.5171,
+        "avg_move_after_pct": 0.2374,
+        "avg_raw_forward_pct": 0.2374,
+        "avg_duration_min": 63.4,
+        "avg_confidence": 89.8
+      },
+      "doji": {
+        "occurrences": 1604,
+        "hit_rate": 0.5012,
+        "avg_move_after_pct": 0.0531,
+        "avg_raw_forward_pct": 0.0531,
+        "avg_duration_min": 66.1,
+        "avg_confidence": 50.0
+      },
+      "double_bottom": {
+        "occurrences": 913,
+        "hit_rate": 0.5104,
+        "avg_move_after_pct": 0.1718,
+        "avg_raw_forward_pct": 0.1718,
+        "avg_duration_min": 1144.5,
+        "avg_confidence": 72.5
+      },
+      "double_top": {
+        "occurrences": 993,
+        "hit_rate": 0.4653,
+        "avg_move_after_pct": -0.2666,
+        "avg_raw_forward_pct": 0.2666,
+        "avg_duration_min": 1049.2,
+        "avg_confidence": 71.9
+      },
+      "downtrend": {
+        "occurrences": 681,
+        "hit_rate": 0.4611,
+        "avg_move_after_pct": -0.1528,
+        "avg_raw_forward_pct": 0.1528,
+        "avg_duration_min": 175.1,
+        "avg_confidence": 19.1
+      },
+      "evening_star": {
+        "occurrences": 848,
+        "hit_rate": 0.4623,
+        "avg_move_after_pct": -0.1883,
+        "avg_raw_forward_pct": 0.1883,
+        "avg_duration_min": 63.0,
+        "avg_confidence": 80.0
+      },
+      "hammer": {
+        "occurrences": 723,
+        "hit_rate": 0.545,
+        "avg_move_after_pct": 0.2059,
+        "avg_raw_forward_pct": 0.2059,
+        "avg_duration_min": 63.1,
+        "avg_confidence": 76.2
+      },
+      "head_and_shoulders": {
+        "occurrences": 1811,
+        "hit_rate": 0.4865,
+        "avg_move_after_pct": -0.1685,
+        "avg_raw_forward_pct": 0.1685,
+        "avg_duration_min": 146.0,
+        "avg_confidence": 51.1
+      },
+      "inverse_head_and_shoulders": {
+        "occurrences": 1867,
+        "hit_rate": 0.519,
+        "avg_move_after_pct": 0.1043,
+        "avg_raw_forward_pct": 0.1043,
+        "avg_duration_min": 144.6,
+        "avg_confidence": 51.1
+      },
+      "morning_star": {
+        "occurrences": 720,
+        "hit_rate": 0.5111,
+        "avg_move_after_pct": 0.1836,
+        "avg_raw_forward_pct": 0.1836,
+        "avg_duration_min": 62.8,
+        "avg_confidence": 80.0
+      },
+      "overall_bias_bearish": {
+        "occurrences": 3556,
+        "hit_rate": 0.475,
+        "avg_move_after_pct": -0.1521,
+        "avg_raw_forward_pct": 0.1521,
+        "avg_duration_min": 113.6,
+        "avg_confidence": 50.0
+      },
+      "overall_bias_bullish": {
+        "occurrences": 3577,
+        "hit_rate": 0.5124,
+        "avg_move_after_pct": 0.1105,
+        "avg_raw_forward_pct": 0.1105,
+        "avg_duration_min": 115.2,
+        "avg_confidence": 50.0
+      },
+      "shooting_star": {
+        "occurrences": 763,
+        "hit_rate": 0.4771,
+        "avg_move_after_pct": -0.0948,
+        "avg_raw_forward_pct": 0.0948,
+        "avg_duration_min": 62.6,
+        "avg_confidence": 76.6
+      },
+      "sideways": {
+        "occurrences": 1394,
+        "hit_rate": 0.5194,
+        "avg_move_after_pct": 0.2076,
+        "avg_raw_forward_pct": 0.2076,
+        "avg_duration_min": 660.1,
+        "avg_confidence": 7.6
+      },
+      "uptrend": {
+        "occurrences": 726,
+        "hit_rate": 0.4986,
+        "avg_move_after_pct": 0.2292,
+        "avg_raw_forward_pct": 0.2292,
+        "avg_duration_min": 196.4,
+        "avg_confidence": 21.9
+      }
+    },
+    "tune": {
+      "at_resistance": {
+        "occurrences": 1085,
+        "hit_rate": 0.553,
+        "avg_move_after_pct": 0.1383,
+        "avg_raw_forward_pct": -0.1383,
+        "avg_duration_min": 269.3,
+        "avg_confidence": 71.9
+      },
+      "at_support": {
+        "occurrences": 1122,
+        "hit_rate": 0.451,
+        "avg_move_after_pct": -0.1028,
+        "avg_raw_forward_pct": -0.1028,
+        "avg_duration_min": 255.5,
+        "avg_confidence": 74.6
+      },
+      "bearish_engulfing": {
+        "occurrences": 596,
+        "hit_rate": 0.5168,
+        "avg_move_after_pct": 0.0858,
+        "avg_raw_forward_pct": -0.0858,
+        "avg_duration_min": 63.1,
+        "avg_confidence": 91.7
+      },
+      "bullish_engulfing": {
+        "occurrences": 551,
+        "hit_rate": 0.4537,
+        "avg_move_after_pct": -0.1107,
+        "avg_raw_forward_pct": -0.1107,
+        "avg_duration_min": 65.3,
+        "avg_confidence": 89.6
+      },
+      "doji": {
+        "occurrences": 754,
+        "hit_rate": 0.4788,
+        "avg_move_after_pct": -0.1045,
+        "avg_raw_forward_pct": -0.1045,
+        "avg_duration_min": 66.3,
+        "avg_confidence": 50.0
+      },
+      "double_bottom": {
+        "occurrences": 398,
+        "hit_rate": 0.4698,
+        "avg_move_after_pct": 0.0256,
+        "avg_raw_forward_pct": 0.0256,
+        "avg_duration_min": 1246.3,
+        "avg_confidence": 71.5
+      },
+      "double_top": {
+        "occurrences": 337,
+        "hit_rate": 0.5312,
+        "avg_move_after_pct": 0.1154,
+        "avg_raw_forward_pct": -0.1154,
+        "avg_duration_min": 1473.8,
+        "avg_confidence": 71.6
+      },
+      "downtrend": {
+        "occurrences": 369,
+        "hit_rate": 0.4472,
+        "avg_move_after_pct": 0.0435,
+        "avg_raw_forward_pct": -0.0435,
+        "avg_duration_min": 174.6,
+        "avg_confidence": 18.6
+      },
+      "evening_star": {
+        "occurrences": 339,
+        "hit_rate": 0.5929,
+        "avg_move_after_pct": 0.1896,
+        "avg_raw_forward_pct": -0.1896,
+        "avg_duration_min": 64.6,
+        "avg_confidence": 80.0
+      },
+      "hammer": {
+        "occurrences": 328,
+        "hit_rate": 0.4238,
+        "avg_move_after_pct": -0.3429,
+        "avg_raw_forward_pct": -0.3429,
+        "avg_duration_min": 61.8,
+        "avg_confidence": 75.4
+      },
+      "head_and_shoulders": {
+        "occurrences": 853,
+        "hit_rate": 0.5147,
+        "avg_move_after_pct": 0.1927,
+        "avg_raw_forward_pct": -0.1927,
+        "avg_duration_min": 150.0,
+        "avg_confidence": 50.9
+      },
+      "inverse_head_and_shoulders": {
+        "occurrences": 908,
+        "hit_rate": 0.457,
+        "avg_move_after_pct": -0.0787,
+        "avg_raw_forward_pct": -0.0787,
+        "avg_duration_min": 145.4,
+        "avg_confidence": 51.0
+      },
+      "morning_star": {
+        "occurrences": 374,
+        "hit_rate": 0.4251,
+        "avg_move_after_pct": -0.142,
+        "avg_raw_forward_pct": -0.142,
+        "avg_duration_min": 61.6,
+        "avg_confidence": 80.0
+      },
+      "overall_bias_bearish": {
+        "occurrences": 1781,
+        "hit_rate": 0.5182,
+        "avg_move_after_pct": 0.1072,
+        "avg_raw_forward_pct": -0.1072,
+        "avg_duration_min": 113.9,
+        "avg_confidence": 50.0
+      },
+      "overall_bias_bullish": {
+        "occurrences": 1750,
+        "hit_rate": 0.44,
+        "avg_move_after_pct": -0.1441,
+        "avg_raw_forward_pct": -0.1441,
+        "avg_duration_min": 104.9,
+        "avg_confidence": 50.0
+      },
+      "shooting_star": {
+        "occurrences": 423,
+        "hit_rate": 0.5272,
+        "avg_move_after_pct": 0.1303,
+        "avg_raw_forward_pct": -0.1303,
+        "avg_duration_min": 64.7,
+        "avg_confidence": 76.9
+      },
+      "sideways": {
+        "occurrences": 604,
+        "hit_rate": 0.4785,
+        "avg_move_after_pct": -0.113,
+        "avg_raw_forward_pct": -0.113,
+        "avg_duration_min": 700.5,
+        "avg_confidence": 7.8
+      },
+      "uptrend": {
+        "occurrences": 242,
+        "hit_rate": 0.4752,
+        "avg_move_after_pct": 0.0518,
+        "avg_raw_forward_pct": 0.0518,
+        "avg_duration_min": 177.3,
+        "avg_confidence": 20.2
+      }
+    }
+  },
+  "by_coin_pattern": {
+    "learned": {
+      "ADA": {
+        "at_resistance": {
+          "occurrences": 194,
+          "hit_rate": 0.5258,
+          "avg_move_after_pct": -0.0624,
+          "avg_raw_forward_pct": 0.0624,
+          "avg_duration_min": 221.8,
+          "avg_confidence": 69.4
+        },
+        "at_support": {
+          "occurrences": 213,
+          "hit_rate": 0.507,
+          "avg_move_after_pct": 0.1149,
+          "avg_raw_forward_pct": 0.1149,
+          "avg_duration_min": 187.0,
+          "avg_confidence": 67.7
+        },
+        "bearish_engulfing": {
+          "occurrences": 83,
+          "hit_rate": 0.5542,
+          "avg_move_after_pct": 0.0891,
+          "avg_raw_forward_pct": -0.0891,
+          "avg_duration_min": 67.2,
+          "avg_confidence": 91.9
+        },
+        "bullish_engulfing": {
+          "occurrences": 70,
+          "hit_rate": 0.4429,
+          "avg_move_after_pct": 0.1352,
+          "avg_raw_forward_pct": 0.1352,
+          "avg_duration_min": 61.7,
+          "avg_confidence": 91.1
+        },
+        "doji": {
+          "occurrences": 114,
+          "hit_rate": 0.4825,
+          "avg_move_after_pct": -0.1614,
+          "avg_raw_forward_pct": -0.1614,
+          "avg_duration_min": 65.3,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 65,
+          "hit_rate": 0.4923,
+          "avg_move_after_pct": 0.1422,
+          "avg_raw_forward_pct": 0.1422,
+          "avg_duration_min": 1254.5,
+          "avg_confidence": 72.5
+        },
+        "double_top": {
+          "occurrences": 74,
+          "hit_rate": 0.4595,
+          "avg_move_after_pct": -0.137,
+          "avg_raw_forward_pct": 0.137,
+          "avg_duration_min": 1074.3,
+          "avg_confidence": 71.3
+        },
+        "downtrend": {
+          "occurrences": 64,
+          "hit_rate": 0.5312,
+          "avg_move_after_pct": 0.231,
+          "avg_raw_forward_pct": -0.231,
+          "avg_duration_min": 180.0,
+          "avg_confidence": 19.0
+        },
+        "evening_star": {
+          "occurrences": 60,
+          "hit_rate": 0.45,
+          "avg_move_after_pct": 0.0116,
+          "avg_raw_forward_pct": -0.0116,
+          "avg_duration_min": 62.0,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 48,
+          "hit_rate": 0.5833,
+          "avg_move_after_pct": 0.4083,
+          "avg_raw_forward_pct": 0.4083,
+          "avg_duration_min": 63.8,
+          "avg_confidence": 76.4
+        },
+        "head_and_shoulders": {
+          "occurrences": 141,
+          "hit_rate": 0.5177,
+          "avg_move_after_pct": -0.0614,
+          "avg_raw_forward_pct": 0.0614,
+          "avg_duration_min": 145.1,
+          "avg_confidence": 51.3
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 143,
+          "hit_rate": 0.5594,
+          "avg_move_after_pct": 0.1552,
+          "avg_raw_forward_pct": 0.1552,
+          "avg_duration_min": 155.7,
+          "avg_confidence": 51.1
+        },
+        "morning_star": {
+          "occurrences": 57,
+          "hit_rate": 0.4035,
+          "avg_move_after_pct": 0.1472,
+          "avg_raw_forward_pct": 0.1472,
+          "avg_duration_min": 63.2,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 265,
+          "hit_rate": 0.517,
+          "avg_move_after_pct": 0.0225,
+          "avg_raw_forward_pct": -0.0225,
+          "avg_duration_min": 121.6,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 262,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.1374,
+          "avg_raw_forward_pct": 0.1374,
+          "avg_duration_min": 124.6,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 55,
+          "hit_rate": 0.4364,
+          "avg_move_after_pct": 0.0056,
+          "avg_raw_forward_pct": -0.0056,
+          "avg_duration_min": 63.3,
+          "avg_confidence": 77.1
+        },
+        "sideways": {
+          "occurrences": 131,
+          "hit_rate": 0.5115,
+          "avg_move_after_pct": 0.218,
+          "avg_raw_forward_pct": 0.218,
+          "avg_duration_min": 496.9,
+          "avg_confidence": 7.8
+        },
+        "uptrend": {
+          "occurrences": 70,
+          "hit_rate": 0.4571,
+          "avg_move_after_pct": -0.1464,
+          "avg_raw_forward_pct": -0.1464,
+          "avg_duration_min": 181.7,
+          "avg_confidence": 19.1
+        }
+      },
+      "AVAX": {
+        "at_resistance": {
+          "occurrences": 194,
+          "hit_rate": 0.5155,
+          "avg_move_after_pct": -0.0223,
+          "avg_raw_forward_pct": 0.0223,
+          "avg_duration_min": 218.4,
+          "avg_confidence": 72.8
+        },
+        "at_support": {
+          "occurrences": 184,
+          "hit_rate": 0.5435,
+          "avg_move_after_pct": 0.2321,
+          "avg_raw_forward_pct": 0.2321,
+          "avg_duration_min": 236.7,
+          "avg_confidence": 70.0
+        },
+        "bearish_engulfing": {
+          "occurrences": 84,
+          "hit_rate": 0.5119,
+          "avg_move_after_pct": -0.0092,
+          "avg_raw_forward_pct": 0.0092,
+          "avg_duration_min": 65.7,
+          "avg_confidence": 92.4
+        },
+        "bullish_engulfing": {
+          "occurrences": 77,
+          "hit_rate": 0.5584,
+          "avg_move_after_pct": 0.2243,
+          "avg_raw_forward_pct": 0.2243,
+          "avg_duration_min": 64.7,
+          "avg_confidence": 91.2
+        },
+        "doji": {
+          "occurrences": 102,
+          "hit_rate": 0.5196,
+          "avg_move_after_pct": -0.0537,
+          "avg_raw_forward_pct": -0.0537,
+          "avg_duration_min": 63.5,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 82,
+          "hit_rate": 0.5854,
+          "avg_move_after_pct": 0.2649,
+          "avg_raw_forward_pct": 0.2649,
+          "avg_duration_min": 959.3,
+          "avg_confidence": 71.0
+        },
+        "double_top": {
+          "occurrences": 91,
+          "hit_rate": 0.4505,
+          "avg_move_after_pct": -0.2881,
+          "avg_raw_forward_pct": 0.2881,
+          "avg_duration_min": 849.2,
+          "avg_confidence": 70.6
+        },
+        "downtrend": {
+          "occurrences": 53,
+          "hit_rate": 0.3774,
+          "avg_move_after_pct": -0.2375,
+          "avg_raw_forward_pct": 0.2375,
+          "avg_duration_min": 167.5,
+          "avg_confidence": 19.4
+        },
+        "evening_star": {
+          "occurrences": 68,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.0367,
+          "avg_raw_forward_pct": 0.0367,
+          "avg_duration_min": 64.4,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 60,
+          "hit_rate": 0.55,
+          "avg_move_after_pct": 0.0746,
+          "avg_raw_forward_pct": 0.0746,
+          "avg_duration_min": 64.0,
+          "avg_confidence": 77.1
+        },
+        "head_and_shoulders": {
+          "occurrences": 137,
+          "hit_rate": 0.4161,
+          "avg_move_after_pct": -0.3908,
+          "avg_raw_forward_pct": 0.3908,
+          "avg_duration_min": 149.3,
+          "avg_confidence": 51.4
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 146,
+          "hit_rate": 0.5068,
+          "avg_move_after_pct": 0.0183,
+          "avg_raw_forward_pct": 0.0183,
+          "avg_duration_min": 147.1,
+          "avg_confidence": 51.0
+        },
+        "morning_star": {
+          "occurrences": 50,
+          "hit_rate": 0.46,
+          "avg_move_after_pct": 0.0225,
+          "avg_raw_forward_pct": 0.0225,
+          "avg_duration_min": 62.4,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 284,
+          "hit_rate": 0.4049,
+          "avg_move_after_pct": -0.3489,
+          "avg_raw_forward_pct": 0.3489,
+          "avg_duration_min": 110.7,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 276,
+          "hit_rate": 0.5181,
+          "avg_move_after_pct": 0.0477,
+          "avg_raw_forward_pct": 0.0477,
+          "avg_duration_min": 120.7,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 74,
+          "hit_rate": 0.5676,
+          "avg_move_after_pct": 0.0282,
+          "avg_raw_forward_pct": -0.0282,
+          "avg_duration_min": 63.2,
+          "avg_confidence": 78.7
+        },
+        "sideways": {
+          "occurrences": 114,
+          "hit_rate": 0.5614,
+          "avg_move_after_pct": 0.3034,
+          "avg_raw_forward_pct": 0.3034,
+          "avg_duration_min": 607.9,
+          "avg_confidence": 7.3
+        },
+        "uptrend": {
+          "occurrences": 61,
+          "hit_rate": 0.4918,
+          "avg_move_after_pct": -0.0772,
+          "avg_raw_forward_pct": -0.0772,
+          "avg_duration_min": 183.0,
+          "avg_confidence": 20.5
+        }
+      },
+      "BTC": {
+        "at_resistance": {
+          "occurrences": 137,
+          "hit_rate": 0.4599,
+          "avg_move_after_pct": -0.0618,
+          "avg_raw_forward_pct": 0.0618,
+          "avg_duration_min": 402.0,
+          "avg_confidence": 89.1
+        },
+        "at_support": {
+          "occurrences": 124,
+          "hit_rate": 0.5403,
+          "avg_move_after_pct": -0.0151,
+          "avg_raw_forward_pct": -0.0151,
+          "avg_duration_min": 496.9,
+          "avg_confidence": 83.5
+        },
+        "bearish_engulfing": {
+          "occurrences": 114,
+          "hit_rate": 0.4737,
+          "avg_move_after_pct": -0.0216,
+          "avg_raw_forward_pct": 0.0216,
+          "avg_duration_min": 62.1,
+          "avg_confidence": 87.6
+        },
+        "bullish_engulfing": {
+          "occurrences": 115,
+          "hit_rate": 0.5652,
+          "avg_move_after_pct": 0.0677,
+          "avg_raw_forward_pct": 0.0677,
+          "avg_duration_min": 66.8,
+          "avg_confidence": 88.2
+        },
+        "doji": {
+          "occurrences": 129,
+          "hit_rate": 0.5349,
+          "avg_move_after_pct": 0.0184,
+          "avg_raw_forward_pct": 0.0184,
+          "avg_duration_min": 68.4,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 24,
+          "hit_rate": 0.625,
+          "avg_move_after_pct": 0.3162,
+          "avg_raw_forward_pct": 0.3162,
+          "avg_duration_min": 3680.0,
+          "avg_confidence": 67.6
+        },
+        "double_top": {
+          "occurrences": 33,
+          "hit_rate": 0.4848,
+          "avg_move_after_pct": -0.3762,
+          "avg_raw_forward_pct": 0.3762,
+          "avg_duration_min": 2630.9,
+          "avg_confidence": 66.3
+        },
+        "downtrend": {
+          "occurrences": 11,
+          "hit_rate": 0.3636,
+          "avg_move_after_pct": -0.3536,
+          "avg_raw_forward_pct": 0.3536,
+          "avg_duration_min": 120.0,
+          "avg_confidence": 12.8
+        },
+        "evening_star": {
+          "occurrences": 57,
+          "hit_rate": 0.4035,
+          "avg_move_after_pct": -0.0664,
+          "avg_raw_forward_pct": 0.0664,
+          "avg_duration_min": 65.3,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 76,
+          "hit_rate": 0.5132,
+          "avg_move_after_pct": 0.048,
+          "avg_raw_forward_pct": 0.048,
+          "avg_duration_min": 62.4,
+          "avg_confidence": 75.7
+        },
+        "head_and_shoulders": {
+          "occurrences": 144,
+          "hit_rate": 0.4653,
+          "avg_move_after_pct": -0.0951,
+          "avg_raw_forward_pct": 0.0951,
+          "avg_duration_min": 148.3,
+          "avg_confidence": 50.4
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 140,
+          "hit_rate": 0.5357,
+          "avg_move_after_pct": 0.0348,
+          "avg_raw_forward_pct": 0.0348,
+          "avg_duration_min": 138.4,
+          "avg_confidence": 50.5
+        },
+        "morning_star": {
+          "occurrences": 64,
+          "hit_rate": 0.6406,
+          "avg_move_after_pct": 0.1269,
+          "avg_raw_forward_pct": 0.1269,
+          "avg_duration_min": 67.5,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 276,
+          "hit_rate": 0.4746,
+          "avg_move_after_pct": -0.0737,
+          "avg_raw_forward_pct": 0.0737,
+          "avg_duration_min": 107.4,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 293,
+          "hit_rate": 0.5597,
+          "avg_move_after_pct": 0.0968,
+          "avg_raw_forward_pct": 0.0968,
+          "avg_duration_min": 103.0,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 54,
+          "hit_rate": 0.3889,
+          "avg_move_after_pct": -0.2046,
+          "avg_raw_forward_pct": 0.2046,
+          "avg_duration_min": 62.2,
+          "avg_confidence": 75.3
+        },
+        "sideways": {
+          "occurrences": 28,
+          "hit_rate": 0.6429,
+          "avg_move_after_pct": 0.407,
+          "avg_raw_forward_pct": 0.407,
+          "avg_duration_min": 3045.0,
+          "avg_confidence": 8.3
+        },
+        "uptrend": {
+          "occurrences": 16,
+          "hit_rate": 0.5625,
+          "avg_move_after_pct": 0.227,
+          "avg_raw_forward_pct": 0.227,
+          "avg_duration_min": 176.2,
+          "avg_confidence": 18.7
+        }
+      },
+      "ETH": {
+        "at_resistance": {
+          "occurrences": 153,
+          "hit_rate": 0.4641,
+          "avg_move_after_pct": -0.1088,
+          "avg_raw_forward_pct": 0.1088,
+          "avg_duration_min": 347.5,
+          "avg_confidence": 86.8
+        },
+        "at_support": {
+          "occurrences": 139,
+          "hit_rate": 0.6043,
+          "avg_move_after_pct": 0.0853,
+          "avg_raw_forward_pct": 0.0853,
+          "avg_duration_min": 434.7,
+          "avg_confidence": 83.1
+        },
+        "bearish_engulfing": {
+          "occurrences": 86,
+          "hit_rate": 0.4767,
+          "avg_move_after_pct": 0.2155,
+          "avg_raw_forward_pct": -0.2155,
+          "avg_duration_min": 62.8,
+          "avg_confidence": 87.4
+        },
+        "bullish_engulfing": {
+          "occurrences": 79,
+          "hit_rate": 0.4684,
+          "avg_move_after_pct": 0.0282,
+          "avg_raw_forward_pct": 0.0282,
+          "avg_duration_min": 64.6,
+          "avg_confidence": 86.5
+        },
+        "doji": {
+          "occurrences": 137,
+          "hit_rate": 0.4599,
+          "avg_move_after_pct": 0.006,
+          "avg_raw_forward_pct": 0.006,
+          "avg_duration_min": 65.3,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 29,
+          "hit_rate": 0.6552,
+          "avg_move_after_pct": 0.209,
+          "avg_raw_forward_pct": 0.209,
+          "avg_duration_min": 2977.2,
+          "avg_confidence": 68.9
+        },
+        "double_top": {
+          "occurrences": 26,
+          "hit_rate": 0.4231,
+          "avg_move_after_pct": -0.0927,
+          "avg_raw_forward_pct": 0.0927,
+          "avg_duration_min": 3385.4,
+          "avg_confidence": 69.8
+        },
+        "downtrend": {
+          "occurrences": 23,
+          "hit_rate": 0.5217,
+          "avg_move_after_pct": -0.0751,
+          "avg_raw_forward_pct": 0.0751,
+          "avg_duration_min": 148.7,
+          "avg_confidence": 16.4
+        },
+        "evening_star": {
+          "occurrences": 57,
+          "hit_rate": 0.386,
+          "avg_move_after_pct": -0.2127,
+          "avg_raw_forward_pct": 0.2127,
+          "avg_duration_min": 61.1,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 62,
+          "hit_rate": 0.6129,
+          "avg_move_after_pct": 0.1319,
+          "avg_raw_forward_pct": 0.1319,
+          "avg_duration_min": 63.9,
+          "avg_confidence": 76.0
+        },
+        "head_and_shoulders": {
+          "occurrences": 150,
+          "hit_rate": 0.4533,
+          "avg_move_after_pct": -0.0818,
+          "avg_raw_forward_pct": 0.0818,
+          "avg_duration_min": 140.0,
+          "avg_confidence": 50.7
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 156,
+          "hit_rate": 0.5513,
+          "avg_move_after_pct": 0.004,
+          "avg_raw_forward_pct": 0.004,
+          "avg_duration_min": 140.4,
+          "avg_confidence": 50.7
+        },
+        "morning_star": {
+          "occurrences": 55,
+          "hit_rate": 0.5455,
+          "avg_move_after_pct": 0.1024,
+          "avg_raw_forward_pct": 0.1024,
+          "avg_duration_min": 63.3,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 270,
+          "hit_rate": 0.4481,
+          "avg_move_after_pct": -0.0852,
+          "avg_raw_forward_pct": 0.0852,
+          "avg_duration_min": 107.8,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 290,
+          "hit_rate": 0.5379,
+          "avg_move_after_pct": 0.0741,
+          "avg_raw_forward_pct": 0.0741,
+          "avg_duration_min": 104.9,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 52,
+          "hit_rate": 0.4423,
+          "avg_move_after_pct": 0.0734,
+          "avg_raw_forward_pct": -0.0734,
+          "avg_duration_min": 62.3,
+          "avg_confidence": 75.2
+        },
+        "sideways": {
+          "occurrences": 49,
+          "hit_rate": 0.551,
+          "avg_move_after_pct": 0.0968,
+          "avg_raw_forward_pct": 0.0968,
+          "avg_duration_min": 1676.3,
+          "avg_confidence": 8.0
+        },
+        "uptrend": {
+          "occurrences": 25,
+          "hit_rate": 0.44,
+          "avg_move_after_pct": -0.2684,
+          "avg_raw_forward_pct": -0.2684,
+          "avg_duration_min": 153.6,
+          "avg_confidence": 19.6
+        }
+      },
+      "HYPE": {
+        "at_resistance": {
+          "occurrences": 202,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.1156,
+          "avg_raw_forward_pct": 0.1156,
+          "avg_duration_min": 200.2,
+          "avg_confidence": 69.0
+        },
+        "at_support": {
+          "occurrences": 198,
+          "hit_rate": 0.5556,
+          "avg_move_after_pct": 0.2784,
+          "avg_raw_forward_pct": 0.2784,
+          "avg_duration_min": 219.4,
+          "avg_confidence": 68.0
+        },
+        "bearish_engulfing": {
+          "occurrences": 89,
+          "hit_rate": 0.5618,
+          "avg_move_after_pct": 0.167,
+          "avg_raw_forward_pct": -0.167,
+          "avg_duration_min": 66.1,
+          "avg_confidence": 90.7
+        },
+        "bullish_engulfing": {
+          "occurrences": 78,
+          "hit_rate": 0.5385,
+          "avg_move_after_pct": 0.3199,
+          "avg_raw_forward_pct": 0.3199,
+          "avg_duration_min": 61.5,
+          "avg_confidence": 93.1
+        },
+        "doji": {
+          "occurrences": 115,
+          "hit_rate": 0.6,
+          "avg_move_after_pct": 0.3118,
+          "avg_raw_forward_pct": 0.3118,
+          "avg_duration_min": 63.7,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 75,
+          "hit_rate": 0.4933,
+          "avg_move_after_pct": 0.0764,
+          "avg_raw_forward_pct": 0.0764,
+          "avg_duration_min": 1074.4,
+          "avg_confidence": 70.2
+        },
+        "double_top": {
+          "occurrences": 83,
+          "hit_rate": 0.4699,
+          "avg_move_after_pct": -0.2243,
+          "avg_raw_forward_pct": 0.2243,
+          "avg_duration_min": 964.3,
+          "avg_confidence": 69.8
+        },
+        "downtrend": {
+          "occurrences": 58,
+          "hit_rate": 0.4655,
+          "avg_move_after_pct": -0.2281,
+          "avg_raw_forward_pct": 0.2281,
+          "avg_duration_min": 168.6,
+          "avg_confidence": 16.1
+        },
+        "evening_star": {
+          "occurrences": 68,
+          "hit_rate": 0.4853,
+          "avg_move_after_pct": -0.1908,
+          "avg_raw_forward_pct": 0.1908,
+          "avg_duration_min": 66.2,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 54,
+          "hit_rate": 0.5556,
+          "avg_move_after_pct": 0.3665,
+          "avg_raw_forward_pct": 0.3665,
+          "avg_duration_min": 61.1,
+          "avg_confidence": 74.6
+        },
+        "head_and_shoulders": {
+          "occurrences": 126,
+          "hit_rate": 0.4603,
+          "avg_move_after_pct": -0.1349,
+          "avg_raw_forward_pct": 0.1349,
+          "avg_duration_min": 154.3,
+          "avg_confidence": 50.8
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 145,
+          "hit_rate": 0.4966,
+          "avg_move_after_pct": 0.1946,
+          "avg_raw_forward_pct": 0.1946,
+          "avg_duration_min": 139.9,
+          "avg_confidence": 51.0
+        },
+        "morning_star": {
+          "occurrences": 57,
+          "hit_rate": 0.4737,
+          "avg_move_after_pct": -0.0942,
+          "avg_raw_forward_pct": -0.0942,
+          "avg_duration_min": 63.2,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 278,
+          "hit_rate": 0.4784,
+          "avg_move_after_pct": -0.0625,
+          "avg_raw_forward_pct": 0.0625,
+          "avg_duration_min": 112.7,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 272,
+          "hit_rate": 0.5294,
+          "avg_move_after_pct": 0.0691,
+          "avg_raw_forward_pct": 0.0691,
+          "avg_duration_min": 112.7,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 55,
+          "hit_rate": 0.4364,
+          "avg_move_after_pct": -0.0351,
+          "avg_raw_forward_pct": 0.0351,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 76.6
+        },
+        "sideways": {
+          "occurrences": 113,
+          "hit_rate": 0.5044,
+          "avg_move_after_pct": 0.0436,
+          "avg_raw_forward_pct": 0.0436,
+          "avg_duration_min": 618.1,
+          "avg_confidence": 8.0
+        },
+        "uptrend": {
+          "occurrences": 55,
+          "hit_rate": 0.5091,
+          "avg_move_after_pct": 0.2653,
+          "avg_raw_forward_pct": 0.2653,
+          "avg_duration_min": 177.8,
+          "avg_confidence": 18.5
+        }
+      },
+      "NEAR": {
+        "at_resistance": {
+          "occurrences": 200,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.2327,
+          "avg_raw_forward_pct": 0.2327,
+          "avg_duration_min": 135.9,
+          "avg_confidence": 59.5
+        },
+        "at_support": {
+          "occurrences": 195,
+          "hit_rate": 0.5077,
+          "avg_move_after_pct": 0.2808,
+          "avg_raw_forward_pct": 0.2808,
+          "avg_duration_min": 134.5,
+          "avg_confidence": 61.8
+        },
+        "bearish_engulfing": {
+          "occurrences": 79,
+          "hit_rate": 0.5063,
+          "avg_move_after_pct": -0.3934,
+          "avg_raw_forward_pct": 0.3934,
+          "avg_duration_min": 63.0,
+          "avg_confidence": 92.0
+        },
+        "bullish_engulfing": {
+          "occurrences": 62,
+          "hit_rate": 0.5323,
+          "avg_move_after_pct": 0.4805,
+          "avg_raw_forward_pct": 0.4805,
+          "avg_duration_min": 62.9,
+          "avg_confidence": 90.9
+        },
+        "doji": {
+          "occurrences": 127,
+          "hit_rate": 0.4882,
+          "avg_move_after_pct": 0.496,
+          "avg_raw_forward_pct": 0.496,
+          "avg_duration_min": 68.0,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 122,
+          "hit_rate": 0.4344,
+          "avg_move_after_pct": 0.117,
+          "avg_raw_forward_pct": 0.117,
+          "avg_duration_min": 567.0,
+          "avg_confidence": 75.4
+        },
+        "double_top": {
+          "occurrences": 140,
+          "hit_rate": 0.4929,
+          "avg_move_after_pct": -0.1114,
+          "avg_raw_forward_pct": 0.1114,
+          "avg_duration_min": 503.1,
+          "avg_confidence": 74.9
+        },
+        "downtrend": {
+          "occurrences": 93,
+          "hit_rate": 0.4409,
+          "avg_move_after_pct": -0.2738,
+          "avg_raw_forward_pct": 0.2738,
+          "avg_duration_min": 190.3,
+          "avg_confidence": 20.5
+        },
+        "evening_star": {
+          "occurrences": 66,
+          "hit_rate": 0.4394,
+          "avg_move_after_pct": -0.6301,
+          "avg_raw_forward_pct": 0.6301,
+          "avg_duration_min": 64.5,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 53,
+          "hit_rate": 0.4717,
+          "avg_move_after_pct": 0.2216,
+          "avg_raw_forward_pct": 0.2216,
+          "avg_duration_min": 63.4,
+          "avg_confidence": 75.4
+        },
+        "head_and_shoulders": {
+          "occurrences": 131,
+          "hit_rate": 0.5115,
+          "avg_move_after_pct": -0.3814,
+          "avg_raw_forward_pct": 0.3814,
+          "avg_duration_min": 147.0,
+          "avg_confidence": 51.7
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 124,
+          "hit_rate": 0.5161,
+          "avg_move_after_pct": 0.3199,
+          "avg_raw_forward_pct": 0.3199,
+          "avg_duration_min": 152.4,
+          "avg_confidence": 52.0
+        },
+        "morning_star": {
+          "occurrences": 66,
+          "hit_rate": 0.5909,
+          "avg_move_after_pct": 0.7838,
+          "avg_raw_forward_pct": 0.7838,
+          "avg_duration_min": 63.6,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 253,
+          "hit_rate": 0.4901,
+          "avg_move_after_pct": -0.3234,
+          "avg_raw_forward_pct": 0.3234,
+          "avg_duration_min": 133.8,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 253,
+          "hit_rate": 0.5257,
+          "avg_move_after_pct": 0.4444,
+          "avg_raw_forward_pct": 0.4444,
+          "avg_duration_min": 124.5,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 64,
+          "hit_rate": 0.5156,
+          "avg_move_after_pct": -0.4966,
+          "avg_raw_forward_pct": 0.4966,
+          "avg_duration_min": 62.8,
+          "avg_confidence": 77.5
+        },
+        "sideways": {
+          "occurrences": 187,
+          "hit_rate": 0.4332,
+          "avg_move_after_pct": 0.103,
+          "avg_raw_forward_pct": 0.103,
+          "avg_duration_min": 261.8,
+          "avg_confidence": 7.1
+        },
+        "uptrend": {
+          "occurrences": 96,
+          "hit_rate": 0.4479,
+          "avg_move_after_pct": 0.3481,
+          "avg_raw_forward_pct": 0.3481,
+          "avg_duration_min": 229.4,
+          "avg_confidence": 25.8
+        }
+      },
+      "SOL": {
+        "at_resistance": {
+          "occurrences": 181,
+          "hit_rate": 0.453,
+          "avg_move_after_pct": -0.0844,
+          "avg_raw_forward_pct": 0.0844,
+          "avg_duration_min": 279.1,
+          "avg_confidence": 75.9
+        },
+        "at_support": {
+          "occurrences": 171,
+          "hit_rate": 0.5263,
+          "avg_move_after_pct": 0.0877,
+          "avg_raw_forward_pct": 0.0877,
+          "avg_duration_min": 300.4,
+          "avg_confidence": 73.5
+        },
+        "bearish_engulfing": {
+          "occurrences": 109,
+          "hit_rate": 0.4312,
+          "avg_move_after_pct": -0.1192,
+          "avg_raw_forward_pct": 0.1192,
+          "avg_duration_min": 63.9,
+          "avg_confidence": 88.4
+        },
+        "bullish_engulfing": {
+          "occurrences": 92,
+          "hit_rate": 0.4457,
+          "avg_move_after_pct": 0.1546,
+          "avg_raw_forward_pct": 0.1546,
+          "avg_duration_min": 63.9,
+          "avg_confidence": 90.0
+        },
+        "doji": {
+          "occurrences": 143,
+          "hit_rate": 0.4476,
+          "avg_move_after_pct": -0.1111,
+          "avg_raw_forward_pct": -0.1111,
+          "avg_duration_min": 69.7,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 60,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.2698,
+          "avg_raw_forward_pct": 0.2698,
+          "avg_duration_min": 1382.0,
+          "avg_confidence": 69.3
+        },
+        "double_top": {
+          "occurrences": 63,
+          "hit_rate": 0.3968,
+          "avg_move_after_pct": -0.1759,
+          "avg_raw_forward_pct": 0.1759,
+          "avg_duration_min": 1310.5,
+          "avg_confidence": 69.2
+        },
+        "downtrend": {
+          "occurrences": 36,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.2034,
+          "avg_raw_forward_pct": -0.2034,
+          "avg_duration_min": 160.0,
+          "avg_confidence": 15.3
+        },
+        "evening_star": {
+          "occurrences": 66,
+          "hit_rate": 0.4848,
+          "avg_move_after_pct": -0.1539,
+          "avg_raw_forward_pct": 0.1539,
+          "avg_duration_min": 61.8,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 50,
+          "hit_rate": 0.58,
+          "avg_move_after_pct": 0.306,
+          "avg_raw_forward_pct": 0.306,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 76.2
+        },
+        "head_and_shoulders": {
+          "occurrences": 148,
+          "hit_rate": 0.4595,
+          "avg_move_after_pct": -0.1092,
+          "avg_raw_forward_pct": 0.1092,
+          "avg_duration_min": 141.9,
+          "avg_confidence": 50.8
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 146,
+          "hit_rate": 0.4795,
+          "avg_move_after_pct": -0.0021,
+          "avg_raw_forward_pct": -0.0021,
+          "avg_duration_min": 139.7,
+          "avg_confidence": 50.8
+        },
+        "morning_star": {
+          "occurrences": 50,
+          "hit_rate": 0.52,
+          "avg_move_after_pct": 0.077,
+          "avg_raw_forward_pct": 0.077,
+          "avg_duration_min": 62.4,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 283,
+          "hit_rate": 0.5018,
+          "avg_move_after_pct": -0.1103,
+          "avg_raw_forward_pct": 0.1103,
+          "avg_duration_min": 105.4,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 295,
+          "hit_rate": 0.4678,
+          "avg_move_after_pct": -0.0574,
+          "avg_raw_forward_pct": -0.0574,
+          "avg_duration_min": 102.9,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 45,
+          "hit_rate": 0.5333,
+          "avg_move_after_pct": 0.0336,
+          "avg_raw_forward_pct": -0.0336,
+          "avg_duration_min": 61.3,
+          "avg_confidence": 72.4
+        },
+        "sideways": {
+          "occurrences": 77,
+          "hit_rate": 0.5844,
+          "avg_move_after_pct": 0.1697,
+          "avg_raw_forward_pct": 0.1697,
+          "avg_duration_min": 992.7,
+          "avg_confidence": 8.2
+        },
+        "uptrend": {
+          "occurrences": 41,
+          "hit_rate": 0.4878,
+          "avg_move_after_pct": 0.0057,
+          "avg_raw_forward_pct": 0.0057,
+          "avg_duration_min": 175.6,
+          "avg_confidence": 19.1
+        }
+      },
+      "SUI": {
+        "at_resistance": {
+          "occurrences": 209,
+          "hit_rate": 0.445,
+          "avg_move_after_pct": -0.1618,
+          "avg_raw_forward_pct": 0.1618,
+          "avg_duration_min": 190.3,
+          "avg_confidence": 66.5
+        },
+        "at_support": {
+          "occurrences": 201,
+          "hit_rate": 0.5124,
+          "avg_move_after_pct": 0.1056,
+          "avg_raw_forward_pct": 0.1056,
+          "avg_duration_min": 203.9,
+          "avg_confidence": 63.5
+        },
+        "bearish_engulfing": {
+          "occurrences": 86,
+          "hit_rate": 0.5233,
+          "avg_move_after_pct": 0.0556,
+          "avg_raw_forward_pct": -0.0556,
+          "avg_duration_min": 62.8,
+          "avg_confidence": 88.9
+        },
+        "bullish_engulfing": {
+          "occurrences": 81,
+          "hit_rate": 0.4568,
+          "avg_move_after_pct": 0.2662,
+          "avg_raw_forward_pct": 0.2662,
+          "avg_duration_min": 61.5,
+          "avg_confidence": 89.8
+        },
+        "doji": {
+          "occurrences": 123,
+          "hit_rate": 0.4959,
+          "avg_move_after_pct": 0.0082,
+          "avg_raw_forward_pct": 0.0082,
+          "avg_duration_min": 65.9,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 100,
+          "hit_rate": 0.46,
+          "avg_move_after_pct": 0.1487,
+          "avg_raw_forward_pct": 0.1487,
+          "avg_duration_min": 771.0,
+          "avg_confidence": 72.7
+        },
+        "double_top": {
+          "occurrences": 101,
+          "hit_rate": 0.396,
+          "avg_move_after_pct": -0.5344,
+          "avg_raw_forward_pct": 0.5344,
+          "avg_duration_min": 738.4,
+          "avg_confidence": 72.0
+        },
+        "downtrend": {
+          "occurrences": 69,
+          "hit_rate": 0.4638,
+          "avg_move_after_pct": -0.2246,
+          "avg_raw_forward_pct": 0.2246,
+          "avg_duration_min": 171.3,
+          "avg_confidence": 19.5
+        },
+        "evening_star": {
+          "occurrences": 78,
+          "hit_rate": 0.3974,
+          "avg_move_after_pct": -0.3623,
+          "avg_raw_forward_pct": 0.3623,
+          "avg_duration_min": 60.8,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 59,
+          "hit_rate": 0.5424,
+          "avg_move_after_pct": 0.2248,
+          "avg_raw_forward_pct": 0.2248,
+          "avg_duration_min": 64.1,
+          "avg_confidence": 76.4
+        },
+        "head_and_shoulders": {
+          "occurrences": 141,
+          "hit_rate": 0.5674,
+          "avg_move_after_pct": -0.0994,
+          "avg_raw_forward_pct": 0.0994,
+          "avg_duration_min": 150.6,
+          "avg_confidence": 51.2
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 156,
+          "hit_rate": 0.5064,
+          "avg_move_after_pct": -0.0151,
+          "avg_raw_forward_pct": -0.0151,
+          "avg_duration_min": 137.7,
+          "avg_confidence": 51.3
+        },
+        "morning_star": {
+          "occurrences": 55,
+          "hit_rate": 0.4727,
+          "avg_move_after_pct": 0.1124,
+          "avg_raw_forward_pct": 0.1124,
+          "avg_duration_min": 61.1,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 262,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.0937,
+          "avg_raw_forward_pct": 0.0937,
+          "avg_duration_min": 120.7,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 269,
+          "hit_rate": 0.4907,
+          "avg_move_after_pct": -0.0561,
+          "avg_raw_forward_pct": -0.0561,
+          "avg_duration_min": 122.0,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 61,
+          "hit_rate": 0.6557,
+          "avg_move_after_pct": 0.3374,
+          "avg_raw_forward_pct": -0.3374,
+          "avg_duration_min": 62.0,
+          "avg_confidence": 78.2
+        },
+        "sideways": {
+          "occurrences": 138,
+          "hit_rate": 0.6159,
+          "avg_move_after_pct": 0.5155,
+          "avg_raw_forward_pct": 0.5155,
+          "avg_duration_min": 462.6,
+          "avg_confidence": 7.4
+        },
+        "uptrend": {
+          "occurrences": 70,
+          "hit_rate": 0.5143,
+          "avg_move_after_pct": 0.2372,
+          "avg_raw_forward_pct": 0.2372,
+          "avg_duration_min": 195.4,
+          "avg_confidence": 22.2
+        }
+      },
+      "TAO": {
+        "at_resistance": {
+          "occurrences": 199,
+          "hit_rate": 0.4824,
+          "avg_move_after_pct": -0.1177,
+          "avg_raw_forward_pct": 0.1177,
+          "avg_duration_min": 184.5,
+          "avg_confidence": 65.6
+        },
+        "at_support": {
+          "occurrences": 207,
+          "hit_rate": 0.5749,
+          "avg_move_after_pct": 0.1711,
+          "avg_raw_forward_pct": 0.1711,
+          "avg_duration_min": 187.2,
+          "avg_confidence": 64.9
+        },
+        "bearish_engulfing": {
+          "occurrences": 72,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.1408,
+          "avg_raw_forward_pct": -0.1408,
+          "avg_duration_min": 65.0,
+          "avg_confidence": 92.3
+        },
+        "bullish_engulfing": {
+          "occurrences": 70,
+          "hit_rate": 0.4286,
+          "avg_move_after_pct": -0.006,
+          "avg_raw_forward_pct": -0.006,
+          "avg_duration_min": 61.7,
+          "avg_confidence": 89.5
+        },
+        "doji": {
+          "occurrences": 112,
+          "hit_rate": 0.4821,
+          "avg_move_after_pct": -0.0047,
+          "avg_raw_forward_pct": -0.0047,
+          "avg_duration_min": 63.8,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 74,
+          "hit_rate": 0.4189,
+          "avg_move_after_pct": -0.1185,
+          "avg_raw_forward_pct": -0.1185,
+          "avg_duration_min": 1071.1,
+          "avg_confidence": 73.4
+        },
+        "double_top": {
+          "occurrences": 87,
+          "hit_rate": 0.5172,
+          "avg_move_after_pct": 0.0218,
+          "avg_raw_forward_pct": -0.0218,
+          "avg_duration_min": 912.4,
+          "avg_confidence": 72.9
+        },
+        "downtrend": {
+          "occurrences": 68,
+          "hit_rate": 0.3971,
+          "avg_move_after_pct": -0.0136,
+          "avg_raw_forward_pct": 0.0136,
+          "avg_duration_min": 181.8,
+          "avg_confidence": 20.1
+        },
+        "evening_star": {
+          "occurrences": 75,
+          "hit_rate": 0.4667,
+          "avg_move_after_pct": -0.0882,
+          "avg_raw_forward_pct": 0.0882,
+          "avg_duration_min": 61.6,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 46,
+          "hit_rate": 0.5217,
+          "avg_move_after_pct": 0.3264,
+          "avg_raw_forward_pct": 0.3264,
+          "avg_duration_min": 63.9,
+          "avg_confidence": 78.2
+        },
+        "head_and_shoulders": {
+          "occurrences": 124,
+          "hit_rate": 0.4919,
+          "avg_move_after_pct": -0.1624,
+          "avg_raw_forward_pct": 0.1624,
+          "avg_duration_min": 143.2,
+          "avg_confidence": 51.2
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 145,
+          "hit_rate": 0.4828,
+          "avg_move_after_pct": -0.1796,
+          "avg_raw_forward_pct": -0.1796,
+          "avg_duration_min": 148.6,
+          "avg_confidence": 51.2
+        },
+        "morning_star": {
+          "occurrences": 52,
+          "hit_rate": 0.4808,
+          "avg_move_after_pct": 0.2262,
+          "avg_raw_forward_pct": 0.2262,
+          "avg_duration_min": 61.2,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 276,
+          "hit_rate": 0.4565,
+          "avg_move_after_pct": -0.0474,
+          "avg_raw_forward_pct": 0.0474,
+          "avg_duration_min": 116.3,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 255,
+          "hit_rate": 0.5333,
+          "avg_move_after_pct": 0.1979,
+          "avg_raw_forward_pct": 0.1979,
+          "avg_duration_min": 125.6,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 69,
+          "hit_rate": 0.5072,
+          "avg_move_after_pct": -0.0285,
+          "avg_raw_forward_pct": 0.0285,
+          "avg_duration_min": 61.7,
+          "avg_confidence": 77.3
+        },
+        "sideways": {
+          "occurrences": 144,
+          "hit_rate": 0.5069,
+          "avg_move_after_pct": 0.036,
+          "avg_raw_forward_pct": 0.036,
+          "avg_duration_min": 435.4,
+          "avg_confidence": 7.6
+        },
+        "uptrend": {
+          "occurrences": 77,
+          "hit_rate": 0.5065,
+          "avg_move_after_pct": 0.0899,
+          "avg_raw_forward_pct": 0.0899,
+          "avg_duration_min": 185.5,
+          "avg_confidence": 20.1
+        }
+      },
+      "TRX": {
+        "at_resistance": {
+          "occurrences": 121,
+          "hit_rate": 0.5785,
+          "avg_move_after_pct": 0.0466,
+          "avg_raw_forward_pct": -0.0466,
+          "avg_duration_min": 471.1,
+          "avg_confidence": 93.5
+        },
+        "at_support": {
+          "occurrences": 95,
+          "hit_rate": 0.5789,
+          "avg_move_after_pct": 0.0505,
+          "avg_raw_forward_pct": 0.0505,
+          "avg_duration_min": 610.7,
+          "avg_confidence": 96.8
+        },
+        "bearish_engulfing": {
+          "occurrences": 91,
+          "hit_rate": 0.4945,
+          "avg_move_after_pct": 0.0118,
+          "avg_raw_forward_pct": -0.0118,
+          "avg_duration_min": 69.2,
+          "avg_confidence": 93.2
+        },
+        "bullish_engulfing": {
+          "occurrences": 95,
+          "hit_rate": 0.5579,
+          "avg_move_after_pct": 0.0094,
+          "avg_raw_forward_pct": 0.0094,
+          "avg_duration_min": 63.8,
+          "avg_confidence": 90.4
+        },
+        "doji": {
+          "occurrences": 116,
+          "hit_rate": 0.5431,
+          "avg_move_after_pct": -0.0022,
+          "avg_raw_forward_pct": -0.0022,
+          "avg_duration_min": 68.3,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 20,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.0495,
+          "avg_raw_forward_pct": 0.0495,
+          "avg_duration_min": 4476.0,
+          "avg_confidence": 63.1
+        },
+        "double_top": {
+          "occurrences": 29,
+          "hit_rate": 0.5172,
+          "avg_move_after_pct": -0.0506,
+          "avg_raw_forward_pct": 0.0506,
+          "avg_duration_min": 3128.3,
+          "avg_confidence": 63.4
+        },
+        "downtrend": {
+          "occurrences": 0,
+          "hit_rate": null,
+          "avg_move_after_pct": null,
+          "avg_raw_forward_pct": null,
+          "avg_duration_min": null,
+          "avg_confidence": null
+        },
+        "evening_star": {
+          "occurrences": 62,
+          "hit_rate": 0.5161,
+          "avg_move_after_pct": 0.0406,
+          "avg_raw_forward_pct": -0.0406,
+          "avg_duration_min": 66.8,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 70,
+          "hit_rate": 0.5571,
+          "avg_move_after_pct": 0.0705,
+          "avg_raw_forward_pct": 0.0705,
+          "avg_duration_min": 62.6,
+          "avg_confidence": 77.0
+        },
+        "head_and_shoulders": {
+          "occurrences": 125,
+          "hit_rate": 0.536,
+          "avg_move_after_pct": -0.011,
+          "avg_raw_forward_pct": 0.011,
+          "avg_duration_min": 159.4,
+          "avg_confidence": 50.3
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 126,
+          "hit_rate": 0.5238,
+          "avg_move_after_pct": 0.0066,
+          "avg_raw_forward_pct": 0.0066,
+          "avg_duration_min": 156.7,
+          "avg_confidence": 50.2
+        },
+        "morning_star": {
+          "occurrences": 51,
+          "hit_rate": 0.5294,
+          "avg_move_after_pct": 0.0504,
+          "avg_raw_forward_pct": 0.0504,
+          "avg_duration_min": 63.5,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 294,
+          "hit_rate": 0.483,
+          "avg_move_after_pct": 0.0103,
+          "avg_raw_forward_pct": -0.0103,
+          "avg_duration_min": 99.6,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 310,
+          "hit_rate": 0.4774,
+          "avg_move_after_pct": -0.0001,
+          "avg_raw_forward_pct": -0.0001,
+          "avg_duration_min": 100.5,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 55,
+          "hit_rate": 0.4545,
+          "avg_move_after_pct": 0.0128,
+          "avg_raw_forward_pct": -0.0128,
+          "avg_duration_min": 62.2,
+          "avg_confidence": 78.4
+        },
+        "sideways": {
+          "occurrences": 1,
+          "hit_rate": 0.0,
+          "avg_move_after_pct": -0.0485,
+          "avg_raw_forward_pct": -0.0485,
+          "avg_duration_min": 111420.0,
+          "avg_confidence": 9.6
+        },
+        "uptrend": {
+          "occurrences": 0,
+          "hit_rate": null,
+          "avg_move_after_pct": null,
+          "avg_raw_forward_pct": null,
+          "avg_duration_min": null,
+          "avg_confidence": null
+        }
+      },
+      "UNI": {
+        "at_resistance": {
+          "occurrences": 205,
+          "hit_rate": 0.4585,
+          "avg_move_after_pct": -0.2868,
+          "avg_raw_forward_pct": 0.2868,
+          "avg_duration_min": 161.3,
+          "avg_confidence": 60.1
+        },
+        "at_support": {
+          "occurrences": 211,
+          "hit_rate": 0.4597,
+          "avg_move_after_pct": 0.2197,
+          "avg_raw_forward_pct": 0.2197,
+          "avg_duration_min": 160.9,
+          "avg_confidence": 63.6
+        },
+        "bearish_engulfing": {
+          "occurrences": 70,
+          "hit_rate": 0.4429,
+          "avg_move_after_pct": -0.3526,
+          "avg_raw_forward_pct": 0.3526,
+          "avg_duration_min": 61.7,
+          "avg_confidence": 91.8
+        },
+        "bullish_engulfing": {
+          "occurrences": 84,
+          "hit_rate": 0.631,
+          "avg_move_after_pct": 0.7742,
+          "avg_raw_forward_pct": 0.7742,
+          "avg_duration_min": 65.0,
+          "avg_confidence": 92.0
+        },
+        "doji": {
+          "occurrences": 120,
+          "hit_rate": 0.475,
+          "avg_move_after_pct": 0.0303,
+          "avg_raw_forward_pct": 0.0303,
+          "avg_duration_min": 64.5,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 106,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.0099,
+          "avg_raw_forward_pct": 0.0099,
+          "avg_duration_min": 706.4,
+          "avg_confidence": 74.5
+        },
+        "double_top": {
+          "occurrences": 103,
+          "hit_rate": 0.4369,
+          "avg_move_after_pct": -0.5553,
+          "avg_raw_forward_pct": 0.5553,
+          "avg_duration_min": 722.9,
+          "avg_confidence": 73.3
+        },
+        "downtrend": {
+          "occurrences": 84,
+          "hit_rate": 0.4405,
+          "avg_move_after_pct": -0.2337,
+          "avg_raw_forward_pct": 0.2337,
+          "avg_duration_min": 174.3,
+          "avg_confidence": 19.8
+        },
+        "evening_star": {
+          "occurrences": 64,
+          "hit_rate": 0.4531,
+          "avg_move_after_pct": -0.4681,
+          "avg_raw_forward_pct": 0.4681,
+          "avg_duration_min": 61.9,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 49,
+          "hit_rate": 0.551,
+          "avg_move_after_pct": 0.1298,
+          "avg_raw_forward_pct": 0.1298,
+          "avg_duration_min": 61.2,
+          "avg_confidence": 77.4
+        },
+        "head_and_shoulders": {
+          "occurrences": 144,
+          "hit_rate": 0.5069,
+          "avg_move_after_pct": -0.3194,
+          "avg_raw_forward_pct": 0.3194,
+          "avg_duration_min": 137.5,
+          "avg_confidence": 51.7
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 154,
+          "hit_rate": 0.5455,
+          "avg_move_after_pct": 0.4799,
+          "avg_raw_forward_pct": 0.4799,
+          "avg_duration_min": 141.0,
+          "avg_confidence": 51.6
+        },
+        "morning_star": {
+          "occurrences": 61,
+          "hit_rate": 0.4918,
+          "avg_move_after_pct": 0.0697,
+          "avg_raw_forward_pct": 0.0697,
+          "avg_duration_min": 61.0,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 269,
+          "hit_rate": 0.4944,
+          "avg_move_after_pct": -0.3658,
+          "avg_raw_forward_pct": 0.3658,
+          "avg_duration_min": 113.1,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 278,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.2311,
+          "avg_raw_forward_pct": 0.2311,
+          "avg_duration_min": 123.5,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 55,
+          "hit_rate": 0.3818,
+          "avg_move_after_pct": -0.5161,
+          "avg_raw_forward_pct": 0.5161,
+          "avg_duration_min": 68.7,
+          "avg_confidence": 78.8
+        },
+        "sideways": {
+          "occurrences": 161,
+          "hit_rate": 0.4907,
+          "avg_move_after_pct": 0.3634,
+          "avg_raw_forward_pct": 0.3634,
+          "avg_duration_min": 350.7,
+          "avg_confidence": 7.4
+        },
+        "uptrend": {
+          "occurrences": 83,
+          "hit_rate": 0.5542,
+          "avg_move_after_pct": 0.7399,
+          "avg_raw_forward_pct": 0.7399,
+          "avg_duration_min": 214.0,
+          "avg_confidence": 24.6
+        }
+      },
+      "XRP": {
+        "at_resistance": {
+          "occurrences": 161,
+          "hit_rate": 0.5342,
+          "avg_move_after_pct": -0.1225,
+          "avg_raw_forward_pct": 0.1225,
+          "avg_duration_min": 291.4,
+          "avg_confidence": 75.1
+        },
+        "at_support": {
+          "occurrences": 166,
+          "hit_rate": 0.5663,
+          "avg_move_after_pct": 0.1114,
+          "avg_raw_forward_pct": 0.1114,
+          "avg_duration_min": 291.7,
+          "avg_confidence": 73.8
+        },
+        "bearish_engulfing": {
+          "occurrences": 77,
+          "hit_rate": 0.4545,
+          "avg_move_after_pct": -0.0076,
+          "avg_raw_forward_pct": 0.0076,
+          "avg_duration_min": 63.1,
+          "avg_confidence": 87.1
+        },
+        "bullish_engulfing": {
+          "occurrences": 77,
+          "hit_rate": 0.5065,
+          "avg_move_after_pct": 0.3693,
+          "avg_raw_forward_pct": 0.3693,
+          "avg_duration_min": 61.6,
+          "avg_confidence": 88.4
+        },
+        "doji": {
+          "occurrences": 142,
+          "hit_rate": 0.5211,
+          "avg_move_after_pct": 0.1092,
+          "avg_raw_forward_pct": 0.1092,
+          "avg_duration_min": 65.9,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 49,
+          "hit_rate": 0.551,
+          "avg_move_after_pct": 0.3098,
+          "avg_raw_forward_pct": 0.3098,
+          "avg_duration_min": 1681.2,
+          "avg_confidence": 73.1
+        },
+        "double_top": {
+          "occurrences": 62,
+          "hit_rate": 0.4516,
+          "avg_move_after_pct": -0.3128,
+          "avg_raw_forward_pct": 0.3128,
+          "avg_duration_min": 1327.7,
+          "avg_confidence": 71.7
+        },
+        "downtrend": {
+          "occurrences": 43,
+          "hit_rate": 0.4884,
+          "avg_move_after_pct": -0.1651,
+          "avg_raw_forward_pct": 0.1651,
+          "avg_duration_min": 166.0,
+          "avg_confidence": 18.6
+        },
+        "evening_star": {
+          "occurrences": 65,
+          "hit_rate": 0.5231,
+          "avg_move_after_pct": 0.0522,
+          "avg_raw_forward_pct": -0.0522,
+          "avg_duration_min": 62.8,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 46,
+          "hit_rate": 0.5435,
+          "avg_move_after_pct": 0.215,
+          "avg_raw_forward_pct": 0.215,
+          "avg_duration_min": 66.5,
+          "avg_confidence": 74.4
+        },
+        "head_and_shoulders": {
+          "occurrences": 147,
+          "hit_rate": 0.4762,
+          "avg_move_after_pct": -0.2672,
+          "avg_raw_forward_pct": 0.2672,
+          "avg_duration_min": 150.2,
+          "avg_confidence": 51.1
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 154,
+          "hit_rate": 0.526,
+          "avg_move_after_pct": 0.1734,
+          "avg_raw_forward_pct": 0.1734,
+          "avg_duration_min": 138.3,
+          "avg_confidence": 51.1
+        },
+        "morning_star": {
+          "occurrences": 43,
+          "hit_rate": 0.5349,
+          "avg_move_after_pct": 0.267,
+          "avg_raw_forward_pct": 0.267,
+          "avg_duration_min": 62.8,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 273,
+          "hit_rate": 0.4872,
+          "avg_move_after_pct": -0.0334,
+          "avg_raw_forward_pct": 0.0334,
+          "avg_duration_min": 108.1,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 265,
+          "hit_rate": 0.5321,
+          "avg_move_after_pct": 0.1058,
+          "avg_raw_forward_pct": 0.1058,
+          "avg_duration_min": 115.9,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 50,
+          "hit_rate": 0.44,
+          "avg_move_after_pct": -0.0742,
+          "avg_raw_forward_pct": 0.0742,
+          "avg_duration_min": 61.2,
+          "avg_confidence": 73.9
+        },
+        "sideways": {
+          "occurrences": 87,
+          "hit_rate": 0.5517,
+          "avg_move_after_pct": 0.2463,
+          "avg_raw_forward_pct": 0.2463,
+          "avg_duration_min": 842.8,
+          "avg_confidence": 7.9
+        },
+        "uptrend": {
+          "occurrences": 44,
+          "hit_rate": 0.5455,
+          "avg_move_after_pct": 0.4073,
+          "avg_raw_forward_pct": 0.4073,
+          "avg_duration_min": 203.2,
+          "avg_confidence": 21.7
+        }
+      },
+      "ZEC": {
+        "at_resistance": {
+          "occurrences": 197,
+          "hit_rate": 0.4467,
+          "avg_move_after_pct": -0.2837,
+          "avg_raw_forward_pct": 0.2837,
+          "avg_duration_min": 173.3,
+          "avg_confidence": 64.1
+        },
+        "at_support": {
+          "occurrences": 201,
+          "hit_rate": 0.5473,
+          "avg_move_after_pct": 0.2741,
+          "avg_raw_forward_pct": 0.2741,
+          "avg_duration_min": 157.3,
+          "avg_confidence": 62.5
+        },
+        "bearish_engulfing": {
+          "occurrences": 70,
+          "hit_rate": 0.5714,
+          "avg_move_after_pct": 0.3724,
+          "avg_raw_forward_pct": -0.3724,
+          "avg_duration_min": 61.7,
+          "avg_confidence": 90.5
+        },
+        "bullish_engulfing": {
+          "occurrences": 74,
+          "hit_rate": 0.5541,
+          "avg_move_after_pct": 0.3917,
+          "avg_raw_forward_pct": 0.3917,
+          "avg_duration_min": 61.6,
+          "avg_confidence": 87.2
+        },
+        "doji": {
+          "occurrences": 124,
+          "hit_rate": 0.4839,
+          "avg_move_after_pct": 0.0277,
+          "avg_raw_forward_pct": 0.0277,
+          "avg_duration_min": 65.3,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 107,
+          "hit_rate": 0.6075,
+          "avg_move_after_pct": 0.4924,
+          "avg_raw_forward_pct": 0.4924,
+          "avg_duration_min": 693.6,
+          "avg_confidence": 74.8
+        },
+        "double_top": {
+          "occurrences": 101,
+          "hit_rate": 0.5347,
+          "avg_move_after_pct": -0.3774,
+          "avg_raw_forward_pct": 0.3774,
+          "avg_duration_min": 749.7,
+          "avg_confidence": 75.3
+        },
+        "downtrend": {
+          "occurrences": 79,
+          "hit_rate": 0.519,
+          "avg_move_after_pct": -0.3306,
+          "avg_raw_forward_pct": 0.3306,
+          "avg_duration_min": 188.4,
+          "avg_confidence": 21.1
+        },
+        "evening_star": {
+          "occurrences": 62,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.2955,
+          "avg_raw_forward_pct": 0.2955,
+          "avg_duration_min": 61.0,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 50,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.3333,
+          "avg_raw_forward_pct": 0.3333,
+          "avg_duration_min": 63.6,
+          "avg_confidence": 75.1
+        },
+        "head_and_shoulders": {
+          "occurrences": 153,
+          "hit_rate": 0.4706,
+          "avg_move_after_pct": -0.0857,
+          "avg_raw_forward_pct": 0.0857,
+          "avg_duration_min": 135.3,
+          "avg_confidence": 51.4
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 132,
+          "hit_rate": 0.5152,
+          "avg_move_after_pct": 0.1799,
+          "avg_raw_forward_pct": 0.1799,
+          "avg_duration_min": 149.1,
+          "avg_confidence": 51.6
+        },
+        "morning_star": {
+          "occurrences": 59,
+          "hit_rate": 0.4746,
+          "avg_move_after_pct": 0.3812,
+          "avg_raw_forward_pct": 0.3812,
+          "avg_duration_min": 61.0,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 273,
+          "hit_rate": 0.4432,
+          "avg_move_after_pct": -0.4827,
+          "avg_raw_forward_pct": 0.4827,
+          "avg_duration_min": 122.6,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 259,
+          "hit_rate": 0.4942,
+          "avg_move_after_pct": 0.2094,
+          "avg_raw_forward_pct": 0.2094,
+          "avg_duration_min": 123.9,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 74,
+          "hit_rate": 0.4054,
+          "avg_move_after_pct": -0.3037,
+          "avg_raw_forward_pct": 0.3037,
+          "avg_duration_min": 62.4,
+          "avg_confidence": 74.8
+        },
+        "sideways": {
+          "occurrences": 164,
+          "hit_rate": 0.4878,
+          "avg_move_after_pct": 0.1016,
+          "avg_raw_forward_pct": 0.1016,
+          "avg_duration_min": 337.7,
+          "avg_confidence": 7.4
+        },
+        "uptrend": {
+          "occurrences": 88,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.3788,
+          "avg_raw_forward_pct": 0.3788,
+          "avg_duration_min": 208.6,
+          "avg_confidence": 24.5
+        }
+      }
+    },
+    "tune": {
+      "ADA": {
+        "at_resistance": {
+          "occurrences": 85,
+          "hit_rate": 0.6118,
+          "avg_move_after_pct": 0.3839,
+          "avg_raw_forward_pct": -0.3839,
+          "avg_duration_min": 276.7,
+          "avg_confidence": 74.3
+        },
+        "at_support": {
+          "occurrences": 83,
+          "hit_rate": 0.4699,
+          "avg_move_after_pct": -0.0554,
+          "avg_raw_forward_pct": -0.0554,
+          "avg_duration_min": 262.4,
+          "avg_confidence": 77.9
+        },
+        "bearish_engulfing": {
+          "occurrences": 41,
+          "hit_rate": 0.439,
+          "avg_move_after_pct": -0.0034,
+          "avg_raw_forward_pct": 0.0034,
+          "avg_duration_min": 64.4,
+          "avg_confidence": 94.5
+        },
+        "bullish_engulfing": {
+          "occurrences": 44,
+          "hit_rate": 0.4545,
+          "avg_move_after_pct": -0.0668,
+          "avg_raw_forward_pct": -0.0668,
+          "avg_duration_min": 65.5,
+          "avg_confidence": 92.1
+        },
+        "doji": {
+          "occurrences": 54,
+          "hit_rate": 0.3889,
+          "avg_move_after_pct": -0.359,
+          "avg_raw_forward_pct": -0.359,
+          "avg_duration_min": 66.7,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 28,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.1155,
+          "avg_raw_forward_pct": 0.1155,
+          "avg_duration_min": 1367.1,
+          "avg_confidence": 71.6
+        },
+        "double_top": {
+          "occurrences": 18,
+          "hit_rate": 0.2778,
+          "avg_move_after_pct": -0.0018,
+          "avg_raw_forward_pct": 0.0018,
+          "avg_duration_min": 2240.0,
+          "avg_confidence": 71.4
+        },
+        "downtrend": {
+          "occurrences": 29,
+          "hit_rate": 0.3103,
+          "avg_move_after_pct": -0.0048,
+          "avg_raw_forward_pct": 0.0048,
+          "avg_duration_min": 169.7,
+          "avg_confidence": 17.5
+        },
+        "evening_star": {
+          "occurrences": 24,
+          "hit_rate": 0.5833,
+          "avg_move_after_pct": 0.106,
+          "avg_raw_forward_pct": -0.106,
+          "avg_duration_min": 65.0,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 25,
+          "hit_rate": 0.48,
+          "avg_move_after_pct": -0.1611,
+          "avg_raw_forward_pct": -0.1611,
+          "avg_duration_min": 64.8,
+          "avg_confidence": 73.9
+        },
+        "head_and_shoulders": {
+          "occurrences": 69,
+          "hit_rate": 0.6087,
+          "avg_move_after_pct": 0.3681,
+          "avg_raw_forward_pct": -0.3681,
+          "avg_duration_min": 142.6,
+          "avg_confidence": 50.9
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 79,
+          "hit_rate": 0.4557,
+          "avg_move_after_pct": -0.145,
+          "avg_raw_forward_pct": -0.145,
+          "avg_duration_min": 139.0,
+          "avg_confidence": 51.2
+        },
+        "morning_star": {
+          "occurrences": 32,
+          "hit_rate": 0.375,
+          "avg_move_after_pct": -0.1831,
+          "avg_raw_forward_pct": -0.1831,
+          "avg_duration_min": 61.9,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 134,
+          "hit_rate": 0.5448,
+          "avg_move_after_pct": 0.191,
+          "avg_raw_forward_pct": -0.191,
+          "avg_duration_min": 107.9,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 145,
+          "hit_rate": 0.4207,
+          "avg_move_after_pct": -0.2075,
+          "avg_raw_forward_pct": -0.2075,
+          "avg_duration_min": 100.6,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 35,
+          "hit_rate": 0.4857,
+          "avg_move_after_pct": 0.1312,
+          "avg_raw_forward_pct": -0.1312,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 78.3
+        },
+        "sideways": {
+          "occurrences": 45,
+          "hit_rate": 0.4889,
+          "avg_move_after_pct": -0.0814,
+          "avg_raw_forward_pct": -0.0814,
+          "avg_duration_min": 773.3,
+          "avg_confidence": 7.7
+        },
+        "uptrend": {
+          "occurrences": 17,
+          "hit_rate": 0.4706,
+          "avg_move_after_pct": -0.0232,
+          "avg_raw_forward_pct": -0.0232,
+          "avg_duration_min": 144.7,
+          "avg_confidence": 17.9
+        }
+      },
+      "AVAX": {
+        "at_resistance": {
+          "occurrences": 97,
+          "hit_rate": 0.567,
+          "avg_move_after_pct": 0.1741,
+          "avg_raw_forward_pct": -0.1741,
+          "avg_duration_min": 215.9,
+          "avg_confidence": 67.2
+        },
+        "at_support": {
+          "occurrences": 89,
+          "hit_rate": 0.5056,
+          "avg_move_after_pct": 0.0682,
+          "avg_raw_forward_pct": 0.0682,
+          "avg_duration_min": 233.3,
+          "avg_confidence": 70.8
+        },
+        "bearish_engulfing": {
+          "occurrences": 51,
+          "hit_rate": 0.6471,
+          "avg_move_after_pct": 0.2939,
+          "avg_raw_forward_pct": -0.2939,
+          "avg_duration_min": 64.7,
+          "avg_confidence": 92.4
+        },
+        "bullish_engulfing": {
+          "occurrences": 36,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.2452,
+          "avg_raw_forward_pct": -0.2452,
+          "avg_duration_min": 63.3,
+          "avg_confidence": 94.5
+        },
+        "doji": {
+          "occurrences": 57,
+          "hit_rate": 0.5614,
+          "avg_move_after_pct": -0.0783,
+          "avg_raw_forward_pct": -0.0783,
+          "avg_duration_min": 66.3,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 40,
+          "hit_rate": 0.425,
+          "avg_move_after_pct": -0.158,
+          "avg_raw_forward_pct": -0.158,
+          "avg_duration_min": 970.5,
+          "avg_confidence": 69.8
+        },
+        "double_top": {
+          "occurrences": 35,
+          "hit_rate": 0.6,
+          "avg_move_after_pct": 0.1611,
+          "avg_raw_forward_pct": -0.1611,
+          "avg_duration_min": 1105.7,
+          "avg_confidence": 69.8
+        },
+        "downtrend": {
+          "occurrences": 32,
+          "hit_rate": 0.4062,
+          "avg_move_after_pct": 0.0623,
+          "avg_raw_forward_pct": -0.0623,
+          "avg_duration_min": 166.9,
+          "avg_confidence": 18.1
+        },
+        "evening_star": {
+          "occurrences": 27,
+          "hit_rate": 0.7037,
+          "avg_move_after_pct": 0.3957,
+          "avg_raw_forward_pct": -0.3957,
+          "avg_duration_min": 66.7,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 25,
+          "hit_rate": 0.36,
+          "avg_move_after_pct": -0.4036,
+          "avg_raw_forward_pct": -0.4036,
+          "avg_duration_min": 62.4,
+          "avg_confidence": 75.3
+        },
+        "head_and_shoulders": {
+          "occurrences": 63,
+          "hit_rate": 0.5397,
+          "avg_move_after_pct": 0.1638,
+          "avg_raw_forward_pct": -0.1638,
+          "avg_duration_min": 141.9,
+          "avg_confidence": 51.1
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 64,
+          "hit_rate": 0.3594,
+          "avg_move_after_pct": -0.0531,
+          "avg_raw_forward_pct": -0.0531,
+          "avg_duration_min": 145.3,
+          "avg_confidence": 51.2
+        },
+        "morning_star": {
+          "occurrences": 28,
+          "hit_rate": 0.4643,
+          "avg_move_after_pct": 0.0622,
+          "avg_raw_forward_pct": 0.0622,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 138,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.0578,
+          "avg_raw_forward_pct": 0.0578,
+          "avg_duration_min": 112.2,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 123,
+          "hit_rate": 0.4472,
+          "avg_move_after_pct": -0.1269,
+          "avg_raw_forward_pct": -0.1269,
+          "avg_duration_min": 122.4,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 40,
+          "hit_rate": 0.475,
+          "avg_move_after_pct": 0.098,
+          "avg_raw_forward_pct": -0.098,
+          "avg_duration_min": 61.5,
+          "avg_confidence": 78.6
+        },
+        "sideways": {
+          "occurrences": 51,
+          "hit_rate": 0.3529,
+          "avg_move_after_pct": -0.0028,
+          "avg_raw_forward_pct": -0.0028,
+          "avg_duration_min": 656.5,
+          "avg_confidence": 7.8
+        },
+        "uptrend": {
+          "occurrences": 19,
+          "hit_rate": 0.3684,
+          "avg_move_after_pct": 0.2014,
+          "avg_raw_forward_pct": 0.2014,
+          "avg_duration_min": 189.5,
+          "avg_confidence": 21.4
+        }
+      },
+      "BTC": {
+        "at_resistance": {
+          "occurrences": 69,
+          "hit_rate": 0.5652,
+          "avg_move_after_pct": 0.0954,
+          "avg_raw_forward_pct": -0.0954,
+          "avg_duration_min": 413.0,
+          "avg_confidence": 87.9
+        },
+        "at_support": {
+          "occurrences": 71,
+          "hit_rate": 0.3803,
+          "avg_move_after_pct": -0.2319,
+          "avg_raw_forward_pct": -0.2319,
+          "avg_duration_min": 404.8,
+          "avg_confidence": 89.6
+        },
+        "bearish_engulfing": {
+          "occurrences": 56,
+          "hit_rate": 0.4464,
+          "avg_move_after_pct": -0.024,
+          "avg_raw_forward_pct": 0.024,
+          "avg_duration_min": 63.2,
+          "avg_confidence": 86.5
+        },
+        "bullish_engulfing": {
+          "occurrences": 67,
+          "hit_rate": 0.4328,
+          "avg_move_after_pct": -0.1018,
+          "avg_raw_forward_pct": -0.1018,
+          "avg_duration_min": 67.2,
+          "avg_confidence": 84.7
+        },
+        "doji": {
+          "occurrences": 67,
+          "hit_rate": 0.3731,
+          "avg_move_after_pct": -0.2354,
+          "avg_raw_forward_pct": -0.2354,
+          "avg_duration_min": 64.5,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 10,
+          "hit_rate": 0.6,
+          "avg_move_after_pct": -0.0097,
+          "avg_raw_forward_pct": -0.0097,
+          "avg_duration_min": 3972.0,
+          "avg_confidence": 67.5
+        },
+        "double_top": {
+          "occurrences": 13,
+          "hit_rate": 0.4615,
+          "avg_move_after_pct": 0.1371,
+          "avg_raw_forward_pct": -0.1371,
+          "avg_duration_min": 3036.9,
+          "avg_confidence": 67.5
+        },
+        "downtrend": {
+          "occurrences": 9,
+          "hit_rate": 0.5556,
+          "avg_move_after_pct": 0.1574,
+          "avg_raw_forward_pct": -0.1574,
+          "avg_duration_min": 180.0,
+          "avg_confidence": 15.4
+        },
+        "evening_star": {
+          "occurrences": 29,
+          "hit_rate": 0.5172,
+          "avg_move_after_pct": 0.0449,
+          "avg_raw_forward_pct": -0.0449,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 21,
+          "hit_rate": 0.4762,
+          "avg_move_after_pct": -0.2391,
+          "avg_raw_forward_pct": -0.2391,
+          "avg_duration_min": 62.9,
+          "avg_confidence": 76.4
+        },
+        "head_and_shoulders": {
+          "occurrences": 64,
+          "hit_rate": 0.4531,
+          "avg_move_after_pct": -0.003,
+          "avg_raw_forward_pct": 0.003,
+          "avg_duration_min": 146.2,
+          "avg_confidence": 50.4
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 76,
+          "hit_rate": 0.4342,
+          "avg_move_after_pct": -0.0712,
+          "avg_raw_forward_pct": -0.0712,
+          "avg_duration_min": 155.5,
+          "avg_confidence": 50.6
+        },
+        "morning_star": {
+          "occurrences": 16,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.0196,
+          "avg_raw_forward_pct": -0.0196,
+          "avg_duration_min": 67.5,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 148,
+          "hit_rate": 0.5338,
+          "avg_move_after_pct": 0.0151,
+          "avg_raw_forward_pct": -0.0151,
+          "avg_duration_min": 103.0,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 140,
+          "hit_rate": 0.4357,
+          "avg_move_after_pct": -0.1282,
+          "avg_raw_forward_pct": -0.1282,
+          "avg_duration_min": 97.7,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 29,
+          "hit_rate": 0.6207,
+          "avg_move_after_pct": 0.0944,
+          "avg_raw_forward_pct": -0.0944,
+          "avg_duration_min": 68.3,
+          "avg_confidence": 77.6
+        },
+        "sideways": {
+          "occurrences": 16,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.1776,
+          "avg_raw_forward_pct": -0.1776,
+          "avg_duration_min": 2490.0,
+          "avg_confidence": 8.1
+        },
+        "uptrend": {
+          "occurrences": 7,
+          "hit_rate": 0.2857,
+          "avg_move_after_pct": -0.1749,
+          "avg_raw_forward_pct": -0.1749,
+          "avg_duration_min": 128.6,
+          "avg_confidence": 14.2
+        }
+      },
+      "ETH": {
+        "at_resistance": {
+          "occurrences": 76,
+          "hit_rate": 0.5395,
+          "avg_move_after_pct": 0.0166,
+          "avg_raw_forward_pct": -0.0166,
+          "avg_duration_min": 346.6,
+          "avg_confidence": 82.7
+        },
+        "at_support": {
+          "occurrences": 66,
+          "hit_rate": 0.4697,
+          "avg_move_after_pct": -0.171,
+          "avg_raw_forward_pct": -0.171,
+          "avg_duration_min": 422.7,
+          "avg_confidence": 85.5
+        },
+        "bearish_engulfing": {
+          "occurrences": 53,
+          "hit_rate": 0.4528,
+          "avg_move_after_pct": 0.1481,
+          "avg_raw_forward_pct": -0.1481,
+          "avg_duration_min": 63.4,
+          "avg_confidence": 89.5
+        },
+        "bullish_engulfing": {
+          "occurrences": 52,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.0029,
+          "avg_raw_forward_pct": 0.0029,
+          "avg_duration_min": 63.5,
+          "avg_confidence": 90.6
+        },
+        "doji": {
+          "occurrences": 65,
+          "hit_rate": 0.5077,
+          "avg_move_after_pct": -0.0807,
+          "avg_raw_forward_pct": -0.0807,
+          "avg_duration_min": 63.7,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 18,
+          "hit_rate": 0.5556,
+          "avg_move_after_pct": 0.3248,
+          "avg_raw_forward_pct": 0.3248,
+          "avg_duration_min": 2243.3,
+          "avg_confidence": 69.4
+        },
+        "double_top": {
+          "occurrences": 12,
+          "hit_rate": 0.5833,
+          "avg_move_after_pct": 0.1569,
+          "avg_raw_forward_pct": -0.1569,
+          "avg_duration_min": 3275.0,
+          "avg_confidence": 71.6
+        },
+        "downtrend": {
+          "occurrences": 16,
+          "hit_rate": 0.3125,
+          "avg_move_after_pct": -0.1586,
+          "avg_raw_forward_pct": 0.1586,
+          "avg_duration_min": 180.0,
+          "avg_confidence": 18.0
+        },
+        "evening_star": {
+          "occurrences": 23,
+          "hit_rate": 0.6087,
+          "avg_move_after_pct": 0.0826,
+          "avg_raw_forward_pct": -0.0826,
+          "avg_duration_min": 70.4,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 27,
+          "hit_rate": 0.4444,
+          "avg_move_after_pct": -0.379,
+          "avg_raw_forward_pct": -0.379,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 76.3
+        },
+        "head_and_shoulders": {
+          "occurrences": 74,
+          "hit_rate": 0.473,
+          "avg_move_after_pct": 0.0875,
+          "avg_raw_forward_pct": -0.0875,
+          "avg_duration_min": 158.1,
+          "avg_confidence": 50.6
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 74,
+          "hit_rate": 0.4459,
+          "avg_move_after_pct": -0.2791,
+          "avg_raw_forward_pct": -0.2791,
+          "avg_duration_min": 143.5,
+          "avg_confidence": 50.9
+        },
+        "morning_star": {
+          "occurrences": 26,
+          "hit_rate": 0.3846,
+          "avg_move_after_pct": -0.2694,
+          "avg_raw_forward_pct": -0.2694,
+          "avg_duration_min": 62.3,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 129,
+          "hit_rate": 0.4651,
+          "avg_move_after_pct": 0.0473,
+          "avg_raw_forward_pct": -0.0473,
+          "avg_duration_min": 116.7,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 133,
+          "hit_rate": 0.4511,
+          "avg_move_after_pct": -0.1465,
+          "avg_raw_forward_pct": -0.1465,
+          "avg_duration_min": 97.0,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 26,
+          "hit_rate": 0.5769,
+          "avg_move_after_pct": 0.3278,
+          "avg_raw_forward_pct": -0.3278,
+          "avg_duration_min": 69.2,
+          "avg_confidence": 75.4
+        },
+        "sideways": {
+          "occurrences": 27,
+          "hit_rate": 0.5926,
+          "avg_move_after_pct": -0.0027,
+          "avg_raw_forward_pct": -0.0027,
+          "avg_duration_min": 1402.2,
+          "avg_confidence": 8.4
+        },
+        "uptrend": {
+          "occurrences": 11,
+          "hit_rate": 0.3636,
+          "avg_move_after_pct": -0.4741,
+          "avg_raw_forward_pct": -0.4741,
+          "avg_duration_min": 147.3,
+          "avg_confidence": 16.5
+        }
+      },
+      "HYPE": {
+        "at_resistance": {
+          "occurrences": 86,
+          "hit_rate": 0.6163,
+          "avg_move_after_pct": 0.215,
+          "avg_raw_forward_pct": -0.215,
+          "avg_duration_min": 243.5,
+          "avg_confidence": 71.4
+        },
+        "at_support": {
+          "occurrences": 102,
+          "hit_rate": 0.4314,
+          "avg_move_after_pct": -0.0644,
+          "avg_raw_forward_pct": -0.0644,
+          "avg_duration_min": 217.6,
+          "avg_confidence": 72.0
+        },
+        "bearish_engulfing": {
+          "occurrences": 46,
+          "hit_rate": 0.6304,
+          "avg_move_after_pct": 0.3484,
+          "avg_raw_forward_pct": -0.3484,
+          "avg_duration_min": 61.3,
+          "avg_confidence": 92.3
+        },
+        "bullish_engulfing": {
+          "occurrences": 38,
+          "hit_rate": 0.3421,
+          "avg_move_after_pct": 0.0648,
+          "avg_raw_forward_pct": 0.0648,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 89.1
+        },
+        "doji": {
+          "occurrences": 56,
+          "hit_rate": 0.5714,
+          "avg_move_after_pct": 0.2538,
+          "avg_raw_forward_pct": 0.2538,
+          "avg_duration_min": 63.2,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 35,
+          "hit_rate": 0.4857,
+          "avg_move_after_pct": 0.0129,
+          "avg_raw_forward_pct": 0.0129,
+          "avg_duration_min": 1092.0,
+          "avg_confidence": 70.6
+        },
+        "double_top": {
+          "occurrences": 34,
+          "hit_rate": 0.5588,
+          "avg_move_after_pct": -0.0228,
+          "avg_raw_forward_pct": 0.0228,
+          "avg_duration_min": 1094.1,
+          "avg_confidence": 70.8
+        },
+        "downtrend": {
+          "occurrences": 32,
+          "hit_rate": 0.3438,
+          "avg_move_after_pct": -0.2916,
+          "avg_raw_forward_pct": 0.2916,
+          "avg_duration_min": 157.5,
+          "avg_confidence": 16.2
+        },
+        "evening_star": {
+          "occurrences": 26,
+          "hit_rate": 0.6923,
+          "avg_move_after_pct": 0.3135,
+          "avg_raw_forward_pct": -0.3135,
+          "avg_duration_min": 66.9,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 27,
+          "hit_rate": 0.3333,
+          "avg_move_after_pct": -0.5596,
+          "avg_raw_forward_pct": -0.5596,
+          "avg_duration_min": 62.2,
+          "avg_confidence": 77.4
+        },
+        "head_and_shoulders": {
+          "occurrences": 65,
+          "hit_rate": 0.5538,
+          "avg_move_after_pct": 0.1769,
+          "avg_raw_forward_pct": -0.1769,
+          "avg_duration_min": 133.8,
+          "avg_confidence": 51.0
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 59,
+          "hit_rate": 0.4407,
+          "avg_move_after_pct": -0.0101,
+          "avg_raw_forward_pct": -0.0101,
+          "avg_duration_min": 157.6,
+          "avg_confidence": 50.8
+        },
+        "morning_star": {
+          "occurrences": 23,
+          "hit_rate": 0.3913,
+          "avg_move_after_pct": -0.2604,
+          "avg_raw_forward_pct": -0.2604,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 135,
+          "hit_rate": 0.5704,
+          "avg_move_after_pct": 0.2333,
+          "avg_raw_forward_pct": -0.2333,
+          "avg_duration_min": 113.3,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 141,
+          "hit_rate": 0.4397,
+          "avg_move_after_pct": -0.0022,
+          "avg_raw_forward_pct": -0.0022,
+          "avg_duration_min": 105.5,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 32,
+          "hit_rate": 0.4688,
+          "avg_move_after_pct": 0.1099,
+          "avg_raw_forward_pct": -0.1099,
+          "avg_duration_min": 61.9,
+          "avg_confidence": 75.8
+        },
+        "sideways": {
+          "occurrences": 49,
+          "hit_rate": 0.4694,
+          "avg_move_after_pct": -0.192,
+          "avg_raw_forward_pct": -0.192,
+          "avg_duration_min": 694.3,
+          "avg_confidence": 7.9
+        },
+        "uptrend": {
+          "occurrences": 17,
+          "hit_rate": 0.4118,
+          "avg_move_after_pct": 0.0416,
+          "avg_raw_forward_pct": 0.0416,
+          "avg_duration_min": 194.1,
+          "avg_confidence": 21.1
+        }
+      },
+      "NEAR": {
+        "at_resistance": {
+          "occurrences": 94,
+          "hit_rate": 0.4894,
+          "avg_move_after_pct": 0.0864,
+          "avg_raw_forward_pct": -0.0864,
+          "avg_duration_min": 167.9,
+          "avg_confidence": 57.8
+        },
+        "at_support": {
+          "occurrences": 103,
+          "hit_rate": 0.5049,
+          "avg_move_after_pct": 0.0936,
+          "avg_raw_forward_pct": 0.0936,
+          "avg_duration_min": 140.4,
+          "avg_confidence": 62.3
+        },
+        "bearish_engulfing": {
+          "occurrences": 47,
+          "hit_rate": 0.4894,
+          "avg_move_after_pct": 0.0098,
+          "avg_raw_forward_pct": -0.0098,
+          "avg_duration_min": 63.8,
+          "avg_confidence": 90.4
+        },
+        "bullish_engulfing": {
+          "occurrences": 40,
+          "hit_rate": 0.525,
+          "avg_move_after_pct": -0.0352,
+          "avg_raw_forward_pct": -0.0352,
+          "avg_duration_min": 66.0,
+          "avg_confidence": 88.5
+        },
+        "doji": {
+          "occurrences": 49,
+          "hit_rate": 0.3673,
+          "avg_move_after_pct": -0.6539,
+          "avg_raw_forward_pct": -0.6539,
+          "avg_duration_min": 63.7,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 45,
+          "hit_rate": 0.5111,
+          "avg_move_after_pct": 0.0298,
+          "avg_raw_forward_pct": 0.0298,
+          "avg_duration_min": 793.3,
+          "avg_confidence": 75.0
+        },
+        "double_top": {
+          "occurrences": 42,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.11,
+          "avg_raw_forward_pct": 0.11,
+          "avg_duration_min": 891.4,
+          "avg_confidence": 74.1
+        },
+        "downtrend": {
+          "occurrences": 51,
+          "hit_rate": 0.549,
+          "avg_move_after_pct": 0.0425,
+          "avg_raw_forward_pct": -0.0425,
+          "avg_duration_min": 187.1,
+          "avg_confidence": 19.9
+        },
+        "evening_star": {
+          "occurrences": 26,
+          "hit_rate": 0.6154,
+          "avg_move_after_pct": -0.1243,
+          "avg_raw_forward_pct": 0.1243,
+          "avg_duration_min": 64.6,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 22,
+          "hit_rate": 0.1818,
+          "avg_move_after_pct": -1.8562,
+          "avg_raw_forward_pct": -1.8562,
+          "avg_duration_min": 62.7,
+          "avg_confidence": 73.0
+        },
+        "head_and_shoulders": {
+          "occurrences": 63,
+          "hit_rate": 0.4603,
+          "avg_move_after_pct": 0.1238,
+          "avg_raw_forward_pct": -0.1238,
+          "avg_duration_min": 157.1,
+          "avg_confidence": 51.2
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 64,
+          "hit_rate": 0.5156,
+          "avg_move_after_pct": 0.2469,
+          "avg_raw_forward_pct": 0.2469,
+          "avg_duration_min": 140.6,
+          "avg_confidence": 51.1
+        },
+        "morning_star": {
+          "occurrences": 35,
+          "hit_rate": 0.4857,
+          "avg_move_after_pct": -0.1541,
+          "avg_raw_forward_pct": -0.1541,
+          "avg_duration_min": 61.7,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 150,
+          "hit_rate": 0.5267,
+          "avg_move_after_pct": 0.1213,
+          "avg_raw_forward_pct": -0.1213,
+          "avg_duration_min": 120.0,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 130,
+          "hit_rate": 0.4231,
+          "avg_move_after_pct": -0.3104,
+          "avg_raw_forward_pct": -0.3104,
+          "avg_duration_min": 104.8,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 35,
+          "hit_rate": 0.6,
+          "avg_move_after_pct": 0.2213,
+          "avg_raw_forward_pct": -0.2213,
+          "avg_duration_min": 63.4,
+          "avg_confidence": 77.4
+        },
+        "sideways": {
+          "occurrences": 84,
+          "hit_rate": 0.5119,
+          "avg_move_after_pct": 0.087,
+          "avg_raw_forward_pct": 0.087,
+          "avg_duration_min": 324.3,
+          "avg_confidence": 7.1
+        },
+        "uptrend": {
+          "occurrences": 34,
+          "hit_rate": 0.4706,
+          "avg_move_after_pct": 0.0754,
+          "avg_raw_forward_pct": 0.0754,
+          "avg_duration_min": 185.3,
+          "avg_confidence": 22.0
+        }
+      },
+      "SOL": {
+        "at_resistance": {
+          "occurrences": 81,
+          "hit_rate": 0.5062,
+          "avg_move_after_pct": 0.0593,
+          "avg_raw_forward_pct": -0.0593,
+          "avg_duration_min": 328.9,
+          "avg_confidence": 77.7
+        },
+        "at_support": {
+          "occurrences": 73,
+          "hit_rate": 0.4932,
+          "avg_move_after_pct": -0.0966,
+          "avg_raw_forward_pct": -0.0966,
+          "avg_duration_min": 337.8,
+          "avg_confidence": 80.7
+        },
+        "bearish_engulfing": {
+          "occurrences": 53,
+          "hit_rate": 0.4906,
+          "avg_move_after_pct": 0.0943,
+          "avg_raw_forward_pct": -0.0943,
+          "avg_duration_min": 63.4,
+          "avg_confidence": 88.3
+        },
+        "bullish_engulfing": {
+          "occurrences": 55,
+          "hit_rate": 0.3818,
+          "avg_move_after_pct": -0.3249,
+          "avg_raw_forward_pct": -0.3249,
+          "avg_duration_min": 64.4,
+          "avg_confidence": 87.7
+        },
+        "doji": {
+          "occurrences": 58,
+          "hit_rate": 0.4655,
+          "avg_move_after_pct": 0.0828,
+          "avg_raw_forward_pct": 0.0828,
+          "avg_duration_min": 69.3,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 37,
+          "hit_rate": 0.3784,
+          "avg_move_after_pct": -0.0199,
+          "avg_raw_forward_pct": -0.0199,
+          "avg_duration_min": 1013.5,
+          "avg_confidence": 68.5
+        },
+        "double_top": {
+          "occurrences": 21,
+          "hit_rate": 0.619,
+          "avg_move_after_pct": 0.3972,
+          "avg_raw_forward_pct": -0.3972,
+          "avg_duration_min": 1837.1,
+          "avg_confidence": 70.0
+        },
+        "downtrend": {
+          "occurrences": 21,
+          "hit_rate": 0.4286,
+          "avg_move_after_pct": 0.1619,
+          "avg_raw_forward_pct": -0.1619,
+          "avg_duration_min": 177.1,
+          "avg_confidence": 17.0
+        },
+        "evening_star": {
+          "occurrences": 22,
+          "hit_rate": 0.5455,
+          "avg_move_after_pct": 0.1129,
+          "avg_raw_forward_pct": -0.1129,
+          "avg_duration_min": 65.5,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 16,
+          "hit_rate": 0.4375,
+          "avg_move_after_pct": 0.0078,
+          "avg_raw_forward_pct": 0.0078,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 73.6
+        },
+        "head_and_shoulders": {
+          "occurrences": 61,
+          "hit_rate": 0.541,
+          "avg_move_after_pct": 0.2271,
+          "avg_raw_forward_pct": -0.2271,
+          "avg_duration_min": 147.5,
+          "avg_confidence": 50.8
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 78,
+          "hit_rate": 0.5513,
+          "avg_move_after_pct": 0.0256,
+          "avg_raw_forward_pct": 0.0256,
+          "avg_duration_min": 133.1,
+          "avg_confidence": 50.9
+        },
+        "morning_star": {
+          "occurrences": 34,
+          "hit_rate": 0.3824,
+          "avg_move_after_pct": -0.1085,
+          "avg_raw_forward_pct": -0.1085,
+          "avg_duration_min": 63.5,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 142,
+          "hit_rate": 0.5282,
+          "avg_move_after_pct": 0.1899,
+          "avg_raw_forward_pct": -0.1899,
+          "avg_duration_min": 109.9,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 146,
+          "hit_rate": 0.4452,
+          "avg_move_after_pct": -0.1192,
+          "avg_raw_forward_pct": -0.1192,
+          "avg_duration_min": 99.5,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 22,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.0817,
+          "avg_raw_forward_pct": -0.0817,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 75.2
+        },
+        "sideways": {
+          "occurrences": 31,
+          "hit_rate": 0.3871,
+          "avg_move_after_pct": -0.2463,
+          "avg_raw_forward_pct": -0.2463,
+          "avg_duration_min": 1200.0,
+          "avg_confidence": 7.3
+        },
+        "uptrend": {
+          "occurrences": 10,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.4856,
+          "avg_raw_forward_pct": -0.4856,
+          "avg_duration_min": 144.0,
+          "avg_confidence": 18.2
+        }
+      },
+      "SUI": {
+        "at_resistance": {
+          "occurrences": 95,
+          "hit_rate": 0.5474,
+          "avg_move_after_pct": -0.014,
+          "avg_raw_forward_pct": 0.014,
+          "avg_duration_min": 238.1,
+          "avg_confidence": 69.3
+        },
+        "at_support": {
+          "occurrences": 99,
+          "hit_rate": 0.4141,
+          "avg_move_after_pct": -0.2321,
+          "avg_raw_forward_pct": -0.2321,
+          "avg_duration_min": 205.5,
+          "avg_confidence": 69.3
+        },
+        "bearish_engulfing": {
+          "occurrences": 52,
+          "hit_rate": 0.4808,
+          "avg_move_after_pct": -0.2195,
+          "avg_raw_forward_pct": 0.2195,
+          "avg_duration_min": 62.3,
+          "avg_confidence": 94.3
+        },
+        "bullish_engulfing": {
+          "occurrences": 46,
+          "hit_rate": 0.4565,
+          "avg_move_after_pct": -0.2139,
+          "avg_raw_forward_pct": -0.2139,
+          "avg_duration_min": 67.8,
+          "avg_confidence": 92.2
+        },
+        "doji": {
+          "occurrences": 61,
+          "hit_rate": 0.541,
+          "avg_move_after_pct": -0.0584,
+          "avg_raw_forward_pct": -0.0584,
+          "avg_duration_min": 63.0,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 35,
+          "hit_rate": 0.5143,
+          "avg_move_after_pct": 0.0079,
+          "avg_raw_forward_pct": 0.0079,
+          "avg_duration_min": 1052.6,
+          "avg_confidence": 71.2
+        },
+        "double_top": {
+          "occurrences": 29,
+          "hit_rate": 0.4828,
+          "avg_move_after_pct": 0.7022,
+          "avg_raw_forward_pct": -0.7022,
+          "avg_duration_min": 1353.1,
+          "avg_confidence": 71.4
+        },
+        "downtrend": {
+          "occurrences": 32,
+          "hit_rate": 0.3438,
+          "avg_move_after_pct": -0.1237,
+          "avg_raw_forward_pct": 0.1237,
+          "avg_duration_min": 168.8,
+          "avg_confidence": 18.2
+        },
+        "evening_star": {
+          "occurrences": 29,
+          "hit_rate": 0.6897,
+          "avg_move_after_pct": 0.3161,
+          "avg_raw_forward_pct": -0.3161,
+          "avg_duration_min": 66.2,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 19,
+          "hit_rate": 0.3158,
+          "avg_move_after_pct": -0.5645,
+          "avg_raw_forward_pct": -0.5645,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 75.7
+        },
+        "head_and_shoulders": {
+          "occurrences": 66,
+          "hit_rate": 0.5455,
+          "avg_move_after_pct": 0.3042,
+          "avg_raw_forward_pct": -0.3042,
+          "avg_duration_min": 162.7,
+          "avg_confidence": 50.8
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 74,
+          "hit_rate": 0.4054,
+          "avg_move_after_pct": -0.1459,
+          "avg_raw_forward_pct": -0.1459,
+          "avg_duration_min": 149.2,
+          "avg_confidence": 51.1
+        },
+        "morning_star": {
+          "occurrences": 30,
+          "hit_rate": 0.4667,
+          "avg_move_after_pct": -0.1248,
+          "avg_raw_forward_pct": -0.1248,
+          "avg_duration_min": 62.0,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 144,
+          "hit_rate": 0.5208,
+          "avg_move_after_pct": 0.1215,
+          "avg_raw_forward_pct": -0.1215,
+          "avg_duration_min": 111.7,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 130,
+          "hit_rate": 0.4462,
+          "avg_move_after_pct": -0.2064,
+          "avg_raw_forward_pct": -0.2064,
+          "avg_duration_min": 108.0,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 37,
+          "hit_rate": 0.5135,
+          "avg_move_after_pct": 0.3012,
+          "avg_raw_forward_pct": -0.3012,
+          "avg_duration_min": 63.2,
+          "avg_confidence": 75.9
+        },
+        "sideways": {
+          "occurrences": 51,
+          "hit_rate": 0.4118,
+          "avg_move_after_pct": -0.1595,
+          "avg_raw_forward_pct": -0.1595,
+          "avg_duration_min": 663.5,
+          "avg_confidence": 8.0
+        },
+        "uptrend": {
+          "occurrences": 19,
+          "hit_rate": 0.4211,
+          "avg_move_after_pct": -0.1672,
+          "avg_raw_forward_pct": -0.1672,
+          "avg_duration_min": 167.4,
+          "avg_confidence": 20.4
+        }
+      },
+      "TAO": {
+        "at_resistance": {
+          "occurrences": 85,
+          "hit_rate": 0.6,
+          "avg_move_after_pct": -0.0031,
+          "avg_raw_forward_pct": 0.0031,
+          "avg_duration_min": 249.9,
+          "avg_confidence": 69.8
+        },
+        "at_support": {
+          "occurrences": 104,
+          "hit_rate": 0.4231,
+          "avg_move_after_pct": -0.0651,
+          "avg_raw_forward_pct": -0.0651,
+          "avg_duration_min": 189.8,
+          "avg_confidence": 71.5
+        },
+        "bearish_engulfing": {
+          "occurrences": 41,
+          "hit_rate": 0.5854,
+          "avg_move_after_pct": 0.3775,
+          "avg_raw_forward_pct": -0.3775,
+          "avg_duration_min": 61.5,
+          "avg_confidence": 91.9
+        },
+        "bullish_engulfing": {
+          "occurrences": 30,
+          "hit_rate": 0.4667,
+          "avg_move_after_pct": -0.1297,
+          "avg_raw_forward_pct": -0.1297,
+          "avg_duration_min": 68.0,
+          "avg_confidence": 94.1
+        },
+        "doji": {
+          "occurrences": 55,
+          "hit_rate": 0.4545,
+          "avg_move_after_pct": -0.1012,
+          "avg_raw_forward_pct": -0.1012,
+          "avg_duration_min": 73.1,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 31,
+          "hit_rate": 0.3871,
+          "avg_move_after_pct": -0.3068,
+          "avg_raw_forward_pct": -0.3068,
+          "avg_duration_min": 1225.2,
+          "avg_confidence": 71.3
+        },
+        "double_top": {
+          "occurrences": 25,
+          "hit_rate": 0.56,
+          "avg_move_after_pct": 0.398,
+          "avg_raw_forward_pct": -0.398,
+          "avg_duration_min": 1543.2,
+          "avg_confidence": 71.5
+        },
+        "downtrend": {
+          "occurrences": 33,
+          "hit_rate": 0.4242,
+          "avg_move_after_pct": 0.0921,
+          "avg_raw_forward_pct": -0.0921,
+          "avg_duration_min": 158.2,
+          "avg_confidence": 17.8
+        },
+        "evening_star": {
+          "occurrences": 22,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.2329,
+          "avg_raw_forward_pct": -0.2329,
+          "avg_duration_min": 65.5,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 32,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.3647,
+          "avg_raw_forward_pct": -0.3647,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 74.1
+        },
+        "head_and_shoulders": {
+          "occurrences": 68,
+          "hit_rate": 0.5588,
+          "avg_move_after_pct": 0.2366,
+          "avg_raw_forward_pct": -0.2366,
+          "avg_duration_min": 160.6,
+          "avg_confidence": 50.7
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 59,
+          "hit_rate": 0.4576,
+          "avg_move_after_pct": -0.0601,
+          "avg_raw_forward_pct": -0.0601,
+          "avg_duration_min": 154.6,
+          "avg_confidence": 51.3
+        },
+        "morning_star": {
+          "occurrences": 28,
+          "hit_rate": 0.2857,
+          "avg_move_after_pct": -0.342,
+          "avg_raw_forward_pct": -0.342,
+          "avg_duration_min": 62.1,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 128,
+          "hit_rate": 0.5703,
+          "avg_move_after_pct": 0.1939,
+          "avg_raw_forward_pct": -0.1939,
+          "avg_duration_min": 132.2,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 124,
+          "hit_rate": 0.371,
+          "avg_move_after_pct": -0.2931,
+          "avg_raw_forward_pct": -0.2931,
+          "avg_duration_min": 107.9,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 34,
+          "hit_rate": 0.4706,
+          "avg_move_after_pct": -0.03,
+          "avg_raw_forward_pct": 0.03,
+          "avg_duration_min": 67.1,
+          "avg_confidence": 80.0
+        },
+        "sideways": {
+          "occurrences": 54,
+          "hit_rate": 0.5185,
+          "avg_move_after_pct": 0.0201,
+          "avg_raw_forward_pct": 0.0201,
+          "avg_duration_min": 617.8,
+          "avg_confidence": 8.4
+        },
+        "uptrend": {
+          "occurrences": 21,
+          "hit_rate": 0.4762,
+          "avg_move_after_pct": 0.1807,
+          "avg_raw_forward_pct": 0.1807,
+          "avg_duration_min": 182.9,
+          "avg_confidence": 18.7
+        }
+      },
+      "TRX": {
+        "at_resistance": {
+          "occurrences": 49,
+          "hit_rate": 0.4898,
+          "avg_move_after_pct": 0.0181,
+          "avg_raw_forward_pct": -0.0181,
+          "avg_duration_min": 553.5,
+          "avg_confidence": 96.5
+        },
+        "at_support": {
+          "occurrences": 57,
+          "hit_rate": 0.4211,
+          "avg_move_after_pct": -0.052,
+          "avg_raw_forward_pct": -0.052,
+          "avg_duration_min": 477.9,
+          "avg_confidence": 95.0
+        },
+        "bearish_engulfing": {
+          "occurrences": 35,
+          "hit_rate": 0.4286,
+          "avg_move_after_pct": -0.0102,
+          "avg_raw_forward_pct": 0.0102,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 93.1
+        },
+        "bullish_engulfing": {
+          "occurrences": 36,
+          "hit_rate": 0.4167,
+          "avg_move_after_pct": 0.0634,
+          "avg_raw_forward_pct": 0.0634,
+          "avg_duration_min": 71.7,
+          "avg_confidence": 89.1
+        },
+        "doji": {
+          "occurrences": 56,
+          "hit_rate": 0.4821,
+          "avg_move_after_pct": 0.047,
+          "avg_raw_forward_pct": 0.047,
+          "avg_duration_min": 70.7,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 14,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.338,
+          "avg_raw_forward_pct": -0.338,
+          "avg_duration_min": 2704.3,
+          "avg_confidence": 67.0
+        },
+        "double_top": {
+          "occurrences": 13,
+          "hit_rate": 0.7692,
+          "avg_move_after_pct": 0.4348,
+          "avg_raw_forward_pct": -0.4348,
+          "avg_duration_min": 2736.9,
+          "avg_confidence": 67.3
+        },
+        "downtrend": {
+          "occurrences": 4,
+          "hit_rate": 1.0,
+          "avg_move_after_pct": 2.1454,
+          "avg_raw_forward_pct": -2.1454,
+          "avg_duration_min": 375.0,
+          "avg_confidence": 16.7
+        },
+        "evening_star": {
+          "occurrences": 29,
+          "hit_rate": 0.4828,
+          "avg_move_after_pct": 0.0955,
+          "avg_raw_forward_pct": -0.0955,
+          "avg_duration_min": 62.1,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 37,
+          "hit_rate": 0.4595,
+          "avg_move_after_pct": -0.0975,
+          "avg_raw_forward_pct": -0.0975,
+          "avg_duration_min": 63.2,
+          "avg_confidence": 77.9
+        },
+        "head_and_shoulders": {
+          "occurrences": 60,
+          "hit_rate": 0.4333,
+          "avg_move_after_pct": 0.0463,
+          "avg_raw_forward_pct": -0.0463,
+          "avg_duration_min": 152.0,
+          "avg_confidence": 50.4
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 66,
+          "hit_rate": 0.5152,
+          "avg_move_after_pct": 0.1399,
+          "avg_raw_forward_pct": 0.1399,
+          "avg_duration_min": 140.0,
+          "avg_confidence": 50.1
+        },
+        "morning_star": {
+          "occurrences": 36,
+          "hit_rate": 0.3889,
+          "avg_move_after_pct": -0.0036,
+          "avg_raw_forward_pct": -0.0036,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 136,
+          "hit_rate": 0.4706,
+          "avg_move_after_pct": 0.0611,
+          "avg_raw_forward_pct": -0.0611,
+          "avg_duration_min": 103.2,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 151,
+          "hit_rate": 0.4238,
+          "avg_move_after_pct": -0.0147,
+          "avg_raw_forward_pct": -0.0147,
+          "avg_duration_min": 97.7,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 31,
+          "hit_rate": 0.6129,
+          "avg_move_after_pct": 0.1288,
+          "avg_raw_forward_pct": -0.1288,
+          "avg_duration_min": 63.9,
+          "avg_confidence": 77.5
+        },
+        "sideways": {
+          "occurrences": 6,
+          "hit_rate": 0.3333,
+          "avg_move_after_pct": -1.3592,
+          "avg_raw_forward_pct": -1.3592,
+          "avg_duration_min": 3070.0,
+          "avg_confidence": 6.3
+        },
+        "uptrend": {
+          "occurrences": 2,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -1.5499,
+          "avg_raw_forward_pct": -1.5499,
+          "avg_duration_min": 210.0,
+          "avg_confidence": 48.4
+        }
+      },
+      "UNI": {
+        "at_resistance": {
+          "occurrences": 101,
+          "hit_rate": 0.5248,
+          "avg_move_after_pct": 0.2104,
+          "avg_raw_forward_pct": -0.2104,
+          "avg_duration_min": 171.7,
+          "avg_confidence": 62.0
+        },
+        "at_support": {
+          "occurrences": 107,
+          "hit_rate": 0.3925,
+          "avg_move_after_pct": -0.3346,
+          "avg_raw_forward_pct": -0.3346,
+          "avg_duration_min": 171.6,
+          "avg_confidence": 66.0
+        },
+        "bearish_engulfing": {
+          "occurrences": 42,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.0587,
+          "avg_raw_forward_pct": -0.0587,
+          "avg_duration_min": 64.3,
+          "avg_confidence": 97.0
+        },
+        "bullish_engulfing": {
+          "occurrences": 34,
+          "hit_rate": 0.4706,
+          "avg_move_after_pct": -0.0046,
+          "avg_raw_forward_pct": -0.0046,
+          "avg_duration_min": 67.1,
+          "avg_confidence": 94.3
+        },
+        "doji": {
+          "occurrences": 49,
+          "hit_rate": 0.5918,
+          "avg_move_after_pct": 0.247,
+          "avg_raw_forward_pct": 0.247,
+          "avg_duration_min": 62.4,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 40,
+          "hit_rate": 0.45,
+          "avg_move_after_pct": 0.1826,
+          "avg_raw_forward_pct": 0.1826,
+          "avg_duration_min": 955.5,
+          "avg_confidence": 73.0
+        },
+        "double_top": {
+          "occurrences": 35,
+          "hit_rate": 0.4857,
+          "avg_move_after_pct": -0.2181,
+          "avg_raw_forward_pct": 0.2181,
+          "avg_duration_min": 1064.6,
+          "avg_confidence": 73.6
+        },
+        "downtrend": {
+          "occurrences": 41,
+          "hit_rate": 0.4634,
+          "avg_move_after_pct": 0.0546,
+          "avg_raw_forward_pct": -0.0546,
+          "avg_duration_min": 168.3,
+          "avg_confidence": 19.8
+        },
+        "evening_star": {
+          "occurrences": 26,
+          "hit_rate": 0.6154,
+          "avg_move_after_pct": 0.0977,
+          "avg_raw_forward_pct": -0.0977,
+          "avg_duration_min": 62.3,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 30,
+          "hit_rate": 0.4667,
+          "avg_move_after_pct": -0.1376,
+          "avg_raw_forward_pct": -0.1376,
+          "avg_duration_min": 62.0,
+          "avg_confidence": 77.3
+        },
+        "head_and_shoulders": {
+          "occurrences": 68,
+          "hit_rate": 0.5147,
+          "avg_move_after_pct": 0.1582,
+          "avg_raw_forward_pct": -0.1582,
+          "avg_duration_min": 166.8,
+          "avg_confidence": 51.0
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 72,
+          "hit_rate": 0.4722,
+          "avg_move_after_pct": -0.0823,
+          "avg_raw_forward_pct": -0.0823,
+          "avg_duration_min": 147.5,
+          "avg_confidence": 51.4
+        },
+        "morning_star": {
+          "occurrences": 22,
+          "hit_rate": 0.5455,
+          "avg_move_after_pct": 0.4904,
+          "avg_raw_forward_pct": 0.4904,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 138,
+          "hit_rate": 0.5072,
+          "avg_move_after_pct": 0.1354,
+          "avg_raw_forward_pct": -0.1354,
+          "avg_duration_min": 118.7,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 133,
+          "hit_rate": 0.5263,
+          "avg_move_after_pct": 0.006,
+          "avg_raw_forward_pct": 0.006,
+          "avg_duration_min": 108.3,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 37,
+          "hit_rate": 0.4865,
+          "avg_move_after_pct": -0.0739,
+          "avg_raw_forward_pct": 0.0739,
+          "avg_duration_min": 71.4,
+          "avg_confidence": 78.3
+        },
+        "sideways": {
+          "occurrences": 75,
+          "hit_rate": 0.5067,
+          "avg_move_after_pct": -0.2117,
+          "avg_raw_forward_pct": -0.2117,
+          "avg_duration_min": 395.2,
+          "avg_confidence": 7.9
+        },
+        "uptrend": {
+          "occurrences": 35,
+          "hit_rate": 0.5143,
+          "avg_move_after_pct": 0.2077,
+          "avg_raw_forward_pct": 0.2077,
+          "avg_duration_min": 181.7,
+          "avg_confidence": 18.5
+        }
+      },
+      "XRP": {
+        "at_resistance": {
+          "occurrences": 70,
+          "hit_rate": 0.6,
+          "avg_move_after_pct": 0.2318,
+          "avg_raw_forward_pct": -0.2318,
+          "avg_duration_min": 393.4,
+          "avg_confidence": 77.0
+        },
+        "at_support": {
+          "occurrences": 72,
+          "hit_rate": 0.4444,
+          "avg_move_after_pct": -0.1014,
+          "avg_raw_forward_pct": -0.1014,
+          "avg_duration_min": 350.0,
+          "avg_confidence": 83.5
+        },
+        "bearish_engulfing": {
+          "occurrences": 44,
+          "hit_rate": 0.6591,
+          "avg_move_after_pct": 0.327,
+          "avg_raw_forward_pct": -0.327,
+          "avg_duration_min": 65.5,
+          "avg_confidence": 93.2
+        },
+        "bullish_engulfing": {
+          "occurrences": 35,
+          "hit_rate": 0.5143,
+          "avg_move_after_pct": 0.0912,
+          "avg_raw_forward_pct": 0.0912,
+          "avg_duration_min": 61.7,
+          "avg_confidence": 85.9
+        },
+        "doji": {
+          "occurrences": 68,
+          "hit_rate": 0.4118,
+          "avg_move_after_pct": -0.2197,
+          "avg_raw_forward_pct": -0.2197,
+          "avg_duration_min": 66.2,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 17,
+          "hit_rate": 0.4706,
+          "avg_move_after_pct": 0.2517,
+          "avg_raw_forward_pct": 0.2517,
+          "avg_duration_min": 2414.1,
+          "avg_confidence": 70.7
+        },
+        "double_top": {
+          "occurrences": 13,
+          "hit_rate": 0.5385,
+          "avg_move_after_pct": 0.2957,
+          "avg_raw_forward_pct": -0.2957,
+          "avg_duration_min": 2990.8,
+          "avg_confidence": 70.1
+        },
+        "downtrend": {
+          "occurrences": 18,
+          "hit_rate": 0.6111,
+          "avg_move_after_pct": 0.3882,
+          "avg_raw_forward_pct": -0.3882,
+          "avg_duration_min": 196.7,
+          "avg_confidence": 17.3
+        },
+        "evening_star": {
+          "occurrences": 30,
+          "hit_rate": 0.6333,
+          "avg_move_after_pct": 0.483,
+          "avg_raw_forward_pct": -0.483,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 23,
+          "hit_rate": 0.4783,
+          "avg_move_after_pct": 0.0925,
+          "avg_raw_forward_pct": 0.0925,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 73.2
+        },
+        "head_and_shoulders": {
+          "occurrences": 68,
+          "hit_rate": 0.4265,
+          "avg_move_after_pct": 0.0885,
+          "avg_raw_forward_pct": -0.0885,
+          "avg_duration_min": 142.9,
+          "avg_confidence": 50.8
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 71,
+          "hit_rate": 0.3944,
+          "avg_move_after_pct": -0.2319,
+          "avg_raw_forward_pct": -0.2319,
+          "avg_duration_min": 153.8,
+          "avg_confidence": 51.0
+        },
+        "morning_star": {
+          "occurrences": 33,
+          "hit_rate": 0.5758,
+          "avg_move_after_pct": 0.1009,
+          "avg_raw_forward_pct": 0.1009,
+          "avg_duration_min": 60.0,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 134,
+          "hit_rate": 0.5075,
+          "avg_move_after_pct": 0.2098,
+          "avg_raw_forward_pct": -0.2098,
+          "avg_duration_min": 107.9,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 132,
+          "hit_rate": 0.3939,
+          "avg_move_after_pct": -0.1642,
+          "avg_raw_forward_pct": -0.1642,
+          "avg_duration_min": 104.1,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 32,
+          "hit_rate": 0.5625,
+          "avg_move_after_pct": 0.2397,
+          "avg_raw_forward_pct": -0.2397,
+          "avg_duration_min": 67.5,
+          "avg_confidence": 75.6
+        },
+        "sideways": {
+          "occurrences": 32,
+          "hit_rate": 0.4688,
+          "avg_move_after_pct": -0.307,
+          "avg_raw_forward_pct": -0.307,
+          "avg_duration_min": 1155.0,
+          "avg_confidence": 8.0
+        },
+        "uptrend": {
+          "occurrences": 14,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.3619,
+          "avg_raw_forward_pct": -0.3619,
+          "avg_duration_min": 132.9,
+          "avg_confidence": 15.7
+        }
+      },
+      "ZEC": {
+        "at_resistance": {
+          "occurrences": 97,
+          "hit_rate": 0.5258,
+          "avg_move_after_pct": 0.2523,
+          "avg_raw_forward_pct": -0.2523,
+          "avg_duration_min": 140.4,
+          "avg_confidence": 62.2
+        },
+        "at_support": {
+          "occurrences": 96,
+          "hit_rate": 0.5104,
+          "avg_move_after_pct": -0.0961,
+          "avg_raw_forward_pct": -0.0961,
+          "avg_duration_min": 159.4,
+          "avg_confidence": 67.4
+        },
+        "bearish_engulfing": {
+          "occurrences": 35,
+          "hit_rate": 0.4571,
+          "avg_move_after_pct": -0.3498,
+          "avg_raw_forward_pct": 0.3498,
+          "avg_duration_min": 61.7,
+          "avg_confidence": 90.5
+        },
+        "bullish_engulfing": {
+          "occurrences": 38,
+          "hit_rate": 0.4737,
+          "avg_move_after_pct": -0.4566,
+          "avg_raw_forward_pct": -0.4566,
+          "avg_duration_min": 63.2,
+          "avg_confidence": 87.2
+        },
+        "doji": {
+          "occurrences": 59,
+          "hit_rate": 0.5254,
+          "avg_move_after_pct": -0.1961,
+          "avg_raw_forward_pct": -0.1961,
+          "avg_duration_min": 69.2,
+          "avg_confidence": 50.0
+        },
+        "double_bottom": {
+          "occurrences": 48,
+          "hit_rate": 0.4792,
+          "avg_move_after_pct": 0.1844,
+          "avg_raw_forward_pct": 0.1844,
+          "avg_duration_min": 738.8,
+          "avg_confidence": 74.4
+        },
+        "double_top": {
+          "occurrences": 47,
+          "hit_rate": 0.5319,
+          "avg_move_after_pct": -0.1173,
+          "avg_raw_forward_pct": 0.1173,
+          "avg_duration_min": 768.5,
+          "avg_confidence": 73.5
+        },
+        "downtrend": {
+          "occurrences": 51,
+          "hit_rate": 0.5098,
+          "avg_move_after_pct": 0.0432,
+          "avg_raw_forward_pct": -0.0432,
+          "avg_duration_min": 172.9,
+          "avg_confidence": 21.8
+        },
+        "evening_star": {
+          "occurrences": 26,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.2441,
+          "avg_raw_forward_pct": -0.2441,
+          "avg_duration_min": 66.9,
+          "avg_confidence": 80.0
+        },
+        "hammer": {
+          "occurrences": 24,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": 0.03,
+          "avg_raw_forward_pct": 0.03,
+          "avg_duration_min": 62.5,
+          "avg_confidence": 73.5
+        },
+        "head_and_shoulders": {
+          "occurrences": 64,
+          "hit_rate": 0.5781,
+          "avg_move_after_pct": 0.5242,
+          "avg_raw_forward_pct": -0.5242,
+          "avg_duration_min": 135.0,
+          "avg_confidence": 51.7
+        },
+        "inverse_head_and_shoulders": {
+          "occurrences": 72,
+          "hit_rate": 0.4861,
+          "avg_move_after_pct": -0.2809,
+          "avg_raw_forward_pct": -0.2809,
+          "avg_duration_min": 135.0,
+          "avg_confidence": 51.4
+        },
+        "morning_star": {
+          "occurrences": 31,
+          "hit_rate": 0.3226,
+          "avg_move_after_pct": -0.8794,
+          "avg_raw_forward_pct": -0.8794,
+          "avg_duration_min": 61.9,
+          "avg_confidence": 80.0
+        },
+        "overall_bias_bearish": {
+          "occurrences": 125,
+          "hit_rate": 0.488,
+          "avg_move_after_pct": -0.0731,
+          "avg_raw_forward_pct": 0.0731,
+          "avg_duration_min": 126.2,
+          "avg_confidence": 50.0
+        },
+        "overall_bias_bullish": {
+          "occurrences": 122,
+          "hit_rate": 0.5,
+          "avg_move_after_pct": -0.203,
+          "avg_raw_forward_pct": -0.203,
+          "avg_duration_min": 115.6,
+          "avg_confidence": 50.0
+        },
+        "shooting_star": {
+          "occurrences": 33,
+          "hit_rate": 0.5152,
+          "avg_move_after_pct": 0.0979,
+          "avg_raw_forward_pct": -0.0979,
+          "avg_duration_min": 63.6,
+          "avg_confidence": 73.2
+        },
+        "sideways": {
+          "occurrences": 83,
+          "hit_rate": 0.5181,
+          "avg_move_after_pct": -0.1313,
+          "avg_raw_forward_pct": -0.1313,
+          "avg_duration_min": 318.8,
+          "avg_confidence": 7.7
+        },
+        "uptrend": {
+          "occurrences": 36,
+          "hit_rate": 0.6111,
+          "avg_move_after_pct": 0.4836,
+          "avg_raw_forward_pct": 0.4836,
+          "avg_duration_min": 211.7,
+          "avg_confidence": 23.6
+        }
+      }
+    }
+  },
+  "by_coin": {
+    "learned": {
+      "ADA": {
+        "occurrences": 2109,
+        "hit_rate": 0.5045,
+        "avg_move_after_pct": 0.0605,
+        "avg_raw_forward_pct": 0.0621,
+        "avg_duration_min": 223.8,
+        "avg_confidence": 56.6
+      },
+      "AVAX": {
+        "occurrences": 2137,
+        "hit_rate": 0.4974,
+        "avg_move_after_pct": -0.0325,
+        "avg_raw_forward_pct": 0.1518,
+        "avg_duration_min": 220.3,
+        "avg_confidence": 58.3
+      },
+      "BTC": {
+        "occurrences": 1835,
+        "hit_rate": 0.5128,
+        "avg_move_after_pct": -0.0001,
+        "avg_raw_forward_pct": 0.0828,
+        "avg_duration_min": 284.2,
+        "avg_confidence": 63.2
+      },
+      "ETH": {
+        "occurrences": 1838,
+        "hit_rate": 0.5005,
+        "avg_move_after_pct": 0.0049,
+        "avg_raw_forward_pct": 0.0548,
+        "avg_duration_min": 279.3,
+        "avg_confidence": 61.0
+      },
+      "HYPE": {
+        "occurrences": 2121,
+        "hit_rate": 0.5097,
+        "avg_move_after_pct": 0.0533,
+        "avg_raw_forward_pct": 0.1378,
+        "avg_duration_min": 220.8,
+        "avg_confidence": 57.5
+      },
+      "NEAR": {
+        "occurrences": 2311,
+        "hit_rate": 0.4911,
+        "avg_move_after_pct": 0.046,
+        "avg_raw_forward_pct": 0.3262,
+        "avg_duration_min": 181.1,
+        "avg_confidence": 54.8
+      },
+      "SOL": {
+        "occurrences": 2056,
+        "hit_rate": 0.482,
+        "avg_move_after_pct": -0.0211,
+        "avg_raw_forward_pct": 0.0646,
+        "avg_duration_min": 240.3,
+        "avg_confidence": 59.4
+      },
+      "SUI": {
+        "occurrences": 2259,
+        "hit_rate": 0.4998,
+        "avg_move_after_pct": 0.0016,
+        "avg_raw_forward_pct": 0.1298,
+        "avg_duration_min": 205.0,
+        "avg_confidence": 56.6
+      },
+      "TAO": {
+        "occurrences": 2152,
+        "hit_rate": 0.4935,
+        "avg_move_after_pct": 0.0162,
+        "avg_raw_forward_pct": 0.0665,
+        "avg_duration_min": 212.8,
+        "avg_confidence": 55.9
+      },
+      "TRX": {
+        "occurrences": 1661,
+        "hit_rate": 0.516,
+        "avg_move_after_pct": 0.0149,
+        "avg_raw_forward_pct": 0.0027,
+        "avg_duration_min": 326.4,
+        "avg_confidence": 65.0
+      },
+      "UNI": {
+        "occurrences": 2301,
+        "hit_rate": 0.4902,
+        "avg_move_after_pct": 0.0094,
+        "avg_raw_forward_pct": 0.325,
+        "avg_duration_min": 192.7,
+        "avg_confidence": 55.2
+      },
+      "XRP": {
+        "occurrences": 1951,
+        "hit_rate": 0.5151,
+        "avg_move_after_pct": 0.05,
+        "avg_raw_forward_pct": 0.1479,
+        "avg_duration_min": 248.5,
+        "avg_confidence": 58.2
+      },
+      "ZEC": {
+        "occurrences": 2267,
+        "hit_rate": 0.4967,
+        "avg_move_after_pct": 0.0122,
+        "avg_raw_forward_pct": 0.259,
+        "avg_duration_min": 195.2,
+        "avg_confidence": 55.2
+      }
+    },
+    "tune": {
+      "ADA": {
+        "occurrences": 987,
+        "hit_rate": 0.4813,
+        "avg_move_after_pct": 0.0114,
+        "avg_raw_forward_pct": -0.1719,
+        "avg_duration_min": 235.4,
+        "avg_confidence": 59.2
+      },
+      "AVAX": {
+        "occurrences": 1015,
+        "hit_rate": 0.4926,
+        "avg_move_after_pct": 0.019,
+        "avg_raw_forward_pct": -0.0923,
+        "avg_duration_min": 223.9,
+        "avg_confidence": 58.5
+      },
+      "BTC": {
+        "occurrences": 908,
+        "hit_rate": 0.4681,
+        "avg_move_after_pct": -0.0632,
+        "avg_raw_forward_pct": -0.0952,
+        "avg_duration_min": 272.4,
+        "avg_confidence": 62.9
+      },
+      "ETH": {
+        "occurrences": 908,
+        "hit_rate": 0.4802,
+        "avg_move_after_pct": -0.046,
+        "avg_raw_forward_pct": -0.1152,
+        "avg_duration_min": 268.7,
+        "avg_confidence": 61.7
+      },
+      "HYPE": {
+        "occurrences": 1003,
+        "hit_rate": 0.4985,
+        "avg_move_after_pct": 0.0588,
+        "avg_raw_forward_pct": -0.0989,
+        "avg_duration_min": 223.8,
+        "avg_confidence": 58.4
+      },
+      "NEAR": {
+        "occurrences": 1114,
+        "hit_rate": 0.4892,
+        "avg_move_after_pct": -0.042,
+        "avg_raw_forward_pct": -0.1077,
+        "avg_duration_min": 191.4,
+        "avg_confidence": 54.4
+      },
+      "SOL": {
+        "occurrences": 961,
+        "hit_rate": 0.4818,
+        "avg_move_after_pct": 0.0149,
+        "avg_raw_forward_pct": -0.1238,
+        "avg_duration_min": 245.6,
+        "avg_confidence": 60.5
+      },
+      "SUI": {
+        "occurrences": 1048,
+        "hit_rate": 0.479,
+        "avg_move_after_pct": -0.0362,
+        "avg_raw_forward_pct": -0.1537,
+        "avg_duration_min": 220.2,
+        "avg_confidence": 58.6
+      },
+      "TAO": {
+        "occurrences": 974,
+        "hit_rate": 0.4836,
+        "avg_move_after_pct": -0.009,
+        "avg_raw_forward_pct": -0.1594,
+        "avg_duration_min": 232.3,
+        "avg_confidence": 57.8
+      },
+      "TRX": {
+        "occurrences": 818,
+        "hit_rate": 0.4658,
+        "avg_move_after_pct": 0.0267,
+        "avg_raw_forward_pct": -0.053,
+        "avg_duration_min": 259.4,
+        "avg_confidence": 64.3
+      },
+      "UNI": {
+        "occurrences": 1085,
+        "hit_rate": 0.4977,
+        "avg_move_after_pct": 0.0221,
+        "avg_raw_forward_pct": -0.0656,
+        "avg_duration_min": 204.9,
+        "avg_confidence": 55.7
+      },
+      "XRP": {
+        "occurrences": 906,
+        "hit_rate": 0.4868,
+        "avg_move_after_pct": 0.0391,
+        "avg_raw_forward_pct": -0.1767,
+        "avg_duration_min": 265.7,
+        "avg_confidence": 60.0
+      },
+      "ZEC": {
+        "occurrences": 1087,
+        "hit_rate": 0.506,
+        "avg_move_after_pct": -0.0473,
+        "avg_raw_forward_pct": -0.1263,
+        "avg_duration_min": 190.9,
+        "avg_confidence": 54.9
+      }
+    }
+  }
+}
