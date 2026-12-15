@@ -189,6 +189,28 @@ def main():
     assert last_d["phone_skipped"] == "no_buy_push", last_d
     print("PASS D: the exit that closes a held buy stays quiet")
 
+    # ── E: the push type follows the signal, not words in the body ────
+    reset()
+    calls.clear()
+    results.write_text("", encoding="utf-8")
+    buy_body = ("Buy SOL Now — $1,000\n"
+                "in 100 · out 100.5 · stop 99.25\n"
+                "why: TEST — body says get out by 18:05 but this is a BUY signal")
+    b._push_to_phone(buy_body, title="Scout Pro", signal_side="buy")
+    assert len(calls) == 1, calls
+    assert calls[0]["kind"] == "entry", calls[0]
+    assert calls[0]["text"].lower().startswith("buy sol now"), calls[0]["text"]
+    assert "get out by 18:05" in calls[0]["text"].lower(), (
+        "the buy body must keep its expected-time text", calls[0]["text"])
+    assert (b._TRADE_OPEN.get("BUY:SOL") or {}).get("pushed") is True, b._TRADE_OPEN
+    print("   buy push with 'get out by 18:05' in body -> kind entry")
+    b._push_to_phone(
+        "Buy SOL Now — $1,000\nwhy: test body says Buy, signal is exit",
+        title="Scout Pro", signal_side="exit")
+    assert len(calls) == 2 and calls[1]["kind"] == "exit", calls
+    assert calls[1]["text"].upper().startswith("GET OUT NOW"), calls[1]["text"]
+    print("PASS E: the push type follows signal_side; body words cannot flip it")
+
     print("PASS: the Scout Pro gate is green")
 
 

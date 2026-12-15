@@ -5347,7 +5347,8 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
                   ". Your real entry is separate.")
     _popup_box(pend["title"], popup)
     popup_journal("BUY", pend["title"], popup)
-    _push_to_phone(_buy_push_text(pair, pend), title=SCOUT_PRO_TITLE)
+    _push_to_phone(_buy_push_text(pair, pend), title=SCOUT_PRO_TITLE,
+                   signal_side="buy")
     _PENDING_BUY_HISTORY.append({
         "pair": pair, "fired": True, "armed_at": pend.get("armed_at"),
         "ref_price": pend.get("ref_price"), "size": pend.get("size"),
@@ -5403,14 +5404,28 @@ def _reconcile_held_buys(watch) -> None:
                                "outside this cycle — SOLD, tombstone or wipe)")
 
 
+def _push_to_phone_sided(text: str, signal_side: str | None = None, **kwargs):
+    """Call _push_to_phone with the signal's own side when supported."""
+    try:
+        import inspect as _insp
+        if "signal_side" in _insp.signature(_push_to_phone).parameters:
+            kwargs["signal_side"] = signal_side
+    except (TypeError, ValueError):
+        pass
+    return _push_to_phone(text, **kwargs)
+
+
 def _speak_server(text: str, rate: int = 2, push_text: str | None = None,
-                  voice: str = "", push_title: str | None = None):
+                  voice: str = "", push_title: str | None = None,
+                  signal_side: str | None = None):
     """Zira out loud from the SCANNER process — runs whether or not any
     browser is open. Same amplified speak script the console uses.
     Every line ALSO goes to the phone as a push notification (ntfy).
     push_text: a richer body for the phone than what she speaks aloud
     (the GET OUT popup's full reasons) — the voice stays short, the
     push carries everything.
+    signal_side: "buy" or "exit" from the signal itself. When present it
+    decides the phone push type; words in the body cannot change it.
     voice (legacy knob, Oct 9 revert: empty for everything now — Mira
     speaks all calls including GET OUT, the "!" carries the urgency).
     Kept so a passed-but-missing name still falls back to the script's
@@ -5474,9 +5489,10 @@ def _speak_server(text: str, rate: int = 2, push_text: str | None = None,
     # while the spoken line stays short. The wav attaches when the fresh
     # render landed (the file IS the push body on ntfy's attach route);
     # a stale/absent render ships the text alone.
-    _push_to_phone(push_text if push_text else text,
-                   wav_path=_wav_path if _render_fresh else None,
-                   title=push_title)
+    _push_to_phone_sided(push_text if push_text else text,
+                         signal_side=signal_side,
+                         wav_path=_wav_path if _render_fresh else None,
+                         title=push_title)
 
 
 def _push_dry_run() -> bool:
@@ -6164,7 +6180,8 @@ def _scout_instruction(text: str, is_sell: bool, kind: str) -> str:
 
 
 def _push_to_phone(text: str, wav_path: str | None = None,
-                   title: str | None = None):
+                   title: str | None = None,
+                   signal_side: str | None = None):
     """BUY NOW / GET OUT NOW only on the phone (user rule, Aug 30: 'Just
     have the ntfy.sh do the buy now and sell now priority alerts only';
     tightened Aug 31: ".ntfy doesn't need the 'take it' alerts. Just
@@ -6181,15 +6198,28 @@ def _push_to_phone(text: str, wav_path: str | None = None,
     went silent)."""
     # REVIEW TRIAGE (Sep 25): classification+throttle govern both legs; the topic gates only ntfy's.
     _t = str(text).lower().strip()
-    if _t.startswith("warning"):
-        return  # warnings are voice + console only (user rule, Sep 22:
-                # "Get out or hold!" phrasing must not masquerade as a
-                # GET OUT call — that is exactly how the 06:41 loss
-                # warning pushed URGENT to the phone)
-    is_sell = bool(_PUSH_SELL_RE.search(_t))
-    is_buy = (not is_sell) and (bool(_PUSH_BUY_RE.search(_t))
-                                or bool(_PUSH_GO_BIG_RE.search(_t))
-                                or _t.startswith("go!"))
+    # THE TYPE FOLLOWS THE SIGNAL (Dec 15): real callers pass signal_side
+    # ("buy" or "exit") from the signal itself. When present, the body
+    # words are never consulted for the type, so a BUY body that says
+    # "get out by 18:05" is still a BUY. The old text fallback stays only
+    # for legacy text-only callers/tests.
+    _side = str(signal_side or "").strip().lower()
+    if _side in ("buy", "entry", "long"):
+        is_sell = False
+        is_buy = True
+    elif _side in ("exit", "sell", "get_out"):
+        is_sell = True
+        is_buy = False
+    else:
+        if _t.startswith("warning"):
+            return  # warnings are voice + console only (user rule, Sep 22:
+                    # "Get out or hold!" phrasing must not masquerade as a
+                    # GET OUT call — that is exactly how the 06:41 loss
+                    # warning pushed URGENT to the phone)
+        is_sell = bool(_PUSH_SELL_RE.search(_t))
+        is_buy = (not is_sell) and (bool(_PUSH_BUY_RE.search(_t))
+                                    or bool(_PUSH_GO_BIG_RE.search(_t))
+                                    or _t.startswith("go!"))
     if not (is_buy or is_sell):
         return  # not a BUY NOW / GET OUT NOW alert — don't push
     now = time.time()
@@ -7400,7 +7430,8 @@ def _light_watchdog(exchange, cfg, stop: threading.Event, episode=None):
                 try:
                     import bounce_live as _blw
                     _blw.tick(exchange, auto_track_popup, logger,
-                              push=_push_to_phone)
+                              push=lambda _t: _push_to_phone_sided(
+                                  _t, signal_side="buy"))
                 except Exception as _blw_exc:
                     logger.debug("5m bounce edge watchdog tick skipped: %s",
                                  _blw_exc)
@@ -8925,7 +8956,8 @@ def contest_light(exchange, cfg):
                 # now!" — nothing more.
                 _speak_server(f"Get out now! Sell {asset}! {_why}"
                               f"I'll base-call the next one the moment it sets up — no clock-waiting!", rate=1,
-                              push_text=_push_txt, push_title=SCOUT_PRO_TITLE)
+                              push_text=_push_txt, push_title=SCOUT_PRO_TITLE,
+                              signal_side="exit")
             # ── AUTO-CLOSE AT FIRE TIME (Sep 21, user rule: "after the
             # 'Get out Now' fires a popup, it closes the virtual trade and
             # counts the PnL so the brain can learn from the results every
@@ -9560,7 +9592,8 @@ def main():
     # ── Notification ──────────────────────────────────────────────────
     def notify_big(title: str, message: str, spoken: str | None = None,
                    pair: str | None = None, ref_price=None, size=None,
-                   estimate_text: str = "", rules=None):
+                   estimate_text: str = "", rules=None,
+                   signal_side: str | None = None):
         # ── THE SCOUT PRO HOLD (Nov 25 user rule): the row is already
         # tracked at signal time; the BUY popup and its phone push wait for
         # the coin's real net PnL to reach the tier figure (contest_light
@@ -9607,7 +9640,10 @@ def main():
                 say = "".join(ch for ch in say if 32 <= ord(ch) < 127).strip()
                 say = say.replace("%", " percent")
                 if say:
-                    _speak_server(say)
+                    if signal_side:
+                        _speak_server(say, signal_side=signal_side)
+                    else:
+                        _speak_server(say)
         except Exception as exc:
             logger.warning("voice announce failed (%s) — the popup "
                            "surfaces silent", exc)
@@ -11737,7 +11773,8 @@ def main():
                    pair=pair, ref_price=signal.entry_price,
                    size=sizing.position_size_usd,
                    estimate_text=(_est.get("text") if _est else ""),
-                   rules=(list(signal.reasons or []) if is_buy else None))
+                   rules=(list(signal.reasons or []) if is_buy else None),
+                   signal_side=("buy" if is_buy else "exit"))
         if is_buy:
             # ROTATION LOCKOUT: the alert fired — this asset is now cold
             # until the next rotation boundary (no back-to-back re-entry).
@@ -13085,7 +13122,7 @@ def main():
                                     # mover above, before its bridge write —
                                     # one judgement per fire, no second choke)
                                     notify_big(_m_title, _m_msg, spoken=_m_spoken,
-                                               pair=pair)
+                                               pair=pair, signal_side="buy")
                                     # AUTO-TRACK AT FIRE TIME — the mover
                                     # popup tracks too (the ZEC lesson: a
                                     # fired mover must never sit unwatched)
@@ -13166,7 +13203,8 @@ def main():
         try:
             import bounce_live as _bl
             _bl.tick(exchange, auto_track_popup, logger,
-                     push=_push_to_phone)
+                     push=lambda _t: _push_to_phone_sided(
+                         _t, signal_side="buy"))
         except Exception as _bl_exc:
             logger.warning("5m bounce edge tick failed (%s) — the normal "
                            "scanner continues", _bl_exc)
@@ -13294,6 +13332,7 @@ def main():
                                             # NOT held: a DCA is an add to a
                                             # position that may already be
                                             # past +$1.00 — it fires now.
+                                            signal_side="buy",
                                         )
                                         continue  # skip exit logic this round — we just added
                         except Exception as exc:
