@@ -125,8 +125,11 @@ def main():
     b._push_to_phone(f"GET OUT NOW — Sell SOL!\nWHY: the stop was hit",
                      title="Scout Pro")
     assert len(calls) == 2, f"the exit after a buy push must send, got {len(calls)}"
-    assert calls[1]["text"].upper().startswith("SELL SOL"), calls[1]["text"]
-    print("   exit push -> " + json.dumps(calls[1]["text"]))
+    exit_text = calls[1]["text"]
+    assert exit_text.upper().startswith("GET OUT NOW"), exit_text
+    assert "why:" in exit_text.lower() and "goal +" in exit_text.lower()
+    assert "hold limit" in exit_text.lower(), exit_text
+    print("   exit push -> " + json.dumps(exit_text))
     print("PASS A: buy push with reasons, then the exit push")
 
     # ── B: a trade that never reaches the tier figure ──────────────────

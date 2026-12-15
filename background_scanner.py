@@ -6068,6 +6068,16 @@ def _scout_instruction(text: str, is_sell: bool, kind: str) -> str:
         bal = float(ca.load_state().get("current_balance") or 0.0)
         if bal <= 0:
             return str(text)
+        try:
+            import json as _pj
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                   "racer_config.json"), "r", encoding="utf-8") as _pf:
+                _aset = (_pj.load(_pf) or {}).get("active_setting") or {}
+        except Exception:
+            _aset = {}
+        _goal_pct = float(_aset.get("goal") or 0.005)
+        _stop_pct = float(_aset.get("stop") or 0.0075)
+        _hold_min = int(_aset.get("hold") or 180)
         con = sqlite3.connect("file:ohlcv_cache.db?mode=ro", uri=True)
         try:
             row = con.execute("select close from ohlcv1m where pair=? "
@@ -6105,7 +6115,8 @@ def _scout_instruction(text: str, is_sell: bool, kind: str) -> str:
                         break
             except Exception:
                 entry = last
-            out = sp.entry_text(pair, bal, entry, entry * 1.015, entry * 0.997, 120)
+            out = sp.entry_text(pair, bal, entry, entry * (1.0 + _goal_pct),
+                                entry * (1.0 - _stop_pct), _hold_min)
             # THE CALL IS NAMED FIRST (Dec 12, Anthony's rule): the push opens
             # with Buy X Now, then the size, the entry, the stop and the clock.
             _lines = out.split(chr(10))
@@ -6129,7 +6140,24 @@ def _scout_instruction(text: str, is_sell: bool, kind: str) -> str:
         net = (last / entry - 1.0) * bal - bal * 0.0008
         cause = kind.replace("exit-", "") if kind.startswith("exit-") else "stop"
         cause = {"breakout": "target", "time": "clock", "trend": "stop"}.get(cause, cause)
-        return sp.exit_text(pair, cause, last, net, bal + net)
+        _ex = sp.exit_text(pair, cause, last, net, bal + net).splitlines()
+        out = f"GET OUT NOW — Sell {sp.coin(pair)}!"
+        if len(_ex) > 1:
+            out += chr(10) + _ex[1]
+        _why = ""
+        for _ln in str(text).splitlines():
+            if _ln.strip().lower().startswith("why:"):
+                _why = _ln.strip()
+                break
+        out += chr(10) + (_why or f"WHY: {cause}")
+        for _prefix in ("position:", "goal was"):
+            for _ln in str(text).splitlines():
+                if _ln.strip().lower().startswith(_prefix):
+                    out += chr(10) + _ln.strip()
+                    break
+        out += (f"\ngoal +{_goal_pct * 100:.2f}% · hold limit "
+                f"{_hold_min} min · get out now")
+        return out
     except Exception as exc:
         logger.warning("scout instruction fell back to the old text: %s", exc)
         return str(text)
