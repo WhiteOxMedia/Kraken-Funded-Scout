@@ -1,0 +1,774 @@
+{
+ "a": {
+  "months": [
+   {
+    "m": 6,
+    "all": {
+     "trades": 800,
+     "net": -118.54,
+     "win_rate": 19.0,
+     "worst": -1.74,
+     "loss_run": 26,
+     "max_dd": 159.01,
+     "end": -118.54
+    },
+    "tune": {
+     "trades": 514,
+     "net": -38.46,
+     "win_rate": 19.1,
+     "worst": -1.64,
+     "loss_run": 26,
+     "max_dd": 110.56,
+     "end": -38.46
+    },
+    "unseen": {
+     "trades": 286,
+     "net": -80.08,
+     "win_rate": 18.9,
+     "worst": -1.74,
+     "loss_run": 16,
+     "max_dd": 120.4,
+     "end": -80.08
+    }
+   },
+   {
+    "m": 7,
+    "all": {
+     "trades": 326,
+     "net": -56.58,
+     "win_rate": 20.2,
+     "worst": -1.88,
+     "loss_run": 15,
+     "max_dd": 91.94,
+     "end": -56.58
+    },
+    "tune": {
+     "trades": 211,
+     "net": -54.41,
+     "win_rate": 19.4,
+     "worst": -1.85,
+     "loss_run": 15,
+     "max_dd": 78.25,
+     "end": -54.41
+    },
+    "unseen": {
+     "trades": 115,
+     "net": -2.17,
+     "win_rate": 21.7,
+     "worst": -1.88,
+     "loss_run": 15,
+     "max_dd": 48.67,
+     "end": -2.17
+    }
+   },
+   {
+    "m": 8,
+    "all": {
+     "trades": 422,
+     "net": -69.25,
+     "win_rate": 23.5,
+     "worst": -1.99,
+     "loss_run": 26,
+     "max_dd": 152.8,
+     "end": -69.25
+    },
+    "tune": {
+     "trades": 92,
+     "net": 21.55,
+     "win_rate": 26.1,
+     "worst": -1.82,
+     "loss_run": 11,
+     "max_dd": 21.26,
+     "end": 21.55
+    },
+    "unseen": {
+     "trades": 330,
+     "net": -90.8,
+     "win_rate": 22.7,
+     "worst": -1.99,
+     "loss_run": 26,
+     "max_dd": 152.8,
+     "end": -90.8
+    }
+   },
+   {
+    "m": 9,
+    "all": {
+     "trades": 862,
+     "net": -184.88,
+     "win_rate": 22.6,
+     "worst": -2.62,
+     "loss_run": 16,
+     "max_dd": 244.11,
+     "end": -184.88
+    },
+    "tune": {
+     "trades": 335,
+     "net": 17.37,
+     "win_rate": 23.0,
+     "worst": -2.09,
+     "loss_run": 13,
+     "max_dd": 65.54,
+     "end": 17.37
+    },
+    "unseen": {
+     "trades": 527,
+     "net": -202.25,
+     "win_rate": 22.4,
+     "worst": -2.62,
+     "loss_run": 16,
+     "max_dd": 244.11,
+     "end": -202.25
+    }
+   },
+   {
+    "m": 10,
+    "all": {
+     "trades": 498,
+     "net": -173.22,
+     "win_rate": 26.1,
+     "worst": -3.75,
+     "loss_run": 13,
+     "max_dd": 180.68,
+     "end": -173.22
+    },
+    "tune": {
+     "trades": 288,
+     "net": -106.02,
+     "win_rate": 25.3,
+     "worst": -3.33,
+     "loss_run": 13,
+     "max_dd": 127.42,
+     "end": -106.02
+    },
+    "unseen": {
+     "trades": 210,
+     "net": -67.2,
+     "win_rate": 27.1,
+     "worst": -3.75,
+     "loss_run": 12,
+     "max_dd": 71.09,
+     "end": -67.2
+    }
+   },
+   {
+    "m": 11,
+    "all": {
+     "trades": 186,
+     "net": 4.05,
+     "win_rate": 33.3,
+     "worst": -3.98,
+     "loss_run": 10,
+     "max_dd": 58.02,
+     "end": 4.05
+    },
+    "tune": {
+     "trades": 186,
+     "net": 4.05,
+     "win_rate": 33.3,
+     "worst": -3.98,
+     "loss_run": 10,
+     "max_dd": 58.02,
+     "end": 4.05
+    },
+    "unseen": {
+     "trades": 0,
+     "net": 0.0,
+     "win_rate": 0.0,
+     "worst": 0.0,
+     "loss_run": 0,
+     "max_dd": 0.0,
+     "end": 0.0
+    }
+   }
+  ],
+  "total": {
+   "trades": 3094,
+   "net": -598.42,
+   "win_rate": 22.8,
+   "worst": -3.98,
+   "loss_run": 26,
+   "max_dd": 649.44,
+   "end": 401.58
+  }
+ },
+ "b0": {
+  "months": [
+   {
+    "m": 6,
+    "all": {
+     "trades": 716,
+     "net": 728.06,
+     "win_rate": 45.0,
+     "worst": -3.7,
+     "loss_run": 15,
+     "max_dd": 108.67,
+     "end": 728.06
+    },
+    "tune": {
+     "trades": 454,
+     "net": 644.01,
+     "win_rate": 48.0,
+     "worst": -3.7,
+     "loss_run": 8,
+     "max_dd": 22.08,
+     "end": 644.01
+    },
+    "unseen": {
+     "trades": 262,
+     "net": 84.05,
+     "win_rate": 39.7,
+     "worst": -3.7,
+     "loss_run": 15,
+     "max_dd": 108.67,
+     "end": 84.05
+    }
+   },
+   {
+    "m": 7,
+    "all": {
+     "trades": 304,
+     "net": 102.86,
+     "win_rate": 37.8,
+     "worst": -3.7,
+     "loss_run": 8,
+     "max_dd": 79.23,
+     "end": 102.86
+    },
+    "tune": {
+     "trades": 195,
+     "net": 122.87,
+     "win_rate": 41.0,
+     "worst": -3.7,
+     "loss_run": 8,
+     "max_dd": 26.8,
+     "end": 122.87
+    },
+    "unseen": {
+     "trades": 109,
+     "net": -20.01,
+     "win_rate": 32.1,
+     "worst": -3.7,
+     "loss_run": 6,
+     "max_dd": 66.08,
+     "end": -20.01
+    }
+   },
+   {
+    "m": 8,
+    "all": {
+     "trades": 392,
+     "net": 191.99,
+     "win_rate": 41.6,
+     "worst": -3.7,
+     "loss_run": 9,
+     "max_dd": 41.76,
+     "end": 191.99
+    },
+    "tune": {
+     "trades": 90,
+     "net": -22.59,
+     "win_rate": 36.7,
+     "worst": -3.7,
+     "loss_run": 9,
+     "max_dd": 29.0,
+     "end": -22.59
+    },
+    "unseen": {
+     "trades": 302,
+     "net": 214.58,
+     "win_rate": 43.0,
+     "worst": -3.7,
+     "loss_run": 6,
+     "max_dd": 41.76,
+     "end": 214.58
+    }
+   },
+   {
+    "m": 9,
+    "all": {
+     "trades": 783,
+     "net": 654.52,
+     "win_rate": 42.3,
+     "worst": -3.7,
+     "loss_run": 10,
+     "max_dd": 43.24,
+     "end": 654.52
+    },
+    "tune": {
+     "trades": 311,
+     "net": 361.62,
+     "win_rate": 42.4,
+     "worst": -3.7,
+     "loss_run": 7,
+     "max_dd": 26.16,
+     "end": 361.62
+    },
+    "unseen": {
+     "trades": 472,
+     "net": 292.9,
+     "win_rate": 42.2,
+     "worst": -3.7,
+     "loss_run": 10,
+     "max_dd": 43.24,
+     "end": 292.9
+    }
+   },
+   {
+    "m": 10,
+    "all": {
+     "trades": 468,
+     "net": 147.06,
+     "win_rate": 38.0,
+     "worst": -3.7,
+     "loss_run": 10,
+     "max_dd": 45.27,
+     "end": 147.06
+    },
+    "tune": {
+     "trades": 269,
+     "net": 122.66,
+     "win_rate": 39.4,
+     "worst": -3.7,
+     "loss_run": 6,
+     "max_dd": 45.27,
+     "end": 122.66
+    },
+    "unseen": {
+     "trades": 199,
+     "net": 24.4,
+     "win_rate": 36.2,
+     "worst": -3.7,
+     "loss_run": 10,
+     "max_dd": 38.91,
+     "end": 24.4
+    }
+   },
+   {
+    "m": 11,
+    "all": {
+     "trades": 181,
+     "net": 62.48,
+     "win_rate": 40.9,
+     "worst": -3.7,
+     "loss_run": 12,
+     "max_dd": 38.74,
+     "end": 62.48
+    },
+    "tune": {
+     "trades": 181,
+     "net": 62.48,
+     "win_rate": 40.9,
+     "worst": -3.7,
+     "loss_run": 12,
+     "max_dd": 38.74,
+     "end": 62.48
+    },
+    "unseen": {
+     "trades": 0,
+     "net": 0.0,
+     "win_rate": 0.0,
+     "worst": 0.0,
+     "loss_run": 0,
+     "max_dd": 0.0,
+     "end": 0.0
+    }
+   }
+  ],
+  "total": {
+   "trades": 2844,
+   "net": 1886.97,
+   "win_rate": 41.6,
+   "worst": -3.7,
+   "loss_run": 15,
+   "max_dd": 108.67,
+   "end": 2886.97
+  }
+ },
+ "b1": {
+  "months": [
+   {
+    "m": 6,
+    "all": {
+     "trades": 723,
+     "net": 416.68,
+     "win_rate": 44.7,
+     "worst": -10.7,
+     "loss_run": 15,
+     "max_dd": 118.26,
+     "end": 416.68
+    },
+    "tune": {
+     "trades": 459,
+     "net": 378.38,
+     "win_rate": 47.5,
+     "worst": -10.7,
+     "loss_run": 8,
+     "max_dd": 75.68,
+     "end": 378.38
+    },
+    "unseen": {
+     "trades": 264,
+     "net": 38.3,
+     "win_rate": 39.8,
+     "worst": -10.7,
+     "loss_run": 15,
+     "max_dd": 118.26,
+     "end": 38.3
+    }
+   },
+   {
+    "m": 7,
+    "all": {
+     "trades": 304,
+     "net": 95.86,
+     "win_rate": 37.8,
+     "worst": -10.7,
+     "loss_run": 8,
+     "max_dd": 79.23,
+     "end": 95.86
+    },
+    "tune": {
+     "trades": 195,
+     "net": 115.87,
+     "win_rate": 41.0,
+     "worst": -10.7,
+     "loss_run": 8,
+     "max_dd": 26.8,
+     "end": 115.87
+    },
+    "unseen": {
+     "trades": 109,
+     "net": -20.01,
+     "win_rate": 32.1,
+     "worst": -3.7,
+     "loss_run": 6,
+     "max_dd": 66.08,
+     "end": -20.01
+    }
+   },
+   {
+    "m": 8,
+    "all": {
+     "trades": 395,
+     "net": 61.69,
+     "win_rate": 40.5,
+     "worst": -10.7,
+     "loss_run": 9,
+     "max_dd": 51.55,
+     "end": 61.69
+    },
+    "tune": {
+     "trades": 90,
+     "net": -29.59,
+     "win_rate": 36.7,
+     "worst": -10.7,
+     "loss_run": 9,
+     "max_dd": 36.0,
+     "end": -29.59
+    },
+    "unseen": {
+     "trades": 305,
+     "net": 91.28,
+     "win_rate": 41.6,
+     "worst": -10.7,
+     "loss_run": 8,
+     "max_dd": 51.55,
+     "end": 91.28
+    }
+   },
+   {
+    "m": 9,
+    "all": {
+     "trades": 786,
+     "net": 384.71,
+     "win_rate": 42.0,
+     "worst": -10.7,
+     "loss_run": 10,
+     "max_dd": 131.18,
+     "end": 384.71
+    },
+    "tune": {
+     "trades": 311,
+     "net": 318.11,
+     "win_rate": 42.1,
+     "worst": -10.7,
+     "loss_run": 7,
+     "max_dd": 26.91,
+     "end": 318.11
+    },
+    "unseen": {
+     "trades": 475,
+     "net": 66.6,
+     "win_rate": 41.9,
+     "worst": -10.7,
+     "loss_run": 10,
+     "max_dd": 131.18,
+     "end": 66.6
+    }
+   },
+   {
+    "m": 10,
+    "all": {
+     "trades": 469,
+     "net": 75.85,
+     "win_rate": 38.2,
+     "worst": -10.7,
+     "loss_run": 10,
+     "max_dd": 60.18,
+     "end": 75.85
+    },
+    "tune": {
+     "trades": 270,
+     "net": 72.99,
+     "win_rate": 39.3,
+     "worst": -10.7,
+     "loss_run": 6,
+     "max_dd": 60.18,
+     "end": 72.99
+    },
+    "unseen": {
+     "trades": 199,
+     "net": 2.86,
+     "win_rate": 36.7,
+     "worst": -10.7,
+     "loss_run": 10,
+     "max_dd": 55.33,
+     "end": 2.86
+    }
+   },
+   {
+    "m": 11,
+    "all": {
+     "trades": 181,
+     "net": 25.03,
+     "win_rate": 40.9,
+     "worst": -10.7,
+     "loss_run": 12,
+     "max_dd": 66.99,
+     "end": 25.03
+    },
+    "tune": {
+     "trades": 181,
+     "net": 25.03,
+     "win_rate": 40.9,
+     "worst": -10.7,
+     "loss_run": 12,
+     "max_dd": 66.99,
+     "end": 25.03
+    },
+    "unseen": {
+     "trades": 0,
+     "net": 0.0,
+     "win_rate": 0.0,
+     "worst": 0.0,
+     "loss_run": 0,
+     "max_dd": 0.0,
+     "end": 0.0
+    }
+   }
+  ],
+  "total": {
+   "trades": 2858,
+   "net": 1059.82,
+   "win_rate": 41.3,
+   "worst": -10.7,
+   "loss_run": 15,
+   "max_dd": 131.18,
+   "end": 2059.82
+  }
+ },
+ "b3": {
+  "months": [
+   {
+    "m": 6,
+    "all": {
+     "trades": 716,
+     "net": 697.9,
+     "win_rate": 45.0,
+     "worst": -30.7,
+     "loss_run": 15,
+     "max_dd": 108.67,
+     "end": 697.9
+    },
+    "tune": {
+     "trades": 454,
+     "net": 613.85,
+     "win_rate": 48.0,
+     "worst": -30.7,
+     "loss_run": 8,
+     "max_dd": 32.5,
+     "end": 613.85
+    },
+    "unseen": {
+     "trades": 262,
+     "net": 84.05,
+     "win_rate": 39.7,
+     "worst": -3.7,
+     "loss_run": 15,
+     "max_dd": 108.67,
+     "end": 84.05
+    }
+   },
+   {
+    "m": 7,
+    "all": {
+     "trades": 304,
+     "net": 102.86,
+     "win_rate": 37.8,
+     "worst": -3.7,
+     "loss_run": 8,
+     "max_dd": 79.23,
+     "end": 102.86
+    },
+    "tune": {
+     "trades": 195,
+     "net": 122.87,
+     "win_rate": 41.0,
+     "worst": -3.7,
+     "loss_run": 8,
+     "max_dd": 26.8,
+     "end": 122.87
+    },
+    "unseen": {
+     "trades": 109,
+     "net": -20.01,
+     "win_rate": 32.1,
+     "worst": -3.7,
+     "loss_run": 6,
+     "max_dd": 66.08,
+     "end": -20.01
+    }
+   },
+   {
+    "m": 8,
+    "all": {
+     "trades": 392,
+     "net": 164.15,
+     "win_rate": 41.6,
+     "worst": -30.7,
+     "loss_run": 9,
+     "max_dd": 41.76,
+     "end": 164.15
+    },
+    "tune": {
+     "trades": 90,
+     "net": -22.59,
+     "win_rate": 36.7,
+     "worst": -3.7,
+     "loss_run": 9,
+     "max_dd": 29.0,
+     "end": -22.59
+    },
+    "unseen": {
+     "trades": 302,
+     "net": 186.74,
+     "win_rate": 43.0,
+     "worst": -30.7,
+     "loss_run": 6,
+     "max_dd": 41.76,
+     "end": 186.74
+    }
+   },
+   {
+    "m": 9,
+    "all": {
+     "trades": 783,
+     "net": 654.52,
+     "win_rate": 42.3,
+     "worst": -3.7,
+     "loss_run": 10,
+     "max_dd": 43.24,
+     "end": 654.52
+    },
+    "tune": {
+     "trades": 311,
+     "net": 361.62,
+     "win_rate": 42.4,
+     "worst": -3.7,
+     "loss_run": 7,
+     "max_dd": 26.16,
+     "end": 361.62
+    },
+    "unseen": {
+     "trades": 472,
+     "net": 292.9,
+     "win_rate": 42.2,
+     "worst": -3.7,
+     "loss_run": 10,
+     "max_dd": 43.24,
+     "end": 292.9
+    }
+   },
+   {
+    "m": 10,
+    "all": {
+     "trades": 468,
+     "net": 147.06,
+     "win_rate": 38.0,
+     "worst": -3.7,
+     "loss_run": 10,
+     "max_dd": 45.27,
+     "end": 147.06
+    },
+    "tune": {
+     "trades": 269,
+     "net": 122.66,
+     "win_rate": 39.4,
+     "worst": -3.7,
+     "loss_run": 6,
+     "max_dd": 45.27,
+     "end": 122.66
+    },
+    "unseen": {
+     "trades": 199,
+     "net": 24.4,
+     "win_rate": 36.2,
+     "worst": -3.7,
+     "loss_run": 10,
+     "max_dd": 38.91,
+     "end": 24.4
+    }
+   },
+   {
+    "m": 11,
+    "all": {
+     "trades": 181,
+     "net": 62.48,
+     "win_rate": 40.9,
+     "worst": -3.7,
+     "loss_run": 12,
+     "max_dd": 38.74,
+     "end": 62.48
+    },
+    "tune": {
+     "trades": 181,
+     "net": 62.48,
+     "win_rate": 40.9,
+     "worst": -3.7,
+     "loss_run": 12,
+     "max_dd": 38.74,
+     "end": 62.48
+    },
+    "unseen": {
+     "trades": 0,
+     "net": 0.0,
+     "win_rate": 0.0,
+     "worst": 0.0,
+     "loss_run": 0,
+     "max_dd": 0.0,
+     "end": 0.0
+    }
+   }
+  ],
+  "total": {
+   "trades": 2844,
+   "net": 1828.97,
+   "win_rate": 41.6,
+   "worst": -30.7,
+   "loss_run": 15,
+   "max_dd": 108.67,
+   "end": 2828.97
+  }
+ }
+}

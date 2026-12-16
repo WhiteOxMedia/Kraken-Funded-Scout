@@ -1,0 +1,59 @@
+{
+  "front": {
+    "learned": {
+      "wins": 0,
+      "losses": 0,
+      "attempts": 0,
+      "reached_12pct": false,
+      "first_win_attempt": null,
+      "first_win_days": null,
+      "best_days": null,
+      "median_days": null,
+      "worst_bal_all": 1000.0,
+      "worst_winning_path": null,
+      "trades": 0,
+      "trade_wins": 0,
+      "trade_losses": 0,
+      "win_rate": 0.0,
+      "unfinished": true,
+      "unfinished_balance": 1007.84,
+      "unfinished_trades": 4,
+      "unfinished_wins_trades": 3,
+      "unfinished_worst_bal": 997.5
+    },
+    "tune": {
+      "wins": 0,
+      "losses": 0,
+      "attempts": 0,
+      "reached_12pct": false,
+      "first_win_attempt": null,
+      "first_win_days": null,
+      "best_days": null,
+      "median_days": null,
+      "worst_bal_all": 1000.0,
+      "worst_winning_path": null,
+      "trades": 0,
+      "trade_wins": 0,
+      "trade_losses": 0,
+      "win_rate": 0.0,
+      "unfinished": false,
+      "unfinished_balance": null,
+      "unfinished_trades": 0,
+      "unfinished_wins_trades": 0,
+      "unfinished_worst_bal": null
+    }
+  },
+  "back_unseen_jan1_aug12": {
+    "starts": 224,
+    "paths": 9,
+    "wins": 0,
+    "failed_paths": 9,
+    "trades": 63,
+    "trade_wins": 9,
+    "trade_win_rate": 0.1429,
+    "path_win_rate": 0.0,
+    "unfinished": 175,
+    "unfinished_trades": 2166,
+    "unfinished_trade_win_rate": 0.9077
+  }
+}

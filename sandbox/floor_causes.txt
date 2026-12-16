@@ -1,0 +1,65 @@
+leader NEARUSD  floor hits 25
+cause                         count  total_loss  avg_loss  avg_trades  avg_days  avg_loss/trade
+many_small_closed_losses        25     -679.99    -27.20      29.68      9.25          -8.46
+
+coin    count  total_loss  avg_loss  avg_trades  avg_days
+NEARUSD    25     -679.99    -27.20      29.68      9.25
+
+hour  count  total_loss  avg_loss  avg_trades  avg_days
+  12     9     -260.55    -28.95      54.00     14.14
+  17     4     -112.18    -28.04      10.50      5.29
+  22     4     -108.38    -27.09      21.50     10.35
+  21     3      -59.04    -19.68      10.33      3.11
+  13     2      -57.24    -28.62      26.00      5.29
+   7     2      -53.24    -26.62      16.00      7.85
+   1     1      -29.36    -29.36      13.00      5.76
+
+origin start  floor_hits  total_loss  avg_loss  avg_trades  avg_days
+          70           2      -57.60    -28.80      33.00     10.47
+          71           2      -57.60    -28.80      33.00      9.97
+          84           2      -45.55    -22.77      16.00      2.99
+          85           2      -45.55    -22.77      16.00      2.99
+          62           1      -27.79    -27.79      21.00     10.76
+          63           1      -27.79    -27.79      21.00      9.76
+          64           1      -27.77    -27.77      16.00      8.76
+          65           1      -26.40    -26.40      22.00     10.94
+          66           1      -26.40    -26.40      22.00      9.94
+          67           1      -29.36    -29.36      13.00      5.76
+          68           1      -25.18    -25.18      19.00      7.94
+          69           1      -25.47    -25.47      16.00      6.94
+          72           1      -27.34    -27.34      10.00      4.79
+          73           1      -27.54    -27.54       8.00      3.79
+          77           1      -28.95    -28.95      54.00     14.14
+          78           1      -28.95    -28.95      54.00     14.14
+          79           1      -28.95    -28.95      54.00     14.14
+          80           1      -28.95    -28.95      54.00     14.14
+          81           1      -28.95    -28.95      54.00     14.14
+          82           1      -28.95    -28.95      54.00     14.14
+          83           1      -28.95    -28.95      54.00     14.14
+
+per floor hit: origin attempt start trades loss avg/trade biggest coin hour days cause
+ 62   1  62  21   -27.79    -9.22   -14.40 NEARUSD   22 10.7625 many_small_closed_losses
+ 63   1  63  21   -27.79    -9.22   -14.40 NEARUSD   22 9.7625 many_small_closed_losses
+ 64   1  64  16   -27.77    -8.07   -14.40 NEARUSD    7 8.7625 many_small_closed_losses
+ 65   1  65  22   -26.40    -8.55   -10.40 NEARUSD   22 10.9389 many_small_closed_losses
+ 66   1  66  22   -26.40    -8.55   -10.40 NEARUSD   22 9.9389 many_small_closed_losses
+ 67   1  67  13   -29.36    -6.54   -10.40 NEARUSD    1 5.7625 many_small_closed_losses
+ 68   1  68  19   -25.18    -8.35   -14.40 NEARUSD   21 7.9389 many_small_closed_losses
+ 69   1  69  16   -25.47    -6.85   -14.40 NEARUSD    7 6.9389 many_small_closed_losses
+ 70   1  70  12   -28.65    -7.95   -14.40 NEARUSD   17 6.7951 many_small_closed_losses
+ 70   3 104  54   -28.95    -9.09   -14.40 NEARUSD   12 14.1424 many_small_closed_losses
+ 71   1  71  12   -28.65    -7.95   -14.40 NEARUSD   17 5.7951 many_small_closed_losses
+ 71   3 104  54   -28.95    -9.09   -14.40 NEARUSD   12 14.1424 many_small_closed_losses
+ 72   1  72  10   -27.34    -8.29   -14.40 NEARUSD   17 4.7931 many_small_closed_losses
+ 73   1  73   8   -27.54    -8.26   -14.40 NEARUSD   17 3.7931 many_small_closed_losses
+ 77   2 104  54   -28.95    -9.09   -14.40 NEARUSD   12 14.1424 many_small_closed_losses
+ 78   2 104  54   -28.95    -9.09   -14.40 NEARUSD   12 14.1424 many_small_closed_losses
+ 79   2 104  54   -28.95    -9.09   -14.40 NEARUSD   12 14.1424 many_small_closed_losses
+ 80   2 104  54   -28.95    -9.09   -14.40 NEARUSD   12 14.1424 many_small_closed_losses
+ 81   2 104  54   -28.95    -9.09   -14.40 NEARUSD   12 14.1424 many_small_closed_losses
+ 82   2 104  54   -28.95    -9.09   -14.40 NEARUSD   12 14.1424 many_small_closed_losses
+ 83   2 104  54   -28.95    -9.09   -14.40 NEARUSD   12 14.1424 many_small_closed_losses
+ 84   2 112   6   -16.93    -7.53   -10.40 NEARUSD   21 0.6882 many_small_closed_losses
+ 84   3 113  26   -28.62    -8.41   -14.40 NEARUSD   13 5.2944 many_small_closed_losses
+ 85   2 112   6   -16.93    -7.53   -10.40 NEARUSD   21 0.6882 many_small_closed_losses
+ 85   3 113  26   -28.62    -8.41   -14.40 NEARUSD   13 5.2944 many_small_closed_losses

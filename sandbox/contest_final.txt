@@ -1,0 +1,5 @@
+  1k  reached_12pct=True  wins=6  losses=104  attempts=110  first_win_attempt=5  first_win_days=0.966  best_days=0.6458  worst_all=949.78  worst_win=975.92  win_rate=0.3028 (893/2949)
+ 10k  reached_12pct=True  wins=8  losses=75  attempts=83  first_win_attempt=3  first_win_days=1.0111  best_days=0.6111  worst_all=9331.75  worst_win=9717.34  win_rate=0.4112 (1172/2850)
+ 25k  reached_12pct=True  wins=7  losses=39  attempts=46  first_win_attempt=2  first_win_days=1.5028  best_days=1.5028  worst_all=23520.15  worst_win=24259.93  win_rate=0.5289 (1501/2838)
+100k  reached_12pct=True  wins=2  losses=2  attempts=4  first_win_attempt=1  first_win_days=29.6292  best_days=29.6292  worst_all=96908.96  worst_win=97029.42  win_rate=0.5888 (1462/2483)
+wrote <WORKSPACE>\sandbox\contest_results.json

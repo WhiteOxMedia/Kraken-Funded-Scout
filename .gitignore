@@ -1,0 +1,128 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtualenv
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build / distribution
+*.pyc
+*.pyo
+coverage.xml
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Test databases and scratch output
+*.db
+*.tmp
+*.zip
+tmp_*
+_*.txt
+_*.html
+
+# Workspace-only files kept on disk but not tracked in this repository.
+# These belong to the surrounding Kraken Scout workspace, not to deployctl.
+# Remove an entry when the file is ready to be committed here.
+COORDINATION_AUDIT_RESULTS.md
+DIRECTIVE_REPO_NATIVE_*.md
+final_report.md
+reality_check.md
+record.md
+release-manifest.json
+ssr_floor.patch
+scout_app.json
+Launch Kraken.bat
+start.bat
+build_ruleset.py
+extract_app.py
+manifest_verification_harness.py
+reality_check.py
+_manifest_fix.py
+tmp_rt_routes.py
+cmd_5_component_*.sh
+run_5_component_first_step.*
+scripted_5_component_first_step.sh
+test_e2e_acceptance.py
+test_push_prefs_api.py
+test_scout_app_lifecycle.py
+verify_scout_push_client.py
+installer/
+scout/
+pool/*
+!pool/static/
+# workspace-only clutter inside pool/static (the Pro gate files above
+# are tracked: CI runs them)
+pool/static/_probe_write.txt
+pool/static/admin_cold_wallet.js
+pool/static/scout_ids.test.js
+pool/static/scout_paywall_freeze_and_unfreeze.js
+monero_project/
+schemas/
+domain/
+model/
+aggregates/
+tools/
+scratch/
+zip_probe/
+_probe_state_dir/
+
+# Relay cutover: private keys, tunnel config and logs stay local.
+.relay/
+
+# Kraken Funded Scout sandbox results branch: never publish files over
+# 50 MB, bulk sweep output, private live-config backups or runtime logs.
+sandbox/prints.db
+sandbox/prints_back.db
+sandbox/sandbox.db
+sandbox/*.db-shm
+sandbox/*.db-wal
+sandbox/race_bars.npz
+sandbox/race_bars_back.npz
+sandbox/round10_cache.npz
+sandbox/race_grid_results*.jsonl
+sandbox/racer_sweep_lessons.jsonl
+sandbox/sweep_out/
+sandbox/logs/
+sandbox/*.log
+sandbox/old_config_backup/
+sandbox/*.pid
+sandbox/*.hb
+sandbox/*.lock
+sandbox/*.done

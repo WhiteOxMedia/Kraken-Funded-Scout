@@ -1,0 +1,178 @@
+# FAILED IDEAS — Scout record (Round 12 reset, 2026-12-15)
+
+This file is the record of old ideas. Nothing here is an active rule.
+Every old config was backed up under `sandbox/old_config_backup/` before the
+Scout was cleared. Old scripts and results stay as record only.
+
+## Do not re-test these
+
+- **The 19 Round-8 entry filters**: wick spike 1/2/3% with pullback 0.3/0.5/1.0%
+  (9 rows), above/below 24h VWAP (2), last 4h up/down (2), higher/lower low vs
+  prior 24h (2), first/second push in 6h (2), one-trade-at-a-time and
+  one-trade+2h-after-loss (2), plus spread-band coin pick (counted in the 19
+  filter family). All 19 failed: none reached 100 trades and none cleared the
+  +$0.11 gap.
+- **Round-7 shape as a standalone edge**: 168h time stop, goal 2.0 x 24h range,
+  stop 1.0 x 24h range, trail 0.5% once in profit. Being the best of a grid did
+  not make it an edge.
+- **The cost cap**: Book H's $0.75 cost cap / goal floor of 5x round-trip cost,
+  and the cost gate that skipped coins whose round trip was too wide. It was a
+  filter, not a reason to trade; Book H made 0 trades.
+- **Round-10 3-month winners**: the four rows that passed the n>=100, mean>0,
+  both-halves bar: `A_eth_dn_3`/`5_t24h`, `B_3m_15`/`5_t24h`,
+  `C_15m_25`/`2_trail1.0`, `C_15m_25`/`5_t15m`. They were luck: real pass 4
+  vs shuffled 11/9/10; real positive n>=100 18 vs shuffled 29/27/26.
+- **Old live rules**: Books A-H entries/exits/push thresholds/cooldowns/
+  one-trade rules, the old coin list, the old flags, survival guard, streak
+  protection, breakout gate, depth gate, evidence gate, and every old bar and
+  threshold. All are CLOSED - OLD RULES, DO NOT RESTART.
+- **Learning cherry picker v2 (blame separated, 2026-12-15)**: pick/exit labels separated; none beat same-exit all-coin baseline in tier 1 and held 10k/25k/100k. See the v2 cherry-picker section below.
+- **Learning cherry picker and breakout-hold versions (2026-12-15)**: causal daily-learning picker and breakout entries tested under Scout normal exits and bot small-balance exits on the 224 unseen back-tape days. None beat the same-exit all-coin baseline in tier 1 and held 10k/25k/100k. See the cherry-picker section below.
+- **Hot-coin filter versions (2026-12-15)**: 23 move/top-k/spike/win-record
+  filters tested on the 224 unseen back-tape days. None beat the all-coin
+  baseline in tier 1 and the other tiers. See the hot-coin section below.
+
+## Every round and gate, one line each
+
+| Idea / round | What was tested | Number | Why it failed |
+|---|---|---|---|
+| Grid on SOL prints (Round 1) | 15,552 set-up/exit combinations, Aug SOL prints | top passed 10/70 Aug, 10/50 Oct, 0/14 Nov; honest net -$0.46/trade | first number +$1.61 was a truncation bug; no exit fixes tape-by-tape luck |
+| All-exit search (Round 2) | 1,710 exit rows, 13 coins, Funded cost | 0 of 13 coins qualified for own setting | the one positive row was calendar alignment; mean bar not met |
+| Positive-row check (Round 3) | 240-row plateau, month test, coin test, contest sim | 80/240 positive, all at 168h; 0/160 at 120h; fails month test | the row did not hold up; stop knob was a cliff |
+| Book B recovery (Round 5) | Book B rules on print tape, slip cushion, shape | 4 settings; back tape 0/13 fresh; no proven row | no edge; tape too short; slip cushion not enough |
+| Full print grid (Round 5/6) | 15,552 rows, set-up entries, cap/exit | 0/64 family-b rows positive in Oct; 0/64 in Nov | only the tape it was fitted on; withdrawn mean |
+| Round-7 shape (Round 7) | 168h, goal 2x range, stop 1x range, trail 0.5% | best-looking single shape | not standalone edge; fails out-of-sample and month tests |
+| 19 entry filters (Round 8) | wick, VWAP, 4h, low, push count, risk, spread | all 19 fail; max n=81; control mean -$0.11 | filters cut sample under 100; no gain clears cost |
+| Live shadow (Round 9) | registered rows in live shadow log | shadow only; kept as data | old shadow plan is history, not a rule |
+| Round 10 broad search | 40 entry x 14 exit x 2 risk = 1,120 rows | 4 pass bar vs shuffled 11/9/10; 18 positive n>=100 vs 29/27/26 | expected best of many tries; verdict luck |
+| 3-month winners (Round 10) | the 4 bar-passers | n 150/152/115/115; means +4.48/+3.59/+1.93/+1.42 | all inside shuffled luck; not retestable as rules |
+| Old 2%/1% shape | fixed goal 2%, stop 1% | 0/184 H-style passes on all tapes; poor contest pass | small target barely covers cost; stops get hit first |
+| Book H exit (Round 11/12) | -$1.50 stop, 0.30% trail, goal max(5x cost,$1), quickfail | 0 of 184 tries passed; live Book H 0 trades | rules void; 0 trades and no proof; closed |
+| -3% / +12% contest (Round 12) | fresh $1,000, spread 0.08%, push, 4 tiers | 1k 5.7%, 10k 8.0%, 25k 4.0%, 100k 0% baseline; maxday1 10k 17.2%, 25k maxday2 18.6%; 100k 0% | Oct-Dec every coin fell; long-only impossible in bear months; 100k depth-capped |
+| $500 stake | half size vs $1,000 on same rules | 19/184 vs 38/184 passes; 2 of 50 Sep vs 13 of 50 | half size avoids the floor but rarely reaches +12% |
+| H + slip | 0.02% extra entry/exit slip | best 22/184 passes, 0/50 Sep gate on | slip kills the thin edge |
+| 5-minute Jun-Nov tape | 58 tries, 30 coins | trail-only 25/58, $500 17/58 | optimistic: swap prices, 5m trail touch, fake volume split |
+| December minutes | 3 days, 6 tries | 0/6 on every rule; 87/107 coin-days below depth line | too short and too thin to answer |
+| Cost gate (owner's) | skip coin if round trip > stop budget | Book H skipped XPLUSD repeatedly; goal floor 5x cost | reduces trades to zero; no positive sample |
+| Depth gate (owner's) | 10th percentile of prior 24h depth, 5% usable | 1m/5m tests; 100k tier limited to ~5 coins | blocks low-depth coins and caps slots; 100k cannot fill 20 slots |
+| Breakout gate | learned floor from gate journal | 0.85 vetoed 2,865 rows and fired 5 | gate taught itself to admit almost nothing; no evidence it pays |
+| Survival guard / streak protection | 4-loss pause, 0.9% drawdown pause | cost contest passes; removed no deathline in shipped test | pauses killed the few winners, not the loser cluster |
+| Evidence gate / arming gate | evidence thresholds before firing | active config moved thresholds by hand | no gate defended itself with live numbers; all cleared |
+| Book A-G paper books | A-H live paper rules | Book H 0 trades; A/C old ledgers negative/tiny | no proven edge; closed as old rules |
+| $1,000-tier-only rule | one coin all-in, $0.10 push | old live paper book H 0 trades | not enough attempts; tier push differs; old thresholds cleared |
+| Round 12 new-entry candidates (old run) | squeeze, VWAP, 4h pullback, narrow rise, red-vs-BTC | baseline pass rates below majority; trend-pullback best ~10-14% at 1k/10k/25k, 0 at 100k | grid too small and no majority; superseded by the full grid sweep |
+
+## What killed the old ideas, in plain words
+
+1. The mean-per-trade question let a wide search pick lucky rows. Shuffled
+   entry times and month splits showed those rows were luck.
+2. Every gate was a rule that blocked trades. Most gates left too few trades to
+   prove anything, or blocked the winners with the losers.
+3. The live paper books had no proven edge. Book H had 0 trades.
+4. Long-only trades in a falling market (Oct-Dec 2026) cannot reach +12% in
+   most attempts. The $100,000 tier is also depth-limited: five $5,000 slots
+   can fill in liquid coins, not twenty.
+5. Old exits, push thresholds, cooldowns, one-trade rules, coin lists and
+   flags are closed. The new racer starts with no old rule as an input.
+
+## Pattern detector and coin-history inputs (tested 2026-12-15)
+
+Live `kraken_scout/patterns.py` and `kraken_scout/coin_history.py` were wired
+into the simulator/contest scorer as standalone families and veto gates. Front
+used days 0-61 (learned) and 62-91 (tune), all four tiers; days 92-122 were not
+read. Back used the strict unseen 1 Jan-12 Aug window (224 days). **Nothing was
+kept.** Baseline active 1k front was learned 2 wins/3 attempts, tune 0 wins/1
+attempt (21 trades, 57.14% trade WR). No candidate had a tune win at any tier;
+no candidate had a learned win at 100k. Back pass bar is path WR > 50% and
+trade WR > 75% at 1k.
+
+| Idea | What was tested | Number | Why it failed |
+|---|---|---|---|
+| Pattern hit-rate study | live detector, 15m bars, hourly sample, 4h forward, 18 types x 13 coins | hit rates 42-59%; sign flips hammer 54.5%->42.4%, at_support 53.6%->45.1%, bullish engulfing 51.7%->45.4%, morning_star 51.1%->42.5%; double_top bearish avg -0.267% learned (price rose), evening_star 46.2% learned -> 59.3% tune | near coin flip and flips between halves; bearish calls often wrong in learned; duration 1h candles, 2.4h H&S, 4h S/R, 19h double bottom |
+| `pattern_setup` reversal | double_bottom + inverse_head_and_shoulders standalone | 1k L 0/0, T 0/1 (15 trades, 26.7% WR); 0 attempts at 10k/25k/100k | no learned or tune wins; tune 26.7% WR |
+| `pattern_setup` candles | hammer + bullish_engulfing + morning_star standalone | 0 attempts and 0 trades at all four tiers, both halves | no contest paths |
+| `pattern_setup` trend | uptrend standalone | 0 attempts and 0 trades at all four tiers, both halves | no contest paths |
+| `pattern_setup` support | at_support standalone, leader ZECUSD | 1k L 1/1 (54 trades, 79.6% WR), T 0/1 (34 trades, 64.7%); 10k T 0/1; back 1k 0 wins/295 paths, 10,779 trades, 59.41% WR | tune 0 wins and back below 75% trade WR / 50% path WR |
+| `pattern_setup` overall_bias | overall_bias_bullish standalone | 0 attempts and 0 trades at all four tiers, both halves | no contest paths |
+| `pattern_setup` all_bullish | all bullish types together | 1k T 0/1 (29 trades, 37.9% WR); 10k T 0/1 (40 trades, 32.5%); learned 0/0; 25k/100k 0 | no wins; tune WR 32-38% |
+| `pattern_setup` high_conf60 | all bullish types with confidence >=60 | 0 attempts and 0 trades at all four tiers, both halves | no contest paths |
+| `history_setup` move | own 24m/2.5% move standalone | 1k L 0/1 (127 trades, 72.4% WR); 10k L 0/2 (130 trades, 73.9%); tune 0/0 | no wins; below 75% trade WR |
+| `history_setup` size | own 1h move >= 1.5 x usual 1h move | 1k L 0/1 (178 trades, 73.6%); 10k T 0/1 (88 trades, 72.7%); 0 wins | no wins; below 75% trade WR |
+| `history_setup` hour | positive hour bias + 4h up | 1k L 1/10 (218 trades, 60.6%), T 0/1 (51 trades, 68.6%); 10k L 0/2 (249, 77.1%), T 0/3 (160, 71.3%); 25k L 0/1 (268, 80.2%); back 1k 5 wins/1937 paths, 89,571 trades, 61.04% WR, path WR 0.26%; back 10k/25k/100k 0 wins | tune 0 wins all tiers and back 1k far below bar |
+| `history_setup` spread | low spread (learned median cut) + 4h up | 0 attempts and 0 trades at all four tiers, both halves | no contest paths |
+| `history_setup` capacity | capacity >= $1,000, 2+ days, + 4h up | 1k T 0/1 (38 trades, 47.4%); 10k T 0/1 (20 trades, 50.0%); 0 wins | no wins; tune WR ~50% |
+| `history_setup` combo | own move + hour + spread + capacity | 1k T 0/1 (45 trades, 48.9%); 0 wins all tiers | no wins; tune WR 48.9% |
+| `pattern_bearish_veto` | block entries while bearish pattern active | 0 attempts and 0 trades at all four tiers, both halves | veto blocked every active entry |
+| `pattern_bullish_required` | only enter while bullish pattern active | 1k L 0/3 (346 trades, 71.7%), T 0/1 (17, 52.9%); 10k L 1/5 (435, 81.6%), T 0/1 (32, 65.6%); 25k L 1/3 (600, 88.3%), T 0/0; no tune wins; back 1k 153 wins/1517 paths, 46,765 trades, 64.57% WR, path WR 10.09%; back 10k 80.19% WR, 25k 87.86% WR / 48.51% path WR, 100k 0 paths | front tune 0 wins; back 1k misses 75% trade WR and 50% path WR |
+| `history_hour_veto` | block when hour bias <= 0 | 1k L 0/0, T 0/2 (19 trades, 36.8%); 10k L 0/4, T 0/1 (7 trades, 14.3%); 25k L 1/2, T 0/0; no wins | blocks active winners; tune 0 wins and WR 14-37% |
+| `history_hour_up_veto` | block when hour-up rate < 0.5 | 1k L 1/7 (272 trades, 65.4%), T 0/1 (21, 52.4%); all other tiers 0 attempts | tune 0 wins all tiers |
+| `history_spread_veto` | block when spread > learned median cut | 1k L 1/4 (58 trades, 70.7%), T 0/0; 10k/25k/100k 0 attempts | no tune wins; cuts sample too far |
+| `history_usual_low_veto` | block when usual 4h move < learned cut | 1k L 0/6 (380 trades, 68.2%), T 0/2 (38 trades, 52.6% WR); 10k L 1/8, T 0/2 (35 trades, 68.6% WR); 25k L 1/7, T 0/0; 100k 0/0 | tune 0 wins all tiers |
+| `history_move_veto` | block when own past 4h move <= 0; best front rank | 1k L 1/4 (165 trades, 73.9%), T 0/1 (22 trades, 59.1%); 10k L 1/2 (206, 85.9%), T 0/0; 25k L 1/6 (441, 89.6%), T 0/0; 100k 0/0; back 1k 145 wins/1768 paths, 42,850 trades, 62.43% WR, path WR 8.20%; back 10k 194 wins/1691 paths, 78.80% WR, path 11.47%; back 25k 145/278 paths, 87.40% WR, 52.16% path WR; back 100k 0 paths | front both-halves fail (tune 0 wins); back 1k misses 75% trade WR and 50% path WR |
+| `history_capacity_veto` | require live capacity gate / response_gate at tier slot | 1k L 0/5 (308 trades, 68.2%), T 0/2 (38, 52.6%); 10k/25k/100k 0 attempts | no wins; tune 0 wins |
+| `history_combo_veto` | require hour + spread + usual size + own move + capacity together | 0 attempts and 0 trades at all four tiers, both halves | veto too strict; blocked all entries |
+
+Hit-rate conclusion: the pattern detector did not predict direction reliably.
+Every pattern type sat near 50% and most flipped between learned and tune
+(hammer 54.5%->42.4%, at_support 53.6%->45.1%, bullish engulfing 51.7%->45.4%, morning_star 51.1%->42.5%), while several bearish types pointed the wrong way in learned (double_top hit 46.5%, avg -0.267%; evening_star 46.2%, avg -0.188%; head_and_shoulders 48.6%, avg -0.169%). Coin-history features were the same: hour_bias_pos 51.4%->46.8%, hour_up_low 53.4%->46.2%, own_move_4h_up 50.9%->44.4%, capacity_pass 48.5%->48.3%, spread_low 49.1%->48.1%, combo_long 50.9%->49.2%; average moves after were only 0.03-0.18%, often below round-trip cost. Full tables are in `sandbox/pattern_hit_rows.csv`, `sandbox/history_hit_rows.csv`, `sandbox/pattern_hit_table.json`, `sandbox/history_hit_table.json`, and `sandbox/PATTERN_HISTORY_REPORT.md`. Do not retest these pattern or coin-history families/vetoes.
+
+## Hot-coin filters (tested 2026-12-15)
+
+owner asked whether the Scout should take only "hot coins" instead of every
+coin's push. 24 versions (1 all-coin baseline + 23 filters) were scored by
+`sandbox/race_hot_coin.py` on the strict unseen back tape (2026-01-01..2026-08-12,
+224 start days, all four tiers; front days 92-122 were not read). Every version
+kept the same active exits, stops, costs and tiers; only the coin pushes were
+filtered. Every hot-coin rule uses data known at the push bar only: closes up
+to bar t-1 for move/spike/top-k, and trades closed at or before t-1 for the
+win-record versions. **Nothing was kept.** The current all-coin flow stays
+active and no live setting was changed.
+
+Baseline tier 1: 748 wins / 2,960 paths (25.27% path win rate), median 11.15
+days to +12%, 124,087 trades, 70.74% trade win rate. No version had more than
+748 tier-1 wins. Best tier-1 win counts: move_15_pos 652, move_120_pos 637,
+winrec_last10_50 632, move_60_pos 627, top3_move_60 625, move_5_pos 624,
+winrec_last5_50 605. move_15_pos had a higher tier-1 path win rate (32.88%)
+and faster median (3.77 days), but fewer total wins and it lost on 10k
+(444 vs 597 wins) and 25k (124 vs 223). Spike versions almost always failed
+(0-41 tier-1 wins). Win-record versions kept 4,718-7,307 of 8,220 tier-1
+entries and scored 392-632 wins. Baseline other tiers: 10k 597 wins, 25k 223,
+100k 0; no version beat tier 1 first and then the other tiers. Full table:
+`sandbox/HOT_COIN_RESULTS.md` and `sandbox/hot_coin_score.json`.
+
+## Learning cherry picker (tested 2026-12-15)
+
+owner asked for a self-learning cherry picker that picks coins at the push bar, improves daily from its own closed trades only, aims at breakouts, and is tested under the Scout normal exits and the bot small-balance exits. Versions were scored by `sandbox/race_cherry_picker.py` on the strict unseen back tape (2026-01-01..2026-08-12, 224 start days, all four tiers; front days 92-122 not read). **Nothing was kept.** The current all-coin flow stays active and no live setting was changed.
+
+| version | exit set | tier-1 wins / paths | path WR | median days | 10k wins | 25k wins | 100k wins | vs same-exit baseline |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| **baseline_higher_high_hold (baseline)** | higher_high_hold | 268 / 1370 | 0.1956 | 25.70 | 66 | 42 | 0 | — |
+| **baseline_normal (baseline)** | normal | 748 / 2960 | 0.2527 | 11.15 | 597 | 223 | 0 | — |
+| **baseline_small (baseline)** | small | 1141 / 8814 | 0.1295 | 4.63 | 529 | 334 | 1 | — |
+| breakout_hold_higher_high_hold | higher_high_hold | 0 / 1 | 0.0000 | n/a | 0 | 0 | 0 | no tier-1 win beat; collapse at 10k/25k |
+| cherry_learn_move_normal | normal | 213 / 628 | 0.3392 | 36.63 | 36 | 0 | 0 | no tier-1 win beat; collapse at 10k/25k |
+| cherry_breakout_30_normal | normal | 207 / 470 | 0.4404 | 64.70 | 36 | 0 | 0 | no tier-1 win beat; collapse at 10k/25k |
+| cherry_breakout_60_normal | normal | 0 / 114 | 0.0000 | n/a | 0 | 0 | 0 | no tier-1 win beat; collapse at 10k/25k |
+| cherry_learn_move_small | small | 275 / 3865 | 0.0712 | 26.04 | 169 | 44 | 0 | no tier-1 win beat; collapse at 10k/25k/100k |
+| cherry_breakout_60_small | small | 47 / 510 | 0.0922 | 65.36 | 8 | 0 | 0 | no tier-1 win beat; collapse at 10k/25k/100k |
+| cherry_breakout_30_small | small | 4 / 1165 | 0.0034 | 29.78 | 0 | 0 | 0 | no tier-1 win beat; collapse at 10k/25k/100k |
+
+The daily learner was causal: at each UTC day start it read only its own picked trades whose exit bar was strictly before that day start, raised per-coin and global feature thresholds on losing records, cooldown-dropped coins/rule, and eased thresholds on winning breakout picks. Full table: `sandbox/CHERRY_PICKER_RESULTS.md` and `sandbox/cherry_picker_score.json`.
+
+## Learning cherry picker v2 (blame separated, tested 2026-12-15)
+
+owner separated pick blame from exit blame and asked for dual-side learning plus gap checks. Every picked entry got an exit-free pick label (+1%/+2%/+4% before -3% in 120 min) and an exit capture label (net kept / best 120-min gain). Version results are on the strict unseen back tape (2026-01-01..2026-08-12, 224 start days, all four tiers). **Nothing was kept.** Current flow stays active; live settings were not changed.
+
+| version | exit set | tier-1 wins/paths | path WR | median days | RR/RW/WR/WW (+1%) | vs baseline |
+|---|---|---:|---:|---:|---|---|
+| **baseline_normal_v2 (baseline)** | normal | 748/2959 | 0.2528 | 11.15 | 120/3833/1109/1509 | — |
+| **baseline_small_v2 (baseline)** | small | 1141/8810 | 0.1295 | 4.63 | 1077/2876/432/2186 | — |
+| blame_learn_move_normal | normal | 341/857 | 0.3979 | 42.37 | 188/774/89/463 | no tier-1 win beat |
+| blame_learn_move_small | small | 550/5802 | 0.0948 | 5.82 | 214/844/115/511 | no tier-1 win beat |
+| blame_breakout_30_normal | normal | 121/294 | 0.4116 | 62.15 | 80/285/47/219 | no tier-1 win beat |
+| blame_breakout_60_normal | normal | 0/538 | 0.0000 | n/a | 23/93/19/87 | no tier-1 win beat |
+| blame_breakout_30_small | small | 126/1888 | 0.0667 | 58.42 | 76/246/44/190 | no tier-1 win beat |
+| blame_breakout_60_small | small | 0/421 | 0.0000 | n/a | 24/84/10/89 | no tier-1 win beat |
+
+Merge check: duplicate rows = 0; missing versions = none. Full table and gap checks: `sandbox/CHERRY_PICKER_V2_RESULTS.md` and `sandbox/cherry_picker_v2_score.json`.
+

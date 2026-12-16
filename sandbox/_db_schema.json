@@ -1,0 +1,491 @@
+{
+ "live_ohlcv_cache": {
+  "path": "<SCOUT_REPO>\\ohlcv_cache.db",
+  "exists": true,
+  "bytes": 130269184,
+  "tables": {
+   "ohlcv": {
+    "columns": [
+     [
+      "pair",
+      "TEXT"
+     ],
+     [
+      "ts",
+      "INTEGER"
+     ],
+     [
+      "open",
+      "REAL"
+     ],
+     [
+      "high",
+      "REAL"
+     ],
+     [
+      "low",
+      "REAL"
+     ],
+     [
+      "close",
+      "REAL"
+     ],
+     [
+      "volume",
+      "REAL"
+     ]
+    ],
+    "rows": 262199
+   },
+   "ohlcv1m": {
+    "columns": [
+     [
+      "pair",
+      "TEXT"
+     ],
+     [
+      "ts",
+      "INTEGER"
+     ],
+     [
+      "open",
+      "REAL"
+     ],
+     [
+      "high",
+      "REAL"
+     ],
+     [
+      "low",
+      "REAL"
+     ],
+     [
+      "close",
+      "REAL"
+     ],
+     [
+      "volume",
+      "REAL"
+     ]
+    ],
+    "rows": 1284095
+   }
+  }
+ },
+ "live_scout_local": {
+  "path": "<SCOUT_REPO>\\scout_local.db",
+  "exists": true,
+  "bytes": 17403904,
+  "tables": {
+   "scout_challenge_state": {
+    "columns": [
+     [
+      "id",
+      "INTEGER"
+     ],
+     [
+      "starting_balance",
+      "FLOAT"
+     ],
+     [
+      "current_balance",
+      "FLOAT"
+     ],
+     [
+      "max_loss_pct",
+      "FLOAT"
+     ],
+     [
+      "profit_target_pct",
+      "FLOAT"
+     ],
+     [
+      "status",
+      "VARCHAR(20)"
+     ],
+     [
+      "loss_streak",
+      "INTEGER"
+     ],
+     [
+      "win_streak",
+      "INTEGER"
+     ],
+     [
+      "total_wins",
+      "INTEGER"
+     ],
+     [
+      "total_losses",
+      "INTEGER"
+     ]
+    ],
+    "rows": 1
+   },
+   "scout_challenge_trades": {
+    "columns": [
+     [
+      "id",
+      "INTEGER"
+     ],
+     [
+      "timestamp",
+      "DATETIME"
+     ],
+     [
+      "pair",
+      "VARCHAR(20)"
+     ],
+     [
+      "side",
+      "VARCHAR(10)"
+     ],
+     [
+      "amount_usd",
+      "FLOAT"
+     ],
+     [
+      "price",
+      "FLOAT"
+     ],
+     [
+      "notes",
+      "TEXT"
+     ]
+    ],
+    "rows": 0
+   },
+   "scout_signals": {
+    "columns": [
+     [
+      "id",
+      "INTEGER"
+     ],
+     [
+      "timestamp",
+      "DATETIME"
+     ],
+     [
+      "pair",
+      "VARCHAR(20)"
+     ],
+     [
+      "action",
+      "VARCHAR(10)"
+     ],
+     [
+      "confidence",
+      "FLOAT"
+     ],
+     [
+      "price",
+      "FLOAT"
+     ],
+     [
+      "entry_price",
+      "FLOAT"
+     ],
+     [
+      "stop_loss",
+      "FLOAT"
+     ],
+     [
+      "take_profit",
+      "FLOAT"
+     ],
+     [
+      "risk_reward",
+      "FLOAT"
+     ],
+     [
+      "indicators",
+      "TEXT"
+     ],
+     [
+      "patterns",
+      "TEXT"
+     ],
+     [
+      "reasons",
+      "TEXT"
+     ]
+    ],
+    "rows": 0
+   },
+   "scout_tournament_winners": {
+    "columns": [
+     [
+      "id",
+      "INTEGER"
+     ],
+     [
+      "timestamp",
+      "DATETIME"
+     ],
+     [
+      "pair",
+      "VARCHAR(20)"
+     ],
+     [
+      "action",
+      "VARCHAR(10)"
+     ],
+     [
+      "confidence",
+      "FLOAT"
+     ],
+     [
+      "price",
+      "FLOAT"
+     ],
+     [
+      "entry_price",
+      "FLOAT"
+     ],
+     [
+      "stop_loss",
+      "FLOAT"
+     ],
+     [
+      "take_profit",
+      "FLOAT"
+     ],
+     [
+      "risk_reward",
+      "FLOAT"
+     ],
+     [
+      "regime",
+      "VARCHAR(30)"
+     ],
+     [
+      "phase",
+      "VARCHAR(30)"
+     ],
+     [
+      "reasons",
+      "TEXT"
+     ],
+     [
+      "scan_type",
+      "VARCHAR(20)"
+     ]
+    ],
+    "rows": 52633
+   }
+  }
+ },
+ "live_signals": {
+  "path": "<SCOUT_REPO>\\signals.db",
+  "exists": true,
+  "bytes": 9371648,
+  "tables": {
+   "daily_balance": {
+    "columns": [
+     [
+      "date",
+      "TEXT"
+     ],
+     [
+      "starting_balance",
+      "REAL"
+     ],
+     [
+      "timestamp",
+      "TEXT"
+     ]
+    ],
+    "rows": 96
+   },
+   "signals": {
+    "columns": [
+     [
+      "signal_id",
+      "TEXT"
+     ],
+     [
+      "pair",
+      "TEXT"
+     ],
+     [
+      "action",
+      "TEXT"
+     ],
+     [
+      "confidence",
+      "REAL"
+     ],
+     [
+      "reason",
+      "TEXT"
+     ],
+     [
+      "timestamp",
+      "TEXT"
+     ],
+     [
+      "valid_until",
+      "TEXT"
+     ],
+     [
+      "cooldown_until",
+      "TEXT"
+     ],
+     [
+      "price_at_signal",
+      "REAL"
+     ],
+     [
+      "entry_price",
+      "REAL"
+     ],
+     [
+      "stop_loss",
+      "REAL"
+     ],
+     [
+      "take_profit",
+      "REAL"
+     ],
+     [
+      "risk_reward",
+      "REAL"
+     ],
+     [
+      "position_size_usd",
+      "REAL"
+     ],
+     [
+      "source",
+      "TEXT"
+     ],
+     [
+      "status",
+      "TEXT"
+     ],
+     [
+      "acknowledged_at",
+      "TEXT"
+     ],
+     [
+      "executed_at",
+      "TEXT"
+     ],
+     [
+      "execution_price",
+      "REAL"
+     ],
+     [
+      "order_id",
+      "TEXT"
+     ],
+     [
+      "execution_reason",
+      "TEXT"
+     ],
+     [
+      "closed_at",
+      "TEXT"
+     ],
+     [
+      "pnl",
+      "REAL"
+     ],
+     [
+      "highest_price",
+      "REAL"
+     ],
+     [
+      "tide_state",
+      "TEXT"
+     ],
+     [
+      "tide_pct",
+      "REAL"
+     ],
+     [
+      "tide_bar",
+      "REAL"
+     ]
+    ],
+    "rows": 19131
+   }
+  }
+ },
+ "workspace_signals": {
+  "path": "<WORKSPACE>\\signals.db",
+  "exists": true,
+  "note": "missing or zero bytes"
+ },
+ "workspace_ohlcv_cache": {
+  "path": "<WORKSPACE>\\kraken_scout\\ohlcv_cache.db",
+  "exists": true,
+  "note": "missing or zero bytes"
+ },
+ "deployctl": {
+  "path": "<WORKSPACE>\\deployctl.db",
+  "exists": true,
+  "bytes": 36864,
+  "tables": {
+   "alembic_version": {
+    "columns": [
+     [
+      "version_num",
+      "VARCHAR(32)"
+     ]
+    ],
+    "rows": 0
+   },
+   "deployments": {
+    "columns": [
+     [
+      "id",
+      "VARCHAR"
+     ],
+     [
+      "description",
+      "VARCHAR"
+     ],
+     [
+      "artifact_ref",
+      "VARCHAR"
+     ],
+     [
+      "status",
+      "VARCHAR"
+     ],
+     [
+      "created_at",
+      "VARCHAR"
+     ],
+     [
+      "updated_at",
+      "VARCHAR"
+     ]
+    ],
+    "rows": 47
+   },
+   "readiness": {
+    "columns": [
+     [
+      "deployment_id",
+      "VARCHAR"
+     ],
+     [
+      "status",
+      "VARCHAR"
+     ],
+     [
+      "details",
+      "VARCHAR"
+     ],
+     [
+      "timestamp",
+      "VARCHAR"
+     ]
+    ],
+    "rows": 0
+   }
+  }
+ }
+}

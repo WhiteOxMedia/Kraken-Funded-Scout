@@ -1,0 +1,80 @@
+{
+  "groups": {
+    "fast": [
+      "NEARUSD",
+      "UNIUSD",
+      "ZECUSD",
+      "SUIUSD",
+      "TAOUSD"
+    ],
+    "middle": [
+      "ADAUSD",
+      "AVAXUSD",
+      "HYPEUSD",
+      "XRPUSD",
+      "TRXUSD"
+    ],
+    "slow": [
+      "SOLUSD",
+      "ETHUSD",
+      "BTCUSD"
+    ]
+  },
+  "cuts": {
+    "fast_middle": {
+      "above": 0.01515,
+      "below": 0.01131,
+      "midpoint": 0.01323
+    },
+    "middle_slow": {
+      "above": 0.00601,
+      "below": 0.00381,
+      "midpoint": 0.00491
+    }
+  },
+  "ranked": [
+    "NEARUSD",
+    "UNIUSD",
+    "ZECUSD",
+    "SUIUSD",
+    "TAOUSD",
+    "ADAUSD",
+    "AVAXUSD",
+    "HYPEUSD",
+    "XRPUSD",
+    "TRXUSD",
+    "SOLUSD",
+    "ETHUSD",
+    "BTCUSD"
+  ],
+  "speed_index": {
+    "NEARUSD": 0.03643,
+    "UNIUSD": 0.02588,
+    "ZECUSD": 0.02417,
+    "SUIUSD": 0.01536,
+    "TAOUSD": 0.01515,
+    "ADAUSD": 0.01131,
+    "AVAXUSD": 0.01039,
+    "HYPEUSD": 0.00767,
+    "XRPUSD": 0.00644,
+    "TRXUSD": 0.00601,
+    "SOLUSD": 0.00381,
+    "ETHUSD": 0.00197,
+    "BTCUSD": 0.00086
+  },
+  "window": {
+    "days": [
+      0,
+      91
+    ],
+    "learned_days": [
+      0,
+      61
+    ],
+    "tune_days": [
+      62,
+      91
+    ],
+    "read_days_92_122": false
+  }
+}
