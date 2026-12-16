@@ -1,15 +1,20 @@
 # Sim leaderboard — 2026-12-16 evidence
 
-This scoreboard uses only result files present in `C:/Users/birds/Workspace/scout_sandbox` on 2026-12-16. I converted the best tested rule per family from 7 result files into 45 shared-format records (39 families, 3 coin sets). The source files are still the truth; the shared record format and reader are in `sims/scorecard_schema.md` and `sims/scorecard.py`.
+This scoreboard starts from the Rainforest/sandbox result files present on 2026-12-16 and adds 11 worker-reported results from Rambo and Rocky (not re-verified on Rainforest). I converted the best tested rule per family from 7 sandbox result files into 45 shared-format records (39 families, 3 coin sets). The source files are still the truth; the shared record format and reader are in `sims/scorecard_schema.md` and `sims/scorecard.py`.
 
 ## Summary
 
-- **Gate passers today: 0 of 39 families.** No converted rule meets both-halves-positive + 3-of-4-quarters-positive + minimum 10 trades per half.
+- **Total rows on this leaderboard: 50** — 39 converted Rainforest/sandbox families (45 shared-format records) plus 11 Rambo/Rocky worker reports. The 11 worker rows are not re-verified on Rainforest.
+- **Shared gate passers today: 0 of 39 converted families.** No converted rule meets both-halves-positive + 3-of-4-quarters-positive + minimum 10 trades per half.
+- **Worker reports (Rambo and Rocky): 11 of 11 reports closed.** 5 of 11 reports include rules that pass a 2026 contest gate (149 rule/filter variants total: 1 Dip SMA100 + 8 momentum filters + 58 buy-strength pumps + 10 BTC-relative strength + 72 dip-in-uptrend). None survived all fresh/out-of-sample and new-coin checks. I do not count any worker report as a shared-gate passer because the shared half/quarter record was not supplied and was not re-verified on Rainforest.
+- **Clean rows after all checks: 0 of 50.**
+- **Fresh-data survival: known for 3 of 50 rows (all worker reports), unknown for 47 of 50.** The 3 reports give fresh/OOS evidence; none shows a clean survivor: Dip partial runner trail7% fresh +$126.64 (H1 +$4.99, H2 +$147.19, Q1 no trades) while SMA100 fails 2025 OOS; momentum rotation walk-forward 0 of 42 selectable on Half 1; dip-in-uptrend survivor fails 2025 OOS.
+- **New-coin survival: known for 4 of 50 rows (all worker reports), unknown for 46 of 50.** Momentum rotation 0 of 23 new coins; buy-strength pumps 0 of 58; BTC-relative strength 0 of 10; dip-in-uptrend 1 of 72 survived the new23 screen ($152.58 vs contest13 $164.43) but then failed 2025 OOS (new23 $67.50, DD 48.19%). The other 46 rows have no new-coin-only result.
 - **Only one converted rule passes both halves:** `island_reversal_bear` limit entry (`reversal_bearish`, 5m, T3/S8/H1440m) has H1 `+0.07%`, H2 `+0.05%`, 53 trades and final `$121.92` (from `$110.10`). It fails the gate because only **2 of 4 quarters** are positive (`+0.89%`, `-0.32%`, `+2.14%`, `-0.61%`). It is also a **paper short**; Kraken spot is long-only.
-- **No long-only rule passes both halves** in today's converted files. Every other family's best rule loses in at least one half.
-- **Contest 13 only:** `bot_cherry_limit` is the only converted family tested on `contest13` alone. Its best limit variant still loses: `-0.84%/trade`, 308 trades, final USD unknown (source has no equity curve). Other contest 13-only live-thrust path tests are listed below.
-- **Fresh data / new coins:** every converted source uses one 224-day back-tape window (`2026-01-01..2026-08-13 UTC`), split into 112/112 halves (pattern and limit files also have 4x56 quarters). No file reports a separate fresh-data result and no file reports a new-coin-only result. I mark both columns **unknown**; I do not infer survival.
-- **Max drawdown:** no source file records it, so it is **unknown** for every family. `final_usd` is unknown only for `bot_cherry_limit` because `bot_limit_test_results.json` has no equity curve.
+- **No long-only converted rule passes both halves** in today's converted files. Every other converted family's best rule loses in at least one half.
+- **Contest 13 only (converted rows):** `bot_cherry_limit` is the only converted family tested on `contest13` alone. Its best limit variant still loses: `-0.84%/trade`, 308 trades, final USD unknown (source has no equity curve). Worker reports add contest 12/13 tests; see the worker section below.
+- **Fresh data / new coins for the 39 converted rows:** every converted source uses one 224-day back-tape window (`2026-01-01..2026-08-13 UTC`), split into 112/112 halves (pattern and limit files also have 4x56 quarters). No converted file reports a separate fresh-data result and no converted file reports a new-coin-only result. I mark those cells **unknown**; worker-reported evidence is in the new section.
+- **Max drawdown:** no converted source file records it, so it is **unknown** for every converted family. `final_usd` is unknown only for `bot_cherry_limit` because `bot_limit_test_results.json` has no equity curve.
 
 ## Best rule per family (gate passers first)
 
@@ -57,6 +62,25 @@ Ranked in the same order as `sims/scorecard.py`: gate passers first, then mean n
 | 38 | vol_breakout | unknown — no contest 13-only result in today's files | No — H1 -1.37%, H2 -1.33%, quarters unknown | unknown | unknown (new coins inside all35 aggregate) | donchian_60 entry=limit_pb0.5_e15 exit=scalp_1usd_s2_h60 — -1.35%/trade, 12,688 trades, fill 15.9%, win 13.52%, final $49.59, max DD unknown [all35] | `cheap_round2_results.json` |
 | 39 | dca | unknown — no contest 13-only result in today's files | No — H1 -1.67%, H2 -1.62%, quarters unknown | unknown | unknown (new coins inside all35 aggregate) | dca_1440_hold60 entry=market exit=fixed_hold_60 — -1.65%/trade, 7,097 trades, fill 94.3%, win 3.09%, final $49.35, max DD unknown [all35] | `cheap_round2_results.json` |
 
+## Worker-reported results — Rambo and Rocky
+
+These 11 rows come from reports sent by the Rambo and Rocky workers today. **They were not re-verified on Rainforest.** Each row is marked `source: worker report`, gives its path on the reporting machine, and has status closed. They are not in the shared-gate scorecard count because they do not include the shared half/quarter record.
+
+| # | Family / test | Contest / archive result | Fresh-data survival | New-coin survival | Status | Source |
+|---:|---|---|---|---|---|---|
+| 1 | Dip 1h 5% (+12% target, 8% stop, 7d hold) | Passes 124-day in-sample tape. Official 273-day archive base: H1 -$64.71, H2 -$1.05, 1 of 4 quarters positive. Partial runner trail7%: fresh +$126.64, H1 +$4.99, H2 +$147.19, Q1 no trades. BTC 100-day SMA filter: passes 2026 contest gate; fails 2025 out-of-sample (H1 negative, 1 of 4 quarters). | Partial runner trail7% fresh +$126.64 (H1 +$4.99, H2 +$147.19, Q1 no trades); SMA100 filter fails 2025 OOS (H1 negative, 1 of 4 quarters). | unknown — not reported | Closed | source: worker report — Rambo: `rambo_exit_check/kraken_archive_2026/archive_test_report.md`; `rambo_exit_check/kraken_archive_2025/sma100_2025H2_report.md` (not re-verified on Rainforest) |
+| 2 | Momentum rotation | Plain fails. Filters: 8 of 66 pass 2026 contest (best L14 top2 SMA50 $316.99; September is 75% of gain). | Walk-forward fragile: 0 of 42 selectable on Half 1. | 0 of 23 new coins survive. | Closed | source: worker report — Rambo: `small_account_momentum_rotation_report.md`; Rocky: `MOMENTUM_ROTATION_REPORT.md`, `MOMENTUM_FILTER_REPORT.md`, `WALK_FORWARD_REPORT.md`, `CROSS_COIN_REPORT.md` (not re-verified on Rainforest) |
+| 3 | Forum ideas (daily Bollinger, 30-hour average, 20-day breakout, dip-from-high, fade) | 0 positive both halves. | unknown — not reported | unknown — not reported | Closed | source: worker report — Rambo: `small_account_forum_ideas_report.md` (not re-verified on Rainforest) |
+| 4 | RSI(2) | 0 of 576 daily; 0 of 576 4h. | unknown — not reported | unknown — not reported | Closed | source: worker report — Rocky: `RSI2_REPORT.md` (not re-verified on Rainforest) |
+| 5 | Volume breakout and breakdown | 0 of 288. | unknown — not reported | unknown — not reported | Closed | source: worker report — Rambo: `rambo_exit_check/kraken_archive_2026/volume_breakout_report.md` (not re-verified on Rainforest) |
+| 6 | Slow/deep dips + BTC crash top-2 | 0 of 600. | unknown — not reported | unknown — not reported | Closed | source: worker report — Rambo: `slow_dips_report.md` (not re-verified on Rainforest) |
+| 7 | Buy-strength pumps | 58 of 660 pass contest 13. | unknown — not reported | 0 of 58 on new 23. | Closed | source: worker report — Rambo: `slow_pumps_report.md`, `slow_pumps_new_coins_results.json` (not re-verified on Rainforest) |
+| 8 | Small swings on tight-spread coins | 0 of 1,944. | unknown — not reported | unknown — not reported | Closed | source: worker report — Rambo: `small_swings_report.md` (not re-verified on Rainforest) |
+| 9 | BTC-relative strength | 10 of 252 pass contest 12; ratio-low 0 of 84. | unknown — not reported | 0 of 10 on new coins. | Closed | source: worker report — Rambo: `relative_strength_report.md` (not re-verified on Rainforest) |
+| 10 | Dip-in-uptrend | 72 of 1,440 pass contest 13; 1 of 72 on new 23 (new23 $152.58, contest13 $164.43); without BTC gate 0 of 48 in both runs. | Survivor fails 2025 out-of-sample (new23 $67.50, DD 48.19%); without BTC gate 0 of 48 in both runs. | 1 of 72 survived new23 screen (new23 $152.58, contest13 $164.43); then failed 2025 OOS (new23 $67.50, DD 48.19%). | Closed | source: worker report — Rocky: `DIP_UPTREND_REPORT.md`, `DIP_WARMUP_OOS_REPORT.md`, `DIP_COIN_ONLY_REPORT.md` (not re-verified on Rainforest) |
+| 11 | Spread capture | 0 of 2,880. | unknown — not reported | unknown — not reported | Closed | source: worker report — Rocky: `SPREAD_CAPTURE_REPORT.md` (not re-verified on Rainforest) |
+
+Worker-report counts: **11 reports, 11 closed**; **5 reports** contain 2026 contest-gate passes (**149 variants** total); **3 reports** give fresh/OOS evidence; **4 reports** give new-coin evidence; **1 new-coin screen survivor** (dip-in-uptrend) then fails 2025 OOS; **0 clean survivors**. Paths are repeated in each row above.
 **How to read the columns**
 
 - `Gate pass` is the shared gate: half 1 and half 2 mean net both > 0, at least 10 trades in each half, and at least 3 of 4 quarters positive. `Q+2/4` means 2 positive quarters out of 4. `quarters unknown` means the source has no quarter means, so the gate cannot pass.
@@ -64,6 +88,7 @@ Ranked in the same order as `sims/scorecard.py`: gate passers first, then mean n
 - `Fresh data survived?` is **unknown** for every family: today's files test one 224-day back-tape window, not a separate fresh tape. `New coins survived?` is **unknown** where new coins were inside a combined tape and no new-coin-only result exists; it is **not tested** for contest-13-only data.
 - `Best on contest 13` is **unknown** when the family was tested only on `all35` or `all25` and the file has no contest-13 subset result. I did not filter or recompute a contest-13 subset.
 - Some families appear in both the pattern matrix and the limit-order matrix. `sims/scorecard.py` groups by `family` and keeps the better rule; for all 6 pattern families the limit-order rule is the better one. Both records remain in the shared-format test set.
+- The Rambo/Rocky table uses `Contest / archive result`, `Fresh-data survival`, `New-coin survival`, `Status` and `Source`. Those rows are worker reports, not shared-format scorecard records, so they do not change the 45-record / 39-family scorecard counts.
 
 ## One rule that passed both halves but failed the gate
 
@@ -94,5 +119,4 @@ These files exist today but do not report halves/quarters mean net and final USD
 
 Also read for context: `HUMP_WHATIF_RESULTS.md`, `EXIT_TREND_WHATIF_RESULTS.md`, `CHEAP_ROUND2_RESULTS.md`, `PATTERN_MATRIX_RESULTS.md`, `LIMIT_PATTERN_RESULTS.md`, `tmp_cheap/report.txt`, `bot_limit_test.out`, `BOT_CHERRY_AUDIT.md`, `FAILED_IDEAS.md`.
 
-Scope note: this leaderboard covers families with per-rule result data produced in the sandbox today. Older reports on `sandbox-results` (from earlier days) are not re-scored here because they have no new result file in today's set; convert them into the same record format when a fresh run exists.
-
+Scope note: this leaderboard covers 39 families with per-rule result data produced in the Rainforest/sandbox files today, plus 11 Rambo/Rocky worker-reported rows (50 rows total; worker rows are not re-verified on Rainforest). Older reports on `sandbox-results` (from earlier days) are not re-scored here because they have no new result file in today's set; convert them into the same record format when a fresh run exists.
