@@ -32,6 +32,12 @@ Scout was cleared. Old scripts and results stay as record only.
   filters tested on the 224 unseen back-tape days. None beat the all-coin
   baseline in tier 1 and the other tiers. See the hot-coin section below.
 
+- **Payer-ratio window and per-gate would-be-payer plates (2026-12-16)**:
+  r did not predict the next window (mean next r 0.257 after a low-r
+  window against the 0.25 bar; rank correlation 0.04; n=59) and the
+  filter moved at most $0.01 median on both tapes. Removed from the
+  console. Raw numbers in the section at the end of this file.
+
 ## Every round and gate, one line each
 
 | Idea / round | What was tested | Number | Why it failed |
@@ -176,3 +182,46 @@ Anthony separated pick blame from exit blame and asked for dual-side learning pl
 
 Merge check: duplicate rows = 0; missing versions = none. Full table and gap checks: `sandbox/CHERRY_PICKER_V2_RESULTS.md` and `sandbox/cherry_picker_v2_score.json`.
 
+## Payer-ratio window and per-gate plates (tested 2026-12-16)
+
+Both console plates were tested read-only on the Rambo records and both racer tapes, then removed from the console. Nothing reads them and they do not stay on screen as if they meant something.
+
+### 1. Window payer ratio r = would-be payers / burials
+
+- Source: `Rambo_scout_records/telemetry.jsonl`, 184 `auto_adjust` events. Deduped to the MAX-B snapshot per 4-hour rotation window: 80 usable windows (B > 0), 1,999 burials, 689 would-be payers, overall r 0.345. Usable dates: Sep 28-29 and Nov 24-Dec 15; no usable rows Oct 1-Nov 23.
+- Consecutive 4-hour pairs (exact): n = 59. Pearson 0.26 (p 0.04). Spearman rank 0.04 (p 0.75).
+- After a low-r window (r < 0.25): 35 pairs, mean next r 0.257 (median 0.175).
+- After a high-r window (r >= 0.25): 24 pairs, mean next r 0.322 (median 0.200).
+- Gap 0.065 (t 0.73, p 0.47). Next window low after low: 22/35 (63%) vs after high 13/24 (54%), chi-square p 0.78.
+- All observed consecutive rows including gaps: n = 79, Pearson 0.19, Spearman 0.00; low mean 0.277 vs high mean 0.329; next low 30/48 vs 18/31.
+- Result: a low-r window does not predict the next window. The one deciding number: mean next-window r after a low-r window = 0.257, still above the 0.25 bar.
+
+### 2. Per-gate would-be-payer share
+
+Gates with 30+ burials (P/B, share, 95% CI): climb-er 21/46 45.7% (32.2-59.8); knife 63/153 41.2% (33.7-49.1); climb-floor 70/185 37.8% (31.2-45.0); negative-expectancy-advisory 156/438 35.6% (31.3-40.2); deep-contranote 81/229 35.4% (29.5-41.8); stale-move 29/84 34.5% (25.2-45.2); tide-out 57/177 32.2% (25.8-39.4); climb-clearance 90/290 31.0% (26.0-36.6); worth-floor 94/311 30.2% (25.4-35.5).
+
+Too few to judge (B < 30): deep-veto 5/21 23.8%; blowoff-yesterday 8/18 44.4%; too-thin 2/16 12.5%; sure-thing-deep-veto 5/10 50.0%; deep-direction 3/8 37.5%; quality-floor 4/8 50.0%; rcl-drift-reentry 1/2 50.0%; downward-trend 0/1 0%; fail-closed 0/1 0%; climb-out 0/1 0%. Per-window share ranges 0-100% for most large gates.
+
+### 3. Backtest on both tapes
+
+- The record r series has no overlap with the back tape and only Nov 24-Dec 13 overlap with the front tape. r was rebuilt on each tape from the fixed BTC gate: thrust 24m >= +2.5% on all 13 coins, BTCUSD 15m close > EMA20 and EMA rising on closed bars; gate refusals are burials; would-have-paid = reached +1.5% within 7 hours; r per 4h window.
+- Rule: skip buys in a window when the prior window r < 0.25 (B >= 5). Two timings: next-window (literal; uses the 7h forward pricing, so it peeks ahead) and causal (use the window after its 7h pricing is complete). Thresholds tested: 0.15, 0.25, 0.35, 0.50.
+- Execution: entry at next-minute open; exit goal +0.5%, stop -0.75%, hold 180 min; one slot, 99% of balance, target +12%, floor -3%; costs from spread_table.json. Front tape 123 start days; back tape 224 unseen start days. Tape r averages about 0.70; only about 17% of tape windows are below 0.25 (live record: 59% below 0.25).
+
+| tape | start | rule | median final | runs above start | trades | worst balance |
+|---|---:|---|---:|---:|---:|---:|
+| front | $100 | no filter | $112.03 | 71/123 | 8,434 | $95.60 |
+| front | $100 | r < 0.25 next-window | $112.03 | 71/123 | 8,357 | $95.60 |
+| front | $100 | r < 0.25 causal | $112.03 | 71/123 | 8,545 | $95.60 |
+| front | $130 | no filter | $145.64 | 71/123 | 8,434 | $124.28 |
+| front | $130 | r < 0.25 next-window | $145.64 | 71/123 | 8,357 | $124.28 |
+| front | $130 | r < 0.25 causal | $145.64 | 71/123 | 8,545 | $124.28 |
+| back | $100 | no filter | $96.81 | 53/224 | 21,044 | $92.98 |
+| back | $100 | r < 0.25 next-window | $96.81 | 43/224 | 23,946 | $92.98 |
+| back | $100 | r < 0.25 causal | $96.82 | 59/224 | 20,098 | $92.98 |
+| back | $130 | no filter | $125.85 | 53/224 | 21,044 | $120.87 |
+| back | $130 | r < 0.25 next-window | $125.86 | 43/224 | 23,946 | $120.87 |
+| back | $130 | r < 0.25 causal | $125.86 | 59/224 | 20,098 | $120.87 |
+
+- Median final changed by at most $0.01 on both tapes at both sizes. Mean final moved from -$0.89 to +$0.54 per account with no gain on the front tape. No threshold lifted the median on either tape.
+- Verdict: the payer ratio predicts nothing and moves no money. Removed from the console on 2026-12-16. Do not rebuild these plates or this filter.
