@@ -4298,14 +4298,85 @@ def _no_pick_advice() -> str:
         return "the funnel's rejection log is unreadable right now"
 
 
+_WL_QC_PACE_CACHE = (Path(__file__).resolve().parent / "scratch"
+                     / "worth_ladder_last_good_pace.json")
+
+
+def _qc_read_daily_pace(ca_mod=None, cache_path=None) -> dict:
+    """Read the daily pace for auto-QC, safely.
+
+    A good read is saved as the last good pace. A failed read never
+    becomes 0.0: it reuses the last good pace, marks it stale, and logs
+    one warning line. With no last good pace it returns pace=None so the
+    caller skips auto decisions instead of treating 0.0 as valid."""
+    import json as _json
+    import math as _math
+    path = Path(cache_path) if cache_path is not None else _WL_QC_PACE_CACHE
+    cached = {}
+    try:
+        cached = _json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(cached, dict):
+            cached = {}
+    except Exception:
+        cached = {}
+    last_good = None
+    try:
+        _lg = float(cached.get("last_good_pace"))
+        if _math.isfinite(_lg) and _lg > 0:
+            last_good = _lg
+    except Exception:
+        last_good = None
+
+    def _save(doc: dict) -> None:
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            _tmp = path.with_name(path.name + f".tmp.{os.getpid()}")
+            _tmp.write_text(_json.dumps(doc, indent=1, sort_keys=True),
+                            encoding="utf-8")
+            os.replace(_tmp, path)
+        except Exception:
+            pass
+
+    try:
+        if ca_mod is None:
+            import contest_account as ca_mod
+        _pace = float(ca_mod.daily_pace_usd(ca_mod.load_state()) or 0.0)
+        if not _math.isfinite(_pace) or _pace <= 0:
+            raise ValueError(f"pace read returned {_pace!r}")
+    except Exception as exc:
+        _reason = (f"{type(exc).__name__}: {exc}").replace("\n", " ").strip()
+        _now = datetime.now().astimezone().isoformat()
+        if last_good is not None:
+            _save({"last_good_pace": last_good, "stale": True,
+                   "last_good_ts": cached.get("last_good_ts"),
+                   "checked_ts": _now, "stale_reason": _reason})
+            logger.warning(
+                "QC AUTO PACE STALE: daily pace read failed (%s); "
+                "using last good pace $%.2f/day", _reason, last_good)
+            return {"pace": last_good, "stale": True, "available": True,
+                    "reason": _reason}
+        _save({"last_good_pace": None, "stale": True,
+               "last_good_ts": None, "checked_ts": _now,
+               "stale_reason": _reason})
+        logger.warning(
+            "QC AUTO PACE STALE: daily pace read failed (%s); "
+            "no last good pace — auto decisions skipped", _reason)
+        return {"pace": None, "stale": True, "available": False,
+                "reason": _reason}
+    _now = datetime.now().astimezone().isoformat()
+    _save({"last_good_pace": _pace, "stale": False,
+           "last_good_ts": _now, "checked_ts": _now, "stale_reason": ""})
+    return {"pace": _pace, "stale": False, "available": True, "reason": ""}
+
+
 def _worth_ladder_qc_controls() -> None:
     """THE QC AUTO SURFACE (user rule, Dec 16): the ladder decides every
     pending candidate by its own exit-watch bar — apply when it passes,
     drop when it fails — and logs one line with the choice and reason.
     The console waits for no click: it runs the auto decision and shows
     the last few decisions with their reasons, read only. Fail-soft
-    everywhere: no ladder module, a broken read — none of it breaks the
-    plate."""
+    everywhere: no ladder module, a broken pace read — none of it breaks
+    the plate; a failed pace read is shown stale and never becomes 0.0."""
     try:
         import html as _htmlq
         import worth_ladder as _wlq
@@ -4314,25 +4385,35 @@ def _worth_ladder_qc_controls() -> None:
             _rows = list((_load_watch() or {}).values())
         except Exception:
             _rows = []
-        try:
-            import contest_account as _ca_q
-            _pace = float(_ca_q.daily_pace_usd(_ca_q.load_state()) or 0.0)
-        except Exception:
-            _pace = 0.0
+        _pace_info = _qc_read_daily_pace()
+        _pace = _pace_info.get("pace")
+        _pace_stale = bool(_pace_info.get("stale"))
+        _pace_reason = str(_pace_info.get("reason") or "")
         _chan_ap = None
         try:
             import tidebar_weekly as _tbwq
             _chan_ap = {"pool_min": _tbwq.apply_staged_pool_min}
         except Exception:
             _chan_ap = None
-        try:
-            _wlq.auto_decide_pending(
-                watch_rows=_rows, daily_pace=_pace, channel_apply=_chan_ap)
-        except Exception:
-            pass
+        if _pace is not None:
+            try:
+                _wlq.auto_decide_pending(
+                    watch_rows=_rows, daily_pace=_pace, channel_apply=_chan_ap)
+            except Exception:
+                pass
+        _stale_html = ""
+        if _pace_stale:
+            _pace_txt = (f"using last good ${float(_pace):.2f}/day"
+                         if _pace is not None
+                         else "no last good pace; decisions skipped")
+            _stale_html = (
+                "<div class='dim' style='font-size:11px;'>"
+                "⚖️ QC auto pace <b>STALE</b> — {} ({})</div>".format(
+                    _htmlq.escape(_pace_txt),
+                    _htmlq.escape(_pace_reason)))
         _sum = _wlq.evidence_summary()
         _recent = list(_sum.get("qc") or [])[-5:]
-        if not _recent:
+        if not _recent and not _stale_html:
             return
         _lines = []
         for _q in _recent:
@@ -4348,7 +4429,8 @@ def _worth_ladder_qc_controls() -> None:
                     _htmlq.escape(_reason)))
         _stq.markdown(
             "<div class='dim' style='font-size:11px;padding:2px 4px;'>"
-            "⚖️ QC — automatic decisions, read only</div>" + "".join(_lines),
+            "⚖️ QC — automatic decisions, read only</div>"
+            + _stale_html + "".join(_lines),
             unsafe_allow_html=True)
     except Exception:
         return
