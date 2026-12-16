@@ -115,7 +115,9 @@ def init_db():
                 execution_reason TEXT,
                 closed_at TEXT,
                 pnl REAL,
-                highest_price REAL
+                highest_price REAL,
+                push_ts TEXT,
+                trade_key TEXT
             )
         """)
         conn.execute("CREATE INDEX IF NOT EXISTS idx_status ON signals(status)")
@@ -146,6 +148,13 @@ def init_db():
         # the sentence becomes display-only. NULL = pre-column signal.
         if "tide_bar" not in cols:
             conn.execute("ALTER TABLE signals ADD COLUMN tide_bar REAL")
+        # Confirmed phone-push stamps (Dec 15): a BUY reaches the bridge only
+        # after its buy push succeeds. push_ts is the confirmed push time;
+        # trade_key is the same key the phone push used.
+        if "push_ts" not in cols:
+            conn.execute("ALTER TABLE signals ADD COLUMN push_ts TEXT")
+        if "trade_key" not in cols:
+            conn.execute("ALTER TABLE signals ADD COLUMN trade_key TEXT")
         conn.commit()
 
 
@@ -527,6 +536,8 @@ def write_buy_signal(
     tide_state: str = "",  # fleet state at signal time (RISING/FLAT/OUT/UNKNOWN)
     tide_pct: float | None = None,  # fleet breadth % at signal time
     tide_bar: float | None = None,  # the learned OUT bar (structured; NULL elsewhere)
+    push_ts: str | None = None,  # confirmed buy-push time (only after push success)
+    trade_key: str | None = None,  # same key the phone push used
 ) -> str | None:
     """Write a buy/sell signal to the database.
 
@@ -576,6 +587,14 @@ def write_buy_signal(
         return None
 
     now = _now_mst()
+    if push_ts:
+        try:
+            _pt = datetime.fromisoformat(str(push_ts))
+            if _pt.tzinfo is None:
+                _pt = _pt.replace(tzinfo=MST)
+            now = _pt.astimezone(MST)
+        except (TypeError, ValueError):
+            pass
     signal_id = str(uuid.uuid4())[:8]
 
     # Validity window: buys=5min, sells=10min
@@ -597,14 +616,15 @@ def write_buy_signal(
                     timestamp, valid_until, cooldown_until,
                     price_at_signal, entry_price, stop_loss, take_profit,
                     risk_reward, position_size_usd, source, status,
-                    tide_state, tide_pct, tide_bar
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)
+                    tide_state, tide_pct, tide_bar, push_ts, trade_key
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)
             """, (
                 signal_id, pair, action, confidence, reason_summary,
                 now.isoformat(), valid_until, cooldown_until,
                 entry_price, entry_price, stop_loss, take_profit,
                 risk_reward, position_size_usd, source,
                 tide_state, tide_pct, tide_bar,
+                (now.isoformat() if push_ts else None), trade_key,
             ))
             conn.commit()
 
@@ -779,7 +799,8 @@ def _retire_order_phantoms(order_id: str, keep_signal_id: str, pnl: float) -> in
     return retired
 
 
-def mark_executed(signal_id: str, order_id: str, fill_price: float):
+def mark_executed(signal_id: str, order_id: str, fill_price: float,
+                  executed_at: str | None = None):
     """Mark a signal as filled (order executed on Kraken).
 
     IDEMPOTENT (Sep 30, the audit hardening; WHERE retuned Oct 1 through
@@ -814,7 +835,7 @@ def mark_executed(signal_id: str, order_id: str, fill_price: float):
                 "'expired') OR (status='filled' AND "
                 "(execution_price IS NULL OR execution_price=0 OR "
                 "order_id IS NULL OR order_id='')))",
-                (_now_iso(), fill_price, order_id, signal_id),
+                (executed_at or _now_iso(), fill_price, order_id, signal_id),
             )
             conn.commit()
 
@@ -823,6 +844,24 @@ def mark_executed(signal_id: str, order_id: str, fill_price: float):
     # (the mirror may have double-booked this very order seconds ago).
     _retire_order_phantoms(order_id, signal_id, 0)
     logger.info("Signal %s filled @ %s (order %s)", signal_id, fill_price, order_id)
+
+
+def mark_capital_skip(signal_id: str, reason: str):
+    """Record a CAPITAL fact as a capital skip, never as a signal result.
+
+    Dec 11: 1,493 rows said 'rejected — insufficient funds (min $100)' while
+    the practice cash was $18.10. Cash is owned by the balance; the signal was
+    not judged, so it must not count as a bad signal.
+    """
+    init_db()
+    with _get_db() as conn:
+        conn.execute(
+            "UPDATE signals SET status='capital_skip', execution_reason=? "
+            "WHERE signal_id=?",
+            (reason, signal_id),
+        )
+        conn.commit()
+    logger.info("Signal %s capital skip: %s", signal_id, reason)
 
 
 def mark_rejected(signal_id: str, reason: str):

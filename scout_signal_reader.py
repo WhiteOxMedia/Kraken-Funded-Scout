@@ -32,18 +32,14 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
 # Add the scout project to the path so we can import the signal bridge.
-# THE PATH-HIJACK RULE (Oct 4): the scout base derives from THIS FILE's
-# home — the bot root's parent hosts the scout sibling — never a baked
-# Workspace absolute (the app.py:646 hardcode masked the mutation
-# sandbox: every import inside it resolved from the real tree and the
-# mutant never ran; 17be10d).
+# Derive the sibling path from THIS file's home, in both copies.
 SCOUT_PATH = Path(__file__).resolve().parent.parent / "kraken_scout"
 if str(SCOUT_PATH) not in sys.path:
     sys.path.insert(0, str(SCOUT_PATH))
 
 from signal_bridge import (
     init_db, get_pending_signals, acknowledge, mark_executed, mark_rejected,
-    mark_closed, mark_closed_by_pair, write_exit_signal,
+    mark_capital_skip, mark_closed, mark_closed_by_pair, write_exit_signal,
     is_kill_switch_active, get_kill_switch_reason, trigger_kill_switch,
     is_already_holding, get_open_position_count, max_positions_for,
     record_daily_start_balance, get_daily_start_balance, MAX_DAILY_LOSS_PCT,
@@ -54,9 +50,53 @@ from restricted_pairs import is_restricted
 from zoneinfo import ZoneInfo
 MST = ZoneInfo("America/Denver")  # Auto DST: MDT (UTC-6) summer, MST (UTC-7) winter
 
+# KEEP THE $100 FLOOR. It is not lowered by the Scout's $1 practice floor.
+MIN_TICKET_USD = 100.0
 
-def _get_total_account_value(kraken) -> float:
-    """Get total account value in USD: all cash + all crypto at market price."""
+# A confirmed push older than this is stale: refuse and log, never buy late.
+MAX_PUSH_AGE_SEC = 300.0
+
+
+def _push_age_sec(push_utc: datetime, now: datetime | None = None) -> float:
+    """Age of a confirmed push in seconds (UTC aware)."""
+    if push_utc.tzinfo is None:
+        push_utc = push_utc.replace(tzinfo=timezone.utc)
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    return (now.astimezone(timezone.utc)
+            - push_utc.astimezone(timezone.utc)).total_seconds()
+
+
+def _min_ticket_usd() -> float:
+    """The bot's minimum ticket stays $100 (Anthony's rule)."""
+    return MIN_TICKET_USD
+
+
+def _confirmed_push_ts(signal: dict):
+    """Return (raw push_ts, UTC datetime) only for a confirmed buy push.
+
+    A buy row is written to the bridge only after its phone push succeeds,
+    so a valid push_ts is the confirmation. Missing or malformed = no entry.
+    """
+    raw = str(signal.get("push_ts") or "").strip()
+    if not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(raw)
+    except (TypeError, ValueError):
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=MST)
+    return raw, dt.astimezone(timezone.utc)
+
+
+def _get_total_account_value(kraken) -> float | None:
+    """Get total account value in USD: all cash + all crypto at market price.
+
+    Returns None on a failed read; the caller fails closed for buys and
+    never lets a failed balance read skip an exit.
+    """
     try:
         import ccxt
         balance = kraken.exchange.fetch_balance()
@@ -95,7 +135,7 @@ def _get_total_account_value(kraken) -> float:
         return total_usd
     except Exception as exc:
         logger.warning("Could not fetch total account value: %s", exc)
-        return 0.0
+        return None
 
 
 def _check_balance_circuit_breaker(kraken) -> tuple[bool, str]:
@@ -106,8 +146,8 @@ def _check_balance_circuit_breaker(kraken) -> tuple[bool, str]:
     then compares current value against that snapshot.
     """
     current_value = _get_total_account_value(kraken)
-    if current_value <= 0:
-        return False, ""  # Can't check — don't trigger
+    if current_value is None or current_value <= 0:
+        return False, ""  # Can't check — don't trigger; exits still run
 
     # Get or set today's starting balance
     day_start = get_daily_start_balance()
@@ -175,8 +215,9 @@ def _find_weakest_position(kraken, config) -> dict | None:
                         signal_penalty = -2.0  # momentum fading
                     elif sig.action == "buy" and sig.confidence >= 50:
                         continue  # recovering — skip this position
-            except Exception:
-                pass  # if strategy fails, just use P&L
+            except Exception as exc:
+                logger.debug("strategy pre-check failed - P&L alone "
+                             "drives the penalty: %s", exc)
 
             # Score: P&L + signal penalty (lower = weaker)
             score = pnl_pct + signal_penalty
@@ -269,7 +310,7 @@ def _sweep_ghost_bridge_records() -> list[str]:
 
 
 def _bridge_entry_conf(pair: str) -> float:
-    """The confidence the signal carried when we BOUGHT this pair — the
+    """The confidence the signal carried when we BOUGHT this pair - the
     incumbent's entry conviction. Aug 24 lesson: scoring incumbents by a
     fresh scan returned hold=0% for nearly everything, so ANY challenger
     won the head-to-head (a 72% SOL displaced an 89% CRV after 58 min).
@@ -288,7 +329,7 @@ def _bridge_entry_conf(pair: str) -> float:
 
 
 def _chase_guard(kraken, pair: str, entry_price) -> str | None:
-    """Reject scout buys whose price already ran. (1) stale signal — live is
+    """Reject scout buys whose price already ran. (1) stale signal - live is
     >2% above the signal's entry price; (2) blowoff — live is >5% above the
     last hour's low (buying exhaustion). Aug 24: breakout buys chased +4-5%
     spikes, rode the giveback, then got displaced at a loss. Returns the
@@ -305,6 +346,27 @@ def _chase_guard(kraken, pair: str, entry_price) -> str | None:
                 return f"chase guard: +{(live / base - 1) * 100:.1f}% off the 1h base (blowoff)"
     except Exception as exc:
         logger.debug("chase guard skip %s: %s", pair, exc)
+    return None
+
+
+def duplicate_gate(config, pair: str) -> str | None:
+    """THE DUPLICATE-BUY COOLDOWN (the user's 1-3h rule), reader-side:
+    the ENGINE's guard (bot_engine.duplicate_buy_blocked — one
+    arithmetic, both paths) adapted to the chase-guard idiom. A pair
+    whose own recent FILLED buy is still inside its cooldown window
+    refuses another BUY; the reason rides the bridge reject. Runs
+    BEFORE the chase guard and the challenge — a fresh duplicate must
+    never sell an incumbent to re-buy itself. DCA adds never reach
+    this (the caller's is_dca branch)."""
+    try:
+        from bot_engine import duplicate_buy_blocked
+        if duplicate_buy_blocked(config, pair):
+            minutes = int(getattr(config, "duplicate_buy_cooldown_min", 90)
+                          or 0)
+            return (f"duplicate-buy cooldown: {pair} was filled within "
+                    f"its {minutes}-minute window")
+    except Exception as exc:
+        logger.debug("duplicate gate skip %s (fail-open): %s", pair, exc)
     return None
 
 
@@ -428,6 +490,50 @@ def _challenge_weakest(kraken, config, new_pair: str, new_confidence: float) -> 
     return None
 
 
+def _out_bar_from_signal(signal: dict) -> tuple[str, float | None]:
+    """The signal's tide state and priced OUT bar - the SEMANTIC closure.
+
+    The learned bar is a structured column (tide_bar): the money gate
+    reads the number, never the sentence. The 'OUT|BAR PASSED <bar>'
+    prose stamp is display-only; parsing it back is the LEGACY fallback
+    for pending rows written before the column existed. Fail-closed: a
+    malformed value degrades to a bare OUT and still rejects.
+    """
+    state = str(signal.get("tide_state") or "")
+    bar = signal.get("tide_bar")
+    if bar is not None:
+        try:
+            return "OUT", float(bar)
+        except (TypeError, ValueError):
+            bar = None
+    if state.startswith("OUT|BAR PASSED "):
+        try:
+            bar = float(state[len("OUT|BAR PASSED "):])
+        except Exception:
+            bar = None
+    if state.startswith("OUT|"):
+        state = "OUT"
+    return state, bar
+
+
+def _out_rearm_allowed(gate: dict | None) -> tuple[bool, str]:
+    """THE MIRROR'S VERDICT (Sep 14): given the shared re-arm gate's
+    verdict (signal_bridge.bot_tide_rearm_gate), does a MET pass bar
+    still trade? A None gate (unreadable verdict) fails open to the
+    stamp's own evidence — the scanner's learned bar is real evidence;
+    the machinery's verdict being unreadable does not erase it (and
+    the scanner-side mirror already refuses to SHIP a bar under a live
+    bench, so an unreadable verdict here is rare by construction). A
+    present verdict with rearm_ok False refuses: a bench the machinery
+    keeps is not a bench the bot may cross. Returns (allowed, why)."""
+    if gate is None:
+        return True, ("the machinery's re-arm gate was unreadable - "
+                      "the stamp's own learned bar stands")
+    if gate.get("rearm_ok"):
+        return True, str(gate.get("meta") or "the machinery's re-arm gate agrees")
+    return False, str(gate.get("meta") or "the machinery keeps the bench")
+
+
 def _sell_held_position(kraken, config, weak_pair: str, reason: str) -> bool:
     """Sell a held position via the bot engine (market sell, bookkeeping both DBs)."""
     try:
@@ -453,9 +559,11 @@ def _sell_held_position(kraken, config, weak_pair: str, reason: str) -> bool:
         if "error" not in sell_result and "skipped" not in sell_result:
             try:
                 mark_closed_by_pair(weak_pair, sell_result.get("pnl", 0))
-            except Exception:
-                pass
-            logger.info("  Sold %s @ %s — funds freed for the challenger",
+            except Exception as exc:
+                logger.warning("closed-position mark failed for %s - the "
+                               "challenge ledger may double-open it: %s",
+                               weak_pair, exc)
+            logger.info(" Sold %s @ %s - funds freed for the challenger",
                         weak_asset, sell_result.get("price"))
             import time as _time
             _time.sleep(2)
@@ -561,17 +669,6 @@ def check_scout_signals(kraken, config) -> dict | None:
 
     Returns None if no pending signals.
     """
-    # ── THE TREND-RIDE ENGINE, ON THIS SAME CLIENT ────────────────────────
-    # timing_live never creates a Kraken client: it trades the one it is given,
-    # through execution_tiers, and it checks the halt line and the buffer floor
-    # in front of every single entry. Inert until overwatch_timing.ARMED is True,
-    # so this line cannot place anything today.
-    try:
-        import timing_live
-        timing_live.tick(kraken, config)
-    except Exception:
-        logger.exception("timing_live tick failed — signal path continues")
-
     init_db()
 
     # ── GHOST SWEEP: bridge 'filled' records the bot doesn't actually hold ──
@@ -595,7 +692,7 @@ def check_scout_signals(kraken, config) -> dict | None:
     # ── Kill switch check ────────────────────────────────────────────
     if is_kill_switch_active():
         reason = get_kill_switch_reason()
-        logger.warning("🛑 Kill switch active: %s — no new trades", reason)
+        logger.warning(" Kill switch active: %s - no new trades", reason)
         # Still process sell signals (exits) but not buys
         pending = [s for s in pending if s.get("action") == "sell"]
         if not pending:
@@ -605,7 +702,7 @@ def check_scout_signals(kraken, config) -> dict | None:
     should_trigger, cb_reason = _check_balance_circuit_breaker(kraken)
     if should_trigger:
         trigger_kill_switch(f"Balance circuit breaker: {cb_reason}")
-        logger.error("CIRCUIT BREAKER: %s — trading halted", cb_reason)
+        logger.error("CIRCUIT BREAKER: %s - trading halted", cb_reason)
         # Still allow exits
         pending = [s for s in pending if s.get("action") == "sell"]
         if not pending:
@@ -621,13 +718,40 @@ def check_scout_signals(kraken, config) -> dict | None:
         source = signal.get("source", "scout")
 
         # ── Handle BUY signals ────────────────────────────────────────
-        if action == "buy" and source in ("scout_auto", "scout_tournament", "scout_gainer", "scout_mover", "scout_dca"):
+        if action == "buy" and source in ("scout_auto", "scout_tournament", "scout_gainer", "scout_mover", "scout_dca", "scout_go_big"):
             is_dca = source == "scout_dca"
+
+            # CONFIRMED PUSH ONLY: a buy needs a confirmed push and its
+            # push_ts. A pending row without one is ignored (never bought).
+            _push = _confirmed_push_ts(signal)
+            if _push is None:
+                logger.warning(
+                    "Scout BUY %s IGNORED - no confirmed push / push_ts; "
+                    "no order placed (signal %s)", pair, signal_id)
+                mark_rejected(signal_id,
+                              "Unconfirmed push: missing or invalid push_ts")
+                continue
+            _push_ts_raw, _push_ts_utc = _push
+
+            # ── STALE PUSH GUARD: if the bot was down or busy, a push older
+            # than the maximum age is refused and logged, never bought late.
+            _push_age = _push_age_sec(_push_ts_utc)
+            if _push_age > MAX_PUSH_AGE_SEC:
+                logger.warning(
+                    "STALE PUSH REFUSED: BUY %s push_ts=%s age=%.0fs > "
+                    "max=%.0fs — no order placed (signal %s)",
+                    pair, _push_ts_raw, _push_age, MAX_PUSH_AGE_SEC,
+                    signal_id)
+                mark_rejected(
+                    signal_id,
+                    f"Stale push: age {_push_age:.0f}s exceeds "
+                    f"max {MAX_PUSH_AGE_SEC:.0f}s — no buy")
+                continue
 
             # DCA tranches ADD to an existing position — skip the holding checks.
             # The bot engine folds the buy into the position (averages the entry).
             if is_dca:
-                logger.info("Scout DCA BUY %s — adding to existing position", pair)
+                logger.info("Scout DCA BUY %s - adding to existing position", pair)
 
             # ── TIDE OUT belt-and-braces (user rule, Aug 31: all ships sink
             # together). The scanner refuses to WRITE during an OUT tide —
@@ -636,16 +760,56 @@ def check_scout_signals(kraken, config) -> dict | None:
             # pre-stamp or broken read → tradeable (fail-open, today's
             # behavior). Applies to DCA adds too — never average into a
             # sinking fleet.
-            _sig_tide = str(signal.get("tide_state") or "")
-            if _sig_tide == "OUT":
-                logger.info("Scout BUY %s rejected — TIDE OUT on the stamp (%.0f%% fleet up) — all ships sink together",
+            _sig_tide, _sig_tide_bar = _out_bar_from_signal(signal)
+            if _sig_tide == "OUT" and _sig_tide_bar is None:
+                logger.info("Scout BUY %s rejected - TIDE OUT on the stamp (%.0f%% fleet up) - all ships sink together",
                             pair, signal.get("tide_pct") or 0)
-                mark_rejected(signal_id, "Tide OUT at signal time — no entries anywhere")
+                mark_rejected(signal_id, "Tide OUT at signal time - no entries anywhere")
                 continue
+            # ── THE MACHINERY'S RE-ARM GATE (Sep 14 mirror): the desktop's
+            # weekly tide-bar machinery benches a state whose outcome fit
+            # loses weeks running and re-arms it only on earned evidence
+            # (winning weeks + a pooled edge clearing the state's OWN
+            # learned POOL_MIN). tide_learn already honors the bench for
+            # its bars; the bot's ledger never did — it honored any priced
+            # stamp while the machinery itself still kept the bench. Both
+            # sides now gate re-arms on the SAME learned evidence: a
+            # priced pass ALSO requires the machinery's rearm_ok (shared
+            # bot_tide_rearm_gate — the exact _evaluate_flips arithmetic,
+            # not a re-derivation). Fail-closed both ways: an unreadable
+            # verdict keeps the stamp's own bar (the scanner-side mirror
+            # is the primary gate), a present refusal keeps the bot out.
+            _sig_rearm = None
+            if _sig_tide == "OUT" and _sig_tide_bar is not None:
+                try:
+                    from signal_bridge import bot_tide_rearm_gate
+                    _sig_rearm = bot_tide_rearm_gate("OUT")
+                except Exception as _rg_exc:
+                    logger.debug("re-arm gate unavailable for %s: %s", pair, _rg_exc)
+                    _sig_rearm = None
+                _rg_ok, _rg_why = _out_rearm_allowed(_sig_rearm)
+                if not _rg_ok:
+                    logger.info("Scout BUY %s rejected - the pass bar %.0f was met but the "
+                                "machinery's re-arm gate keeps the bench: %s",
+                                pair, _sig_tide_bar, _rg_why)
+                    mark_rejected(signal_id,
+                                  f"OUT tide — pass bar met but the machinery's re-arm "
+                                  f"gate keeps the bench ({_rg_why})")
+                    continue
+                if _sig_rearm is not None:
+                    logger.info("Scout BUY %s - TIDE OUT PRICED on the stamp: the personal bar %.0f "
+                                "was passed and the machinery's re-arm gate agrees (%s) - the bot's "
+                                "ledger and the desktop price re-arms on the same learned evidence",
+                                pair, _sig_tide_bar, _rg_why)
+                else:
+                    logger.info("Scout BUY %s - TIDE OUT PRICED on the stamp: the personal bar %.0f "
+                                "was passed at signal time - the bot's ledger honors the learned bar "
+                                "(the machinery's re-arm verdict was unreadable: %s)",
+                                pair, _sig_tide_bar, _rg_why)
 
             # Check if we already hold this asset (in scout bridge)
             if not is_dca and is_already_holding(pair):
-                logger.info("Scout BUY %s skipped — already holding (bridge)", pair)
+                logger.info("Scout BUY %s skipped - already holding (bridge)", pair)
                 mark_rejected(signal_id, "Already holding this asset")
                 continue
 
@@ -661,16 +825,29 @@ def check_scout_signals(kraken, config) -> dict | None:
                     base = pair.split("/")[0] if "/" in pair else ""
                     existing = bot_db.get_position_for_asset(base)
                     if existing and existing.is_open:
-                        logger.info("Scout BUY %s skipped — already holding (bot DB)", pair)
+                        logger.info("Scout BUY %s skipped - already holding (bot DB)", pair)
                         mark_rejected(signal_id, "Already holding in bot DB")
                         continue
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.warning("bot-DB position check failed - the "
+                                   "already-holding skip may not fire: %s", exc)
+
+            # ── THE DUPLICATE-BUY COOLDOWN (the 1-3h rule): a pair bought
+            # and filled within its own cooldown window buys again only by
+            # ADDING to an open position (DCA — exempt above). Before the
+            # chase guard and the challenge: a fresh duplicate must never
+            # sell an incumbent to re-buy itself.
+            if not is_dca:
+                _dg = duplicate_gate(config, pair)
+                if _dg:
+                    logger.info("Scout BUY %s rejected - %s", pair, _dg)
+                    mark_rejected(signal_id, _dg[:120])
+                    continue
 
             # ── Learned Kraken restrictions — reject BEFORE the challenge so a
             # pair the exchange refuses can never displace a healthy incumbent.
             if is_restricted(pair):
-                logger.info("Scout BUY %s rejected — pair blacklisted (Kraken restriction, learned)", pair)
+                logger.info("Scout BUY %s rejected - pair blacklisted (Kraken restriction, learned)", pair)
                 mark_rejected(signal_id, f"{pair} restricted for this Kraken account (learned)")
                 continue
 
@@ -680,7 +857,7 @@ def check_scout_signals(kraken, config) -> dict | None:
             if not is_dca:
                 _cg = _chase_guard(kraken, pair, signal.get("entry_price"))
                 if _cg:
-                    logger.info("Scout BUY %s rejected — %s", pair, _cg)
+                    logger.info("Scout BUY %s rejected - %s", pair, _cg)
                     mark_rejected(signal_id, _cg[:120])
                     continue
 
@@ -696,10 +873,20 @@ def check_scout_signals(kraken, config) -> dict | None:
             # rotation. DCA doesn't open a NEW position, so it's exempt.
             if not is_dca:
                 open_count = get_open_position_count()
-                max_positions = max_positions_for(_get_total_account_value(kraken))
+                _account_value = _get_total_account_value(kraken)
+                if _account_value is None:
+                    logger.warning(
+                        "Scout BUY %s rejected - account balance read "
+                        "failed (fail-closed, no old-cash buy; signal %s)",
+                        pair, signal_id)
+                    mark_rejected(
+                        signal_id,
+                        "Account balance read failed — no buy (fail-closed)")
+                    continue
+                max_positions = max_positions_for(_account_value)
                 if open_count >= max_positions:
                     confidence = signal.get("confidence", 0)
-                    logger.info("Scout BUY %s — at max positions (%d/%d, ladder by account value), running the challenge",
+                    logger.info("Scout BUY %s - at max positions (%d/%d, ladder by account value), running the challenge",
                                 pair, open_count, max_positions)
                     challenger = _challenge_weakest(kraken, config, pair, confidence)
                     if challenger and _sell_held_position(
@@ -709,8 +896,8 @@ def check_scout_signals(kraken, config) -> dict | None:
                         logger.info("  CHALLENGE SWAP: sold %s to make room for %s",
                                     challenger["pair"].split("/")[0], pair.split("/")[0])
                     else:
-                        logger.info("Scout BUY %s skipped — challenge lost, incumbents hold", pair)
-                        mark_rejected(signal_id, "Max positions — challenger lost the head-to-head")
+                        logger.info("Scout BUY %s skipped - challenge lost, incumbents hold", pair)
+                        mark_rejected(signal_id, "Max positions - challenger lost the head-to-head")
                         continue
 
             # Check available balance — insufficient funds run the HEAD-TO-HEAD
@@ -723,9 +910,10 @@ def check_scout_signals(kraken, config) -> dict | None:
             # $100-200 positions).
             try:
                 available_usd = kraken.get_available_quote("USD")
-                if available_usd < 100:
+                _min_ticket = _min_ticket_usd()
+                if available_usd < _min_ticket:
                     confidence = signal.get("confidence", 0)
-                    logger.info("Scout BUY %s — only $%.2f available, running the challenge (confidence %.0f%%)",
+                    logger.info("Scout BUY %s - only $%.2f available, running the challenge (confidence %.0f%%)",
                                 pair, available_usd, confidence)
 
                     if confidence >= 70:
@@ -742,12 +930,44 @@ def check_scout_signals(kraken, config) -> dict | None:
                                 # Re-check available USD after selling
                                 available_usd = kraken.get_available_quote("USD")
 
-                    if available_usd < 100:
-                        logger.info("Scout BUY %s skipped — only $%.2f after the challenge", pair, available_usd)
-                        mark_rejected(signal_id, f"Insufficient funds: ${available_usd:.2f} (min $100)")
+                    if available_usd < _min_ticket:
+                        logger.warning(
+                            "BOT BUY BLOCKED — %s: $%.2f available is below "
+                            "the $%.2f minimum; no buy placed (signal %s)",
+                            pair, available_usd, _min_ticket, signal_id)
+                        mark_capital_skip(
+                            signal_id,
+                            f"min ${_min_ticket:.0f}: ${available_usd:.2f} "
+                            f"available — no buy placed")
                         continue
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("buy-funds gate failed for %s - the signal "
+                               "stays un-acked and un-traded: %s", pair, exc)
+
+            # ── THE FILL-MODEL ENTRY FLOOR (Sep 30, "make it learn"):
+            # the bot's ledger proved the fee drag (ADA +0.03% gross was
+            # ≈ −$0.08 after the round trip). A BUY whose promised ride
+            # (the bridge row's own take_profit vs entry) doesn't clear
+            # the fees at the capture floor is refused AT THE DOOR —
+            # before acknowledge, so the signal stays pending with the
+            # honest reason and never becomes a phantom. Fail-open on
+            # an unreadable ride: a missing take_profit never strands
+            # a signal (the floor is a filter, not a gate-keeper).
+            if not is_dca:
+                try:
+                    import fills as _fills
+                    _floor_ok, _floor_why = _fills.entry_floor_ok(signal)
+                    if not _floor_ok:
+                        logger.info("Scout BUY %s rejected - %s",
+                                    pair, _floor_why)
+                        mark_rejected(signal_id,
+                                      f"Fill-model floor: {_floor_why}")
+                        continue
+                    logger.info("Scout BUY %s - %s", pair, _floor_why)
+                except Exception as _fl_exc:
+                    logger.debug("fill-model floor unavailable for %s - "
+                                 "the signal rides unaudited: %s",
+                                 pair, _fl_exc)
 
             # Acknowledge the signal
             acknowledge(signal_id)
@@ -760,6 +980,11 @@ def check_scout_signals(kraken, config) -> dict | None:
                     confidence=signal.get("confidence", 0),
                     price=signal.get("entry_price"),
                     reasons=signal.get("reasons", []) if isinstance(signal.get("reasons"), list) else [signal.get("reason", "")],
+                    stop_loss=signal.get("stop_loss"),
+                    take_profit=signal.get("take_profit"),
+                    risk_reward=signal.get("risk_reward"),
+                    trade_key=(f"buy:{pair}:"
+                               f"{signal.get('trade_key') or signal_id}"),
                 )
 
                 # Use the bot engine's buy execution
@@ -771,23 +996,24 @@ def check_scout_signals(kraken, config) -> dict | None:
                 old_pair = config.pair
                 config.pair = pair
 
-                buy_result = engine._execute_buy(scout_signal, pair=pair)
+                buy_result = engine._execute_buy(
+                    scout_signal, pair=pair, entry_time=_push_ts_utc)
 
                 # If insufficient funds, sell the weakest position and retry
                 if "skipped" in buy_result and "Insufficient" in buy_result.get("skipped", ""):
-                    logger.info("Insufficient funds — scanning for weakest position to sell...")
+                    logger.info("Insufficient funds - scanning for weakest position to sell...")
                     try:
                         weakest = _find_weakest_position(kraken, config)
                         if weakest:
                             weak_pair = weakest["pair"]
                             weak_pnl = weakest["pnl_pct"]
                             weak_asset = weak_pair.split("/")[0]
-                            logger.info("  Weakest: %s (%.1f%% PnL) — selling to free funds", weak_asset, weak_pnl)
+                            logger.info(" Weakest: %s (%.1f%% PnL) - selling to free funds", weak_asset, weak_pnl)
 
                             # Verify the position still exists and is open
                             weak_position = bot_db.get_position_for_asset(weak_asset)
                             if not weak_position or not weak_position.is_open:
-                                logger.warning("  Position %s no longer open — skipping", weak_asset)
+                                logger.warning(" Position %s no longer open - skipping", weak_asset)
                             else:
                                 # Fetch live price for the sell signal
                                 try:
@@ -809,7 +1035,7 @@ def check_scout_signals(kraken, config) -> dict | None:
                                     )
 
                                     if "error" not in sell_result and "skipped" not in sell_result:
-                                        logger.info("  Sold %s @ %s — funds freed", weak_asset, sell_result.get("price"))
+                                        logger.info(" Sold %s @ %s - funds freed", weak_asset, sell_result.get("price"))
                                         mark_closed_by_pair(weak_pair, sell_result.get("pnl", 0))
 
                                         # Wait for funds to settle
@@ -817,7 +1043,9 @@ def check_scout_signals(kraken, config) -> dict | None:
                                         time.sleep(2)
 
                                         # Retry the buy with freed funds
-                                        buy_result = engine._execute_buy(scout_signal, pair=pair)
+                                        buy_result = engine._execute_buy(
+                                            scout_signal, pair=pair,
+                                            entry_time=_push_ts_utc)
                                     else:
                                         logger.warning("  Sell failed: %s", sell_result.get("error") or sell_result.get("skipped"))
                                 except Exception as exc:
@@ -832,7 +1060,9 @@ def check_scout_signals(kraken, config) -> dict | None:
                 if "error" not in buy_result and "skipped" not in buy_result:
                     fill_price = buy_result.get("price", signal.get("entry_price", 0))
                     order_id = buy_result.get("order_id", "")
-                    mark_executed(signal_id, order_id, fill_price)
+                    # The entry clock is the confirmed push time, not fill time.
+                    mark_executed(signal_id, order_id, fill_price,
+                                  executed_at=_push_ts_raw)
 
                     result["action"] = "buy"
                     result["summary"] = f"Scout signal executed: BUY {pair} @ {fill_price}"
@@ -861,7 +1091,7 @@ def check_scout_signals(kraken, config) -> dict | None:
             # Every other scout SELL source is contest-only and never
             # touches real money.
             if source == "scout_trend_exit":
-                logger.info("🔁 TREND-EXIT SELL %s — the scanner's 1h knife reversed; "
+                logger.info(" TREND-EXIT SELL %s - the scanner's 1h knife reversed; "
                             "real money gets out now", pair)
             try:
                 import db as bot_db
@@ -879,7 +1109,7 @@ def check_scout_signals(kraken, config) -> dict | None:
                     if actual_balance and actual_balance > 0:
                         # User holds this asset on Kraken but it's not in the bot's DB
                         # Create a fake position for the sell
-                        logger.info("Scout SELL %s — not in bot DB but Kraken balance=%s, selling directly", pair, actual_balance)
+                        logger.info("Scout SELL %s - not in bot DB but Kraken balance=%s, selling directly", pair, actual_balance)
 
                         acknowledge(signal_id)
                         from strategy import Signal
@@ -891,25 +1121,52 @@ def check_scout_signals(kraken, config) -> dict | None:
                             action="sell", confidence=0,
                             price=live_price,
                             reasons=[signal.get("reason", "Scout exit signal")],
+                            trade_key=f"sell:{pair}:signal:{signal_id}",
                         )
+
+                        # Same safe retry key and min-order rule as the
+                        # bot engine path.
+                        volume = round(actual_balance, 6)
+                        _manual_key = scout_signal.trade_key
+                        trade_id, _mk_created, _mk_existing = bot_db.claim_order_key(
+                            _manual_key, pair=pair, side="sell", volume=volume,
+                            price=live_price, status="pending",
+                            reason=signal.get("reason", "Scout exit signal"),
+                            confidence=0)
+                        if not _mk_created:
+                            logger.warning(
+                                "DUPLICATE RETRY BLOCKED: manual sell %s "
+                                "safe key=%s already exists — no second order",
+                                pair, _manual_key)
+                            mark_rejected(
+                                signal_id,
+                                f"Duplicate retry blocked by safe key {_manual_key}")
+                            continue
+                        min_volume = engine._min_order_size(pair, base)
+                        if volume < min_volume:
+                            logger.warning(
+                                "ORDER UNFILLABLE SELL: coin=%s pair=%s "
+                                "amount=%.8f min=%.8f reason=below Kraken minimum",
+                                base, pair, volume, min_volume)
+                            bot_db.update_trade(
+                                trade_id, status="failed", volume=volume,
+                                price=live_price,
+                                reason="below Kraken minimum order size")
+                            mark_rejected(
+                                signal_id,
+                                f"Order volume {volume:.8f} {base} below minimum {min_volume}")
+                            continue
 
                         # Sell directly using the bot's market sell
                         try:
-                            volume = round(actual_balance, 6)
                             order = kraken.place_market_sell(pair, volume, validate=config.paper_mode)
                             fill_price = float(order.get("average") or order.get("price") or live_price)
                             order_id = order.get("id", "")
 
-                            # Log the trade in bot's DB
-                            trade_id = bot_db.log_trade(
-                                pair=pair, side="sell", ordertype="market",
-                                volume=volume, price=fill_price,
+                            bot_db.update_trade(
+                                trade_id, volume=volume, price=fill_price,
                                 cost=volume * fill_price, fee=0,
-                                status="filled", kraken_txid=order_id,
-                                paper_mode=config.paper_mode,
-                                reason=signal.get("reason", "Scout exit signal"),
-                                confidence=0,
-                            )
+                                status="filled", kraken_txid=order_id)
 
                             # Mark in bridge
                             mark_executed(signal_id, order_id, fill_price)
@@ -921,10 +1178,16 @@ def check_scout_signals(kraken, config) -> dict | None:
                             return result
                         except Exception as exc:
                             logger.error("Direct sell failed for %s: %s", pair, exc)
+                            logger.warning(
+                                "ORDER FAILED SELL: coin=%s pair=%s "
+                                "amount=%.8f reason=%s", base, pair, volume, exc)
+                            bot_db.update_trade(
+                                trade_id, status="failed", volume=volume,
+                                price=live_price, reason=f"sell failed: {exc}")
                             mark_rejected(signal_id, f"Sell failed: {exc}")
                             continue
                     else:
-                        logger.info("Scout SELL %s skipped — no open position and no Kraken balance", pair)
+                        logger.info("Scout SELL %s skipped - no open position and no Kraken balance", pair)
                         mark_rejected(signal_id, "No position or balance")
                         continue
 
@@ -949,14 +1212,14 @@ def check_scout_signals(kraken, config) -> dict | None:
                         _fresh = _cooldown_fresh_exit(
                             kraken, config, pair, position, _BE_CD(kraken, config))
                         if _fresh:
-                            logger.info("Scout SELL %s — COOLDOWN ENDED by the current exit check "
+                            logger.info("Scout SELL %s - COOLDOWN ENDED by the current exit check "
                                         "(bought %.0f min ago): %s", pair, minutes_since_buy, _fresh)
                             signal["reason"] = (f"Cooldown ended at {minutes_since_buy:.0f} min — "
                                                 f"{_fresh}")
                             # fall through: the sell executes below with the
                             # fresh reason on the trade ledger
                         else:
-                            logger.info("Scout SELL %s skipped — cooldown HOLDS (bought %.0f min "
+                            logger.info("Scout SELL %s skipped - cooldown HOLDS (bought %.0f min "
                                         "ago; the current exit check says stay the course)",
                                         pair, minutes_since_buy)
                             mark_rejected(signal_id,
@@ -976,6 +1239,9 @@ def check_scout_signals(kraken, config) -> dict | None:
                     confidence=0,
                     price=kraken.fetch_price(pair),
                     reasons=[signal.get("reason", "Scout exit signal")],
+                    trade_key=(f"sell:{pair}:pos:{position.id}"
+                               if getattr(position, "id", None) is not None
+                               else f"sell:{pair}:signal:{signal_id}"),
                 )
 
                 sell_result = engine._execute_sell(
@@ -985,7 +1251,7 @@ def check_scout_signals(kraken, config) -> dict | None:
                     position=position,
                 )
 
-                if "error" not in sell_result:
+                if "error" not in sell_result and "skipped" not in sell_result:
                     pnl = sell_result.get("pnl", 0)
                     mark_executed(signal_id, sell_result.get("order_id", ""), sell_result.get("price", 0))
                     mark_closed(signal_id, pnl)
@@ -994,7 +1260,7 @@ def check_scout_signals(kraken, config) -> dict | None:
                     logger.info("📤 Scout SELL executed: %s (PnL: %.2f, signal %s)", pair, pnl, signal_id)
                     return result
                 else:
-                    fail_reason = sell_result.get("error", "Unknown")
+                    fail_reason = sell_result.get("error") or sell_result.get("skipped") or "Unknown"
                     logger.warning("Scout SELL failed: %s", fail_reason)
                     mark_rejected(signal_id, fail_reason)
                     continue

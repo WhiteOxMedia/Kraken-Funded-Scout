@@ -11,19 +11,13 @@ param(
 $title = "Kraken Scout - TIDE DATA READY"
 $msg = "One week of tide-stamped trades is in.`r`n`r`nOpen Workshop and say: tide data.`r`nWe will read the FLAT-vs-RISING record and pick the sizing number (or keep 99%)."
 
-# 1) Zira says it (the scanner may be speaking too — this is one line)
+# Quiet mode: no speech and no Windows popup. Log only.
 try {
-    $v = New-Object -ComObject SAPI.SpVoice
-    $null = $v.Speak("The tide data is ready. One week of stamped trades is in. Open Workshop and say tide data.")
+    $log = 'C:\Users\birds\Workspace\kraken_scout\logs\tide_reminder.log'
+    Add-Content -Path $log -Value "$(Get-Date -Format s) $title (speech/popup suppressed - log only): $msg" -Encoding UTF8 -ErrorAction SilentlyContinue
 } catch { }
 
-# 2) Persistent popup — the same always-works pattern as her buy alerts
-try {
-    $w = New-Object -ComObject WScript.Shell
-    $null = $w.Popup($msg, $Seconds, $title, 48)   # exclamation icon + sound
-} catch { }
-
-# 3) One-shot: remove the scheduled task so it never fires again
+# One-shot: remove the scheduled task so it never fires again
 try {
     schtasks /Delete /TN "KrakenTideDataReminder" /F 2>$null | Out-Null
 } catch { }

@@ -1176,23 +1176,36 @@ def _prefs_save(prefs: dict) -> None:
         # her last choice didn't survive the tab close
 
 
-def _play_sound(kind: str = "ding"):
-    """Alert noise for popups: tick/ding = good news, alarm = GET OUT NOW.
-    Embedded as base64 so it works with zero external files served."""
+def _log_quiet(text: str, icon=None, duration=None, **kwargs):
+    """Write removed console pop-up text to the log only (no toast, no sound)."""
     try:
-        import base64
-        fn = {"ding": "alert_ding.wav", "alarm": "alert_alarm.wav",
-              "tick": "alert_tick.wav"}.get(kind)
-        if not fn:
-            return
-        p = Path(__file__).parent / "assets" / fn
-        if not p.exists():
-            return
-        b64 = base64.b64encode(p.read_bytes()).decode()
-        st.markdown(f'<audio autoplay src="data:audio/wav;base64,{b64}"></audio>',
-                    unsafe_allow_html=True)
-    except (OSError, ValueError):
-        pass  # alerts are best-effort — a broken sound never blocks the alert
+        import time as _tq
+        p = Path(__file__).parent / "logs" / "console_events.log"
+        p.parent.mkdir(exist_ok=True)
+        line = str(text).replace("\n", " ").strip()
+        if line:
+            with p.open("a", encoding="utf-8") as fh:
+                fh.write(f"{_tq.strftime('%Y-%m-%d %H:%M:%S')} {line}\n")
+    except Exception as exc:
+        logger.debug("console log-only write failed: %s", exc)
+
+
+def _quiet_notice(kind: str, text: str):
+    """Append one small console notice for must-see events only."""
+    try:
+        import json as _jn, time as _tn
+        p = Path(__file__).parent / "scout_notices.jsonl"
+        row = {"ts": _tn.strftime("%Y-%m-%dT%H:%M:%S"),
+               "kind": str(kind), "text": str(text)[:300]}
+        with p.open("a", encoding="utf-8") as fh:
+            fh.write(_jn.dumps(row, ensure_ascii=False) + "\n")
+    except Exception as exc:
+        logger.debug("quiet notice write failed: %s", exc)
+
+
+def _play_sound(kind: str = "ding"):
+    """Quiet mode: computer sounds are off. The event stays in the log."""
+    logger.debug("computer sound suppressed: %s", kind)
 
 
 VOICE_PREFIX = "Mic check one, two. Testing, testing. "
@@ -7602,7 +7615,7 @@ def render_master_bones(cfg: TradingConfig, kraken):
                 # the file and preserve every live row
                 _save_watch({p: None for p in list(_load_watch())})
                 try:
-                    st.toast("↺ Score reset — board is clean for the next run", icon="↺", duration=8)
+                    _log_quiet("↺ Score reset — board is clean for the next run", icon="↺", duration=8)
                     _speak("Score reset! The board is clean for the next run!")
                     _play_sound("tick")
                 except Exception as exc:
@@ -7997,13 +8010,13 @@ def render_tournament(cfg: TradingConfig, scan_cfg: TradingConfig, kraken):
                 try:
                     _sc = _scanned_assets()
                     if _sc is not None and _champ_asset in _sc:
-                        st.toast(f"🏆 {_champ_asset} is today's best pick — "
+                        _log_quiet(f"🏆 {_champ_asset} is today's best pick — "
                                  f"the popup is watching it, nothing to confirm",
                                  icon="🏆", duration=12)
                         _speak(f"{_champ_asset} is today's best pick! The popup is watching it!")
                         _play_sound("ding")
                     else:
-                        st.toast(f"🏆 {_champ_asset} is today's best pick — but it's "
+                        _log_quiet(f"🏆 {_champ_asset} is today's best pick — but it's "
                                  f"NOT in the funnel's scan set (movers only), so no "
                                  f"popup will fire for it",
                                  icon="🟡", duration=12)
@@ -8015,7 +8028,7 @@ def render_tournament(cfg: TradingConfig, scan_cfg: TradingConfig, kraken):
                 f"best survivor {_asset(champ.pair)} is a sell — nobody's buying right now")
         try:
             _advice = _no_pick_advice()
-            st.toast(f"⛔ NO GOOD PICK this time — {_why}. {_advice} "
+            _log_quiet(f"⛔ NO GOOD PICK this time — {_why}. {_advice} "
                      f"Don't enter. Try again later or check a coin yourself in Quick Check.",
                      icon="⛔", duration=15)
             _speak("No good pick this time. Don't enter. Try again later.")
@@ -8750,7 +8763,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                             _challenge_txt = ""
                             _challenge_say = ""
                             try:
-                                st.toast(f"✅ GO — {asset}: {_confirm_txt}{_reentry_txt}{_chunk_txt}Ride it till momentum dies.{_warn_txt}",
+                                _log_quiet(f"✅ GO — {asset}: {_confirm_txt}{_reentry_txt}{_chunk_txt}Ride it till momentum dies.{_warn_txt}",
                                          icon="✅", duration=20)
                                 _play_sound("ding")
                                 _sized_down = _spend_usd < float(cfg.challenge_balance)
@@ -8774,15 +8787,9 @@ def render_quick_check(cfg: TradingConfig, kraken):
                                       f"+{float(_operative_goal_pct(_goal_pct, pair)):.1f}%")
                                 try:
                                     _bs5.popup_journal("BUY", _gl_title, _gl_msg)
-                                    _gl_sub = ("powershell", "-WindowStyle", "Hidden", "-Command",
-                                               f"$w = New-Object -ComObject WScript.Shell; "
-                                               f"$null = $w.Popup('"
-                                               + _gl_msg.replace("'", "").replace("\n", " | ")
-                                               + "', 180, '" + _gl_title.replace("'", "") + "', 4096+48)")
-                                    subprocess.Popen(_gl_sub, stdout=subprocess.DEVNULL,
-                                                     stderr=subprocess.DEVNULL)
+                                    _quiet_notice("TRADE OPEN", f"Trade opened — BUY {asset} at {px}")
                                 except Exception as _gl_exc:
-                                    logger.debug("green-light journal/modal failed: %s", _gl_exc)
+                                    logger.debug("green-light journal/notice failed: %s", _gl_exc)
                                 if _warns:
                                     _speak(f"Go! {asset}! Buy {_pct_txt}! {_fine_say}But heads up: "
                                            + " and ".join(_warns) + "!", rate=1)
@@ -8812,7 +8819,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                             st.rerun()
                         else:
                             try:
-                                st.toast(f"✅ {asset} — already watching it", icon="✅", duration=12)
+                                _log_quiet(f"✅ {asset} — already watching it", icon="✅", duration=12)
                                 _speak(f"{asset} is already being watched!")
                                 _play_sound("ding")
                             except Exception as exc:
@@ -8826,7 +8833,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                         # the gate always allows); kept so an old ledger
                         # state can never show a green here by accident.
                         try:
-                            st.toast(f"⛔ ALREADY RAN THIS ROTATION — {asset}: {_rot_reason}. "
+                            _log_quiet(f"⛔ ALREADY RAN THIS ROTATION — {asset}: {_rot_reason}. "
                                      f"The whipsaw re-entry is where double-dip fines eat the "
                                      f"$20s. Next rotation re-arms it.",
                                      icon="⛔", duration=20)
@@ -8837,7 +8844,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                     elif (sig.action == "buy" and not no_buy
                             and not _climb_ok and _climb_res):
                         try:
-                            st.toast(f"🧗 NO ESCAPE ROUTE — {asset}: "
+                            _log_quiet(f"🧗 NO ESCAPE ROUTE — {asset}: "
                                      f"{_climb_res.get('fail_reason')}. "
                                      f"{_climb_res.get('escape_line', '')}",
                                      icon="🧗", duration=20)
@@ -8850,7 +8857,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                     elif (sig.action == "buy" and not no_buy
                             and _yctx and _yctx.get("shape") == "blowoff"):
                         try:
-                            st.toast(f"⛔ THIS HOUR DUMPED YESTERDAY — {asset}: "
+                            _log_quiet(f"⛔ THIS HOUR DUMPED YESTERDAY — {asset}: "
                                      f"{_yctx.get('detail', '')}. Today's signal at this hour is a "
                                      f"re-run of a shape that already paid. Wait for a fresh base.",
                                      icon="⛔", duration=20)
@@ -8861,7 +8868,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                     elif (sig.action == "buy" and not no_buy
                             and _tide_state == "OUT" and not _lw_pts and not _tl_pass):
                         try:
-                            st.toast(f"🌊 TIDE'S OUT — only {_tide_pct:.0f}% of the market is rising. "
+                            _log_quiet(f"🌊 TIDE'S OUT — only {_tide_pct:.0f}% of the market is rising. "
                                      f"All ships sink together — don't enter anything right now. "
                                      f"Wait for the tide to turn. "
                                      f"(A coin moving {_lw_bar_txt} still gets the "
@@ -8877,7 +8884,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                     elif (sig.action == "buy" and not no_buy
                             and _trend == "FALLING"):
                         try:
-                            st.toast(f"⛔ DOWNWARD TREND — {asset}: the 1h trend is falling and still "
+                            _log_quiet(f"⛔ DOWNWARD TREND — {asset}: the 1h trend is falling and still "
                                      f"making lows. No downward trend picks — wait for it to base. "
                                      f"Skip it.",
                                      icon="⛔", duration=18)
@@ -8891,7 +8898,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                         # moves) — WATCH-ONLY (Nov 12): the signal still shows;
                         # the size is minimum and the exit monitor is live.
                         try:
-                            st.toast(f"☠ DEATH-LINE WATCH — {asset}: the account is at "
+                            _log_quiet(f"☠ DEATH-LINE WATCH — {asset}: the account is at "
                                      f"the -3% line. Signal stays open at minimum size; "
                                      f"the exit monitor will call GET OUT if holding gets "
                                      f"too risky.",
@@ -8904,7 +8911,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                             and _spend_usd <= 0 and _carry is not None):
                         _pct_book = 100.0 * float(cfg.challenge_balance) / (_carry / 0.20)
                         try:
-                            st.toast(f"⛔ TOO THIN — {asset}: your ${cfg.challenge_balance:,.0f} would be "
+                            _log_quiet(f"⛔ TOO THIN — {asset}: your ${cfg.challenge_balance:,.0f} would be "
                                      f"{_pct_book:.0f}% of this coin's order book. Your money IS the "
                                      f"market here — the $20 can't come from a market you're moving. "
                                      f"Skip it.",
@@ -8920,7 +8927,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                         # doesn't move enough in this window to make the
                         # goal. The $20-pace "too slow" retired.
                         try:
-                            st.toast(f"⛔ TOO SLOW — {asset}: the engine expects only "
+                            _log_quiet(f"⛔ TOO SLOW — {asset}: the engine expects only "
                                      f"{float(_raw_move):.1f}% in this window; the goal "
                                      f"needs 1%+. This coin can't get there today. Skip it.",
                                      icon="⛔", duration=15)
@@ -8930,7 +8937,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                             logger.debug("too-slow toast/voice failed: %s", exc)
                     elif sig.action == "buy" and no_buy:
                         try:
-                            st.toast(f"⛔ COOLDOWN (8pm-midnight) — no new buys. {asset} waits.",
+                            _log_quiet(f"⛔ COOLDOWN (8pm-midnight) — no new buys. {asset} waits.",
                                      icon="⛔", duration=15)
                             _play_sound("alarm")
                             _speak(f"Cooldown! No buys!", rate=1)
@@ -8947,7 +8954,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                                    "sell": "chart's red",
                                    "hold": "no setup"}[sig.action]
                         try:
-                            st.toast(f"⛔ NO — {asset}: {act_txt}. Skip it.",
+                            _log_quiet(f"⛔ NO — {asset}: {act_txt}. Skip it.",
                                      icon="⛔", duration=15)
                             _play_sound("alarm")
                             _speak(f"No! {asset}! Skip it!", rate=1)
@@ -9300,24 +9307,8 @@ def render_quick_check(cfg: TradingConfig, kraken):
 # ════════════════════════════════════════════════════════════════════════
 
 def _desktop_notify(title: str, message: str):
-    """Windows balloon-tip desktop notification (same as the scanner's)."""
-    try:
-        import subprocess
-        safe_title = title.replace("'", "''").replace('"', '`"')
-        safe_msg = message.replace("'", "''").replace('"', '`"')
-        ps_cmd = (
-            f"[reflection.assembly]::loadwithpartialname('System.Windows.Forms') | Out-Null; "
-            f"$n = New-Object System.Windows.Forms.NotifyIcon; "
-            f"$n.Icon = [System.Drawing.SystemIcons]::Warning; "
-            f"$n.Visible = $true; "
-            f"$n.ShowBalloonTip(15000, '{safe_title}', '{safe_msg}', "
-            f"[System.Windows.Forms.ToolTipIcon]::Warning); "
-            f"Start-Sleep -Seconds 15; $n.Dispose()"
-        )
-        subprocess.Popen(['powershell', '-WindowStyle', 'Hidden', '-Command', ps_cmd],
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    except Exception as exc:
-        logger.debug("desktop notify failed: %s", exc)
+    """Quiet mode: no Windows balloon boxes. Log only."""
+    logger.info("desktop notification suppressed: %s — %s", title, str(message)[:200])
 
 
 # ── Contest exit profile: BUY BIG, GET OUT FAST ────────────────────────
@@ -9539,12 +9530,12 @@ def _light_check(kraken, cfg: TradingConfig, sb, held: dict, interval_s: int) ->
                     asset = _asset(pair)
                     try:
                         if glevel == 1:
-                            st.toast(f"🎯 TAKE IT — {asset} up {pct:.1f}% "
+                            _log_quiet(f"🎯 TAKE IT — {asset} up {pct:.1f}% "
                                      f"(goal {goal:.1f}%) — banked; the watch "
                                      f"clears and waits for the next setup",
                                      icon="🎯", duration=15)
                         else:
-                            st.toast(f"🎯 {glevel}× GOAL — {asset} up {pct:.1f}%",
+                            _log_quiet(f"🎯 {glevel}× GOAL — {asset} up {pct:.1f}%",
                                      icon="🎯", duration=15)
                         _play_sound("ding")
                     except Exception as exc:
@@ -9568,10 +9559,10 @@ def _light_check(kraken, cfg: TradingConfig, sb, held: dict, interval_s: int) ->
                     parts.append(f"{_asset(v['pair'])} ${usd:+,.0f}")
                 else:
                     parts.append(_asset(v["pair"]))
-            st.toast("🟢 HOLD: " + " · ".join(parts), icon="✅", duration=10)
+            _log_quiet("🟢 HOLD: " + " · ".join(parts), icon="✅", duration=10)
             _play_sound("tick")
         else:
-            st.toast("🟢 no trades yet", icon="👀", duration=10)
+            _log_quiet("🟢 no trades yet", icon="👀", duration=10)
             _play_sound("tick")
     except Exception as exc:
         logger.debug("scoreboard toast failed: %s", exc)
@@ -9590,7 +9581,7 @@ def _light_check(kraken, cfg: TradingConfig, sb, held: dict, interval_s: int) ->
         st.session_state["flow_exit_at"] = None
         st.session_state["active_tab"] = "TOURNAMENT"
         try:
-            st.toast("✅ Trade done — now let's find the next one", icon="🎯", duration=12)
+            _log_quiet("✅ Trade done — now let's find the next one", icon="🎯", duration=12)
             _play_sound("ding")
             _speak("Trade done! Let's find the next one!")
         except Exception as exc:
@@ -9658,14 +9649,17 @@ def _render_her_words():
             return
         rows = []
         latest_txt = ""
-        for l in reversed(lines[-12:]):  # newest first
+        for _idx, l in enumerate(reversed(lines[-12:])):  # newest first
             try:
                 d = _json.loads(l)
                 ts = str(d.get("ts", ""))
                 hhmm = ts[11:16] if len(ts) >= 16 else ""
                 txt = str(d.get("text", ""))
-                if not latest_txt:
+                if _idx == 0:
+                    # The expander title shows the newest line once; do not
+                    # repeat the same message as the first body row.
                     latest_txt = txt
+                    continue
                 rows.append(
                     f"<div style='padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.08);'>"
                     f"<span class='dim' style='font-family:monospace;'>{hhmm}</span>"
@@ -9673,7 +9667,7 @@ def _render_her_words():
                 )
             except Exception:
                 continue
-        if not rows:
+        if not latest_txt and not rows:
             return
         _latest = _html.escape(latest_txt[:70]) + ("…" if len(latest_txt) > 70 else "")
         # the watched-count rides the title so the phone glance sees it
@@ -9755,9 +9749,40 @@ def _render_her_words():
                           "<span class='dim' style='font-size:12px;'>— everything "
                           "she said —</span></div>",
                         unsafe_allow_html=True)
-            st.markdown("".join(rows), unsafe_allow_html=True)
+            if rows:
+                st.markdown("".join(rows), unsafe_allow_html=True)
+            else:
+                st.markdown("<div class='dim'>No older lines yet.</div>",
+                            unsafe_allow_html=True)
     except Exception as exc:
         logger.debug("her-words expander failed: %s", exc)
+
+
+def _render_quiet_notice():
+    """The one quiet notice channel: latest must-see event, no popup/sound."""
+    try:
+        import json as _json, html as _html
+        from pathlib import Path as _P
+        f = _P(__file__).parent / "scout_notices.jsonl"
+        if not f.exists():
+            return
+        lines = [l for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
+        if not lines:
+            return
+        d = _json.loads(lines[-1])
+        ts = str(d.get("ts", ""))
+        hhmm = ts[11:16] if len(ts) >= 16 else ts
+        kind = _html.escape(str(d.get("kind", "NOTICE")))
+        text = _html.escape(str(d.get("text", ""))[:220])
+        st.markdown(
+            "<div style='padding:6px 10px;margin:4px 0;border:1px solid rgba(255,195,107,0.35);"
+            "border-radius:6px;background:rgba(255,195,107,0.06);font-family:Share Tech Mono,monospace;"
+            "font-size:13px;color:#f0e2c8;'>🔔 NOTICE · "
+            f"<span class='dim'>{_html.escape(hhmm)}</span> · "
+            f"<b style='color:#ffc36b;'>{kind}</b> — {text}</div>",
+            unsafe_allow_html=True)
+    except Exception as exc:
+        logger.debug("quiet notice render failed: %s", exc)
 
 
 def _render_popup_history():
@@ -9950,10 +9975,10 @@ def _toast_new_her_words():
                                             "goal", "take it"))
             try:
                 if urgent:
-                    st.toast(f"🚨 {text[:120]}", icon="🚨", duration=20)
+                    _log_quiet(f"🚨 {text[:120]}", icon="🚨", duration=20)
                     _play_sound("alarm")
                 elif heads_up:
-                    st.toast(f"💬 {text[:120]}", icon="✅", duration=12)
+                    _log_quiet(f"💬 {text[:120]}", icon="✅", duration=12)
                     _play_sound("ding")
             except Exception as exc:
                 logger.debug("her-words toast/voice failed: %s", exc)
@@ -10384,7 +10409,8 @@ def render_auto_watch(cfg: TradingConfig, kraken):
     _render_her_words()
     _render_popup_history()
     _render_bots_book(kraken, cfg)
-    _toast_new_her_words()        # her-words popup ticker: fast lane (15s) — GET OUT / TAKE IT
+    _render_quiet_notice()
+    _toast_new_her_words()        # her-words log ticker: no toast, no sound
     # popups shouldn't wait for the 60s light cycle (user rule, Aug 30:
     # "so not as a pop up?")
     @st.fragment(run_every=15)
@@ -10605,7 +10631,7 @@ def render_auto_watch(cfg: TradingConfig, kraken):
                                              "the booking aborted (row kept on "
                                              "the watchlist): %s", _book_exc)
                                 try:
-                                    st.toast(f"✖ {_asset(_sp)} NOT BOOKED — "
+                                    _log_quiet(f"✖ {_asset(_sp)} NOT BOOKED — "
                                              f"balance untouched, still on the watchlist "
                                              f"(see log)",
                                              icon="✖", duration=10)
@@ -10677,11 +10703,12 @@ def render_auto_watch(cfg: TradingConfig, kraken):
                     # enriched-skip alike — the enrichment's failure must
                     # never silence the confirmation of a closed position.
                     try:
-                        st.toast(_toast_sold, icon=_toast_icon, duration=10)
+                        _log_quiet(_toast_sold, icon=_toast_icon, duration=10)
+                        _quiet_notice("TRADE CLOSED", _toast_sold)
                         _play_sound("ding")
                         _speak(_say_sold)
                     except Exception as exc:
-                        logger.debug("sold toast/voice failed: %s", exc)
+                        logger.debug("sold log/voice failed: %s", exc)
                     if _keep_row:
                         # the exit was refused: the row stays on the
                         # watchlist and the flow does NOT advance — nothing
@@ -11191,13 +11218,13 @@ def render_exit_check(cfg: TradingConfig, kraken):
     if should_exit:
         try:
             if _take_hit:
-                st.toast(f"🎯 TAKE IT — {asset}: goal paid. Clearing; "
+                _log_quiet(f"🎯 TAKE IT — {asset}: goal paid. Clearing; "
                          f"waiting for the next setup.", icon="🎯", duration=20)
                 _play_sound("ding")
                 _speak(f"Take it! {asset} paid the goal! "
                        f"Cleared — waiting for the next setup!")
             else:
-                st.toast(f"🚨 GET OUT NOW — SELL {asset}: {reasons[0]}", icon="🚨", duration=20)
+                _log_quiet(f"🚨 GET OUT NOW — SELL {asset}: {reasons[0]}", icon="🚨", duration=20)
                 _play_sound("alarm")
                 _speak(f"Get out now! Sell {asset}! Get out now!")
         except Exception as exc:
@@ -11272,7 +11299,7 @@ def _on_tier_change(key: str, seen_contest: str | None = None):
         # instead of swallowing (Sep 9: a silent drop shows a contest
         # the file never recorded; the user picks the tier again)
         try:
-            st.toast("⏳ The account file is busy -- pick the tier again in a moment.",
+            _log_quiet("⏳ The account file is busy -- pick the tier again in a moment.",
                      icon="⏳", duration=8)
         except Exception as exc:
             logger.debug("tier-busy toast failed: %s", exc)
@@ -11281,7 +11308,7 @@ def _on_tier_change(key: str, seen_contest: str | None = None):
     _cs_t["tier"] = _ca_t.TIERS[_t]["label"]
     _save_console_state(_cs_t)
     try:
-        st.toast(f"🆕 New {_ca_t.TIERS[_t]['label']} contest started -- "
+        _log_quiet(f"🆕 New {_ca_t.TIERS[_t]['label']} contest started -- "
                  f"balance ${_ca_t.TIERS[_t]['start']:,.0f}, fresh death "
                  f"line, fresh Hail Mary windows.", icon="🆕", duration=10)
         _play_sound("ding")
@@ -11827,9 +11854,10 @@ def main():
         _may_speak_greet = _greet_allowed()
         if _ks_on:
             try:
-                st.toast("⛔ WAIT — the kill switch is TRIGGERED. "
+                _log_quiet("⛔ WAIT — the kill switch is TRIGGERED. "
                          "No buys will fire until you reset it (desktop RESET shortcut).",
                          icon="⛔", duration=20)
+                _quiet_notice("ERROR", "Kill switch triggered — buys are blocked until reset.")
                 _play_sound("alarm")
                 _speak("Wait! The kill switch is triggered! No buys until you reset it!",
                        rate=1)   # the warning ALWAYS speaks (safety over quiet); the marker stays unspent
@@ -11838,7 +11866,7 @@ def main():
         else:
             try:
                 _facts = _boot_facts_voice(block, no_buy, vol)
-                st.toast("✅ ALL SYSTEMS GO — "
+                _log_quiet("✅ ALL SYSTEMS GO — "
                          + (_facts.split(". ")[0] if _facts else "watcher armed"),
                          icon="✅", duration=15)
                 if _may_speak_greet:   # the VOICE is machine-wide once; the toast is every tab
@@ -11915,7 +11943,7 @@ def main():
         st.session_state["payouts"] = _p_all
         if _p_banner:
             try:
-                st.toast(_p_banner, icon="💰", duration=20)
+                _log_quiet(_p_banner, icon="💰", duration=20)
                 _play_sound("ding")
                 _speak(f"The contest just paid you {sum(p['amount'] for p in _p_all):,.2f} dollars! "
                        f"Real money in your account!")

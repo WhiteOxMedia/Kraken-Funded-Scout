@@ -1,4 +1,4 @@
-param([string]$Text = "", [int]$Rate = 2, [int]$Volume = 100, [string]$OutFile = "", [string]$Voice = "")
+param([string]$Text = "", [int]$Rate = 2, [int]$Volume = 100, [string]$OutFile = "", [string]$Voice = "", [switch]$NoPlay, [switch]$Play)
 # Zira speaks LOUD: render TTS to WAV, amplify to near-full scale (max 3x),
 # then play. Volume 100 alone leaves her quiet — this actually boosts her.
 # With -OutFile, the amplified WAV is ALSO saved there (for the phone push)
@@ -83,7 +83,9 @@ if (Test-Path $wav) {
     if ($OutFile) {
         try { Copy-Item $wav $OutFile -Force } catch {}
     }
-    $player = New-Object System.Media.SoundPlayer($wav)
-    $player.PlaySync()
+    if ($Play -and (-not $NoPlay)) {
+        $player = New-Object System.Media.SoundPlayer($wav)
+        $player.PlaySync()
+    }
     Remove-Item $wav
 }

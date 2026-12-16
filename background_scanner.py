@@ -1373,6 +1373,20 @@ POPUPS_JSONL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "popups.
 
 
 _popup_journal_last = {"title": "", "ts": 0.0}
+QUIET_NOTICE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                 "scout_notices.jsonl")
+
+
+def quiet_notice(kind: str, text: str):
+    """The one quiet console notice: push fired, trade opened/closed, fatal error."""
+    try:
+        import json as _qn_json
+        row = {"ts": _now_mst().isoformat(timespec="seconds"),
+               "kind": str(kind), "text": str(text)[:300]}
+        with open(QUIET_NOTICE_FILE, "a", encoding="utf-8") as _qnf:
+            _qnf.write(_qn_json.dumps(row, ensure_ascii=False) + "\n")
+    except Exception as exc:
+        logger.debug("quiet notice write failed: %s", exc)
 
 
 def popup_journal(kind: str, title: str, text: str):
@@ -5182,23 +5196,17 @@ def _net_pnl_usd(entry, live, size, pair: str | None = None):
 
 
 def _popup_box(title: str, message: str) -> None:
-    """The persistent desktop modal (TOPMOST, 3 minutes or until clicked)."""
+    """Quiet mode: no Windows modal. Log only."""
     try:
-        import subprocess
-        _t = str(title).replace("'", "").replace('"', "").replace("\n", " ")
-        _m = (str(message).replace("'", "").replace('"', "")
-              .replace("\n", " | ")[:180])
-        ps_cmd = (f"$w = New-Object -ComObject WScript.Shell; "
-                  f"$r = $w.Popup('{_m}', 180, '{_t}', 4096 + 48)")
-        subprocess.Popen(['powershell', '-WindowStyle', 'Hidden', '-Command', ps_cmd],
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        _m = " | ".join(str(message).splitlines())[:240]
+        logger.info("QUIET (window suppressed): %s — %s", str(title)[:120], _m)
     except Exception as exc:
-        logger.debug("popup box failed: %s", exc)
+        logger.debug("popup log failed: %s", exc)
 
 
 def _hold_buy_popup(pair: str, title: str, message: str, spoken,
                     ref_price=None, size=None, estimate_text: str = "",
-                    rules=None) -> bool:
+                    rules=None, bridge_payload=None) -> bool:
     """Hold a BUY popup for the tier figure. The hold survives a restart.
 
     rules: the rule engine's own reasons for this buy, in plain words. They ride
@@ -5240,6 +5248,8 @@ def _hold_buy_popup(pair: str, title: str, message: str, spoken,
         "ref_price": ref_price, "size": size,
         "estimate_text": str(estimate_text or ""), "fired": False,
         "rules": [str(r)[:200] for r in (rules or [])][:4],
+        # The bridge payload is written ONLY after the buy push confirms.
+        "bridge_payload": dict(bridge_payload) if isinstance(bridge_payload, dict) else None,
     }
     _pending_buy_save()
     logger.info("⏳ BUY NOW HELD for +$%.2f: %s", _scout_push_usd(), pair)
@@ -5312,6 +5322,66 @@ def _buy_push_text(pair: str, pend: dict) -> str:
     return out
 
 
+def _write_confirmed_buy_bridge(pair: str, payload: dict | None,
+                                push_ts: str, trade_key: str | None) -> str | None:
+    """Write the BUY bridge row only after the buy push is confirmed.
+
+    The row uses the confirmed push time and the same trade_key as the phone
+    push. No push, no row.
+    """
+    if not isinstance(payload, dict) or not payload:
+        logger.warning("Bridge BUY not written for %s: no payload on the held buy", pair)
+        return None
+    try:
+        from signal_bridge import write_buy_signal
+        _p = dict(payload)
+        _go_big = bool(_p.pop("_go_big", False))
+        _go_big_usd = float(_p.pop("_go_big_usd", 0.0) or 0.0)
+        _go_big_why = str(_p.pop("_go_big_why", "") or "")
+        _min_conf = float(_p.pop("min_confidence", 0) or 0)
+        _is_dca = bool(_p.pop("_is_dca", False))
+        _written = write_buy_signal(
+            pair=pair, action="buy",
+            confidence=float(_p.get("confidence") or 0.0),
+            entry_price=_p.get("entry_price"),
+            stop_loss=_p.get("stop_loss"),
+            take_profit=_p.get("take_profit"),
+            risk_reward=_p.get("risk_reward"),
+            position_size_usd=_p.get("position_size_usd"),
+            reasons=list(_p.get("reasons") or []),
+            source=str(_p.get("source") or "scout_auto"),
+            min_confidence=_min_conf,
+            is_dca=_is_dca,
+            tide_state=str(_p.get("tide_state") or ""),
+            tide_pct=_p.get("tide_pct"),
+            push_ts=push_ts,
+            trade_key=trade_key,
+        )
+        if _written:
+            logger.info("📡 Bridge BUY written after confirmed push: %s signal=%s "
+                        "trade_key=%s push_ts=%s", pair, _written, trade_key,
+                        push_ts)
+            if _go_big:
+                try:
+                    import go_big_week as _gbw_rec
+                    _gbw_rec.note_fire(pair=pair, usd=_go_big_usd,
+                                       why=_go_big_why)
+                    logger.info("  GO BIG WEEK: slot spent on %s ($%.0f) — "
+                                "next all-in in %.0f days",
+                                pair.split("/")[0], _go_big_usd,
+                                _gbw_rec.MIN_DAYS)
+                except Exception:
+                    logger.debug("GO BIG week record failed", exc_info=True)
+        else:
+            logger.info("Bridge BUY not written after push (duplicate/gate): "
+                        "%s trade_key=%s", pair, trade_key)
+        return _written
+    except Exception as exc:
+        logger.warning("Could not write confirmed bridge BUY for %s: %s",
+                       pair, exc)
+        return None
+
+
 def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
     """Deliver the one BUY push earned at the tier figure. The message is
     Buy X Now, with the entry, the size, the stop and the rule that fired."""
@@ -5331,7 +5401,6 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
             push_price = float(w.get("last") or 0.0) or None
         except (TypeError, ValueError):
             push_price = None
-    w["push_ts"] = now.isoformat()
     if push_price is not None:
         w["push_price"] = round(push_price, 10)
     w["signal_entry"] = w.get("signal_entry") or w.get("entry")
@@ -5347,13 +5416,41 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
                   ". Your real entry is separate.")
     _popup_box(pend["title"], popup)
     popup_journal("BUY", pend["title"], popup)
-    _push_to_phone(_buy_push_text(pair, pend), title=SCOUT_PRO_TITLE,
-                   signal_side="buy")
+    _pt_kw = {"title": SCOUT_PRO_TITLE}
+    try:
+        import inspect as _insp
+        _pt_params = _insp.signature(_push_to_phone).parameters
+        if "pair" in _pt_params:
+            _pt_kw.update(pair=pair,
+                          bridge_payload=pend.get("bridge_payload"),
+                          watch_row=w)
+        if "signal_side" in _pt_params:
+            _pt_kw["signal_side"] = "buy"
+    except (TypeError, ValueError):
+        pass
+    _push_res = _push_to_phone(_buy_push_text(pair, pend), **_pt_kw)
+    # Legacy test stubs return None / True; the real function returns a dict.
+    if _push_res is None or _push_res is True:
+        _push_res = {"ok": True, "confirmed": True,
+                     "push_ts": _now_mst().isoformat(), "trade_key": None}
+    elif not isinstance(_push_res, dict):
+        _push_res = {"ok": False, "confirmed": False, "trade_key": None}
+    _confirmed = bool(_push_res.get("ok") and _push_res.get("confirmed"))
+    _pt = _push_res.get("push_ts") if _confirmed else None
+    _tkey = _push_res.get("trade_key")
+    if _confirmed and _pt:
+        w["push_ts"] = _pt
+        # ONE PATH: the bridge BUY row exists only now, after the push lands.
+        _write_confirmed_buy_bridge(pair, pend.get("bridge_payload"),
+                                    _pt, _tkey)
+        quiet_notice("TRADE OPEN", f"Trade opened — BUY {asset} confirmed")
     _PENDING_BUY_HISTORY.append({
-        "pair": pair, "fired": True, "armed_at": pend.get("armed_at"),
+        "pair": pair, "fired": bool(_confirmed), "armed_at": pend.get("armed_at"),
         "ref_price": pend.get("ref_price"), "size": pend.get("size"),
-        "push_ts": w["push_ts"], "push_price": w.get("push_price"),
+        "push_ts": _pt, "push_price": w.get("push_price"),
         "profit_ts": stamp.get("profit_ts"), "real_entry": w.get("real_entry"),
+        "trade_key": _tkey,
+        "delivery": _push_res.get("delivery") or _push_res.get("skipped"),
     })
     _pending_buy_save()
 
@@ -5448,7 +5545,7 @@ def _speak_server(text: str, rate: int = 2, push_text: str | None = None,
         if not os.path.exists(script):
             return
         _argv = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
-                 "-File", script, "-Text", VOICE_PREFIX + text, "-Rate", str(rate),
+                 "-File", script, "-NoPlay", "-Text", VOICE_PREFIX + text, "-Rate", str(rate),
                  "-Volume", str(_voice_volume()), "-OutFile", _wav_path]
         if voice:
             _argv += ["-Voice", voice]
@@ -5900,6 +5997,10 @@ def _send_ntfy(text: str, prio: str, attempt: str, tag: str | None = None,
                     _headers.get("Title", ""),
                     " +voice" if attach_path else "", str(text)[:90])
         _record_push_result(kind, True, _status, None, attempt, title)
+        try:
+            quiet_notice("PUSH", f"Phone push fired — {title or 'Kraken Scout'} ({attempt})")
+        except Exception:
+            pass
         return True
     except Exception as exc:
         # push is best-effort — the PC voice already spoke — but it is
@@ -5930,6 +6031,15 @@ def _process_push_retries():
         # a retry that lands is the buy push going out — the exit gate must see it
         if _ok and _r.get("pk") and not _r.get("sell"):
             _mark_trade_pushed(_r["pk"], _r.get("trade_key"))
+            # ONE PATH: a buy bridge row lands only after the retry push
+            # confirms. Use the confirmed retry time and the same trade_key.
+            _rts = _now_mst().isoformat()
+            if isinstance(_r.get("watch_row"), dict):
+                _r["watch_row"]["push_ts"] = _rts
+            if _r.get("pair") and _r.get("bridge_payload"):
+                _write_confirmed_buy_bridge(_r.get("pair"),
+                                            _r.get("bridge_payload"),
+                                            _rts, _r.get("trade_key"))
     if len(_push_retry_q) > 8:
         del _push_retry_q[8:]
 
@@ -6181,6 +6291,9 @@ def _scout_instruction(text: str, is_sell: bool, kind: str) -> str:
 
 def _push_to_phone(text: str, wav_path: str | None = None,
                    title: str | None = None,
+                   pair: str | None = None,
+                   bridge_payload: dict | None = None,
+                   watch_row: dict | None = None,
                    signal_side: str | None = None):
     """BUY NOW / GET OUT NOW only on the phone (user rule, Aug 30: 'Just
     have the ntfy.sh do the buy now and sell now priority alerts only';
@@ -6212,7 +6325,8 @@ def _push_to_phone(text: str, wav_path: str | None = None,
         is_buy = False
     else:
         if _t.startswith("warning"):
-            return  # warnings are voice + console only (user rule, Sep 22:
+            return {"ok": False, "confirmed": False, "push_ts": None,
+                    "trade_key": None, "skipped": "warning"}  # warnings are voice + console only (user rule, Sep 22:
                     # "Get out or hold!" phrasing must not masquerade as a
                     # GET OUT call — that is exactly how the 06:41 loss
                     # warning pushed URGENT to the phone)
@@ -6221,7 +6335,8 @@ def _push_to_phone(text: str, wav_path: str | None = None,
                                     or bool(_PUSH_GO_BIG_RE.search(_t))
                                     or _t.startswith("go!"))
     if not (is_buy or is_sell):
-        return  # not a BUY NOW / GET OUT NOW alert — don't push
+        return {"ok": False, "confirmed": False, "push_ts": None,
+                "trade_key": None, "skipped": "not a buy/sell push"}
     now = time.time()
     # THE PER-PAIR WINDOW (Nov 25): the same coin cannot buzz the phone
     # twice on the same side inside PUSH_PAIR_WINDOW_S, however different
@@ -6236,10 +6351,12 @@ def _push_to_phone(text: str, wav_path: str | None = None,
                     "for this pair was %.1f min ago",
                     _pk.split(":", 1)[1], "GET OUT" if is_sell else "BUY",
                     (now - _pp) / 60.0)
-        return
+        return {"ok": False, "confirmed": False, "push_ts": None,
+                "trade_key": None, "skipped": "pair dedupe"}
     # same text (a repeating GET OUT) pushes at most every 5 minutes
     if _t == _push_state["text"] and (now - _push_state["ts"]) < 300:
-        return
+        return {"ok": False, "confirmed": False, "push_ts": None,
+                "trade_key": None, "skipped": "same text recent"}
     _push_state["text"] = _t
     _push_state["ts"] = now
     # ntfy is the primary phone leg. The native charter push is a fallback
@@ -6279,9 +6396,11 @@ def _push_to_phone(text: str, wav_path: str | None = None,
             _record_push_result(_kind, False, None,
                                 "held back: no buy push went out",
                                 "not sent", title, trade_key=_tkey, skipped=_skip)
-            return
+            return {"ok": False, "confirmed": False, "push_ts": None,
+                    "trade_key": _tkey, "skipped": _skip}
     if not _claim_trade_push(_tkey):
-        return
+        return {"ok": False, "confirmed": False, "push_ts": None,
+                "trade_key": _tkey, "skipped": "duplicate trade key"}
     _dry = _push_dry_run()
     topic = None if _dry else _push_topic()
     ntfy_ok = False
@@ -6305,6 +6424,8 @@ def _push_to_phone(text: str, wav_path: str | None = None,
             _record_push_result(_kind, False, None, exc, "attempt 1/2", title)
     if not ntfy_ok and not _dry:
         native_ok = _charter_push("signal_exit" if is_sell else "signal_buy")
+    _confirmed = bool((ntfy_ok or native_ok) and not _dry)
+    _push_ts = _now_mst().isoformat() if _confirmed else None
     if ntfy_ok or native_ok:
         _delivery = "sent" if not _dry else "dry_run"
         if not is_sell:
@@ -6319,7 +6440,9 @@ def _push_to_phone(text: str, wav_path: str | None = None,
                                   "due": now + 60.0, "why": now,
                                   "attach": wav_path, "title": title,
                                   "kind": _kind, "pk": _pk, "sell": is_sell,
-                                  "trade_key": _tkey})
+                                  "trade_key": _tkey, "pair": pair,
+                                  "bridge_payload": bridge_payload,
+                                  "watch_row": watch_row})
         else:
             _delivery = "no_topic"
             _warn_push_no_topic("_push_to_phone")
@@ -6370,6 +6493,9 @@ def _push_to_phone(text: str, wav_path: str | None = None,
     except Exception as _ld_exc:
         logger.warning("SCOUT TRADE LEDGER write failed (%s, %s): %s",
                        _kind, _pk or "?", _ld_exc)
+    return {"ok": bool(ntfy_ok or native_ok), "confirmed": _confirmed,
+            "push_ts": _push_ts, "trade_key": _tkey,
+            "delivery": _delivery, "dry_run": _dry, "kind": _kind}
 
 
 # THE AA-BOX WATERMARK WATCH (Oct 3): grace past the watermark's
@@ -9132,6 +9258,7 @@ def contest_light(exchange, cfg):
                 # re-added by the update pass).
                 watch[pair] = None
                 _save_contest_watch(watch)
+                quiet_notice("TRADE CLOSED", f"Trade closed — SELL {asset}: {_closed_note}")
                 # ── THE BOOK FOLLOWS THE LEDGER (Sep 29, the INJ ghost):
                 # this auto-close sold REAL coins but only journaled the
                 # sale — the signal bridge's filled row kept saying
@@ -9592,7 +9719,7 @@ def main():
     # ── Notification ──────────────────────────────────────────────────
     def notify_big(title: str, message: str, spoken: str | None = None,
                    pair: str | None = None, ref_price=None, size=None,
-                   estimate_text: str = "", rules=None,
+                   estimate_text: str = "", rules=None, bridge_payload=None,
                    signal_side: str | None = None):
         # ── THE SCOUT PRO HOLD (Nov 25 user rule): the row is already
         # tracked at signal time; the BUY popup and its phone push wait for
@@ -9600,7 +9727,8 @@ def main():
         # fires it).
         if _hold_buy_popup(pair or "", title, message, spoken,
                            ref_price=ref_price, size=size,
-                           estimate_text=estimate_text, rules=rules):
+                           estimate_text=estimate_text, rules=rules,
+                           bridge_payload=bridge_payload):
             return
         # THE DEATH FLOOR is advisory for popups: it never silences a BUY.
         # At/below the halt line it says its piece and the signal still lands.
@@ -11695,27 +11823,53 @@ def main():
                             asset, _book_advisory)
                 _min_size_weaken(_book_advisory.split(":", 1)[0],
                                  _book_advisory.split(":", 1)[-1].strip())
-            if not gate_notes:
-                signal_written = _bridge_write_now(signal.action)
-            # THE WEEKLY SLOT IS SPENT ONLY WHEN THE ALL-IN ACTUALLY WROTE:
-            # a refused or duplicate signal burned nothing. Recording here (and
-            # not at the sizing decision above) is what keeps the calendar
-            # honest — the ledger counts all-ins, not intentions.
-            if _go_big and signal_written:
-                try:
-                    import go_big_week as _gbw_rec
-                    _gbw_rec.note_fire(pair=pair, usd=float(_spend or 0.0),
-                                       why=str(_go_big_why or ""))
-                    logger.info("  GO BIG WEEK: slot spent on %s ($%.0f) — "
-                                "next all-in in %.0f days", asset, _spend,
-                                _gbw_rec.MIN_DAYS)
-                except Exception:
-                    logger.debug("GO BIG week record failed", exc_info=True)
-            # The bot's own answer, in plain English, right after the write
-            # it describes (moved here with the write, never before it).
+            # ONE PATH FOR PUSH AND BRIDGE: build the payload now, but do NOT
+            # write the bridge row here. _fire_pending_buy writes it only after
+            # the buy push succeeds, with the same trade_key and push_ts.
+            _buy_bridge_payload = None
+            if is_buy and not gate_notes:
+                _bpw_pw, _bpw_tsw = _fleet_tide()
+                _bpw_tide = _bpw_tsw or "UNKNOWN"
+                if _bpw_tide == "OUT" and _bot_out_priced_pass:
+                    _bpw_tide = f"OUT|BAR PASSED {_bot_out_pbar:.0f}"
+                _bpw_stop, _bpw_take, _bpw_rr = (signal.stop_loss,
+                                                 signal.take_profit,
+                                                 signal.risk_reward)
+                if _go_big:
+                    try:
+                        _bpw_entry = float(signal.entry_price or 0.0)
+                        _bpw_size = float(_spend or 0.0)
+                        if _bpw_entry > 0.0 and _bpw_size > 0.0:
+                            _bpw_stop = _bpw_entry * (1.0 - 30.0 / _bpw_size)
+                    except (TypeError, ValueError):
+                        pass
+                _buy_bridge_payload = {
+                    "confidence": (float(_deep.confidence) if _deep is not None
+                                   else float(signal.confidence)),
+                    "entry_price": signal.entry_price,
+                    "stop_loss": _bpw_stop,
+                    "take_profit": _bpw_take,
+                    "risk_reward": _bpw_rr,
+                    "position_size_usd": (float(_spend) if _go_big
+                                          else sizing.position_size_usd if sizing
+                                          else None),
+                    "reasons": (["GO BIG: 100% notional, momentum exit, $30 net stop",
+                                 *signal.reasons] if _go_big else list(signal.reasons)),
+                    "source": "scout_go_big" if _go_big else "scout_auto",
+                    "tide_state": _bpw_tide,
+                    "tide_pct": _bpw_pw,
+                    "_go_big": bool(_go_big),
+                    "_go_big_usd": float(_spend or 0.0),
+                    "_go_big_why": str(_go_big_why or ""),
+                }
+            signal_written = bool(_buy_bridge_payload) if is_buy else False
+            # The bot's own answer, in plain English. A buy's bridge row is
+            # written only after its push confirms.
             bot_note = ""
             if gate_notes:
                 bot_note = "BOT'S OUT: " + " / ".join(gate_notes) + "\n"
+            elif is_buy:
+                bot_note = "BOT'S IN: bridge row is written after the buy push confirms.\n"
             elif not signal_written:
                 bot_note = "BOT'S OUT: bot's full or already holds it.\n"
             message = (
@@ -11774,6 +11928,7 @@ def main():
                    size=sizing.position_size_usd,
                    estimate_text=(_est.get("text") if _est else ""),
                    rules=(list(signal.reasons or []) if is_buy else None),
+                   bridge_payload=_buy_bridge_payload,
                    signal_side=("buy" if is_buy else "exit"))
         if is_buy:
             # ROTATION LOCKOUT: the alert fired — this asset is now cold
@@ -12630,27 +12785,36 @@ def main():
                         # CONTEST popup only; two ledgers, different rules).
                         if _tsw != "OUT":
                             try:
-                                from signal_bridge import write_buy_signal
-                                sid = write_buy_signal(
-                                    pair=pair,
-                                    action=signal.action,
-                                    confidence=signal.confidence,
-                                    entry_price=signal.price,
-                                    stop_loss=signal.stop_loss,
-                                    take_profit=signal.take_profit,
-                                    risk_reward=signal.risk_reward,
-                                    position_size_usd=0,
-                                    reasons=[f"Mover: {_mv_pct:+.0f}% on 24h — running outside the 54", *signal.reasons],
-                                    source="scout_mover",
-                                    reason_summary=f"Mover: {_mv_pct:+.0f}% on 24h",
-                                    min_confidence=50,
-                                    tide_state=(_tsw or "UNKNOWN"),
-                                    tide_pct=_tpw,
-                                )
-                                if sid:
-                                    logger.info("  Mover signal written — Trader will evaluate %s", asset)
+                                _mv_payload = {
+                                    "confidence": signal.confidence,
+                                    "entry_price": signal.price,
+                                    "stop_loss": signal.stop_loss,
+                                    "take_profit": signal.take_profit,
+                                    "risk_reward": signal.risk_reward,
+                                    "position_size_usd": 0,
+                                    "reasons": [f"Mover: {_mv_pct:+.0f}% on 24h — running outside the 54", *signal.reasons],
+                                    "source": "scout_mover",
+                                    "min_confidence": 50,
+                                    "tide_state": (_tsw or "UNKNOWN"),
+                                    "tide_pct": _tpw,
+                                }
+                                _mv_res = _push_to_phone_sided(
+                                    f"Buy {asset} Now\nwhy: Mover: {_mv_pct:+.0f}% on 24h — running outside the 54",
+                                    signal_side="buy",
+                                    title=SCOUT_PRO_TITLE, pair=pair,
+                                    bridge_payload=_mv_payload)
+                                if _mv_res is None or _mv_res is True:
+                                    _mv_res = {"ok": True, "confirmed": True,
+                                               "push_ts": _now_mst().isoformat(),
+                                               "trade_key": None}
+                                if isinstance(_mv_res, dict) and _mv_res.get("ok") and _mv_res.get("confirmed"):
+                                    sid = _write_confirmed_buy_bridge(
+                                        pair, _mv_payload, _mv_res.get("push_ts"),
+                                        _mv_res.get("trade_key"))
+                                    if sid:
+                                        logger.info("  Mover signal written — Trader will evaluate %s", asset)
                             except Exception as exc:
-                                logger.warning("  Could not write mover to bridge: %s", exc)
+                                logger.warning("  Could not push/write mover to bridge: %s", exc)
 
                         # CONTEST POPUPS ARE THE 54 (user rule, Sep 9: XMR
                         # popped on the desktop but "popups are for the 54
@@ -13303,21 +13467,32 @@ def main():
                                         and count_dca_signals(pair) == 0
                                         and exit_sig.entry_price and exit_sig.stop_loss
                                         and exit_sig.take_profit):
-                                    dca_sid = write_buy_signal(
-                                        pair=pair,
-                                        action="buy",
-                                        confidence=exit_sig.confidence,
-                                        entry_price=exit_sig.entry_price,
-                                        stop_loss=exit_sig.stop_loss,
-                                        take_profit=exit_sig.take_profit,
-                                        risk_reward=exit_sig.risk_reward,
-                                        position_size_usd=0,
-                                        reasons=[f"DCA tranche: dipped {dip_pct:.1f}% from entry, trend intact", *exit_sig.reasons],
-                                        source="scout_dca",
-                                        reason_summary=f"DCA tranche: dipped {dip_pct:.1f}%, strategy still buy",
-                                        min_confidence=50,
-                                        is_dca=True,
-                                    )
+                                    _dca_payload = {
+                                        "confidence": exit_sig.confidence,
+                                        "entry_price": exit_sig.entry_price,
+                                        "stop_loss": exit_sig.stop_loss,
+                                        "take_profit": exit_sig.take_profit,
+                                        "risk_reward": exit_sig.risk_reward,
+                                        "position_size_usd": 0,
+                                        "reasons": [f"DCA tranche: dipped {dip_pct:.1f}% from entry, trend intact", *exit_sig.reasons],
+                                        "source": "scout_dca",
+                                        "min_confidence": 50,
+                                        "_is_dca": True,
+                                    }
+                                    _dca_res = _push_to_phone_sided(
+                                        f"Buy {pair.split('/')[0]} Now\nwhy: DCA tranche: dipped {dip_pct:.1f}% from entry, trend intact",
+                                        signal_side="buy",
+                                        title=SCOUT_PRO_TITLE, pair=pair,
+                                        bridge_payload=_dca_payload)
+                                    if _dca_res is None or _dca_res is True:
+                                        _dca_res = {"ok": True, "confirmed": True,
+                                                    "push_ts": _now_mst().isoformat(),
+                                                    "trade_key": None}
+                                    dca_sid = None
+                                    if isinstance(_dca_res, dict) and _dca_res.get("ok") and _dca_res.get("confirmed"):
+                                        dca_sid = _write_confirmed_buy_bridge(
+                                            pair, _dca_payload, _dca_res.get("push_ts"),
+                                            _dca_res.get("trade_key"))
                                     if dca_sid:
                                         alerted_recently[pair] = now.timestamp()
                                         logger.info("  ⤵️ DCA tranche signal: %s dipped %.1f%% from $%.4f, "
@@ -13739,3 +13914,9 @@ if __name__ == "__main__":
         main()
     except KeyboardInterrupt:
         print("\nStopped.")
+    except Exception as _fatal_exc:
+        try:
+            quiet_notice("ERROR", f"Trading stopped — scanner crashed: {_fatal_exc}")
+        except Exception:
+            pass
+        raise
