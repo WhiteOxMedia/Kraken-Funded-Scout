@@ -33,6 +33,7 @@ from scanner import ScanResult, compute_position_sizing, estimate_timeframe, tou
 # multiplier (calm 1.5x / normal 1.0x / volatile 0.5x / extreme 0.25x),
 # event-driven invalidation, cross-cache rules, and the freshness plate.
 from adaptive_cache import ac_cached, ac_invalidate, freshness_html
+import freshness as _fresh
 
 try:
     import db
@@ -2658,7 +2659,8 @@ def _render_watchdog_plate() -> None:
     try:
         st.markdown(
             plate("📊 CONTEST WATCHDOG — what the wins taught the book",
-                  lcd([_htmlw.escape(r) for r in _cw.playbook_rows(doc)])),
+                  lcd([_htmlw.escape(r) for r in _cw.playbook_rows(doc)]
+                      + [_fresh.provenance("display", "contest-win playbook; no process reads this plate back")])),
             unsafe_allow_html=True)
         if not recs:
             st.caption("the first paycheck at the +12% line writes the first "
@@ -2666,7 +2668,8 @@ def _render_watchdog_plate() -> None:
             return
         st.markdown(
             plate("🧾 LAST CONTEST GRADED — lessons ✓ and mistakes ✗",
-                  lcd([_htmlw.escape(r) for r in _cw.contest_rows(recs[-1])])),
+                  lcd([_htmlw.escape(r) for r in _cw.contest_rows(recs[-1])]
+                      + [_fresh.provenance("display", "graded contest report; no process reads this plate back")])),
             unsafe_allow_html=True)
         with st.expander(f"📚 Every graded contest ({len(recs)}) — the "
                          f"lesson each one wrote"):
@@ -3236,24 +3239,25 @@ def _render_learning_plate() -> None:
     Four lines: the fee drag (the fill model's own constants, the
     same literals the bot's plate speaks so the two can never quietly
     disagree), the panel's MEDIAN-payer capture (the same block the
-    burial panel renders — alpha scales by this ratio, not the peak),
+    burial panel renders — display only; alpha does not scale by this ratio yet),
     the guard factor with the walk projection the boundary hook
     persists (dormant until the hook arms, stale named stale), and
     the live time-box's PROMISE — remaining rotations, anchor, set_at
     straight from the box, a dormant line when no box stands."""
     try:
         st.subheader("📖 Learning — fee drag, capture, and the guard "
-                     "factor", divider="gray")
-        # 1. THE FEE DRAG — the bot's fill model verbatim (SPREAD
-        #    0.001, FEE_RT 0.52%, CAPTURE_FLOOR 0.35, MIN_RIDE 1.8).
-        fee_rt = 0.52
-        capture_floor = 0.35
+                     "factor · guard factor REAL; other lines DISPLAY ONLY",
+                     divider="gray")
+        # 1. THE FEE DRAG — the same live constants the fill model uses
+        #    (SPREAD, FEE_RT_PCT, FILL_CAPTURE_FLOOR; MIN_RIDE 1.8).
+        fee_rt = FEE_RT_PCT
+        capture_floor = FILL_CAPTURE_FLOOR
         min_ride = 1.8
         break_even = fee_rt / capture_floor
         net_floor = min_ride - fee_rt
         st.caption(
-            f"fee drag — ${fee_rt:.2f} per $100 trade (taker both "
-            f"sides); breakeven ride ≈{break_even:.2f}% at the "
+            f"{_fresh.badge('display')} fee drag — ${fee_rt:.2f} per $100 trade "
+            f"(taker both sides); breakeven ride ≈{break_even:.2f}% at the "
             f"{capture_floor:.0%} capture floor; the entry floor "
             f"refuses scouts under {min_ride:.1f}% promised "
             f"(≈ ${net_floor:.2f} net at capture floor on the "
@@ -3267,15 +3271,15 @@ def _render_learning_plate() -> None:
             fm = {}
         if fm.get("n_payers"):
             st.caption(
-                f"capture — the panel's median payer kept "
-                f"{fm['median_capture']:.0%} of a "
+                f"{_fresh.badge('display')} capture — the panel's median payer "
+                f"kept {fm['median_capture']:.0%} of a "
                 f"{fm['median_run']:+.1f}% peak "
                 f"({fm['median_fill_run']:+.1f}% after spread and the "
-                f"round-trip fee, {fm['n_payers']} payers) — alpha "
-                f"scales by this ratio, not the peak.")
+                f"round-trip fee, {fm['n_payers']} payers) — display only; "
+                f"the auto-adjust does not scale alpha by this ratio yet.")
         else:
-            st.caption("capture — dormant: no priced payers in the "
-                       "recent window yet.")
+            st.caption(f"{_fresh.badge('display')} capture — dormant: no "
+                       "priced payers in the recent window yet.")
         # 3. THE GF LINE — the live factor and the persisted walk
         #    projection (the plate renders the scout's walk, never
         #    computes one).
@@ -3287,7 +3291,7 @@ def _render_learning_plate() -> None:
             st.caption("guard factor — unreadable: the fixed geometry "
                        "(1.00×) stands fail-soft.")
             return
-        _head = f"guard factor — the machine's calibration: {gf:.2f}× "
+        _head = f"{_fresh.badge('real')} guard factor — the machine's calibration: {gf:.2f}× "
         try:
             proj = _learning_projection()
         except Exception:
@@ -3307,18 +3311,20 @@ def _render_learning_plate() -> None:
             except Exception:
                 _age = None
             _n = int(proj.get("applied") or 0)
-            _head += (f"GF projection: "
-                      f"{float(proj.get('start') or 1.0):.2f}× → "
-                      f"{float(proj.get('end') or 1.0):.2f}× "
-                      f"({_n} {'apply' if _n == 1 else 'applies'}"
-                      + (f", computed {_age}h ago"
-                         if _age is not None else "") + ")")
-            if proj.get("at_floor"):
-                _head += (" — at the MIN_GF floor: the calibration "
-                          "cannot loosen further.")
-            elif _age is not None and _age > 48:
-                _head += (" — stale beyond 48h: history, not a "
-                          "forecast.")
+            if _age is not None and _age > 48:
+                _head += (f"{_fresh.badge('stale')} GF projection: "
+                          f"computed {_age}h ago — stale beyond 48h: "
+                          f"history, not a forecast; numbers not used.")
+            else:
+                _head += (f"GF projection: "
+                          f"{float(proj.get('start') or 1.0):.2f}× → "
+                          f"{float(proj.get('end') or 1.0):.2f}× "
+                          f"({_n} {'apply' if _n == 1 else 'applies'}"
+                          + (f", computed {_age}h ago"
+                             if _age is not None else "") + ")")
+                if proj.get("at_floor"):
+                    _head += (" — at the MIN_GF floor: the calibration "
+                              "cannot loosen further.")
         st.caption(_head)
         # THE BOX PROMISE (Oct 4): the live time-box's own guarantee —
         # remaining rotations, the anchor, and set_at, straight from
@@ -3353,7 +3359,7 @@ def _render_learning_plate() -> None:
             # the live truth instead of restoring (the ledger's own
             # time_box_expired_stale_anchor story).
             st.caption(
-                f"box promise — the box stands for "
+                f"{_fresh.badge('display')} box promise — the box stands for "
                 f"{_rot_left if _rot_left is not None else '?'} more "
                 f"rotation{'' if _rot_left == 1 else 's'}, anchored at "
                 f"{_anchor_s} (set {_set_s}); expiry restores the "
@@ -3362,7 +3368,7 @@ def _render_learning_plate() -> None:
                 f"the live truth instead.")
         else:
             st.caption(
-                "box promise — dormant: no live time-box stands; the "
+                f"{_fresh.badge('display')} box promise — dormant: no live time-box stands; the "
                 "guard factor is the standing calibration until the "
                 "next adjustment births one.")
         # THE GF TREND SPARKLINE (Sep 30): the machine factor sampled
@@ -3391,11 +3397,11 @@ def _render_learning_plate() -> None:
                            for v in _vals)
             if _hi - _lo < 1e-9:
                 st.caption(
-                    f"GF trend ({len(_vals)}d): {_bar} flat at "
+                    f"{_fresh.badge('display')} GF trend ({len(_vals)}d): {_bar} flat at "
                     f"{_vals[-1]:.2f}×")
             else:
                 st.caption(
-                    f"GF trend ({len(_vals)}d): {_bar} "
+                    f"{_fresh.badge('display')} GF trend ({len(_vals)}d): {_bar} "
                     f"{_lo:.2f}–{_hi:.2f}× → {_vals[-1]:.2f}× "
                     f"({_vals[-1] - _vals[0]:+.2f})")
     except Exception as exc:
@@ -3483,7 +3489,7 @@ def _render_gate_quality() -> None:
     except Exception as exc:
         logger.debug("gate-quality plate skipped: %s", exc)
         rows = None
-    st.subheader("🎯 Gate quality — the week's per-gate miss rate",
+    st.subheader("🎯 Gate quality — the week's per-gate would-be payer share and miss rate",
                  divider="gray")
     if rows is None:
         st.caption("gate quality — unreadable: the telemetry journal "
@@ -3504,10 +3510,12 @@ def _render_gate_quality() -> None:
         # [medium]): it rides unsafe_allow_html, so it goes through the
         # house escaper like every other outside-the-console string —
         # a hostile value renders as text, never as markup.
+        _miss = max(0.0, 1.0 - _mr)
         _lines.append(
             f"<span style='color:{_tone}'>{_esc(r['gate'])}</span> "
             f"— {r['burials']} burials · {r['payers']} would-be payers "
-            f"· <b style='color:{_tone}'>{_mr:.1%}</b> miss")
+            f"· <b style='color:{_tone}'>{_mr:.1%}</b> payer share "
+            f"· <b style='color:{_tone}'>{_miss:.1%}</b> miss")
     st.markdown(
         "<div style='font-family:Share Tech Mono,monospace;font-size:13px;"
         "color:#d8ccb4;line-height:1.6;'>"
@@ -3515,12 +3523,13 @@ def _render_gate_quality() -> None:
         unsafe_allow_html=True)
     tot_b = sum(r["burials"] for r in rows)
     tot_p = sum(r["payers"] for r in rows)
+    _share = tot_p / tot_b if tot_b else 0.0
     st.caption(
-        f"the week: {tot_p} would-be payers across {tot_b} burials — "
-        f"{tot_p / tot_b:.0%} of the gates' refusals would have paid "
-        f"(the machine's own tighten bar is r 0.25; at or under it the "
-        f"auto-adjust freezes). One week, hindsight-priced, not a "
-        f"promise.")
+        f"{_fresh.badge('display')} DISPLAY ONLY — no process reads this plate "
+        f"back. The week: {tot_p} would-be payers across {tot_b} burials — "
+        f"{_share:.0%} would-be payer share ({1 - _share:.0%} miss rate). "
+        f"The auto-adjust refuses only when r < 0.25; at r = 0.25 it may "
+        f"adjust. One week, hindsight-priced, not a promise.")
 
 
 def _window_pay_recent(days: int = 7) -> list[dict]:
@@ -3636,11 +3645,13 @@ def _render_window_pay() -> None:
         "color:#d8ccb4;line-height:1.6;'>"
         + "<br>".join(_lines) + "</div>",
         unsafe_allow_html=True)
+    _shown = min(len(rows), 12)
     st.caption(
-        f"r = would-be payers / burials per rotation window — the "
-        f"machine's own tighten bar is r 0.25 (at or under it the "
-        f"auto-adjust freezes). {len(rows)} windows in the trailing "
-        f"week, newest first.")
+        f"{_fresh.badge('display')} DISPLAY ONLY — no process reads this plate "
+        f"back. r = would-be payers / burials per rotation window — the "
+        f"auto-adjust refuses only when r < 0.25; at r = 0.25 it may adjust. "
+        f"{len(rows)} windows in the trailing week, newest first; showing "
+        f"newest {_shown} of {len(rows)}.")
 
 
 def _render_burial_hindsight() -> None:
@@ -3673,8 +3684,8 @@ def _render_burial_hindsight() -> None:
                     f"{_fm['median_fill_run']:+.1f}% of a "
                     f"{_fm['median_run']:+.1f}% peak "
                     f"(<b>{_fm['median_capture']:.0%}</b> of the run, "
-                    f"after spread and the round-trip fee) — alpha "
-                    f"scales by this ratio, not the peak.</div>",
+                    f"after spread and the round-trip fee) — display only; "
+                    f"alpha does not scale by this ratio yet.</div>",
                     unsafe_allow_html=True)
             if h["by_gate"]:
                 rows = "".join(
@@ -4558,7 +4569,15 @@ def _worth_ladder_evidence_html(_wl) -> str:
         _bits.append("<span style='color:#4be38a;'>armed</span>")
     else:
         _bits.append("<span class='dim'>flag off</span>")
-    _bits.append("live floor {:.3f}".format(float(_sum.get("current_floor") or 0.0)))
+    # The scanner's live auto-tuned floor is the operative number; the
+    # ladder ledger carries only the BASE floor. Showing the base as "live"
+    # was wrong (Dec 15 audit).
+    try:
+        import background_scanner as _bs_fl
+        _live_floor = float(_bs_fl._worth_floor_frac())
+        _bits.append("live floor {:.3f} (auto-tuned)".format(_live_floor))
+    except Exception:
+        _bits.append("live floor unavailable (auto-tuned read failed)")
     for _p in (_sum.get("pending") or []):
         _bits.append("candidate {:.3f} for {} - auto decision pending, evidence {}".format(
             float(_p.get("candidate_floor") or 0.0), _p.get("rotation_id"),
@@ -4667,9 +4686,21 @@ def _discipline_plate() -> str:
                 streak += 1
             else:
                 break
+        _disc_f = _fresh.check(Path(__file__).parent / "discipline_state.json")
+        if _disc_f.get("stale"):
+            return plate("🎓 DISCIPLINE — did I leave money on the table?",
+                         _fresh.stale_line("the latest discipline grade", _disc_f))
         pnl = float(_last.get("realized_pnl") or 0)
         left = float(_last.get("total_left") or 0)
-        sys_left = float(_last.get("system_left") or 0)
+        _usd_left = _last.get("usd_left") or {}
+        _sys_raw = _last.get("system_left")
+        if _sys_raw is None and isinstance(_usd_left, dict) and _usd_left:
+            # null system_left must never become "the user left everything":
+            # the system side is the gate burial; the rest is the user side.
+            sys_left = sum(float(v or 0) for _k, v in _usd_left.items()
+                           if str(_k) == "system_burial")
+        else:
+            sys_left = float(_sys_raw or 0)
         # the gates' figure is NET of the duds they also buried (Nov 16): the
         # old line summed only the payers and read as pure opportunity
         _ba = _last.get("burial_accounting") or {}
@@ -4733,12 +4764,12 @@ def _discipline_plate() -> str:
       <div class='dim' style='font-size:11px;'>realized this rotation</div>
       <div style='color:{'#ff6b5e' if left > 1 else '#4be38a'};font-size:14px;'>
         ${left:,.0f} left on the table</div>
-      {f"<div style='color:#ffc36b;font-size:12px;'>${sys_left:,.0f} by the gates "
-       f"(net of {dud_n} duds ${dud_usd:+,.0f}{dud_exit_txt}; gross ${payer_gross:,.0f})"
+      {f"<div style='color:#ffc36b;font-size:12px;'>${sys_left:,.2f} by the gates (theoretical) — "
+       f"net of {dud_n} duds ${dud_usd:+,.0f}{dud_exit_txt}; gross ${payer_gross:,.0f})"
        + (f" · {top_gate}" if top_gate else "")
-       + f" — user left ${user_left:,.0f}</div>"
+       + f" — user left ${user_left:,.2f}</div>"
        if (sys_left > 1 or payer_gross > 1 or dud_n) else
-       (f"<div class='dim' style='font-size:11px;'>user left ${user_left:,.0f}</div>"
+       (f"<div class='dim' style='font-size:11px;'>user left ${user_left:,.2f}</div>"
         if left > 1 else "")}
     </div>
   </div>
@@ -4748,7 +4779,8 @@ def _discipline_plate() -> str:
     {_gl_html}
   </div>
 </div>"""
-        return plate("🎓 DISCIPLINE — did I leave money on the table?", html)
+        return plate("🎓 DISCIPLINE — did I leave money on the table?", html
+                     + f"<br><span style='font-size:11px;'>{_fresh.provenance('real', 'score and left-on-table are read by Overwatch/profit guard; other rows display only')}</span>")
     except Exception as exc:
         logger.debug("discipline plate failed: %s", exc)
         return ""
@@ -5140,6 +5172,7 @@ def _tidebar_verdict(jf_path=None, sims_hidden: bool = False,
         jf = Path(jf_path) if jf_path \
             else Path(__file__).parent / "_tidebarweekly.json"
         data = _json.loads(jf.read_text(encoding="utf-8"))
+        _tb_f = _fresh.check_tidebar(data, jf)
         states = data.get("states") or {}
         if not states:
             raise ValueError("no states in the sidecar")
@@ -5289,22 +5322,29 @@ def _tidebar_verdict(jf_path=None, sims_hidden: bool = False,
         # ledger. ONE FORMAT (the trail's census line): the plate and
         # the trail can never disagree. The empty-trail shape says so
         # honestly instead of a fake 0 · 0 · 0.
+        _chip_txt = "the flip ledger is empty — no decisions yet"
+        _chip_col = "#9aa0a6"
         try:
             import tidebar_weekly as _tbw
-            # the SAME stream the trail reads, in the SAME newest-first
-            # order — the classification's governed windows run on
-            # sibling order, so the plate's counts must see exactly
-            # what the trail's census sees
+            # Real decisions only: the diag's simulated worked examples are
+            # not the machinery's verdict record (Dec 15 audit).
             _evs_all = list(reversed(_tbw._load_flip_events()))
+            _evs_real = [e for e in _evs_all if not e.get("sim")]
+            _n_sim = len(_evs_all) - len(_evs_real)
+            _counts_chip = None
             if not _evs_all:
-                _counts_chip = None          # the honest empty shape
+                pass                         # the honest empty shape
+            elif not _evs_real:
+                _chip_txt = (f"no real decisions yet · {_n_sim} simulated "
+                             f"worked example{'s' if _n_sim != 1 else ''} hidden")
             else:
                 _recs_chip = _tbw._load_history()
                 _weeks_chip = [r.get("week") or "?" for r in _recs_chip]
                 _, _, _counts_chip = _tbw.classify_decisions(
-                    _recs_chip, _weeks_chip, _evs_all, flips)
+                    _recs_chip, _weeks_chip, _evs_real, flips)
         except Exception:
             _counts_chip = None
+            _evs_real = []
         if _counts_chip:
             _chip_col = ("#ff6b5e" if _counts_chip.get("COSTING")
                          else "#4be38a")   # a COSTING call reads red
@@ -5312,10 +5352,7 @@ def _tidebar_verdict(jf_path=None, sims_hidden: bool = False,
             # have graded, from the SAME stream the chip classifies —
             # '' until a real flip-back's aftermath has graded
             _chip_txt = (_tbw.verdict_census(_counts_chip)
-                         + _tbw.reckoning_tally(_evs_all))
-        else:
-            _chip_col = "#9aa0a6"
-            _chip_txt = "the flip ledger is empty — no decisions yet"
+                         + _tbw.reckoning_tally(_evs_real))
         rows += (f"<br><span class='dim'>VERDICTS:</span> "
                  f"<span style='color:{_chip_col};'>{_chip_txt}</span>")
         # THE PLATE'S WARN STRIP (Sep 12): the pass's own bench-pressure
@@ -5337,6 +5374,11 @@ def _tidebar_verdict(jf_path=None, sims_hidden: bool = False,
         when = str(data.get("generated_ts") or "?")[:16].replace("T", " ")
         rows += (f"<br><span class='dim'>graded {when} UTC · daily pass, "
                  f"7-day grade window · full history below (📜)</span>")
+        rows += ("<br>" + _fresh.provenance(
+            "display", "tide-bar report; no process reads this plate back"))
+        if _tb_f.get("stale"):
+            rows = (_fresh.stale_line("Tide Bar Verdict", _tb_f)
+                    + "<br>" + rows)
         return plate("🌊 TIDE BAR VERDICT — outcome bar vs the quantile",
                      lcd([rows]))
     except Exception:
@@ -5428,6 +5470,7 @@ def _flipgrade_verdict(txt_path=None, json_path=None):
             raise ValueError("unparseable grade header")
         graded_ts, n_weeks, span = (head.group(1).strip(), head.group(2),
                                     head.group(3).strip())
+        _fg_f = _fresh.check_flipgrade(span, fg)
 
         def _verdict_col(tail: str) -> str:
             if "PAID" in tail:
@@ -5642,12 +5685,19 @@ def _flipgrade_verdict(txt_path=None, json_path=None):
                         f"{e['base']} <span class='dim'>· "
                         f"{e.get('text') or 'pending'}</span>")
             if bits:
-                strip = ("<br><span style='color:#ffb347;'>CURRENTLY "
-                         "BENCHED (live):</span> " + "<br>".join(bits))
+                _bench_label = ("CURRENTLY BENCHED (historical — STALE):"
+                                if _fg_f.get("stale") else "CURRENTLY BENCHED (live):")
+                strip = (f"<br><span style='color:#ffb347;'>{_bench_label}</span> "
+                         + "<br>".join(bits))
         except Exception:
             strip = ""
+        _body = rows + strip
+        if _fg_f.get("stale"):
+            _body = (_fresh.stale_line("Flip Grade", _fg_f) + "<br>" + _body)
+        _body += ("<br>" + _fresh.provenance(
+            "display", "flip-grade report; no process reads this plate back"))
         return plate("⚖️ FLIP GRADE — the bench machinery on its own "
-                     "ledger", lcd([rows + strip]))
+                     "ledger", lcd([_body]))
     except Exception:
         return plate("⚖️ FLIP GRADE — the bench machinery on its own "
                      "ledger",
@@ -6921,9 +6971,18 @@ def _render_flip_audit(hide_sims: bool = False, verdict: str = "") -> str:
         # ONE FORMAT (Sep 12): the shared verdict_census so the plate's
         # chip and this line can never disagree. The reckoning tally
         # rides the same line: how those borrowed verdicts graded.
+        _real_evs = [e for e in evs if not e.get("sim")]
+        _counts_real = {"PAYING": 0, "COSTING": 0, "pending": 0}
+        for _i, _e in enumerate(evs):
+            if _e.get("sim"):
+                continue
+            _v = verdict_of.get(_i, "pending")
+            _counts_real[_v] = _counts_real.get(_v, 0) + 1
+        _sim_note = (" · simulated excluded"
+                     if any(e.get("sim") for e in evs) else "")
         rows.append("<span class='dim'>verdicts: "
-                    + _tbw.verdict_census(_counts)
-                    + _tbw.reckoning_tally(evs) + "</span>")
+                    + _tbw.verdict_census(_counts_real)
+                    + _tbw.reckoning_tally(_real_evs) + _sim_note + "</span>")
         if _empty_verdict_note:
             rows.append(_empty_verdict_note)
         if _filter_note:
@@ -6953,8 +7012,11 @@ def _render_tidebar_history(max_bytes: int = 120_000, rf_path=None):
         if len(txt.encode("utf-8")) > max_bytes:
             txt = txt[:max_bytes] + "\n… (history capped for the page — " \
                   "the full file is on disk)"
+        _hf = _fresh.check(rf)
         with st.expander("📜 FULL TIDE BAR HISTORY — every graded week, "
                          "newest first"):
+            if _hf.get("stale"):
+                st.caption(_fresh.stale_line("Tide Bar history", _hf))
             secs = _tidebar_week_sections(txt)
             edges_by_week = _week_pooled_edges(secs)
 
@@ -7021,6 +7083,7 @@ def _today_facts(now_ts: int) -> list[str]:
         # the plate renders zeros rather than lying — but a silently dead
         # signals.db would have shown a 0/0 day forever with no trace
         logger.warning("signals.db query failed — score plate shows zeros: %s", exc)
+    _sig_f = _fresh.check(Path(__file__).parent / "signals.db")
     goals_n = 0
     banked = 0
     try:
@@ -7032,12 +7095,15 @@ def _today_facts(now_ts: int) -> list[str]:
     except (OSError, TypeError, ValueError) as exc:
         logger.warning("take_payouts.json unreadable — "
                        "goals/banked show zero: %s", exc)
+    _pay_f = _fresh.check(Path(__file__).parent / "take_payouts.json")
     cw = _load_watch()
     n_open = len(cw)
-    # the contest account — every number here scales with the tier
+    # the contest account — tier-scaled numbers only
+    _acct_f = _fresh.check_account(None)
     try:
         import contest_account as _ca_f
         _acct = _ca_f.load_state()
+        _acct_f = _fresh.check_account(_acct)
         _line = _ca_f.death_line(_acct)
         _buf = _ca_f.buffer(_acct)
         _pace = _ca_f.daily_pace_usd(_acct)
@@ -7059,9 +7125,15 @@ def _today_facts(now_ts: int) -> list[str]:
     _gb_line = ""
     try:
         import profit_guard as _pg_facts
+        _pg_path = Path(getattr(_pg_facts, "STATE_FILE",
+                                str(Path(__file__).parent / "profit_guard_state.json")))
+        _pg_f = _fresh.check(_pg_path)
         _gb_day = datetime.fromtimestamp(now_ts, MST).strftime("%Y-%m-%d")
         _gb = (_pg_facts._state() or {}).get("giveback") or {}
-        if _gb.get("day") == _gb_day and "peak_total" in _gb:
+        if _pg_f.get("stale"):
+            _gb_line = ("DAY PEAK <span class='dim'>..........</span> "
+                        + _fresh.stale_badge(_pg_f))
+        elif _gb.get("day") == _gb_day and "peak_total" in _gb:
             _peak = float(_gb.get("peak_total") or 0.0)
             _now_t = float(_gb.get("now_total") or 0.0)
             _ero = float(_gb.get("give_back") or 0.0)   # peak minus current, >= 0
@@ -7094,7 +7166,7 @@ def _today_facts(now_ts: int) -> list[str]:
                 f"   CURRENT <span class='dim'>.........</span> {_now_t:+,.0f}"
                 f"   GIVE-BACK <span class='dim'>.......</span> "
                 f"<span style='color:{_ero_col};'>{_ero_txt}</span>"
-                f"<span class='dim'> (peak {_gb.get('peak_ts', '')[:14]}, "
+                f"<span class='dim'> (peak {_gb.get('peak_ts', '')}, "
                 f"{_tt_txt})</span>")
         else:
             _gb_line = (f"DAY PEAK <span class='dim'>..........</span> "
@@ -7106,20 +7178,36 @@ def _today_facts(now_ts: int) -> list[str]:
                      "renders without the gauge", exc)
         _gb_line = (f"DAY PEAK <span class='dim'>..........</span> "
                     f"<span class='dim'>— watermark unreadable</span>")
+    _sig_txt = (_fresh.stale_badge(_sig_f) if _sig_f.get("stale")
+                else f"{n_sig}")
+    _rej_txt = (_fresh.stale_badge(_sig_f) if _sig_f.get("stale")
+                else f"{n_rej}")
+    _goal_txt = (_fresh.stale_badge(_pay_f) if _pay_f.get("stale")
+                 else f"{goals_n} (${banked:,.0f})")
+    _acct_badge = _fresh.badge('real') if not _acct_f.get("stale") else _fresh.stale_badge(_acct_f)
+    _line_txt = (_fresh.stale_badge(_acct_f) if _acct_f.get("stale")
+                 else f"${_line:,.0f}")
+    _buf_txt = (_fresh.stale_badge(_acct_f) if _acct_f.get("stale")
+                else f"${_buf:,.0f}")
+    _pace_txt = (_fresh.stale_badge(_acct_f) if _acct_f.get("stale")
+                 else f"${banked:,.0f} of ${_pace:,.0f}/day")
     return [
-        f"SIGNALS FIRED <span class='dim'>......</span> {n_sig}"
-        f"   BOT PASSED ON <span class='dim'>.....</span> {n_rej}"
+        f"SIGNALS FIRED <span class='dim'>......</span> {_sig_txt}"
+        f"   BOT PASSED ON <span class='dim'>.....</span> {_rej_txt}"
         f"   GOALS BANKED <span class='dim'>......</span> "
-        f"<span style='color:#4be38a;'>{goals_n} (${banked:,.0f})</span>",
+        f"<span style='color:#4be38a;'>{_goal_txt}</span>",
         _gb_line,
-        f"☠ {_tier} LINE <span class='dim'>......</span> ${_line:,.0f}"
-        f"   BUFFER <span class='dim'>..........</span> ${_buf:,.0f}"
+        f"☠ {('CONTEST' if _acct_f.get('stale') else _tier)} LINE <span class='dim'>......</span> {_line_txt}"
+        f"   BUFFER <span class='dim'>..........</span> {_buf_txt}"
         f"   PACE <span class='dim'>............</span> "
-        f"<span style='color:{_pace_col};'>${banked:,.0f} of ${_pace:,.0f}/day</span>"
-        f"   LIVE <span class='dim'>........</span> {n_open}",
+        f"<span style='color:{_pace_col};'>{_pace_txt}</span>"
+        f"   <span class='dim'>LIVE ........</span> {n_open}"
+        f"   {_acct_badge}",
         f"<span class='dim'>graded from the real records — signals.db + the goal ledger + "
-        f"the contest account. Every number scales with the selected tier. "
-        f"This is how the system learns.</span>",
+        f"the contest account. Tier-scaled: death line, buffer, pace, target. "
+        f"Global, not tier-scaled: signals fired, bot passed, goals banked, "
+        f"give-back. {_fresh.badge('display')} display only except give-back/line/buffer/live "
+        f"(read by scanner/profit guard).</span>",
     ]
 
 
@@ -7322,6 +7410,14 @@ def _render_weekly_projection_plate():
                   lcd(["<span style='color:#ffc36b;'>projection unreadable — "
                        "nothing was changed</span>",
                        f"<span class='dim'>{exc}</span>"], tone="amber")),
+            unsafe_allow_html=True)
+        return
+
+    _wp_f = _fresh.check_account()
+    if _wp_f.get("stale"):
+        st.markdown(
+            plate("📅 Weekly +12% projection — checkpoints",
+                  lcd([_fresh.stale_line("weekly projection", _wp_f)])),
             unsafe_allow_html=True)
         return
 
@@ -7639,23 +7735,32 @@ def render_three_books(kraken):
             "<span class='dim'>Spot only. Read-only. No contest P&L and no order.</span>"
         )), unsafe_allow_html=True)
     with b:
-        _rows = "".join(
-            f"<br>{r['pair']} <span class='dim'>{r['sold_at'][:16]}</span> "
-            f"{r['pnl_net']:+,.2f}" for r in _ct["recent"])
-        st.markdown(plate("CONTEST PRACTICE — NOT KRAKEN", (
-            led(f"BALANCE ${_ct['balance']:,.2f}", "g") + "<br>" +
-            led(f"CONTEST SIZE ${_ct['contest_size']:,.2f}", "a") + "<br>" +
-            led(f"CONTEST HIGH ${_ct['contest_high']:,.2f}", "a") + "<br>" +
-            led(f"LEDGER {_ct['rows']} rows {_ct['ledger_net']:+,.2f}", "a") + "<br>" +
-            led(f"RESIDUAL {_ct['residual']:+,.2f}", "a") +
-            f"<br><span class='dim'>Excluded: fake {_ct['excluded_fake']} "
-            f"({_ct['excluded_fake_usd']:+,.2f}), duplicate {_ct['excluded_duplicate']} "
-            f"({_ct['excluded_duplicate_usd']:+,.2f}). Old signals ledger manual "
-            f"{_sig['manual_count']} ({_sig['manual_net']:+,.2f}) is NOT counted here:</span>"
-            + "".join(f"<br><span class='dim'>{r['pair']} {r['pnl']:+,.2f} "
-                      f"{r['closed_at'][:10]}</span>" for r in _sig.get("manual", []))
-            + _rows
-        )), unsafe_allow_html=True)
+        _ct_f = _fresh.check_account()
+        if _ct_f.get("stale"):
+            _ct_body = _fresh.stale_line("contest practice", _ct_f)
+            _ct_badge = _fresh.badge("stale")
+        else:
+            _rows = "".join(
+                f"<br>{r['pair']} <span class='dim'>{r['sold_at'][:16]}</span> "
+                f"{r['pnl_net']:+,.2f}" for r in _ct["recent"])
+            _ct_body = (
+                led(f"BALANCE ${_ct['balance']:,.2f}", "g") + "<br>" +
+                led(f"CONTEST SIZE ${_ct['contest_size']:,.2f}", "a") + "<br>" +
+                led(f"CONTEST HIGH ${_ct['contest_high']:,.2f}", "a") + "<br>" +
+                led(f"LEDGER {_ct['rows']} rows {_ct['ledger_net']:+,.2f}", "a") + "<br>" +
+                led(f"RESIDUAL {_ct['residual']:+,.2f}", "a") +
+                f"<br><span class='dim'>Excluded: fake {_ct['excluded_fake']} "
+                f"({_ct['excluded_fake_usd']:+,.2f}), duplicate {_ct['excluded_duplicate']} "
+                f"({_ct['excluded_duplicate_usd']:+,.2f}). Old signals ledger manual "
+                f"{_sig['manual_count']} ({_sig['manual_net']:+,.2f}) is NOT counted here:</span>"
+                + "".join(f"<br><span class='dim'>{r['pair']} {r['pnl']:+,.2f} "
+                          f"{r['closed_at'][:10]}</span>" for r in _sig.get("manual", []))
+                + _rows
+                + "<br>" + _fresh.provenance(
+                    "real", "ledger read by overwatch/profit guard"))
+            _ct_badge = _fresh.badge("real")
+        st.markdown(plate("CONTEST PRACTICE — NOT KRAKEN " + _ct_badge,
+                          _ct_body), unsafe_allow_html=True)
     with c:
         st.markdown(plate("BOT — 5% BUCKET, SEPARATE", (
             led(f"NET ${_bt['net']:+,.2f}", "g") + "<br>" +
@@ -7722,7 +7827,10 @@ def render_master_bones(cfg: TradingConfig, kraken):
             contest_rows.append(
                 f"◆ {_asset(pair)} <span class='dim'>bought at {_fmt_price(entry)}, now {_fmt_price(px)}</span> "
                 f"<span style='color:{'#4be38a' if pnl_pct_c >= 0 else '#ff6b5e'};'>{pnl_pct_c:+.1f}%</span>")
-        if n_pos:
+        _cw_f = _fresh.check(Path(__file__).parent / "contest_watch.json")
+        if _cw_f.get("stale") and n_pos:
+            score_html = _fresh.stale_line("contest watch", _cw_f)
+        elif n_pos:
             big_cls = "win" if total_pct >= 0 else "loss"
             score_html = (
                 f"<div class='score-big {big_cls}' style='font-size:36px;'>"
@@ -7733,7 +7841,10 @@ def render_master_bones(cfg: TradingConfig, kraken):
             score_html = lcd(["Nothing being watched — a green light on a QUICK CHECK deep scan puts it here",
                               "<span class='dim'>score starts the moment you enter a trade</span>"],
                              tone="amber")
-        st.markdown(plate("My Contest Score — practice", score_html), unsafe_allow_html=True)
+        st.markdown(plate("My Contest Score — practice " + _fresh.badge("display"),
+                          score_html + "<br>" + _fresh.provenance(
+                              "display", "live prices and watched-position marks are shown, not used")),
+                    unsafe_allow_html=True)
 
         # ── reset: wipe the score (clears the watch list) ───────────────
         with st.popover("↺ RESET SCORE", help="Clears every watched contest position and zeroes the score"):
@@ -11510,53 +11621,30 @@ def _pace_target_clock_leds() -> str:
     try:
         import contest_account as _ca_p
         _acct = _ca_p.load_state()
-        _bal = float(_acct.get("current_balance") or 0)
-        _start = float(_acct.get("contest_size") or 0)
-        _target_bal = float(_ca_p.win_line(_acct))
-        _remaining = max(0.0, _target_bal - _bal)
-        _days_left = _ca_p.days_left(_acct)
-        _pace_day = (_remaining / _days_left
-                     if _days_left and _days_left > 0 else 0.0)
-        _today = 0.0
-        _today_n = 0
-        _prior_net = 0.0
-        _prior_n = 0
-        try:
-            import json as _j2
-            from pathlib import Path as _P5
-            _day = _now_mst().strftime("%Y-%m-%d")
-            for _l in (_P5(__file__).parent / "contest_trades.jsonl") \
-                    .read_text(encoding="utf-8").splitlines():
-                if not _l.strip():
-                    continue
-                _r = _j2.loads(_l)
-                if not _r.get("applied"):
-                    continue
-                if str(_r.get("sold_at", "")).startswith(_day):
-                    _today += float(_r.get("pnl_net") or 0.0)
-                    _today_n += 1
-                else:
-                    _prior_net += float(_r.get("pnl_net") or 0.0)
-                    _prior_n += 1
-        except Exception as exc:
-            logger.debug("pace gauge just stays off — the header never lies: %s", exc)
-        if _start:
-            _prior_close = _start + _prior_net if _prior_n else None
-            _prior_remaining = (_target_bal - _prior_close
-                                if _prior_close is not None else None)
-            _balance_higher = (bool(_bal > _prior_close)
-                               if _prior_close is not None else False)
-            _distance_better = (bool(_remaining < _prior_remaining)
-                                if _prior_remaining is not None else False)
-            _green = bool(_today_n and _prior_n
-                          and _balance_higher and _distance_better)
-            _pace_status = ("GREEN" if _green else
-                            ("NO CLOSES" if not _today_n else
-                             ("FIRST DAY" if not _prior_n else "RED")))
-            _pace_col = "g" if _green else ("a" if _today >= 0 else "r")
+        _acct_f = _fresh.check_account(_acct)
+        if _acct_f.get("stale"):
+            out += led(f"ON PACE STALE — {_acct_f['age_txt']} old "
+                       f"(limit {_acct_f['limit_txt']}); not used", "r")
+            out += led(f"TARGET STALE — {_acct_f['age_txt']} old", "r")
+        else:
+            _bal = float(_acct.get("current_balance") or 0)
+            _start = float(_acct.get("contest_size") or 0)
+            # ONE source for the daily-green test: overwatch_optimizer's
+            # reconcile uses the contest start + current-contest rows.
+            try:
+                import overwatch_optimizer as _og_p
+                _dg_p = (_og_p.reconcile(state=_acct) or {}).get("daily_goal") or {}
+                _today = float(_dg_p.get("today_net") or 0.0)
+                _pace_day = float(_dg_p.get("required_daily_usd") or 0.0)
+                _pace_status = str(_dg_p.get("status") or "NO CLOSES")
+                _green_p = bool(_dg_p.get("green"))
+            except Exception as exc:
+                logger.debug("pace gauge reconcile skipped: %s", exc)
+                _today, _pace_day, _pace_status, _green_p = 0.0, 0.0, "UNAVAILABLE", False
+            _pace_col = "g" if _green_p else ("a" if _today >= 0 else "r")
             out += led(f"ON PACE ${_today:+,.2f}/${_pace_day:,.2f}/day"
                        f" · {_pace_status}", _pace_col)
-            _tpct = (_bal / _start - 1.0) * 100.0
+            _tpct = (_bal / _start - 1.0) * 100.0 if _start else 0.0
             out += led(f"TARGET {_tpct:+.2f}% / 12%", "g" if _tpct > 0 else "a")
         try:
             import background_scanner as _bs_h
@@ -11680,6 +11768,7 @@ def main():
     except Exception as _obs_exc:
         logger.debug("contest observer skipped: %s", _obs_exc)
     _acct = _ca.load_state()
+    _acct_f = _fresh.check_account(_acct)
     tier = _ca.TIERS[int(_acct["tier"])]["label"]
     _line = _ca.death_line(_acct)
     _buf = _ca.buffer(_acct)
@@ -11725,14 +11814,21 @@ def main():
                  "resumes this contest with the same ledger and high.")
     except Exception as _sel_exc:
         logger.debug("contest selector skipped: %s", _sel_exc)
-    st.sidebar.markdown(plate("CONTEST — SET BY THE SCOUT", (
-        led(f"BALANCE ${float(_acct['current_balance']):,.2f}", "g") + "<br>" +
-        led(f"CONTEST SIZE ${float(_acct['contest_size']):,.2f}", "a") + "<br>" +
-        led(f"CONTEST HIGH ${float(_acct.get('contest_high') or 0):,.2f}", "a") + "<br>" +
-        led(f"CONTESTS RUN {max(1, len(_acct.get('contests') or []))}", "a") + "<br>" +
-        led(f"DEATH LINE ${_line:,.0f}  ·  BUFFER ${_buf:,.0f}", "g") +
-        "<br><span class='dim'>Select a contest above to start one; a restart resumes it.</span>"
-    )), unsafe_allow_html=True)
+    if _acct_f.get("stale"):
+        _top_body = (led("CONTEST " + _acct_f["note"], "r") + "<br>" +
+                     "<span class='dim'>Numbers hidden until the account "
+                     "file is fresh. Select a contest above to start one; "
+                     "a restart resumes it.</span>")
+    else:
+        _top_body = (
+            led(f"BALANCE ${float(_acct['current_balance']):,.2f}", "g") + "<br>" +
+            led(f"CONTEST SIZE ${float(_acct['contest_size']):,.2f}", "a") + "<br>" +
+            led(f"CONTEST HIGH ${float(_acct.get('contest_high') or 0):,.2f}", "a") + "<br>" +
+            led(f"CONTESTS RUN {max(1, len(_acct.get('contests') or []))}", "a") + "<br>" +
+            led(f"DEATH LINE ${_line:,.0f}  ·  BUFFER ${_buf:,.0f}", "g") +
+            "<br><span class='dim'>Select a contest above to start one; a restart resumes it.</span>")
+    st.sidebar.markdown(plate("CONTEST — SET BY THE SCOUT", _top_body),
+                        unsafe_allow_html=True)
     cfg.challenge_balance = float(_acct["current_balance"])
     # ── THE BALANCE, LIVE (Sep 22, the KAITO lesson): the +$0.77 from a
     # profit-guard close hit the FILE at 13:45 but the sidebar only
@@ -11744,9 +11840,12 @@ def main():
       try:
         import streamlit.components.v1 as _components
         _acct_l = _ca.load_state()
+        _acct_l_f = _fresh.check_account(_acct_l)
+        _acct_stale = bool(_acct_l_f.get("stale"))
         _bp_cur = float(_acct_l["current_balance"])
-        _bp = _balance_pop_state(st.session_state.get("_bal_pop_prev"), _bp_cur,
-                                 _acct_l.get("applied_trades") or {}, time.time())
+        _bp = ({"kind": "none"} if _acct_stale else
+               _balance_pop_state(st.session_state.get("_bal_pop_prev"), _bp_cur,
+                                 _acct_l.get("applied_trades") or {}, time.time()))
         st.session_state["_bal_pop_prev"] = _bp_cur
         if _bp["kind"] == "pop":
             st.session_state["_bal_pop"] = {**_bp, "born": time.time(), "rendered": False}
@@ -11783,11 +11882,12 @@ def main():
       _pace = _ca.daily_pace_usd(_acct_l)
       _line_col = "r" if _buf <= 0 else ("a" if _buf < _ca.TIERS[_acct_l["tier"]]["start"] * 0.01 else "g")
       _rec = {}
-      try:
-          import overwatch_optimizer as _og_bal
-          _rec = _og_bal.reconcile(state=_acct_l)
-      except Exception as _rec_exc:
-          logger.debug("account reconciliation skipped: %s", _rec_exc)
+      if not _acct_stale:
+          try:
+              import overwatch_optimizer as _og_bal
+              _rec = _og_bal.reconcile(state=_acct_l)
+          except Exception as _rec_exc:
+              logger.debug("account reconciliation skipped: %s", _rec_exc)
       def _rm(v):
           try:
               _x = float(v)
@@ -11798,16 +11898,18 @@ def main():
           f"{(c.get('pair') or '?').split('/')[0]} {_rm(c.get('net'))}"
           for c in (_rec.get("prior_closes") or [])[:4])
       _rec_line = (
-          (led(f"TODAY {_rm(_rec.get('today_net'))}"
-               f" + PRIOR {_rm(_rec.get('prior_net'))}"
-               f" = LEDGER {_rm(_rec.get('ledger_net'))}", "a") + "<br>" +
-                     led(f"ACCOUNT {_rm(_rec.get('account_net'))}"
-              f" · ROUNDING {_rm(_rec.get('rounding'))}", "g") +
-           (("<br>" + led(f"PRIOR: {_prior_txt}", "a"))
-            if _prior_txt else ""))
-          if _rec else led("EDGE/ACCOUNT RECONCILIATION — unavailable", "a")
+          led("ACCOUNT " + _fresh.stale_badge(_acct_l_f), "r")
+          if _acct_stale else
+          ((led(f"TODAY {_rm(_rec.get('today_net'))}"
+                f" + PRIOR {_rm(_rec.get('prior_net'))}"
+                f" = LEDGER {_rm(_rec.get('ledger_net'))}", "a") + "<br>" +
+                      led(f"ACCOUNT {_rm(_rec.get('account_net'))}"
+               f" · ROUNDING {_rm(_rec.get('rounding'))}", "g") +
+            (("<br>" + led(f"PRIOR: {_prior_txt}", "a"))
+             if _prior_txt else ""))
+           if _rec else led("EDGE/ACCOUNT RECONCILIATION — unavailable", "a"))
       )
-      _dg = _rec.get("daily_goal") or {}
+      _dg = ({} if _acct_stale else (_rec.get("daily_goal") or {}))
       if _dg:
           _dcol = ("g" if _dg.get("green") else
                    ("r" if _dg.get("status") == "RED" else "a"))
@@ -11825,7 +11927,17 @@ def main():
           import edge_live as _edge_live
           _edge_status = _edge_live.status()
           _edge_chain = _edge_status.get("chain") or {}
-          if _edge_status.get("active"):
+          _edge_f = _fresh.check_edge()
+          _edge_stale_reason = _edge_status.get("stale") or ""
+          if _edge_status.get("active") and (_edge_stale_reason or _edge_f.get("stale")):
+              _er = _edge_stale_reason or _edge_f.get("registry", {}).get("note") or "edge data is stale"
+              _rec_line += "<br>" + led(
+                  f"LIVE EDGE: {_fresh.stale_badge(_edge_f.get('registry') or _fresh.check_edge().get('registry'))}"
+                  f" · {_er} · numbers hidden · scanner uses its own rules", "r")
+              _rec_line += "<br>" + led(
+                  f"PAPER LANE: {_fresh.stale_badge(_edge_f.get('forward') or {})}"
+                  f" · numbers hidden", "r")
+          elif _edge_status.get("active"):
               _rec_line += "<br>" + led(
                   f"LIVE EDGE: {_edge_status['active']} · LONG ONLY"
                   f" · {_edge_chain.get('passes', 0)}/3 profitable"
@@ -11859,13 +11971,20 @@ def main():
                   "LIVE EDGE: none promoted · no policy override", "a")
       except Exception as _edge_exc:
           logger.debug("edge registry plate skipped: %s", _edge_exc)
+      if _acct_stale:
+          _bal_line = led("BALANCE " + _fresh.stale_badge(_acct_l_f), "r")
+          _derived_line = led(_fresh.stale_badge(_acct_l_f), "r")
+      else:
+          _bal_line = led(f"BALANCE ${_bp_cur:,.2f}", _line_col)
+          _derived_line = (
+              led(f"DEATH LINE ${_line:,.0f}", _line_col) + "<br>" +
+              led(f"BUFFER ${_buf:,.0f}", _line_col) + "<br>" +
+              led(f"PACE ${_pace:,.0f}/DAY (12%/WK)", "a") + "<br>" +
+              led(f"TARGET +12% = ${float(_acct_l['contest_size']) * 1.12:,.0f}", "g"))
       st.sidebar.markdown(plate("☠ CONTEST ACCOUNT", (
-          led(f"BALANCE ${_bp_cur:,.2f}", _line_col) + "<br>" +
-          led(f"DEATH LINE ${_line:,.0f}", _line_col) + "<br>" +
-          led(f"BUFFER ${_buf:,.0f}", _line_col) + "<br>" +
-          led(f"PACE ${_pace:,.0f}/DAY (12%/WK)", "a") + "<br>" +
-          led(f"TARGET +12% = ${float(_acct_l['contest_size']) * 1.12:,.0f}", "g") +
-          "<br>" + _rec_line
+          _bal_line + "<br>" + _derived_line + "<br>" + _rec_line +
+          "<br>" + _fresh.provenance(
+              "real", "balance/line/buffer/pace are read by scanner/profit guard")
       )), unsafe_allow_html=True)
       # ── THE HAIL MARY WINDOW — REMOVED FROM THE CONSOLE (Oct 4 user
       #    rule: "remove it from the console settings — no emergency
@@ -12058,6 +12177,8 @@ def main():
         st.error("⛔ WAIT — the kill switch is TRIGGERED. No buys will fire until you reset it "
                  "(desktop RESET shortcut). Exits and the watch keep working.")
 
+    # ── provenance key: what the plates prove vs what they only display ──
+    st.markdown(_fresh.legend_html(), unsafe_allow_html=True)
     # ── NOW strip: plain-English what's happening (beginner-friendly) ──
     st.markdown(plate("", now_strip(block, no_buy, interval, thr)), unsafe_allow_html=True)
 

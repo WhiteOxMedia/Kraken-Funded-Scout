@@ -1220,7 +1220,7 @@ def contest_paycheck_check(acct=None) -> dict:
     try:
         import contest_watchdog as _cw
         _cwrec = _cw.report_win(
-            contest_id=cid, contest_size=st["contest_size"],
+            contest_id=cid, start_balance=st["contest_size"],
             final_balance=st["current_balance"],
             won_at=new.get("updated_at"), closes_path=CONTEST_TRADES_FILE)
         logger.info("📊 WATCHDOG REPORT: %s", _cw.report_text(_cwrec))

@@ -191,7 +191,7 @@ def _reconcile(acct, contest_rows, today_rows, now):
     side by side and names the residual instead of leaving the operator to
     wonder which number is wrong.
     """
-    start = float(acct.get("start_balance") or 0.0)
+    start = _start_balance(acct)
     current = float(acct.get("current_balance") or 0.0)
     account_net = current - start if start > 0 and current > 0 else None
     today_ids = {id(r) for r in (today_rows or [])}
@@ -264,7 +264,7 @@ def _daily_goal(acct, remaining, days_left, today_net, *, today_n=0,
     The streak counts consecutive green days ending today; speed is measured
     by consistency, not by a forced trade or a bigger position.
     """
-    start = float(acct.get("start_balance") or 0.0)
+    start = _start_balance(acct)
     current = float(acct.get("current_balance") or 0.0)
     win = float(_ca().win_line(acct))
     normal = max(0.0, (win - start) / 7.0)
@@ -419,7 +419,7 @@ def _roadmap(acct, now, current, win, remaining, days_left, rolling,
         return {"available": False,
                 "reason": "NO CONTEST CLOCK OR DEADLINE PASSED"}
     deadline = start + timedelta(days=7)
-    start_bal = float(acct.get("start_balance") or 0.0)
+    start_bal = _start_balance(acct)
     normal_daily = max(0.0, (win - start_bal) / 7.0)
     required_daily = remaining / days_left if days_left > 0 else None
     extra_daily = (max(0.0, required_daily - normal_daily)
@@ -658,7 +658,7 @@ def build_snapshot(*, state=None, rows=None, now=None, prior=None,
     edge_basis = ("TODAY" if today_rows
                   else ("CURRENT CONTEST" if current_rows else "ALL APPLIED"))
 
-    start_bal = float(acct.get("start_balance") or 0.0)
+    start_bal = _start_balance(acct)
     current = float(acct.get("current_balance") or 0.0)
     win = float(ca.win_line(acct))
     remaining = max(0.0, win - current)

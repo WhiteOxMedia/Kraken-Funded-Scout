@@ -1678,9 +1678,10 @@ try:
                                    "fit's $-1.00/fire over the same weeks"}]}),
             encoding="utf-8")
         _h_ob = _fgv(txt_path=str(_fg_sbx), json_path=str(_fg_json))
-        check("the open-bench strip renders on the plate with the live "
-              "verdict and its dollars",
-              "CURRENTLY BENCHED (live):" in _h_ob
+        check("the open-bench strip renders on the plate with the "
+              "historical STALE verdict and its dollars",
+              "CURRENTLY BENCHED (historical — STALE):" in _h_ob
+              and "STALE" in _h_ob
               and "the bench is PAYING" in _h_ob
               and "$+1.00/fire (20 fires)" in _h_ob
               and "#4be38a" in _h_ob, _h_ob[:900])
@@ -3439,14 +3440,14 @@ try:
                   len(_lp_subs) == 1 and len(_lp_caps) == 5
                   and any("Learning" in s for s in _lp_subs),
                   (_lp_subs, len(_lp_caps)))
-            _fee_cap = next((c for c in _lp_caps if "$0.52" in c), "")
-            check("the fee-drag line mirrors the bot's fill model "
-                  "exactly ($0.52 per $100, the ≈1.49% breakeven at "
-                  "the 35% capture floor, the 1.8% entry floor, $1.28 "
+            _fee_cap = next((c for c in _lp_caps if "$0.26" in c), "")
+            check("the fee-drag line mirrors the live fill constants "
+                  "exactly ($0.26 per $100, the ≈2.60% breakeven at "
+                  "the 10% capture floor, the 1.8% entry floor, $1.54 "
                   "net)",
-                  "$0.52 per $100" in _fee_cap and "≈1.49%" in _fee_cap
-                  and "35%" in _fee_cap and "1.8%" in _fee_cap
-                  and "$1.28" in _fee_cap, _fee_cap)
+                  "$0.26 per $100" in _fee_cap and "≈2.60%" in _fee_cap
+                  and "10%" in _fee_cap and "1.8%" in _fee_cap
+                  and "$1.54" in _fee_cap, _fee_cap)
             _med_cap = next((c for c in _lp_caps
                              if "median payer" in c), "")
             check("the capture line is the PANEL'S OWN median payer "
