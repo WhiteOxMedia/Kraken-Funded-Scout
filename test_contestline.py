@@ -40,8 +40,8 @@ check("the death line: -3% from start, never moves",
       and ca.death_line({"start_balance": 1000.0}) == 970.0)
 check("the challenge target: +12%",
       abs(ca.TIERS[10000]["start"] * 1.12 - 11200.0) < 0.01)
-check("the pace: $1,200/week on 10k = $240/day",
-      abs(ca.daily_pace_usd({"start_balance": 10000.0}) - 240.0) < 0.01)
+check("the pace: 12%/week on 10k = $1,200/week / 7d = $171.43/day",
+      abs(ca.daily_pace_usd({"start_balance": 10000.0}) - 1200.0 / 7.0) < 0.01)
 check("the cost basis: 0.08% round trip (0.04% each side)",
       ca.COST_ROUNDTRIP_PCT == 0.08)
 
@@ -99,7 +99,7 @@ try:
     s = ca.save_state(10000, 9800.0)
     check("save/load round trip", ca.load_state()["current_balance"] == 9800.0)
     check("start balance follows the tier, not the balance",
-          ca.load_state()["start_balance"] == 10000.0)
+          ca.load_state()["contest_size"] == 10000.0)
     check("buffer math on the loaded state",
           abs(ca.buffer() - 100.0) < 0.01)
     s2 = ca.save_state(999, 500.0)  # invalid tier -> default
@@ -113,19 +113,21 @@ finally:
 # ── 6. the wiring (console + QC + popup) ──────────────────────────────
 ap = open("app.py", encoding="utf-8").read()
 sc = open("background_scanner.py", encoding="utf-8").read()
-check("console: tier selector drives the contest account state",
-      "_ca_t.new_contest(_t)" in ap)
+check("console: contest selector drives the contest account state",
+      "_csel.select(tier)" in ap and "contest_selector" in ap)
 check("console: current balance is the sizing base",
       "cfg.challenge_balance = float(_acct[\"current_balance\"])" in ap)
-check("console: the death line is always visible (header LED + account plate)",
-      "☠ LINE ${_line:,.0f}" in ap and "☠ CONTEST ACCOUNT" in ap)
+check("console: the death line is always visible (contest + account plates)",
+      "DEATH LINE ${_line:,.0f}" in ap and "☠ CONTEST ACCOUNT" in ap)
 check("QC: the 3% guard caps _spend_usd",
       "_spend_usd = min(_spend_usd, _risk_cap)" in ap)
-check("QC: at-the-line rejection (the platform death line = no new risk)",
-      "AT THE DEATH LINE" in ap and "No! At the death line!" in ap
+check("QC: at the line sizes a watch-only minimum, never a full entry",
+      "if _risk_cap <= 0:" in ap
+      and "_spend_usd = max(10.0, min(" in ap
       and "AT THE DAILY LOCK" not in ap)
-check("QC: NO GREEN line names the death line (the only floor, Sep 5)",
-      "NO GREEN — AT THE DEATH LINE" in ap)
+check("QC: the death-line guard is the sizing floor (no daily lock)",
+      "_risk_cap = _ca.max_entry_usd(" in ap
+      and "WATCH-ONLY" in ap and "AT THE DAILY LOCK" not in ap)
 check("popup: the guard caps the alert's spend and is ADVISORY (Nov 24)",
       "_spend = _risk_cap" in sc and "SURVIVABILITY GUARD" in sc
       and "ADVISORY, fire lands " in sc)

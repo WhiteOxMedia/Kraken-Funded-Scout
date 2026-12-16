@@ -415,7 +415,7 @@ def save_state(tier: int, current_balance: float) -> dict:
     prev = load_state()
     s = {
         "tier": tier,
-        "contest_size": float(prev.get("contest_size") or TIERS[tier]["start"]),
+        "contest_size": float(TIERS[tier]["start"]),
         "current_balance": max(float(current_balance or 0), 0.0),
         "updated_at": datetime.now(MST).isoformat(),
     }
@@ -1411,16 +1411,42 @@ def hail_mary_minutes_left(state: dict | None = None) -> float:
         return 0.0
 
 
+def _start_of_state(s: dict | None) -> float:
+    """Contest start from the current key, legacy key, or the tier.
+
+    Fail-soft: a thin or old state must never crash the death line."""
+    if not isinstance(s, dict):
+        return 0.0
+    for key in ("contest_size", "start_balance"):
+        try:
+            v = float(s.get(key) or 0.0)
+        except (TypeError, ValueError):
+            v = 0.0
+        if v > 0:
+            return v
+    try:
+        tier = int(s.get("tier") or 0)
+        if tier in TIERS:
+            return float(TIERS[tier]["start"])
+    except (TypeError, ValueError):
+        pass
+    return 0.0
+
+
 def death_line(state: dict | None = None) -> float:
-    """The line: start - 3%. It NEVER moves."""
+    """The line: start - 3%. It NEVER moves, and never crashes."""
     s = state or load_state()
-    return float(s["contest_size"]) * (1.0 - MAX_LOSS_PCT / 100.0)
+    return _start_of_state(s) * (1.0 - MAX_LOSS_PCT / 100.0)
 
 
 def buffer(state: dict | None = None) -> float:
     """How much room is left before the account dies."""
     s = state or load_state()
-    return float(s["current_balance"]) - death_line(s)
+    try:
+        bal = float((s or {}).get("current_balance") or 0.0)
+    except (TypeError, ValueError):
+        bal = 0.0
+    return bal - death_line(s)
 
 
 def daily_pace_usd(state: dict | None = None) -> float:
@@ -1432,7 +1458,7 @@ def daily_pace_usd(state: dict | None = None) -> float:
     a separate stretch target (see `one_day_sprint_usd`).
     """
     s = state or load_state()
-    return (float(s["contest_size"]) * WEEKLY_GOAL_PCT / 100.0
+    return (_start_of_state(s) * WEEKLY_GOAL_PCT / 100.0
             / WEEKLY_DAYS)
 
 
