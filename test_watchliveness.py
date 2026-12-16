@@ -52,7 +52,7 @@ HERE = Path(__file__).parent
 TMP = HERE / "test_tmp_liveness"
 TMP.mkdir(exist_ok=True)
 
-P, F = [], []
+P, F, S = [], [], []
 
 
 def check(n, ok, extra=""):
@@ -60,9 +60,16 @@ def check(n, ok, extra=""):
     print(("  PASS " if ok else "  FAIL ") + str(n) + (f"  [{extra}]" if extra else ""))
 
 
+def skip(n, reason=""):
+    S.append(n)
+    print("  SKIP " + str(n) + (f"  [{reason}]" if reason else ""))
+
+
 print("== 1. the scanner stamps every pair it actually checks ==")
 import background_scanner as bs
 import meta_layers as ml
+import profit_guard as pg
+import contest_account as ca
 
 # hermetic state: the watch lives in a dict, saves are captured
 WATCH = {
@@ -98,6 +105,25 @@ try:
     bs._fleet_tide = lambda max_age_s=300: (55.0, "FLAT")
 except Exception:
     pass
+# This drive tests the liveness stamp, not the guard or rotation state.
+# Isolate the live ledgers/DB and rotation canary so the proof does not
+# depend on live files or take ~40s inside profit_guard/discipline.
+_pg_guard0, _pg_chan0 = pg.guard_factor, pg.channel_verdict
+_rot0 = bs._rotation_window
+_ca_load0 = ca.load_state
+_ml_fin0, _ml_shadow0, _ml_end0 = (ml.finalize, ml.shadow_trail_tick,
+                                    ml.endgame_trigger_check)
+pg.guard_factor = lambda *a, **k: {
+    "factor": 1.0, "readable": False, "operator_override": None,
+    "carried_from": None, "env": None, "disc_mod": None, "mlt_corr": None,
+    "vol_mod": None, "asset_mem": None, "funding_mod": None,
+    "decay_mod": None, "decay_rail": None}
+pg.channel_verdict = lambda *a, **k: None
+bs._rotation_window = lambda: (None, None, None)
+ca.load_state = lambda: {}
+ml.finalize = lambda pair, gf, res=None, **k: (gf, {})
+ml.shadow_trail_tick = lambda *a, **k: None
+ml.endgame_trigger_check = lambda *a, **k: None
 # the meta tickers ride the cycle — hermetic state file for them:
 # each cycle's swap lives INSIDE its try and the finally restores the
 # production paths (diag_testleaks class 2: a module-global path swap
@@ -152,6 +178,12 @@ finally:
 _ts2 = float(_saved2.get("FAKE/USD", {}).get("checked_ts") or 0)
 check(2.1, _ts2 >= time.time() - 5,
       "a stale stamp is overwritten the moment the watcher checks again")
+# restore the production callables before the remaining hermetic sections
+pg.guard_factor, pg.channel_verdict = _pg_guard0, _pg_chan0
+bs._rotation_window = _rot0
+ca.load_state = _ca_load0
+ml.finalize, ml.shadow_trail_tick, ml.endgame_trigger_check = (
+    _ml_fin0, _ml_shadow0, _ml_end0)
 
 print("== 3. the console reads the heartbeat (census) ==")
 app = (HERE / "app.py").read_text(encoding="utf-8")
@@ -172,35 +204,11 @@ src_bs = (HERE / "background_scanner.py").read_text(encoding="utf-8")
 check(3.8, src_bs.count('w["checked_ts"] = time.time()') == 1,
       "exactly one stamp site in the scanner (after the ticker + entry gates)")
 
-print("== 4. LIVE probe: the real watch file's heartbeat right now ==")
-# (CodeRabbit minor) a fresh checkout has no runtime watch file — the
-# probe is operational, not hermetic, and must not fail the drive for
-# an environmental absence. The hermetic sections stay authoritative.
-_RealWatch = HERE / "contest_watch.json"
-if not _RealWatch.exists():
-    check(4.1, True, "skip: no runtime watch file yet (fresh checkout) — "
-          "the hermetic sections above are the contract")
-else:
-    try:
-        real = json.loads(_RealWatch.read_text(encoding="utf-8"))
-        for pair, row in real.items():
-            # THE TOMBSTONE SHAPE (the fleet-run lesson, Sep 30): cleared
-            # books are stored as null rows (the tombstone cleanup), and a
-            # tombstone has no heartbeat to render — it must not fail the
-            # probe (production legitimately ships nulls; the drive red
-            # was data shape, not a contract breach).
-            if not isinstance(row, dict):
-                print(f"      {pair}: tombstone (cleared)")
-                continue
-            ts = float(row.get("checked_ts") or 0)
-            age = time.time() - ts if ts else None
-            state = ("NEVER" if age is None else
-                     f"{age:.0f}s" if age <= 180 else
-                     f"SILENT {age / 60:.0f}m")
-            print(f"      {pair}: {state}")
-        check(4.1, True, "read-only probe (the running scanner stamps on its next cycle)")
-    except Exception as exc:
-        check(4.1, False, f"probe failed: {exc!r}")
+print("== 4. the live watch-file probe is skipped (hermetic test) ==")
+# Section 1-2 prove the heartbeat hermetically; reading the real runtime
+# watch file is an operational probe, not part of this green/red contract.
+skip(4.1, "live contest_watch.json is outside this hermetic test; "
+          "sections 1-2 prove the checked_ts heartbeat")
 
 print("== 5. the scanner pulse — the whole-machine heartbeat ==")
 _pulse_file = TMP / "scanner_pulse.json"
@@ -256,17 +264,10 @@ check(5.9, all(w in app for w in
 check(5.10, "def _scanner_pulse" in app and "86400" in app,
       "the pulse reader distrusts missing/absurd files (a stale file "
       "can't fake a live machine)")
-# live probe (operational, read-only — the running scanner beats on its
-# next restart; absence must not fail the drive)
-_RealPulse = HERE / "scanner_pulse.json"
-if _RealPulse.exists():
-    try:
-        _rp = json.loads(_RealPulse.read_text(encoding="utf-8"))
-        _age = time.time() - float(_rp.get("last_cycle_ts") or 0)
-        print(f"      live pulse: cycle #{_rp.get('cycles')} finished {_age:.0f}s ago")
-    except Exception as exc:
-        print(f"      live pulse unreadable: {exc!r}")
-check(5.11, True, "live-pulse probe is read-only")
+# The live scanner pulse is an operational probe, not part of this
+# hermetic contract; sections 5-8 prove the pulse with a temp file.
+skip(5.11, "live scanner_pulse.json is outside this hermetic test; "
+          "sections 5-8 use a temp pulse file")
 
 print("== 6. the pulse is scan-aware — a 9-minute tournament is alive, not FROZEN ==")
 # busy-beat semantics (hermetic: same guarded swap as section 5)
@@ -712,7 +713,7 @@ else:
 
 import shutil
 shutil.rmtree(TMP, ignore_errors=True)
-print(f"\nRESULT: {len(P)} passed, {len(F)} failed")
+print(f"\nRESULT: {len(P)} passed, {len(F)} failed, {len(S)} skipped")
 
 
 def main():

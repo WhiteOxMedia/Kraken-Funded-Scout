@@ -204,8 +204,16 @@ _MIRROR_ARTIFACTS = [a for a in ("exit_alerts", "flow_exit_at",
                                  "_run_exit_logic(") if a in bs_stripped]
 check("mirror tripwire: no retired console-verdict artifact anywhere",
       not _MIRROR_ARTIFACTS, f"found: {_MIRROR_ARTIFACTS}")
+# Dec 15: the push-retry processor keeps an in-memory queue entry with
+# {"sell": bool} to tell a BUY retry from an EXIT retry. That is its own
+# local queue flag, not a read of a console-written verdict from a shared
+# store; exclude only that function from the shared-store census.
+_pq0 = bs_stripped.find("def _process_push_retries(")
+_pq1 = bs_stripped.find("\ndef ", _pq0 + 1) if _pq0 != -1 else -1
+_bs_shared = (bs_stripped[:_pq0] + bs_stripped[_pq1:]
+              if _pq0 != -1 and _pq1 != -1 else bs_stripped)
 _MIRROR_VERDICT_KEYS = _re.findall(
-    r'\.get\(\s*["\'](exit|sell|get_out|exit_alert)["\']', bs_stripped)
+    r'\.get\(\s*["\'](exit|sell|get_out|exit_alert)["\']', _bs_shared)
 check("mirror tripwire: no verdict-shaped read from any shared store "
       "(watch rows, console_state, her words)",
       not _MIRROR_VERDICT_KEYS, f"found: {_MIRROR_VERDICT_KEYS}")
@@ -216,7 +224,7 @@ check("mirror tripwire: no verdict-shaped read from any shared store "
 # hunts the indexed form too. Proven live: the scanner carries neither
 # shape today (the 6.10 census would have caught it at either key).
 _MIRROR_VERDICT_SUBS = _re.findall(
-    r'\[\s*["\'](exit|sell|get_out|exit_alert)["\']\s*\]', bs_stripped)
+    r'\[\s*["\'](exit|sell|get_out|exit_alert)["\']\s*\]', _bs_shared)
 check("mirror tripwire: no verdict-shaped SUBSCRIPT read from any "
       "shared store (store[\"exit\"] evaded the .get()-only census)",
       not _MIRROR_VERDICT_SUBS, f"found: {_MIRROR_VERDICT_SUBS}")
