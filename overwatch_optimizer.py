@@ -1736,6 +1736,7 @@ def _ow_gate_evidence():
         "old_arming_gate": "inactive; archived in old_config_backup; no measured gain",
         "old_arming_gate_evidence": "Not in simulator or config path. Every rule gate is scored in the gate audit and must show blocked entries and pass results.",
         "rule_gate": "scored each daily gate audit",
+        "gate_learning": "weekly telemetry+ledger plates propose one gate change; accepted only if money rises on both tape halves",
         "promotion_gate": "fit passes, unseen passes, beats shuffled control, 100+ trades",
     }
 
@@ -1934,6 +1935,34 @@ def _ow_promote():
     return rec
 
 
+def _ow_gate_learning(force=False):
+    """Weekly learning loop from the two console plates (feedback, not a
+    buy filter).  Reads telemetry + ledger read only, proposes ONE gate
+    change, tests it on both halves of the ledger tape, accepts only if
+    money rises on both halves, and logs the decision."""
+    try:
+        import overwatch_gate_learning as gl
+        res = gl.run_weekly(force=bool(force))
+        latest = res.get("latest_proposal") or {}
+        last = res.get("last_decision") or latest
+        summary = {
+            "week": res.get("week") or res.get("last_run_week"),
+            "skipped": bool(res.get("skipped")),
+            "gate": last.get("gate"),
+            "action": last.get("action"),
+            "change": last.get("change"),
+            "decision": last.get("decision"),
+            "line": last.get("line"),
+            "applied": bool(last.get("applied")),
+        }
+        _ow_log("gate_learning", **summary)
+        _ow_patch_state(gate_learning=summary)
+        return {"rc": 0, **summary}
+    except Exception as exc:
+        _ow_log("gate_learning_error", error=str(exc))
+        return {"rc": -1, "error": str(exc)}
+
+
 def _ow_job(job):
     if job == "daily":
         r = _ow_call_racer_learn("daily")
@@ -1947,6 +1976,7 @@ def _ow_job(job):
     if job == "weekly":
         r = _ow_call_racer_learn("weekly")
         _ow_run_script("racer_learn.py", ["--lessons"], "lessons", timeout=1800)
+        _ow_gate_learning()
         return r
     if job == "lessons":
         return _ow_run_script("racer_learn.py", ["--lessons"], "lessons", timeout=1800)
@@ -1969,6 +1999,8 @@ def _ow_job(job):
         return r
     if job == "gate-audit":
         return _ow_gate_audit()
+    if job == "gate-learning":
+        return _ow_gate_learning(force=True)
     if job == "param-tune":
         return _ow_tune_params()
     if job == "contest-tune":
@@ -2299,7 +2331,8 @@ def _ow_main(argv=None):
     ap.add_argument("--interval", type=int, default=60)
     ap.add_argument("--request", choices=["daily", "weekly", "lessons", "coin-timing",
                                           "self-improve", "funded", "promotion",
-                                          "gate-audit", "param-tune"])
+                                          "gate-audit", "gate-learning",
+                                          "param-tune"])
     ap.add_argument("--status", action="store_true")
     args = ap.parse_args(argv)
     if args.request:

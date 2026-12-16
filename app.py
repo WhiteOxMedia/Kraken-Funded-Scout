@@ -3483,6 +3483,65 @@ def _render_gate_quality() -> None:
     with st.expander(
             "🎯 Gate quality — the week's per-gate would-be payer share and miss rate",
             expanded=False, key="gate_quality_dropdown"):
+        # THE OVERWATCH LEARNING LOOP (feedback, not a buy filter): show the
+        # latest proposal and the last decisions inside this dropdown so the
+        # loop is visible.  Fail-soft: a missing/broken state file degrades
+        # to the collecting line, the plate still stands.
+        try:
+            import overwatch_gate_learning as _gl
+            _gloop = _gl.read_console_state(limit=5)
+        except Exception as _glexc:
+            logger.debug("gate-learning display skipped: %s", _glexc)
+            _gloop = {}
+        try:
+            _gp = ((_gloop.get("latest_proposal") or {})
+                   if isinstance(_gloop, dict) else {})
+            _gd = ((_gloop.get("decisions") or [])
+                   if isinstance(_gloop, dict) else [])
+            if _gp:
+                _gs = _gp.get("sample") or {}
+                _gt = _gp.get("test") or {}
+                _gh = _gt.get("halves") or {}
+                _gh1 = (_gh.get("first") or {}).get("delta_usd")
+                _gh2 = (_gh.get("second") or {}).get("delta_usd")
+                _gverdict = str(_gp.get("decision") or "").upper()
+                _gtone = ("#3ddc84" if _gverdict == "ACCEPTED"
+                          else "#e8b34b")
+                _ghalves = (
+                    f"first {_gh1:+.2f} · second {_gh2:+.2f}"
+                    if isinstance(_gh1, (int, float))
+                    and isinstance(_gh2, (int, float)) else "halves —")
+                _gprop = (
+                    f"<span style='color:{_gtone}'>"
+                    f"{_esc(str(_gp.get('gate') or '—'))}</span>"
+                    f" — {_esc(str(_gp.get('change') or '—'))} · "
+                    f"sample {int(_gs.get('windows') or 0)} windows / "
+                    f"{int(_gs.get('burials') or 0)} burials · "
+                    f"share {float(_gp.get('gate_share') or 0):.1%} vs base "
+                    f"{float(_gp.get('base_share') or 0):.1%} · "
+                    f"gap {float(_gp.get('gap') or 0):+.1%} · "
+                    f"<b style='color:{_gtone}'>{_esc(_gverdict or '—')}</b> · "
+                    f"{_ghalves}")
+            else:
+                _gprop = ("collecting — no gate proposal yet (the weekly "
+                          "loop writes one when a gate clears the sample "
+                          "and gap bar).")
+            _glines = [
+                _esc(str(d.get("line") or _gl.format_decision_line(d)))
+                for d in _gd[:5]]
+            st.markdown(
+                "<div style='font-family:Share Tech Mono,monospace;"
+                "font-size:12px;color:#bfae8f;line-height:1.55;"
+                "padding-top:6px;'>"
+                "<b>OVERWATCH GATE LEARNING — LATEST PROPOSAL</b><br>"
+                + _gprop
+                + "<br><b style='padding-top:4px;display:inline-block;'>"
+                "LAST DECISIONS</b><br>"
+                + ("<br>".join(_glines) if _glines
+                   else "no decisions logged yet")
+                + "</div>", unsafe_allow_html=True)
+        except Exception as _glexc:
+            logger.debug("gate-learning display skipped: %s", _glexc)
         if rows is None:
             st.caption("gate quality — unreadable: the telemetry journal "
                        "could not be read; the plate degrades, the page "
@@ -3517,11 +3576,15 @@ def _render_gate_quality() -> None:
         tot_p = sum(r["payers"] for r in rows)
         _share = tot_p / tot_b if tot_b else 0.0
         st.caption(
-            f"{_fresh.badge('display')} DISPLAY ONLY — no process reads this plate "
-            f"back. The week: {tot_p} would-be payers across {tot_b} burials — "
-            f"{_share:.0%} would-be payer share ({1 - _share:.0%} miss rate). "
-            f"The auto-adjust refuses only when r < 0.25; at r = 0.25 it may "
-            f"adjust. One week, hindsight-priced, not a promise.")
+            f"{_fresh.badge('display')} Overwatch reads this plate read-only "
+            f"each week as feedback — not a buy filter (tested as a buy "
+            f"filter and failed); learning inputs for Overwatch. The loop "
+            f"proposes one gate change at a time and accepts it only if money "
+            f"goes up on both halves of the ledger tape. The week: {tot_p} "
+            f"would-be payers across {tot_b} burials — {_share:.0%} would-be "
+            f"payer share ({1 - _share:.0%} miss rate). The auto-adjust "
+            f"refuses only when r < 0.25; at r = 0.25 it may adjust. One "
+            f"week, hindsight-priced, not a promise.")
 
 
 def _window_pay_recent(days: int = 7) -> list[dict]:
@@ -3639,8 +3702,11 @@ def _render_window_pay() -> None:
             unsafe_allow_html=True)
         _shown = min(len(rows), 12)
         st.caption(
-            f"{_fresh.badge('display')} DISPLAY ONLY — no process reads this plate "
-            f"back. r = would-be payers / burials per rotation window — the "
+            f"{_fresh.badge('display')} Overwatch reads this plate read-only "
+            f"with the gate quality plate — the window ratio is feedback for "
+            f"the weekly gate-learning loop, not a buy filter (tested as a "
+            f"buy filter and failed; learning inputs for Overwatch). "
+            f"r = would-be payers / burials per rotation window — the "
             f"auto-adjust refuses only when r < 0.25; at r = 0.25 it may adjust. "
             f"{len(rows)} windows in the trailing week, newest first; showing "
             f"newest {_shown} of {len(rows)}.")
