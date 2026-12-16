@@ -1,0 +1,1484 @@
+{
+  "format": "scout_unseen_lowtrade_candidates_v1",
+  "at": "2026-12-16T16:56:04.216208+00:00",
+  "window": "strict unseen back tape 2026-01-01..2026-08-12, 224 starts, all 4 tiers",
+  "timing": "raw (timing=None, no coin overrides)",
+  "cost": "real spread_table.json cost_mult=1.0",
+  "count": 61,
+  "candidates": [
+    {
+      "id": 0,
+      "group": "baseline",
+      "label": "ID71 live baseline raw timing",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 1,
+      "group": "mv",
+      "label": "mins 24 mv 0.03",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.03
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 2,
+      "group": "mv",
+      "label": "mins 24 mv 0.035",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.035
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 3,
+      "group": "mv",
+      "label": "mins 24 mv 0.04",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.04
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 4,
+      "group": "mv",
+      "label": "mins 24 mv 0.05",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.05
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 5,
+      "group": "mv",
+      "label": "mins 24 mv 0.06",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.06
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 6,
+      "group": "mv",
+      "label": "mins 24 mv 0.08",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.08
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 7,
+      "group": "mv",
+      "label": "mins 24 mv 0.1",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.1
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 8,
+      "group": "mins",
+      "label": "mins 30 mv 0.025",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 30,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 9,
+      "group": "mins",
+      "label": "mins 45 mv 0.025",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 45,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 10,
+      "group": "mins",
+      "label": "mins 60 mv 0.025",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 60,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 11,
+      "group": "mins",
+      "label": "mins 90 mv 0.025",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 90,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 12,
+      "group": "mins",
+      "label": "mins 120 mv 0.025",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 120,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 13,
+      "group": "mins_mv",
+      "label": "mins 30 mv 0.03",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 30,
+          "mv": 0.03
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 14,
+      "group": "mins_mv",
+      "label": "mins 30 mv 0.04",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 30,
+          "mv": 0.04
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 15,
+      "group": "mins_mv",
+      "label": "mins 60 mv 0.03",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 60,
+          "mv": 0.03
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 16,
+      "group": "mins_mv",
+      "label": "mins 60 mv 0.04",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 60,
+          "mv": 0.04
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 17,
+      "group": "mins_mv",
+      "label": "mins 60 mv 0.05",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 60,
+          "mv": 0.05
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 18,
+      "group": "mins_mv",
+      "label": "mins 120 mv 0.04",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 120,
+          "mv": 0.04
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 19,
+      "group": "mins_mv",
+      "label": "mins 120 mv 0.05",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 120,
+          "mv": 0.05
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 20,
+      "group": "mins_mv",
+      "label": "mins 120 mv 0.06",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 120,
+          "mv": 0.06
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 21,
+      "group": "gate",
+      "label": "gate depth",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "depth",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 22,
+      "group": "gate",
+      "label": "gate btc_trend",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "btc_trend",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 23,
+      "group": "gate",
+      "label": "gate anti_chase",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "anti_chase",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 24,
+      "group": "gate",
+      "label": "gate vol_confirm",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "vol_confirm",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 25,
+      "group": "gate",
+      "label": "gate spread_filter",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "spread_filter",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 26,
+      "group": "gate",
+      "label": "gate session_open",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "session_open",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 27,
+      "group": "gate",
+      "label": "gate loudest_hours",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "loudest_hours",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 28,
+      "group": "gate",
+      "label": "gate history_spread_veto",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "history_spread_veto",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 29,
+      "group": "gate",
+      "label": "gate history_move_veto",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "history_move_veto",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 30,
+      "group": "gate",
+      "label": "gate history_combo_veto",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "history_combo_veto",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 31,
+      "group": "pause",
+      "label": "pause after 2 losses for 4h",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "streak_pause_count": 2,
+        "streak_pause_hours": 4
+      }
+    },
+    {
+      "id": 32,
+      "group": "pause",
+      "label": "pause after 2 losses for 8h",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "streak_pause_count": 2,
+        "streak_pause_hours": 8
+      }
+    },
+    {
+      "id": 33,
+      "group": "pause",
+      "label": "pause after 2 losses for 24h",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "streak_pause_count": 2,
+        "streak_pause_hours": 24
+      }
+    },
+    {
+      "id": 34,
+      "group": "pause",
+      "label": "pause after 3 losses for 8h",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "streak_pause_count": 3,
+        "streak_pause_hours": 8
+      }
+    },
+    {
+      "id": 35,
+      "group": "pause",
+      "label": "pause after 3 losses for 24h",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "streak_pause_count": 3,
+        "streak_pause_hours": 24
+      }
+    },
+    {
+      "id": 36,
+      "group": "goal",
+      "label": "goal 0.01",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.01,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 37,
+      "group": "goal",
+      "label": "goal 0.012",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.012,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 38,
+      "group": "goal",
+      "label": "goal 0.015",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.015,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 39,
+      "group": "goal",
+      "label": "goal 0.02",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.02,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 40,
+      "group": "goal",
+      "label": "goal 0.025",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.025,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 41,
+      "group": "goal",
+      "label": "goal 0.03",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.03,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 42,
+      "group": "goal_entry",
+      "label": "goal 0.012 mv 0.030",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.03
+        },
+        "push_usd": 0.1,
+        "goal": 0.012,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 43,
+      "group": "goal_entry",
+      "label": "goal 0.015 mv 0.030",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.03
+        },
+        "push_usd": 0.1,
+        "goal": 0.015,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 44,
+      "group": "goal_entry",
+      "label": "goal 0.012 mins 60 mv 0.030",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 60,
+          "mv": 0.03
+        },
+        "push_usd": 0.1,
+        "goal": 0.012,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 45,
+      "group": "goal_entry",
+      "label": "goal 0.015 mv 0.035",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.035
+        },
+        "push_usd": 0.1,
+        "goal": 0.015,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 46,
+      "group": "hold",
+      "label": "hold 240",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 240,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 47,
+      "group": "hold",
+      "label": "hold 360",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 360,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 48,
+      "group": "hold",
+      "label": "hold 480",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 480,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 49,
+      "group": "hold",
+      "label": "hold 1440",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 1440,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 50,
+      "group": "stop",
+      "label": "stop 0.03",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.03,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 51,
+      "group": "stop",
+      "label": "stop 0.04",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.04,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 52,
+      "group": "stop",
+      "label": "stop 0.06",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.06,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 53,
+      "group": "stop",
+      "label": "stop 0.075",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.075,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 54,
+      "group": "plan",
+      "label": "partial none ladder none",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "none",
+        "ladder": "none",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 55,
+      "group": "plan",
+      "label": "partial half1 ladder none",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "none",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 56,
+      "group": "plan",
+      "label": "partial none ladder 3step",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "none",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 57,
+      "group": "plan",
+      "label": "partial half2 ladder 3step",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": null,
+        "hold": 720,
+        "partial": "half2",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 58,
+      "group": "trail",
+      "label": "trail 0.01",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": 0.01,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 59,
+      "group": "trail",
+      "label": "trail 0.02",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": 0.02,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    },
+    {
+      "id": 60,
+      "group": "trail",
+      "label": "trail 0.03",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.008,
+        "stop": 0.05,
+        "trail": 0.03,
+        "hold": 720,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true
+      }
+    }
+  ]
+}

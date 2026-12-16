@@ -1,0 +1,100 @@
+BASELINE events 4386
+ALL                                    n= 4386 | H1 n=2183 net=-1.618% gross=+0.024% win=24.0% | H2 n=2203 net=-1.600% gross=+0.041% win=24.0%
+
+-- threshold --
+move >= 2.0%                           n= 8274 | H1 n=4055 net=-1.582% gross=+0.060% win=23.5% | H2 n=4219 net=-1.645% gross=-0.005% win=21.2%
+move >= 2.5%                           n= 4386 | H1 n=2183 net=-1.618% gross=+0.024% win=24.0% | H2 n=2203 net=-1.600% gross=+0.041% win=24.0%
+move >= 3.0%                           n= 2367 | H1 n=1213 net=-1.652% gross=-0.012% win=23.8% | H2 n=1154 net=-1.705% gross=-0.065% win=24.7%
+move >= 3.5%                           n= 1378 | H1 n= 701 net=-1.777% gross=-0.139% win=20.3% | H2 n= 677 net=-1.786% gross=-0.147% win=26.3%
+move >= 4.0%                           n=  845 | H1 n= 415 net=-1.625% gross=+0.014% win=24.6% | H2 n= 430 net=-1.794% gross=-0.154% win=27.0%
+move >= 5.0%                           n=  375 | H1 n= 189 net=-1.619% gross=+0.020% win=27.5% | H2 n= 186 net=-1.625% gross=+0.018% win=33.9%
+move >= 6.0%                           n=  189 | H1 n= 110 net=-1.733% gross=-0.092% win=28.2% | H2 n=  79 net=-1.659% gross=-0.019% win=34.2%
+move >= 8.0%                           n=   64 | H1 n=  40 net=-1.658% gross=-0.012% win=32.5% | H2 n=  24 net=-2.958% gross=-1.329% win= 8.3%
+
+-- gate mode / OK / entry --
+gate=completed                         n= 4386 | H1 n=2183 net=-1.618% gross=+0.024% win=24.0% | H2 n=2203 net=-1.600% gross=+0.041% win=24.0%
+gate=in_progress                       n= 4767 | H1 n=2328 net=-1.657% gross=-0.016% win=23.2% | H2 n=2439 net=-1.515% gross=+0.127% win=25.7%
+require OK at t and t-24               n= 3961 | H1 n=1946 net=-1.601% gross=+0.040% win=24.8% | H2 n=2015 net=-1.626% gross=+0.014% win=23.9%
+entry next open                        n= 4386 | H1 n=2183 net=-1.611% gross=+0.030% win=22.8% | H2 n=2203 net=-1.590% gross=+0.051% win=24.9%
+gate OFF                               n=10187 | H1 n=5697 net=-1.739% gross=-0.103% win=21.0% | H2 n=4490 net=-1.616% gross=+0.024% win=23.4%
+
+-- coins --
+ADAUSD                                 n=  161 | H1 n=  59 net=-2.360% gross=-0.726% win=10.2% | H2 n= 102 net=-1.405% gross=+0.237% win=26.5%
+AVAXUSD                                n=  105 | H1 n=  36 net=-0.802% gross=+0.849% win= 2.8% | H2 n=  69 net=-0.806% gross=+0.845% win=42.0%
+ETHUSD                                 n=   84 | H1 n=  76 net=-1.189% gross=+0.420% win=39.5% | H2 n=   8 net=-0.516% gross=+1.098% win=12.5%
+HYPEUSD                                n=  444 | H1 n= 360 net=-1.816% gross=-0.193% win=18.9% | H2 n=  84 net=-1.533% gross=+0.093% win=13.1%
+NEARUSD                                n=  630 | H1 n= 150 net=-1.670% gross=-0.030% win=26.0% | H2 n= 480 net=-1.783% gross=-0.144% win=15.2%
+SOLUSD                                 n=   33 | H1 n=  31 net=-2.349% gross=-0.738% win= 3.2% | H2 n=   2 net=-1.996% gross=-0.382% win= 0.0%
+SUIUSD                                 n=  316 | H1 n= 133 net=-1.569% gross=+0.053% win=29.3% | H2 n= 183 net=-1.106% gross=+0.520% win=35.0%
+TAOUSD                                 n=  591 | H1 n= 437 net=-1.645% gross=+0.027% win=18.5% | H2 n= 154 net=-1.414% gross=+0.260% win=22.1%
+UNIUSD                                 n=  287 | H1 n= 136 net=-2.088% gross=-0.443% win=13.2% | H2 n= 151 net=-1.662% gross=-0.013% win=19.9%
+XRPUSD                                 n=   56 | H1 n=  54 net=-2.057% gross=-0.451% win=16.7% | H2 n=   2 net=-1.487% gross=+0.124% win= 0.0%
+ZECUSD                                 n= 1679 | H1 n= 711 net=-1.369% gross=+0.274% win=32.8% | H2 n= 968 net=-1.714% gross=-0.075% win=26.9%
+exclude SOL                            n= 4353 | H1 n=2152 net=-1.607% gross=+0.035% win=24.3% | H2 n=2201 net=-1.600% gross=+0.041% win=24.0%
+exclude ZEC                            n= 2707 | H1 n=1472 net=-1.738% gross=-0.097% win=19.8% | H2 n=1235 net=-1.511% gross=+0.132% win=21.8%
+exclude NEAR                           n= 3756 | H1 n=2033 net=-1.614% gross=+0.028% win=23.9% | H2 n=1723 net=-1.549% gross=+0.092% win=26.5%
+exclude ZEC+NEAR+UNI+SOL               n= 1757 | H1 n=1155 net=-1.689% gross=-0.048% win=20.3% | H2 n= 602 net=-1.254% gross=+0.390% win=27.6%
+only AVAX+ETH+SUI                      n=  505 | H1 n= 245 net=-1.339% gross=+0.284% win=28.6% | H2 n= 260 net=-1.008% gross=+0.624% win=36.2%
+only AVAX+ETH+SUI+TAO+ZEC              n= 2775 | H1 n=1393 net=-1.450% gross=+0.198% win=27.6% | H2 n=1382 net=-1.548% gross=+0.094% win=28.1%
+
+-- spread --
+spread <= median (0.040%)              n= 2612 | H1 n=1365 net=-1.546% gross=+0.086% win=27.8% | H2 n=1247 net=-1.605% gross=+0.031% win=26.9%
+spread <= 0.03%                        n=  933 | H1 n= 654 net=-1.738% gross=-0.119% win=22.5% | H2 n= 279 net=-1.227% gross=+0.398% win=27.2%
+spread > 0.03%                         n= 3453 | H1 n=1529 net=-1.566% gross=+0.085% win=24.7% | H2 n=1924 net=-1.654% gross=-0.011% win=23.5%
+
+-- candidate count / rank --
+n_cand == 1                            n= 3573 | H1 n=1677 net=-1.601% gross=+0.042% win=24.5% | H2 n=1896 net=-1.578% gross=+0.063% win=24.2%
+n_cand == 2                            n=  344 | H1 n= 161 net=-1.748% gross=-0.110% win=21.7% | H2 n= 183 net=-1.634% gross=+0.006% win=27.9%
+n_cand == 3                            n=  137 | H1 n=  83 net=-1.742% gross=-0.106% win=16.9% | H2 n=  54 net=-1.722% gross=-0.084% win=16.7%
+n_cand == 4                            n=   75 | H1 n=  49 net=-1.504% gross=+0.131% win=32.7% | H2 n=  26 net=-2.372% gross=-0.742% win=11.5%
+n_cand >= 2                            n=  813 | H1 n= 506 net=-1.673% gross=-0.038% win=22.5% | H2 n= 307 net=-1.736% gross=-0.097% win=22.8%
+n_cand >= 3                            n=  469 | H1 n= 345 net=-1.638% gross=-0.005% win=22.9% | H2 n= 124 net=-1.886% gross=-0.248% win=15.3%
+
+-- recent 5m speed --
+r5 -100..0%                            n=  833 | H1 n= 419 net=-1.689% gross=-0.052% win=22.7% | H2 n= 414 net=-1.655% gross=-0.014% win=23.7%
+r5 0..0.5%                             n= 1045 | H1 n= 498 net=-1.541% gross=+0.103% win=23.1% | H2 n= 547 net=-1.547% gross=+0.094% win=23.4%
+r5 0.5..1.0%                           n= 1087 | H1 n= 528 net=-1.618% gross=+0.025% win=24.4% | H2 n= 559 net=-1.588% gross=+0.053% win=23.4%
+r5 1.0..2.0%                           n= 1038 | H1 n= 526 net=-1.622% gross=+0.019% win=26.0% | H2 n= 512 net=-1.653% gross=-0.012% win=23.2%
+r5 2.0..100%                           n=  383 | H1 n= 212 net=-1.644% gross=-0.004% win=23.1% | H2 n= 171 net=-1.522% gross=+0.121% win=31.0%
+
+-- volume ratio --
+volratio 0..1                          n= 2807 | H1 n=1393 net=-1.626% gross=+0.015% win=23.5% | H2 n=1414 net=-1.572% gross=+0.069% win=24.5%
+volratio 1..2                          n=  665 | H1 n= 307 net=-1.718% gross=-0.077% win=23.8% | H2 n= 358 net=-1.454% gross=+0.188% win=27.1%
+volratio 2..4                          n=  451 | H1 n= 228 net=-1.479% gross=+0.165% win=26.3% | H2 n= 223 net=-1.835% gross=-0.196% win=21.5%
+volratio 4..8                          n=  242 | H1 n= 128 net=-1.588% gross=+0.053% win=25.0% | H2 n= 114 net=-1.632% gross=+0.009% win=21.9%
+volratio 8..1000000000.0               n=  221 | H1 n= 127 net=-1.561% gross=+0.081% win=25.2% | H2 n=  94 net=-1.984% gross=-0.345% win=13.8%
+
+-- hour groups --
+hour 00                                n=  192 | H1 n= 102 net=-2.392% gross=-0.765% win= 4.9% | H2 n=  90 net=-2.242% gross=-0.615% win=13.3%
+hour 01                                n=  243 | H1 n= 156 net=-0.980% gross=+0.671% win=37.2% | H2 n=  87 net=-1.411% gross=+0.230% win=20.7%
+hour 02                                n=  117 | H1 n=  69 net=-2.020% gross=-0.390% win=14.5% | H2 n=  48 net=-1.871% gross=-0.221% win=18.8%
+hour 03                                n=   92 | H1 n=  60 net=-1.889% gross=-0.234% win=11.7% | H2 n=  32 net=-2.348% gross=-0.715% win=12.5%
+hour 04                                n=   79 | H1 n=  46 net=-2.255% gross=-0.606% win= 4.3% | H2 n=  33 net=-1.429% gross=+0.215% win=33.3%
+hour 05                                n=  186 | H1 n=  85 net=-2.241% gross=-0.589% win=15.3% | H2 n= 101 net=-0.978% gross=+0.671% win=35.6%
+hour 06                                n=   97 | H1 n=  27 net=-1.882% gross=-0.245% win= 7.4% | H2 n=  70 net=-2.364% gross=-0.728% win= 2.9%
+hour 07                                n=  135 | H1 n=  32 net=-1.581% gross=+0.052% win=21.9% | H2 n= 103 net=-1.250% gross=+0.404% win=39.8%
+hour 08                                n=   82 | H1 n=  40 net=-2.538% gross=-0.917% win=12.5% | H2 n=  42 net=-1.424% gross=+0.218% win=23.8%
+hour 09                                n=  101 | H1 n=  40 net=-1.899% gross=-0.261% win=15.0% | H2 n=  61 net=-0.907% gross=+0.748% win=29.5%
+hour 10                                n=  119 | H1 n=  33 net=-2.659% gross=-1.011% win= 0.0% | H2 n=  86 net=-1.223% gross=+0.422% win=20.9%
+hour 11                                n=  156 | H1 n=  63 net=-2.529% gross=-0.897% win=12.7% | H2 n=  93 net=-1.323% gross=+0.322% win=34.4%
+hour 12                                n=   73 | H1 n=  29 net=-2.492% gross=-0.852% win=13.8% | H2 n=  44 net=-1.846% gross=-0.214% win=18.2%
+hour 13                                n=  144 | H1 n=  71 net=-2.077% gross=-0.432% win=14.1% | H2 n=  73 net=-1.957% gross=-0.322% win=11.0%
+hour 14                                n=  307 | H1 n= 195 net=-1.722% gross=-0.079% win=25.6% | H2 n= 112 net=-1.154% gross=+0.496% win=27.7%
+hour 15                                n=  367 | H1 n= 164 net=-1.052% gross=+0.592% win=31.1% | H2 n= 203 net=-1.308% gross=+0.336% win=34.0%
+hour 16                                n=  310 | H1 n= 172 net=-1.960% gross=-0.325% win=19.8% | H2 n= 138 net=-2.008% gross=-0.374% win=19.6%
+hour 17                                n=  237 | H1 n=  78 net=-1.028% gross=+0.617% win=41.0% | H2 n= 159 net=-1.940% gross=-0.309% win=17.6%
+hour 18                                n=  264 | H1 n= 162 net=-1.025% gross=+0.619% win=39.5% | H2 n= 102 net=-1.546% gross=+0.094% win=20.6%
+hour 19                                n=  203 | H1 n= 140 net=-1.240% gross=+0.402% win=21.4% | H2 n=  63 net=-1.404% gross=+0.237% win=20.6%
+hour 20                                n=  260 | H1 n= 126 net=-1.263% gross=+0.373% win=37.3% | H2 n= 134 net=-1.177% gross=+0.468% win=41.0%
+hour 21                                n=  314 | H1 n= 132 net=-1.056% gross=+0.596% win=33.3% | H2 n= 182 net=-1.800% gross=-0.160% win=16.5%
+hour 22                                n=  233 | H1 n= 130 net=-1.686% gross=-0.051% win=22.3% | H2 n= 103 net=-2.335% gross=-0.700% win=16.5%
+hour 23                                n=   75 | H1 n=  31 net=-1.895% gross=-0.264% win=22.6% | H2 n=  44 net=-1.726% gross=-0.087% win=25.0%
+hours 01,07,15,18,20                   n= 1269 | H1 n= 640 net=-1.096% gross=+0.548% win=35.5% | H2 n= 629 net=-1.323% gross=+0.321% win=32.4%
+hours 00,03,06,12,13,16,22             n= 1141 | H1 n= 591 net=-2.004% gross=-0.366% win=15.4% | H2 n= 550 net=-2.153% gross=-0.520% win=14.2%
+
+-- move size --
+move 2.5..3%                           n= 2019 | H1 n= 970 net=-1.575% gross=+0.069% win=24.3% | H2 n=1049 net=-1.485% gross=+0.157% win=23.3%
+move 3..4%                             n= 1522 | H1 n= 798 net=-1.665% gross=-0.026% win=23.4% | H2 n= 724 net=-1.652% gross=-0.012% win=23.3%
+move 4..5%                             n=  470 | H1 n= 226 net=-1.630% gross=+0.009% win=22.1% | H2 n= 244 net=-1.923% gross=-0.285% win=21.7%
+move 5..7%                             n=  274 | H1 n= 122 net=-1.426% gross=+0.211% win=27.9% | H2 n= 152 net=-1.457% gross=+0.187% win=36.2%
+move 7..100%                           n=  101 | H1 n=  67 net=-1.972% gross=-0.329% win=26.9% | H2 n=  34 net=-2.372% gross=-0.738% win=23.5%

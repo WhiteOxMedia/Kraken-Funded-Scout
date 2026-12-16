@@ -7548,6 +7548,1374 @@
         "--out",
         "sweep_out/job_20261215T170707_group_speed__shard_280__race_exit_sweep.json"
       ]
+    },
+    {
+      "shard": 281,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_281.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_281__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_281.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_281__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 282,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_282.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_282__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_282.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_282__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 283,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_283.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_283__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_283.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_283__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 284,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_284.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_284__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_284.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_284__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 285,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_285.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_285__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_285.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_285__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 286,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_286.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_286__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_286.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_286__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 287,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_287.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_287__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_287.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_287__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 288,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_288.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_288__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_288.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_288__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 289,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_289.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_289__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_289.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_289__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 290,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_290.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_290__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_290.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_290__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 291,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_291.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_291__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_291.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_291__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 292,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_292.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_292__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_292.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_292__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 293,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_293.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_293__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_293.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_293__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 294,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_294.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_294__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_294.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_294__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 295,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_295.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_295__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_295.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_295__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 296,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_296.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_296__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_296.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_296__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 297,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_297.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_297__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_297.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_297__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 298,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_298.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_298__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_298.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_298__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 299,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_299.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_299__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_299.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_299__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 300,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_300.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_300__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_300.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_300__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 301,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_301.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_301__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_301.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_301__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 302,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_302.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_302__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_302.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_302__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 303,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_303.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_303__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_303.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_303__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 304,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_304.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_304__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_304.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_304__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 305,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_305.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_305__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_305.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_305__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 306,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_306.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_306__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_306.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_306__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 307,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_307.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_307__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_307.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_307__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 308,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_308.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_308__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_308.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_308__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 309,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_309.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_309__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_309.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_309__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 310,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_310.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_310__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_310.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_310__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 311,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_311.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_311__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_311.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_311__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 312,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_312.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_312__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_312.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_312__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 313,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_313.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_313__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_313.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_313__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 314,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_314.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_314__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_314.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_314__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 315,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_315.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_315__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_315.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_315__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 316,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_316.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_316__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_316.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_316__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 317,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_317.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_317__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_317.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_317__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 318,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_318.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_318__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_318.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_318__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 319,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_319.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_319__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_319.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_319__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 320,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_320.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_320__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_320.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_320__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 321,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_321.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_321__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_321.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_321__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 322,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_322.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_322__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_322.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_322__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 323,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_323.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_323__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_323.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_323__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 324,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_324.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_324__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_324.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_324__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 325,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_325.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_325__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_325.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_325__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 326,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_326.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_326__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_326.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_326__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 327,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_327.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_327__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_327.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_327__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 328,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_328.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_328__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_328.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_328__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 329,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_329.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_329__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_329.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_329__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 330,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_330.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_330__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_330.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_330__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 331,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_331.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_331__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_331.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_331__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 332,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_332.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_332__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_332.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_332__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 333,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_333.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_333__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_333.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_333__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 334,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_334.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_334__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_334.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_334__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 335,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_335.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_335__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_335.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_335__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 336,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_336.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_336__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_336.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_336__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 337,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_337.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_337__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_337.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_337__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 338,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_338.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_338__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_338.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_338__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 339,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_339.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_339__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_339.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_339__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 340,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_340.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_340__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_340.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_340__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 341,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_341.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_341__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_341.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_341__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 342,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_342.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_342__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_342.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_342__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 343,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_343.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_343__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_343.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_343__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 344,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_344.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_344__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_344.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_344__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 345,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_345.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_345__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_345.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_345__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 346,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_346.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_346__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_346.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_346__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 347,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_347.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_347__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_347.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_347__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 348,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_348.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_348__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_348.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_348__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 349,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_349.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_349__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_349.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_349__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 350,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_350.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_350__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_350.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_350__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 351,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_351.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_351__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_351.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_351__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 352,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_352.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_352__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_352.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_352__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 353,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_353.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_353__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_353.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_353__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 354,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_354.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_354__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_354.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_354__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 355,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_355.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_355__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_355.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_355__calibration_scan.json"
+      ]
+    },
+    {
+      "shard": 356,
+      "runner": "calibration_scan",
+      "tier": "all",
+      "group": "calibration",
+      "window": "back_unseen",
+      "candidates": 2,
+      "spec": "sweep_specs/job_20261215T170707_group_speed__shard_356.json",
+      "out": "sweep_out/job_20261215T170707_group_speed__shard_356__calibration_scan.json",
+      "cmd": [
+        "python",
+        "calibration_scan.py",
+        "--spec",
+        "sweep_specs/job_20261215T170707_group_speed__shard_356.json",
+        "--out",
+        "sweep_out/job_20261215T170707_group_speed__shard_356__calibration_scan.json"
+      ]
     }
   ],
   "hot_coin_test": {
@@ -7593,6 +8961,16 @@
     "ladders": "2-step and 3-step, six part plans, trail 0.50%",
     "stops": "0.28%, 0.40%, 0.55%, 0.75%, 1.00% (single); 0.40%, 0.75% (ladder)",
     "time_stops": "60, 180 min (single); 180 min (ladder)",
+    "read_days_92_122": false
+  },
+  "calibration_scan_test": {
+    "added_at": "2026-12-16T15:42:39.313288+00:00",
+    "candidates": 152,
+    "shards": 76,
+    "window": "strict unseen back tape 2026-01-01..2026-08-12, 224 start days",
+    "all_tiers": true,
+    "cost": "real spread_table.json cost, cost_mult=1.0",
+    "bar": "closed-trade win rate > 0.75 and at least one winning path per tier",
     "read_days_92_122": false
   }
 }

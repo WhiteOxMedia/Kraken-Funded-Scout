@@ -48,20 +48,17 @@
       "mv": 0.025
     },
     "push_usd": 0.1,
-    "goal": 0.005,
-    "stop": 0.0075,
+    "goal": 0.008,
+    "stop": 0.05,
     "trail": null,
-    "hold": 180,
+    "hold": 720,
     "partial": "half1",
     "ladder": "3step",
-    "risk_mode": "last_shot",
-    "risk_value": 0.5,
-    "gate": "btc_trend",
+    "risk_mode": "percent",
+    "risk_value": 0.05,
+    "gate": "none",
     "floor_lock": "none",
-    "no_rotate": true,
-    "coin_rule": "learned_leader",
-    "streak_pause_count": 3,
-    "streak_pause_hours": 8
+    "no_rotate": true
   },
   "proven_ranges": {
     "note": "Updated by the weekly sweep. The daily job may move a value only inside these bounds.",
@@ -121,26 +118,57 @@
   "sweep_results": "race_grid_results.jsonl",
   "sweep_shard_plan": "race_grid_shards.json",
   "last_change": {
-    "at": "2026-12-15T14:33:43.354016+00:00",
-    "by": "churn_brake_scored",
-    "reason": "kept pause_3L_8h: learned floor hits 60->40 and path WR 51.61%->61.54% with same 64 wins; tune unchanged 0 wins/12 paths/12 floors; days 92-122 not read",
+    "at": "2026-12-16T16:52:11.522335+00:00",
+    "by": "owner_approved_live_switch",
+    "reason": "owner approved candidate ID 71 live with raw live entry timing: thrust 24m +2.5%, fixed +0.8% goal, stop 5%, hold 720 min, half1 + 3step, risk percent 5%, no gate, no_rotate, all 13 coins. Do not change active_setting again without asking him.",
     "changes": [
       {
-        "field": "streak_pause_count",
-        "from": null,
-        "to": 3
-      },
-      {
-        "field": "streak_pause_hours",
-        "from": null,
-        "to": 8
+        "field": "active_setting",
+        "from": {
+          "family": "thrust",
+          "params": {
+            "mins": 24,
+            "mv": 0.025
+          },
+          "push_usd": 0.1,
+          "goal": null,
+          "stop": 0.05,
+          "trail": null,
+          "hold": 720,
+          "partial": "half1",
+          "ladder": "3step",
+          "risk_mode": "percent",
+          "risk_value": 0.05,
+          "gate": "none",
+          "floor_lock": "none",
+          "no_rotate": true
+        },
+        "to": {
+          "family": "thrust",
+          "params": {
+            "mins": 24,
+            "mv": 0.025
+          },
+          "push_usd": 0.1,
+          "goal": 0.008,
+          "stop": 0.05,
+          "trail": null,
+          "hold": 720,
+          "partial": "half1",
+          "ladder": "3step",
+          "risk_mode": "percent",
+          "risk_value": 0.05,
+          "gate": "none",
+          "floor_lock": "none",
+          "no_rotate": true
+        }
       }
     ]
   },
   "last_controller_write": {
-    "at": "2026-12-15T20:02:11.280253+00:00",
+    "at": "2026-12-16T15:07:15.180137+00:00",
     "by": "overwatch_optimizer",
-    "pid": 13096,
+    "pid": 12512,
     "source": "overwatch_startup",
     "reason": "controller startup sync"
   },
@@ -891,5 +919,12 @@
     "scored_setting": "active_setting with pause_3L_8h",
     "promotion_passed": false,
     "promotion_reason": "Back-tape score of kept setting: 1k unseen 57/916 paths, trade WR 68.44% (below 75% bar); full 301/1411, 72.18%; 100k 0 trades. Holdout 92-122 remains FAIL; not promoted."
+  },
+  "live_rule_lock": {
+    "locked": true,
+    "by": "owner",
+    "at": "2026-12-16T16:52:11.522335+00:00",
+    "reason": "owner approved candidate ID 71 live with raw live entry timing: thrust 24m +2.5%, fixed +0.8% goal, stop 5%, hold 720 min, half1 + 3step, risk percent 5%, no gate, no_rotate, all 13 coins. Do not change active_setting again without asking him.",
+    "setting_sha256": "4c2b72b10c5c88b64685f0323fd85f56cb3f86178a6d5dcb610350eca9106ded"
   }
 }

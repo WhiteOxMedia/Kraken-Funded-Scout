@@ -1,0 +1,71 @@
+events 4386
+TOP 30 by min-half mean net (close mode, actual fee):
+stop=5.00 goal=8.00 hold=180 half1 net=-1.472% win=26.2% gross=+0.170% | half2 net=-1.455% win=28.2% gross=+0.187%
+stop=2.00 goal=6.00 hold=720 half1 net=-1.466% win=26.5% gross=+0.177% | half2 net=-1.474% win=25.4% gross=+0.169%
+stop=1.25 goal=8.00 hold=180 half1 net=-1.458% win=19.0% gross=+0.184% | half2 net=-1.487% win=20.0% gross=+0.155%
+stop=1.50 goal=6.00 hold=720 half1 net=-1.488% win=22.6% gross=+0.155% | half2 net=-1.446% win=22.3% gross=+0.196%
+stop=5.00 goal=6.00 hold=180 half1 net=-1.480% win=26.6% gross=+0.162% | half2 net=-1.491% win=28.7% gross=+0.151%
+stop=1.25 goal=6.00 hold=720 half1 net=-1.497% win=20.4% gross=+0.145% | half2 net=-1.459% win=20.1% gross=+0.183%
+stop=1.50 goal=8.00 hold=180 half1 net=-1.440% win=20.6% gross=+0.203% | half2 net=-1.498% win=21.6% gross=+0.144%
+stop=1.50 goal=6.00 hold=240 half1 net=-1.505% win=21.5% gross=+0.138% | half2 net=-1.503% win=21.8% gross=+0.139%
+stop=2.00 goal=8.00 hold=180 half1 net=-1.466% win=22.8% gross=+0.177% | half2 net=-1.510% win=23.9% gross=+0.132%
+stop=1.25 goal=8.00 hold=720 half1 net=-1.497% win=18.6% gross=+0.145% | half2 net=-1.513% win=17.3% gross=+0.129%
+stop=1.50 goal=8.00 hold=720 half1 net=-1.482% win=20.8% gross=+0.161% | half2 net=-1.515% win=19.2% gross=+0.127%
+stop=1.25 goal=8.00 hold=240 half1 net=-1.518% win=18.2% gross=+0.124% | half2 net=-1.511% win=19.0% gross=+0.131%
+stop=1.25 goal=6.00 hold=180 half1 net=-1.491% win=19.3% gross=+0.151% | half2 net=-1.523% win=20.7% gross=+0.119%
+stop=1.50 goal=6.00 hold=360 half1 net=-1.524% win=21.9% gross=+0.118% | half2 net=-1.505% win=22.0% gross=+0.137%
+stop=1.50 goal=8.00 hold=240 half1 net=-1.501% win=20.1% gross=+0.141% | half2 net=-1.527% win=20.5% gross=+0.115%
+stop=1.25 goal=6.00 hold=240 half1 net=-1.529% win=19.7% gross=+0.113% | half2 net=-1.498% win=20.2% gross=+0.144%
+stop=1.50 goal=6.00 hold=180 half1 net=-1.472% win=20.9% gross=+0.171% | half2 net=-1.536% win=22.2% gross=+0.106%
+stop=2.50 goal=8.00 hold=180 half1 net=-1.422% win=24.7% gross=+0.221% | half2 net=-1.538% win=24.9% gross=+0.103%
+stop=1.25 goal=6.00 hold=360 half1 net=-1.539% win=19.7% gross=+0.103% | half2 net=-1.482% win=20.1% gross=+0.160%
+stop=2.00 goal=6.00 hold=240 half1 net=-1.516% win=24.8% gross=+0.126% | half2 net=-1.539% win=24.0% gross=+0.103%
+stop=1.50 goal=5.00 hold=720 half1 net=-1.540% win=24.1% gross=+0.103% | half2 net=-1.538% win=24.0% gross=+0.104%
+stop=1.25 goal=5.00 hold=360 half1 net=-1.544% win=21.3% gross=+0.098% | half2 net=-1.529% win=21.6% gross=+0.112%
+stop=1.25 goal=5.00 hold=720 half1 net=-1.544% win=21.8% gross=+0.098% | half2 net=-1.543% win=21.7% gross=+0.099%
+stop=2.00 goal=6.00 hold=360 half1 net=-1.547% win=25.2% gross=+0.095% | half2 net=-1.527% win=25.0% gross=+0.115%
+stop=1.50 goal=5.00 hold=360 half1 net=-1.532% win=23.5% gross=+0.110% | half2 net=-1.548% win=23.6% gross=+0.093%
+stop=2.00 goal=8.00 hold=720 half1 net=-1.484% win=23.8% gross=+0.158% | half2 net=-1.548% win=22.0% gross=+0.093%
+stop=5.00 goal=5.00 hold=180 half1 net=-1.549% win=26.9% gross=+0.093% | half2 net=-1.476% win=30.3% gross=+0.166%
+stop=2.00 goal=6.00 hold=180 half1 net=-1.487% win=23.1% gross=+0.156% | half2 net=-1.550% win=24.5% gross=+0.091%
+stop=2.00 goal=5.00 hold=720 half1 net=-1.522% win=28.2% gross=+0.120% | half2 net=-1.554% win=27.5% gross=+0.088%
+stop=3.00 goal=8.00 hold=180 half1 net=-1.421% win=25.4% gross=+0.222% | half2 net=-1.554% win=25.7% gross=+0.087%
+
+Baseline row:
+{'stop': 0.0125, 'goal': 0.015, 'hold': 180, 'n1': 2183, 'net1': -1.6176422375115305, 'gross1': 0.023708881234256973, 'win1': 24.049473202015577, 'n2': 2203, 'net2': -1.6002968089659764, 'gross2': 0.040780920657791965, 'win2': 24.01270994098956}
+
+Positive mean net both halves: 0
+
+TOP 15 HL mode by min-half mean net (actual fee):
+stop=4.00 goal=8.00 hold=120 half1 net=-1.453% gross=+0.189% | half2 net=-1.356% gross=+0.287%
+stop=5.00 goal=8.00 hold=180 half1 net=-1.418% gross=+0.225% | half2 net=-1.453% gross=+0.189%
+stop=5.00 goal=8.00 hold=120 half1 net=-1.462% gross=+0.181% | half2 net=-1.340% gross=+0.303%
+stop=1.50 goal=8.00 hold=720 half1 net=-1.465% gross=+0.178% | half2 net=-1.403% gross=+0.240%
+stop=1.25 goal=8.00 hold=180 half1 net=-1.443% gross=+0.200% | half2 net=-1.467% gross=+0.176%
+stop=3.00 goal=8.00 hold=120 half1 net=-1.463% gross=+0.179% | half2 net=-1.472% gross=+0.170%
+stop=1.50 goal=8.00 hold=180 half1 net=-1.415% gross=+0.228% | half2 net=-1.479% gross=+0.163%
+stop=2.00 goal=8.00 hold=720 half1 net=-1.405% gross=+0.238% | half2 net=-1.482% gross=+0.160%
+stop=2.00 goal=6.00 hold=720 half1 net=-1.484% gross=+0.159% | half2 net=-1.439% gross=+0.203%
+stop=1.25 goal=8.00 hold=720 half1 net=-1.488% gross=+0.155% | half2 net=-1.403% gross=+0.240%
+stop=2.50 goal=8.00 hold=120 half1 net=-1.466% gross=+0.177% | half2 net=-1.493% gross=+0.149%
+stop=4.00 goal=8.00 hold=720 half1 net=-1.317% gross=+0.327% | half2 net=-1.494% gross=+0.148%
+stop=4.00 goal=8.00 hold=180 half1 net=-1.366% gross=+0.278% | half2 net=-1.495% gross=+0.147%
+stop=1.50 goal=8.00 hold=240 half1 net=-1.483% gross=+0.160% | half2 net=-1.498% gross=+0.144%
+stop=4.00 goal=6.00 hold=120 half1 net=-1.500% gross=+0.143% | half2 net=-1.390% gross=+0.253%
+
+TOP 15 by min-half mean net with ZERO fee (spread only):
+stop=5.00 goal=8.00 hold=180 half1 net=+0.129% gross=+0.170% | half2 net=+0.146% gross=+0.187%
+stop=2.00 goal=6.00 hold=720 half1 net=+0.135% gross=+0.177% | half2 net=+0.127% gross=+0.169%
+stop=1.25 goal=8.00 hold=180 half1 net=+0.143% gross=+0.184% | half2 net=+0.114% gross=+0.155%
+stop=1.50 goal=6.00 hold=720 half1 net=+0.113% gross=+0.155% | half2 net=+0.155% gross=+0.196%
+stop=5.00 goal=6.00 hold=180 half1 net=+0.121% gross=+0.162% | half2 net=+0.110% gross=+0.151%
+stop=1.25 goal=6.00 hold=720 half1 net=+0.104% gross=+0.145% | half2 net=+0.142% gross=+0.183%
+stop=1.50 goal=8.00 hold=180 half1 net=+0.162% gross=+0.203% | half2 net=+0.102% gross=+0.144%
+stop=1.50 goal=6.00 hold=240 half1 net=+0.096% gross=+0.138% | half2 net=+0.098% gross=+0.139%
+stop=2.00 goal=8.00 hold=180 half1 net=+0.135% gross=+0.177% | half2 net=+0.091% gross=+0.132%
+stop=1.25 goal=8.00 hold=720 half1 net=+0.104% gross=+0.145% | half2 net=+0.088% gross=+0.129%
+stop=1.50 goal=8.00 hold=720 half1 net=+0.119% gross=+0.161% | half2 net=+0.086% gross=+0.127%
+stop=1.25 goal=8.00 hold=240 half1 net=+0.082% gross=+0.124% | half2 net=+0.089% gross=+0.131%
+stop=1.25 goal=6.00 hold=180 half1 net=+0.110% gross=+0.151% | half2 net=+0.078% gross=+0.119%
+stop=1.50 goal=6.00 hold=360 half1 net=+0.077% gross=+0.118% | half2 net=+0.096% gross=+0.137%
+stop=1.50 goal=8.00 hold=240 half1 net=+0.100% gross=+0.141% | half2 net=+0.073% gross=+0.115%

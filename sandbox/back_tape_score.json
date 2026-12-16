@@ -6,20 +6,17 @@
       "mv": 0.025
     },
     "push_usd": 0.1,
-    "goal": 0.005,
-    "stop": 0.0075,
+    "goal": 0.008,
+    "stop": 0.05,
     "trail": null,
-    "hold": 180,
+    "hold": 720,
     "partial": "half1",
     "ladder": "3step",
-    "risk_mode": "last_shot",
-    "risk_value": 0.5,
-    "gate": "btc_trend",
+    "risk_mode": "percent",
+    "risk_value": 0.05,
+    "gate": "none",
     "floor_lock": "none",
-    "no_rotate": true,
-    "coin_rule": "learned_leader",
-    "streak_pause_count": 3,
-    "streak_pause_hours": 8
+    "no_rotate": true
   },
   "tape": {
     "file": "race_bars_back.npz",
@@ -161,354 +158,82 @@
   },
   "tiers": {
     "1k": {
-      "leader_from_front_learned": "NEARUSD",
-      "front_learned_coin_nets": {
-        "ADAUSD": {
-          "net": 0.03040202999999999,
-          "trades": 91
-        },
-        "AVAXUSD": {
-          "net": 0.020886990000000043,
-          "trades": 89
-        },
-        "BTCUSD": {
-          "net": 0.0372605,
-          "trades": 10
-        },
-        "ETHUSD": {
-          "net": 0.0019846399999999993,
-          "trades": 19
-        },
-        "HYPEUSD": {
-          "net": -0.06951658999999989,
-          "trades": 53
-        },
-        "NEARUSD": {
-          "net": 0.2656139000000017,
-          "trades": 535
-        },
-        "SOLUSD": {
-          "net": 0.03589425,
-          "trades": 55
-        },
-        "SUIUSD": {
-          "net": -0.05363170000000009,
-          "trades": 186
-        },
-        "TAOUSD": {
-          "net": -0.09391181999999995,
-          "trades": 142
-        },
-        "TRXUSD": {
-          "net": 0.0,
-          "trades": 0
-        },
-        "UNIUSD": {
-          "net": 0.1987170300000002,
-          "trades": 257
-        },
-        "XRPUSD": {
-          "net": 0.058295039999999895,
-          "trades": 108
-        },
-        "ZECUSD": {
-          "net": -0.07405011417160312,
-          "trades": 305
-        }
-      },
+      "leader_from_front_learned": null,
+      "front_learned_coin_nets": {},
       "unseen_jan1_aug12": {
         "starts": 224,
-        "paths": 916,
-        "wins": 57,
-        "failed_paths": 859,
-        "floor_hits": 859,
+        "paths": 22089,
+        "wins": 3113,
+        "failed_paths": 18976,
+        "floor_hits": 18976,
         "early_stops": 0,
         "unfinished": 224,
-        "trades": 36396,
-        "trade_wins": 24909,
-        "trade_win_rate": 0.6844,
-        "path_win_rate": 0.0622,
-        "days_per_win_mean": 4.71,
-        "worst_bal": 961.47
-      },
-      "full_back_jan1_sep21": {
-        "starts": 263,
-        "paths": 1411,
-        "wins": 301,
-        "failed_paths": 1110,
-        "floor_hits": 1110,
-        "early_stops": 0,
-        "unfinished": 263,
-        "trades": 52791,
-        "trade_wins": 38107,
-        "trade_win_rate": 0.7218,
-        "path_win_rate": 0.2133,
-        "days_per_win_mean": 40.2746,
-        "worst_bal": 961.47
+        "trades": 96471,
+        "trade_wins": 88441,
+        "trade_win_rate": 0.9168,
+        "path_win_rate": 0.1409,
+        "days_per_win_mean": 3.0065,
+        "worst_bal": 899.08
       }
     },
     "10k": {
-      "leader_from_front_learned": "NEARUSD",
-      "front_learned_coin_nets": {
-        "ADAUSD": {
-          "net": 0.03040202999999999,
-          "trades": 91
-        },
-        "AVAXUSD": {
-          "net": 0.012941900000000041,
-          "trades": 90
-        },
-        "BTCUSD": {
-          "net": 0.0372605,
-          "trades": 10
-        },
-        "ETHUSD": {
-          "net": 0.0019846399999999993,
-          "trades": 19
-        },
-        "HYPEUSD": {
-          "net": -0.06951658999999989,
-          "trades": 53
-        },
-        "NEARUSD": {
-          "net": 0.25370944000000156,
-          "trades": 536
-        },
-        "SOLUSD": {
-          "net": 0.03589425,
-          "trades": 55
-        },
-        "SUIUSD": {
-          "net": -0.03635015000000011,
-          "trades": 187
-        },
-        "TAOUSD": {
-          "net": -0.11463302999999997,
-          "trades": 143
-        },
-        "TRXUSD": {
-          "net": 0.0,
-          "trades": 0
-        },
-        "UNIUSD": {
-          "net": 0.2112170300000002,
-          "trades": 257
-        },
-        "XRPUSD": {
-          "net": 0.07839415999999985,
-          "trades": 107
-        },
-        "ZECUSD": {
-          "net": -0.04775800417160324,
-          "trades": 308
-        }
-      },
+      "leader_from_front_learned": null,
+      "front_learned_coin_nets": {},
       "unseen_jan1_aug12": {
         "starts": 224,
-        "paths": 1156,
-        "wins": 174,
-        "failed_paths": 982,
-        "floor_hits": 982,
+        "paths": 12036,
+        "wins": 2367,
+        "failed_paths": 9669,
+        "floor_hits": 9669,
         "early_stops": 0,
         "unfinished": 224,
-        "trades": 52437,
-        "trade_wins": 41951,
-        "trade_win_rate": 0.8,
-        "path_win_rate": 0.1505,
-        "days_per_win_mean": 21.6935,
-        "worst_bal": 9624.48
-      },
-      "full_back_jan1_sep21": {
-        "starts": 263,
-        "paths": 1203,
-        "wins": 183,
-        "failed_paths": 1020,
-        "floor_hits": 1020,
-        "early_stops": 0,
-        "unfinished": 263,
-        "trades": 54729,
-        "trade_wins": 43829,
-        "trade_win_rate": 0.8008,
-        "path_win_rate": 0.1521,
-        "days_per_win_mean": 24.1072,
-        "worst_bal": 9605.0
+        "trades": 173342,
+        "trade_wins": 155930,
+        "trade_win_rate": 0.8996,
+        "path_win_rate": 0.1967,
+        "days_per_win_mean": 4.2799,
+        "worst_bal": 9371.14
       }
     },
     "25k": {
-      "leader_from_front_learned": "NEARUSD",
-      "front_learned_coin_nets": {
-        "ADAUSD": {
-          "net": 0.03040202999999999,
-          "trades": 91
-        },
-        "AVAXUSD": {
-          "net": 0.012941900000000041,
-          "trades": 90
-        },
-        "BTCUSD": {
-          "net": 0.0372605,
-          "trades": 10
-        },
-        "ETHUSD": {
-          "net": 0.0019846399999999993,
-          "trades": 19
-        },
-        "HYPEUSD": {
-          "net": -0.06951658999999989,
-          "trades": 53
-        },
-        "NEARUSD": {
-          "net": 0.25370944000000156,
-          "trades": 536
-        },
-        "SOLUSD": {
-          "net": 0.03589425,
-          "trades": 55
-        },
-        "SUIUSD": {
-          "net": -0.03635015000000011,
-          "trades": 187
-        },
-        "TAOUSD": {
-          "net": -0.11463302999999997,
-          "trades": 143
-        },
-        "TRXUSD": {
-          "net": 0.0,
-          "trades": 0
-        },
-        "UNIUSD": {
-          "net": 0.2112170300000002,
-          "trades": 257
-        },
-        "XRPUSD": {
-          "net": 0.07839415999999985,
-          "trades": 107
-        },
-        "ZECUSD": {
-          "net": -0.04775800417160324,
-          "trades": 308
-        }
-      },
+      "leader_from_front_learned": null,
+      "front_learned_coin_nets": {},
       "unseen_jan1_aug12": {
         "starts": 224,
-        "paths": 354,
-        "wins": 143,
-        "failed_paths": 211,
-        "floor_hits": 211,
+        "paths": 6987,
+        "wins": 1544,
+        "failed_paths": 5443,
+        "floor_hits": 5443,
         "early_stops": 0,
         "unfinished": 224,
-        "trades": 44993,
-        "trade_wins": 39949,
-        "trade_win_rate": 0.8879,
-        "path_win_rate": 0.404,
-        "days_per_win_mean": 81.8856,
-        "worst_bal": 24036.36
-      },
-      "full_back_jan1_sep21": {
-        "starts": 263,
-        "paths": 526,
-        "wins": 291,
-        "failed_paths": 235,
-        "floor_hits": 235,
-        "early_stops": 0,
-        "unfinished": 263,
-        "trades": 96137,
-        "trade_wins": 85349,
-        "trade_win_rate": 0.8878,
-        "path_win_rate": 0.5532,
-        "days_per_win_mean": 93.2333,
-        "worst_bal": 24036.36
+        "trades": 296358,
+        "trade_wins": 264460,
+        "trade_win_rate": 0.8924,
+        "path_win_rate": 0.221,
+        "days_per_win_mean": 6.6438,
+        "worst_bal": 23927.66
       }
     },
     "100k": {
-      "leader_from_front_learned": "NEARUSD",
-      "front_learned_coin_nets": {
-        "ADAUSD": {
-          "net": 0.03040202999999999,
-          "trades": 91
-        },
-        "AVAXUSD": {
-          "net": 0.012941900000000041,
-          "trades": 90
-        },
-        "BTCUSD": {
-          "net": 0.0372605,
-          "trades": 10
-        },
-        "ETHUSD": {
-          "net": 0.0019846399999999993,
-          "trades": 19
-        },
-        "HYPEUSD": {
-          "net": -0.06951658999999989,
-          "trades": 53
-        },
-        "NEARUSD": {
-          "net": 0.25370944000000156,
-          "trades": 536
-        },
-        "SOLUSD": {
-          "net": 0.03589425,
-          "trades": 55
-        },
-        "SUIUSD": {
-          "net": -0.03635015000000011,
-          "trades": 187
-        },
-        "TAOUSD": {
-          "net": -0.11463302999999997,
-          "trades": 143
-        },
-        "TRXUSD": {
-          "net": 0.0,
-          "trades": 0
-        },
-        "UNIUSD": {
-          "net": 0.2112170300000002,
-          "trades": 257
-        },
-        "XRPUSD": {
-          "net": 0.07839415999999985,
-          "trades": 107
-        },
-        "ZECUSD": {
-          "net": -0.04775800417160324,
-          "trades": 308
-        }
-      },
+      "leader_from_front_learned": null,
+      "front_learned_coin_nets": {},
       "unseen_jan1_aug12": {
         "starts": 224,
-        "paths": 0,
-        "wins": 0,
-        "failed_paths": 0,
-        "floor_hits": 0,
+        "paths": 754,
+        "wins": 210,
+        "failed_paths": 544,
+        "floor_hits": 544,
         "early_stops": 0,
         "unfinished": 224,
-        "trades": 0,
-        "trade_wins": 0,
-        "trade_win_rate": 0.0,
-        "path_win_rate": 0.0,
-        "days_per_win_mean": null,
-        "worst_bal": 100000.0
-      },
-      "full_back_jan1_sep21": {
-        "starts": 263,
-        "paths": 0,
-        "wins": 0,
-        "failed_paths": 0,
-        "floor_hits": 0,
-        "early_stops": 0,
-        "unfinished": 263,
-        "trades": 0,
-        "trade_wins": 0,
-        "trade_win_rate": 0.0,
-        "path_win_rate": 0.0,
-        "days_per_win_mean": null,
-        "worst_bal": 100000.0
+        "trades": 350073,
+        "trade_wins": 298597,
+        "trade_win_rate": 0.853,
+        "path_win_rate": 0.2785,
+        "days_per_win_mean": 46.0655,
+        "worst_bal": 96733.44
       }
     }
   },
   "read_days_92_122": false,
-  "elapsed_s": 52.34
+  "elapsed_s": 59.68
 }
