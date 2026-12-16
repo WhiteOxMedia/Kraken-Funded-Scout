@@ -41,6 +41,7 @@ class Capture(logging.Handler):
 
 def test_pace_read():
     import app as app_mod
+    from datetime import datetime, timedelta
 
     tmp = Path(tempfile.mkdtemp(prefix="qc_pace_test_"))
     cache = tmp / "last_good_pace.json"
@@ -48,28 +49,39 @@ def test_pace_read():
     old_level = app_mod.logger.level
     app_mod.logger.setLevel(logging.WARNING)
     app_mod.logger.addHandler(cap)
+    state_a = {"contest_id": "contest-A", "contest_size": 10000.0,
+               "tier": 10000}
+    state_b = {"contest_id": "contest-A", "contest_size": 5000.0,
+               "tier": 5000}
+
+    def _ca(state, pace=None, fail=None):
+        def _load():
+            return dict(state)
+
+        def _pace(st):
+            if fail:
+                raise RuntimeError(fail)
+            return pace
+        return types.SimpleNamespace(load_state=_load, daily_pace_usd=_pace)
+
     try:
-        ok_ca = types.SimpleNamespace(
-            load_state=lambda: {"contest_size": 10000.0},
-            daily_pace_usd=lambda st: 171.43)
-        first = app_mod._qc_read_daily_pace(ca_mod=ok_ca, cache_path=cache)
+        first = app_mod._qc_read_daily_pace(
+            ca_mod=_ca(state_a, pace=171.43), cache_path=cache)
         saved = json.loads(cache.read_text(encoding="utf-8"))
-        check("PACE 1 good read returns the pace and saves last good",
+        check("PACE 1 good read returns the pace and saves last good + identity",
               first.get("pace") == 171.43 and first.get("stale") is False
               and first.get("available") is True
               and saved.get("last_good_pace") == 171.43
-              and saved.get("stale") is False,
+              and saved.get("stale") is False
+              and saved.get("contest", {}).get("contest_size") == 10000.0,
               (first, saved))
 
-        def _boom(st):
-            raise RuntimeError("contest state unreadable")
-
-        fail_ca = types.SimpleNamespace(load_state=lambda: {}, daily_pace_usd=_boom)
+        fail_same = _ca(state_a, fail="contest state unreadable")
         cap.lines.clear()
-        second = app_mod._qc_read_daily_pace(ca_mod=fail_ca, cache_path=cache)
+        second = app_mod._qc_read_daily_pace(ca_mod=fail_same, cache_path=cache)
         stale_saved = json.loads(cache.read_text(encoding="utf-8"))
         warn_lines = [x for x in cap.lines if "QC AUTO PACE STALE" in x]
-        check("PACE 2 failed read keeps last good pace and marks it stale",
+        check("PACE 2 fresh same-contest failure keeps last good pace and marks it stale",
               second.get("pace") == 171.43 and second.get("stale") is True
               and second.get("available") is True
               and "contest state unreadable" in second.get("reason", "")
@@ -83,7 +95,8 @@ def test_pace_read():
 
         fresh_cache = tmp / "no_last_good.json"
         cap.lines.clear()
-        third = app_mod._qc_read_daily_pace(ca_mod=fail_ca, cache_path=fresh_cache)
+        third = app_mod._qc_read_daily_pace(ca_mod=fail_same,
+                                           cache_path=fresh_cache)
         warn_lines = [x for x in cap.lines if "QC AUTO PACE STALE" in x]
         check("PACE 4 failed read with no last good skips decisions instead of using 0",
               third.get("pace") is None and third.get("stale") is True
@@ -92,11 +105,56 @@ def test_pace_read():
               and "auto decisions skipped" in warn_lines[0],
               (third, cap.lines))
 
+        old_ts = (datetime.now().astimezone()
+                  - timedelta(minutes=30)).isoformat()
+        cache.write_text(json.dumps({
+            "last_good_pace": 171.43, "last_good_ts": old_ts,
+            "contest": {"contest_id": "contest-A",
+                        "contest_size": 10000.0, "tier": 10000},
+            "stale": False, "stale_reason": ""}), encoding="utf-8")
+        cap.lines.clear()
+        aged = app_mod._qc_read_daily_pace(ca_mod=fail_same,
+                                           cache_path=cache)
+        warn_lines = [x for x in cap.lines if "QC AUTO PACE STALE" in x]
+        check("PACE 5 a 30-minute-old pace is refused and logged",
+              aged.get("pace") is None and aged.get("stale") is True
+              and aged.get("available") is False
+              and len(warn_lines) == 1
+              and "refused" in warn_lines[0]
+              and "30.0 min" in warn_lines[0]
+              and "limit 15 min" in warn_lines[0]
+              and "auto decisions skipped" in warn_lines[0]
+              and "using last good pace" not in warn_lines[0],
+              (aged, cap.lines))
+
+        cache.write_text(json.dumps({
+            "last_good_pace": 171.43,
+            "last_good_ts": datetime.now().astimezone().isoformat(),
+            "contest": {"contest_id": "contest-A",
+                        "contest_size": 10000.0, "tier": 10000},
+            "stale": False, "stale_reason": ""}), encoding="utf-8")
+        cap.lines.clear()
+        other = app_mod._qc_read_daily_pace(
+            ca_mod=_ca(state_b, fail="contest state unreadable"),
+            cache_path=cache)
+        warn_lines = [x for x in cap.lines if "QC AUTO PACE STALE" in x]
+        check("PACE 6 a pace saved for a different contest size is refused and logged",
+              other.get("pace") is None and other.get("stale") is True
+              and other.get("available") is False
+              and len(warn_lines) == 1
+              and "refused" in warn_lines[0]
+              and "contest identity changed" in warn_lines[0]
+              and "cached contest_size=10000.0" in warn_lines[0]
+              and "current contest_size=5000.0" in warn_lines[0]
+              and "auto decisions skipped" in warn_lines[0]
+              and "using last good pace" not in warn_lines[0],
+              (other, cap.lines))
+
         src = (BASE / "app.py").read_text(encoding="utf-8")
         start = src.find("def _worth_ladder_qc_controls")
         end = src.find("\ndef ", start + 1)
         body = src[start:(end if end > -1 else None)]
-        check("PACE 5 app uses the safe pace helper and never falls back to 0.0",
+        check("PACE 7 app uses the safe pace helper and never falls back to 0.0",
               "_qc_read_daily_pace()" in body
               and "daily_pace=0" not in body
               and "_pace = 0.0" not in body

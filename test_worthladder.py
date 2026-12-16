@@ -570,7 +570,9 @@ def _hb14(at, left):
     return {"ex_ms": _ms14(at), "applied": True, "realized": -5.0,
             "left": left, "verdict": "stayed too long - the peak held"}
 def _ok14(at):
-    return {"ex_ms": _ms14(at), "applied": True, "realized": 3.0,
+    # $1 stays below the smallest tier's heal bar ($2 at $1,000), so the
+    # mixed-grade fixture is independent of the live contest size.
+    return {"ex_ms": _ms14(at), "applied": True, "realized": 1.0,
             "left": 0.0, "verdict": "clean exit"}
 _h_proven = [{"date": "2026-10-02", "rot": "00-04",
               "realized_pnl": 55.0, "total_left": 0.0},

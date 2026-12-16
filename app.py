@@ -4301,15 +4301,32 @@ def _no_pick_advice() -> str:
 # QC auto pace cache: keep the last good pace, and mark it stale on a failed read.
 _WL_QC_PACE_CACHE = (Path(__file__).resolve().parent / "scratch"
                      / "worth_ladder_last_good_pace.json")
+_WL_QC_PACE_MAX_AGE_MIN = 15
+
+
+def _qc_contest_identity(state) -> dict | None:
+    """The contest fields a cached pace belongs to; None when unreadable."""
+    if not isinstance(state, dict):
+        return None
+    try:
+        return {
+            "contest_id": str(state.get("contest_id") or ""),
+            "contest_size": round(float(state.get("contest_size") or 0.0), 2),
+            "tier": state.get("tier"),
+        }
+    except Exception:
+        return None
 
 
 def _qc_read_daily_pace(ca_mod=None, cache_path=None) -> dict:
     """Read the daily pace for auto-QC, safely.
 
-    A good read is saved as the last good pace. A failed read never
-    becomes 0.0: it reuses the last good pace, marks it stale, and logs
-    one warning line. With no last good pace it returns pace=None so the
-    caller skips auto decisions instead of treating 0.0 as valid."""
+    A good read is saved as the last good pace with its timestamp and
+    contest identity. A failed read never becomes 0.0: it reuses the last
+    good pace only when the cache is fresh (<=15 min) and belongs to the
+    same contest; otherwise it refuses the cached pace, marks it stale,
+    and logs one warning line. With no usable pace it returns pace=None
+    so the caller skips auto decisions."""
     import json as _json
     import math as _math
     path = Path(cache_path) if cache_path is not None else _WL_QC_PACE_CACHE
@@ -4338,35 +4355,73 @@ def _qc_read_daily_pace(ca_mod=None, cache_path=None) -> dict:
         except Exception:
             pass
 
+    state = None
     try:
         if ca_mod is None:
             import contest_account as ca_mod
-        _pace = float(ca_mod.daily_pace_usd(ca_mod.load_state()) or 0.0)
+        state = ca_mod.load_state()
+        _pace = float(ca_mod.daily_pace_usd(state) or 0.0)
         if not _math.isfinite(_pace) or _pace <= 0:
             raise ValueError(f"pace read returned {_pace!r}")
     except Exception as exc:
         _reason = (f"{type(exc).__name__}: {exc}").replace("\n", " ").strip()
-        _now = datetime.now().astimezone().isoformat()
-        if last_good is not None:
-            _save({"last_good_pace": last_good, "stale": True,
-                   "last_good_ts": cached.get("last_good_ts"),
-                   "checked_ts": _now, "stale_reason": _reason})
+        _now_dt = datetime.now().astimezone()
+        _now = _now_dt.isoformat()
+        _refuse = None
+        if last_good is None:
+            _refuse = "no last good pace"
+        else:
+            _age_s = None
+            try:
+                _ts = datetime.fromisoformat(
+                    str(cached.get("last_good_ts") or ""))
+                if _ts.tzinfo is None:
+                    _ts = _ts.replace(tzinfo=_now_dt.tzinfo)
+                _age_s = (_now_dt - _ts).total_seconds()
+            except Exception:
+                _age_s = None
+            if (_age_s is None or _age_s < 0
+                    or _age_s > _WL_QC_PACE_MAX_AGE_MIN * 60):
+                _age_txt = ("unknown" if _age_s is None
+                            else f"{_age_s / 60.0:.1f} min")
+                _refuse = (f"last good pace refused: age {_age_txt} "
+                           f"exceeds limit {_WL_QC_PACE_MAX_AGE_MIN} min")
+            else:
+                _cur_id = _qc_contest_identity(state)
+                _cached_id = _qc_contest_identity(cached.get("contest"))
+                if _cur_id is None:
+                    _refuse = ("last good pace refused: contest identity "
+                               "unavailable")
+                elif _cached_id != _cur_id:
+                    _cached_size = ((_cached_id or {}).get("contest_size")
+                                    if _cached_id else "missing")
+                    _refuse = (
+                        "last good pace refused: contest identity changed "
+                        f"(cached contest_size={_cached_size}, current "
+                        f"contest_size={_cur_id.get('contest_size')})")
+        _save_doc = {
+            "last_good_pace": last_good,
+            "last_good_ts": cached.get("last_good_ts"),
+            "contest": cached.get("contest"),
+            "stale": True, "checked_ts": _now,
+            "stale_reason": _reason + (f"; {_refuse}" if _refuse else ""),
+        }
+        _save(_save_doc)
+        if _refuse:
             logger.warning(
-                "QC AUTO PACE STALE: daily pace read failed (%s); "
-                "using last good pace $%.2f/day", _reason, last_good)
-            return {"pace": last_good, "stale": True, "available": True,
-                    "reason": _reason}
-        _save({"last_good_pace": None, "stale": True,
-               "last_good_ts": None, "checked_ts": _now,
-               "stale_reason": _reason})
+                "QC AUTO PACE STALE: daily pace read failed (%s); %s — "
+                "auto decisions skipped", _reason, _refuse)
+            return {"pace": None, "stale": True, "available": False,
+                    "reason": _reason + "; " + _refuse}
         logger.warning(
             "QC AUTO PACE STALE: daily pace read failed (%s); "
-            "no last good pace — auto decisions skipped", _reason)
-        return {"pace": None, "stale": True, "available": False,
+            "using last good pace $%.2f/day", _reason, last_good)
+        return {"pace": last_good, "stale": True, "available": True,
                 "reason": _reason}
     _now = datetime.now().astimezone().isoformat()
     _save({"last_good_pace": _pace, "stale": False,
-           "last_good_ts": _now, "checked_ts": _now, "stale_reason": ""})
+           "last_good_ts": _now, "checked_ts": _now, "stale_reason": "",
+           "contest": _qc_contest_identity(state)})
     return {"pace": _pace, "stale": False, "available": True, "reason": ""}
 
 
@@ -4406,7 +4461,7 @@ def _worth_ladder_qc_controls() -> None:
         if _pace_stale:
             _pace_txt = (f"using last good ${float(_pace):.2f}/day"
                          if _pace is not None
-                         else "no last good pace; decisions skipped")
+                         else "stale pace refused; decisions skipped")
             _stale_html = (
                 "<div class='dim' style='font-size:11px;'>"
                 "⚖️ QC auto pace <b>STALE</b> — {} ({})</div>".format(
