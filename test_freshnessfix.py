@@ -72,11 +72,13 @@ check("page legend explains all three badges",
 
 # source-level pins for the wrong-number fixes
 app_src = Path("app.py").read_text(encoding="utf-8")
-check("gate/window copy says r < 0.25, not at-or-under",
-      "r < 0.25" in app_src and "at or under it" not in app_src)
-check("window plate states showing newest N of total",
-      "showing \"\n        f\"newest {_shown} of {len(rows)}" in app_src
-      or "newest {_shown} of {len(rows)}" in app_src)
+check("the failed payer-ratio plates are removed and recorded (tested 2026-12-16)",
+      "_render_gate_quality" not in app_src
+      and "_render_window_pay" not in app_src
+      and "_gate_quality_weeks" not in app_src
+      and "_window_pay_recent" not in app_src
+      and "tested on 2026-12-16 and failed" in app_src
+      and "0.257" in app_src and "0.04" in app_src and "$0.01" in app_src)
 check("fee drag reads live constants",
       "fee_rt = FEE_RT_PCT" in app_src
       and "capture_floor = FILL_CAPTURE_FLOOR" in app_src)
