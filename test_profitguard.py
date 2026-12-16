@@ -476,7 +476,6 @@ check(4.1, pg.vol_ratio("ZEC/USD") is None,
 # ATR-variant-proof: a louder last-15 block yields a strictly higher
 # realized vol under Wilder, ewm, or rolling-mean smoothing alike.
 import sqlite3 as _sq
-import pandas as _pd
 
 
 def _candle_db(rows, path):
@@ -492,7 +491,9 @@ def _candle_db(rows, path):
 
 
 def _rows(n, loud_tail=0):
-    ts0 = 1_700_000_000
+    # Fresh-hour timestamps (Dec 16): vol_ratio now refuses candles older
+    # than VOL_MAX_AGE_MIN; the fixture must sit inside that window.
+    ts0 = int(time.time()) - n * 300
     out = []
     for i in range(n):
         if loud_tail and i >= n - loud_tail:      # the loud block: +-1 range
@@ -520,6 +521,11 @@ _loud = pg.vol_ratio("ZEC/USD")
 check(4.4, isinstance(_loud, float) and _loud > _quiet,
       f"a loud last-15 block prices STRICTLY higher than a quiet series "
       f"({_loud} > {_quiet}) — the current window's content drives the number")
+_candle_db([(ts - 17 * 3600,) + tuple(rest) for ts, *rest in _rows(100)], _db)
+check("4.4b 17-hour-old candles -> None (stale vol read fails closed)",
+      pg.vol_ratio("ZEC/USD") is None,
+      "the lone-wolf vol_mod cannot come from a 17h-old cache")
+_candle_db(_rows(100), _db)   # fresh fixture restored for later sections
 check(4.5, pg.VOL_WINDOW == 100 and "LIMIT ?" in (HERE / "profit_guard.py").read_text(encoding="utf-8")
       and "params=(pair, VOL_WINDOW)" in (HERE / "profit_guard.py").read_text(encoding="utf-8")
       and "LIMIT 20" not in (HERE / "profit_guard.py").read_text(encoding="utf-8"),
@@ -894,6 +900,10 @@ pg_real.ROOT = _REPO_ROOT
 # leak-audit: ok — same _RealState as pg's LIVE swap above; the same
 # tail restore (or scrub) covers pg_real's view of the file
 pg_real.STATE_FILE = _RealState
+# Keep the live probe deterministic on a slow funding endpoint and avoid a
+# full-history discipline rescan from an unstaged module outside the gate scratch.
+pg_real._FUNDING_CACHE["ZEC/USD"] = (pg_real.FUNDING_NEUTRAL_MULT, pg_real.time.time())
+pg_real._daily_facts = lambda when=None: None
 _lres = pg_real.guard_factor("ZEC/USD", {"added": "2026-09-22T08:55:24-06:00"})
 check(10.6, isinstance(_lres.get("factor"), (int, float)),
       "LIVE: the real book yields a factor")

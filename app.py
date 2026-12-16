@@ -1990,7 +1990,26 @@ def _tide_line() -> str:
         if not hasattr(_bs, "_fleet_tide"):
             import importlib
             _bs = importlib.reload(_bs)
-        pct, state = _bs._fleet_tide()
+        if hasattr(_bs, "_fleet_tide_status"):
+            _st = _bs._fleet_tide_status()
+            pct, state = _st.get("pct"), _st.get("state")
+            if not _st.get("fresh"):
+                _lim = float(getattr(_bs, "TIDE_MAX_AGE_MIN", 120.0))
+                _age = _st.get("age_min")
+                _why = str(_st.get("reason") or "").strip()
+                if _why:
+                    _detail = _why
+                elif isinstance(_age, (int, float)):
+                    _detail = f"latest candle {_age:.0f} min old; limit {_lim:.0f} min"
+                else:
+                    _detail = f"age unknown; limit {_lim:.0f} min"
+                if "limit" not in _detail:
+                    _detail += f"; limit {_lim:.0f} min"
+                return (f"TIDE <span class='dim'>.............</span> "
+                        f"<span style='color:#ff6b5e;'>STALE</span> "
+                        f"<span class='dim'>({_detail}) — no new entries until fresh</span>")
+        else:
+            pct, state = _bs._fleet_tide()
         if state:
             col = {"RISING": "#4be38a", "FLAT": "#ffc36b", "OUT": "#ff6b5e"}[state]
             hint = {"RISING": "the market carries greens — take them",
@@ -2044,7 +2063,19 @@ def _boot_facts_voice(block, no_buy, vol) -> str:
         if not hasattr(_bsf, "_fleet_tide"):
             import importlib
             _bsf = importlib.reload(_bsf)
-        _pct, _tstate = _bsf._fleet_tide()
+        if hasattr(_bsf, "_fleet_tide_status"):
+            _tst = _bsf._fleet_tide_status()
+            _pct, _tstate = _tst.get("pct"), _tst.get("state")
+            if not _tst.get("fresh"):
+                _lim = float(getattr(_bsf, "TIDE_MAX_AGE_MIN", 120.0))
+                _age = _tst.get("age_min")
+                _age_txt = (f"latest candle {_age:.0f} min old"
+                            if isinstance(_age, (int, float))
+                            else "no fresh candles")
+                parts.append(f"tide STALE ({_age_txt}; limit {_lim:.0f} min) — no new buys")
+                _tstate = None
+        else:
+            _pct, _tstate = _bsf._fleet_tide()
         if _tstate:
             parts.append(f"tide {_tstate.lower()}, {_pct:.0f} percent of the fleet up")
     except Exception as exc:
@@ -8451,14 +8482,37 @@ def render_quick_check(cfg: TradingConfig, kraken):
                 # ── THE TIDE (user rule, Aug 26): TIDE OUT = no entries
                 # anywhere. Correlation means every ship sinks together —
                 # one fleet-wide gate instead of per-coin trend checks.
+                # Dec 16: stale/missing tide fails CLOSED (no green), same
+                # as the scanner's pre-funnel gate.
+                _tide_stale = False
+                _tide_age = None
+                _tide_why = ""
                 try:
                     import background_scanner as _bs4
                     if not hasattr(_bs4, "_fleet_tide"):
                         import importlib
                         _bs4 = importlib.reload(_bs4)
-                    _tide_pct, _tide_state = _bs4._fleet_tide()
-                except Exception:
+                    if hasattr(_bs4, "_fleet_tide_status"):
+                        _tst = _bs4._fleet_tide_status()
+                        _tide_pct, _tide_state = _tst.get("pct"), _tst.get("state")
+                        _tide_stale = not bool(_tst.get("fresh"))
+                        _tide_age = _tst.get("age_min")
+                        _tide_why = str(_tst.get("reason") or "")
+                        if _tide_stale:
+                            _tide_pct, _tide_state = None, None
+                    else:
+                        _tide_pct, _tide_state = _bs4._fleet_tide()
+                        _tide_stale = _tide_state is None
+                        if _tide_stale:
+                            _tide_why = "no fresh tide data"
+                except Exception as _tide_exc:
                     _tide_pct, _tide_state = None, None
+                    _tide_stale = True
+                    _tide_why = f"tide read failed: {_tide_exc}"
+                if _tide_state is None or _tide_pct is None:
+                    _tide_stale = True
+                    if not _tide_why:
+                        _tide_why = "no fresh tide data"
                 # ── THE FLAT SIZING FACTOR (Sep 7): the QC mirrors the alert
                 #    path, never disagrees — FLAT sizes half (the stamped
                 #    week: FLAT 22% win vs RISING 57%; the user picked 0.50×).
@@ -8596,6 +8650,9 @@ def render_quick_check(cfg: TradingConfig, kraken):
                 st.session_state["qc_result"]["carry_usd"] = _carry
                 st.session_state["qc_result"]["spend_usd"] = _spend_usd
                 st.session_state["qc_result"]["tide"] = _tide_state
+                st.session_state["qc_result"]["tide_stale"] = bool(_tide_stale)
+                st.session_state["qc_result"]["tide_age_min"] = _tide_age
+                st.session_state["qc_result"]["tide_reason"] = _tide_why
                 # ── THE PERSONAL OUT BAR (Sep 10, the QC mirrors the alert
                 #    path — never disagree): when the tide is OUT, a
                 #    candidate whose quick score clears the coin's PERSONAL
@@ -8729,6 +8786,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                 # brain's NUMBER is advisory since Sep 5 — it sized the
                 # spend above; it no longer blocks the green.)
                 if (sig.action == "buy" and not no_buy
+                        and not _tide_stale
                         and _trend != "FALLING"
                         and ((_tide_state != "OUT") or _lw_pts or _tl_pass)
                         and _spend_usd > 0
@@ -9111,6 +9169,9 @@ def render_quick_check(cfg: TradingConfig, kraken):
     # verdict text and the LED show the same mercy the scanner shows.
     tide_learned_pass = bool(result.get("tide_learned_pass"))
     tide_learned_why = str(result.get("tide_learned_why", "") or "")
+    tide_stale = bool(result.get("tide_stale"))
+    tide_age_min = result.get("tide_age_min")
+    tide_why = str(result.get("tide_reason", "") or "")
     yshape = yesterday.get("shape")
     thin_book = bool(result.get("thin_book"))
     # the ALERT's former floor — context only (Sep 5: the popup floor
@@ -9118,6 +9179,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
     # WOULD have been, kept for the Hail Mary's champion bar)
     champ_floor = float(result.get("champ_floor", 89.0) or 89.0)
     passes = (sig.action == "buy" and not no_buy
+              and not tide_stale
               and goal_ok
               and trend != "FALLING"
               # THE OUT-TIDE LONE-WOLF CARVE-OUT (user rule, Sep 4 — the
@@ -9168,6 +9230,13 @@ def render_quick_check(cfg: TradingConfig, kraken):
             return "SCALP GREEN LIGHT"
         if no_buy:
             return "COOLDOWN — NO BUYS"
+        if tide_stale:
+            _age_txt = (f"latest candle {float(tide_age_min):.0f} min old"
+                        if isinstance(tide_age_min, (int, float)) else "")
+            _why_txt = tide_why or _age_txt or "no fresh tide data"
+            if _age_txt and _age_txt not in _why_txt:
+                _why_txt = f"{_age_txt}; {_why_txt}"
+            return f"NO GREEN — TIDE STALE ({_why_txt})"
         if not rot_ok:  # dead since the lock's retirement (Sep 10)
             return "NO GREEN — ALREADY RAN THIS ROTATION"
         if yshape == "blowoff":
@@ -9205,12 +9274,22 @@ def render_quick_check(cfg: TradingConfig, kraken):
     else:
         _carry_txt, _carry_col = "BOOK UNREADABLE — SPEND YOUR CALL", "a"
     # OUT is red — EXCEPT the lone-wolf carve-out (amber: the solo runner
-    # passes; the 🐺 LED explains why)
-    _tcol2 = ("g" if tide_state == "RISING"
+    # passes; the 🐺 LED explains why). STALE is always red (fail closed).
+    _tcol2 = ("r" if tide_stale
+              else "g" if tide_state == "RISING"
               else "a" if tide_state == "FLAT"
               else "a" if (tide_state == "OUT" and (lw_pts or tide_learned_pass))
               else "r" if tide_state == "OUT"
               else "a")
+    if tide_stale:
+        _age_txt = (f"latest candle {float(tide_age_min):.0f} min old"
+                    if isinstance(tide_age_min, (int, float)) else "")
+        _why_led = tide_why or _age_txt or "no fresh tide data"
+        if _age_txt and _age_txt not in _why_led:
+            _why_led = f"{_age_txt}; {_why_led}"
+        _tide_led = led(f"TIDE STALE — {_why_led}", "r")
+    else:
+        _tide_led = led(f"TIDE {tide_state}" if tide_state else "TIDE: NO DATA", _tcol2)
     if yshape == "blowoff":
         _yled, _ytxt = "r", f"⚠ YESTERDAY THIS HOUR: BLEW OFF — {yesterday.get('detail', '')}"
     elif yshape == "trend":
@@ -9235,7 +9314,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
     status_leds = (
         led("LIQUID" if liquid else f"ILLIQUID < ${cfg.min_volume_usd_24h/1e6:.0f}M", "g" if liquid else "r") +
         led(_pace_txt, "g" if goal_ok else "r") +
-        led(f"TIDE {tide_state}" if tide_state else "TIDE: NO DATA", _tcol2) +
+        _tide_led +
         (led(f"🐺 LONE WOLF — {lw_note}", "a") if lw_pts else "") +
         (led("🌊 TIDE BAR PAID — " + (tide_learned_why or "the learned OUT bar"), "a")
          if tide_learned_pass else "") +

@@ -22,13 +22,14 @@ guard, both of which load lazily):
                 and its five mods enter the narrative data and scale
                 tomorrow's DailyGoal by (1 + CarveOut)
 
-Every modifier is clamped and fail-neutral: an unreadable source is 1.0
-(no opinion), never a phantom tighten or widen. The final CarveOut is
-clamped [0, MaxCarveOut] — the ceiling itself breathes with the regime
-(0.10 x RotationMod x VolMod x TideMod): a strong regime may let an
-allowance run past the old static 10%, a dead tide caps it near 3%, and
-unreadable sources fail OPEN to the old static 10% (never a phantom
-tighten or widen).
+Every modifier is clamped and fail-neutral for the ALLOWANCE math: an
+unreadable source is 1.0 (no opinion), never a phantom tighten or widen.
+The final CarveOut is clamped [0, MaxCarveOut] — the ceiling itself
+breathes with the regime (0.10 x RotationMod x VolMod x TideMod).
+LONE-WOLF PERMISSION IS THE EXCEPTION (Dec 16): it fails CLOSED — all
+five modifiers must be readable and the RCL drift verdict must be fresh
+(<= DRIFT_TTL_MIN), otherwise lone_wolf is False. A discount can never
+come from a stale tide, stale drift, or a null vol_mod.
 """
 from __future__ import annotations
 
@@ -210,9 +211,11 @@ def compute_carve_out(pair: str | None = None,
                       sal_mult: float | None = None,
                       mods: dict | None = None) -> dict:
     """The full named result. `mods` injects modifier values for drives;
-    None sources are neutral 1.0 (recorded as unreadable). Order: the
-    five-mod product, RCL drift, SAL, then suppression/expansion, then
-    the clamp — permission judged on the FINAL allowance."""
+    None sources are neutral 1.0 for the allowance (recorded as
+    unreadable), but lone-wolf permission fails CLOSED when any modifier
+    is None or the RCL drift verdict is stale. Order: the five-mod
+    product, RCL drift, SAL, then suppression/expansion, then the clamp —
+    permission judged on the FINAL allowance."""
     when = when or _now_mst()
     injected = dict(mods or {})
     live = {"fleet": injected.get("fleet", fleet_mod(when)),
@@ -228,14 +231,25 @@ def compute_carve_out(pair: str | None = None,
                           _n(live["vol"]), _n(live["rot"]))
     carve = (BASE_CARVE_OUT * fm * bm * tm * vm * rm)
     # ── RCL (Section 3): drift tightens and kills the lone-wolf mode ──
+    # Freshness (Dec 16): a verdict older than DRIFT_TTL_MIN is STALE —
+    # not evidence of calm or drift. Do not price its x0.8 multiplier,
+    # and block lone-wolf permission below (fail closed).
+    drift_stale = False
     if drift_detected is None:
         try:
             import meta_layers as _ml
-            r = _ml.rcl_last() or {}
-            drift_detected = str(r.get("verdict", "")) not in ("", "UNKNOWN",
-                                                               "NORMAL")
+            if hasattr(_ml, "rcl_fresh"):
+                r, _fresh_drift = _ml.rcl_fresh()
+            else:
+                r, _fresh_drift = (_ml.rcl_last() or {}), False
+            _drift_verdict = str((r or {}).get("verdict", ""))
+            drift_detected = _drift_verdict not in ("", "UNKNOWN", "NORMAL")
+            drift_stale = not bool(_fresh_drift)
+            if drift_stale:
+                drift_detected = False
         except Exception:
             drift_detected = False
+            drift_stale = True
     if drift_detected:
         carve *= DRIFT_MULT
 
@@ -282,8 +296,17 @@ def compute_carve_out(pair: str | None = None,
     max_carve = round(0.10 * rm * vm * tm, 4)
     carve = round(max(CARVE_ABS_MIN, min(max_carve, carve)), 4)
 
+    # Fresh-input gate (Dec 16): lone-wolf permission needs all five
+    # modifiers readable and the drift verdict fresh. Missing/stale input
+    # refuses to run — no discount from old data.
+    fresh_inputs = (
+        all(live[k] is not None
+            for k in ("fleet", "book", "tide", "vol", "rot"))
+        and not drift_stale
+    )
     permission = (
-        carve >= CARVEOUT_THRESHOLD
+        fresh_inputs
+        and carve >= CARVEOUT_THRESHOLD
         and fm >= FLEET_HEALTH_THRESHOLD
         and rm >= ROTATION_THRESHOLD
         and not drift_detected
@@ -311,7 +334,8 @@ def compute_carve_out(pair: str | None = None,
             "mods": {"fleet_mod": live["fleet"], "book_mod": live["book"],
                      "tide_mod": live["tide"], "vol_mod": live["vol"],
                      "rot_mod": live["rot"]},
-            "drift": bool(drift_detected), "sal_mult": sal_mult,
+            "drift": bool(drift_detected), "drift_stale": bool(drift_stale),
+            "fresh_inputs": bool(fresh_inputs), "sal_mult": sal_mult,
             "endgame": endgame, "suppressed": bool(suppress),
             "expanded": bool(expand) and not suppress,
             "max_carve": max_carve}

@@ -79,6 +79,7 @@ FUNDING_NEUTRAL_MULT = 1.0
 DECAY_TAU_MIN = 90.0
 DECAY_FLOOR = 0.7
 VOL_WINDOW = 100          # the guard's DIRECT candle window (Sep 23:
+VOL_MAX_AGE_MIN = 120.0   # Dec 16: stale 1h cache -> vol_ratio None (fail closed)
                           # deepened 20 -> 100 — a stabler realized ATR;
                           # the "deep history" half stays indirect, the
                           # baseline still comes from the rotation cell's
@@ -451,8 +452,11 @@ def channel_verdict(when: datetime | None = None, res: dict | None = None) -> di
 def vol_ratio(pair: str) -> float | None:
     """CurrentVol / BaselineVol: the pair's realized VOL_WINDOW-candle
     volatility over the engine's per-cell std for its rotation.
-    Unreadable -> None. Clamped VOL_MOD_CLAMP at the consumer."""
+    Unreadable or stale (> VOL_MAX_AGE_MIN) -> None (lone-wolf refuses).
+    Clamped VOL_MOD_CLAMP at the consumer."""
     try:
+        if not pair:
+            return None
         import sqlite3
         import pandas as _pd
         from indicators import atr as _atr
@@ -464,6 +468,10 @@ def vol_ratio(pair: str) -> float | None:
         finally:
             cc.close()   # never leak the handle (Windows locks the file)
         if len(df) < VOL_WINDOW:
+            return None
+        _ts_raw = float(df["ts"].iloc[0])
+        _ts_s = _ts_raw / 1000.0 if _ts_raw > 1e11 else _ts_raw
+        if (time.time() - _ts_s) / 60.0 > VOL_MAX_AGE_MIN:
             return None
         df = df.iloc[::-1].reset_index(drop=True)
         cur = float(_atr(df, 14).iloc[-1]) / max(float(df["close"].iloc[-1]), 1e-9)

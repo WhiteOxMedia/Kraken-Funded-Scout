@@ -749,7 +749,7 @@ def _setup_family(row: dict) -> str:
     if route.startswith("contest-mover") or route.startswith("mover"):
         return "SCOUT MOVER"
     if route.startswith("sure"):
-        return "SURE-THING"
+        return "RETIRED-SURE"
     return "OTHER"
 
 

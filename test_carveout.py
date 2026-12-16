@@ -112,8 +112,9 @@ check("2.3 a dead tide NEVER grants lone-wolf mode",
       r["lone_wolf"] is False and r["suppressed"] is True)
 NEUTRAL = {"fleet": None, "book": None, "tide": 1.0, "vol": None, "rot": 1.0}
 r2 = _carve(NEUTRAL)
-check("2.4 neutral mods -> the base allowance, mode ON, scale 1.0",
-      abs(r2["carve"] - 0.05) < 1e-9 and r2["lone_wolf"] is True
+check("2.4 neutral allowance, missing mods -> mode OFF (fresh-input fail-closed), scale 1.0",
+      abs(r2["carve"] - 0.05) < 1e-9 and r2["lone_wolf"] is False
+      and r2["fresh_inputs"] is False
       and abs(r2["lw_scale"] - 1.0) < 1e-9, r2)
 r3 = _carve(NEUTRAL, drift=True)
 check("2.5 drift tightens (x0.8) and kills the mode",
@@ -212,6 +213,33 @@ check("2H.7 a sub-threshold NON-floor tide (tm 0.7) still suppresses "
 check("2H.8 the discount scale reads the regime (the 0.5 floor here — "
       "a dead tide's hatch stays humble)",
       abs(r_out["lw_scale"] - 0.5) < 1e-9, r_out["lw_scale"])
+_FRESH_ALL = {"fleet": 1.0, "book": 0.8, "tide": 0.5, "vol": 1.0,
+              "rot": 1.0}
+_r_miss = _carve({"fleet": 1.0, "book": 0.8, "tide": 0.5,
+                  "vol": None, "rot": 1.0})
+check("2H.9 a null vol_mod closes lone-wolf permission (fresh-input fail-closed)",
+      _r_miss["lone_wolf"] is False and _r_miss["fresh_inputs"] is False,
+      _r_miss)
+_orig_rcl_fresh = ml.rcl_fresh
+try:
+    ml.rcl_fresh = lambda max_age_min=None, now_ts=None: (
+        {"verdict": "MILD DRIFT", "ts": 0.0}, False)
+    _r_stale = co.compute_carve_out(when=NOW, drift_detected=None,
+                                    sal_mult=1.0, mods=_FRESH_ALL)
+    check("2H.10 a stale drift verdict closes lone-wolf permission "
+          "and its old x0.8 is not priced",
+          _r_stale["lone_wolf"] is False and _r_stale["drift_stale"] is True
+          and _r_stale["drift"] is False and _r_stale["fresh_inputs"] is False,
+          _r_stale)
+    ml.rcl_fresh = lambda max_age_min=None, now_ts=None: (
+        {"verdict": "NORMAL", "ts": ml.time.time()}, True)
+    _r_fresh = co.compute_carve_out(when=NOW, drift_detected=None,
+                                    sal_mult=1.0, mods=_FRESH_ALL)
+    check("2H.11 fresh inputs + fresh NORMAL drift open the hatch",
+          _r_fresh["lone_wolf"] is True and _r_fresh["fresh_inputs"] is True,
+          _r_fresh)
+finally:
+    ml.rcl_fresh = _orig_rcl_fresh
 # (3.1-3.2 compare pure relationships between section-2 results — every
 # side must read the SAME regime; the live phase leaked in once and
 # flipped 3.2 when the real contest clock crossed the window — the

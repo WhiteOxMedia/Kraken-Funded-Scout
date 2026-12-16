@@ -26,7 +26,8 @@ class _FakeCarve:
 
     @staticmethod
     def gate(pair=None, **_kw):
-        return {"carve": 0.03, "lone_wolf": True, "lw_scale": 1.0}
+        return {"carve": 0.03, "lone_wolf": True, "lw_scale": 1.0,
+                "fresh_inputs": True}
 
     @staticmethod
     def required_own_move(res=None):
@@ -174,7 +175,8 @@ check("bar floor below desktop floor", bs.LONE_WOLF_BAR_FLOOR < bs.LONE_WOLF_DES
 class _TightCarve:
     @staticmethod
     def gate(pair=None, **_kw):
-        return {"carve": 0.02, "lone_wolf": True, "lw_scale": 1.5}
+        return {"carve": 0.02, "lone_wolf": True, "lw_scale": 1.5,
+                "fresh_inputs": True}
 
     @staticmethod
     def required_own_move(res=None):
@@ -200,7 +202,8 @@ sys.modules["carve_out"] = _FakeCarve
 class _DeniedCarve:
     @staticmethod
     def gate(pair=None, **_kw):
-        return {"carve": 0.03, "lone_wolf": False, "lw_scale": 1.0}
+        return {"carve": 0.03, "lone_wolf": False, "lw_scale": 1.0,
+                "fresh_inputs": True}
 
     @staticmethod
     def required_own_move(res=None):
@@ -212,6 +215,30 @@ bs._tide_cache.update(ts=time.time(), pct=20.0, state="OUT")
 fx = reset(pct=11.2)
 pts, note = bs.lone_wolf_discount(fx, "XMR/USD")
 check("OUT + big move with permission DENIED -> no discount",
+      pts == 0 and note == "", f"pts={pts} note={note!r}")
+sys.modules["carve_out"] = _FakeCarve
+
+# ── 14. STALE INPUT NEVER EARNS A DISCOUNT (Dec 16) ──────────────────
+# The gate may carry an old/stored permission, but fresh_inputs False
+# (stale drift verdict, null vol_mod, unreadable modifier) refuses.
+
+
+class _StaleInputCarve:
+    @staticmethod
+    def gate(pair=None, **_kw):
+        return {"carve": 0.03, "lone_wolf": True, "lw_scale": 1.0,
+                "fresh_inputs": False}
+
+    @staticmethod
+    def required_own_move(res=None):
+        return 5.0
+
+
+sys.modules["carve_out"] = _StaleInputCarve
+bs._tide_cache.update(ts=time.time(), pct=37.0, state="FLAT")
+fx = reset(pct=11.2)
+pts, note = bs.lone_wolf_discount(fx, "XMR/USD")
+check("stale/missing carve inputs -> no discount (fresh_inputs False)",
       pts == 0 and note == "", f"pts={pts} note={note!r}")
 sys.modules["carve_out"] = _FakeCarve
 

@@ -511,6 +511,25 @@ def rcl_last() -> dict | None:
     return r or None
 
 
+def rcl_fresh(max_age_min: float | None = None,
+              now_ts: float | None = None) -> tuple[dict | None, bool]:
+    """(rcl_last, fresh). Fresh = a stored verdict with a ts no older
+    than DRIFT_TTL_MIN (4h) — a 5-hour-old drift verdict is not evidence
+    of drift or calm; lone-wolf permission fails closed on it."""
+    r = rcl_last()
+    if not r:
+        return None, False
+    try:
+        _ts = float(r.get("ts") or 0.0)
+    except Exception:
+        return r, False
+    if _ts <= 0:
+        return r, False
+    _ttl = DRIFT_TTL_MIN if max_age_min is None else float(max_age_min)
+    _now = time.time() if now_ts is None else float(now_ts)
+    return r, ((_now - _ts) / 60.0) <= _ttl
+
+
 # ═══════════════ SECTION 2 — THE SELF-AUDIT LAYER ═══════════════
 def audit_close(row: dict, watch: dict | None = None,
                 when: datetime | None = None) -> dict:

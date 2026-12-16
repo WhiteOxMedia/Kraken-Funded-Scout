@@ -1750,7 +1750,15 @@ EXIT_GRACE_RISE = 0.05        # ...exit_mod this much above the entry stamp
 # checks a minute missing for an hour; override with SCOUT_LOST_ROW_MIN.
 LOST_ROW_MIN = float(os.environ.get("SCOUT_LOST_ROW_MIN") or 60.0)
 TIDE_OUT_MAX = 35.0
-_tide_cache = {"ts": 0.0, "pct": None, "state": None}
+# THE CANDLE-AGE LIMIT (Dec 16): 1h breadth candles + a 5m cache. Two
+# hours allows the newest closed 1h candle (up to 60 min old) plus one
+# missed scan/replace cycle; older than that is not the live fleet.
+TIDE_MAX_AGE_MIN = 120.0
+TIDE_CACHE_DB = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "ohlcv_cache.db")
+_tide_cache = {"ts": 0.0, "pct": None, "state": None, "checked": False,
+               "fresh": False, "age_min": None, "candle_ts": None,
+               "reason": "no reading"}
 _tide_last_state = None
 
 
@@ -1763,20 +1771,70 @@ def _tide_class(pct: float) -> str:
     return "FLAT"
 
 
-def _fleet_tide(max_age_s: int = 300):
-    """(breadth_pct, state) — % of the cached universe above its EMA21."""
+def _tide_status_copy(_now: float) -> dict:
+    _st = dict(_tide_cache)
+    _ct = _st.get("candle_ts")
+    if _ct is not None:
+        try:
+            _age = max(0.0, (_now - float(_ct)) / 60.0)
+            _st["age_min"] = round(_age, 1)
+            if _age > TIDE_MAX_AGE_MIN:
+                _st.update(pct=None, state=None, fresh=False,
+                           reason=(f"latest candle {_age:.0f} min old "
+                                   f"(limit {TIDE_MAX_AGE_MIN:.0f} min)"))
+        except Exception:
+            pass
+    return _st
+
+
+def _fleet_tide_status(max_age_s: int = 300, db_path: str | None = None,
+                       now_ts: float | None = None) -> dict:
+    """Full tide reading with freshness. Fresh = newest 1h candle is no
+    older than TIDE_MAX_AGE_MIN. Stale or missing -> fresh False, pct
+    None, state None, and a reason the console can show. Callers must
+    fail closed when fresh is False."""
     import time as _time
-    _now = _time.time()
-    if _tide_cache["pct"] is not None and _now - _tide_cache["ts"] < max_age_s:
-        return _tide_cache["pct"], _tide_cache["state"]
+    _now = _time.time() if now_ts is None else float(now_ts)
+    _use_cache = db_path is None and now_ts is None
+    if _use_cache and _now - float(_tide_cache.get("ts") or 0.0) < max_age_s:
+        if _tide_cache.get("checked"):
+            return _tide_status_copy(_now)
+        # Test/drive injection through the legacy cache shape.
+        if _tide_cache.get("pct") is not None:
+            return {"pct": _tide_cache.get("pct"),
+                    "state": _tide_cache.get("state"), "fresh": True,
+                    "age_min": _tide_cache.get("age_min"),
+                    "candle_ts": _tide_cache.get("candle_ts"), "reason": ""}
+    _db = db_path or TIDE_CACHE_DB
     try:
+        if not os.path.exists(_db):
+            raise FileNotFoundError(
+                f"candle cache missing: {os.path.basename(str(_db))}")
         import sqlite3
         import pandas as _pd
         from indicators import ema as _ema
-        _cc = sqlite3.connect(os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                           "ohlcv_cache.db"))
-        _rows = _cc.execute("SELECT pair, ts, close FROM ohlcv ORDER BY pair, ts").fetchall()
-        _cc.close()
+        _cc = sqlite3.connect(_db)
+        try:
+            _rows = _cc.execute(
+                "SELECT pair, ts, close FROM ohlcv ORDER BY pair, ts").fetchall()
+        finally:
+            _cc.close()
+        if not _rows:
+            raise ValueError("no candles in candle cache")
+        _max_raw = max(float(r[1]) for r in _rows)
+        _max_s = _max_raw / 1000.0 if _max_raw > 1e11 else _max_raw
+        _age_min = max(0.0, (_now - _max_s) / 60.0)
+        if _age_min > TIDE_MAX_AGE_MIN:
+            _st = {"pct": None, "state": None, "fresh": False,
+                   "age_min": round(_age_min, 1), "candle_ts": _max_s,
+                   "reason": (f"latest candle {_age_min:.0f} min old "
+                              f"(limit {TIDE_MAX_AGE_MIN:.0f} min)")}
+            if _use_cache:
+                _tide_cache.update(ts=_now, pct=None, state=None,
+                                   checked=True, fresh=False,
+                                   age_min=_st["age_min"],
+                                   candle_ts=_max_s, reason=_st["reason"])
+            return _st
         _series = {}
         for _p, _ts, _c in _rows:
             _series.setdefault(_p, []).append(_c)
@@ -1789,13 +1847,38 @@ def _fleet_tide(max_age_s: int = 300):
             if _closes[-1] > _trend:
                 _above += 1
         if _total < 10:
-            return None, None
+            raise ValueError(f"only {_total} pairs (need >= 10)")
         _pct = 100.0 * _above / _total
         _state = _tide_class(_pct)
-        _tide_cache.update(ts=_now, pct=_pct, state=_state)
-        return _pct, _state
-    except Exception:
+        _st = {"pct": _pct, "state": _state, "fresh": True,
+               "age_min": round(_age_min, 1), "candle_ts": _max_s,
+               "reason": ""}
+        if _use_cache:
+            _tide_cache.update(ts=_now, pct=_pct, state=_state,
+                               checked=True, fresh=True,
+                               age_min=_st["age_min"],
+                               candle_ts=_max_s, reason="")
+        return _st
+    except Exception as _exc:
+        _reason = str(_exc) or "tide read failed"
+        _st = {"pct": None, "state": None, "fresh": False,
+               "age_min": None, "candle_ts": None, "reason": _reason}
+        if _use_cache:
+            _tide_cache.update(ts=_now, pct=None, state=None, checked=True,
+                               fresh=False, age_min=None, candle_ts=None,
+                               reason=_reason)
+        return _st
+
+
+def _fleet_tide(max_age_s: int = 300, db_path: str | None = None,
+                now_ts: float | None = None):
+    """(breadth_pct, state) — % of the cached universe above its EMA21.
+    A stale or missing reading fails closed: (None, None)."""
+    _st = _fleet_tide_status(max_age_s=max_age_s, db_path=db_path,
+                             now_ts=now_ts)
+    if not _st.get("fresh"):
         return None, None
+    return _st.get("pct"), _st.get("state")
 
 
 # ── LONE WOLF EXCEPTION (user rule, Aug 31: "make an exception in low
@@ -3019,12 +3102,15 @@ def lone_wolf_discount(exchange, pair: str, max_age_s: float = 900.0) -> tuple[i
         _cres = _co.gate(pair=pair)
         req = float(_co.required_own_move(_cres))
         _lw_scale = float(_cres.get("lw_scale") or 1.0)
-        _mode = bool(_cres.get("lone_wolf"))
+        # Fresh inputs are the permission: no stale tide, drift verdict,
+        # vol_mod, or null modifier can ever earn a discount (Dec 16).
+        _mode = (bool(_cres.get("lone_wolf"))
+                 and _cres.get("fresh_inputs") is True)
     except Exception:
         req, _lw_scale, _mode = LONE_WOLF_MOVE_MIN, 1.0, False
     big = req * 1.6                       # the old 5->8 tier ratio
-    if _ts == "OUT" and not _mode:
-        return 0, ""                      # the permission gate: hatch closed
+    if not _mode:
+        return 0, ""                      # stale/missing inputs: no discount
     _why_tail = f" ({_tp:.0f}% of the fleet up; carve req {req:.1f}%)"
     if own >= big:
         return int(round(LONE_WOLF_PTS_BIG * _lw_scale)), f"+{own:.0f}% on her own {_tide_txt}{_why_tail}"
@@ -3512,11 +3598,10 @@ def _begin_fire_snapshot(exchange, pair: str, quick_conf, **extras) -> dict:
 
 def _deep_read(exchange, pair, cfg):
     """The deep scan: the 1h x 200 strategy read behind every fire-time
-    verdict. ONE implementation (Sep 7): the champion path's closure and
-    the Sure Thing's pre-fire gate both call this — every popup is
-    brain-read BEFORE it fires (the Sep 6 post-entry waiver retired at
-    the user's call). Returns (signal, df) or (None, None). Never
-    raises — the callers own the fail-closed decision."""
+    verdict. ONE implementation (Sep 7): every popup route calls this —
+    every popup is brain-read BEFORE it fires (the Sep 6 post-entry
+    waiver retired at the user's call). Returns (signal, df) or
+    (None, None). Never raises — the callers own the fail-closed decision."""
     try:
         import pandas as _pd
         from strategy import evaluate_strategy as _eval_deep, \
@@ -4154,7 +4239,7 @@ def _weakened_fire_size(pair: str, base_spend: float,
 
 
 def _economics_plan_for(pair: str, goal_pct: float, stop_pct: float):
-    """The shared money verdict for every fire path (champion + Sure Thing).
+    """The shared money verdict for every fire path (champion + mover).
 
     Returns the strategy_economics.assess() plan, or None when the account or
     ledger cannot be read (callers fail closed: no new risk). It never writes
@@ -6753,9 +6838,8 @@ def _popup_already_watched(pair: str) -> bool:
     state leaked — a manual sell with no tombstone sync left the pair
     gated for the rest of the rotation). The merged WATCHING rows live
     in HER WORDS; the wipe row is a distinct event from the watcher.
-    Checked on all three contest BUY routes (champion, Sure Thing
-    breakout, mover) — the bot's own DCA 'BUY MORE' is a different book
-    and stays ungated."""
+    Checked on every contest BUY route (champion, mover) — the bot's
+    own DCA 'BUY MORE' is a different book and stays ungated."""
     try:
         if pair in _load_contest_watch():
             _log_suppression(pair, "already-watched",
@@ -6892,14 +6976,14 @@ def auto_track_popup(pair: str, entry: float, size: float, goal_pct: float,
                      buy_low: dict | None = None,
                      buy_low_rank: dict | None = None) -> bool:
     """THE POPUP IS THE CONTRACT (Sep 21): every popup that fires —
-    champion, Sure Thing, mover, DCA — auto-tracks at fire time. One
-    writer for every route: never displaces an entry the user already
-    has, never resurrects a row the machine itself closed (the GET OUT
-    auto-close removes it — a later fire re-adds fresh).
+    champion, mover, DCA — auto-tracks at fire time. One writer for
+    every route: never displaces an entry the user already has, never
+    resurrects a row the machine itself closed (the GET OUT auto-close
+    removes it — a later fire re-adds fresh).
 
     THE DEATH FLOOR sits here too (Nov 12): this is the single writer for
-    every popup route, so a Sure Thing or mover cannot add a row while the
-    marked book is at/below $9,850 even if its own gates passed."""
+    every popup route, so no route can add a row while the marked book is
+    at/below $9,850 even if its own gates passed."""
     try:
         _at_watch = _load_contest_watch() or {}
         _at_marks = {}
@@ -9848,6 +9932,24 @@ def main():
             logger.info("  %s %s signal suppressed — longs only (never short)", asset, signal.action.upper())
             return
 
+        # ── THE TIDE FRESHNESS GATE (Dec 16): stale/missing tide = no buys.
+        #    A 17-hour-old candle read is not a live breadth; fail closed
+        #    ahead of every route, popup and bridge write.
+        if is_buy:
+            _tide_gate = _fleet_tide_status()
+            if not _tide_gate.get("fresh"):
+                _tide_why = str(_tide_gate.get("reason") or "no fresh tide")
+                _tide_msg = (f"TIDE STALE — {_tide_why}; no buys "
+                             f"(limit {TIDE_MAX_AGE_MIN:.0f} min)")
+                logger.warning("  %s — %s refused before the funnel",
+                               _tide_msg, asset)
+                try:
+                    _log_suppression(pair, "tide-stale", _tide_msg,
+                                     quick=float(signal.confidence))
+                except Exception:
+                    pass
+                return
+
         # ── THE BREAKOUT GATE (Nov 15) — THE FIRE CHOKE POINT. Every route
         #    (champion, fast, opportunistic, mover) reaches the popup and the
         #    bridge through here, so the measured rule is judged exactly once,
@@ -10028,8 +10130,8 @@ def main():
 
         def _do_deep_read():
             # (Sep 7) ONE implementation lives module-level (_deep_read):
-            # the Sure Thing's pre-fire gate shares it, so every popup —
-            # champion or coil — is brain-read before it fires.
+            # every popup route shares it, so every candidate is
+            # brain-read before it fires.
             return _deep_read(exchange, pair, cfg)
 
         # ── SEPARATED GATES: the DESKTOP alert (contest) uses the original

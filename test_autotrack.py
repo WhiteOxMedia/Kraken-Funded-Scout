@@ -128,20 +128,22 @@ check("GET OUT push carries the FULL reasons (why + position facts)",
 check("clear only AFTER the call (a cleared row always got its popup)",
       0 < bs.find('_speak_server(f"Get out now!')
       < bs.find("watch[pair] = None", gi))   # scoped AFTER the close block: the saver's docstring mentions the tombstone too
-push_i = bs.find("def _push_to_phone")
+push_i = bs.find("def _push_to_phone(")
 send_i = bs.find("def _send_ntfy")
+_call_i = bs.find("ntfy_ok = bool(_send_ntfy(", push_i)
 check("push actually SENDS (attempt 1/2 rides _send_ntfy — the one pipe "
       "every path shares — and that pipe holds the urlopen send)",
-      send_i > 0
+      send_i > 0 and push_i > 0 and _call_i > push_i
       and "urllib.request.urlopen(req, timeout=20 if attach_path else 10)" in bs[send_i:send_i + 2600]
-      and "_send_ntfy(str(text), prio, \"attempt 1/2\", attach_path=wav_path," in bs[push_i:push_i + 6000]
+      and '_send_ntfy(str(text), prio, "attempt 1/2",' in bs[_call_i:_call_i + 400]
+      and "attach_path=wav_path" in bs[_call_i:_call_i + 400]
       # Nov 25: the Scout Pro push carries its own title on both attempts
-      and "title=title)" in bs[push_i:push_i + 6000])
+      and "title=title" in bs[_call_i:_call_i + 400])
 check("voice attach rides the one pipe (the Oct 9 cure: wav bytes ARE "
       "the push body on the attachment route, retry carries it too)",
       "attach_path" in bs[send_i:send_i + 2600]
       and bs[send_i:send_i + 2600].count('attach_path') >= 2
-      and '"attach": wav_path' in bs[push_i:push_i + 6000])
+      and '"attach": wav_path' in bs[push_i:push_i + 9000])
 check("push success is logged (never a silent maybe)", "PUSHED (" in bs)
 check("push failure is logged (never silent)", "phone push failed" in bs)
 
