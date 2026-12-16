@@ -4298,6 +4298,7 @@ def _no_pick_advice() -> str:
         return "the funnel's rejection log is unreadable right now"
 
 
+# QC auto pace cache: keep the last good pace, and mark it stale on a failed read.
 _WL_QC_PACE_CACHE = (Path(__file__).resolve().parent / "scratch"
                      / "worth_ladder_last_good_pace.json")
 
