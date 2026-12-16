@@ -113,68 +113,63 @@ def _decided(rotation_id: str) -> bool:
 _QC_THREAD_LOCK = threading.RLock()
 _QC_LOCK_RETRY_S = 0.02
 _QC_LOCK_TIMEOUT_S = 10.0
-_QC_LOCK_STALE_S = 30.0
-
-
-def _qc_pid_alive(pid: int) -> bool:
-    try:
-        if os.name == "nt":
-            import ctypes
-            h = ctypes.windll.kernel32.OpenProcess(0x00100000, False, int(pid))
-            if h:
-                ctypes.windll.kernel32.CloseHandle(h)
-                return True
-            return False
-        os.kill(int(pid), 0)
-        return True
-    except Exception:
-        return True
 
 
 @contextlib.contextmanager
 def _decision_lock():
     """Cross-thread + cross-process lock for the check-and-write part of a
     QC decision. Two Streamlit reruns cannot both pass the undecided check;
-    the loser waits, sees the ledger row and raises before any write/apply."""
+    the loser waits, sees the ledger row and raises before any write/apply.
+    Uses the OS file lock (released automatically if a process crashes),
+    so lock-file content or a stale PID can never unlock a live decision."""
     lock_path = Path(str(LEDGER_FILE) + ".lock")
     with _QC_THREAD_LOCK:
-        token = f"{os.getpid()}|{time.time()}|{uuid.uuid4().hex}"
-        deadline = time.monotonic() + _QC_LOCK_TIMEOUT_S
-        while True:
-            try:
-                lock_path.parent.mkdir(parents=True, exist_ok=True)
-                fd = os.open(str(lock_path),
-                             os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-                try:
-                    os.write(fd, token.encode("utf-8"))
-                finally:
-                    os.close(fd)
-                break
-            except FileExistsError:
-                try:
-                    parts = lock_path.read_text(encoding="utf-8").split("|")
-                    pid = int(parts[0])
-                    ts = float(parts[1])
-                except Exception:
-                    pid, ts = 0, 0.0
-                age = (time.time() - ts) if ts else 9999.0
-                if (age > _QC_LOCK_STALE_S
-                        or (pid > 0 and pid != os.getpid()
-                            and not _qc_pid_alive(pid))):
-                    try:
-                        lock_path.unlink()
-                    except Exception:
-                        pass
-                    continue
-                if time.monotonic() >= deadline:
-                    raise RuntimeError("worth ladder decision lock busy")
-                time.sleep(_QC_LOCK_RETRY_S)
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(str(lock_path), os.O_CREAT | os.O_RDWR)
+        locked = False
         try:
+            if os.fstat(fd).st_size == 0:
+                try:
+                    os.write(fd, b" ")
+                except Exception:
+                    pass
+            deadline = time.monotonic() + _QC_LOCK_TIMEOUT_S
+            while True:
+                try:
+                    os.lseek(fd, 0, os.SEEK_SET)
+                    if os.name == "nt":
+                        import msvcrt
+                        msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+                    else:
+                        import fcntl
+                        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    locked = True
+                    break
+                except OSError:
+                    if time.monotonic() >= deadline:
+                        raise RuntimeError("worth ladder decision lock busy")
+                    time.sleep(_QC_LOCK_RETRY_S)
+            try:
+                os.lseek(fd, 0, os.SEEK_SET)
+                os.ftruncate(fd, 0)
+                os.write(fd, f"{os.getpid()}|{time.time()}|{uuid.uuid4().hex}".encode())
+            except Exception:
+                pass
             yield
         finally:
+            if locked:
+                try:
+                    os.lseek(fd, 0, os.SEEK_SET)
+                    if os.name == "nt":
+                        import msvcrt
+                        msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+                    else:
+                        import fcntl
+                        fcntl.flock(fd, fcntl.LOCK_UN)
+                except Exception:
+                    pass
             try:
-                if lock_path.read_text(encoding="utf-8").strip() == token:
-                    lock_path.unlink()
+                os.close(fd)
             except Exception:
                 pass
 

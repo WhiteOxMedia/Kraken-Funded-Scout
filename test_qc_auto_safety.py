@@ -194,9 +194,15 @@ def test_concurrent_decisions():
               and len(rej_rows) == 1 and not rej_applies
               and abs(wl.current_floor_frac() - floor) < 1e-9,
               (rej_successes, rej_errors, rej_rows, rej_applies))
-        check("ATOMIC 3 no lock file is left behind",
-              not Path(str(wl.LEDGER_FILE) + ".lock").exists(),
-              list(tmp.iterdir()))
+        pay3 = wl.propose_from_rotation(
+            rotation_id="2026-12-16-atomic-after", score=80.0,
+            realized_usd=40.0, total_left_usd=0.0, current_floor=floor)
+        after = wl.qc_decide(pay3, operator="rerun", decision="rejected",
+                             reason="lock released")
+        check("ATOMIC 3 lock is released after the concurrent calls",
+              after.get("decision") == "rejected"
+              and after.get("applied") is False,
+              after)
     finally:
         wl.EVIDENCE_DIR, wl.LEDGER_FILE, wl.CONSOLE_STATE = saved[:3]
         for key, val in (("WORTH_LADDER_ENABLED", saved[3]),
