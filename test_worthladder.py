@@ -276,52 +276,117 @@ check("FLAG off -> the ladder is inert (no candidates, no rows)",
                                current_floor=0.25) is None
       and len(wl._ledger_rows(kind="candidate")) == _n1)
 
-# - 12. THE QC OPERATOR SURFACE (user ask, Oct 6): the plate's
-# confirm/reject buttons, wired to qc_decide with the armed-cell
-# checksum shown BEFORE any confirm.
-check("QC SURFACE the plate mounts confirm/reject controls",
+# - 12. THE QC AUTO SURFACE (user rule, Dec 16): no operator prompt,
+# no confirm/reject buttons. The ladder decides pending candidates by
+# its own exit-watch bar, applies passes, drops failures, logs one line
+# with the choice and reason, and the console is read-only.
+check("QC AUTO the plate mounts the read-only QC surface",
       "def _worth_ladder_qc_controls" in _app
       and _app.count(chr(10) + "    _worth_ladder_qc_controls()") == 1
       and "st.markdown(_discipline_plate(), unsafe_allow_html=True)"
       in _app)
 _qc_start = _app.find("def _worth_ladder_qc_controls")
-check("QC SURFACE the armed-cell checksum renders before any confirm",
-      _qc_start > -1
-      and _app.find("_wlq.armed_cell_checksum()", _qc_start) > -1
-      and _app.find("_wlq.armed_cell_checksum()", _qc_start)
-      < _app.find("CONFIRM", _qc_start)
-      and "armed cell is" in _app)
+_qc_end = _app.find(chr(10) + "def ", _qc_start + 1)
+_qc_body = _app[_qc_start:(_qc_end if _qc_end > -1 else None)]
+check("QC AUTO the console no longer asks for a click or shows Decide once",
+      "Decide once" not in _app
+      and ".button(" not in _qc_body
+      and "CONFIRM" not in _qc_body
+      and "REJECT" not in _qc_body)
+check("QC AUTO the console runs auto_decide_pending and shows reasons read only",
+      "auto_decide_pending" in _qc_body
+      and "read only" in _qc_body.lower()
+      and "reason" in _qc_body)
+check("QC AUTO the console wires the gate channel applier automatically",
+      "channel_apply" in _qc_body
+      and "_tbwq.apply_staged_pool_min" in _qc_body
+      and "pool_min" in _qc_body)
 # the flag-off pin above disarmed the env: re-arm for the QC section
 os.environ["WORTH_LADDER_ENABLED"] = "1"
-_mint = wl.propose_from_rotation(rotation_id="2026-10-06-plate-qc",
-                                 score=88.0, realized_usd=30.0,
-                                 total_left_usd=0.0, current_floor=0.25)
-check("QC SURFACE a minted candidate carries the payload the buttons need",
-      _mint["verdict"] == "PROVEN"
-      and _mint.get("evidence_checksum")
-      and _mint.get("candidate_floor") == 0.275)
-# the EXACT payload dict the plate's buttons build, then the EXACT call
-# the reject button makes:
-_pay = {"rotation_id": str(_mint.get("rotation_id")),
-        "verdict": str(_mint.get("verdict") or "PROVEN"),
-        "candidate_floor": _mint.get("candidate_floor"),
-        "current_floor": _mint.get("current_floor"),
-        "score": _mint.get("score"),
-        "evidence_checksum": str(_mint.get("evidence_checksum") or "")}
-_res_rej = wl.qc_decide(_pay, operator="plate", decision="rejected",
-                        reason="operator rejected on the plate")
-check("QC SURFACE the reject button's call rejects ONCE with provenance",
-      _res_rej["applied"] is False
-      and _res_rej["decision"] == "rejected"
-      and _res_rej["operator"] == "plate"
-      and wl._ledger_rows(kind="qc_decision")[-1]["operator"] == "plate")
+import logging as _logging
+class _QCCapture(_logging.Handler):
+    def __init__(self):
+        super().__init__(level=_logging.INFO)
+        self.lines = []
+    def emit(self, record):
+        self.lines.append(record.getMessage())
+_auto_saved = (wl.EVIDENCE_DIR, wl.LEDGER_FILE, wl.CONSOLE_STATE)
+_auto_dir = _sbx / "auto_qc"
+wl.EVIDENCE_DIR = _auto_dir / "evidence"
+wl.LEDGER_FILE = wl.EVIDENCE_DIR / "worth_ladder_ledger.jsonl"
+wl.CONSOLE_STATE = _auto_dir / "console_state.json"
 try:
-    wl.qc_decide(_pay, operator="plate", decision="rejected")
-    _double = False
-except ValueError:
-    _double = True
-check("QC SURFACE a decided rotation can never re-decide through the plate",
-      _double)
+    _auto_watch = [{"pair": "A/USD", "entry": 1.0, "size": 5000.0,
+                    "goal_pct": 2.0},
+                   {"pair": "B/USD", "entry": 1.0, "size": 5000.0,
+                    "goal_pct": 2.0}]
+    _p_auto = wl.propose_from_rotation(rotation_id="2026-12-16-auto-pass",
+                                       score=80.0, realized_usd=40.0,
+                                       total_left_usd=0.0, current_floor=0.25)
+    _cap_auto = _QCCapture()
+    wl.logger.addHandler(_cap_auto)
+    try:
+        _auto_res = wl.auto_decide_pending(watch_rows=_auto_watch,
+                                           daily_pace=240.0)
+    finally:
+        wl.logger.removeHandler(_cap_auto)
+    check("QC AUTO a candidate that passes the bar applies itself",
+          len(_auto_res) == 1 and _auto_res[0]["choice"] == "APPLIED"
+          and _auto_res[0]["applied"] is True
+          and _auto_res[0]["decision"] == "confirmed"
+          and abs(wl.current_floor_frac() - 0.275) < 1e-9
+          and _auto_res[0]["operator"] == "auto", (_auto_res, wl.current_floor_frac()))
+    check("QC AUTO the pass logs one line with choice and reason",
+          len(_cap_auto.lines) == 1
+          and "QC AUTO: APPLIED 2026-12-16-auto-pass" in _cap_auto.lines[0]
+          and "bar passed" in _cap_auto.lines[0], _cap_auto.lines)
+    _auto_sum = wl.evidence_summary()
+    check("QC AUTO the pass leaves no pending and stores the reason read-only",
+          not _auto_sum["pending"]
+          and _auto_sum["qc"][-1].get("reason", "").startswith("bar passed")
+          and _auto_sum["qc"][-1].get("operator") == "auto", _auto_sum["qc"][-1])
+    _p_fail = wl.propose_from_rotation(rotation_id="2026-12-16-auto-fail",
+                                       score=80.0, realized_usd=40.0,
+                                       total_left_usd=0.0,
+                                       current_floor=wl.current_floor_frac())
+    _cap_drop = _QCCapture()
+    wl.logger.addHandler(_cap_drop)
+    try:
+        _drop_res = wl.auto_decide_pending(watch_rows=[], daily_pace=240.0)
+    finally:
+        wl.logger.removeHandler(_cap_drop)
+    check("QC AUTO a candidate that fails the bar drops itself",
+          len(_drop_res) == 1 and _drop_res[0]["choice"] == "DROPPED"
+          and _drop_res[0]["applied"] is False
+          and _drop_res[0]["decision"] == "rejected"
+          and "empty watch book" in _drop_res[0]["reason"]
+          and abs(wl.current_floor_frac() - 0.275) < 1e-9, _drop_res)
+    check("QC AUTO the drop logs one line with choice and reason",
+          len(_cap_drop.lines) == 1
+          and "QC AUTO: DROPPED 2026-12-16-auto-fail" in _cap_drop.lines[0]
+          and "empty watch book" in _cap_drop.lines[0], _cap_drop.lines)
+    check("QC AUTO a decided candidate never decides again",
+          wl.auto_decide_pending(watch_rows=_auto_watch,
+                                 daily_pace=240.0) == []
+          and len(_cap_drop.lines) == 1)
+    _chan_auto_calls = []
+    def _auto_chan_apply():
+        _chan_auto_calls.append(1)
+        return {"applied": True, "pool_min": 0.30}
+    _gp_auto = wl.propose_from_recommendation(
+        {"recommendation": 0.30, "n_priced": 6, "stable": True,
+         "mode": "walked", "proposal": {"pool_min": 0.30}},
+        source="pool_min_weekly", channel="pool_min", week_key="2026-W51")
+    _wall_before = wl.current_floor_frac()
+    _g_auto = wl.auto_decide_pending(
+        watch_rows=_auto_watch, daily_pace=240.0,
+        channel_apply={"pool_min": _auto_chan_apply})
+    check("QC AUTO a gate channel applies automatically and leaves the worth floor alone",
+          len(_g_auto) == 1 and _g_auto[0]["choice"] == "APPLIED"
+          and _g_auto[0]["applied"] is True and len(_chan_auto_calls) == 1
+          and wl.current_floor_frac() == _wall_before, _g_auto)
+finally:
+    wl.EVIDENCE_DIR, wl.LEDGER_FILE, wl.CONSOLE_STATE = _auto_saved
 
 # - 13. THE GATE-FLOOR MINT (user ask, Oct 6): the weekly scorer's
 # gate-floor recommendations mint as QC candidates - the same evidence

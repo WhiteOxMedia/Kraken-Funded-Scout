@@ -6,9 +6,12 @@ calibration may raise the worth floor only when money confirmed the
 score; QC and the ladder must agree on the same number before anything
 applies; the exit-watch preflight protects the apply; and every decision
 leaves atomic, checksummed evidence in an immutable append-only ledger."""
-import hashlib, json, os
+import hashlib, json, logging, os
 from datetime import datetime, timezone
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)
 
 ROOT = Path(__file__).resolve().parent
 EVIDENCE_DIR = ROOT / "scratch" / "hailmary"
@@ -385,7 +388,7 @@ def qc_decide(pay, operator, decision, reason="", watch_rows=None,
         "evidence_checksum": _sum},
         ledger_kind="qc_decision",
         extra={"rotation_id": _rid, "operator": _op,
-               "decision": "confirmed"})
+               "decision": "confirmed", "reason": str(reason or "")})
     _sim_floor = _candf
     if _ch != "worth_floor":
         # A gate apply leaves the worth floor in force - the preflight
@@ -482,6 +485,114 @@ def qc_decide(pay, operator, decision, reason="", watch_rows=None,
             "rotation_id": _rid, "operator": _op,
             "preflight_file": _pf["file"],
             "evidence_checksum": _pf["evidence_checksum"]}
+
+
+def _candidate_payload(row: dict) -> dict:
+    """Build the QC payload from a candidate ledger row."""
+    _cur = row.get("current_floor")
+    if _cur is None:
+        _cur = current_floor_frac()
+    return {
+        "rotation_id": str(row.get("rotation_id") or ""),
+        "verdict": str(row.get("verdict") or "PROVEN"),
+        "candidate_floor": row.get("candidate_floor"),
+        "current_floor": _cur,
+        "channel": str(row.get("channel") or "worth_floor"),
+        "score": row.get("score"),
+        "evidence_checksum": str(row.get("evidence_checksum") or ""),
+    }
+
+
+def auto_decide_pending(watch_rows=None, daily_pace=None, channel_apply=None,
+                        operator="auto") -> list:
+    """THE AUTO-QC SEAM (user rule, Dec 16): the ladder decides every
+    undecided PROVEN candidate by its own exit-watch bar. Pass -> apply;
+    fail -> drop. Each decision writes the normal immutable QC row and
+    emits ONE log line with the choice and the reason. No console click
+    is involved. Returns one result dict per decision."""
+    if not worth_ladder_enabled():
+        return []
+    decided = {str(r.get("rotation_id")) for r in _ledger_rows(kind="qc_decision")}
+    out = []
+    for row in _ledger_rows(kind="candidate"):
+        rid = str(row.get("rotation_id") or "")
+        if not rid or rid in decided:
+            continue
+        if str(row.get("verdict") or "") != "PROVEN":
+            continue
+        pay = _candidate_payload(row)
+        ch = str(pay.get("channel") or "worth_floor")
+        try:
+            candf = round(float(pay.get("candidate_floor")), 6)
+        except Exception:
+            continue
+        if isinstance(channel_apply, dict):
+            ch_apply = channel_apply.get(ch)
+        else:
+            ch_apply = channel_apply if callable(channel_apply) else None
+        try:
+            sim_floor = candf if ch == "worth_floor" else current_floor_frac()
+            sim = _exit_watch_sim(watch_rows, sim_floor, daily_pace)
+            if not sim.get("ok"):
+                reason = ("bar failed: "
+                          + str(sim.get("reason") or "exit-watch preflight failed"))
+                res = qc_decide(pay, operator=operator, decision="rejected",
+                                reason=reason, watch_rows=watch_rows,
+                                daily_pace=daily_pace, channel_apply=ch_apply)
+                choice = "DROPPED"
+                final_reason = reason
+            elif ch == "pool_min" and not callable(ch_apply):
+                reason = "bar passed but no apply channel registered for pool_min"
+                res = qc_decide(pay, operator=operator, decision="rejected",
+                                reason=reason, watch_rows=watch_rows,
+                                daily_pace=daily_pace, channel_apply=None)
+                choice = "DROPPED"
+                final_reason = reason
+            else:
+                reason = ("bar passed: exit-watch fill {:.0f}% on {} row(s)".format(
+                    100.0 * float(sim.get("fill_probability") or 0.0),
+                    int(sim.get("rows") or 0)))
+                res = qc_decide(pay, operator=operator, decision="confirmed",
+                                reason=reason, watch_rows=watch_rows,
+                                daily_pace=daily_pace, channel_apply=ch_apply)
+                if res.get("applied"):
+                    choice = "APPLIED"
+                    if res.get("hand_apply"):
+                        extra = "; hand-apply instruction recorded"
+                    elif res.get("channel") and res.get("channel") != "worth_floor":
+                        extra = "; channel {} applied".format(res.get("channel"))
+                    else:
+                        extra = "; floor {:.3f} -> {:.3f}".format(
+                            float(pay.get("current_floor") or 0.0),
+                            float(res.get("applied_floor") or candf))
+                    final_reason = reason + extra
+                else:
+                    choice = "DROPPED"
+                    final_reason = (reason + "; apply refused: "
+                                    + str(res.get("reason") or "unknown"))
+        except Exception as exc:
+            final_reason = "auto decision failed: " + str(exc)
+            line = "QC AUTO: DROPPED {} candidate {:.3f} ({}) — {}".format(
+                rid, candf, ch, final_reason.replace("\n", " ").strip())
+            logger.warning(line)
+            out.append({"choice": "DROPPED", "rotation_id": rid,
+                        "candidate_floor": candf, "channel": ch,
+                        "applied": False, "decision": "error",
+                        "reason": final_reason, "operator": operator,
+                        "log_line": line, "evidence_checksum": ""})
+            continue
+        line = "QC AUTO: {} {} candidate {:.3f} ({}) — {}".format(
+            choice, rid, candf, ch,
+            str(final_reason).replace("\n", " ").strip())
+        logger.info(line)
+        out.append({
+            "choice": choice, "rotation_id": rid, "candidate_floor": candf,
+            "channel": ch, "applied": bool(res.get("applied")),
+            "decision": res.get("decision"), "reason": final_reason,
+            "operator": operator, "log_line": line,
+            "evidence_checksum": res.get("evidence_checksum", ""),
+        })
+    return out
 
 
 def reconciler_flip(rotation_id, realized_usd, total_left_usd,

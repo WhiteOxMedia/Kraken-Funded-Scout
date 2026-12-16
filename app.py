@@ -2652,8 +2652,8 @@ def render_master(cfg: TradingConfig, kraken):
     # THE DISCIPLINE SCORE (user spec, Sep 4: "Did I leave money on the
     # table?") — the closing rotation's grade, side-by-side with the
     # contest results, with the lesson learned and the one insight
-    st.markdown(_discipline_plate(), unsafe_allow_html=True)
     _worth_ladder_qc_controls()
+    st.markdown(_discipline_plate(), unsafe_allow_html=True)
     # THE FRESH STAMP (Sep 13): every MASTER plate carries a visible
     # clock — the discipline plate re-reads its state each rerun, so
     # the stamp is naturally fresh (consistency, not cache)
@@ -2798,7 +2798,7 @@ def render_master(cfg: TradingConfig, kraken):
             f"{_pg_apply['n_priced']} priced real re-arms, positive "
             f"across the 4-week and 8-week rolling windows. The gate "
             f"moves ONLY through the worth ladder now: queue it as a "
-            f"QC candidate, then confirm it on the discipline plate — "
+            f"QC candidate; the ladder decides it automatically — "
             f"the exit-watch preflight guards the apply.")
         if st.button("Queue POOL_MIN for worth-ladder QC",
                      key="poolgate_apply_btn", type="primary"):
@@ -2810,7 +2810,7 @@ def render_master(cfg: TradingConfig, kraken):
             if _mp.get("verdict") == "PROVEN":
                 st.success(
                     f"Queued as QC candidate {_mp.get('rotation_id')} — "
-                    f"confirm or reject it on the discipline plate; the "
+                    f"the ladder will decide it automatically; the "
                     f"exit-watch preflight guards the apply.")
             else:
                 st.error(
@@ -4299,111 +4299,57 @@ def _no_pick_advice() -> str:
 
 
 def _worth_ladder_qc_controls() -> None:
-    """THE QC OPERATOR SURFACE (user ask, Oct 6): confirm/reject buttons
-    on the discipline plate, wired to worth_ladder.qc_decide — the
-    operator decides ONCE on the SAME candidate the ladder minted, and
-    the ARMED-CELL CHECKSUM renders ABOVE the confirm button so the
-    decision is always made against the visible provenance of the cell
-    that armed the ladder. Fail-soft everywhere: no pending candidates,
-    no ladder module, a broken read — none of it may break the plate;
-    the widget renders nothing and the evidence lines keep their say."""
+    """THE QC AUTO SURFACE (user rule, Dec 16): the ladder decides every
+    pending candidate by its own exit-watch bar — apply when it passes,
+    drop when it fails — and logs one line with the choice and reason.
+    The console waits for no click: it runs the auto decision and shows
+    the last few decisions with their reasons, read only. Fail-soft
+    everywhere: no ladder module, a broken read — none of it breaks the
+    plate."""
     try:
+        import html as _htmlq
         import worth_ladder as _wlq
         import streamlit as _stq
+        try:
+            _rows = list((_load_watch() or {}).values())
+        except Exception:
+            _rows = []
+        try:
+            import contest_account as _ca_q
+            _pace = float(_ca_q.daily_pace_usd(_ca_q.load_state()) or 0.0)
+        except Exception:
+            _pace = 0.0
+        _chan_ap = None
+        try:
+            import tidebar_weekly as _tbwq
+            _chan_ap = {"pool_min": _tbwq.apply_staged_pool_min}
+        except Exception:
+            _chan_ap = None
+        try:
+            _wlq.auto_decide_pending(
+                watch_rows=_rows, daily_pace=_pace, channel_apply=_chan_ap)
+        except Exception:
+            pass
         _sum = _wlq.evidence_summary()
-        _pend = list(_sum.get("pending") or [])[:3]
-        if not _pend:
+        _recent = list(_sum.get("qc") or [])[-5:]
+        if not _recent:
             return
-        _cell_sum, _cell_name = _wlq.armed_cell_checksum()
+        _lines = []
+        for _q in _recent:
+            _dec = str(_q.get("decision") or "?")
+            if str(_q.get("operator") or "") == "auto" and _dec == "rejected":
+                _dec = "dropped"
+            _reason = str(_q.get("reason") or "").strip() or "no reason recorded"
+            _lines.append(
+                "<div class='dim' style='font-size:11px;'>"
+                "⚖️ QC auto <b>{}</b> {} — {}</div>".format(
+                    _htmlq.escape(_dec),
+                    _htmlq.escape(str(_q.get("rotation_id") or "?")),
+                    _htmlq.escape(_reason)))
         _stq.markdown(
             "<div class='dim' style='font-size:11px;padding:2px 4px;'>"
-            "⚖️ QC — the ladder holds a candidate. Decide once; the "
-            "armed cell is <code style='font-size:10px;'>{}</code> "
-            "({})</div>".format(_cell_sum[:34], _cell_name),
+            "⚖️ QC — automatic decisions, read only</div>" + "".join(_lines),
             unsafe_allow_html=True)
-        _cand_rows = {str(_r.get("rotation_id")): _r
-                      for _r in _wlq._ledger_rows(kind="candidate")}
-        for _p in _pend:
-            _rid = str(_p.get("rotation_id"))
-            _key = _rid.replace("/", "_")
-            _row = _cand_rows.get(_rid) or {}
-            _pay = {"rotation_id": _rid,
-                    "verdict": str(_p.get("verdict") or "PROVEN"),
-                    "candidate_floor": _p.get("candidate_floor"),
-                    "current_floor": _sum.get("current_floor"),
-                    "channel": str(_row.get("channel") or "worth_floor"),
-                    "score": _row.get("score"),
-                    "evidence_checksum": str(_p.get("evidence_checksum")
-                                             or "")}
-            _chp = str(_p.get("channel") or "worth_floor")
-            _chtxt = ("worth floor" if _chp == "worth_floor"
-                      else "gate POOL_MIN" if _chp == "pool_min"
-                      else "gate FBW hand-apply")
-            _m0, _m1, _m2 = _stq.columns([3, 1, 1])
-            _m0.markdown(
-                "<div class='dim' style='font-size:11px;'>{} candidate "
-                "<b>{:.3f}</b> for {} · evidence <code style='font-size:"
-                "10px;'>{}</code></div>".format(
-                    _chtxt, float(_p.get("candidate_floor") or 0.0), _rid,
-                    _pay["evidence_checksum"][:19]),
-                unsafe_allow_html=True)
-            if _m1.button("✅ CONFIRM", key="wl_qc_confirm_" + _key,
-                          use_container_width=True):
-                try:
-                    import contest_account as _ca_q
-                    _pace = float(_ca_q.daily_pace_usd(_ca_q.load_state())
-                                  or 0.0)
-                except Exception:
-                    _pace = 0.0
-                try:
-                    _rows = list((_load_watch() or {}).values())
-                except Exception:
-                    _rows = []
-                _chan_ap = None
-                if str(_pay.get("channel")) == "pool_min":
-                    try:
-                        import tidebar_weekly as _tbwq
-                        _chan_ap = _tbwq.apply_staged_pool_min
-                    except Exception:
-                        _chan_ap = None
-                try:
-                    _res = _wlq.qc_decide(_pay, operator="plate",
-                                          decision="confirmed",
-                                          watch_rows=_rows,
-                                          daily_pace=_pace,
-                                          channel_apply=_chan_ap)
-                    _mid = (str(_res.get("applied_floor"))
-                            if _res.get("applied")
-                            else "REFUSED: " + str(_res.get("reason")))
-                    if _res.get("applied") and _res.get("hand_apply"):
-                        _mid += " (hand-apply recorded)"
-                    _stq.session_state["wl_qc_msg"] = (
-                        "confirmed {} -> {} ({})".format(
-                            _rid, _mid,
-                            _res.get("evidence_checksum", "")[:19]))
-                except Exception as _exc:
-                    _stq.session_state["wl_qc_msg"] = (
-                        "confirm failed: {}".format(_exc))
-                _stq.rerun()
-            if _m2.button("✕ REJECT", key="wl_qc_reject_" + _key,
-                          use_container_width=True):
-                try:
-                    _res = _wlq.qc_decide(_pay, operator="plate",
-                                          decision="rejected",
-                                          reason="operator rejected "
-                                                 "on the plate")
-                    _stq.session_state["wl_qc_msg"] = (
-                        "rejected {} ({})".format(
-                            _rid, _res.get("evidence_checksum", "")[:19]))
-                except Exception as _exc:
-                    _stq.session_state["wl_qc_msg"] = (
-                        "reject failed: {}".format(_exc))
-                _stq.rerun()
-        _msg = _stq.session_state.get("wl_qc_msg")
-        if _msg:
-            _stq.markdown("<div class='dim' style='font-size:11px;'>"
-                          "⚖️ {}</div>".format(_msg),
-                          unsafe_allow_html=True)
     except Exception:
         return
 
@@ -4431,13 +4377,14 @@ def _worth_ladder_evidence_html(_wl) -> str:
         _bits.append("<span class='dim'>flag off</span>")
     _bits.append("live floor {:.3f}".format(float(_sum.get("current_floor") or 0.0)))
     for _p in (_sum.get("pending") or []):
-        _bits.append("candidate {:.3f} for {} - QC pending, evidence {}".format(
+        _bits.append("candidate {:.3f} for {} - auto decision pending, evidence {}".format(
             float(_p.get("candidate_floor") or 0.0), _p.get("rotation_id"),
             str(_p.get("evidence_checksum") or "")[:19]))
-    for _q in (_sum.get("qc") or [])[-2:]:
-        _bits.append("{} by {} on {}".format(_q.get("decision"),
-                                             _q.get("operator"),
-                                             _q.get("rotation_id")))
+    for _q in (_sum.get("qc") or [])[-3:]:
+        _qreason = str(_q.get("reason") or "").strip()
+        _bits.append("{} by {} on {}{}".format(
+            _q.get("decision"), _q.get("operator"), _q.get("rotation_id"),
+            " - " + _qreason if _qreason else ""))
     if _sum.get("flips"):
         _bits.append("{} reconciler flip(s), proven by realization".format(_sum["flips"]))
     if _sum.get("watch_fails"):
