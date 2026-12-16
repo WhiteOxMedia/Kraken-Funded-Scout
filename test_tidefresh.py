@@ -5,6 +5,7 @@ Fresh (<= TIDE_MAX_AGE_MIN, 120 min): breadth passes.
 Missing read: STALE, no breadth -> (None, None).
 Also pins the fail-closed wire in the scanner and console.
 """
+import json
 import os
 import sqlite3
 import sys
@@ -15,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 import background_scanner as bs
+import volatility_engine as ve
 import scratch_space   # scratch policy: nothing volatile lands in the repo root
 
 PASS, FAIL = 0, 0
@@ -83,7 +85,8 @@ try:
           and isinstance(st_stale.get("age_min"), (int, float))
           and 1015.0 <= st_stale["age_min"] <= 1025.0
           and "min old" in str(st_stale.get("reason", ""))
-          and "120" in str(st_stale.get("reason", "")), st_stale)
+          and "120" in str(st_stale.get("reason", ""))
+          and "collector behind" in str(st_stale.get("reason", "")).lower(), st_stale)
 
     # 3. missing read refuses
     st_missing = bs._fleet_tide_status(max_age_s=0, db_path=missing_db,
@@ -123,13 +126,44 @@ try:
           _send > 0 and _gate > _send and (_bk < 0 or _gate < _bk)
           and 'tide-stale' in scanner_src, "tide gate precedes breakout gate")
     app_src = (Path(__file__).parent / "app.py").read_text(encoding="utf-8")
-    check("console _tide_line shows STALE with age/limit",
+    check("console _tide_line shows STALE with age/limit and collector behind",
           "STALE" in app_src and "_fleet_tide_status" in app_src
-          and "no new entries until fresh" in app_src,
+          and "no new entries until fresh" in app_src
+          and "collector behind" in app_src.lower(),
           "console stale display wired")
     check("Quick Check hard gate refuses stale tide",
           "not _tide_stale" in app_src and "NO GREEN — TIDE STALE" in app_src,
           "QC fail-closed wired")
+    _main_pos = scanner_src.find("def main(")
+    _loop_tide = scanner_src.find("_fleet_tide_status()", _main_pos)
+    check("scanner logs COLLECTOR BEHIND and probes tide every cycle",
+          "COLLECTOR BEHIND" in scanner_src
+          and "_warn_collector_behind" in scanner_src
+          and _main_pos > 0 and _loop_tide > _main_pos,
+          "scanner collector-behind log wired")
+
+    # 5b. the hourly collector proves its own freshness and is supervised
+    ve_fresh = ve.newest_candle_status(db_path=fresh_db, now_ts=now)
+    ve_stale = ve.newest_candle_status(db_path=stale_db, now_ts=now)
+    check("collector freshness proof: fresh vs stale with age/limit/collector behind",
+          ve_fresh.get("fresh") is True
+          and ve_stale.get("fresh") is False
+          and "min old" in str(ve_stale.get("reason", ""))
+          and "120" in str(ve_stale.get("reason", ""))
+          and "collector behind" in str(ve_stale.get("reason", "")).lower(),
+          ve_stale)
+    ve_src = (Path(__file__).parent / "volatility_engine.py").read_text(
+        encoding="utf-8")
+    _jobs = json.loads((Path(__file__).parent / "ops" / "scout_jobs.json").read_text(
+        encoding="utf-8")).get("jobs", {})
+    _vjob = _jobs.get("volatility_engine", {})
+    check("hourly collector is supervised with heartbeat and behind log",
+          "COLLECTOR BEHIND" in ve_src and "HEARTBEAT_FILE" in ve_src
+          and "def log_collector_freshness" in ve_src
+          and bool(_vjob.get("enabled"))
+          and "volatility_engine.hb" in str(_vjob.get("heartbeat"))
+          and "volatility_engine.py" in str(_vjob.get("script")),
+          _vjob)
 
     # 6. lone wolf on the 17-hour-old tide: NO discount (freshness is permission)
     _orig_db = bs.TIDE_CACHE_DB

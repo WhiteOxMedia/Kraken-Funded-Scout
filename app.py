@@ -2000,24 +2000,35 @@ def _tide_line() -> str:
                 if _why:
                     _detail = _why
                 elif isinstance(_age, (int, float)):
-                    _detail = f"latest candle {_age:.0f} min old; limit {_lim:.0f} min"
+                    _detail = f"latest candle {_age:.0f} min old; limit {_lim:.0f} min — collector behind"
                 else:
-                    _detail = f"age unknown; limit {_lim:.0f} min"
+                    _detail = f"age unknown; limit {_lim:.0f} min — collector behind"
                 if "limit" not in _detail:
                     _detail += f"; limit {_lim:.0f} min"
                 return (f"TIDE <span class='dim'>.............</span> "
                         f"<span style='color:#ff6b5e;'>STALE</span> "
                         f"<span class='dim'>({_detail}) — no new entries until fresh</span>")
+            _age_fresh = _st.get("age_min")
+            _age_note = (f"; newest candle {_age_fresh:.0f} min old"
+                         if isinstance(_age_fresh, (int, float)) else "")
+            if state:
+                col = {"RISING": "#4be38a", "FLAT": "#ffc36b", "OUT": "#ff6b5e"}[state]
+                hint = {"RISING": "the market carries greens — take them",
+                        "FLAT": "no tide to carry you — pickier, smaller",
+                        "OUT": "ALL SHIPS SINK TOGETHER — don't enter, don't hold"}[state]
+                return (f"TIDE <span class='dim'>.............</span> "
+                        f"<span style='color:{col};'>{state}</span> "
+                        f"<span class='dim'>({pct:.0f}% of the fleet up{_age_note}) — {hint}</span>")
         else:
             pct, state = _bs._fleet_tide()
-        if state:
-            col = {"RISING": "#4be38a", "FLAT": "#ffc36b", "OUT": "#ff6b5e"}[state]
-            hint = {"RISING": "the market carries greens — take them",
-                    "FLAT": "no tide to carry you — pickier, smaller",
-                    "OUT": "ALL SHIPS SINK TOGETHER — don't enter, don't hold"}[state]
-            return (f"TIDE <span class='dim'>.............</span> "
-                    f"<span style='color:{col};'>{state}</span> "
-                    f"<span class='dim'>({pct:.0f}% of the fleet up) — {hint}</span>")
+            if state:
+                col = {"RISING": "#4be38a", "FLAT": "#ffc36b", "OUT": "#ff6b5e"}[state]
+                hint = {"RISING": "the market carries greens — take them",
+                        "FLAT": "no tide to carry you — pickier, smaller",
+                        "OUT": "ALL SHIPS SINK TOGETHER — don't enter, don't hold"}[state]
+                return (f"TIDE <span class='dim'>.............</span> "
+                        f"<span style='color:{col};'>{state}</span> "
+                        f"<span class='dim'>({pct:.0f}% of the fleet up) — {hint}</span>")
     except Exception as exc:
         logger.debug("tide strip unavailable: %s", exc)
     return ""
@@ -2063,21 +2074,24 @@ def _boot_facts_voice(block, no_buy, vol) -> str:
         if not hasattr(_bsf, "_fleet_tide"):
             import importlib
             _bsf = importlib.reload(_bsf)
+        _age = None
         if hasattr(_bsf, "_fleet_tide_status"):
             _tst = _bsf._fleet_tide_status()
             _pct, _tstate = _tst.get("pct"), _tst.get("state")
+            _age = _tst.get("age_min")
             if not _tst.get("fresh"):
                 _lim = float(getattr(_bsf, "TIDE_MAX_AGE_MIN", 120.0))
-                _age = _tst.get("age_min")
                 _age_txt = (f"latest candle {_age:.0f} min old"
                             if isinstance(_age, (int, float))
                             else "no fresh candles")
-                parts.append(f"tide STALE ({_age_txt}; limit {_lim:.0f} min) — no new buys")
+                parts.append(f"tide STALE — collector behind ({_age_txt}; limit {_lim:.0f} min) — no new buys")
                 _tstate = None
         else:
             _pct, _tstate = _bsf._fleet_tide()
         if _tstate:
-            parts.append(f"tide {_tstate.lower()}, {_pct:.0f} percent of the fleet up")
+            _age_note = (f", newest candle {_age:.0f} min old"
+                         if isinstance(_age, (int, float)) else "")
+            parts.append(f"tide {_tstate.lower()}, {_pct:.0f} percent of the fleet up{_age_note}")
     except Exception as exc:
         logger.debug("boot facts: tide unavailable: %s", exc)
     # 3. fleet knowledge: data weeks + noise floor

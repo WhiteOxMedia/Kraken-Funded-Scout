@@ -1760,6 +1760,7 @@ _tide_cache = {"ts": 0.0, "pct": None, "state": None, "checked": False,
                "fresh": False, "age_min": None, "candle_ts": None,
                "reason": "no reading"}
 _tide_last_state = None
+_tide_behind_log = {"ts": 0.0}
 
 
 def _tide_class(pct: float) -> str:
@@ -1771,6 +1772,25 @@ def _tide_class(pct: float) -> str:
     return "FLAT"
 
 
+def _tide_stale_reason(age_min) -> str:
+    if isinstance(age_min, (int, float)):
+        return (f"newest candle {age_min:.0f} min old "
+                f"(limit {TIDE_MAX_AGE_MIN:.0f} min) — collector behind")
+    return "no fresh hourly candles — collector behind"
+
+
+def _warn_collector_behind(status: dict, now_ts: float) -> None:
+    """Log plainly that the hourly collector is behind (one line per 5 min)."""
+    if status.get("fresh"):
+        return
+    last = float(_tide_behind_log.get("ts") or 0.0)
+    if last and now_ts - last < 300.0:
+        return
+    _tide_behind_log["ts"] = now_ts
+    logger.warning("COLLECTOR BEHIND: %s — tide STALE",
+                   status.get("reason") or "no fresh hourly candles")
+
+
 def _tide_status_copy(_now: float) -> dict:
     _st = dict(_tide_cache)
     _ct = _st.get("candle_ts")
@@ -1780,8 +1800,7 @@ def _tide_status_copy(_now: float) -> dict:
             _st["age_min"] = round(_age, 1)
             if _age > TIDE_MAX_AGE_MIN:
                 _st.update(pct=None, state=None, fresh=False,
-                           reason=(f"latest candle {_age:.0f} min old "
-                                   f"(limit {TIDE_MAX_AGE_MIN:.0f} min)"))
+                           reason=_tide_stale_reason(_age))
         except Exception:
             pass
     return _st
@@ -1798,7 +1817,10 @@ def _fleet_tide_status(max_age_s: int = 300, db_path: str | None = None,
     _use_cache = db_path is None and now_ts is None
     if _use_cache and _now - float(_tide_cache.get("ts") or 0.0) < max_age_s:
         if _tide_cache.get("checked"):
-            return _tide_status_copy(_now)
+            _st_cached = _tide_status_copy(_now)
+            if _use_cache:
+                _warn_collector_behind(_st_cached, _now)
+            return _st_cached
         # Test/drive injection through the legacy cache shape.
         if _tide_cache.get("pct") is not None:
             return {"pct": _tide_cache.get("pct"),
@@ -1825,15 +1847,16 @@ def _fleet_tide_status(max_age_s: int = 300, db_path: str | None = None,
         _max_s = _max_raw / 1000.0 if _max_raw > 1e11 else _max_raw
         _age_min = max(0.0, (_now - _max_s) / 60.0)
         if _age_min > TIDE_MAX_AGE_MIN:
+            _reason = _tide_stale_reason(_age_min)
             _st = {"pct": None, "state": None, "fresh": False,
                    "age_min": round(_age_min, 1), "candle_ts": _max_s,
-                   "reason": (f"latest candle {_age_min:.0f} min old "
-                              f"(limit {TIDE_MAX_AGE_MIN:.0f} min)")}
+                   "reason": _reason}
             if _use_cache:
                 _tide_cache.update(ts=_now, pct=None, state=None,
                                    checked=True, fresh=False,
                                    age_min=_st["age_min"],
-                                   candle_ts=_max_s, reason=_st["reason"])
+                                   candle_ts=_max_s, reason=_reason)
+                _warn_collector_behind(_st, _now)
             return _st
         _series = {}
         for _p, _ts, _c in _rows:
@@ -1861,12 +1884,15 @@ def _fleet_tide_status(max_age_s: int = 300, db_path: str | None = None,
         return _st
     except Exception as _exc:
         _reason = str(_exc) or "tide read failed"
+        if "collector behind" not in _reason.lower():
+            _reason = f"{_reason} — collector behind"
         _st = {"pct": None, "state": None, "fresh": False,
                "age_min": None, "candle_ts": None, "reason": _reason}
         if _use_cache:
             _tide_cache.update(ts=_now, pct=None, state=None, checked=True,
                                fresh=False, age_min=None, candle_ts=None,
                                reason=_reason)
+            _warn_collector_behind(_st, _now)
         return _st
 
 
@@ -9939,8 +9965,9 @@ def main():
             _tide_gate = _fleet_tide_status()
             if not _tide_gate.get("fresh"):
                 _tide_why = str(_tide_gate.get("reason") or "no fresh tide")
-                _tide_msg = (f"TIDE STALE — {_tide_why}; no buys "
-                             f"(limit {TIDE_MAX_AGE_MIN:.0f} min)")
+                _tide_msg = f"TIDE STALE — {_tide_why}; no buys"
+                if "limit" not in _tide_why:
+                    _tide_msg += f" (limit {TIDE_MAX_AGE_MIN:.0f} min)"
                 logger.warning("  %s — %s refused before the funnel",
                                _tide_msg, asset)
                 try:
@@ -13886,6 +13913,13 @@ def main():
 
         # ── Sleep until next check (30 seconds) ──────────────────────
         _n = _now_mst()
+        # COLLECTOR FRESHNESS (Dec 16): read the tide every cycle so a cold
+        # hourly cache logs "COLLECTOR BEHIND" with its true age even when
+        # no candidate exists (the alert gate alone was silent on quiet tape).
+        try:
+            _fleet_tide_status()
+        except Exception as _tide_cycle_exc:
+            logger.debug("cycle tide freshness read failed: %s", _tide_cycle_exc)
         # THE DIAL IS READ ONCE PER CYCLE (Nov 10): a flip has to land on the
         # NEXT CYCLE, not on the next candidate that happens to reach the
         # knife -- a quiet tape would otherwise hide the revert for an hour

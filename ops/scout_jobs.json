@@ -32,6 +32,18 @@
       "stuck_s": 120,
       "enabled": true
     },
+    "volatility_engine": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Users\\birds\\Workspace\\kraken_scout\\.venv\\Scripts\\python.exe",
+      "script": "volatility_engine.py",
+      "args": [],
+      "heartbeat": "logs/volatility_engine.hb",
+      "pid": ".volatility.pid",
+      "log": "logs/volatility_engine_stdout.log",
+      "err": "logs/volatility_engine_stderr.log",
+      "stuck_s": 180,
+      "enabled": true
+    },
     "new_coins": {
       "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
       "python": "C:\\Python314\\python.exe",

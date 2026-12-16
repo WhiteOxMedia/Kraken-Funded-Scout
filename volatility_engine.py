@@ -52,6 +52,13 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CACHE_DB = os.path.join(BASE_DIR, "ohlcv_cache.db")
 THRESHOLDS_JSON = os.path.join(BASE_DIR, "rotation_thresholds.json")
 UNIVERSE_JSON = os.path.join(BASE_DIR, "volatility_universe.json")
+LOG_DIR = os.path.join(BASE_DIR, "logs")
+COLLECTOR_LOG = os.path.join(LOG_DIR, "volatility_engine.log")
+COLLECTOR_STATUS_JSON = os.path.join(LOG_DIR, "collector_freshness.json")
+HEARTBEAT_FILE = os.path.join(LOG_DIR, "volatility_engine.hb")
+# The same 120 min limit as background_scanner.TIDE_MAX_AGE_MIN: one 1h
+# candle plus one missed 5m refresh cycle. Older than this is behind.
+COLLECTOR_MAX_CANDLE_AGE_MIN = 120.0
 
 # ── THE SINGLETON GUARD (Oct 8, red-first): one engine pair, ever ──
 # The launcher's only duplicate defense was a racy CIM cmdline probe
@@ -360,8 +367,10 @@ def refresh_cache(pairs: list[str], full: bool = False) -> tuple[int, int]:
         return pair, _fetch_history(pair, since)
 
     from concurrent.futures import ThreadPoolExecutor
+    _heartbeat()
     with ThreadPoolExecutor(max_workers=FETCH_WORKERS) as executor:
         for pair, rows in executor.map(_work, tasks):
+            _heartbeat()
             if rows:
                 conn.executemany(
                     "INSERT OR IGNORE INTO ohlcv VALUES (?,?,?,?,?,?,?)",
@@ -749,21 +758,119 @@ def print_report(doc: dict) -> None:
 
 # ── Main ─────────────────────────────────────────────────────────────────
 
+def _heartbeat() -> None:
+    """Write the hourly collector heartbeat (epoch seconds) for the watchdog."""
+    try:
+        os.makedirs(LOG_DIR, exist_ok=True)
+        with open(HEARTBEAT_FILE, "w", encoding="utf-8") as f:
+            f.write(str(time.time()))
+    except OSError:
+        pass
+
+
+def setup_collector_logging() -> None:
+    """Add the durable collector log file only in the standalone engine."""
+    root = logging.getLogger()
+    if any(isinstance(h, logging.FileHandler)
+           and os.path.abspath(getattr(h, "baseFilename", "")) == os.path.abspath(COLLECTOR_LOG)
+           for h in root.handlers):
+        return
+    try:
+        os.makedirs(LOG_DIR, exist_ok=True)
+        handler = logging.FileHandler(COLLECTOR_LOG, encoding="utf-8")
+        handler.setFormatter(logging.Formatter(
+            "%(asctime)s [%(levelname)s] %(message)s", datefmt="%I:%M %p"))
+        root.addHandler(handler)
+    except OSError as exc:
+        logger.warning("collector log file unavailable (%s)", exc)
+
+
+def newest_candle_status(db_path: str | None = None,
+                         now_ts: float | None = None) -> dict:
+    """Prove hourly cache freshness against the 120 min tide limit."""
+    path = db_path or CACHE_DB
+    now = time.time() if now_ts is None else float(now_ts)
+    if not os.path.exists(path):
+        return {"fresh": False, "candle_ts": None, "age_min": None,
+                "limit_min": COLLECTOR_MAX_CANDLE_AGE_MIN,
+                "reason": (f"candle cache missing: {os.path.basename(path)}"
+                           " — collector behind")}
+    try:
+        conn = sqlite3.connect(path, timeout=30)
+        try:
+            row = conn.execute("SELECT MAX(ts) FROM ohlcv").fetchone()
+        finally:
+            conn.close()
+        max_raw = row[0] if row and row[0] is not None else None
+        if max_raw is None:
+            return {"fresh": False, "candle_ts": None, "age_min": None,
+                    "limit_min": COLLECTOR_MAX_CANDLE_AGE_MIN,
+                    "reason": "no hourly candles in candle cache — collector behind"}
+        max_s = float(max_raw) / 1000.0 if float(max_raw) > 1e11 else float(max_raw)
+        age_min = max(0.0, (now - max_s) / 60.0)
+        fresh = age_min <= COLLECTOR_MAX_CANDLE_AGE_MIN
+        reason = ("" if fresh else
+                  f"newest candle {age_min:.0f} min old "
+                  f"(limit {COLLECTOR_MAX_CANDLE_AGE_MIN:.0f} min) — collector behind")
+        return {"fresh": fresh, "candle_ts": max_s,
+                "age_min": round(age_min, 1),
+                "limit_min": COLLECTOR_MAX_CANDLE_AGE_MIN, "reason": reason}
+    except Exception as exc:
+        return {"fresh": False, "candle_ts": None, "age_min": None,
+                "limit_min": COLLECTOR_MAX_CANDLE_AGE_MIN,
+                "reason": f"candle cache unreadable: {exc} — collector behind"}
+
+
+def log_collector_freshness(db_path: str | None = None,
+                            now_ts: float | None = None) -> dict:
+    """Log and persist fresh/behind state for the hourly collector."""
+    status = newest_candle_status(db_path=db_path, now_ts=now_ts)
+    now = time.time() if now_ts is None else float(now_ts)
+    if status.get("fresh"):
+        candle_txt = (datetime.fromtimestamp(status["candle_ts"], tz=MST)
+                      .strftime("%Y-%m-%d %H:%M %Z")
+                      if status.get("candle_ts") else "?")
+        logger.info("COLLECTOR FRESH: newest hourly candle %s is %.0f min old "
+                    "(limit %.0f min)", candle_txt,
+                    status.get("age_min") or 0.0, COLLECTOR_MAX_CANDLE_AGE_MIN)
+    else:
+        logger.warning("COLLECTOR BEHIND: %s — hourly collector is behind",
+                       status.get("reason") or "no fresh hourly candle")
+    try:
+        os.makedirs(LOG_DIR, exist_ok=True)
+        doc = dict(status)
+        doc.update(checked_at=datetime.fromtimestamp(now, tz=MST).isoformat(),
+                   pid=os.getpid())
+        tmp = COLLECTOR_STATUS_JSON + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(doc, f, indent=2)
+        os.replace(tmp, COLLECTOR_STATUS_JSON)
+    except OSError:
+        pass
+    return status
+
+
 def run_once(full_pull: bool = False) -> dict | None:
+    _heartbeat()
     pairs = load_universe()
     if not pairs:
         logger.error("Empty universe — aborting pass")
+        log_collector_freshness()
         return None
     logger.info("Universe: %d assets (%d-week window)", len(pairs), WINDOW_WEEKS)
     pairs_ok, new_rows = refresh_cache(pairs, full=full_pull)
     logger.info("Cache refreshed: %d pairs ok, %d new candles", pairs_ok, new_rows)
+    log_collector_freshness()
+    _heartbeat()
     doc = compute_thresholds()
+    _heartbeat()
     if not doc.get("universe"):
         logger.error("No cached data produced thresholds — keeping previous JSON")
         return None
     write_thresholds(doc)
     logger.info("Wrote %s (%d assets)", os.path.basename(THRESHOLDS_JSON), len(doc["universe"]))
     print_report(doc)
+    _heartbeat()
     return doc
 
 
@@ -772,6 +879,7 @@ def main():
     parser = argparse.ArgumentParser(description="Kraken Scout Volatility Engine")
     parser.add_argument("--once", action="store_true", help="single pass then exit")
     args = parser.parse_args()
+    setup_collector_logging()
 
     # THE GUARD RUNS BEFORE ANY BOOT WORK (the race is the boot window:
     # imports + the first full pull are exactly when a second launcher
@@ -779,6 +887,7 @@ def main():
     # the launcher's early-death capture names the cause.
     if not claim_lock():
         raise SystemExit(3)
+    _heartbeat()
 
     logger.info("=" * 60)
     logger.info("  Kraken Scout — Volatility Engine")
@@ -800,9 +909,11 @@ def _run_loop(args) -> None:
     the finally is the shutdown release; a hard kill leaves the stale
     file for the next boot's retake, which the recycled-pid check makes
     safe)."""
+    _heartbeat()
     full_pull = True  # first pass always pulls the whole window
     last_full = time.time()
     while True:
+        _heartbeat()
         try:
             run_once(full_pull=full_pull)
             full_pull = False
@@ -810,7 +921,9 @@ def _run_loop(args) -> None:
             raise
         except Exception as exc:
             logger.error("Pass failed: %s", exc)
+            log_collector_freshness()
 
+        _heartbeat()
         if args.once:
             break
 
@@ -823,7 +936,10 @@ def _run_loop(args) -> None:
                     REFRESH_SECONDS // 60,
                     " (full re-pull)" if full_pull else "")
         try:
-            time.sleep(REFRESH_SECONDS)
+            deadline = time.time() + REFRESH_SECONDS
+            while time.time() < deadline:
+                time.sleep(min(30.0, max(1.0, deadline - time.time())))
+                _heartbeat()
         except KeyboardInterrupt:
             break
 
