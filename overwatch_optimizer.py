@@ -1023,6 +1023,26 @@ def write_config(cfg, reason, source="overwatch", changes=None):
         holder = 0
     if holder != os.getpid():
         raise RuntimeError("racer_config.json is written only by the running Overwatch controller")
+    # ANTHONY'S LIVE-RULE LOCK (Dec 16): an approved live switch stays put
+    # until Anthony asks for a change. Tuning/promotion jobs may still write
+    # metadata, but they can never replace active_setting while locked.
+    try:
+        old_cfg = json.loads(_OW_CFG.read_text(encoding="utf-8"))
+    except Exception:
+        old_cfg = {}
+    lock = old_cfg.get("live_rule_lock") if isinstance(old_cfg, dict) else None
+    if isinstance(lock, dict) and lock.get("locked"):
+        kept = old_cfg.get("active_setting")
+        try:
+            incoming = json.dumps(cfg.get("active_setting"), sort_keys=True, default=str)
+            current = json.dumps(kept, sort_keys=True, default=str)
+        except Exception:
+            incoming = current = None
+        if kept is not None and incoming != current:
+            cfg["active_setting"] = json.loads(json.dumps(kept))
+            _ow_log("active_setting_locked", source=source, reason=reason,
+                    attempted=incoming)
+            reason = reason + " [active_setting kept by live_rule_lock]"
     if changes is not None:
         cfg["last_change"] = {
             "at": _ow_now(), "by": "overwatch_optimizer",

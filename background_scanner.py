@@ -9664,6 +9664,17 @@ def main():
                 MAX_AGGREGATE_EXPOSURE_FRAC * 100.0, MAX_FIRES_PER_DAY,
                 HARD_STOP_MAX_PCT, HARD_STOP_ABS_FLOOR_USD)
     _push_channel_boot()
+    # THE CLEAN RACER LIVE RULE (Dec 16): reads racer_config.json active_setting
+    # each scan, watches the 13 coins for the thrust entry, and sends the
+    # hand-followable BUY/SELL instructions through the same ntfy pipe.
+    try:
+        import racer_live as _racer_live
+        _racer_live.logger = logger
+        threading.Thread(target=_racer_live.run_forever,
+                         name="racer-live", daemon=True).start()
+        logger.info("  RACER LIVE: watcher started — active rule from racer_config.json")
+    except Exception as _racer_live_exc:
+        logger.warning("  RACER LIVE: watcher failed to start: %s", _racer_live_exc)
     contest_watchdog_boot()
     death_floor_boot()
     # ── THE LOST-ROW CAP (Nov 6, the nine-day ride): the watch recovers a
