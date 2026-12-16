@@ -29,20 +29,31 @@ now = time.time()
 for name, limit in F.FILE_LIMITS.items():
     check(f"limit exists for {name}", limit > 0, limit)
 
-# shared freshness: old file is stale, shows age + limit, never fresh
+# shared freshness: the account file uses its scan stamp/mtime, not updated_at
 with tempfile.TemporaryDirectory() as td:
     p = Path(td) / "contest_account.json"
     old = {"updated_at": "2026-01-01T00:00:00+00:00", "current_balance": 1}
     p.write_text(json.dumps(old), encoding="utf-8")
     st = F.check_account(old, path=p, now=now)
-    check("old account payload is STALE", st["stale"] and "STALE" in st["badge"]
-          and "old" in st["badge"] and "limit" in st["badge"], st)
+    check("quiet Scout (old updated_at, fresh scan mtime) is not stale and keeps numbers",
+          not st["stale"] and "STALE" not in st["badge"]
+          and F.value_or_stale("996.46", st) == "996.46", st)
     from datetime import datetime
-    fresh = {"updated_at": datetime.now().astimezone().isoformat()}
+    fresh = {"updated_at": datetime.now().astimezone().isoformat(),
+             "last_scan_at": datetime.now().astimezone().isoformat()}
     st2 = F.check_account(fresh, path=p, now=now)
-    check("fresh account payload passes", not st2["stale"], st2)
+    check("fresh account scan stamp passes", not st2["stale"], st2)
+    # a genuinely old account file (no scan for > limit) is still STALE
+    import os
+    old_ts = now - 30 * 3600
+    os.utime(p, (old_ts, old_ts))
+    st_old = F.check_account(old, path=p, now=now)
+    check("old unscanned account file is STALE with age + limit",
+          st_old["stale"] and "STALE" in st_old["badge"]
+          and "old" in st_old["badge"] and "limit" in st_old["badge"], st_old)
     check("value_or_stale hides stale numbers",
-          "STALE" in F.value_or_stale("996.46", st), F.value_or_stale("996.46", st))
+          "STALE" in F.value_or_stale("996.46", st_old),
+          F.value_or_stale("996.46", st_old))
 
     side = Path(td) / "_tidebarweekly.json"
     side.write_text(json.dumps({"generated_ts": "2026-09-14T01:10:00+00:00"}),
@@ -72,13 +83,23 @@ check("page legend explains all three badges",
 
 # source-level pins for the wrong-number fixes
 app_src = Path("app.py").read_text(encoding="utf-8")
-check("the failed payer-ratio plates are removed and recorded (tested 2026-12-16)",
-      "_render_gate_quality" not in app_src
-      and "_render_window_pay" not in app_src
-      and "_gate_quality_weeks" not in app_src
-      and "_window_pay_recent" not in app_src
-      and "tested on 2026-12-16 and failed" in app_src
+check("the tested payer-ratio plates are back as closed dropdowns for Overwatch learning inputs",
+      "_render_gate_quality()" in app_src
+      and "_render_window_pay()" in app_src
+      and "_gate_quality_weeks" in app_src
+      and "_window_pay_recent" in app_src
+      and "expanded=False" in app_src
+      and "key=\"gate_quality_dropdown\"" in app_src
+      and "key=\"window_pay_dropdown\"" in app_src
+      and "tested as a buy filter and failed" in app_src
+      and "learning inputs for Overwatch" in app_src
       and "0.257" in app_src and "0.04" in app_src and "$0.01" in app_src)
+check("Scout stamps the account scan heartbeat and freshness reads it",
+      "stamp_scan()" in Path("background_scanner.py").read_text(encoding="utf-8")
+      and "def stamp_scan" in Path("contest_account.py").read_text(encoding="utf-8")
+      and "last_scan_at" in Path("freshness.py").read_text(encoding="utf-8"))
+check("the Contest plate no longer hides numbers behind a stale message",
+      "Numbers hidden until the account file is fresh" not in app_src)
 check("fee drag reads live constants",
       "fee_rt = FEE_RT_PCT" in app_src
       and "capture_floor = FILL_CAPTURE_FLOOR" in app_src)

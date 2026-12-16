@@ -404,6 +404,27 @@ def capture_contest_high(state: dict | None = None, at: str | None = None,
         return s
 
 
+def stamp_scan(at: str | None = None) -> dict | None:
+    """Stamp contest_account.json on every Scout scan, even with no trade.
+
+    updated_at only moves when a trade or balance changes, so a quiet Scout
+    looked stale to the console. This writes last_scan_at (the scan
+    heartbeat) under the state lock; the atomic file replace also moves the
+    file mtime. Fail-soft: a busy lock or unreadable state returns None and
+    never changes a balance.
+    """
+    try:
+        with _StateLock() as _lk:
+            if not _lk.held:
+                return None
+            s = load_state()
+            s["last_scan_at"] = at or _now_iso()
+            _write_state(s)
+        return s
+    except Exception:
+        return None
+
+
 def save_state(tier: int, current_balance: float) -> dict:
     """Write the account state (the console owns this — the user sets the
     tier and updates the balance as the contest account moves). The daily
@@ -422,7 +443,8 @@ def save_state(tier: int, current_balance: float) -> dict:
     for _k in ("hail_mary_until", "hail_mary_date", "hail_mary_rot",
                "hail_mary_count", "hail_mary_mode", "contest_id",
                "applied_trades", "applied_pnl_total", "applied_closes",
-               "migration", "contest_high", "contest_high_at"):
+               "migration", "contest_high", "contest_high_at",
+               "last_scan_at"):
         if prev.get(_k) is not None:
             s[_k] = prev[_k]
     # THE HIGH-WATER MARK SURVIVES A CONSOLE BALANCE EDIT: a hand-entered

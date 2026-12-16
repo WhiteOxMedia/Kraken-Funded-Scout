@@ -3956,17 +3956,22 @@ if _real_arch_fn is not None:
 # background_scanner, so the mutation sweep can judge it: baseline
 # green, mutants KILLED.
 
-# 2026-12-16: the gate-quality and window-payer-ratio plates were removed
-# after the test failed (mean next-window r 0.257 after a low-r window
-# against the 0.25 bar, rank correlation 0.04, at most $0.01 median change
-# on both tapes). Guard: neither dead plate comes back.
-_removed_plate_src = (BASE / "app.py").read_text(encoding="utf-8")
-check("the failed payer-ratio plates stay removed (gate quality and window payer ratio)",
-      "_render_gate_quality" not in _removed_plate_src
-      and "_render_window_pay" not in _removed_plate_src
-      and "_gate_quality_weeks" not in _removed_plate_src
-      and "_window_pay_recent" not in _removed_plate_src
-      and "tested on 2026-12-16 and failed" in _removed_plate_src)
+# 2026-12-16: the gate-quality and window-payer-ratio plates were tested as
+# a buy filter and failed (mean next-window r 0.257 against the 0.25 bar,
+# rank correlation 0.04, at most $0.01 median change on both tapes). They are
+# back as closed dropdowns (expanded=False), live and read-only, kept as
+# learning inputs for Overwatch.
+_restored_plate_src = (BASE / "app.py").read_text(encoding="utf-8")
+check("the tested payer-ratio plates are back as closed dropdowns for Overwatch learning inputs",
+      "_render_gate_quality()" in _restored_plate_src
+      and "_render_window_pay()" in _restored_plate_src
+      and "_gate_quality_weeks" in _restored_plate_src
+      and "_window_pay_recent" in _restored_plate_src
+      and "expanded=False" in _restored_plate_src
+      and "key=\"gate_quality_dropdown\"" in _restored_plate_src
+      and "key=\"window_pay_dropdown\"" in _restored_plate_src
+      and "tested as a buy filter and failed" in _restored_plate_src
+      and "learning inputs for Overwatch" in _restored_plate_src)
 
 def main():
     try:

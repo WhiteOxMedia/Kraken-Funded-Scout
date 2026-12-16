@@ -13965,6 +13965,11 @@ def main():
             # that happens between two cycles is never lost to a fall-back.
             import contest_account as _ca
             _ca.capture_contest_high()
+            # Stamp the account file on every scan, even with no closed trade:
+            # updated_at only moves on a trade/balance change, so the console
+            # kept calling a quiet Scout stale. last_scan_at + file mtime are
+            # the scan heartbeat the freshness check reads.
+            _ca.stamp_scan()
             # THE CONTROLLER'S CYCLE (Nov 16): refresh the edge read and say
             # what it decides. Advisory while ARMED is False.
             try:

@@ -145,13 +145,23 @@ def check(path=None, *, limit_s: float | None = None, stamp=None,
 
 def check_account(acct: dict | None = None, path=None,
                   now: float | None = None) -> dict:
-    """Freshness of contest_account.json from its payload updated_at."""
+    """Freshness of contest_account.json from the Scout's scan stamp.
+
+    updated_at moves only when a trade or balance changes, so it cannot
+    measure whether the Scout is alive: a quiet Scout looked stale and hid
+    the console numbers. The Scout stamps last_scan_at (and the file mtime)
+    on every scan, even with no trade. Use that scan heartbeat instead;
+    updated_at is never a stale trigger here, so no closed trade never hides
+    the numbers.
+    """
     import json
     p = Path(path) if path is not None else BASE / "contest_account.json"
-    stamp = (acct or {}).get("updated_at") if isinstance(acct, dict) else None
+    stamp = None
+    if isinstance(acct, dict):
+        stamp = acct.get("last_scan_at")
     if stamp is None and acct is None and p.exists():
         try:
-            stamp = (json.loads(p.read_text(encoding="utf-8")) or {}).get("updated_at")
+            stamp = (json.loads(p.read_text(encoding="utf-8")) or {}).get("last_scan_at")
         except (OSError, ValueError, TypeError):
             stamp = None
     return check(p, stamp=stamp, now=now)
