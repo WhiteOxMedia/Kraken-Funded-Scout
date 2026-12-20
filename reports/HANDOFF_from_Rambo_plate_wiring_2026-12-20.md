@@ -1,13 +1,71 @@
 # Handoff to Rainforest: Scout console plate wiring
 
-Date: 2026-12-20 (rev 2). From: Rambo. For: Rainforest (live Scout machine,
+Date: 2026-12-20 (rev 3). From: Rambo. For: Rainforest (live Scout machine,
 `C:\Users\birds\Workspace\kraken_scout`).
+
+Rev 3: Added the direct comparison with Rainforest branch `07f89cf` below:
+what is resolved, what is open, and what needs a new work order.
 
 Rev 2: I removed the stale line "Both plates were removed" and the
 display-only rows for unwired plates. The current Rainforest branch `07f89cf`
 shows that `d831024` restored both the gate quality and window payer ratio
 plates, and `4375ae5` already wired gate quality into the weekly Overwatch
 learning loop. Wire the remaining plates. Do not delete any plate.
+
+## Comparison with branch 07f89cf (2026-12-20)
+
+Compared `07f89cf` (Scout branch `scout/scout-wick-rule-2026-12-11`,
+2026-12-20 10:25 MST) with this handoff.
+
+Result: 0 of 5 items are fully done. 1 item is partly done (gate quality has
+a weekly loop, but it does not meet the test bar). 4 items are open. A new
+work order is needed because the current rules forbid edits to the files we
+must change (see "What needs a new work order" below).
+
+| Item | Status on 07f89cf | What is resolved | What is open | Work order |
+|---|---|---|---|---|
+| 1. Gate quality -> gate thresholds | Partly resolved | Plate is on the console (`d831024`). Weekly learning loop is wired (`4375ae5`): `overwatch_gate_learning.py` and `_ow_gate_learning` in `overwatch_optimizer.py`. First decision (2026-12-16, `climb-floor`, loosen floor cushion x0.90) was rejected: baseline -$121.24, proposed -$196.34, both halves lost. No live gate rule was written. | The loop has no closed-window filter; no Wilson 95% lower bound or small-sample shrink; no 30-sample / 20-trade / 3-of-4-quarter test; no `gate_quality_wired` dial; no canary. `apply_live_change` writes `climb_rules.json` and `overwatch_gate_rules.json` as soon as both halves pass. | New work order needed to edit `overwatch_gate_learning.py` and add the test bar and dial. |
+| 2. Window payer ratio -> gate threshold or size | Open | Plate is on the console as a closed dropdown (`d831024`). The loop also has a `window_r` fallback trigger in `choose_proposal`. | No causal smoother: no 6-window EWMA over completed windows, no 5-window minimum, no upper-bound check below 0.25. No capped gate step or size multiplier. No `payer_ratio_wired` dial. `_window_pay_recent` reads the trailing 7 days and does not require a closed pricing window. | New work order needed for `overwatch_gate_learning.py` and the scanner gate or size path. |
+| 3. Burial hindsight -> alpha | Open | Plate is on the console and still renders. | Plate is still the max-high version and has no review-only label. No causal completed-window input (minimum 30 samples, payer rate and median capture net of spread and fee, alpha multiplier capped 0.85-1.15 and shrunk to 1.0). No feed into the alpha path. No `burial_alpha_wired` dial. | New work order needed for `auto_adjust.py`, the telemetry/scanner alpha path, and the plate review-only label in `app.py`. |
+| 4. Stayed-too-long -> exit timing | Open | Plate is on the console. Racer exits now live in `racer_live.py` (`_advance_open`): stop, goal, hold limit, then sell steps. | No stall rule. No fixed-age check, no one-step trail tighten, no stop move to entry + 2 x round-trip cost. `racer_live.py` has no trail ratchet. No `stalled_exit_wired` dial. | New work order and owner sign-off needed. The Dec 18 work order forbids edits to `racer_live.py` and `racer_config.json`, and the Phase 1 doc forbids changing `active_setting` or touching the live `kraken_scout/app.py`. |
+| 5. Tide history -> entry bar and size | Open | Plates are on the console (`_render_tidebar_history`, `_render_flip_audit`, `_tidebar_verdict`). | No causal current tide-state input feeds the entry bar or size. `racer_live.py` has no tide state check in `_open_position` or sizing. The weekly history and flip audit plates are hindsight and may hold simulated rows, so they cannot be used directly. No `tide_state_wired` dial. | New work order needed for `racer_live.py` entry bar and size path, plus a current tide-state reader. |
+
+Display-only plates: unchanged. The bones, cache strip, buried popups list,
+and discipline score stay display-only with the written reasons below. No
+plate was deleted.
+
+### What needs a new work order
+
+Two rules on `07f89cf` block the wiring:
+
+- `docs/PHASE_1_SCOUT_PERSONALITY.md` says: do not unlock rule 71 or change
+  `active_setting`; do not touch the live books, the phone, Scout Pro, the
+  Kraken bot, or the live console (`kraken_scout/app.py`). A `docs/WORK_ORDER_2026-12-18.md`
+  says: do not edit `racer_config.json`, `racer_live.py`, books, or the bot
+  folder.
+- The Dec 18 work order is simulation only. It has no lane for wiring a
+  console plate into a live decision.
+
+What the new work order must state:
+
+1. The owner and branch for each file group. Items 1-3 touch
+   `overwatch_gate_learning.py`, the alpha path (`auto_adjust.py` or the
+   telemetry/scanner alpha path), and the plate label in `app.py`. Items 4-5
+   touch `racer_live.py` and its entry/size path.
+2. Rule 71 and `active_setting` stay locked and unchanged. No item changes
+   goal, stop, hold, risk, floor, or size caps.
+3. Each new control starts OFF behind its own dial file, read live each
+   cycle: `gate_quality_wired=0`, `payer_ratio_wired=0`,
+   `burial_alpha_wired=0`, `stalled_exit_wired=0`, `tide_state_wired=0`.
+   Rollback is delete the dial or set it to 0. No restart needed.
+4. No plate is deleted. All plates must keep rendering on the console.
+5. Every wired item needs a test table: sample, effect against the current
+   live decision on the same tape and period, both 62-day halves, at least
+   3 of 4 fresh 31-day quarters, at least 20 trades, real fees and spread
+   charged once. A fail goes into `FAILED_IDEAS.md` and the dial stays OFF.
+6. After a pass, run a paper or canary check for at least 14 days or 20
+   rotations before full live use. Owner sign-off is needed before any dial
+   goes to 1.
 
 ## Goal
 
