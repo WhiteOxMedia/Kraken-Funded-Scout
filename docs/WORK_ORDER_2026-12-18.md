@@ -1,5 +1,12 @@
 # Work order — 2026-12-18
 
+> Amended by `docs/WORK_ORDER_2026-12-20.md`. Where this doc conflicts with
+> that order (simulation-only scope and the ban on editing `racer_live.py`,
+> `racer_config.json`, and the live console for plate wiring), the 2026-12-20
+> order wins. Rule 71, `active_setting`, and `live_rule_lock` stay as written
+> here. A new rule that contradicts an old rule must be named as a revision
+> or rewrite, never silently rejected.
+
 Owners: live Scout chat (Rainforest), Overwatch, Rocky, Rambo.
 Sandbox folder: `C:\Users\birds\Workspace\scout_sandbox`.
 Job file: `sweep_job.json` (`job_*_work_order`). All work is simulation only.

@@ -1,5 +1,11 @@
 # Phase 1 — Scout finds its own mind (2026-12-18)
 
+> Amended by `docs/WORK_ORDER_2026-12-20.md`. Where this doc conflicts with
+> that order (for example the ban on touching `app.py` or `racer_live.py`
+> for plate wiring), the 2026-12-20 order wins. Rule 71 and `active_setting`
+> stay locked. A new rule that contradicts an old rule must be named as a
+> revision or rewrite, never silently rejected.
+
 Yes. Treat this as Phase 1. Phase 1 makes a trader with its own mind.
 Phase 2 sells the story (xmrjackpot memberships and SEO through Overwatch)
 after the trading record is real.
