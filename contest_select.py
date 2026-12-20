@@ -54,9 +54,40 @@ def load(path: Path | str | None = None) -> dict | None:
 
 
 def choices() -> list[tuple[int, str]]:
-    """The contests the Scout knows, as (tier, label)."""
+    """The contests the Scout offers, as (tier, label).
+
+    Dec 13: only the four Kraken Funded sizes. The $5,000 is a Kraken Prop
+    size, so it stays in contest_account.TIERS (the tests and old saved
+    selections read it) but is no longer offered.
+    """
     import contest_account as ca
-    return [(int(t), ca.TIERS[int(t)]["label"]) for t in sorted(ca.TIERS)]
+    return [(int(t), ca.TIERS[int(t)]["label"]) for t in ca.FUNDED_TIERS]
+
+
+def remember(state: dict, *, path: Path | str | None = None) -> dict | None:
+    """Save the current live contest as the saved choice.
+
+    Called by the ONE owner (contest_account.new_contest / reanchor_after_win)
+    so a restart resumes the live window, not the old one. Never starts or
+    changes a contest; a blank or unreadable state writes nothing.
+    """
+    if not isinstance(state, dict) or not state.get("contest_id"):
+        return None
+    choice = {
+        "chosen_at": state.get("contest_id"),
+        "tier": state.get("tier"),
+        "contest_id": state.get("contest_id"),
+        "contest_size": state.get("contest_size"),
+        "current_balance": state.get("current_balance"),
+        "contest_high": state.get("contest_high"),
+        "contest_high_at": state.get("contest_high_at"),
+        "ledger": "contest_trades.jsonl",
+    }
+    try:
+        _write_doc(choice, Path(path) if path else FILE)
+    except OSError:
+        return None
+    return choice
 
 
 def select(tier: int, *, state_path=None, selection_path=None) -> dict:

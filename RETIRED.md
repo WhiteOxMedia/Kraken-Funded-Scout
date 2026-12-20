@@ -1,5 +1,7 @@
 # Retired Scout pieces
 
+> **2026-12-17 merge restore:** Anthony asked to keep the new racer and restore the old Scout. Books A-F/H and `paper_books.py`, the full `config.py` with its 54 trading pairs, `push_rule.py`, the old rule-state files, and the `books` and `wick_paper` jobs are RESTORED and live again. The "closed"/"do not restart" text in the Round 12 section below is historical and no longer applies to those restored items. The racer, controller, collector and other data jobs stay live.
+
 This is the record of pieces that are obsolete. They are kept for history.
 Do not restart them or revive their old rules.
 

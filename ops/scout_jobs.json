@@ -1,5 +1,5 @@
 {
-  "note": "The jobs the start script and the down alert both read. One table, so a boot start and an alert restart cannot disagree. Set enabled=false to keep a job off. stuck_s is the heartbeat age that counts as down. | RESET 2026-12-15: old rule jobs disabled; data jobs kept.",
+  "note": "The jobs the start script and the down alert both read. One table, so a boot start and an alert restart cannot disagree. Set enabled=false to keep a job off. stuck_s is the heartbeat age that counts as down. | RESET 2026-12-15: old rule jobs disabled; data jobs kept. | MERGE RESTORE 2026-12-17: books and wick_paper back on; racer, controller and data jobs kept.",
   "jobs": {
     "books": {
       "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
@@ -15,8 +15,7 @@
       "bar": "logs/paper_books_bar.json",
       "bar_max_s": 300,
       "stuck_s": 120,
-      "enabled": false,
-      "reset_note": "CLOSED - OLD RULES, DO NOT RESTART (Round 12 reset)"
+      "enabled": true
     },
     "collector": {
       "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
@@ -58,6 +57,20 @@
       "stuck_s": 120,
       "enabled": true
     },
+    "collect_tao": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Python314\\python.exe",
+      "script": "collect_tao.py",
+      "args": [
+        "--loop"
+      ],
+      "heartbeat": "logs/collect_tao.hb",
+      "pid": "collect_tao.pid",
+      "log": "logs/collect_tao_stdout.log",
+      "err": "logs/collect_tao_stderr.log",
+      "stuck_s": 180,
+      "enabled": true
+    },
     "wick_paper": {
       "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
       "python": "C:\\Python314\\python.exe",
@@ -70,13 +83,28 @@
       "log": "logs/wick_paper.log",
       "err": "logs/wick_paper.err",
       "stuck_s": 120,
-      "enabled": false,
-      "reset_note": "CLOSED - OLD RULES, DO NOT RESTART (Round 12 reset)"
+      "enabled": true
+    },
+    "plan_loop": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Users\\birds\\Workspace\\kraken_scout\\.venv\\Scripts\\python.exe",
+      "script": "plan_loop_job.py",
+      "args": [
+        "--loop",
+        "--interval",
+        "900"
+      ],
+      "heartbeat": "logs/plan_loop.hb",
+      "pid": "plan_loop.pid",
+      "log": "logs/plan_loop.log",
+      "err": "logs/plan_loop.err",
+      "stuck_s": 120,
+      "enabled": true
     },
     "backfill": {
-      "cwd": "C:\\Users\\birds\\OneDrive\\Documents\\WindowsPowerShell",
+      "cwd": "C:\\Users\\birds\\Workspace\\scout_sandbox",
       "python": "C:\\Python314\\python.exe",
-      "script": "sandbox/backfill_1m.py",
+      "script": "backfill_1m.py",
       "args": [],
       "heartbeat": "sandbox/logs/backfill.hb",
       "pid": "sandbox/logs/backfill.pid",
@@ -87,7 +115,7 @@
       "reset_note": "CLOSED - back tape complete; do not restart (Dec 15)"
     },
     "controller": {
-      "cwd": "C:\\Users\\birds\\OneDrive\\Documents\\WindowsPowerShell\\sandbox",
+      "cwd": "C:\\Users\\birds\\Workspace\\scout_sandbox",
       "python": "C:\\Python314\\python.exe",
       "script": "C:\\Users\\birds\\Workspace\\kraken_scout\\overwatch_governor.py",
       "args": [
@@ -99,6 +127,58 @@
       "pid": "",
       "log": "overwatch.log",
       "err": "overwatch_stderr.log",
+      "stuck_s": 120,
+      "enabled": true
+    },
+    "scanner": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Users\\birds\\Workspace\\kraken_scout\\.venv\\Scripts\\python.exe",
+      "script": "background_scanner.py",
+      "args": [],
+      "heartbeat": "scanner_pulse.json",
+      "pid": ".scanner.pid",
+      "log": "logs/scanner_stdout.log",
+      "err": "logs/scanner_stderr.log",
+      "stuck_s": 900,
+      "enabled": true
+    },
+    "racer_live": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Users\\birds\\Workspace\\kraken_scout\\.venv\\Scripts\\python.exe",
+      "script": "racer_live.py",
+      "args": [],
+      "heartbeat": "logs/racer_live.hb",
+      "pid": "racer_live.pid",
+      "log": "logs/racer_live.log",
+      "err": "logs/racer_live.err",
+      "stuck_s": 180,
+      "enabled": true
+    },
+    "racer_watch": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Python314\\python.exe",
+      "script": "racer_watch.py",
+      "args": [
+        "--loop"
+      ],
+      "heartbeat": "logs/racer_watch.hb",
+      "pid": "racer_watch.pid",
+      "log": "logs/racer_watch.log",
+      "err": "logs/racer_watch.err",
+      "stuck_s": 120,
+      "enabled": true
+    },
+    "bot_watch": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Python314\\python.exe",
+      "script": "bot_watch.py",
+      "args": [
+        "--loop"
+      ],
+      "heartbeat": "logs/bot_watch.hb",
+      "pid": "bot_watch.pid",
+      "log": "logs/bot_watch.log",
+      "err": "logs/bot_watch.err",
       "stuck_s": 120,
       "enabled": true
     },

@@ -1,0 +1,37 @@
+{
+ "tier_usd": 1000,
+ "label": "$1,000",
+ "slots": [
+  1000
+ ],
+ "slot_count": 1,
+ "money_cap_usd": 1000,
+ "cost_line_pct": 0.075,
+ "push_usd": 0.1,
+ "goal_usd": 1.0,
+ "goal_times_cost": 5,
+ "stop_share": 0.0015,
+ "trail_pct": 0.003,
+ "wait_min": 15,
+ "first_minute_exit": true,
+ "rise_minutes": 2,
+ "thrust": 0.005,
+ "clock_min": 120,
+ "max_per_coin": 1,
+ "win_rearms": true,
+ "coins": [
+  "XRPUSD",
+  "SOLUSD",
+  "HYPEUSD",
+  "SUIUSD",
+  "UNIUSD"
+ ],
+ "known": "The depth gate is a share of the money that trades in 60 minutes, gated on the thin (10th percentile) hour, with only half the admitted order usable. The five coins are the universe; the gate decides each entry. On Dec 13 the thin hour admits XRP $5,453, SOL $8,346, HYPE $2,259 and leaves SUI $854 and UNI $986 just under a $1,000 order, so those two trade only in a fuller hour. AVAX is out at $356.",
+ "tape": "tune Sep 3-18 +$12.30 (six coins, no depth gate) / $ -6.49 (1% line); with the 5% line and the 0.05% push: +$14.49 tune, +$12.01 score before the walk",
+ "depth_line_pct": {
+  "1000": 0.05
+ },
+ "depth_window_min": 60,
+ "depth_window_stat": "p10",
+ "depth_safety": 0.5
+}

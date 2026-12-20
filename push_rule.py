@@ -1,65 +1,37 @@
-"""push_rule.py — old push thresholds cleared at Round 12 reset.
+"""push_rule.py — the PnL figure that lets the phone push fire (Dec 11).
 
-The only live push thresholds now belong to the clean racer config:
-sandbox/racer_config.json (and the Scratch copy in kraken_scout/racer_config.json).
+Anthony's rule, in his words: "the push firs after the PnL reaches +$1.00 ... In
+the 1k tier it change to be +$0.10 when the push happens."
+
+So the figure belongs to the TIER, not to the code. A trade is tracked from the
+moment it opens; the push fires the first time that trade's net PnL reaches the
+tier figure. The push is a trigger for the phone only — it never closes a trade.
+The trade still runs to its target, its stop, its 120-minute clock or a
+quick-fail exit.
+
+This module is the one place the figure is written down.
 """
-import json
-from pathlib import Path
 
-def _cfg():
-    for p in (Path(__file__).resolve().parent / "racer_config.json",
-              Path.home() / "OneDrive" / "Documents" / "WindowsPowerShell" / "sandbox" / "racer_config.json"):
-        if p.exists():
-            try:
-                return json.loads(p.read_text(encoding="utf-8"))
-            except Exception:
-                pass
-    return {}
+# Tier balance -> push figure. The $1,000 tier: ten cents.
+TIER_PUSH_USD = {1000: 0.10}
 
-def _tier_key(balance):
-    """The config key for a tier: 1000 -> "1k", 10000 -> "10k"."""
-    tiers = _cfg().get("tiers", {})
+# Every tier not named above keeps the original dollar.
+DEFAULT_PUSH_USD = 1.00
+
+
+def push_usd(balance=None) -> float:
+    """The push figure for a tier. Unknown tier -> the default dollar."""
     try:
-        b = float(balance)
+        b = int(round(float(balance)))
     except (TypeError, ValueError):
-        return None
-    best = None
-    for key, cfg in tiers.items():
-        try:
-            start = float(cfg.get("start"))
-        except (TypeError, ValueError, AttributeError):
-            continue
-        if abs(b - start) <= 0.5:
-            return key
-        if start <= b + 0.5 and (best is None or start > best[0]):
-            best = (start, key)
-    if best:
-        return best[1]
-    # A balance just under the first start still belongs to that tier.
-    near = []
-    for key, cfg in tiers.items():
-        try:
-            near.append((abs(b - float(cfg.get("start"))), key))
-        except (TypeError, ValueError, AttributeError):
-            continue
-    return min(near)[1] if near else None
+        return DEFAULT_PUSH_USD
+    return float(TIER_PUSH_USD.get(b, DEFAULT_PUSH_USD))
 
 
-def push_usd(balance=None):
-    tiers = _cfg().get("tiers", {})
-    key = _tier_key(balance)
-    if not key:
-        return None
+def reached(net, balance=None) -> bool:
+    """True when this trade's net PnL has reached the tier figure."""
     try:
-        return float(tiers.get(key, {}).get("push_usd"))
+        n = float(net)
     except (TypeError, ValueError):
-        return None
-
-def reached(net, balance=None):
-    u = push_usd(balance)
-    if u is None:
         return False
-    try:
-        return float(net) >= float(u)
-    except Exception:
-        return False
+    return n >= push_usd(balance)

@@ -8,7 +8,7 @@ Checks the pieces that are live now:
   5. free disk space on the Scout drive;
   6. the 1-minute collector's gap for the last day, per coin.
 
-Books A-H are closed by the Round 12 reset. This check does not read them.
+Books A-H are live again after the 2026-12-17 merge restore; the enabled-job heartbeat check above covers their runner and heartbeats.
 
 The result goes to logs/nightly_selfcheck.txt. The first line is PASS or FAIL.
 A FAIL sends one "Scout Down" line. A PASS after a FAIL sends one "Scout Back"
@@ -21,6 +21,7 @@ Usage:
 """
 import argparse
 import json
+import re
 import shutil
 import sqlite3
 import sys
@@ -32,8 +33,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "logs" / "nightly_selfcheck.txt"
 ERR_NOTES = ROOT / "ops" / "err_notes.txt"
 CONFIG = ROOT / "ops" / "scout_jobs.json"
-CONTROLLER = (Path.home() / "OneDrive" / "Documents" / "WindowsPowerShell"
-              / "sandbox" / "overwatch_state.json")
+CONTROLLER = Path(r"C:\Users\birds\Workspace\scout_sandbox") / "overwatch_state.json"
 
 
 def _age_min(path: Path) -> float:
@@ -76,6 +76,44 @@ def err_explained(tail: str) -> str | None:
         if needle.strip() and needle.strip() in tail:
             return reason.strip()
     return None
+
+
+def stderr_problem_lines(text: str) -> list[str]:
+    """Real error lines from a job's stderr; normal INFO/DEBUG lines ignored."""
+    out = []
+    for raw in str(text or "").replace("\x00", "").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        # Only hard failures count: WARNING lines (advisories, held-back pushes,
+        # timing notices) are normal scanner log content, not nightly failures.
+        is_problem = bool(re.search(
+            r"(^|\s)\[?(ERROR|CRITICAL)\]?[:\s]|"
+            r"Traceback \(most recent call last\)|"
+            r"^\s*(?:[A-Za-z_][\w.]*(?:Error|Exception))\s*:",
+            line))
+        if not is_problem:
+            continue
+        out.append(raw)
+    return out
+
+
+def read_err_tail(path: Path, max_bytes: int = 40000) -> str:
+    """Last bytes of a stderr log, starting on a complete line boundary."""
+    try:
+        size = path.stat().st_size
+        with open(path, "rb") as fh:
+            if size > max_bytes:
+                fh.seek(size - max_bytes)
+                data = fh.read()
+                nl = data.find(b"\n")
+                if nl >= 0:
+                    data = data[nl + 1:]
+            else:
+                data = fh.read()
+        return data.decode("utf-8", errors="replace")
+    except OSError:
+        return ""
 
 
 def collector_gap(db: Path, coins: list, max_gap: int, min_cov: float):
@@ -155,8 +193,9 @@ def main() -> int:
     else:
         lines.append("jobs: FAIL no enabled jobs")
 
-    # 2. Enabled jobs: error logs.
+    # 2. Enabled jobs: error logs. Normal INFO/DEBUG stderr lines are not errors.
     bad = []
+    info_only = []
     for name, job in jobs.items():
         cwd = Path(job["cwd"])
         err = cwd / (job.get("err") or str(job["log"]).replace(".log", ".err"))
@@ -166,15 +205,23 @@ def main() -> int:
             size = 0
         if not size or _age_min(err) > 1440:
             continue
-        tail = err.read_text(encoding="utf-8", errors="replace")[-4000:]
-        why = err_explained(tail)
+        tail = read_err_tail(err)
+        problems = stderr_problem_lines(tail)
+        if not problems:
+            info_only.append(f"{name} {err.name}")
+            continue
+        problem_tail = "\n".join(problems)
+        why = err_explained(problem_tail) or err_explained(tail)
         if why:
             lines.append(f"errors: ok ({name} explained: {why})")
         else:
-            bad.append(f"{name} {err.name} {size} bytes")
+            bad.append(f"{name} {err.name} {size} bytes ({len(problems)} error lines)")
     if bad:
         failures.extend(bad)
         lines.append("errors: FAIL " + "; ".join(bad))
+    elif info_only:
+        lines.append("errors: ok (normal INFO/DEBUG stderr ignored: "
+                     + ", ".join(info_only) + ")")
     elif not any(line.startswith("errors:") for line in lines):
         lines.append("errors: ok (enabled job logs empty)")
 

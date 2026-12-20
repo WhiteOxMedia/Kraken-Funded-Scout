@@ -30,7 +30,7 @@ The important properties:
   the observed magnitude cannot spend the last cushion.  A day's risk budget
   is capped at the buffer ABOVE the floor, so a normal day cannot push the
   buffer through it either.
-* the grade is produced by `overwatch_governor._daily_goal`, the same function
+* the grade is produced by `overwatch_optimizer._daily_goal`, the same function
   the console uses.  GREEN means the balance is above the prior close AND the
   dollar distance to the fixed +12% line is smaller.
 * every day, grade, streak, fill and balance is persisted in
@@ -57,7 +57,7 @@ from zoneinfo import ZoneInfo
 
 import contest_account as ca
 import death_floor as df
-import overwatch_governor as og
+import overwatch_optimizer as og
 
 BASE = Path(__file__).resolve().parent
 STATE = BASE / "contest_loop_state.json"

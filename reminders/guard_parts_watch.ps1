@@ -235,7 +235,7 @@ $prio = if ($trip10 -or $trip11) { 'high' } else { 'default' }
 $tag = if ($trip10 -or $trip11) { 'rotating_light' } else { 'chart_with_upwards_trend' }
 try {
     $tp = (Get-Content -Raw $topic).Trim()
-    if ($tp) {
+    if ($tp -and $false) {  # standing rule: phone push disabled until Overwatch is ready
         $body = "guard parts $today | disc_mod $disc_mod | mlt_corr $mlt_corr | factor $factor | penalty $penalty | proj Oct10 $(ProjN ([math]::Max($days_to_10, 1))) Oct11 dm $dm_oct11"
         if ($trip10 -or $trip11) {
             $body = "TRIP: $body | $($trip_why -join ' ; ')"

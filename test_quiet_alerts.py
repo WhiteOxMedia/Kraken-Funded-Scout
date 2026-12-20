@@ -1,10 +1,10 @@
-"""Quiet-mode proof: no PC pop-up/beep in a normal cycle, one quiet notice works."""
+"""Pop-up restore proof: console toasts, Windows pop-ups, sounds and PC speech."""
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
-import urllib.request
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -28,25 +28,33 @@ speak_src = (BASE / "speak_loud.ps1").read_text(encoding="utf-8")
 trip_src = (BASE / "reminders" / "extension_tripwire.ps1").read_text(encoding="utf-8")
 tide_src = (BASE / "reminders" / "tide_reminder.ps1").read_text(encoding="utf-8")
 
-# 1. Removed noise primitives are gone from active code.
-check("no browser toast calls in console", "st.toast(" not in app_src)
-check("no embedded autoplay audio", "<audio autoplay" not in app_src and "audio/wav;base64" not in app_src)
-check("no Windows popup in console", "WScript.Shell" not in app_src)
-check("no Windows balloon in console", "NotifyIcon" not in app_src)
-check("no Windows popup in scanner", "WScript.Shell" not in bs_src and "Popup(" not in bs_src)
-check("no Windows balloon in tripwire", "NotifyIcon" not in trip_src)
-check("no speech/popup in tide reminder", "SAPI.SpVoice" not in tide_src and "WScript.Shell" not in tide_src)
-check("speech script only plays when -Play is passed",
-      "if ($Play -and (-not $NoPlay))" in speak_src)
+# 1. Restored noise primitives are back in active code.
+check("console uses toasts for picks and alerts", "st.toast(" in app_src and "def _log_quiet" not in app_src)
+check("console plays embedded alert sounds", "<audio autoplay" in app_src and "audio/wav;base64" in app_src)
+check("console has Windows balloon notification",
+      "System.Windows.Forms.NotifyIcon" in app_src and "ShowBalloonTip" in app_src)
+check("console has Windows popup box for green light",
+      "New-Object -ComObject WScript.Shell" in app_src and "4096+48" in app_src)
+check("scanner has Windows popup box", "New-Object -ComObject WScript.Shell" in bs_src
+      and "4096 + 48" in bs_src and "QUIET (window suppressed)" not in bs_src)
+check("tripwire has Windows balloon", "NotifyIcon" in trip_src and "ShowBalloonTip" in trip_src
+      and "PING SUPPRESSED" not in trip_src)
+check("tide reminder has speech and popup",
+      "SAPI.SpVoice" in tide_src and "WScript.Shell" in tide_src)
+check("speech script plays by default", "$player.PlaySync()" in speak_src
+      and "-NoPlay" not in speak_src and "-NoPlay" not in bs_src)
+check("speech script has no playback switch", "[switch]$NoPlay" not in speak_src)
 
 import background_scanner as bs
 
-with tempfile.TemporaryDirectory(prefix="_quiet_test_") as td:
+with tempfile.TemporaryDirectory(prefix="_popup_test_") as td:
     td = Path(td)
+    (td / "assets").mkdir()
+    for wav in (BASE / "assets").glob("alert_*.wav"):
+        shutil.copy2(wav, td / "assets" / wav.name)
     bs.VOICE_LOG_FILE = str(td / "voice_log.jsonl")
     bs.QUIET_NOTICE_FILE = str(td / "scout_notices.jsonl")
 
-    # 2. Normal scanner cycle: popup box logs only, speech render is silent.
     old_popen = subprocess.Popen
     popen_calls = []
 
@@ -64,7 +72,11 @@ with tempfile.TemporaryDirectory(prefix="_quiet_test_") as td:
     try:
         subprocess.Popen = FakeSpeak
         bs._popup_box("BUY TEST", "BUY TEST\nEntry 1.0")
-        check("popup box launches no Windows process", len(popen_calls) == 0, popen_calls)
+        box_calls = [c for c in popen_calls if any("Popup(" in str(a) for a in c)]
+        check("popup box launches a Windows popup process",
+              len(box_calls) == 1 and any("WScript.Shell" in str(a) for a in box_calls[0]),
+              box_calls[:1])
+
         (td / "speak_loud.ps1").write_text("# dummy\n", encoding="utf-8")
         old_file = bs.__file__
         bs.__file__ = str(td / "background_scanner.py")
@@ -72,53 +84,23 @@ with tempfile.TemporaryDirectory(prefix="_quiet_test_") as td:
         old_push = bs._push_to_phone_sided
         bs._push_to_phone_sided = lambda *a, **k: pushed.append((a, k))
         try:
-            bs._speak_server("Normal cycle line", rate=2)
+            bs._speak_server("GET OUT NOW — SELL TEST", rate=1)
         finally:
             bs._push_to_phone_sided = old_push
             bs.__file__ = old_file
-        argv0 = popen_calls[0] if popen_calls else []
-        check("speech render requested with -NoPlay", "-NoPlay" in argv0, argv0[:8])
-        check("speech render is not a Windows box", not any(
-            ("WScript" in str(a) or "Popup" in str(a)) for a in argv0))
+        speech_calls = [c for c in popen_calls if "speak_loud.ps1" in " ".join(c)]
+        check("speech render requests PC playback (no -NoPlay)",
+              bool(speech_calls) and "-NoPlay" not in speech_calls[0], speech_calls[:1])
         check("phone push path still called", len(pushed) == 1)
-        vlines = [l for l in (td / "voice_log.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-        check("normal line logged once in HER WORDS",
-              len(vlines) == 1 and json.loads(vlines[0])["text"] == "Normal cycle line")
+        vlines = [l for l in (td / "voice_log.jsonl").read_text(encoding="utf-8").splitlines()
+                  if l.strip()]
+        check("normal scanner line logged once in HER WORDS",
+              len(vlines) == 1 and "GET OUT NOW" in json.loads(vlines[0])["text"], vlines)
     finally:
         subprocess.Popen = old_popen
 
-    # 3. Kept quiet notice works: a real push success writes one PUSH notice.
-    bs._push_topic = lambda: "quiet-test-topic"
-    bs._push_dry_run = lambda: False
-    bs._record_push_result = lambda *a, **k: None
-
-    class FakeResp:
-        status = 200
-
-        def read(self):
-            return b'{"id":"test"}'
-
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *a):
-            return False
-
-    old_urlopen = urllib.request.urlopen
-    urllib.request.urlopen = lambda *a, **k: FakeResp()
-    try:
-        ok = bs._send_ntfy("Buy TEST Now", "high", "attempt 1/2",
-                           title="Quiet Test Push", kind="entry")
-    finally:
-        urllib.request.urlopen = old_urlopen
-    notices = [json.loads(l) for l in (td / "scout_notices.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-    check("quiet notice written when push fires", ok and len(notices) == 1
-          and notices[0]["kind"] == "PUSH" and "Quiet Test Push" in notices[0]["text"], notices)
-
-    # 4. Console side: no sound injection; quiet notice renders; HER WORDS once.
+    # 2. Console side: sounds, balloon, and a normal light-check toast.
     import app
-    check("console sound function injects no audio", "<audio" not in app_src[
-        app_src.index("def _play_sound"):app_src.index("def _play_sound") + 250])
 
     calls = []
 
@@ -126,59 +108,64 @@ with tempfile.TemporaryDirectory(prefix="_quiet_test_") as td:
         def __init__(self):
             self.session_state = {}
 
-        def container(self):
-            return FakeCtx()
-
-        def expander(self, title, expanded=False):
-            calls.append(("title", title))
-            return FakeCtx()
+        def toast(self, text, icon=None, duration=None, **kw):
+            calls.append(("toast", str(text), icon, duration))
 
         def markdown(self, text, **kw):
             calls.append(("md", str(text)))
 
-    class FakeCtx:
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *a):
-            return False
-
     old_st = app.st
     old_app_file = app.__file__
     old_load_watch = app._load_watch
+    old_load_state = app._load_console_state
     try:
         app.st = FakeST()
         app.__file__ = str(td / "app.py")
-        app._load_watch = lambda: {}
         app._play_sound("alarm")
-        check("console play_sound makes no page element", calls == [], calls)
+        md = [c[1] for c in calls if c[0] == "md"]
+        check("console sound injects autoplay audio",
+              any("<audio autoplay" in m and "audio/wav;base64" in m for m in md), md[:1])
 
-        # one older line + the newest line in HER WORDS
+        balloon = []
+        old_popen = subprocess.Popen
+        try:
+            subprocess.Popen = lambda argv, **kw: balloon.append(list(argv))
+            app._desktop_notify("Alert title", "Alert body")
+        finally:
+            subprocess.Popen = old_popen
+        check("console desktop balloon launches PowerShell NotifyIcon",
+              len(balloon) == 1 and any("NotifyIcon" in str(a) and "ShowBalloonTip" in str(a)
+                                        for a in balloon[0]), balloon[:1])
+
+        calls.clear()
+        app.st = FakeST()
+        app._load_watch = lambda: {}
+        app._load_console_state = lambda: {"goal_on": True}
+        ran = app._light_check(None, None, None, {}, 0)
+        toast_texts = [c[1] for c in calls if c[0] == "toast"]
+        check("normal light-check cycle shows console toast",
+              ran and any("no trades yet" in t for t in toast_texts), toast_texts)
+        check("normal light-check cycle plays sound",
+              any(c[0] == "md" and "<audio autoplay" in c[1] for c in calls))
+
+        calls.clear()
+        app.st = FakeST()
+        app.st.session_state["her_words_last_ts"] = "2026-12-15T15:02:00-07:00"
         (td / "voice_log.jsonl").write_text("\n".join([
-            json.dumps({"ts": "2026-12-15T15:02:00-07:00", "text": "Older line once"}),
-            json.dumps({"ts": "2026-12-15T15:03:00-07:00", "text": "Newest line once"}),
+            json.dumps({"ts": "2026-12-15T15:02:00-07:00", "text": "Older line"}),
+            json.dumps({"ts": "2026-12-17T09:05:00-07:00", "text": "GET OUT NOW — SELL TEST"}),
         ]) + "\n", encoding="utf-8")
-        calls.clear()
-        app._render_her_words()
-        all_text = "\n".join(str(item[1]) for item in calls)
-        check("HER WORDS shows newest text once (not in title and body)",
-              all_text.count("Newest line once") == 1, all_text[:300])
-        check("HER WORDS still shows older history once",
-              all_text.count("Older line once") == 1)
-
-        # quiet notice rendering from same notices file
-        (td / "scout_notices.jsonl").write_text(
-            json.dumps({"ts": "2026-12-15T17:10:00", "kind": notices[0]["kind"],
-                        "text": notices[0]["text"]}) + "\n", encoding="utf-8")
-        calls.clear()
-        app._render_quiet_notice()
-        rendered = "\n".join(str(item[1]) for item in calls)
-        check("kept quiet notice renders in console without toast/sound",
-              "NOTICE" in rendered and "Quiet Test Push" in rendered, rendered[:220])
+        app._toast_new_her_words()
+        toast_texts = [c[1] for c in calls if c[0] == "toast"]
+        check("scanner alert line shows a console toast again",
+              any("GET OUT NOW" in t for t in toast_texts), toast_texts)
+        check("scanner alert toast also plays alarm sound",
+              any(c[0] == "md" and "audio/wav;base64" in c[1] for c in calls))
     finally:
         app.st = old_st
         app.__file__ = old_app_file
         app._load_watch = old_load_watch
+        app._load_console_state = old_load_state
 
 print(f"\nRESULT: {PASS} passed, {FAIL} failed")
 raise SystemExit(1 if FAIL else 0)

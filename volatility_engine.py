@@ -283,7 +283,7 @@ def remember_gainer(pair: str, pct: float = 0.0) -> None:
         tmp = UNIVERSE_JSON + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
-        os.replace(tmp, UNIVERSE_JSON)
+        _replace_atomic(tmp, UNIVERSE_JSON)
     except Exception as exc:
         logger.warning("Could not persist gainer %s: %s", pair, exc)
 
@@ -582,11 +582,25 @@ def compute_thresholds() -> dict:
     }
 
 
+def _replace_atomic(tmp: str, target: str) -> None:
+    """Replace target with tmp, retrying Windows reader/writer contention."""
+    for attempt in range(5):
+        try:
+            os.replace(tmp, target)
+            return
+        except OSError as exc:
+            transient = (getattr(exc, "winerror", None) in (5, 32)
+                         or getattr(exc, "errno", None) in (13, 32))
+            if not transient or attempt == 4:
+                raise
+            time.sleep(0.05 * (2 ** attempt))
+
+
 def write_thresholds(doc: dict) -> None:
     tmp = THRESHOLDS_JSON + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=2)
-    os.replace(tmp, THRESHOLDS_JSON)
+    _replace_atomic(tmp, THRESHOLDS_JSON)
 
 
 # ── Loader for the scanner / dashboard ──────────────────────────────────
@@ -844,7 +858,7 @@ def log_collector_freshness(db_path: str | None = None,
         tmp = COLLECTOR_STATUS_JSON + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(doc, f, indent=2)
-        os.replace(tmp, COLLECTOR_STATUS_JSON)
+        _replace_atomic(tmp, COLLECTOR_STATUS_JSON)
     except OSError:
         pass
     return status

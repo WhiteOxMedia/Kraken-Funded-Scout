@@ -18,10 +18,105 @@ import json
 import os
 import sys
 import tempfile
+import time
+from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GATE_FILE = os.path.join(HERE, "overwatch_arming_gate.json")
 LOCK_FILE = os.path.join(HERE, "overwatch_arming_gate.lock")
+
+# A GATE MAY NOT TRUST STALE EVIDENCE (Dec 11, the user's own rule applied to
+# this gate): the pace proof ended 2026-11-14 and the verdict was written
+# 2026-11-16, and the gate went on reading them as today. The pace audit is now
+# rebuilt from the live journal + trade book; a verdict older than this is
+# reported STALE, which is never a PASS, and says how to refresh it.
+INPUT_MAX_AGE_DAYS = 3.0
+
+
+def _age_days(path):
+    try:
+        return (time.time() - os.path.getmtime(path)) / 86400.0
+    except OSError:
+        return None
+
+
+def _stale_detail(path, what):
+    age = _age_days(path)
+    if age is None:
+        return None
+    if age <= INPUT_MAX_AGE_DAYS:
+        return None
+    try:
+        stamp = datetime.fromtimestamp(os.path.getmtime(path), timezone.utc)
+        when = stamp.astimezone().isoformat(timespec="minutes")
+    except OSError:
+        when = "unknown"
+    return (f"STALE — {what} was written {when} ({age:.1f} days old, limit "
+            f"{INPUT_MAX_AGE_DAYS:.0f}); refresh it before this criterion may "
+            f"count")
+
+
+def build_live_pace_audit(base, window_days=7.0):
+    """Write scratch/_pace_audit.json from the LIVE journal and trade book.
+
+    fires = gate judgments that fired, fills = applied closes, over the last
+    `window_days` complete days. Returns the doc, or None when the inputs are
+    not there (a BLOCKED, never a guess).
+    """
+    gate_log = os.path.join(base, "contest_gate_log.jsonl")
+    trades = os.path.join(base, "contest_trades.jsonl")
+    if not (os.path.exists(gate_log) and os.path.exists(trades)):
+        return None
+    now = datetime.now(timezone.utc)
+    start = now.timestamp() - window_days * 86400.0
+    fires = 0
+    try:
+        with open(gate_log, encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if (not isinstance(row, dict)
+                        or row.get("source") != "scanner"
+                        or row.get("decision") not in ("fire", "unmeasured-fire")):
+                    continue
+                try:
+                    ts = datetime.fromisoformat(str(row.get("ts"))).timestamp()
+                except (TypeError, ValueError):
+                    continue
+                if ts >= start:
+                    fires += 1
+    except OSError:
+        return None
+    fills = 0
+    try:
+        with open(trades, encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if not isinstance(row, dict) or row.get("applied") is not True:
+                    continue
+                try:
+                    ts = datetime.fromisoformat(str(row.get("sold_at"))).timestamp()
+                except (TypeError, ValueError):
+                    continue
+                if ts >= start:
+                    fills += 1
+    except OSError:
+        return None
+    doc = {"days": float(window_days), "fires": int(fires), "fills": int(fills),
+           "window_start": datetime.fromtimestamp(start, timezone.utc).isoformat(),
+           "window_end": now.isoformat(),
+           "generated_at": now.isoformat(),
+           "source": "arming_gate.build_live_pace_audit (live journal + trades)"}
+    os.makedirs(os.path.join(base, "scratch"), exist_ok=True)
+    target = os.path.join(base, "scratch", "_pace_audit.json")
+    with open(target, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, indent=1)
+    return doc
 
 
 def _load(path):
@@ -48,7 +143,11 @@ def _result(status, detail):
 
 
 def check_c1(gate, base):
-    v = _load(os.path.join(base, "contest_control_verdict.json"))
+    verdict_path = os.path.join(base, "contest_control_verdict.json")
+    stale = _stale_detail(verdict_path, "contest_control_verdict.json")
+    if stale:
+        return _result("STALE", stale)
+    v = _load(verdict_path)
     if v is None:
         return _result("BLOCKED", "contest_control_verdict.json missing")
     if "__error__" in v:
@@ -103,7 +202,11 @@ def check_c2(gate, base):
 
 
 def check_c3(gate, base):
-    v = _load(os.path.join(base, "contest_control_verdict.json"))
+    verdict_path = os.path.join(base, "contest_control_verdict.json")
+    stale = _stale_detail(verdict_path, "contest_control_verdict.json")
+    if stale:
+        return _result("STALE", stale)
+    v = _load(verdict_path)
     if v is None:
         return _result("BLOCKED", "contest_control_verdict.json missing")
     bad = _dig(v, "1_best_config.disqualified_on")
@@ -115,7 +218,11 @@ def check_c3(gate, base):
 
 
 def check_c4(gate, base):
-    v = _load(os.path.join(base, "contest_control_verdict.json"))
+    verdict_path = os.path.join(base, "contest_control_verdict.json")
+    stale = _stale_detail(verdict_path, "contest_control_verdict.json")
+    if stale:
+        return _result("STALE", stale)
+    v = _load(verdict_path)
     if v is None:
         return _result("BLOCKED", "contest_control_verdict.json missing")
     p = v.get("3_p_death")
@@ -323,6 +430,17 @@ def main(argv=None):
     if gate is None:
         print("arming gate file missing:", GATE_FILE)
         return 2
+    # THE PACE PROOF IS REBUILT FROM LIVE DATA, not read from a 2026-11-14 file.
+    try:
+        pace_path = os.path.join(HERE, "scratch", "_pace_audit.json")
+        age = _age_days(pace_path)
+        if age is None or age > 1.0:
+            doc = build_live_pace_audit(HERE)
+            if doc:
+                print(f"pace audit rebuilt live: {doc['fires']} fires / "
+                      f"{doc['fills']} fills over {doc['days']:.0f} days")
+    except Exception as exc:                # noqa: BLE001 - keep the checker alive
+        print("pace audit rebuild failed:", exc)
     locked = _locked_hash()
     tampered = False
     if locked:

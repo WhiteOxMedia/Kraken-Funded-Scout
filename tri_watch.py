@@ -386,6 +386,20 @@ def snapshot(when: datetime | None = None) -> dict:
     return day
 
 
+def snapshot_due(when: datetime | None = None) -> dict | None:
+    """Run snapshot once per MST day, restart-proof.
+
+    The state file is the guard, not process memory. A scanner restart on
+    the same day skips the snapshot; a restart on a new day runs it once.
+    """
+    when = when or _now_mst()
+    today = when.strftime("%Y-%m-%d")
+    st = _state()
+    if st.get("last_snapshot") == today or today in (st.get("days") or {}):
+        return None
+    return snapshot(when)
+
+
 def day_exitmod_high(date: str | None = None) -> float:
     """The day's ExitMod high-water mark (0.0 when nothing read)."""
     try:

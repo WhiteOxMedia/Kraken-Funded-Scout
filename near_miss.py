@@ -61,7 +61,8 @@ def features(df, entry_quality, confidence) -> dict:
 def record_pool(cands, all_data, champion_pair, cfg, *, source="scanner",
                 path=None) -> int:
     """Journal the vetoed champion and the pool's near-misses for this cycle."""
-    gate_min = float(getattr(cfg, "champion_breakout_min", 0.85))
+    from breakout_gate import floor as _learned_floor
+    gate_min = float(_learned_floor())
     rows = []
     for pair, r in (cands or {}).items():
         eq = getattr(r, "entry_quality", None)
@@ -89,7 +90,8 @@ def record_pool(cands, all_data, champion_pair, cfg, *, source="scanner",
 
 def record_veto(pair, signal, eq, df, cfg, *, route, source="scanner", path=None) -> None:
     """Journal one single refused fire (the mover-bridge route)."""
-    gate_min = float(getattr(cfg, "champion_breakout_min", 0.85))
+    from breakout_gate import floor as _learned_floor
+    gate_min = float(_learned_floor())
     row = {"ts": datetime.now(timezone.utc).astimezone().isoformat(),
            "ts_epoch": round(_now_ts(), 3), "pair": pair, "route": route,
            "source": source,

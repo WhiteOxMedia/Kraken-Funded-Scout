@@ -14,6 +14,7 @@ temp folder, so the live log and the live scanner state are not touched.
 Run: python test_pro_push_gate.py
 """
 import json
+import os
 import sqlite3
 import sys
 import tempfile
@@ -25,6 +26,16 @@ sys.path.insert(0, str(ROOT))
 
 TMP = Path(tempfile.gettempdir()) / "pro_push_gate"
 TMP.mkdir(parents=True, exist_ok=True)
+_ENV = Path(tempfile.mkdtemp(prefix="pro_push_gate_env_"))
+for _k, _f in (("SCOUT_RUNTIME_DIR", ""),
+               ("SCOUT_PUSH_RESULTS_FILE", "push_results.jsonl"),
+               ("SCOUT_PUSH_SENT_FILE", "push_sent.json"),
+               ("SCOUT_TRADE_OPEN_FILE", "trade_ids.json"),
+               ("SCOUT_PENDING_BUYS_FILE", "pending.json"),
+               ("SCOUT_NOTICES_FILE", "notices.jsonl"),
+               ("SCOUT_POPUPS_FILE", "popups.jsonl"),
+               ("SCOUT_TRADE_LEDGER_FILE", "ledger.jsonl")):
+    os.environ[_k] = str(_ENV / _f) if _f else str(_ENV)
 
 import background_scanner as b
 import contest_account as ca
@@ -53,6 +64,9 @@ def reset() -> None:
     b._TRADE_OPEN_LOADED["done"] = True
     b._PENDING_BUY_POPUPS.clear()
     b._push_retry_q.clear()
+    Path(b.PUSH_SENT_FILE).unlink(missing_ok=True)
+    Path(b.TRADE_OPEN_FILE).unlink(missing_ok=True)
+    b._TRADE_OPEN_LOADED["done"] = True
 
 
 def main():
@@ -61,7 +75,7 @@ def main():
     calls = []
 
     def fake_ntfy(text, prio, attempt, tag=None, attach_path=None,
-                  title=None, kind="other", trade_key=None):
+                  title=None, kind="other", trade_key=None, **kw):
         calls.append({"text": str(text), "title": title, "kind": kind,
                       "trade_key": trade_key})
         b._LAST_TRADE_KEY["k"] = trade_key

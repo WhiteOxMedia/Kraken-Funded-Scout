@@ -24,6 +24,7 @@ The controller answers five questions and nothing else (see `verdict`).
 from __future__ import annotations
 
 import json
+import logging
 import math
 import os
 import statistics
@@ -33,12 +34,46 @@ from datetime import datetime, timezone
 
 import numpy as np
 
+log = logging.getLogger(__name__)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "scratch"))
 
 SERIES_FILE = os.path.join(HERE, "scratch", "_cc_series.json")
 VERDICT_FILE = os.path.join(HERE, "contest_control_verdict.json")
+
+# A STALE VERDICT MAY NOT DELETE ENTRIES (Dec 11, user rule). A verdict built
+# on data too old to trust is not evidence: it says so in ONE log line and
+# returns allow=True / no size change, so the Scout's own rules decide.
+STALE_MAX_DAYS = 7.0
+_STALE_LOGGED = {"day": None}
+
+# The verdict is written by `verdict()`; its own timestamp is the honest date
+# (a file can be touched without its content being rebuilt).
+def _dated_age_days(path):
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            doc = json.load(fh)
+        raw = doc.get("generated_at") if isinstance(doc, dict) else None
+        if raw:
+            when = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=timezone.utc)
+            return (datetime.now(timezone.utc) - when).total_seconds() / 86400.0
+    except (OSError, ValueError, TypeError):
+        pass
+    try:
+        return (time.time() - os.path.getmtime(path)) / 86400.0
+    except OSError:
+        return None
+
+
+def data_age_days(series_path=SERIES_FILE, verdict_path=VERDICT_FILE):
+    """The age of the OLDER of the two inputs the verdict rests on."""
+    ages = [a for a in (_dated_age_days(series_path),
+                        _dated_age_days(verdict_path)) if a is not None]
+    return max(ages) if ages else None
 
 A = math.log(1.12)                    # +12% barrier, log space
 B = math.log(1.0 / 0.97)              # -3% barrier, log space
@@ -920,6 +955,7 @@ class ContestController:
         got, name, data = self._series()
         st = _load_json(self.state_path, {})
         snap = {"at": now, "config": name, "armed": armed(),
+                "stale_days": data_age_days(self.series_path, self.verdict_path),
                 "halted": bool(st.get("halted")), "halted_at": st.get("halted_at"),
                 "halt_why": st.get("why"),
                 "trade": True, "size_mult": 1.0, "why": "no series — advisory only",
@@ -982,7 +1018,22 @@ class ContestController:
 
     # -- decisions ----------------------------------------------------
     def allow(self, pair):
-        """(allow, why, size_frac|None). Advisory (and permissive) unless ARMED."""
+        """(allow, why, size_frac|None). Advisory (and permissive) unless ARMED.
+
+        STALE FIRST (Dec 11): a verdict whose own data is older than
+        STALE_MAX_DAYS loses its veto. One log line says so; the return is the
+        same permissive shape as ARMED=False, so nothing is deleted or shrunk
+        on evidence too old to trust.
+        """
+        age = data_age_days(self.series_path, self.verdict_path)
+        if age is not None and age > STALE_MAX_DAYS:
+            day = datetime.now(timezone.utc).date().isoformat()
+            if _STALE_LOGGED["day"] != day:
+                _STALE_LOGGED["day"] = day
+                log.info("CONTEST CONTROL STALE — its data is %.1f days old "
+                         "(limit %.0f); its veto is OFF and the Scout's own "
+                         "rules decide", age, STALE_MAX_DAYS)
+            return (True, f"stale data ({age:.1f} days old) — veto off", None)
         snap = self.snapshot()
         try:
             import spread_table as _stg

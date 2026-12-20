@@ -133,17 +133,24 @@ class TradingConfig:
     buy_low_window: float = 10.0
     buy_low_min_gain: float = 0.15
 
-    # ── THE BREAKOUT GATE (Nov 15) — ON, because it cleared a holdout ───
+    # ── THE BREAKOUT GATE (Nov 15) — ON; the floor is LEARNED (Dec 11) ────
     # `scratch/tournament_study.py` graded the crown rule itself: crowning the
     # cheapest buy in the pool loses (−0.26%/trade OOS), and timing as a
     # ranking key is noise — but a champion sitting at the TOP of its prior
-    # hour's range wins 80.6% of the time over 45 days (+0.74%/trade, n=36)
-    # against 18.6% below it. So a buy is only fired when its own range
-    # position says the move is a breakout, not a fall. No measurement at all
-    # (too little history) still fires: the gate only removes fires it can
-    # prove are mislocated. Numbers: breakout_gate.BREAKOUT_STUDY.
+    # hour's range won 80.6% of the time over 45 days (+0.74%/trade, n=36)
+    # against 18.6% below it. That fit lived at 0.85. At 0.85 the gate fires
+    # nothing on this scanner's own pool: today's ledger (2,858 standard and
+    # champion judgments to 16:54) tops out at entry_quality 0.43, half the
+    # judgments sit in 0–0.05 and the median is ~0.03 — the scanner buys dips,
+    # so the top of the prior hour's range is rare. 0.85 vetoed 2,865 rows and
+    # fired 5, every one of them a mover outside the fifty-four.
+    # THE FLOOR IS NOT A CONFIG VALUE (Dec 11, user rule: every gate must
+    # defend itself with live numbers or it is cut). The typed 0.35 default and
+    # the gate's 0.85 copy were deleted: `breakout_gate.floor()` is the ONE
+    # owner, learned from the gate journal's graded rows, and it admits every
+    # fire until its own results prove a higher floor pays. Nothing here may
+    # set it by hand.
     champion_breakout_gate: bool = True
-    champion_breakout_min: float = 0.85
 
     # ── Risk management ────────────────────────────────────────────────
     # Risk per trade as % of starting balance.

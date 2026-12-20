@@ -131,20 +131,26 @@ check("clear only AFTER the call (a cleared row always got its popup)",
 push_i = bs.find("def _push_to_phone(")
 send_i = bs.find("def _send_ntfy")
 _call_i = bs.find("ntfy_ok = bool(_send_ntfy(", push_i)
-check("push actually SENDS (attempt 1/2 rides _send_ntfy — the one pipe "
+_push_end = bs.find("\ndef ", push_i + 1) if push_i > 0 else -1
+_push_body = bs[push_i:_push_end] if _push_end > push_i else bs[push_i:]
+_send_seg = bs[send_i:send_i + 4000] if send_i > 0 else ""
+_send_ok = ("urllib.request.urlopen(req, timeout=20 if attach_path else 10)" in _send_seg
+            or ("urlopen_fn or urllib.request.urlopen" in _send_seg
+                and "_opener(req, timeout=20 if attach_path else 10)" in _send_seg))
+check("push actually SENDS (try 1 rides _send_ntfy — the one pipe "
       "every path shares — and that pipe holds the urlopen send)",
       send_i > 0 and push_i > 0 and _call_i > push_i
-      and "urllib.request.urlopen(req, timeout=20 if attach_path else 10)" in bs[send_i:send_i + 2600]
-      and '_send_ntfy(str(text), prio, "attempt 1/2",' in bs[_call_i:_call_i + 400]
+      and _send_ok
+      and '_send_ntfy(str(text), prio, "try 1",' in bs[_call_i:_call_i + 400]
       and "attach_path=wav_path" in bs[_call_i:_call_i + 400]
       # Nov 25: the Scout Pro push carries its own title on both attempts
       and "title=title" in bs[_call_i:_call_i + 400])
 check("voice attach rides the one pipe (the Oct 9 cure: wav bytes ARE "
       "the push body on the attachment route, retry carries it too)",
-      "attach_path" in bs[send_i:send_i + 2600]
-      and bs[send_i:send_i + 2600].count('attach_path') >= 2
-      and '"attach": wav_path' in bs[push_i:push_i + 9000])
-check("push success is logged (never a silent maybe)", "PUSHED (" in bs)
+      "attach_path" in _send_seg
+      and _send_seg.count('attach_path') >= 2
+      and '"attach": wav_path' in _push_body)
+check("push success is logged (never a silent maybe)", "sent ok (" in bs)
 check("push failure is logged (never silent)", "phone push failed" in bs)
 
 # ── 5. functional: the writer against a tempdir watch file ──────────────

@@ -63,7 +63,7 @@ def main():
               if src[max(0, m.start() - 4):m.start()] != "def "]
     _allowed_ctx = ("_push_retry_q", "_CANARY_TEXT", "the stale-release "
                     "tripwire is console-only")
-    _ops_sites = [ctx for _, ctx in _calls if "ops 1/2" in ctx]
+    _ops_sites = [ctx for _, ctx in _calls if "ops try 1" in ctx]
     check("the OPS leg's phone sends are ONLY the aa-box heartbeat "
           "(machinery, operator's own phone — enumerated, not open)",
           len(_ops_sites) <= 2, len(_ops_sites))

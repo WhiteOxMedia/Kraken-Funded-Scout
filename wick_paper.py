@@ -10,6 +10,14 @@ midpoint within two minutes, 1.5% target, 0.3% stop ($3 at $1,000),
 
 State: wick_paper_state.json   Events: wick_paper.jsonl
 Usage: python wick_paper.py --loop
+
+THE HONEST NOTE (Dec 11). The wick rule does not pay its spread. On the
+September tape with each coin's real round-trip spread it lost $0.93 a trade
+on the 9 cheapest coins, and 0 of 12 contests passed. With Anthony's
+two-hour cooldown it made +$0.18 a trade over the full month and -$0.22 on
+the held-back half: noise around zero, not an edge. The paper book runs the
+rule anyway, because a live record is the only number that is not fitted to
+a tape. Do not read a good week as proof.
 """
 import argparse
 import json
@@ -19,13 +27,36 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import scout_push as sp
+
 MST = ZoneInfo("America/Denver")
 DB = "ohlcv_cache.db"
 STATE = Path("wick_paper_state.json")
 EVENTS = Path("wick_paper.jsonl")
-PAIRS = ["FARTCOINUSD", "PUMPUSD", "FILUSD", "WIFUSD", "SOLUSD",
-         "XPLUSD", "GRASSUSD", "NEARUSD"]
+# THE COST GATE (Dec 11): trade only coins whose round-trip spread is at
+# most one third of the 0.3% stop (0.1%). Read from spread_book.py, which
+# keeps the live bid-ask with a timestamp and answers with the last hour's
+# median. If the book has no reading yet, the old list is used.
+def _gated_pairs():
+    try:
+        import spread_book as sb
+        return list(sb.pairs()) or ["SOLUSD", "NEARUSD"]
+    except Exception:
+        pass
+    return ["SOLUSD", "NEARUSD", "UNIUSD", "AVAXUSD", "XRPUSD"]
+
+
+PAIRS = _gated_pairs()
 SIZE, COST_FRAC = 1000.0, 0.0008
+
+
+def _cost(pair: str) -> float:
+    """The coin's own round-trip spread as a fraction, from the live book."""
+    try:
+        import spread_book as sb
+        return sb.round_trip(pair, COST_FRAC * 100) / 100.0
+    except Exception:
+        return COST_FRAC
 THRUST, TARGET, STOP_PCT, CLOCK = 0.005, 0.015, 0.003, 120
 START, PASS, FAIL = 1000.0, 1120.0, 970.0
 
@@ -35,7 +66,8 @@ def load_state():
         return json.loads(STATE.read_text(encoding="utf-8"))
     except Exception:
         return {"balance": START, "contest": 1, "cstart": None,
-                "open": None, "seen": [], "trades": 0, "passes": 0, "fails": 0}
+                "open": None, "seen": [], "trades": 0, "passes": 0,
+                "fails": 0, "record": []}
 
 
 def save_state(s):
@@ -45,31 +77,26 @@ def save_state(s):
 
 
 def push(text: str, title: str = "Scout Paper") -> int | str | None:
-    """One phone push for a PAPER event. No order, no money — a note only."""
-    import urllib.request
+    """Record a paper push through Scout Pro's ONE path (Dec 19).
+
+    Paper never calls the phone. The record says sent false, reason
+    paper_not_pushed, with the same name and fields as live Scout.
+    """
     try:
-        topic = open("push_topic.txt", encoding="utf-8").read().strip()
+        import background_scanner as _bs
+        side = ("exit" if str(text).lstrip().lower().startswith(
+                    ("sell", "get out")) else "buy")
+        res = _bs._push_to_phone(
+            str(text), title="Scout Pro", signal_side=side,
+            keep_text=True, record_ledger=False,
+            paper=True, paper_book=str(title),
+            send_enabled=True,
+        )
+        if isinstance(res, dict):
+            return res.get("http_code", res.get("ok"))
     except Exception:
-        return None
-    if not topic:
-        return None
-    req = urllib.request.Request(
-        f"https://ntfy.sh/{topic}", data=str(text).encode("utf-8"),
-        headers={"Title": title, "Priority": "high", "Tags": "chart_with_upwards_trend"})
-    code = None
-    try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            code = r.status
-    except Exception as exc:
-        code = f"error: {exc}"
-    try:
-        with open("wick_paper_push.jsonl", "a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"at": datetime.now(MST).isoformat(),
-                                 "text": text, "title": title,
-                                 "http": code}) + "\n")
-    except OSError:
         pass
-    return code
+    return None
 
 
 def log(row):
@@ -77,14 +104,18 @@ def log(row):
     with open(EVENTS, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row) + "\n")
     if row.get("event") == "entry":
-        push(f"Buy {row['pair'].replace('USD', '')} Paper")
+        push(sp.entry_text(row["pair"], row["usd"], row["entry"],
+                           row["target"], row["stop"], CLOCK, paper=True))
     elif row.get("event") == "exit":
-        push(f"{row['pair'].replace('USD', '')} out, {row['cause']}")
+        push(sp.exit_text(row["pair"], row["cause"], row["exit_px"],
+                          row["net"], row["balance"], paper=True))
 
 
 def tick(s, con):
     now = int(time.time())
-    for p in PAIRS:
+    # an open trade is always watched, even if its coin left the gate
+    watch = list(dict.fromkeys(PAIRS + ([s["open"]["pair"]] if s["open"] else [])))
+    for p in watch:
         rows = con.execute("select ts, open, high, low, close from ohlcv1m "
                            "where pair=? and ts>? order by ts", (p, now - 4 * 3600)).fetchall()
         # check an open position first
@@ -96,19 +127,21 @@ def tick(s, con):
                 if ts <= o["ts"]:
                     continue
                 if lo <= stop:
-                    net = (stop / o["entry"] - 1) * SIZE - SIZE * COST_FRAC
-                    close(s, o, net, "stop", ts)
+                    net = (stop / o["entry"] - 1) * SIZE - SIZE * _cost(o["pair"])
+                    close(s, o, net, "stop", ts, stop)
                     break
                 if hi >= target:
-                    net = (target / o["entry"] - 1) * SIZE - SIZE * COST_FRAC
-                    close(s, o, net, "target", ts)
+                    net = (target / o["entry"] - 1) * SIZE - SIZE * _cost(o["pair"])
+                    close(s, o, net, "target", ts, target)
                     break
                 if ts - o["ts"] >= CLOCK * 60:
-                    net = (cl / o["entry"] - 1) * SIZE - SIZE * COST_FRAC
-                    close(s, o, net, "clock", ts)
+                    net = (cl / o["entry"] - 1) * SIZE - SIZE * _cost(o["pair"])
+                    close(s, o, net, "clock", ts, cl)
                     break
         if s["open"]:
             continue
+        if now < float(s.get("cooldown_until") or 0):
+            continue          # Anthony: no new entry for 120 minutes after a buy
         # a setup: the newest closed thrust bar, then a pullback to its mid
         for idx in range(len(rows) - 1):
             ts, op, hi, lo, cl = rows[idx]
@@ -120,8 +153,16 @@ def tick(s, con):
             for j in (idx + 1, idx + 2):
                 if j < len(rows) and rows[j][3] <= mid:
                     s["seen"].append(ts)
-                    s["open"] = {"pair": p, "entry": mid, "ts": rows[j][0]}
+                    s["cooldown_until"] = rows[j][0] + CLOCK * 60
+                    tid = sp.trade_id(p, rows[j][0])
+                    s["open"] = {"pair": p, "entry": mid, "ts": rows[j][0],
+                                 "id": tid,
+                                 "target": mid * (1 + TARGET),
+                                 "stop": mid * (1 - STOP_PCT)}
                     log({"event": "entry", "pair": p, "entry": mid,
+                         "trade_id": tid, "usd": round(s["balance"], 2),
+                         "target": mid * (1 + TARGET),
+                         "stop": mid * (1 - STOP_PCT),
                          "thrust_pct": round((cl - op) / op * 100, 3),
                          "contests": s["contest"], "balance": s["balance"]})
                     break
@@ -136,10 +177,16 @@ def tick(s, con):
         pass
 
 
-def close(s, o, net, cause, ts):
+def close(s, o, net, cause, ts, exit_px):
     s["balance"] += net
     s["trades"] += 1
+    s.setdefault("record", []).append(
+        {"trade_id": o.get("id"), "pair": o["pair"], "cause": cause,
+         "entry": o["entry"], "exit": exit_px, "net": round(net, 2),
+         "at": datetime.now(MST).isoformat()})
+    s["record"] = s["record"][-200:]
     log({"event": "exit", "pair": o["pair"], "cause": cause,
+         "trade_id": o.get("id"), "exit_px": exit_px,
          "net": round(net, 2), "balance": round(s["balance"], 2)})
     s["open"] = None
     if s["balance"] >= PASS:

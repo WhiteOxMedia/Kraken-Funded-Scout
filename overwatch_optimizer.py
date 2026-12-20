@@ -59,6 +59,43 @@ def _learner():
     return learner
 
 
+def _hindsight():
+    import overwatch_hindsight as hindsight
+    return hindsight
+
+
+def _hindsight_after_refresh(snap):
+    hs = _hindsight()
+    adj = (snap or {}).get("adjustment")
+    if adj:
+        try:
+            new_conf = float(adj.get("confidence_bias_points") or 0.0)
+            new_goal = float(adj.get("goal_bias_pct") or 0.0)
+            new_size = float(adj.get("size_mult") or 1.0)
+            changes = [
+                {"field": "confidence_bias_points",
+                 "from": round(new_conf - float(adj.get("confidence_delta") or 0.0), 3),
+                 "to": round(new_conf, 3)},
+                {"field": "goal_bias_pct",
+                 "from": round(new_goal - float(adj.get("goal_delta_pct") or 0.0), 4),
+                 "to": round(new_goal, 4)},
+                {"field": "size_mult",
+                 "from": round(new_size - float(adj.get("size_delta") or 0.0), 4),
+                 "to": round(new_size, 4)},
+            ]
+            hs.record_change(
+                source="overwatch_micro_adjust",
+                reason=adj.get("reason") or "micro adjustment",
+                changes=changes,
+                at=adj.get("at"),
+                key=(f"micro:{adj.get('at')}:"
+                     f"{adj.get('close') or ''}"),
+            )
+        except Exception:
+            pass
+    hs.grade_due()
+
+
 def _clamp(value, low, high):
     return max(low, min(high, float(value)))
 
@@ -71,12 +108,27 @@ def _load_prior(path=None):
         return {}
 
 
+def _ow_replace(tmp, target):
+    """Replace target with tmp, retrying Windows reader/writer contention."""
+    import time as _time
+    for attempt in range(5):
+        try:
+            os.replace(tmp, target)
+            return
+        except OSError as exc:
+            transient = (getattr(exc, "winerror", None) in (5, 32)
+                         or getattr(exc, "errno", None) in (13, 32))
+            if not transient or attempt == 4:
+                raise
+            _time.sleep(0.05 * (2 ** attempt))
+
+
 def _save_prior(doc, path=None):
     target = Path(path or STATE_FILE)
     tmp = str(target) + f".tmp.{os.getpid()}"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1)
-    os.replace(tmp, target)
+    _ow_replace(tmp, target)
 
 
 def _start_balance(acct) -> float:
@@ -853,6 +905,10 @@ def refresh(*, state=None, rows=None, now=None, persist=True,
             _save_prior(doc)
         except OSError:
             pass
+        try:
+            _hindsight_after_refresh(snap)
+        except Exception:
+            pass
     return snap
 
 
@@ -900,7 +956,7 @@ from datetime import timezone
 
 _OW_SANDBOX = Path(os.environ.get(
     "SCOUT_SANDBOX",
-    r"C:\Users\birds\OneDrive\Documents\WindowsPowerShell\sandbox"))
+    r"C:\Users\birds\Workspace\scout_sandbox"))
 _OW_LIVE = Path(__file__).resolve().parent
 _OW_CFG = _OW_SANDBOX / "racer_config.json"
 _OW_LIVE_CFG = _OW_LIVE / "racer_config.json"
@@ -976,6 +1032,11 @@ def _ow_read_cfg():
 
 
 def _ow_pid_alive(pid):
+    """True only for a running process, not a dead PID kept open by a handle.
+
+    OpenProcess alone stays true for a dead process while a watchdog still
+    holds a handle to it. WaitForSingleObject(handle, 0) sees the exit.
+    """
     try:
         pid = int(pid)
     except Exception:
@@ -983,11 +1044,27 @@ def _ow_pid_alive(pid):
     if pid <= 0:
         return False
     if os.name == "nt":
-        h = ctypes.windll.kernel32.OpenProcess(0x1000, False, pid)
+        from ctypes import wintypes
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        k32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        k32.OpenProcess.restype = wintypes.HANDLE
+        k32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+        k32.WaitForSingleObject.restype = wintypes.DWORD
+        k32.CloseHandle.argtypes = [wintypes.HANDLE]
+        k32.CloseHandle.restype = wintypes.BOOL
+        PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+        SYNCHRONIZE = 0x00100000
+        WAIT_TIMEOUT = 0x00000102
+        h = k32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE,
+                            False, pid)
         if not h:
-            return False
-        ctypes.windll.kernel32.CloseHandle(h)
-        return True
+            # Error 5 = access denied: a real process we cannot open.
+            # Other errors (87 invalid parameter) mean the PID is gone.
+            return ctypes.get_last_error() == 5
+        try:
+            return k32.WaitForSingleObject(h, 0) == WAIT_TIMEOUT
+        finally:
+            k32.CloseHandle(h)
     try:
         os.kill(pid, 0)
         return True
@@ -1060,11 +1137,18 @@ def write_config(cfg, reason, source="overwatch", changes=None):
     with _OW_LOCK_RL:
         tmp = _OW_CFG.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-        os.replace(tmp, _OW_CFG)
+        _ow_replace(tmp, _OW_CFG)
         shutil.copy2(_OW_CFG, _OW_LIVE_CFG)
     _ow_log("config_written", source=source, reason=reason,
             active_setting=cfg.get("active_setting"),
             config_sha_changed=(old_live != cfg))
+    try:
+        hchanges = _hindsight_config_changes(old_live, cfg)
+        if hchanges:
+            _hindsight().record_change(source=source, reason=reason,
+                                       changes=hchanges)
+    except Exception:
+        pass
     return cfg
 
 
@@ -1081,6 +1165,28 @@ def _ow_flat_diff(before, after, prefix=""):
                 out.extend(_ow_flat_diff(before[k], after[k], p))
     elif before != after:
         out.append({"field": prefix, "from": before, "to": after})
+    return out
+
+
+_HINDSIGHT_CFG_SKIP = {"last_controller_write", "last_change", "created",
+                       "name", "purpose", "version"}
+
+
+def _hindsight_config_changes(old, new):
+    """Actual config changes only, without controller bookkeeping keys."""
+    if not isinstance(old, dict) or not isinstance(new, dict):
+        return []
+    out = []
+    for key in sorted(set(old) | set(new)):
+        if key in _HINDSIGHT_CFG_SKIP:
+            continue
+        if old.get(key) == new.get(key):
+            continue
+        a, b = old.get(key), new.get(key)
+        if isinstance(a, (dict, list)) or isinstance(b, (dict, list)):
+            out.extend(_ow_flat_diff(a, b, key))
+        else:
+            out.append({"field": key, "from": a, "to": b})
     return out
 
 
@@ -1118,11 +1224,77 @@ def _ow_get_console_state(url="http://127.0.0.1:8765/state.json"):
 
 
 def _ow_read_console_state():
-    """Overwatch reads the console state and the Scout's own push ledger."""
+    """Overwatch reads the console state, Scout's dreams and the push ledger."""
     cs = _ow_get_console_state()
     if cs is None:
         _ow_log("console_state_read_error")
         return None
+    dreams = cs.get("dreams") if isinstance(cs.get("dreams"), dict) else {}
+    dreams_ready = bool(dreams.get("ready"))
+    focus = dreams.get("focus") if isinstance(dreams.get("focus"), dict) else {}
+    dream_items = []
+    for d in dreams.get("items") or []:
+        if isinstance(d, dict):
+            dream_items.append({"id": d.get("id"), "title": d.get("title"),
+                                "status": d.get("status"), "next": d.get("next")})
+    read_at = _ow_now()
+    has_focus = bool(dreams_ready and focus.get("id"))
+    scout_dreams = {
+        "ready": dreams_ready,
+        "phase": dreams.get("phase"),
+        "phase_name": dreams.get("phase_name"),
+        "focus": ({"id": focus.get("id"), "title": focus.get("title"),
+                   "next": focus.get("next")} if has_focus else None),
+        "items": dream_items,
+        "read_at": read_at,
+    }
+    dream_focus = ({"id": focus.get("id"), "title": focus.get("title"),
+                    "next": focus.get("next"), "at": read_at}
+                   if has_focus else None)
+    prev_focus = _ow_read_state().get("dream_focus")
+    prev_focus_id = prev_focus.get("id") if isinstance(prev_focus, dict) else None
+    # Scout's journal and coin memory: Overwatch reads the console copy only.
+    # It never writes, edits or deletes Scout's journal files.
+    journal = cs.get("journal") if isinstance(cs.get("journal"), dict) else None
+    journal_view = None
+    if journal is not None:
+        journal_view = {
+            "ready": bool(journal.get("ready")),
+            "source": journal.get("source"),
+            "journal_file": journal.get("journal_file"),
+            "coin_memory_file": journal.get("coin_memory_file"),
+            "append_only": journal.get("append_only"),
+            "access": "read-only",
+            "trades": journal.get("trades"),
+            "closed": journal.get("closed"),
+            "open": journal.get("open"),
+            "lessons": journal.get("lessons"),
+            "coin_count": journal.get("coin_count"),
+            "coins": [{"coin": c.get("coin"), "trades": c.get("trades"),
+                       "closed_trades": c.get("closed_trades"),
+                       "net_usd": c.get("net_usd"),
+                       "when_it_works": c.get("when_it_works"),
+                       "when_it_fails": c.get("when_it_fails"),
+                       "what_changed": c.get("what_changed"),
+                       "written_at": c.get("written_at")}
+                      for c in (journal.get("coins") or []) if isinstance(c, dict)],
+            "read_at": read_at,
+        }
+    report = cs.get("dream_report") if isinstance(cs.get("dream_report"), dict) else None
+    report_view = None
+    if report is not None:
+        report_view = {
+            "ready": bool(report.get("ready")),
+            "format": report.get("format"),
+            "week": report.get("week"),
+            "week_start": report.get("week_start"),
+            "focus": report.get("focus"),
+            "summary": report.get("summary"),
+            "blockers": list(report.get("blockers") or []),
+            "gates": list(report.get("gates") or []),
+            "next_test": report.get("next_test"),
+            "read_at": read_at,
+        }
     record = cs.get("scout_record")
     if not isinstance(record, dict):
         try:
@@ -1139,9 +1311,33 @@ def _ow_read_console_state():
         console_top_candidates=cs.get("top_candidates", [])[:3],
         console_scout_record=record,
         scout_record=record,
+        scout_dreams=scout_dreams,
+        **({"dream_focus": dream_focus} if dream_focus else {}),
+        **({"scout_journal": journal_view} if journal_view is not None else {}),
+        **({"dream_report": report_view} if report_view is not None else {}),
     )
+    if report_view is not None:
+        _ow_log("dream_report_read", week=report_view.get("week"),
+                focus_id=(report_view.get("focus") or {}).get("id"),
+                blockers=len(report_view.get("blockers") or []),
+                next_test=((report_view.get("next_test") or {}).get("id")
+                           if isinstance(report_view.get("next_test"), dict) else None))
+    if has_focus:
+        _ow_log("dreams_read", focus_id=dream_focus.get("id"),
+                focus_title=dream_focus.get("title"), dreams=len(dream_items),
+                phase=dreams.get("phase"))
+        if prev_focus_id != dream_focus.get("id"):
+            _ow_log("dream_focus", id=dream_focus.get("id"),
+                    title=dream_focus.get("title"))
+    else:
+        _ow_log("dreams_read_error", reason="console state has no ready dreams block")
     _ow_log("console_state_read", job_running=(cs.get("job_running") or {}).get("phase"),
             last_result=(cs.get("last_result") or {}).get("job"),
+            dream_focus_id=(dream_focus or {}).get("id"),
+            dream_focus_title=(dream_focus or {}).get("title"),
+            journal_trades=(journal or {}).get("trades"),
+            journal_closed=(journal or {}).get("closed"),
+            journal_access="read-only",
             tier1=cs.get("contest_scoreboard", {}).get("1k"),
             scout_record=({
                 "complete_from": (record or {}).get("complete_from"),
@@ -1975,6 +2171,19 @@ def _ow_gate_learning(force=False):
             "line": last.get("line"),
             "applied": bool(last.get("applied")),
         }
+        if last.get("decision") == "accepted" and last.get("applied"):
+            try:
+                _hindsight().record_change(
+                    source="overwatch_gate_learning",
+                    reason=(last.get("line") or last.get("change")
+                            or "weekly gate change"),
+                    changes=[{"field": "gate:" + str(last.get("gate")),
+                              "from": last.get("action"),
+                              "to": last.get("change")}],
+                    key=(f"gate_learning:{last.get('week')}:"
+                         f"{last.get('gate')}:{last.get('change')}"))
+            except Exception:
+                pass
         _ow_log("gate_learning", **summary)
         _ow_patch_state(gate_learning=summary)
         return {"rc": 0, **summary}
@@ -2118,7 +2327,7 @@ def _ow_ensure_sweep_job(runner=None):
     }
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(job, indent=2), encoding="utf-8")
-    os.replace(tmp, path)
+    _ow_replace(tmp, path)
     _ow_patch_state(offset=off + 8 * 14, round=rnd + 8,
                     sweep_job_id=job_id, sweep_job_at=_ow_now())
     _ow_log("sweep_job_written", job_id=job_id, offset_start=off,
@@ -2219,6 +2428,11 @@ def _ow_cycle():
     doc = _ow_patch_state(phase="cycle_start", last_action="cycle start")
     cycle = int(doc.get("cycle") or 0) + 1
     _ow_log("cycle_start", cycle=cycle)
+    try:
+        _hindsight().sync_micro_adjustments()
+        _hindsight().grade_due()
+    except Exception:
+        pass
     _ow_ensure_console()
     requested = _ow_drain_requests()
     for job in requested:

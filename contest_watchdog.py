@@ -39,6 +39,8 @@ import death_lessons as _dl
 SCHEMA = 1
 REPORT_FILE = Path(__file__).parent / "contest_watchdog_reports.jsonl"
 PLAYBOOK_FILE = Path(__file__).parent / "contest_watchdog_playbook.json"
+LOSS_REPORT_FILE = Path(__file__).parent / "contest_loss_reports.jsonl"
+LOSS_PLAYBOOK_FILE = Path(__file__).parent / "contest_loss_playbook.json"
 
 MIN_ROWS = 8                 # a bucket must earn this many closes to advise
 KEEP_REPORTS = 200           # playbook window
@@ -373,6 +375,363 @@ def report_win(*, contest_id="", start_balance=0.0, contest_size=None,
     return rec
 
 
+def _pair_rows(rows):
+    groups = {}
+    for r in rows:
+        net = _num(r.get("pnl_net"))
+        if net is None:
+            continue
+        groups.setdefault(str(r.get("pair") or "?"), []).append(net)
+    return [dict(_stats(vals), pair=pair) for pair, vals in groups.items()]
+
+
+def _duplicate_closes(rows):
+    """Closes that share pair, entry and size inside one contest.
+
+    Two closes for one position means the account was charged twice for it
+    (the racer watch row and the racer's own ledger row are the known case).
+    Reported, never silently dropped.
+    """
+    groups = {}
+    for r in rows:
+        pair = str(r.get("pair") or "?")
+        entry = _num(r.get("entry"))
+        size = _num(r.get("size"))
+        if entry is None or size is None or size <= 0:
+            continue
+        groups.setdefault((pair, round(entry, 10), round(size, 10)), []).append(r)
+    out = []
+    for (pair, entry, size), grp in groups.items():
+        if len(grp) < 2:
+            continue
+        kinds = [str(x.get("closed_by") or "").lower() for x in grp]
+        # the racer double close is the known class: one watch/system close and
+        # one racer close on the same entry and size. Same-price re-entries
+        # (both getout) are ordinary trades, not a double count.
+        if not (any(k.startswith("racer_") for k in kinds)
+                and any(not k.startswith("racer_") for k in kinds)):
+            continue
+        out.append({
+            "pair": pair, "entry": entry, "size": size,
+            "closes": len(grp),
+            "net": round(sum(_num(x.get("pnl_net")) or 0.0 for x in grp), 2),
+            "at": [str(x.get("sold_at") or "") for x in grp],
+            "closed_by": [str(x.get("closed_by") or "") for x in grp],
+        })
+    return sorted(out, key=lambda d: d["net"])
+
+
+def _row_brief(r):
+    if not isinstance(r, dict):
+        return None
+    return {
+        "sold_at": r.get("sold_at"),
+        "pair": r.get("pair"),
+        "entry": r.get("entry"),
+        "exit": r.get("exit"),
+        "size": r.get("size"),
+        "pnl_net": r.get("pnl_net"),
+        "closed_by": r.get("closed_by"),
+        "exit_reason": str(r.get("exit_reason") or "")[:180],
+    }
+
+
+def report_loss(*, contest_id="", tier=None, start_balance=0.0,
+                final_balance=0.0, contest_high=None, death_line=None,
+                lost_at=None, closes=None, closes_path=None,
+                report_path=None, playbook_path=None) -> dict:
+    """Grade ONE lost contest: what fell below the line, what caused it,
+    and what the next contest should avoid. Never raises on a thin ledger."""
+    start_bal = _num(start_balance) or 0.0
+    final_bal = _num(final_balance) or 0.0
+    began = _ts(contest_id)
+    ended = _ts(lost_at) or datetime.now().astimezone()
+    if closes is not None:
+        rows = closes
+    else:
+        rows = _dl.load_closes(
+            closes_path or Path(__file__).parent / "contest_trades.jsonl")
+    rows = window_closes(rows, began, ended)
+
+    loss_usd = round(final_bal - start_bal, 2)
+    loss_pct = (round(100.0 * (final_bal / start_bal - 1.0), 4)
+                if start_bal > 0 else None)
+    elapsed_s = None
+    if began is not None:
+        try:
+            elapsed_s = max((ended - began).total_seconds(), 0.0)
+        except Exception:
+            elapsed_s = None
+    days = round(elapsed_s / 86400.0, 4) if elapsed_s else None
+
+    fams = list(_family_rows(rows).values())
+    hours = list(_hour_rows(rows).values())
+    exits = list(_exit_rows(rows).values())
+    hold = _hold_rows(rows)
+    pairs = sorted(_pair_rows(rows), key=lambda p: p["net"])
+    closes_sorted = sorted(
+        [r for r in rows if _ts(r.get("sold_at")) is not None],
+        key=lambda r: _ts(r.get("sold_at")))
+    nets = [_num(r.get("pnl_net")) for r in rows
+            if _num(r.get("pnl_net")) is not None]
+    overall = _stats(nets)
+    wins = [_num(r.get("pnl_net")) for r in rows
+            if (_num(r.get("pnl_net")) or 0) > 0]
+    losses = [_num(r.get("pnl_net")) for r in rows
+              if (_num(r.get("pnl_net")) or 0) < 0]
+    gross = sum(_num(r.get("pnl_gross")) or 0.0 for r in rows)
+    fees = sum(_num(r.get("cost_rt")) or 0.0 for r in rows)
+    largest_loss = min(
+        (r for r in rows if _num(r.get("pnl_net")) is not None),
+        key=lambda r: _num(r.get("pnl_net")) or 0.0, default=None)
+    largest_loss = _row_brief(largest_loss)
+    largest_win_row = max(
+        (r for r in rows if _num(r.get("pnl_net")) is not None),
+        key=lambda r: _num(r.get("pnl_net")) or 0.0, default=None)
+    largest_win = _row_brief(largest_win_row)
+
+    bal = [_num(r.get("balance_after")) for r in rows
+           if _num(r.get("balance_after")) is not None]
+    high = (_num(contest_high) if _num(contest_high) is not None
+            else (max([start_bal] + bal) if bal else start_bal))
+    deepest = (round(min(100.0 * (min(bal) / start_bal - 1.0), 0.0), 3)
+               if (bal and start_bal > 0) else None)
+    peak_gain = (round(100.0 * (high / start_bal - 1.0), 4)
+                 if start_bal > 0 else None)
+    giveback = (round(100.0 * (final_bal / high - 1.0), 4)
+                if high > 0 else None)
+    death = (_num(death_line) if _num(death_line) is not None
+             else round(start_bal * 0.97, 2))
+
+    # first close that put the running balance at/below the death line
+    crossed_by = None
+    crossed_at = None
+    crossed_idx = None
+    running = start_bal
+    for i, r in enumerate(closes_sorted):
+        net = _num(r.get("pnl_net")) or 0.0
+        running += net
+        if death and running <= death:
+            crossed_by = _row_brief(r)
+            crossed_by["balance_after"] = round(running, 2)
+            crossed_at = r.get("sold_at")
+            crossed_idx = i
+            break
+    post = closes_sorted[(crossed_idx + 1):] if crossed_idx is not None else []
+    closes_after_line = len(post)
+    net_after_line = round(sum(_num(r.get("pnl_net")) or 0.0 for r in post), 2)
+    duplicates = _duplicate_closes(rows)
+
+    top_loss_pairs = pairs[:5]
+    top_loss_exits = sorted(exits, key=lambda e: e["net"])[:5]
+
+    bits = ["Lost $%s (%+.2f%%) from $%s to $%s; death line $%s."
+            % (format(abs(loss_usd), ",.2f"), loss_pct or 0.0,
+               format(start_bal, ",.2f"), format(final_bal, ",.2f"),
+               format(death, ",.2f"))]
+    if crossed_by:
+        bits.append("Crossed the line at %s on %s (%s %+.2f, %s)."
+                    % (crossed_at, crossed_by.get("pair"),
+                       crossed_by.get("closed_by") or "close",
+                       _num(crossed_by.get("pnl_net")) or 0.0,
+                       (crossed_by.get("exit_reason") or "")[:90]))
+    if largest_loss and (_num(largest_loss.get("pnl_net")) or 0.0) < 0:
+        bits.append("Largest single loss: %s %+.2f (%s)."
+                    % (largest_loss.get("pair"),
+                       _num(largest_loss.get("pnl_net")) or 0.0,
+                       largest_loss.get("closed_by") or "close"))
+    if top_loss_pairs and top_loss_pairs[0]["net"] < 0:
+        p0 = top_loss_pairs[0]
+        bits.append("Worst pair: %s $%+.2f over %d closes."
+                    % (p0["pair"], p0["net"], p0["n"]))
+    if fees:
+        bits.append("Fees $%.2f." % fees)
+    for dup in duplicates[:2]:
+        bits.append("POSSIBLE DOUBLE COUNT: %s has %d closes at entry %s, "
+                    "size $%s (net $%+.2f; %s)."
+                    % (dup["pair"], dup["closes"], dup["entry"],
+                       format(dup["size"], ",.2f"), dup["net"],
+                       ", ".join(dup["closed_by"])))
+    cause_summary = " ".join(bits)
+    cause = {
+        "summary": cause_summary,
+        "loss_usd": loss_usd,
+        "loss_pct": loss_pct,
+        "crossed_at": crossed_at,
+        "crossed_by": crossed_by,
+        "closes_after_line": closes_after_line,
+        "net_after_line": net_after_line,
+        "largest_loss": largest_loss,
+        "largest_win": largest_win,
+        "top_loss_pairs": top_loss_pairs,
+        "top_loss_exits": top_loss_exits,
+        "duplicate_closes": duplicates,
+        "fees_usd": round(fees, 2),
+        "gross_usd": round(gross, 2),
+        "peak_gain_pct": peak_gain,
+        "giveback_pct": giveback,
+    }
+
+    lessons = []
+    best_fam = sorted([f for f in fams if f["n"] >= MIN_ROWS],
+                      key=lambda f: -f["net"])
+    for f in [f for f in best_fam if f["net"] > 0][:2]:
+        lessons.append("only %s paid: n=%d exp $%+.2f net $%+.2f"
+                       % (f["family"], f["n"], f["exp"], f["net"]))
+    if hold["winners_min"] is not None:
+        lessons.append("winners held %g min median" % hold["winners_min"]
+                       + (" vs losers %g" % hold["losers_min"]
+                          if hold["losers_min"] is not None else ""))
+    if peak_gain is not None and peak_gain > 0:
+        lessons.append("peak +%.2f%% of start; gave back %.2f%% from the peak"
+                       % (peak_gain, giveback or 0.0))
+
+    mistakes = []
+    if largest_loss and (_num(largest_loss.get("pnl_net")) or 0.0) < 0:
+        mistakes.append("one close lost $%+.2f on %s (%s) — the death line "
+                        "is -3%% of start"
+                        % (_num(largest_loss.get("pnl_net")) or 0.0,
+                           largest_loss.get("pair"),
+                           largest_loss.get("closed_by") or "close"))
+    for p in [p for p in pairs if p["n"] >= MIN_ROWS and p["net"] < 0][:2]:
+        mistakes.append("%s bled $%+.2f over %d closes (exp $%+.2f)"
+                        % (p["pair"], p["net"], p["n"], p["exp"]))
+    for f in _bleeding(fams)[:2]:
+        mistakes.append("%s bled $%+.2f over %d closes (exp $%+.2f)"
+                        % (f["family"], f["net"], f["n"], f["exp"]))
+    for e in _bleeding(exits)[:1]:
+        mistakes.append("exit '%s' bled $%+.2f over %d closes"
+                        % (e["exit"], e["net"], e["n"]))
+    if fees > 0 and start_bal > 0 and fees / start_bal >= 0.003:
+        mistakes.append("fees $%.2f = %.2f%% of the start"
+                        % (fees, 100.0 * fees / start_bal))
+    for dup in duplicates[:2]:
+        mistakes.append("%s closed %d times at the same entry and size — "
+                        "possible double count ($%+.2f)"
+                        % (dup["pair"], dup["closes"], dup["net"]))
+
+    rec = {
+        "schema": SCHEMA,
+        "result": "lost",
+        "contest_id": contest_id,
+        "tier": tier,
+        "lost_at": ended.isoformat(),
+        "start_balance": round(start_bal, 2),
+        "final_balance": round(final_bal, 2),
+        "contest_high": round(high, 2),
+        "death_line": death,
+        "loss_usd": loss_usd,
+        "loss_pct": loss_pct,
+        "elapsed_s": elapsed_s,
+        "days": days,
+        "peak_gain_pct": peak_gain,
+        "giveback_pct": giveback,
+        "gross_usd": round(gross, 2),
+        "fees_usd": round(fees, 2),
+        "avg_win_usd": round(sum(wins) / len(wins), 2) if wins else None,
+        "avg_loss_usd": round(sum(losses) / len(losses), 2) if losses else None,
+        "trades": overall,
+        "drawdown": {
+            "deepest_pct": deepest,
+            "buffer_pct": (round(100.0 * (start_bal - min(bal)) / start_bal, 3)
+                           if (bal and start_bal > 0) else None)},
+        "hold": hold,
+        "families": sorted(fams, key=lambda f: -f["net"]),
+        "hours": sorted(hours, key=lambda h: -h["net"]),
+        "exits": sorted(exits, key=lambda e: -e["net"]),
+        "pairs": pairs,
+        "duplicate_closes": duplicates,
+        "cause": cause,
+        "lessons": lessons,
+        "mistakes": mistakes,
+    }
+    rec["playbook"] = build_loss_playbook(load_loss_reports(report_path) + [rec])
+    try:
+        p = Path(report_path or LOSS_REPORT_FILE)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        pb = Path(playbook_path or LOSS_PLAYBOOK_FILE)
+        tmp = pb.with_suffix(pb.suffix + ".tmp")
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(rec["playbook"], fh, indent=1, sort_keys=True)
+        tmp.replace(pb)
+    except Exception as exc:                     # persistence is best-effort
+        rec["persist_error"] = str(exc)
+    return rec
+
+
+def load_loss_reports(path=None):
+    rows = []
+    try:
+        with open(str(path or LOSS_REPORT_FILE), "r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    doc = json.loads(line)
+                except Exception:
+                    continue
+                if isinstance(doc, dict):
+                    rows.append(doc)
+    except Exception:
+        return rows
+    return rows
+
+
+def build_loss_playbook(reports):
+    rows = [r for r in (reports or []) if isinstance(r, dict)]
+    if not rows:
+        return {"schema": SCHEMA, "contests": 0, "median_days": None,
+                "median_loss_pct": None, "worst_loss_pct": None,
+                "most_common_loss_pair": None, "most_common_exit": None,
+                "double_count_contests": 0, "total_fees": 0.0,
+                "next_actions": ["no lost contest on record yet"]}
+    days = [float(r["days"]) for r in rows if _num(r.get("days")) is not None]
+    pcts = [float(r["loss_pct"]) for r in rows
+            if _num(r.get("loss_pct")) is not None]
+    pair_counts, exit_counts = {}, {}
+    dup_contests = 0
+    for r in rows:
+        cause = r.get("cause") if isinstance(r.get("cause"), dict) else {}
+        for p in (cause.get("top_loss_pairs") or [])[:1]:
+            if isinstance(p, dict) and (_num(p.get("net")) or 0) < 0:
+                pair_counts[p.get("pair")] = pair_counts.get(p.get("pair"), 0) + 1
+        for e in (cause.get("top_loss_exits") or [])[:1]:
+            if isinstance(e, dict) and (_num(e.get("net")) or 0) < 0:
+                exit_counts[e.get("exit")] = exit_counts.get(e.get("exit"), 0) + 1
+        if cause.get("duplicate_closes") or r.get("duplicate_closes"):
+            dup_contests += 1
+    actions = []
+    if days:
+        actions.append("median loss took %gd" % statistics.median(days))
+    if dup_contests:
+        actions.append("%d lost contest(s) had a position closed twice at the "
+                       "same entry and size — check the double count first"
+                       % dup_contests)
+    if pair_counts:
+        actions.append("most common worst pair: %s"
+                       % sorted(pair_counts.items(), key=lambda kv: -kv[1])[0][0])
+    if exit_counts:
+        actions.append("most common worst exit: %s"
+                       % sorted(exit_counts.items(), key=lambda kv: -kv[1])[0][0])
+    return {"schema": SCHEMA, "contests": len(rows),
+            "median_days": round(statistics.median(days), 2) if days else None,
+            "median_loss_pct": round(statistics.median(pcts), 4) if pcts else None,
+            "worst_loss_pct": round(min(pcts), 4) if pcts else None,
+            "most_common_loss_pair": (sorted(pair_counts.items(),
+                                             key=lambda kv: -kv[1])[0][0]
+                                      if pair_counts else None),
+            "most_common_exit": (sorted(exit_counts.items(),
+                                        key=lambda kv: -kv[1])[0][0]
+                                 if exit_counts else None),
+            "double_count_contests": dup_contests,
+            "total_fees": round(sum(_num(r.get("fees_usd")) or 0.0
+                                    for r in rows), 2),
+            "next_actions": actions}
+
+
 def playbook(path=None):
     try:
         with open(str(path or PLAYBOOK_FILE), "r", encoding="utf-8") as fh:
@@ -389,6 +748,24 @@ def report_text(rec) -> str:
     pace = rec.get("pace_pct_per_day")
     t = rec.get("trades") or {}
     dd = (rec.get("drawdown") or {}).get("deepest_pct")
+    result = str(rec.get("result") or "won").strip().lower()
+    if result in ("lost", "loss", "dead"):
+        bits = ["contest %s LOST%s" % (rec.get("contest_id") or "?",
+                                            " in %gd" % d if d is not None
+                                            else " (start stamp unreadable)"),
+                "$%s -> $%s (%+.2f%%)" % (
+                    format(rec.get("start_balance", 0), ",.2f"),
+                    format(rec.get("final_balance", 0), ",.2f"),
+                    rec.get("loss_pct") or 0.0),
+                "death $%s" % format(rec.get("death_line") or 0, ",.2f"),
+                "%d trades, %s%% win, exp $%+.2f" % (t.get("n", 0),
+                                                     t.get("win_rate", 0),
+                                                     t.get("exp", 0.0)),
+                ("deepest %g%%" % dd) if dd is not None else "deepest n/a"]
+        cause = rec.get("cause")
+        if isinstance(cause, dict) and cause.get("summary"):
+            bits.append(str(cause["summary"]))
+        return " | ".join(bits)
     bits = ["contest %s WON%s" % (rec.get("contest_id") or "?",
                                   " in %gd" % d if d is not None
                                   else " (start stamp unreadable)"),

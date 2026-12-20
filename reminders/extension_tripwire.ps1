@@ -69,6 +69,17 @@ Set-Content -Path $armed -Value "tripped at $stamp" -ErrorAction SilentlyContinu
 $msg = "Exit extension ARMED its first ride: $why"
 Add-Content -Path $log -Value "$stamp $msg" -Encoding UTF8 -ErrorAction SilentlyContinue
 
-# quiet mode: no Windows balloon. The log record above is the notice.
-Add-Content -Path $log -Value "$stamp PING SUPPRESSED (log only): $msg" -Encoding UTF8 -ErrorAction SilentlyContinue
+# the operator ping: one Windows balloon. The log record above is already on disk.
+try {
+    Add-Type -AssemblyName System.Windows.Forms
+    Add-Type -AssemblyName System.Drawing
+    $n = New-Object System.Windows.Forms.NotifyIcon
+    $n.Icon = [System.Drawing.SystemIcons]::Information
+    $n.BalloonTipTitle = 'Kraken Scout - EXIT EXTENSION ARMED'
+    $n.BalloonTipText = $msg
+    $n.Visible = $true
+    $n.ShowBalloonTip(15000)
+    Start-Sleep -Seconds 15
+    $n.Dispose()
+} catch { }
 exit 0
