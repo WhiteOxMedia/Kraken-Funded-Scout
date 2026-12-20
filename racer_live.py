@@ -111,10 +111,16 @@ def _suspend_state(rule_hash: str | None = None) -> dict | None:
     Exit handling for open positions still runs. Delete the file (or set
     suspended false) to resume.
     """
-    try:
-        doc = json.loads(_suspend_path().read_text(encoding="utf-8"))
-    except Exception:
+    path = _suspend_path()
+    if not path.exists():
         return None
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        # Fail closed: an unreadable or broken suspend file stays suspended.
+        return {"suspended": True, "rule": "unreadable suspend file",
+                "by": "fail-closed", "at": None,
+                "reason": f"cannot read {path.name}"}
     if not isinstance(doc, dict) or not doc.get("suspended"):
         return None
     h = str(doc.get("setting_sha256") or "").strip()
@@ -1277,14 +1283,15 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
             push_figure = _tier_push_figure(account)
             frac = push_usd / slot_usd + PUSH_BUFFER
             missed = list(state.get("missed_signals") or [])
+            if susp is not None:
+                # Clear stale triggers even when no new bars arrive.
+                state["pending_signals"] = []
             for ts_bar in sorted(by_ts):
                 bars_here = by_ts[ts_bar]
                 past = int(ts_bar) < int(cutoff)
                 # 1) exits first (risk management still runs on missed bars)
                 _advance_open(state, setting, bars_here, ts_bar, ts_now,
                               push_figure=push_figure)
-                if susp is not None:
-                    state["pending_signals"] = []
                 # 2) expire old pending signals
                 pend = []
                 for p in state.get("pending_signals") or []:

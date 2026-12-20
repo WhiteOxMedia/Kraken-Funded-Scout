@@ -229,6 +229,9 @@ with tempfile.TemporaryDirectory() as _td:
     _sp.write_text(json.dumps({"suspended": True}), encoding="utf-8")
     check("suspend file without hash suspends the active rule",
           rl._suspend_state(_rl_hash) is not None)
+    _sp.write_text("{not json", encoding="utf-8")
+    check("unreadable suspend file fails closed (stays suspended)",
+          (rl._suspend_state(_rl_hash) or {}).get("by") == "fail-closed")
 if _keep_susp_env is None:
     os.environ.pop("SCOUT_RACER_SUSPEND_FILE", None)
 else:
