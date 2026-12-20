@@ -89,6 +89,27 @@ run for at least 14 days or 20 rotations.
 - Item 3 has no trade-level tape test path yet; dial stays OFF.
 - Items 1 and 2 have no qualifying trigger/proposal today; dials stay OFF.
 
+## Owner instruction — suspend rule 71 (2026-12-20)
+
+Anthony suspended rule 71 and said Scout has full control over its own
+console. Rule conflict named: the 2026-12-18/20 orders said "Rule 71 stays
+locked" and "Do not unlock rule 71"; the newer owner instruction wins and
+this section records the change.
+
+- New `racer_suspend.json` beside `racer_config.json`: `suspended: true`,
+  rule 71, its `setting_sha256`, by `anthony`. `racer_live.py` reads it
+  each scan. For a matching hash it blocks new entries and clears pending
+  triggers. Exits for any open position still run. Delete the file or set
+  `suspended: false` to resume.
+- `live_rule_lock.locked` is false in both config copies, with the owner
+  suspension recorded. `active_setting` is not changed. Scout's console
+  controls the rule from here.
+- `scout_console.py` reads the suspend file and shows SUSPENDED in place of
+  LOCKED; `scout_charter.json` now records the suspension and Scout's
+  control of its own console.
+- Backups: `backups/rule71_suspend_20261220/`. Change is in
+  `scout_sandbox/racer_changes.jsonl`.
+
 ## Checks run
 
 - `test_overwatch_gate_learning.py`: 38 passed, 0 failed.

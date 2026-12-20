@@ -50,10 +50,12 @@ PREV_NEAREST_MAX_AGE_MIN = 60   # nearest 24m-ago bar may be at most 1h older
 MISSED_KEEP = 200
 HEARTBEAT_PATH = ROOT / "logs" / "racer_live.hb"
 PID_PATH = ROOT / "racer_live.pid"
+SUSPEND_PATH = ROOT / "racer_suspend.json"
 
 logger = logging.getLogger("racer_live")
 PUSH_SENT_KEEP_S = 48 * 3600
 _last_rule_block_log = {"ts": 0.0, "key": ""}
+_last_suspend_log = {"ts": 0.0, "key": ""}
 
 
 class RuleChangeBlocked(RuntimeError):
@@ -96,6 +98,29 @@ def _tide_unfavorable() -> bool:
     if not _plate_dial_on("tide_state_wired"):
         return False
     return _tide_state_now() == "OUT"
+
+
+def _suspend_path() -> Path:
+    return Path(os.environ.get("SCOUT_RACER_SUSPEND_FILE") or SUSPEND_PATH)
+
+
+def _suspend_state(rule_hash: str | None = None) -> dict | None:
+    """Read the rule suspension file. Match setting_sha256 when given.
+
+    A suspended rule takes no new entries and clears old pending triggers.
+    Exit handling for open positions still runs. Delete the file (or set
+    suspended false) to resume.
+    """
+    try:
+        doc = json.loads(_suspend_path().read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(doc, dict) or not doc.get("suspended"):
+        return None
+    h = str(doc.get("setting_sha256") or "").strip()
+    if h and rule_hash and h != rule_hash:
+        return None
+    return doc
 
 
 def _push_sent_path() -> Path:
@@ -1206,6 +1231,17 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
         tier = (cfg.get("tiers") or {}).get(tier_key) or {}
         spreads = _load_spreads()
         rule_hash = _setting_hash(setting)
+        susp = _suspend_state(rule_hash)
+        if susp is not None:
+            _skey = str(susp.get("setting_sha256") or susp.get("rule") or "")
+            if (_last_suspend_log.get("key") != _skey
+                    or ts_now - float(_last_suspend_log.get("ts") or 0.0) >= 300.0):
+                logger.info(
+                    "racer live rule %s SUSPENDED by %s — no new entries; "
+                    "open exits still managed",
+                    susp.get("rule") or susp.get("label") or "?",
+                    susp.get("by") or "owner")
+                _last_suspend_log.update(ts=ts_now, key=_skey)
         cutoff = _cutoff(ts_now)
         con = _connect_ro(db_path)
         try:
@@ -1247,6 +1283,8 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 # 1) exits first (risk management still runs on missed bars)
                 _advance_open(state, setting, bars_here, ts_bar, ts_now,
                               push_figure=push_figure)
+                if susp is not None:
+                    state["pending_signals"] = []
                 # 2) expire old pending signals
                 pend = []
                 for p in state.get("pending_signals") or []:
@@ -1290,6 +1328,8 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                         remaining_pend.append(p)
                 # 4) new thrust signals from this closed bar
                 for pair, bar in bars_here.items():
+                    if susp is not None:
+                        continue
                     ts_b, op, hi, lo, cl, vol = bar
                     sig = signal_strength(con, pair, int(ts_b), bar, mins)
                     if sig is None:
@@ -1328,6 +1368,10 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
             if len(missed) > MISSED_KEEP:
                 missed = missed[-MISSED_KEEP:]
             state["missed_signals"] = missed
+            state["suspended"] = (
+                {"rule": susp.get("rule"), "at": susp.get("at"),
+                 "by": susp.get("by"), "reason": susp.get("reason")}
+                if susp is not None else None)
             for pair, mts in max_ts_by_pair.items():
                 state["coin_cursor"][pair] = mts
             flush_pushes(state, send_fn=send_fn, now=ts_now)

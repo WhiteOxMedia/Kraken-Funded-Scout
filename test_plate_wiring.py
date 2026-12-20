@@ -206,5 +206,38 @@ check("racer raises the entry bar one step when the tide is unfavorable",
       and "if strength < mv_eff:" in src
       and "TIDE_BAR_STEP = 0.005" in src)
 
+# ── 4. rule suspend file (owner 2026-12-20: suspend rule 71) ───────────
+_rl_hash = rl._setting_hash(SETTING)
+_keep_susp_env = os.environ.get("SCOUT_RACER_SUSPEND_FILE")
+with tempfile.TemporaryDirectory() as _td:
+    _sp = Path(_td) / "racer_suspend.json"
+    os.environ["SCOUT_RACER_SUSPEND_FILE"] = str(_sp)
+    check("no suspend file: rule is not suspended",
+          rl._suspend_state(_rl_hash) is None)
+    _sp.write_text(json.dumps({"suspended": False, "rule": 71}), encoding="utf-8")
+    check("suspended false: rule is not suspended",
+          rl._suspend_state(_rl_hash) is None)
+    _sp.write_text(json.dumps({"suspended": True, "rule": 71,
+                               "setting_sha256": _rl_hash,
+                               "by": "anthony", "reason": "test"}), encoding="utf-8")
+    _doc = rl._suspend_state(_rl_hash)
+    check("suspend file with matching hash suspends that rule",
+          isinstance(_doc, dict) and _doc.get("rule") == 71
+          and _doc.get("by") == "anthony")
+    check("suspend file for another rule hash does not suspend this rule",
+          rl._suspend_state("0" * 64) is None)
+    _sp.write_text(json.dumps({"suspended": True}), encoding="utf-8")
+    check("suspend file without hash suspends the active rule",
+          rl._suspend_state(_rl_hash) is not None)
+if _keep_susp_env is None:
+    os.environ.pop("SCOUT_RACER_SUSPEND_FILE", None)
+else:
+    os.environ["SCOUT_RACER_SUSPEND_FILE"] = _keep_susp_env
+_src = (BASE / "racer_live.py").read_text(encoding="utf-8")
+check("racer_live gates new signals and pending triggers when suspended",
+      "if susp is not None:\n                        continue" in _src
+      and "state[\"pending_signals\"] = []" in _src
+      and "state[\"suspended\"] =" in _src)
+
 print(f"\nRESULT: {PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)

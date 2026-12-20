@@ -1,5 +1,12 @@
 # Work order — 2026-12-20: Wire console plates into Scout decisions
 
+> **Owner amendment 2026-12-20 (suspend rule 71, rule conflict named):**
+> Anthony suspended rule 71 and gave Scout full control over its own
+> console. This revises the "Rule 71 stays locked" line below and the same
+> line in the 2026-12-18 order and Phase 1 doc. `racer_suspend.json` blocks
+> new rule 71 entries; `live_rule_lock.locked` is false so Scout's console
+> owns the rule. `active_setting` was not changed by this amendment.
+
 Owner instruction: Anthony, 2026-12-20. This order amends the conflicting
 parts of `docs/WORK_ORDER_2026-12-18.md` and
 `docs/PHASE_1_SCOUT_PERSONALITY.md`. See "Rule conflict rule" below.
