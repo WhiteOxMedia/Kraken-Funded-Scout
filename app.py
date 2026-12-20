@@ -3727,6 +3727,11 @@ def _render_burial_hindsight() -> None:
                 f"money? ({n} recent candidates priced against the next "
                 f"7h) — these 10 cost the most (fill-adjusted)",
                 key="burial_hindsight_expander"):
+            st.caption(
+                "REVIEW ONLY — this panel prices refusals with the MAX high "
+                "in the next 7h (not causal). The causal alpha input uses "
+                "completed 7h windows only, behind the burial_alpha_wired "
+                "dial (default OFF).")
             st.markdown(
                 f"<div style='font-family:Share Tech Mono,monospace;"
                 f"font-size:13px;color:#d8ccb4;padding:4px 2px;'>"
@@ -3744,7 +3749,8 @@ def _render_burial_hindsight() -> None:
                     f"{_fm['median_run']:+.1f}% peak "
                     f"(<b>{_fm['median_capture']:.0%}</b> of the run, "
                     f"after spread and the round-trip fee) — display only; "
-                    f"alpha does not scale by this ratio yet.</div>",
+                    f"alpha uses the causal completed-window multiplier "
+                    f"behind burial_alpha_wired (default OFF), not this max-high ratio.</div>",
                     unsafe_allow_html=True)
             if h["by_gate"]:
                 rows = "".join(

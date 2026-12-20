@@ -12,6 +12,7 @@ Covers:
 """
 import json
 import math
+import os
 import sqlite3
 import sys
 import tempfile
@@ -52,11 +53,12 @@ def ev(rid, ts, gate_rows, event="auto_adjust", top_b=None, top_p=None):
 def telemetry_loosen_fixture():
     rows = []
     for i in range(21):
-        ts = NOW - timedelta(hours=4 * (21 - i))
-        rows.append(ev(f"r{i}", ts, [
-            ("climb-floor", 4, 2),
-            ("other-gate", 4, 0),
-        ]))
+        # closed windows only: oldest 88h ago, newest 8h ago (> 7h delay)
+        ts = NOW - timedelta(hours=8 + 4 * (21 - i))
+        gr = [("climb-floor", 4, 4)]
+        if i < 5:      # small sample (<30 burials) so it cannot qualify
+            gr.append(("other-gate", 4, 0))
+        rows.append(ev(f"r{i}", ts, gr))
     # duplicate re-emission of the same rotation with a SMALLER B must lose
     rows.append(ev("r0", NOW - timedelta(hours=80), [
         ("climb-floor", 1, 0), ("other-gate", 1, 0)]))
@@ -72,20 +74,32 @@ def telemetry_loosen_fixture():
 evs = telemetry_loosen_fixture()
 stats = gl.compute_weekly_stats(evs, now=NOW)
 check("dedupes rotation windows to MAX-B snapshot (21 windows, zero-B ignored)",
-      stats["windows"] == 21 and stats["burials"] == 21 * 8,
+      stats["windows"] == 21 and stats["burials"] == 104,
       (stats["windows"], stats["burials"]))
-check("base rate uses all windows: P/B = 42/168 = 0.25",
-      abs(stats["base_share"] - 0.25) < 1e-9
-      and abs(stats["base_r"] - 0.25) < 1e-9, stats["base_share"])
+check("base rate uses all windows: P/B = 84/104",
+      abs(stats["base_share"] - 84 / 104) < 1e-6
+      and abs(stats["base_r"] - 84 / 104) < 1e-6, stats["base_share"])
 cf = stats["gates"]["climb-floor"]
 check("gate row carries refusal windows, would-pay windows, B/P and gap",
       cf["windows"] == 21 and cf["paid_windows"] == 21
-      and cf["burials"] == 84 and cf["payers"] == 42
-      and abs(cf["payer_share"] - 0.5) < 1e-9
-      and abs(cf["gap"] - 0.25) < 1e-9, cf)
+      and cf["burials"] == 84 and cf["payers"] == 84
+      and abs(cf["payer_share"] - 1.0) < 1e-9
+      and abs(cf["gap"] - (1.0 - 84 / 104)) < 1e-9, cf)
+check("gate row carries Wilson 95% bounds and shrunk share",
+      cf["payer_share_lb"] <= cf["payer_share"] <= cf["payer_share_ub"]
+      and cf["payer_share_lb"] > 0.90
+      and cf["payer_share_shrunk"] < cf["payer_share"],
+      (cf["payer_share_lb"], cf["payer_share_ub"], cf["payer_share_shrunk"]))
+check("only closed 7h windows count: a fresh open window is ignored",
+      gl.rotation_windows(
+          [ev("open", NOW - timedelta(hours=1),
+              [("climb-floor", 4, 2)])], now=NOW) == [],
+      gl.rotation_windows(
+          [ev("open", NOW - timedelta(hours=1),
+              [("climb-floor", 4, 2)])], now=NOW))
 check("every rotation window carries r = P/B",
-      abs(stats["mean_window_r"] - 0.25) < 1e-9
-      and stats["low_windows"] == 0, stats["low_windows"])
+      abs(stats["mean_window_r"] - 18.5 / 21) < 1e-6
+      and stats["low_windows"] == 5, stats["low_windows"])
 prop = gl.choose_proposal(stats)
 check("worse-than-base gate yields ONE loosen proposal for ONE gate",
       prop is not None and prop["gate"] == "climb-floor"
@@ -94,8 +108,8 @@ check("worse-than-base gate yields ONE loosen proposal for ONE gate",
 check("proposal states sample size and gap",
       prop["sample"]["windows"] == 21
       and prop["sample"]["burials"] == 84
-      and prop["sample"]["payers"] == 42
-      and abs(prop["gap"] - 0.25) < 1e-9
+      and prop["sample"]["payers"] == 84
+      and abs(prop["gap"] - round(1.0 - 84 / 104, 6)) < 1e-9
       and "climb-floor" in prop["reason"] and "gap" in prop["reason"],
       prop["sample"])
 check("climb-floor loosen is the floor-cushion x0.90 change",
@@ -118,22 +132,44 @@ check("gate clearly below base (enough windows) yields TIGHTEN",
       and tprop["action"] == "tighten" and tprop["factor"] > 1.0,
       tprop and (tprop["gate"], tprop["action"], tprop["factor"]))
 
-# Window-r trigger when no single gate clears the gate gap.
+# Window-r trigger: causal EWMA over complete windows, upper bound < 0.25,
+# only when payer_ratio_wired dial is ON.  No single gate clears the gap.
 syn = {
     "week": "2026-W51", "generated_at": NOW.isoformat(),
     "windows": 21, "low_windows": 21, "base_share": 0.25, "base_r": 0.25,
     "mean_window_r": 0.10, "base_window_share": 0.5,
+    "ewma_windows": 6, "ewma_r": 0.10, "ewma_n": 120,
+    "ewma_upper": 0.20, "low_persist": True,
     "gate_rows": [{"gate": "busy", "burials": 50, "payers": 10,
                    "windows": 21, "paid_windows": 8, "payer_share": 0.2,
+                   "payer_share_lb": 0.02, "payer_share_ub": 0.35,
                    "gap": -0.05, "window_share": 0.38, "window_gap": 0.0}],
 }
-# gap -0.05 fails the strict < check? abs == gap_min qualifies; use smaller gap
 syn["gate_rows"][0]["gap"] = -0.01
-wprop = gl.choose_proposal(syn)
-check("window payer ratio r below base for enough windows -> TIGHTEN busiest gate",
+check("window r trigger stays OFF when payer_ratio_wired dial is OFF",
+      gl.choose_proposal(syn) is None,
+      gl.choose_proposal(syn))
+wprop = gl.choose_proposal(syn, allow_window_r=True)
+check("causal window EWMA upper bound < 0.25 -> TIGHTEN busiest gate when dial ON",
       wprop is not None and wprop["trigger"] == "window_r"
-      and wprop["action"] == "tighten" and wprop["gate"] == "busy",
-      wprop and wprop.get("trigger"))
+      and wprop["action"] == "tighten" and wprop["gate"] == "busy"
+      and 0.8 <= float(wprop.get("size_multiplier") or 0) <= 1.0,
+      wprop and (wprop.get("trigger"), wprop.get("size_multiplier")))
+syn_hi = dict(syn, ewma_upper=0.26, low_persist=False)
+check("window EWMA upper bound not below 0.25 -> no window_r proposal",
+      gl.choose_proposal(syn_hi, allow_window_r=True) is None,
+      gl.choose_proposal(syn_hi, allow_window_r=True))
+check("fewer than 5 complete windows -> no causal EWMA",
+      gl.compute_weekly_stats(
+          telemetry_loosen_fixture()[:4], now=NOW).get("ewma_upper") is None,
+      gl.compute_weekly_stats(
+          telemetry_loosen_fixture()[:4], now=NOW).get("ewma_upper"))
+check("compute_weekly_stats exposes causal EWMA fields",
+      stats.get("ewma_windows") == 6
+      and stats.get("ewma_r") is not None
+      and stats.get("ewma_upper") is not None,
+      (stats.get("ewma_windows"), stats.get("ewma_r"),
+       stats.get("ewma_upper")))
 
 # Not enough windows -> no proposal even with a big gap.
 few = gl.compute_weekly_stats(evs[:10], now=NOW)
@@ -146,14 +182,15 @@ def make_tape_fixture(tmp, second_half_loses=False):
     tmp = Path(tmp)
     ledger = tmp / "popup_suppressions.jsonl"
     rows = []
-    # 2 rows in first half (Jan), 2 rows in second half (Feb), all climb-floor
-    # loosen marginal (floor distance 1.9% sits between new 1.8 and old 2.0).
-    specs = [
-        ("AAA/USD", "2026-01-05T00:00:00+00:00", "2026-01-05-00-04"),
-        ("BBB/USD", "2026-01-06T00:00:00+00:00", "2026-01-06-00-04"),
-        ("CCC/USD", "2026-02-05T00:00:00+00:00", "2026-02-05-00-04"),
-        ("DDD/USD", "2026-02-06T00:00:00+00:00", "2026-02-06-00-04"),
-    ]
+    # 24 rows across 4 ~31-day quarters, all climb-floor marginal (floor
+    # distance 1.9% sits between new 1.8 and old 2.0): 24 proposed trades.
+    base_day = datetime(2026, 1, 5, tzinfo=timezone.utc)
+    specs = []
+    for idx in range(24):
+        day = base_day + timedelta(days=5 * idx)
+        pair = f"P{idx:02d}/USD"
+        ts = day.isoformat()
+        specs.append((pair, ts, day.strftime("%Y-%m-%d-%H-%M")))
     for pair, ts, rot in specs:
         rows.append({
             "ts": ts, "pair": pair, "gate": "climb-floor", "rot": rot,
@@ -175,7 +212,7 @@ def make_tape_fixture(tmp, second_half_loses=False):
         t = datetime.fromisoformat(ts).timestamp()
         pre_ms = int((t - 300) * 1000)
         bar_ms = int((t + 300) * 1000)
-        lose = second_half_loses and pair in ("CCC/USD", "DDD/USD")
+        lose = second_half_loses and idx >= 12
         if lose:
             con.execute("INSERT INTO ohlcv VALUES (?,?,?,?,?,?,?)",
                         (pair, pre_ms, 1.0, 1.0, 1.0, 1.0, 100.0))
@@ -203,11 +240,16 @@ with tempfile.TemporaryDirectory() as td:
     h1, h2 = t_ok["halves"]["first"], t_ok["halves"]["second"]
     check("tape: loosen admits marginal rows; money UP on both halves -> PASS",
           t_ok["passed"] and t_ok["both_halves_up"]
-          and h1["added"] == 2 and h2["added"] == 2
-          and h1["delta_usd"] > 0 and h2["delta_usd"] > 0, t_ok)
+          and h1["added"] == 12 and h2["added"] == 12
+          and h1["delta_usd"] > 0 and h2["delta_usd"] > 0, t_ok["reason"])
     check("tape: money is compared against the current gate rule per half",
           abs(h1["proposed_usd"] - h1["baseline_usd"] - h1["delta_usd"]) < 0.02
           and h1["baseline_usd"] == 0.0, (h1["baseline_usd"], h1["proposed_usd"]))
+    check("tape: 4 quarters checked and 3 of 4 must gain money",
+          len(t_ok["quarters"]) == 4 and t_ok["quarters_passed"] == 4
+          and t_ok["trades"] == 24
+          and all(q["money_up"] for q in t_ok["quarters"]),
+          (t_ok["quarters_passed"], t_ok["trades"]))
 
 with tempfile.TemporaryDirectory() as td:
     ledger, db, cr, cs = make_tape_fixture(td, second_half_loses=True)
@@ -217,7 +259,8 @@ with tempfile.TemporaryDirectory() as td:
     check("tape: second half loses money -> REJECT (both halves not up)",
           not t_bad["passed"] and not t_bad["both_halves_up"]
           and t_bad["halves"]["first"]["money_up"]
-          and not t_bad["halves"]["second"]["money_up"], t_bad["reason"])
+          and not t_bad["halves"]["second"]["money_up"]
+          and t_bad["quarters_passed"] == 2, t_bad["reason"])
 
 # ── 3. decision log + live-rule write only on pass ──────────────────────
 def fake_tape(passed):
@@ -255,19 +298,18 @@ with tempfile.TemporaryDirectory() as td:
     rules_p = td / "overwatch_gate_rules.json"
     climb_p = td / "climb_rules.json"
     climb_p.write_text("{}", encoding="utf-8")
+    for _k in ("GATE_QUALITY_WIRED", "PAYER_RATIO_WIRED"):
+        os.environ.pop(_k, None)
     out = gl.run_weekly(
         now=NOW, force=True, telemetry_path=tel, state_path=state_p,
         decisions_path=dec_p, rules_path=rules_p, climb_rules_path=climb_p,
         tape_eval=fake_tape(True))
     lp = out["latest_proposal"]
-    check("accepted pass writes latest proposal + decision in state",
+    check("accepted pass with gate_quality_wired dial OFF holds the live write",
           lp["gate"] == "climb-floor" and lp["decision"] == "accepted"
-          and lp["applied"] and out["last_run_week"] == "2026-W51", lp["decision"])
-    check("accepted pass writes the live rule override + climb_rules.json",
-          rules_p.exists() and climb_p.exists()
-          and json.loads(rules_p.read_text())["rules"]["climb-floor"]["action"] == "loosen"
-          and abs(json.loads(climb_p.read_text())["floor_cushion"]["flat"] - 0.9) < 1e-9,
-          json.loads(climb_p.read_text()))
+          and lp["applied"] is None and lp.get("dial_off") == "gate_quality_wired"
+          and not rules_p.exists() and out["last_run_week"] == "2026-W51",
+          lp.get("dial_off"))
     dlines = dec_p.read_text(encoding="utf-8").splitlines()
     drec = json.loads(dlines[0])
     line = drec["line"]
@@ -275,11 +317,12 @@ with tempfile.TemporaryDirectory() as td:
           len(dlines) == 1 and "\n" not in line
           and "2026-12-16" in line and "gate=climb-floor" in line
           and "change=loosen floor cushion x0.90" in line
-          and "w=21" in line and "gap=+0.250" in line
+          and "w=21" in line and "gap=+0.192" in line
           and "ACCEPTED" in line, line)
     check("logged record carries structured numbers + accepted/rejected field",
           drec["decision"] == "accepted" and drec["sample"]["windows"] == 21
-          and abs(drec["gap"] - 0.25) < 1e-9 and drec["test"]["passed"] is True,
+          and abs(drec["gap"] - round(1.0 - 84 / 104, 6)) < 1e-9
+          and drec["test"]["passed"] is True,
           drec.get("decision"))
     again = gl.run_weekly(
         now=NOW, force=False, telemetry_path=tel, state_path=state_p,
@@ -360,6 +403,104 @@ check("Overwatch weekly job calls the gate-learning loop",
       and 'job == "gate-learning"' in ow_src)
 check("Overwatch request list includes gate-learning",
       '"gate-learning"' in ow_src)
+
+# ── 5. causal burial alpha + compute_delta dial (item 3) ───────────────
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    ledger = td / "popup_suppressions.jsonl"
+    db = td / "ohlcv_cache.db"
+    rows = []
+    base_day = datetime(2026, 11, 1, tzinfo=timezone.utc)
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE ohlcv (pair TEXT, ts INTEGER, open REAL, "
+                "high REAL, low REAL, close REAL, volume REAL)")
+    for idx in range(36):
+        day = base_day + timedelta(hours=12 * idx)
+        pair = f"A{idx:02d}/USD"
+        gate = "climb-floor"
+        rows.append({"ts": day.isoformat(), "pair": pair, "gate": gate,
+                     "rot": day.strftime("%Y-%m-%d-%H-%M")})
+        t = day.timestamp()
+        con.execute("INSERT INTO ohlcv VALUES (?,?,?,?,?,?,?)",
+                    (pair, int((t - 300) * 1000), 1.0, 1.0, 1.0, 1.0, 100.0))
+        if idx < 30:
+            con.execute("INSERT INTO ohlcv VALUES (?,?,?,?,?,?,?)",
+                        (pair, int((t + 300) * 1000), 1.0, 1.02, 1.0, 1.018, 100.0))
+        else:
+            con.execute("INSERT INTO ohlcv VALUES (?,?,?,?,?,?,?)",
+                        (pair, int((t + 300) * 1000), 1.0, 1.004, 0.98, 0.99, 100.0))
+    con.commit()
+    con.close()
+    ledger.write_text("\n".join(json.dumps(r) for r in rows) + "\n",
+                      encoding="utf-8")
+    alpha_now = base_day + timedelta(days=20)   # all windows closed
+    adoc = gl.causal_burial_alpha(ledger_paths=(ledger,), ohlcv_path=db,
+                                  now=alpha_now)
+    g = adoc["gates"].get("climb-floor") or {}
+    check("causal alpha uses completed 7h windows only",
+          adoc["causal"] is True and g.get("n") == 36
+          and g.get("payers") == 30 and abs(g.get("payer_rate") - 30 / 36) < 1e-3,
+          (g.get("n"), g.get("payers"), g.get("payer_rate")))
+    check("causal alpha multiplier is capped in 0.85-1.15 and shrunk to 1.0",
+          0.85 <= adoc["multiplier"] <= 1.15
+          and adoc["multiplier"] > 1.0,
+          adoc["multiplier"])
+    # open window must be dropped when now is too early
+    adoc_open = gl.causal_burial_alpha(ledger_paths=(ledger,), ohlcv_path=db,
+                                       now=base_day + timedelta(hours=2))
+    check("causal alpha drops refusals whose 7h window is still open",
+          all(v["n"] == 0 for v in adoc_open["gates"].values())
+          and adoc_open["multiplier"] == 1.0,
+          adoc_open["multiplier"])
+    check("small sample (<30) stays at alpha multiplier 1.0",
+          gl.causal_burial_alpha(
+              ledger_paths=(ledger,), ohlcv_path=db, now=alpha_now,
+              min_sample=100)["multiplier"] == 1.0,
+          gl.causal_burial_alpha(
+              ledger_paths=(ledger,), ohlcv_path=db, now=alpha_now,
+              min_sample=100)["multiplier"])
+
+    import auto_adjust as aa
+    base_delta, _ = aa.compute_delta(20, 8)
+    os.environ["BURIAL_ALPHA_WIRED"] = "1"
+    _saved = gl.burial_alpha_multiplier
+    gl.burial_alpha_multiplier = lambda *a, **k: 0.85
+    try:
+        dial_delta, _ = aa.compute_delta(20, 8)
+    finally:
+        gl.burial_alpha_multiplier = _saved
+        os.environ.pop("BURIAL_ALPHA_WIRED", None)
+    off_delta, _ = aa.compute_delta(20, 8)
+    check("burial_alpha_wired feeds the multiplier into compute_delta; OFF restores exact old alpha",
+          abs(dial_delta - base_delta * 0.85) < 1e-9
+          and abs(off_delta - base_delta) < 1e-12,
+          (base_delta, dial_delta, off_delta))
+
+# Dial ON writes the live rule; run in its own sandbox.
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    tel = td / "telemetry.jsonl"
+    write_telemetry(tel, telemetry_loosen_fixture())
+    state_p = td / "state.json"
+    dec_p = td / "decisions.jsonl"
+    rules_p = td / "overwatch_gate_rules.json"
+    climb_p = td / "climb_rules.json"
+    climb_p.write_text("{}", encoding="utf-8")
+    os.environ["GATE_QUALITY_WIRED"] = "1"
+    try:
+        out_on = gl.run_weekly(
+            now=NOW, force=True, telemetry_path=tel, state_path=state_p,
+            decisions_path=dec_p, rules_path=rules_p,
+            climb_rules_path=climb_p, tape_eval=fake_tape(True))
+        lp_on = out_on["latest_proposal"]
+        check("accepted pass with gate_quality_wired=1 writes live rule + climb_rules.json",
+              lp_on["gate"] == "climb-floor" and lp_on["applied"]
+              and rules_p.exists() and climb_p.exists()
+              and json.loads(rules_p.read_text())["rules"]["climb-floor"]["action"] == "loosen"
+              and abs(json.loads(climb_p.read_text())["floor_cushion"]["flat"] - 0.9) < 1e-9,
+              lp_on.get("applied"))
+    finally:
+        os.environ.pop("GATE_QUALITY_WIRED", None)
 
 print(f"\nRESULT: {PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)

@@ -125,6 +125,17 @@ def compute_delta(B: int, P: int, alpha: float | None = None,
         return 0.0, "low_ratio"
     r_eff = effective_ratio(B, P, per_gate)
     _a = ALPHA if alpha is None else float(alpha)
+    # CAUSAL BURIAL ALPHA (work order 2026-12-20): when burial_alpha_wired
+    # is ON, scale alpha by the completed-window multiplier (0.85-1.15);
+    # default OFF -> exact old behavior.
+    try:
+        import plate_wiring as _pw
+        if _pw.dial_on("burial_alpha_wired"):
+            from overwatch_gate_learning import burial_alpha_multiplier as _bam
+            _mult = max(0.85, min(1.15, float(_bam() or 1.0)))
+            _a = _a * _mult
+    except Exception:
+        pass
     _dm = DELTA_MAX if delta_max is None else float(delta_max)
     delta = min(_dm, _a * r_eff * math.log(1 + B))
     # negative delta loosens guard

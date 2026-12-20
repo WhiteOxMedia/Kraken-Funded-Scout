@@ -58,8 +58,20 @@ CONSOLE_STATE_PATH = ROOT / "console_state.json"
 LOOKBACK_DAYS = 7
 GAP_MIN = 0.05             # 5 percentage points away from the base rate
 MIN_WINDOWS = 20           # enough windows before a gate can be called worse
-MIN_BURIALS = 20           # enough refused trades behind those windows
+MIN_BURIALS = 30           # per gate: B >= 30 (work order 2026-12-20)
 LOW_WINDOW_SHARE = 0.50    # tighten trigger: most windows below base r - gap
+
+# ── the causal test bar and dials (work order 2026-12-20) ──────────────
+MIN_TRADES = 20            # at least 20 proposed trades on the tape
+QUARTERS = 4               # split the tape into 4 chronological quarters
+QUARTERS_NEEDED = 3        # at least 3 of 4 quarters must gain money
+SHRINK_PRIOR_B = 20.0      # shrink small samples toward the pooled base rate
+WILSON_Z = 1.96            # 95% lower/upper bound
+EWMA_SPAN = 6              # window payer ratio: last 6 complete windows
+EWMA_MIN_WINDOWS = 5       # require at least 5 complete windows
+R_BAR = 0.25               # the machine's r = 0.25 tighten bar
+ALPHA_MIN, ALPHA_MAX = 0.85, 1.15
+ALPHA_MIN_SAMPLE = 30
 
 # ── the tape-pricing model (read-only OHLCV; representative $1,000) ─────
 STAKE_USD = 1000.0
@@ -170,13 +182,34 @@ def _iso_week(now: datetime) -> str:
     return f"{cal[0]}-W{cal[1]:02d}"
 
 
+def wilson_interval(k, n, z=WILSON_Z):
+    """Wilson 95% score interval (lower, upper) for k successes in n."""
+    if n <= 0:
+        return 0.0, 1.0
+    p = max(0.0, min(1.0, float(k) / float(n)))
+    denom = 1.0 + z * z / n
+    center = (p + z * z / (2.0 * n)) / denom
+    half = z * math.sqrt(p * (1.0 - p) / n + z * z / (4.0 * n * n)) / denom
+    return max(0.0, center - half), min(1.0, center + half)
+
+
+def _dial_on(name):
+    try:
+        import plate_wiring
+        return bool(plate_wiring.dial_on(name))
+    except Exception:
+        return False
+
+
 # ── 1. weekly telemetry statistics (read only) ─────────────────────────
 def rotation_windows(events, now=None, days=LOOKBACK_DAYS):
     """Deduped rotation windows in the trailing ``days`` READ ONLY.
 
     A rotation re-emits on every apply/queue/refuse re-evaluation.  Each
     rotation contributes its MAX-B snapshot once (ties: latest timestamp).
-    Windows with zero burials are the hook's pad, not data.
+    Windows with zero burials are the hook's pad, not data.  Only windows
+    whose 7-hour pricing window has CLOSED (ts + 7h <= now) count: a refusal
+    counts only after its forward window has closed (work order 2026-12-20).
     """
     now = _now_aware(now)
     cutoff = now - timedelta(days=max(1, int(days)))
@@ -187,6 +220,8 @@ def rotation_windows(events, now=None, days=LOOKBACK_DAYS):
         ts = _parse_ts(ev.get("timestamp"))
         if ts is None or ts < cutoff or ts > now + timedelta(minutes=5):
             continue
+        if ts + timedelta(hours=HORIZON_H) > now:
+            continue          # pricing window still open — no future data
         per_gate = ev.get("per_gate")
         per_gate = per_gate if isinstance(per_gate, list) else []
         rows = []
@@ -259,6 +294,29 @@ def compute_weekly_stats(events, now=None, days=LOOKBACK_DAYS):
                              if s["windows"] else 0.0)
         s["gap"] = s["payer_share"] - base_share
         s["window_gap"] = s["window_share"] - base_window_share
+        # conservative bounds + small-sample shrink toward the pooled rate
+        lb, ub = wilson_interval(s["burials"] and s["payers"] or 0,
+                                 s["burials"])
+        s["payer_share_lb"] = round(lb, 6)
+        s["payer_share_ub"] = round(ub, 6)
+        s["payer_share_shrunk"] = round(
+            (s["payers"] + SHRINK_PRIOR_B * base_share) /
+            (s["burials"] + SHRINK_PRIOR_B), 6) if s["burials"] else 0.0
+        s["gap_lb"] = round(lb - base_share, 6)
+        s["gap_ub"] = round(base_share - ub, 6)
+    # causal window payer ratio: EWMA over the last 6 COMPLETE windows
+    ew_windows = windows[-EWMA_SPAN:]
+    ewma = None
+    ewma_n = 0
+    ewma_upper = None
+    if len(ew_windows) >= EWMA_MIN_WINDOWS:
+        a = 2.0 / (EWMA_SPAN + 1.0)
+        ewma = ew_windows[0]["r"]
+        for w in ew_windows[1:]:
+            ewma = a * w["r"] + (1.0 - a) * ewma
+        ewma_n = sum(w["burials"] for w in ew_windows)
+        _, ewma_upper = wilson_interval(ewma * ewma_n, ewma_n)
+    low_persist = bool(ewma_upper is not None and ewma_upper < R_BAR)
     ranked = sorted(
         gates.values(),
         key=lambda s: (-s["gap"], -s["payers"], -s["burials"], s["gate"]))
@@ -280,6 +338,12 @@ def compute_weekly_stats(events, now=None, days=LOOKBACK_DAYS):
         "low_windows": len(low_windows),
         "low_window_share": (round(len(low_windows) / len(windows), 6)
                              if windows else 0.0),
+        "ewma_windows": len(ew_windows),
+        "ewma_r": round(ewma, 6) if ewma is not None else None,
+        "ewma_n": ewma_n,
+        "ewma_upper": round(ewma_upper, 6) if ewma_upper is not None else None,
+        "low_persist": low_persist,
+        "closed_only": True,
         "gate_rows": ranked,
         "gates": {g["gate"]: g for g in ranked},
     }
@@ -306,111 +370,119 @@ def _change_spec(gate: str, action: str):
                        f"{abs(STEP_PCT_POINTS):.1f} pts")}
 
 
+def _proposal_base(stats, s):
+    return {
+        "week": stats.get("week"),
+        "date": str(stats.get("generated_at") or "")[:10],
+        "gate": s["gate"],
+        "sample": {
+            "windows": int(s["windows"]),
+            "paid_windows": int(s["paid_windows"]),
+            "burials": int(s["burials"]),
+            "payers": int(s["payers"]),
+        },
+        "gate_share": round(float(s["payer_share"]), 6),
+        "base_share": round(float(stats.get("base_share") or 0.0), 6),
+        "gap": round(float(s.get("gap") or 0.0), 6),
+        "window_share": round(float(s.get("window_share") or 0.0), 6),
+        "base_window_share": round(
+            float(stats.get("base_window_share") or 0.0), 6),
+        "window_gap": round(float(s.get("window_gap") or 0.0), 6),
+        "base_r": round(float(stats.get("base_r") or 0.0), 6),
+        "low_windows": int(stats.get("low_windows") or 0),
+    }
+
+
 def choose_proposal(stats, min_windows=MIN_WINDOWS,
-                    min_burials=MIN_BURIALS, gap_min=GAP_MIN):
+                    min_burials=MIN_BURIALS, gap_min=GAP_MIN,
+                    allow_window_r=False):
     """Pick the ONE gate change this week, or None.
 
-    A gate qualifies when its sample is large enough and its would-be-payer
-    share differs from the base rate by at least ``gap_min``.  Above base
-    means the gate refuses more would-have-paid candidates than the funnel
-    base: LOOSEN.  Below base means its refusals are cleaner than the base:
-    TIGHTEN.  Largest absolute gap first; one gate, one change.
+    The test bar (work order 2026-12-20): a gate needs at least
+    ``min_burials`` (B >= 30) and its Wilson 95% bound must clear the base
+    rate by ``gap_min``.  Lower bound above base -> LOOSEN.  Upper bound
+    below base -> TIGHTEN.  Small samples shrink toward the pooled rate in
+    the reported share.  Largest bound gap first; one gate, one change.
+
+    The window payer ratio trigger uses the CAUSAL EWMA over the last 6
+    complete windows (at least 5), only when its upper bound is below the
+    0.25 bar and the payer_ratio_wired dial is ON.
     """
+    base = float(stats.get("base_share") or 0.0)
     candidates = []
     for s in (stats.get("gate_rows") or []):
         if s.get("windows", 0) < min_windows:
             continue
-        if s.get("burials", 0) < min_burials:
+        if s.get("burials", 0) < max(min_burials, 30):
             continue
-        gap = float(s.get("gap") or 0.0)
-        if abs(gap) < gap_min:
-            continue
-        candidates.append(s)
+        share = float(s.get("payer_share") or 0.0)
+        lb = _fv(s.get("payer_share_lb"))
+        ub = _fv(s.get("payer_share_ub"))
+        if lb is None or ub is None:
+            lb, ub = wilson_interval(s.get("payers", 0), s.get("burials", 0))
+        if lb - base >= gap_min:
+            candidates.append((s, "loosen", lb - base))
+        elif base - ub >= gap_min:
+            candidates.append((s, "tighten", base - ub))
     if candidates:
-        candidates.sort(key=lambda s: (
-            -abs(float(s["gap"])),
-            0 if float(s["gap"]) > 0 else 1,
-            -int(s["burials"]), s["gate"]))
-        s = candidates[0]
-        gap = float(s["gap"])
-        action = "loosen" if gap > 0 else "tighten"
+        candidates.sort(key=lambda c: (
+            -c[2], 0 if c[1] == "loosen" else 1,
+            -int(c[0]["burials"]), c[0]["gate"]))
+        s, action, bound_gap = candidates[0]
         spec = _change_spec(s["gate"], action)
-        return {
-            "week": stats.get("week"),
-            "date": str(stats.get("generated_at") or "")[:10],
-            "gate": s["gate"],
-            "action": action,
-            "direction": action,
+        out = _proposal_base(stats, s)
+        out.update({
+            "action": action, "direction": action,
             "change": spec["change"],
             "parameter": spec["parameter"],
             "factor": spec.get("factor"),
             "step_pts": spec.get("step_pts"),
             "bar_delta": spec.get("bar_delta"),
-            "sample": {
-                "windows": int(s["windows"]),
-                "paid_windows": int(s["paid_windows"]),
-                "burials": int(s["burials"]),
-                "payers": int(s["payers"]),
-            },
-            "gate_share": round(float(s["payer_share"]), 6),
-            "base_share": round(float(stats.get("base_share") or 0.0), 6),
-            "gap": round(gap, 6),
-            "window_share": round(float(s.get("window_share") or 0.0), 6),
-            "base_window_share": round(
-                float(stats.get("base_window_share") or 0.0), 6),
-            "window_gap": round(float(s.get("window_gap") or 0.0), 6),
-            "base_r": round(float(stats.get("base_r") or 0.0), 6),
-            "low_windows": int(stats.get("low_windows") or 0),
+            "payer_share_lb": round(float(s.get("payer_share_lb") or 0.0), 6),
+            "payer_share_ub": round(float(s.get("payer_share_ub") or 0.0), 6),
+            "payer_share_shrunk": s.get("payer_share_shrunk"),
+            "gap_bound": round(bound_gap, 6),
             "trigger": "gate_share",
             "reason": (
                 f"{s['gate']} refused a would-have-paid share of "
-                f"{s['payer_share']:.1%} vs base {float(stats.get('base_share') or 0):.1%} "
-                f"(gap {gap:+.1%}) over {s['windows']} windows / "
-                f"{s['burials']} burials -> {action}"),
-        }
-    # The window payer ratio itself can call for a tightening when most
-    # windows are clearly below base r for enough windows.
-    n = int(stats.get("windows") or 0)
-    low = int(stats.get("low_windows") or 0)
-    if (n >= min_windows and low >= min_windows
-            and low / n >= LOW_WINDOW_SHARE):
+                f"{s['payer_share']:.1%} vs base {base:.1%} "
+                f"(Wilson bound gap {bound_gap:+.1%}) over {s['windows']} "
+                f"windows / {s['burials']} burials -> {action}"),
+        })
+        return out
+    if not allow_window_r:
+        return None
+    ew_windows = int(stats.get("ewma_windows") or 0)
+    ewma_upper = _fv(stats.get("ewma_upper"))
+    if (ew_windows >= EWMA_MIN_WINDOWS and ewma_upper is not None
+            and ewma_upper < R_BAR):
         gates = [g for g in (stats.get("gate_rows") or [])
                  if g.get("burials", 0) > 0]
         if gates:
             s = max(gates, key=lambda g: (g["burials"], g["gate"]))
-            window_gap = float(stats.get("base_r") or 0.0) - float(
-                stats.get("mean_window_r") or 0.0)
             action = "tighten"
             spec = _change_spec(s["gate"], action)
-            return {
-                "week": stats.get("week"),
-                "date": str(stats.get("generated_at") or "")[:10],
-                "gate": s["gate"], "action": action, "direction": action,
+            mult = round(max(0.8, min(1.0, 1.0 - (R_BAR - ewma_upper))), 4)
+            out = _proposal_base(stats, s)
+            out.update({
+                "action": action, "direction": action,
                 "change": spec["change"],
                 "parameter": spec["parameter"],
                 "factor": spec.get("factor"),
                 "step_pts": spec.get("step_pts"),
                 "bar_delta": spec.get("bar_delta"),
-                "sample": {
-                    "windows": int(s["windows"]),
-                    "paid_windows": int(s["paid_windows"]),
-                    "burials": int(s["burials"]),
-                    "payers": int(s["payers"]),
-                },
-                "gate_share": round(float(s["payer_share"]), 6),
-                "base_share": round(float(stats.get("base_share") or 0.0), 6),
-                "gap": round(float(s["gap"]), 6),
-                "window_share": round(float(s.get("window_share") or 0.0), 6),
-                "base_window_share": round(
-                    float(stats.get("base_window_share") or 0.0), 6),
-                "window_gap": round(float(s.get("window_gap") or 0.0), 6),
-                "base_r": round(float(stats.get("base_r") or 0.0), 6),
-                "low_windows": low,
                 "trigger": "window_r",
+                "ewma_windows": ew_windows,
+                "ewma_r": stats.get("ewma_r"),
+                "ewma_upper": round(ewma_upper, 6),
+                "size_multiplier": mult,
                 "reason": (
-                    f"window payer ratio r is below base {float(stats.get('base_r') or 0):.1%} "
-                    f"in {low}/{n} windows (gap {window_gap:+.1%}) -> tighten busiest gate {s['gate']}"),
-            }
+                    f"causal window payer EWMA r={float(stats.get('ewma_r') or 0):.1%} "
+                    f"upper bound {ewma_upper:.1%} below {R_BAR:.0%} over "
+                    f"{ew_windows} complete windows -> tighten busiest gate "
+                    f"{s['gate']}"),
+            })
+            return out
     return None
 
 
@@ -671,40 +743,70 @@ def evaluate_on_tape(proposal, ledger_paths=None, ohlcv_path=None,
     if not h1 or not h2:
         k = len(priced) // 2
         h1, h2 = priced[:k], priced[k:]
-    halves = {}
-    up_both = True
-    for name, part in (("first", h1), ("second", h2)):
+    def _slice(part):
         base = sum(r["net"] for r in part if r["current"])
         new = sum(r["net"] for r in part if r["proposed"])
         added = sum(1 for r in part if r["proposed"] and not r["current"])
         removed = sum(1 for r in part if r["current"] and not r["proposed"])
         changed = sum(1 for r in part if r["current"] != r["proposed"])
-        up = bool(new > base + 1e-9)
-        if not up:
-            up_both = False
-        halves[name] = {
+        return {
             "from": datetime.fromtimestamp(
                 min(r["ts"] for r in part)).astimezone().isoformat(),
             "to": datetime.fromtimestamp(
                 max(r["ts"] for r in part)).astimezone().isoformat(),
             "rows": len(part),
+            "trades": sum(1 for r in part if r["proposed"]),
             "baseline_usd": round(base, 2),
             "proposed_usd": round(new, 2),
             "delta_usd": round(new - base, 2),
             "added": added, "removed": removed,
             "changed": changed,
-            "money_up": up,
+            "money_up": bool(new > base + 1e-9),
         }
+
+    halves = {}
+    up_both = True
+    for name, part in (("first", h1), ("second", h2)):
+        h = _slice(part)
+        if not h["money_up"]:
+            up_both = False
+        halves[name] = h
+    # 4 chronological quarters (equal-count time slices) — at least 3 of 4
+    # must gain money.  Fresh means forward-only closed-window data only.
+    quarters = []
+    n_priced = len(priced)
+    for qi in range(QUARTERS):
+        a_i = (n_priced * qi) // QUARTERS
+        b_i = (n_priced * (qi + 1)) // QUARTERS
+        part = priced[a_i:b_i]
+        if not part:
+            continue
+        q = _slice(part)
+        q["quarter"] = qi + 1
+        quarters.append(q)
+    quarters_passed = sum(1 for q in quarters
+                          if q["money_up"] and q["changed"] > 0)
+    trades = sum(1 for r in priced if r["proposed"])
     passed = bool(up_both and halves["first"]["changed"] > 0
-                  and halves["second"]["changed"] > 0)
+                  and halves["second"]["changed"] > 0
+                  and trades >= MIN_TRADES
+                  and len(quarters) == QUARTERS
+                  and quarters_passed >= QUARTERS_NEEDED)
     if passed:
-        reason = "money up on both halves"
+        reason = ("money up on both halves, at least 3 of 4 quarters and "
+                  f"{MIN_TRADES}+ trades")
     else:
         bad = [k for k in ("first", "second")
                if not halves[k]["money_up"]
                or halves[k]["changed"] <= 0]
-        reason = ("both halves not up" if len(bad) == 2
-                  else f"{bad[0]} half did not go up")
+        if bad:
+            reason = ("both halves not up" if len(bad) == 2
+                      else f"{bad[0]} half did not go up")
+        elif trades < MIN_TRADES:
+            reason = f"only {trades} trades (need {MIN_TRADES})"
+        else:
+            reason = (f"only {quarters_passed} of {QUARTERS} quarters up "
+                      f"(need {QUARTERS_NEEDED})")
     return {
         "tape": "popup_suppression_ledger+ohlcv_cache",
         "gate": gate,
@@ -716,6 +818,9 @@ def evaluate_on_tape(proposal, ledger_paths=None, ohlcv_path=None,
                   "stop_pct": STOP_PCT, "cost_pct": COST_PCT,
                   "horizon_h": HORIZON_H},
         "halves": halves,
+        "quarters": quarters,
+        "quarters_passed": quarters_passed,
+        "trades": trades,
         "baseline_total_usd": round(
             sum(h["baseline_usd"] for h in halves.values()), 2),
         "proposed_total_usd": round(
@@ -827,15 +932,132 @@ def apply_live_change(proposal, rules_path=None, climb_rules_path=None,
     return applied
 
 
+# ── 4b. burial hindsight -> causal alpha multiplier (item 3) ────────────
+def _all_ledger_rows(paths):
+    """First refusal per (pair, rotation, gate) across every gate."""
+    first = {}
+    for path in paths or ():
+        try:
+            fh = open(path, "r", encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        with fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if not isinstance(row, dict):
+                    continue
+                gate = str(row.get("gate") or "")
+                ts = _parse_ts(row.get("ts"))
+                pair = row.get("pair")
+                if not gate or ts is None or not pair:
+                    continue
+                rot = str(row.get("rot") or ts.strftime("%Y-%m-%d-%H-%M"))
+                key = (str(pair), rot, gate)
+                prev = first.get(key)
+                if prev is None or ts < prev["_ts"]:
+                    rec = dict(row)
+                    rec["_ts"] = ts
+                    first[key] = rec
+    return sorted(first.values(), key=lambda r: r["_ts"])
+
+
+def causal_burial_alpha(ledger_paths=None, ohlcv_path=None, now=None,
+                        min_sample=ALPHA_MIN_SAMPLE):
+    """Causal alpha multiplier from COMPLETED 7h refusal windows only.
+
+    Per gate: use only refusals whose 7-hour pricing window has closed
+    (ts + 7h <= now).  Payer = net capture after spread and fee is positive.
+    The raw multiplier is 1 + (payer_rate - 0.25), shrunk toward 1.0 for
+    small samples by n/(n+30) (and held at 1.0 below 30 samples), then
+    clamped to 0.85-1.15.  No max-high data is used.
+    """
+    now = _now_aware(now)
+    rows = _all_ledger_rows(ledger_paths or LEDGER_PATHS)
+    ohlcv = _load_ohlcv(ohlcv_path or OHLCV_PATH)
+    groups = {}
+    for row in rows:
+        ts = row["_ts"]
+        if ts.timestamp() + HORIZON_H * 3600.0 > now.timestamp():
+            continue          # forward window still open — not causal yet
+        net = _price_ledger_row(ohlcv, row.get("pair"), ts)
+        if net is None:
+            continue
+        gate = str(row.get("gate") or "?")
+        g = groups.setdefault(gate, {"n": 0, "payers": 0,
+                                     "captures": [], "net_usd": 0.0})
+        g["n"] += 1
+        g["captures"].append(net / STAKE_USD * 100.0)
+        g["net_usd"] += net
+        if net > 0:
+            g["payers"] += 1
+    out_gates = {}
+    weighted = 0.0
+    weight = 0
+    for gate, g in sorted(groups.items()):
+        n = g["n"]
+        if n <= 0:
+            continue
+        rate = g["payers"] / n
+        caps = sorted(g["captures"])
+        med = caps[len(caps) // 2] if caps else 0.0
+        if n >= min_sample:
+            raw = 1.0 + (rate - R_BAR)
+            shrink = n / (n + float(min_sample))
+            mult = max(ALPHA_MIN, min(ALPHA_MAX,
+                                      1.0 + (raw - 1.0) * shrink))
+            weighted += mult * n
+            weight += n
+        else:
+            mult = 1.0
+        out_gates[gate] = {
+            "n": n, "payers": g["payers"],
+            "payer_rate": round(rate, 4),
+            "median_capture_pct": round(med, 4),
+            "net_usd": round(g["net_usd"], 2),
+            "multiplier": round(mult, 4),
+            "sample_ok": bool(n >= min_sample),
+        }
+    mult = round(weighted / weight, 4) if weight else 1.0
+    mult = max(ALPHA_MIN, min(ALPHA_MAX, mult))
+    return {
+        "multiplier": mult,
+        "gates": out_gates,
+        "sample": sum(g["n"] for g in out_gates.values()),
+        "min_sample": int(min_sample),
+        "causal": True,
+        "closed_window_h": HORIZON_H,
+        "as_of": now.isoformat(),
+    }
+
+
+def burial_alpha_multiplier(now=None, ledger_paths=None, ohlcv_path=None):
+    """Live alpha multiplier: 1.0 unless burial_alpha_wired is ON."""
+    if not _dial_on("burial_alpha_wired"):
+        return 1.0
+    try:
+        doc = causal_burial_alpha(ledger_paths=ledger_paths,
+                                  ohlcv_path=ohlcv_path, now=now)
+        return float(doc.get("multiplier") or 1.0)
+    except Exception:
+        return 1.0
+
+
 # ── 5. weekly orchestration + console reader ────────────────────────────
 def run_weekly(now=None, force=False, telemetry_path=None,
                ledger_paths=None, ohlcv_path=None, state_path=None,
                decisions_path=None, rules_path=None,
                climb_rules_path=None, console_state_path=None,
-               tape_eval=None):
+               tape_eval=None, dial_check=None):
     """Run the weekly loop once.  Without ``force``, a week runs once."""
     now = _now_aware(now)
     week = _iso_week(now)
+    dial_check = dial_check or _dial_on
     state_path = Path(state_path or STATE_PATH)
     decisions_path = Path(decisions_path or DECISIONS_PATH)
     with _LOCK:
@@ -846,7 +1068,9 @@ def run_weekly(now=None, force=False, telemetry_path=None,
             return out
         events = _read_jsonl(telemetry_path or TELEMETRY_PATH)
         stats = compute_weekly_stats(events, now=now)
-        proposal = choose_proposal(stats)
+        proposal = choose_proposal(
+            stats,
+            allow_window_r=bool(dial_check("payer_ratio_wired")))
         applied = None
         if proposal:
             if tape_eval is not None:
@@ -868,9 +1092,18 @@ def run_weekly(now=None, force=False, telemetry_path=None,
                              else "") or ("money up on both halves" if passed
                                           else "both-halves test failed")
             if passed:
-                applied = apply_live_change(
-                    proposal, rules_path=rules_path,
-                    climb_rules_path=climb_rules_path, test=test)
+                dial_name = ("payer_ratio_wired"
+                             if proposal.get("trigger") == "window_r"
+                             else "gate_quality_wired")
+                if dial_check(dial_name):
+                    applied = apply_live_change(
+                        proposal, rules_path=rules_path,
+                        climb_rules_path=climb_rules_path, test=test)
+                else:
+                    rec["reason"] = (str(rec.get("reason") or "test passed")
+                                     + f"; live write held: {dial_name} "
+                                       f"dial is OFF")
+                    rec["dial_off"] = dial_name
             rec["applied"] = applied
             rec["line"] = format_decision_line(rec)
             _append_decision(rec, decisions_path)
@@ -921,7 +1154,20 @@ def run_weekly(now=None, force=False, telemetry_path=None,
                 "mean_window_r": stats.get("mean_window_r"),
                 "low_r_bar": stats.get("low_r_bar"),
                 "low_windows": stats.get("low_windows"),
+                "ewma_windows": stats.get("ewma_windows"),
+                "ewma_r": stats.get("ewma_r"),
+                "ewma_n": stats.get("ewma_n"),
+                "ewma_upper": stats.get("ewma_upper"),
+                "low_persist": stats.get("low_persist"),
+                "closed_only": stats.get("closed_only"),
                 "gates": stats.get("gates"),
+            },
+            "dials": {
+                "gate_quality_wired": bool(dial_check("gate_quality_wired")),
+                "payer_ratio_wired": bool(dial_check("payer_ratio_wired")),
+                "burial_alpha_wired": bool(dial_check("burial_alpha_wired")),
+                "stalled_exit_wired": bool(dial_check("stalled_exit_wired")),
+                "tide_state_wired": bool(dial_check("tide_state_wired")),
             },
             "latest_proposal": latest,
             "last_decision": rec,

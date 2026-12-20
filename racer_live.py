@@ -35,6 +35,14 @@ COINS = [
 ]
 PUSH_BUFFER = 0.0007
 SCAN_INTERVAL_S = 15.0
+# ITEM 4 (stalled_exit_wired, default OFF): one fixed-age stall tighten.
+STALL_AGE_MIN = 240          # fixed age = 4h
+STALL_MIN_FAVORABLE = 0.004  # minimum favorable move = 0.4%
+ROUND_TRIP_COST_PCT = 0.08   # Funded round trip, percent (0.04% a side)
+# ITEM 5 (tide_state_wired, default OFF): unfavorable tide raises the bar
+# by one step and cuts size into 0.5-1.0.
+TIDE_BAR_STEP = 0.005        # +0.5 percentage point on the thrust bar
+TIDE_SIZE_MULT = 0.50        # size multiplier for the OUT (unfavorable) state
 PUSH_RETRY_S = 60.0
 STATE_VERSION = 1
 CATCHUP_MAX_MIN = 1440          # if no checkpoint exists, replay at most 24h
@@ -62,6 +70,32 @@ def _cursor_path() -> Path:
 
 def _config_path() -> Path:
     return Path(os.environ.get("SCOUT_RACER_CONFIG") or CONFIG_PATH)
+
+
+def _plate_dial_on(name: str) -> bool:
+    try:
+        import plate_wiring
+        return bool(plate_wiring.dial_on(name))
+    except Exception:
+        return False
+
+
+def _tide_state_now():
+    """Current causal tide state from the fresh 1h candle cache (fail closed)."""
+    try:
+        import background_scanner as bs
+        _pct, state = bs._fleet_tide()
+    except Exception:
+        return None
+    st = str(state or "").strip().upper()
+    return st if st in ("RISING", "FLAT", "OUT") else None
+
+
+def _tide_unfavorable() -> bool:
+    """True only when tide_state_wired is ON and the current tide is OUT."""
+    if not _plate_dial_on("tide_state_wired"):
+        return False
+    return _tide_state_now() == "OUT"
 
 
 def _push_sent_path() -> Path:
@@ -562,7 +596,10 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
     hold_min = int(hold if hold is not None else 720)
     if kind in ("stop", "time", "goal"):
         if kind == "stop":
-            word = f"STOP HIT (-{_pct(stop_frac)})"
+            if stop_frac < 0:
+                word = f"STOP HIT (entry +{_pct(-stop_frac)})"
+            else:
+                word = f"STOP HIT (-{_pct(stop_frac)})"
         elif kind == "time":
             word = f"HOLD LIMIT {hold_min / 60:g}H ({hold_min} min)"
         else:
@@ -803,13 +840,18 @@ def _queue_sell_step(state: dict, pos: dict, st: dict, remaining_before: float,
 
 def _queue_sell_close(state: dict, pos: dict, why: str, last_px: float,
                       now: float, kind: str, goal: float | None = None,
-                      setting: dict | None = None):
+                      setting: dict | None = None,
+                      stop_override: float | None = None):
     pair = pos["pair"]
     rem = float(pos.get("remaining_frac") or 0.0)
-    stop_frac = float((setting or {}).get("stop") or 0.05)
+    stop_frac = float(stop_override if stop_override is not None
+                      else ((setting or {}).get("stop") or 0.05))
     hold_min = int((setting or {}).get("hold") or 720)
     if kind == "stop":
-        why_txt = f"the -{_pct(stop_frac)} stop was hit"
+        if stop_frac < 0:
+            why_txt = f"the entry +{_pct(-stop_frac)} stall stop was hit"
+        else:
+            why_txt = f"the -{_pct(stop_frac)} stop was hit"
     elif kind == "time":
         why_txt = f"the {hold_min} min hold limit was reached"
     else:
@@ -958,15 +1000,39 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
         steps = pos.get("plan") or plan_steps(setting)
         rem = float(pos.get("remaining_frac") if pos.get("remaining_frac") is not None else 1.0)
         rem = max(0.0, min(1.0, rem))
-        stop_px = entry * (1.0 - stop)
+        stop_px = float(pos.get("stop_px") or (entry * (1.0 - stop)))
+        # ITEM 4: stayed-too-long -> one-step stall tighten (dial OFF by default)
+        if (_plate_dial_on("stalled_exit_wired") and rem > 1e-9
+                and not pos.get("stall_tightened")):
+            age_min = (float(ts_bar) - float(pos.get("entry_ts") or ts_bar)) / 60.0
+            fav = max(0.0, (float(hi) - entry) / entry) if entry > 0 else 0.0
+            max_fav = max(fav, float(pos.get("max_fav_move") or 0.0))
+            pos["max_fav_move"] = max_fav
+            if age_min >= STALL_AGE_MIN and max_fav < STALL_MIN_FAVORABLE:
+                new_stop = round(entry * (1.0 + 2.0 * ROUND_TRIP_COST_PCT / 100.0), 8)
+                if new_stop > stop_px and float(cl) > new_stop:
+                    pos["stop_px"] = new_stop
+                    pos["stall_tightened"] = True
+                    pos["stall_at"] = _now_iso(now)
+                    stop_px = new_stop
+                    logger.info(
+                        "racer live STALL TIGHTEN %s age %.0fm max fav %.2f%% — "
+                        "stop moved to entry + 2x cost %.6f",
+                        pair, age_min, max_fav * 100.0, new_stop)
         goal_px = entry * (1.0 + goal) if goal is not None else None
         time_hit = ts_bar >= int(pos["entry_ts"]) + hold_min * 60
         closed = False
         close_kind = None
         if rem > 1e-9 and lo <= stop_px:
             pos["remaining_frac"] = rem
+            if pos.get("stop_px") and entry and stop_px > entry:
+                # moved stop above entry: negative means "entry + pct" wording
+                eff_stop = -(stop_px / entry - 1.0)
+            else:
+                eff_stop = (stop_px / entry - 1.0) if pos.get("stop_px") else stop
             _record_exit_leg(pos, rem, stop_px, "stop", now)
-            _queue_sell_close(state, pos, "stop", cl, now, "stop", setting=setting)
+            _queue_sell_close(state, pos, "stop", cl, now, "stop",
+                              setting=setting, stop_override=eff_stop)
             rem = 0.0
             closed = True
             close_kind = "stop"
@@ -1051,6 +1117,12 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
     if balance <= 0:
         return False
     risk_d, notional, _stop = _risk_values(setting, tier, balance)
+    # ITEM 5: unfavorable current tide cuts size into 0.5-1.0 (dial OFF by default)
+    tide_mult = 1.0
+    if _tide_unfavorable():
+        tide_mult = TIDE_SIZE_MULT
+        notional = float(notional) * tide_mult
+        risk_d = float(risk_d) * tide_mult
     if notional <= 0:
         return False
     steps = plan_steps(setting)
@@ -1071,6 +1143,8 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         "trade_id": f"BUY:{_coin_short(pair)}-{int(ts_bar)}",
         "plan": steps,
         "opened_at": _now_iso(now),
+        "tide_size_mult": float(tide_mult),
+        "tide_state": ("OUT" if tide_mult < 1.0 else None),
     }
     full_plan = not bool(state.get("plan_announced"))
     reasons = _spread_reason(pair, pos["strength"], setting, notional, spreads)
@@ -1159,6 +1233,9 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
             params = setting.get("params") or {}
             mins = int(params.get("mins") or 24)
             mv = float(params.get("mv") or 0.025)
+            # ITEM 5: unfavorable current tide raises the entry bar one step
+            tide_unfav = _tide_unfavorable()
+            mv_eff = (mv + TIDE_BAR_STEP) if tide_unfav else mv
             push_usd = float(setting.get("push_usd") or 0.1)
             slot_usd = float(tier.get("slot_usd") or tier.get("start") or 1000.0)
             push_figure = _tier_push_figure(account)
@@ -1218,7 +1295,13 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                     if sig is None:
                         continue
                     strength = float(sig["strength"])
-                    if strength < mv:
+                    if strength < mv_eff:
+                        if strength >= mv:
+                            logger.info(
+                                "racer live TIDE OUT — entry bar raised to +%.2f%% "
+                                "— skip %s +%.2f%%",
+                                mv_eff * 100.0, _coin_short(pair),
+                                strength * 100.0)
                         continue
                     if past:
                         msg = (f"MISSED SIGNAL: {_coin_short(pair)} "
