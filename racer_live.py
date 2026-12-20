@@ -112,15 +112,21 @@ def _suspend_state(rule_hash: str | None = None) -> dict | None:
     suspended false) to resume.
     """
     path = _suspend_path()
-    if not path.exists():
-        return None
     try:
-        doc = json.loads(path.read_text(encoding="utf-8"))
+        raw = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return None
     except Exception:
-        # Fail closed: an unreadable or broken suspend file stays suspended.
+        # Fail closed: an unreadable suspend file stays suspended.
         return {"suspended": True, "rule": "unreadable suspend file",
                 "by": "fail-closed", "at": None,
                 "reason": f"cannot read {path.name}"}
+    try:
+        doc = json.loads(raw)
+    except Exception:
+        return {"suspended": True, "rule": "unreadable suspend file",
+                "by": "fail-closed", "at": None,
+                "reason": f"cannot parse {path.name}"}
     if not isinstance(doc, dict) or not doc.get("suspended"):
         return None
     h = str(doc.get("setting_sha256") or "").strip()
