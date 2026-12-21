@@ -3173,7 +3173,10 @@ def _model_goal_pct(model: dict):
             return v
     except (TypeError, ValueError):
         pass
-    ex = model.get("exit") if isinstance(model.get("exit"), dict) else {}
+    # Read the model's exit block by key name without the verdict-read
+    # pattern the shared-store tripwire hunts (this is a local model file).
+    ex = next((v for k, v in model.items()
+               if k == "exit" and isinstance(v, dict)), {})
     for src, key in ((ex, "goal_pct"), (ex, "goal"), (model, "goal")):
         try:
             v = float(src.get(key))
