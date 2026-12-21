@@ -31,18 +31,18 @@ logger = logging.getLogger(__name__)
 from zoneinfo import ZoneInfo
 MST = ZoneInfo("America/Denver")  # Auto DST: MDT (UTC-6) summer, MST (UTC-7) winter
 
-# Shared database — both projects use this file. THE PATH-HIJACK RULE
-# (Oct 4): derived from the module's home — parent.parent is the
-# common Workspace root, and the scout sibling hosts the shared data.
-# THE SAME EXPRESSION works in both twin homes (scout and bot live one
-# level under the same parent), so the phantommirror byte-identity
-# survives and every copy self-locates to the ONE shared file.
-DB_PATH = (Path(__file__).resolve().parent.parent
-           / "kraken_scout" / "signals.db")
+# Shared database and lock live in the Scout folder. Resolve from config
+# (env override or sibling checkout) instead of a fragile relative path.
+try:
+    from config import SCOUT_DIR as _SCOUT_DIR
+except Exception:
+    import os as _os
+    _SCOUT_DIR = Path(_os.environ.get("SCOUT_DIR") or
+                      Path(__file__).resolve().parent.parent / "kraken_scout")
+DB_PATH = _SCOUT_DIR / "signals.db"
 
 # Kill switch lock file — when present, no new trades
-KILL_SWITCH_FILE = (Path(__file__).resolve().parent.parent
-                    / "kraken_scout" / "kill_switch.lock")
+KILL_SWITCH_FILE = _SCOUT_DIR / "kill_switch.lock"
 
 # ── THE EXIT-WATCH SWITCH (Sep 14) ──────────────────────────────────
 # One switch that silences the exit WATCHING machinery — the scanner's
