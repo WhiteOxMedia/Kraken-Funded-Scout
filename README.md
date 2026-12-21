@@ -1,373 +1,592 @@
-# Kraken Scout
+# monero_project — XMR Daily Jackpot Pool
 
-The signal + execution brain: scans pairs, grades entries, runs the bot's
-exit ladder, and reports to the operator. Runtime contracts live in
-`RUNTIME_INVARIANTS.md`; sync machinery in `SYNC_BOT.md`; the review gate in
-`CODERABBIT_GATE.md`. Ops are the `Launch Scout.bat` / `Health Check.bat` /
-`Kill Switch - FLATTEN.bat` / `Kraken - STOP.bat` shims.
+## What lives here (the 30-second map)
 
-This README exists so the exit ladder's rationale survives as more than
-tribal knowledge. Every file, constant, and number named here was verified
-against the tree on 2026-09-27 (docs-honesty convention — a future docs-rot
-drive may pin them).
+One repo, two products, kept deliberately separate — **the miners are not the
+Scout**:
 
-## THE EXIT LADDER (bot rules)
+- **`pool/` — XMR Jackpot** (the pool, the website, the miner). The
+  Monero daily-jackpot pool and its website at
+  [xmrjackpot.com](https://xmrjackpot.com/) plus the miner config. The
+  miners are how you win the jackpot: an xmrig worker pointed at
+  `stratum+tcp://mine.xmrjackpot.com:3333`, every 100 accepted shares is
+  one entry in the open drawing. The free `.bat` miner ships inside the
+  [download bundle](https://xmrjackpot.com/download) next to the scanner;
+  a free account at xmrjackpot.com lets you mine under your own wallet and
+  adds the dashboard, entry controls and account settings.
+- **`scout/` — Kraken Scout** (the product). The free, open-source market
+  scanner built to beat the Kraken funded challenge, shipped to everyone in
+  the same bundle. `scout/` holds the desktop console app as it ships
+  (`app.py`, `push_client.py`); `scout/engine/` is the scanner engine
+  source (signal + execution brain: pair scans, entry grading, exit-ladder
+  bot rules), merged here with its full commit history intact.
+- **Kraken Pro** (the Pro unlock, a.k.a. Scout Pro) is unlocked on the site,
+  not here: create a free account at xmrjackpot.com and unlock it from the
+  dashboard ([/scout-pro](https://xmrjackpot.com/scout-pro)). Pro adds live
+  push alerts, profile sync across devices and one extra jackpot entry, and
+  funds the jackpot (70% of every Pro order goes into the daily pot).
 
-The bot does not time a single exit. `background_scanner.scout_exit_check`
-synthesizes ONE decision per cycle from an ordered ladder:
+**Who owns what** — Kraken: the Funded Challenge, its rules, targets and
+account funding, and its referral ladder. XMR Jackpot: entries from mining
+shares, the drawings and claims, and Scout Pro. We run these; Kraken has no
+part in them and never pays the jackpot directly (only operator-recorded
+Kraken bonuses reach the pot).
+
+*Everything below is the operator documentation for this repo: the drive
+fleet, the commit gate, the runtime operations.*
+
+---
+
+A Monero daily-jackpot pool: FastAPI server (`pool/server.py`, port 3094),
+native push system, Kraken referral projection, and the Scout funnel
+(the trading half now lives in this repo — `scout/` is the shipped console,
+`scout/engine/` is the engine source).
+
+## The drive fleet
+
+**Every `test_*.py` in the repo root is a drive.** New drives join
+automatically — nothing is registered anywhere. Drives print a final
+`RESULT: N passed, M failed` line (parsed for the ledger); prose-style
+drives without one are graded by exit code. Every drive owns its own
+sandbox (temp-dir DB, stubbed transports) — the live `pool/jackpot.db`
+is never written by a drive, and external legs (wallet RPC, Kraken, the
+push library) are stubbed at their boundaries so a drive is hermetic by
+construction.
+
+### Standing fleet fixtures (must survive DB sweeps)
+
+Two probe accounts live in the live `pool/jackpot.db` on purpose. The
+live-server drives never touch the DB file — they go through the API
+like real clients — but they re-register-or-login these accounts every
+run, so deleting them makes the next fleet run fail or re-bootstrap
+into the 5/hour register limiter. Database cleanups must PRESERVE:
+
+- `security_probe` — owned by `test_security.py` (cookie-hardening
+  checks ride a real login).
+- `prefs_live_probe_fleet` — owned by `test_prefs_live_server.py`.
+  A unique suffix per run exhausted the register limiter under
+  repeated fleet runs; the fixed name registers once, logs in every
+  run after, and restores its own state at the end.
+
+The rule the completed sweeps follow: fix the fixtures, remove the
+probe debris around them, and leave an audit row with the full
+manifest (`users.probe_swept`; `jackpot.orphans_swept` for the FK
+sweep). Pre-sweep backups land next to the DB as
+`_backup_jackpot_pre_*.db`.
+
+The discipline lives in `tools/sweep_lib.py` and its operator face is
+`tools/sweep_db.py` (the Oct 29 root organization moved the probe and
+sweep scripts into `tools/`; every command below runs from the repo
+root): a bare `python tools/sweep_db.py` is a READ-ONLY dry run
+(it rehearses the labeled statements on a throwaway backup-API
+copy, prints the per-label counts and the gate verdict, and
+writes nothing), while `python tools/sweep_db.py --apply` performs the
+sweep through `tools/sweep_lib` - backup beside the DB, the
+`PRAGMA foreign_key_check` gate INSIDE the transaction (a
+violation rolls the whole sweep back), and the manifest audit
+row. New FK edges need a new labeled statement pair in
+`tools/sweep_db.py`; the dry run flips to `would ROLLBACK` until one is
+added. Pinned by `test_sweep_cli.py`.
+
+The planning half is `python tools/sweep_db.py --report` (backed by
+`sweep_lib.orphans()`): it reads every FK edge from the schema
+itself and reports per-edge violation counts with sample rowids
+and the disposition a sweep would take (delete / null /
+UNPLANNED) - all through a mode=ro connection, so a report can
+run against the live primary with zero write access. Its EXIT
+CODE is the alert (0 all-clear, 1 violations found, 2 an edge is
+UNPLANNED), so cron/alerting reacts to the receipt itself.
+Pinned by `test_fk_regression` 3c and `test_sweep_cli` section 6.
+
+Scheduled alerting: the Windows task `CodebuffWeeklyOrphanReport`
+(Sundays 06:15, user-level) runs `tools/run_sweep_report.cmd`, which
+appends the receipt to `logs_sweep_report.txt` and leaves the
+exit code (0/1/2 above) in Task Scheduler's Last Result -
+alerting reacts to the rc without parsing the log. The task is
+registered by the tracked `tools/register_sweep_report_task.py` (which
+carries a `--check` self-audit: both alert properties, the 1h
+execution limit, battery-safety, and the dead-man marker) and
+runs `tools/run_sweep_report_task.ps1`, a DUE-GATED wrapper - at most
+one actual report per 7d window, so a StartWhenAvailable
+catch-up (a missed Sunday fires at the next available start)
+can never double-report, and every firing is rc-safe. The
+pool scheduler polices the wrapper's last-ACTUAL-run marker
+(`task_sweep_report_last.txt`, still at the checkout root): missing
+or older than 8 days
+-> `alert=true` + one `scheduler.orphans_deadman` audit row per
+day, because a scheduled task that stops running is the one
+failure no report can reveal. Re-create the
+task after moving the checkout (the wrapper resolves its own
+directory, but the task's command line is absolute):
+`schtasks //Create //TN CodebuffWeeklyOrphanReport //TR
+"'<repo>	oolsun_sweep_report.cmd'" //SC WEEKLY //D SUN //ST 06:15 //F`.
+
+The pool scheduler's weekly ops digest (leg 7, Sep 27) pushes ONE
+line to the admin's push subscribers after each scan window:
+orphans (total + edges), the week's prune counts (retention +
+sessions), and the Kraken weekly verdict (count + last verdict).
+It composes from the audit LEDGER inside the window - the same
+Sunday 06:15 boundary the task fires on - so it reports the fresh
+scan this week actually ran, and a stale scan prints as unknown
+rather than an old number. Clean weeks send too (the all-clear is
+the value); the receipt is ONE `scheduler.ops_digest` audit row
+per week, the marker is stamped only on success (failures retry
+next tick), and the dynamic line rides
+`send_admin_push("ops_digest", extra={"_digest_line": ...})` - a
+body override scoped in source to the digest event alone.
+Operator dials: `SCHEDULER_DIGEST_ENABLED`,
+`SCHEDULER_DIGEST_INTERVAL_S` (sub-weekly keeps interval
+semantics); the block surfaces in the admin status under
+`digest`.
 
 ```
-SL −5% → TP +10% → knife → ATR trail → strategy sell ≥75/60 → exhaustion → momentum-rider → THESIS DEAD
+./test                          # the whole fleet (run_fleet.py underneath)
+./test --only push prefs        # substring subset
+./test --fail-fast              # debug loop: stop at the first regression,
+                                #   print that drive's full output
+./test --history                # per-drive FLAKE% / REGRESSION% over time
+python run_fleet.py --list      # show the discovered drives and exit
 ```
 
-- **The trailing stop runs FIRST** in every check, and live price is the
-  truth: the ticker seeds the in-progress candle (real-time, not the last
-  closed bar).
-- **THESIS DEAD**: a buy thesis stays alive only while the read is buy (or
-  an ambiguous hold below the confidence bar); a sell read or a confident
-  hold kills it.
-- **The goal clock is contest-only**: no GOAL REACHED / WINDOW EXPIRED exits
-  on the bot — it rides winners to its own exits. Popups stay contest-only;
-  the exit write never notifies.
+### The commit gate
 
-### The trail's shape (the part that ratchets)
+`githooks/pre-commit` runs the entire fleet before every commit lands
+(`git config core.hooksPath githooks` — set per clone, done
+automatically by `python setup_dev.py`).
 
-`background_scanner.py` (constants around line 894, `_ratchet_trail_pct`):
+- **REGRESSION blocks the commit.** A failure that reproduces on the
+  rerun is real; fix the drive, or bypass once with
+  `git commit --no-verify`.
+- **FLAKE does not block.** A failure that passes on the rerun is
+  triaged as a flake and listed loudly — instability is a warning, not
+  a wall.
+- **`FLEET_ARGS` subsetting:** `FLEET_ARGS="--only push prefs" git commit …`
+  runs a subset at the gate (for iterating on an unrelated one-liner).
+- A gate run costs ~2 minutes; give your terminal a generous timeout.
 
-- `CONTEST_TRAIL_PCT = 3.0` — base width, percent off the running peak.
-- **Ratchet**: 2.0% once the peak reaches +1% of entry, 1.5% at +2% — the
-  Sep-21 re-base from tier-blind +$100/+$200 thresholds that engaged ZERO
-  times in the then-48-trade ledger (percent terms engage on any real run
-  at every tier). Original sin on record: TAO ran nine twenties and gave
-  back $150 before a flat 3% trail called the exit.
-- `GOAL_TRAIL_ARM_FRAC = 0.5` — the half-goal arm (user rule, Sep 22): the
-  goal-armed trail LATCHES at half the goal instead of waiting for the goal,
-  and the armed width caps tighter as the run grows (floor 1.0%).
-- ATR-multiple variants live in `discipline.py`
-  (`TRAIL_SIM_ABLE = (1.0, 1.5, 2.0, 3.0)` — widths the study sims) and the
-  ladder's knife/exhaustion legs in `strategy.py` / `background_scanner.py`.
+### Skip semantics (and the triage vocabulary)
 
-### The pairing rationale (guard × trail)
+A drive may skip **itself** — honestly, on purpose. The live-server
+drive (`test_prefs_live_server.py`) probes `:3094` first and answers
+`SKIP: …` + `RESULT: 0 passed, 0 failed` (exit 0) when the pool server
+is down, so the fleet stays green on boxes without the tunnel. The
+runner gives a skipped drive one cooldown retry (65s — the stats rate
+limiter's window) before accepting the skip, because a fleet run can
+trip a limiter it caused itself.
 
-The profit guard (`TP +10%`, `profit_guard.py`) fixes the bank; the trail
-protects the run. Neither alone is sufficient:
+The runner classifies every drive into exactly one of:
 
-- Guard alone caps winners whose run outruns the target and does nothing
-  for losers that never reach it.
-- Trail alone is a giveback machine on trades that were going to bank:
-  it exits on the first retrace instead of letting the goal fill.
-- Together, tier-scaled, they are the incumbent: the guard banks the goal,
-  the ratcheting trail tightens protection as the run earns it, and the
-  momentum-rider leg is the sanctioned "let it run" override.
+| Status | Meaning |
+|---|---|
+| `PASS` | green on the first run |
+| `SCENARIO` | exit 0, no RESULT line (prose-style drive) |
+| `SKIP` | the drive skipped itself (twice, after the cooldown retry) |
+| `FLAKE` | failed the first run, passed the rerun — a warning, listed |
+| `REGRESSION` | failed both runs — blocks the commit |
 
-## PRESET MAPPING (the operator's pairing vocabulary)
+A SKIP is **never** a FAIL and **never** silently green: it is a named
+row in the ledger with a reason. The same honesty rules apply in
+reverse — a drive that answered green with zero checks when it meant to
+verify something is a bug (the live-contract wrapper in the Scout repo
+exists precisely because of that class).
 
-The conservative / balanced / aggressive pairing presets map onto the
-ladder like this:
+History: every classified run appends one JSON line to
+`fleet_history.jsonl` (gitignored — it churns per run, including inside
+commit gates). `./test --history` turns it into per-drive flake rates,
+so "this drive flakes every third run" is a number, not folklore.
 
-| preset | textbook shape | what the ladder already does |
+## How run_battery.py differs (the Scout repo)
+
+The sibling `kraken_scout` checkout has its own one-command sweep,
+`run_battery.py`, and it is **not** the same tool as `run_fleet.py`:
+
+| | `run_fleet.py` (this repo) | `run_battery.py` (kraken_scout) |
 |---|---|---|
-| conservative | tight guard + 5–8% trail | the half-goal arm + post-+1%/+2% ratchet (2.0%/1.5%) converge here as the run grows |
-| balanced | +12–20% guard, 6–12% trail | the incumbent default: SL −5% / TP +10% + 3%→1.5% ratchet |
-| aggressive | no guard, 12–20% trail | the momentum-rider leg: overrides the TP to keep riding strong trends |
+| **Role** | the commit gate — every commit survives the drives | the scheduled whole-verification sweep (~20 min, 100+ entries) |
+| **Entries** | `test_*.py` drives, auto-discovered | `test_*.py` suites **plus** `diag_*` worlds (`DIAG_RUN` names the runnable ones; the rest are listed as SKIP so nothing silently disappears) |
+| **Runtime control** | per-drive timeout + rerun triage | lanes by measured time: `--fast` (terminal-safe by construction, budget-bounded), `--slow` (the long tail), plus auto-chunking and resume (`battery_resume.json`) so a window death costs one entry |
+| **History** | `fleet_history.jsonl` + `--history` rates | `battery_history/` JSON records + week-over-week delta printed after each run |
 
-**Scale warning (Sep 27, measured, not vibes):** the scout is a scalper at
-the current tier — `TAKE_IT_USD = 20`, `SCALP_TARGET_PCT = 0.4%`. Swing-scale
-preset percentages (+15% guard, +12% trail) never intersect this book inside
-the study horizon; applying them literally is a no-op, and applying the
-conservative preset literally (+6% guard) actively CAPS trades whose goal was
-higher (see the backtest below). Dials must be tier-scaled before they mean
-anything.
+The two touch exactly once, deliberately: the battery's
+**live-contract entry** (`test_pool_prefs_live`) executes this repo's
+live prefs drive through **this repo's venv** (it needs the pool's
+fastapi/starlette; the Scout venv does not carry them). That entry never
+runs in the battery's `--fast` lane — fast is hermetic by construction
+and a live surface has no place in it — and when the pool server is
+down, its honest self-skip surfaces as a SKIP row in the battery's
+ledger ("pool server down"), the same skip semantics both repos share.
 
-## THE STUDIES (evidence, rerunnable)
+## Runtime operations
 
-Root-level `_` studies, read-only, built on `_verdict_study.py`'s graded
-ledger (86 trades, Sep 3 → Sep 27, fees via `net()`). All study numbers
-below are snapshots frozen at Sep 27 — the live ledger grows daily, so
-the truth lives in the studies (rerunnable) and the drives; re-run them
-for today's numbers. Control accounting is the corrected form: every
-simulated exit (banks included) counts, the bar is a relative bar
-against the incumbent ratchet's own control cost (baseline -95.96 on
-the frozen cohort), not a naive zero.
+**HOW xmrjackpot.com IS SERVED (read before assuming a deploy).
+The public site is THIS repo, running LIVE on this machine — there is
+NO hosting provider, NO deploy target, nothing to push to.** The
+FastAPI server (`pool/server.py`) listens on localhost :3094 and a
+Cloudflare Tunnel fronts it as https://xmrjackpot.com; miners reach
+`mine.xmrjackpot.com:3333`, a DNS A record straight to this PC with
+the port forwarded. Consequences any reader (human or agent) must
+apply: editing `pool/` sources and restarting the :3094 server IS the
+deployment; `dist_site_review/` (briefly mis-named `dist_hostinger/`
+after the Sep 25 review round) is a reviewers-only artifact —
+regenerated by `make_bundle.py`, verified by `test_bundle_parity.py`,
+never shipped anywhere; `run_fleet.py`'s gate is the release check.
+Verified live on Oct 10-11: the tunnel serves the committed build, and
+both the user and the agent have misread the old dir name as a deploy
+target, so this note stays pinned.
 
-`_trail_k_sweep.py` — fixed armed-trail widths 1.0/1.5/2.0/3.0 vs actual:
-every width BROKE the took-the-goal control (−43.53 / −86.89 / −131.28 /
-−145.54 $) even where `stayed too long` and `exited too soon` classes gained.
-The guard discipline (`trail_proposal` in `discipline.py`: a good dial must
-not break the control) therefore keeps the incumbent. A fixed-width trail
-cannot see the goal; the ladder can.
+**The pool server on :3094.** Restart it (bash on Windows — the PID
+comes from the listener, the server runs hidden and logs to a file):
 
-`_hybrid_trail_sweep.py` — THE FAIR VERDICT (Sep 27): the same widths
-re-simmed as a TP-preserving hybrid — the goal bank stays LIVE inside the
-sim (guard-first bar ordering), so the control becomes structurally
-satisfiable, and only the post-goal RIDE leg is replaced. The cohort that
-rules is the armed near-miss rides (trails legitimately have a say only
-there). CORRECTED CONTROL ACCOUNTING (CodeRabbit major, Sep 27): every
-simulated exit — banks included — counts toward the control, because the
-ladder rides past goal on many took-the-goal books and banking them at
-goal is a real loss; the goal-fill counterfactual alone is −54.24 and the
-incumbent ratchet's own control cost is −95.96. The bar is therefore
-RELATIVE: a candidate's control cost must not exceed the incumbent's own
-under the identical walk. Under that bar the tight widths are excluded
-(−102.57 / −99.84) and the incumbent stands — verdict unchanged, now on
-defensible arithmetic. Methodology note: a ruling cohort must be FROZEN —
-the live ledger flipped a mutant run 18/1 → 19/0 within minutes before
-the freeze rule existed (now pinned in `test_trailk_sweep.py` 3.3).
+ONE-COMMAND PATH (Oct 12): `./roll_3094.sh` does the whole recipe below
+AND verifies the surface (page CTA tags + the counter gate triangle,
+valid/bot/bad-slot). `./roll_3094.sh --tunnel` also re-checks
+https://xmrjackpot.com so the public site is proven to serve the new
+build. Manual recipe, when you want each step by hand:
 
-`_preset_tierscaled.py` — the presets re-mapped to the scout's real scale:
-guard AT the trade's own goal (the fixed-guard poison gone by
-construction), trails 1.5/2.0/3.0 running FROM ENTRY (preset semantics
-kept — no arm bar). At the scout's own 4h horizon, from-entry presets are
-catastrophic (−219 to −297 vs actual): the ladder's synthesis is worth
-that spread. At 24h the aggressive variant beat the ladder's TOTAL
-(+20.14) riding entirely on `bought the top` — and was DISQUALIFIED by
-the control (−142.68, corrected accounting). Five studies, five defense
-wins, the same guard each time.
+```bash
+taskkill //F //PID $(netstat -ano | grep ":3094" | grep LISTEN | awk '{print $5}' | head -1)
+powershell -NoProfile -Command "Start-Process cmd -ArgumentList '/c set APP_PORT=3094&& .venv\\Scripts\\python.exe pool\\server.py > logs_server_restart.txt 2>&1' -WorkingDirectory 'C:\\Users\\birds\\Workspace\\monero_project' -WindowStyle Hidden"
+sleep 9 && curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:3094/api/stats
+```
 
-`_guardfree_trail.py` — decomposed the conservative preset's "medicine":
-with the guard gone and the full-goal bank live, `stayed too long` keeps
-only +0.60 of its claimed +114.16 — the savings WERE the poison operating
-on another cohort. The flat 1.0% trail's real gain (+38.16 on
-`exited too soon`) costs −102.57 of control (worse than the incumbent's
-−95.96): disqualified under the relative bar.
+The `curl` health check is the confirmation step — 200 means the fleet
+gate's live drive will run, 000 means it will self-skip (honestly).
 
-`_preset_backtest.py` — the three presets as complete exit policies
-(guard limit + trailing stop) over the same ledger, actual ladder as
-baseline (+81.54 $ realized), now at THREE horizons (Sep 27: 4h/24h/48h,
-with per-horizon CENSORSHIP counts — a trade whose window runs past
-data end keeps its actual exit and its untriggered status is NOT proof
-of no-fill; fills beyond the data window stay unknown):
-conservative −73.79 at 4h, −53.17 at 24h, and +7.65 at 48h — but that
-48h "win" fails the control (−14.72) and rides on 13 censored books;
-balanced's 4h innocence was horizon illusion (−458.51 at 24h: its 8%
-trail whipsaws `scratch` and `took the goal` once the window gives it
-room); aggressive, the no-op the extension existed to test, is CONDEMNED
-at every horizon (−192.45 at 24h, −386.95 at 48h, control broken in
-both — the wide trail cuts winners' tails, `exited too soon` −107.74).
-Verdict: the ladder beats every preset at every horizon under the house
-rules; the medicine is the tight trail on held-too-long, the poison is a
-fixed guard below the goal, and a trail wide enough to survive chop is
-wide enough to give back the run.
+**Stop without restart (Oct 29).** `tools/stop_pool_server.sh` is the
+dedicated STOP toggle — `roll_3094.sh` has no stop-only mode, and
+locking/deleting an old bundle version is exactly when you want the
+server gone, not restarted. The lock it fixes: `/downloads/
+KrakenScoutBundle.zip` streams through `FileResponse`, so Windows holds
+the zip open for the life of a download and Explorer answers deletion
+with "You require permission from \<machine\>\<user>" (that name is the
+file's owner, not a grant to find elsewhere). Stop, and every handle
+releases: old artifact files become deletable. Safety lash: the PID
+comes from `Get-NetTCPConnection` (never a name sweep) and is killed
+only after its command line matches the pool server's entry point
+(`pool/server.py`) — anything else is printed and refused; `--dry-run`
+previews without killing, `--all` additionally clears wedged duplicate
+`pool/server.py` processes that hold no listener (each still
+gate-checked), and after killing it polls until the port is actually
+free (exit 3 if a PID survives past 10 s). Restart with the usual
+recipe above or `roll_3094.sh`; if what you deleted is `dist/
+KrakenScoutBundle.zip` — the served artifact — leave the server
+stopped until it is rebuilt with `make_bundle.py`, or download
+requests get a 404.
 
-Same-bar ambiguity note: on 1h candles a bar can touch both guard and
-trail; the studies assume guard-first (conservative ordering).
+**Languages and region (Oct 24).** `/download` and `/status` exist in
+English, Spanish, Portuguese, Russian, German and French. The copy is
+data, not markup: `pool/templates/i18n/<lang>.json`, rendered by
+`pool/i18n_pages.py`. Add or change a sentence there, never in the
+page builders, and run `test_i18n_region.py` — it fails if a language
+is missing a key or drops a `{placeholder}`, because the silent
+fallback would otherwise ship an English sentence inside a Spanish
+page.
 
-`_livearm_shape.py` — the EXACT live half-goal arm simulated on 1h bars
-(latch at GOAL_TRAIL_ARM_FRAC × goal, armed cap max(goal/2, 1.0), price
-floor at entry + 2×RT): the result (banks collapsing 34 → 11, rides 68,
-net −212.39 vs hybrid +42.38) was DECLINED as a verdict — both fidelity
-gaps (intrabar ordering, the omitted guard-factor widening) bias the
-1h walk against the live machinery, and a bar-level number would have
-condemned the dial on an artifact. The study's contribution is the
-refusal, stated in the artifact itself.
+English owns the unprefixed URL; every other language lives under its
+code (`/es/download`, `/de/status`), `/en/...` 301s to the unprefixed
+page, and every page lists all six plus `x-default` as `hreflang`
+alternates. A browser asking for Spanish is redirected once; the
+selector at the top of each page sets `xmrj_lang`, and that choice
+beats the header from then on. `/winners` and `/how-to-play` are
+English-only on purpose — the download page says so in each language
+instead of pretending otherwise, and only pages that really exist in a
+language are listed in the sitemap or advertised as translations.
 
-`_livearm_referee.py` — THE TICK-LEVEL REFEREE (Sep 27, commit 459c02b):
-the half-goal arm question is CLOSED on the record at the resolution the
-machinery actually runs at. Data: the deep 5m store (108 pair feathers,
-Aug 9 → today) — 12× the 1h studies' resolution; guard factor: the LIVE
-value from `profit_guard_state.json` (2.0), folded into the trail width
-and the armed cap exactly as `background_scanner` does — both 1h fidelity
-gaps closed with real assets, and the intrabar-ambiguity question is
-MEASURED away (zero same-bar goal+stop conflicts on the whole book, not
-assumed). Fresh reruns on the grown 87-trade ledger reproduce every
-number to the cent. The verdict: LIVE +39.50 (ctrl −126.67, floor ×62) |
-HYBRID +138.96 (ctrl −68.59) | ladder +80.69 — the hybrid idealization
-beats the ladder's total but the REAL live shape does not, and under the
-relative control bar the ladder is the only policy that pairs its total
-with its control discipline. The referee's finding is structural: the
-live cap is GF-scaled, so the same guard factor that loosens the trail
-also loosens the cap and strangles rides (40 rides at −15.41 total).
+**Two products on /download (Oct 24).** The page offers the free miner bot
+(`/api/miner-download`, a .bat that pins xmrig 6.26.0 by SHA256) and
+Kraken Scout (`/downloads/KrakenScoutBundle.zip`). Scout is the paid
+product: the download is free, activation is Scout Pro — the price and
+duration come from the same settings the checkout reads
+(`scout_pro_price_xmr`, `scout_pro_days`; 0.01 XMR / 30 days by
+default) — and unlocking happens in the dashboard, not on the download
+page. The checkout is Monero-only: it opens a fresh subaddress for the
+order, matches the transfer, grants the entitlement, and credits the
+donation to the pot once per order. There is no XMRJ unlock; the
+`xmrj_*` Solana programs exist but are undeployed and uncalled (see
+reports/MEMO_COMPLIANCE_AUDIT.md B28). Two honesty rules ride with this: the
+miner .bat writes a placeholder wallet, so the page says outright that those
+shares are not credited and points at the dashboard installer instead;
+and the xmrig pin is the release **zip's** SHA256, not the exe's
+(Oct 24: the fallback named `xmrig-6.26.0-msvc-win64.zip`, which GitHub
+404s, and its pin was the hash of the exe *inside* the archive — no zip
+could ever match it, so every fallback install aborted as if the
+download had been tampered with). Both installer copies in the bundle
+carry the same pin: `build_bundle.ps1` now syncs
+`payload/monero_project/installer/install.ps1` from the working-tree
+installer, because the payload is `git archive HEAD` and can lag it.
 
-`_gf_sensitivity.py` — THE BRACKET (commit b57aed4): is the referee's
-verdict robust to the hidden historical guard-factor time series? The
-state file recomputes self-consistent from its own parts (twice-verified
-across drift: raw composites 15.86 and 8.97 both clamp to 2.000 — the
-0.5–2.0 clamp absorbs even a near-halving of the raw factor), and the
-GF 0.7/1.0/1.5/2.0 sensitivity matrix keeps the ordering at every rung:
-the hybrid beats the ladder's total at every GF, the live shape never
-does, and the relative bar disqualifies the hybrid at every GF. The
-verdict rests on a bracket, not a point estimate. GOING FORWARD the
-series is no longer hidden: `profit_guard.self_adjust` preserves every
-day's adjusted factor + parts in the state file's `history` array
-(`factor_history()` is the studies' seam; `test_profitguard.py` 9b.1–9b.8
-pin the append/dedupe/prune/degrade semantics; the live file was seeded
-with Sep 27's row so the series starts now) — future studies map each
-trade to its actual day's GF and the bracket becomes a robustness bonus,
-not a necessity.
+Region needs no GeoIP service: Cloudflare already attaches
+`CF-IPCountry` and the edge colo in `CF-Ray`, so `pool/i18n.py` maps
+the country to a continent and the download page says whether the
+visitor is in the relay's region or far from it. Two limits are
+deliberate. There is no per-visitor latency probe — the browser cannot
+open a TCP connection to `3333`, and timing the web endpoint would
+measure the tunnel, not the relay — so the page gives qualitative
+latency advice and no invented milliseconds. And no language claims
+mining is blocked or illegal somewhere: no jurisdiction bans Monero
+mining and no source lists "XMR-blocked countries", so the page
+advises on distance only (a test asserts no catalog contains such a
+claim).
 
-`_floored_90arm.py` — THE REFEREE'S CANDIDATE, ANSWERED (Sep 27, revised
-same day: the CodeRabbit review caught the candidate's arm latch as
-symbolic — armed never flipped, so the first draft's +47.43 row and its
-"cap IS the floor, floor ×0" story were a dead-code artifact; the latch
-is real now and the parity rows are untouched): the one variant the
-referee made askable — the hybrid's 90%-arm fused with the live
-machinery's price floor and GF scaling, on the referee's exact walk
-(live and hybrid rows reproduce the committed numbers exactly).
-Result: +69.73 total (46 banks +162.59, 15 rides −92.86, ctrl −81.51,
-floor ×18 — at GF=2 the lock_w width overshoots below the floor and the
-clamp fires for real). GATE: FAIL — control-safe (−81.51 vs the
-ladder's own −126.67) but still short of the ladder's +80.69: the
-protected 90%-arm keeps most of the hybrid's banks (46 of 49) at less
-protection cost than the live shape (−81.51 vs −126.67), yet the
-cap+floor break the hybrid's 2 big late rides into 15 earlier, smaller
-ride exits (−92.86) and the fusion never catches the ladder. The
-structural conclusion stands: the hybrid's edge is inseparable from
-running UNPROTECTED — the referee's question is closed, no 90%-arm
-variant with the machinery's protection beats the ladder at 5m. The
-candidate stack on record: live +39.50, candidate +69.73, ladder
-+80.69, hybrid +138.96 (disqualified).
+**Cache purge (Oct 24).** Cloudflare serves the bundle zip with
+`max-age=14400`, so a rebuild can be live at the origin and still be a
+four-hour-old object at the edge. `python cdn_purge.py` is the step
+that closes that window: it purges the bundle zip, its `.sha256`,
+`/api/downloads/bundle-info`, `/download` in all six languages,
+`/status`, `/api/version`, `/` and `/api/miner-download` in one API
+call. Run it after **every** bundle rebuild and **every** localized-page
+change; `/` additionally matters when the navbar, footer or global JS
+moved, and `/api/miner-download` when the miner .bat changed. It purges
+the whole list regardless, because a single call costs the same and
+forgetting a conditional entry is the failure the file exists to
+prevent. Two URLs that look like they belong are deliberately absent,
+because neither is routed and purging them purged a 404 —
+`/downloads/KrakenScoutBundle.zip.json` (the manifest is a file behind
+`/api/downloads/bundle-info`) and `/index` (the front page is `/`);
+`cdn_purge.py` carries the note. The token comes from
+`CLOUDFLARE_API_TOKEN` / `CF_API_TOKEN` or a file path — `--dry-run`
+prints the URLs without calling the API.
 
-`_protected_extension_gate.py` — THE EXTENSION'S ACCEPTANCE GATE (Sep 27,
-revised same day: the CodeRabbit review caught the walk fabricating a
-last-close horizon exit for books whose pair's feather ends inside the
-24h window — censorship is pair-local now, touches/trails observed
-before the data end still count, the verdicts are unchanged and the
-measured nets move). With `test_protected_extension_gate.py` red-first,
-15 checks: the protected 24h extension (below) shipped on parity
-constraints alone; this study supplies the measured gate — the
-CORRECTED CONTROL BAR as a mechanical PASS/FAIL on the real ledger (one
-87-trade cohort, the referee's 5m walk, journal-keyed cut classes). The
-raw dial FAILED its own gate honestly: a cut whose TP fill sat a hair
-below the goal level gets re-held, the goal never re-touches, and the
-GF-loosened trail bleeds it out (control −15.08, not the required 0.00
-— arming a PAID book is a leak, the bar caught it). Above-goal
-blow-throughs (4 books, −136.75 phantom rebank delta) are counted
-separately, never gated — closed rows the dial never touches. THE
-PRECONDITIONED FORM (arm only when the cut fill sits below 98% of the
-goal level) PASSES at exactly +0.00 control over the cut+banked cohort,
-with the best measured net of any extension variant (+144.44 on 16 of
-40 cuts; recoveries +216.37, leaks −71.93; 3 of 40 protected cuts
-censor as unknown). The precondition is IN the shipped machinery (Sep
-28: the arm path refuses any fill at/above 98% of the goal level — the
-gate's passing form made mechanical; see the extension section below).
+**Miner ingest key (Sep 27).** `/api/miner/shares` is an economy
+writer — its share deltas backfill free jackpot tickets (100 shares
+= 1 ticket) — so it is gated: a valid HMAC-SHA256 over
+`"{ts}.{wallet}.{shares_valid}.{shares_invalid}"` (header
+`x-miner-sig`, with `x-miner-ts` within ±300 s, signed with the
+`miner_ingest_key` setting) is accepted from any source, and a
+loopback caller is accepted ONLY while no key is provisioned
+(pre-provisioning ops mode — the gate is fail-closed once the key
+exists). Per-call deltas are capped at 500,000 shares, calls are
+rate-limited per source IP, and the wallet shape rule is enforced.
+Provision a key (the gate reads the setting per call — no restart
+needed):
 
-`_referee_gfdelta.py` — THE REFEREE, RE-RUN AT PER-DAY GF (Sep 28,
-armed for the accrual): the half-goal-arm thread's one deferred
-refinement now has its instrument. Every referee-arc study priced its
-simulated widths at ONE frozen factor — the state file's current
-value — while the machinery actually runs each day at that day's
-factor; the bracket (b57aed4) bounded that error, this study measures
-it once the series is long enough to matter. The walk is the referee's
-exact branch structure with every GF site inside the bar loop (ratchet
-width, armed cap, lock_w) reading the factor live on THAT bar's MST
-day from `factor_history()` — bar-level, because a ride feels whatever
-factor stands while it rides (chain-back: pre-series bars carry the
-newest known factor; the 1.0 floor only when no series exists at all).
-Two gates: the frozen rows must reproduce the committed referee
-exactly (drift aborts exit 3 — a drift indicts the copy, not the
-refinement, the `_floored_90arm.py` lesson) and the series must span
-≥ 14 distinct days (~2 weeks, the operator's accrual ask) before the
-delta prints; before that the study reports NOT YET with the current
-span and exits 0. Today: parity OK, span 1 day, the per-day rows are
-the chain-back preview (308 of 6,911 bars on the series day).
-`test_referee_gfdelta.py` (19 checks) pins the chain-back rule, the
-MST day key (the writer's calendar — 02:00 UTC is the previous MST
-day), both gates hermetically, the real tree's parity, and the shared
-seam itself. THE SWEEP (Sep 28, same session): the mapping left the
-study and became `_gf_series.py` — `GFSeries`, the arc's single source
-for the day→factor contract (chain-back, dedupe, MST bar key, span
-gate, NOT-YET text) — and the rest of the referee arc now accepts the
-same refinement behind the same gate: `_floored_90arm.py`'s walk takes
-`gf_fn` (frozen rows + parity untouched, a span-gated per-day section
-appended after the parity check) and `_protected_extension_gate.py`'s
-walk does too (frozen-factor rows remain the committed gate; the
-preconditioned variant re-derives at per-day GF only once the series
-is ready — the precondition is the shipped machinery's form either
-way). `_goalreach_24h.py` has no GF site — it never widens a stop — so
-there is nothing to refine there. Frozen-factor outputs are
-byte-identical to the committed rows everywhere; the per-day sections
-wake up automatically when the history clears 14 days.
+```bash
+python -c "import secrets, sys; sys.path.insert(0, 'pool'); import database as db; db.set_setting('miner_ingest_key', secrets.token_hex(32))"
+```
 
-Half-goal-arm thread, closed end to end: the 1h study declined to
-adjudicate, the referee adjudicated at 5m (the incumbent stands, the
-unprotected hybrid is disqualified by the bar), the bracket made the
-verdict GF-robust, the floored candidate closed the referee's one open
-question negatively, and the extension gate turned the same corrected
-bar into a shipped-mechanism acceptance test. Every claim above is
-re-runnable; every verdict was derived from the artifacts' own printed
-numbers and pinned by a drive where it mattered — and the CodeRabbit
-advisory pass earned its keep the same day, catching the candidate's
-symbolic arm latch and the gate's fabricated horizon exits before the
-numbers were relied on. The one refinement the thread deferred — the
-per-day real GF re-run — is armed behind its own parity + span gates
-and prints the measured delta the moment the history clears two weeks.
+**Provisioned on this box (Sep 27):** the key exists, so the
+no-key loopback ops mode is GONE — every unsigned or wrong-key
+call is refused 403 from every source (verified live: loopback,
+LAN, and wrong-key probes all refused with zero rows written;
+receipt in the audit log as `ops.miner_ingest_key_provisioned`).
+The proxy poller is unaffected by design (direct DB writes — it
+has never used this route). The key is stored plaintext in the
+`settings` table on purpose: the poller signing path needs it
+readable by any process that writes the DB, and the settings
+table itself is the trust boundary. The backup taken before the
+change (`pool/jackpot.db.pre-ingestkey-*.bak`) also predates the
+key — restoring it would silently re-open ops mode, so delete
+those pre-ingestkey backups once the post-provisioning backups
+are trusted. To rotate, re-run the one-liner (the new value
+replaces the old; loopback closes again on the next call).
 
-## THE PROTECTED 24H EXTENSION (Sep 27, dial-gated, default OFF)
+**Security headers + CSP (Sep 27).** Every response - pages, API,
+static files, and error responses - carries the pinned set from
+`SecurityHeadersMiddleware` (pool/server.py): CSP
+(`default-src 'self'`, `script-src 'self'`, `style-src 'self'
+'unsafe-inline'` - the templates style through style attributes -
+`frame-ancestors 'none'`, `upgrade-insecure-requests`),
+`X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`,
+`X-Frame-Options: DENY`, `Permissions-Policy`, and COOP. Inline
+event handlers are forbidden by the CSP: app.js injects
+`data-action` attributes resolved by one delegated listener.
+Pinned by test_security.py section E; when editing app.js, keep it
+that way.
 
-The goal-reach study (`_goalreach_24h.py`, commit 2a100c6) found the one
-result in this stack pointing TOWARD a change: a uniform goal-or-24h hold
-on CUT books nets +140.16 $ (cut cohort +173.09 $) — but the NAKED hold
-it simulated has a fat tail (worst book −14.25 % below the cut price), so
-the study's own verdict was "extend, but only under protection". The
-implementable form is now in the tree as `exit_extension.py`, wired into
-`contest_light`'s exit branch through a seam the machinery ALWAYS asks:
+**The TLS flip (when the Hostinger front terminates HTTPS).** Two
+things are deployment-gated and must move together: the session
+cookie's `Secure` flag (pool/server.py sets `secure=is_https`, so
+it happens automatically once requests arrive as HTTPS or with
+`X-Forwarded-Proto: https`) and HSTS, which the front must add
+(`Strict-Transport-Security: max-age=31536000; includeSubDomains`).
+test_security.py B1.2 pins the LOCAL absence of `Secure` - flip
+that pin only when the flip happens.
 
-- The gate: only CUT-class exits (profit guard, hard stop, trend bar,
-  climax) may arm the extension. THESIS DEAD is never a cut — a
-  deliberate no-reentry signal stays final. A naked hold is impossible by
-  construction: an extended book keeps riding under the INCUMBENT trail
-  (the same ratchet, the same half-goal armed cap, the same price floor
-  — parity pinned by the drive's mutant check 7.x).
-- The dials (SCHEDULER-style, the pool's pattern): read LIVE on every
-  verdict — no restart, no import-time freeze. Precedence: env var
-  (tests/sandbox) > `exit_extension.dial.json` beside the state file
-  (the operator: `{"EXIT_EXTENSION_ENABLED": "1"}` flips it on; delete
-  or "0" flips it off) > defaults (OFF). `EXIT_EXTENSION_HOURS` clamps
-  to 1–72 (default 24), `EXIT_EXTENSION_MAX_PER_DAY` caps the arms per
-  day (default 3), `EXIT_EXTENSION_MIN_AGE_MIN` refuses to extend a book
-  cut minutes after add (default 30). The master is fail-safe: anything
-  but exactly "1" means every verdict exits and the dial-off sweep drops
-  every stamp on the next scanner cycle — revert is mechanical.
-- The receipts: an armed cycle logs `EXIT EXTENSION: <pair> — armed ...
-  until <stamp>` and persists the stamp ON the watch row; when the
-  window lapses, the stamp clears, the next exit verdict fires through
-  the normal machinery, and the close journal is the receipt the study's
-  counterfactual never had (the `_journaled` gate — same session —
-  guarantees no row is ever popped without its ledger row).
-- The below-goal arm precondition (Sep 28, the gate's PASSING form in
-  the shipped machinery): the seam judges every arm on the fill the
-  machinery SAW — a cut whose fill sits at/above 98% of the goal level
-  exits (arming a PAID book is the leak the gate measured: raw ctrl
-  −15.08), and an unverifiable fill or goal level also exits fail-safe.
-  A row already riding its window is NOT re-judged (it armed under this
-  gate, and a ride must be allowed to approach its goal). The 0.98
-  slack is HARDCODED — a safety gate like THESIS DEAD, deliberately not
-  a dial; no operator knob can relax it. Numeric edge kept honestly:
-  for goals under ~2.04% the 98% line sits below entry itself, so a
-  fill at entry fails (less room than the slack band).
-- The drive: `test_exit_extension.py` (44 checks) ran RED-FIRST — the
-  seam-existence, wiring-order, and revert-sweep pins failed against the
-  unwired tree before the splice, then went green with it; the Sep 28
-  batch (4.4 + 11.1–11.6) failed red-first against the pre-gate seam —
-  unpaid cuts arm, paid-at-goal cuts exit at the strict boundary, and
-  the 0.98 constant is pinned in source. It also pins the cap/age
-  brakes, the env-beats-file precedence, and the sandbox convention
-  (state resolved LIVE from `EXIT_EXTENSION_STATE_FILE`, never at
-  import — the `1f4bc7c`/ledger-leak lesson applied).
+**Logs.** `logs/` carries `pool_stdout.log`, `pool_stderr.log`,
+`server_restart.log`, and `xmrig.log`; the restart command above
+tee's its own run to `logs_server_restart.txt` in the repo root. Log
+files are runtime state — gitignored, safe to delete while the server
+is stopped.
 
-The operator's runbook: to ARM, write `{"EXIT_EXTENSION_ENABLED": "1"}`
-into `exit_extension.dial.json` — the next scanner tick starts asking
-the seam; to REVERT, delete the file (or set "0") — the next tick sweeps
-every stamp and the incumbent ladder stands alone again. The ladder is
-unchanged while the dial is OFF; this is the first exit-side change the
-studies ever voted FOR, shipped behind a gate the operator owns.
+**Shipping a frontend change.** Static files and templates are
+cache-busted by version query strings, so the workflow is:
 
-## DRIVES
+1. edit `pool/static/*` and/or `pool/templates/index.html`;
+2. bump the touched script's `?v=` in `pool/templates/index.html`
+   (the served HTML must reference a version the browser has not
+   seen — parity checks in the fleet are version-agnostic on
+   purpose);
+3. `python make_bundle.py` — regenerates the Hostinger bundle from
+   the new files and runs the parity gate itself;
+4. commit — the fleet gate re-proves bundle parity and the text/
+   contract drives.
 
-`test_trailk_sweep.py` (20 checks — THE WIDTH CONTRACT: the sweep set
-`TRAIL_SIM_ABLE`, the 90% arm, fees-via-net(), the guard semantics in
-`trail_proposal`, and the INCUMBENT DECISION RULE executed on a cohort
-frozen at load — cutoff = newest exit + 1 ms, because the live ledger
-flipped a mutant run 18/1 → 19/0 within minutes before the freeze. 3.3
-is a tripwire: it turns red the day a width clears positive-edge +
-clean control through the fair hybrid walk, demanding a human re-
-examine the dial), `test_trailstop.py` (27 checks),
-`test_exitsynthesis.py` (ladder order + bot-only rules), `test_profitguard.py` (67 checks — hermetic in BOTH
-venvs since Sep 27: its sections 3–8 pin meta_layers'
-`discipline_penalty_extra` to zero and restore it before the LIVE
-probes; 3.6 proves the RCL/SAL dock composes — the live stamp had
-been leaking into the pure-math pins, the metalayers latent-bomb
-class, sibling of 1f4bc7c's STATE_FILE fix). The
-pool's docs-rot contract (`test_pool_docsrot_live.py`) carries the pool
-README's file-honesty check inside this battery without importing across
-repos — this README follows the same honesty convention voluntarily.
+**Registering a live drive in the Scout battery.** When a pool drive
+becomes a battery live-contract entry, copy the fill-in template
+beside the Scout battery (`kraken_scout/LIVE_CONTRACT_TEMPLATE.py`) —
+it encodes the whole convention: execute through the pool venv,
+stream output verbatim, map the drive's honest self-skip signature
+(RESULT 0/0 **plus** a `SKIP:` line) to the battery's SKIP vocabulary,
+and add the wrapper to `LIVE_ENTRIES` so `--fast` stays hermetic.
+
+## The payout contract (operator-facing, Oct 28)
+
+**Read this before touching a payout, a claim, or a rate.** One
+winner's prize moving out of the treasury has three rules attached;
+they are enforced in code, pinned by drives, and described here as
+the contract the operator operates against.
+
+**Rule 1 — the winner's coin decides (same-coin payout).** A miner who
+talked to the pool through the Verus relay is paid in VRSC from the
+treasury; every other winner is paid XMR through the wallet RPC or
+the standing manual leg. The pool's BOOKS stay in XMR-equivalent
+units no matter what moved: `payouts.amount_xmr` keeps the XMR
+number every old reader expects and `payouts.amount_coin` carries
+the VRSC quantity the winner is owed. Without a Verus wallet RPC,
+the VRSC leg is manual — the row waits in `pending` with
+`tx_hash = pending_manual_treasury` until the treasury officer's
+send flips it (the same admin tool that flips the XMR-from-Kraken
+leg). The winners page and the 💸 admin card both show the coin and
+the pending-treasury state, not just the equivalent. Pinned by
+`test_vrsc_miner.py`, `test_vrsc_coin_surface.py`.
+
+**Rule 2 — no payout at a stale rate (the stale-rate guard).** The
+claim is the one place an old rate silently misprices real money
+(bold labels on pages are merely old; a VRSC quantity SETS A
+PAYOUT). Before any same-coin conversion, both legs are age-checked
+— the VRSC/USD snapshot and the XMR/USD snapshot — in
+`jackpot_funding.vrsc_conversion_guard()`:
+
+- **fresh** (≤ `VRSC_RATE_STALE_S`, db setting, default **900 s**):
+  pay silently.
+- **warn** (> 900 s, < warn × 3): pay LOUDLY — audit row
+  `vrsc_rate_stale_warned` carries both legs' ages, and the claim
+  response payload carries the same sentence in `rate_warning`.
+- **block** (≥ warn × 3 = 2700 s at defaults, or a leg with no
+  snapshot at all): refuse with
+  `VRSC payout blocked by the stale-rate guard: …`, audit row
+  `vrsc_rate_stale_blocked`. The refusal happens BEFORE any db
+  mutation, so the recovery is one step: refresh the rates (or pin
+  an operator override — a pin is a vouched value, not a snapshot,
+  and freshens its leg), then re-claim. Nothing is stranded; the
+  claim window is untouched.
+
+Operator knobs: `VRSC_RATE_STALE_S` moves the warn window, and the
+block always scales as warn × 3. A zero/nonsense value falls back to
+the 900 s constant. Pinned by `test_vrsc_rate_stale.py`.
+
+**Rule 3 — one drawing, one payout (the claim lease).** A double
+click, a fast retry, or two admin screens all arrive as two threads
+that BOTH read `claim_status = 'pending'`. Reading is not owning:
+the mint is gated by `db.acquire_claim_lease()` — ONE conditional
+UPDATE (`pending → 'claiming'`) whose loser matches 0 rows and is
+turned away at "another claim is in flight" before any money moves
+(audit `claim_race_lost`). Every post-lease refusal releases the
+lease, so refused claims stay re-claimable the ordinary way. A
+claimed drawing can never be leased again; a lease older than the
+**300 s steal window** means a claimant died mid-flight — the next
+acquisition steals it and the prize is never stranded. Pinned by
+`test_vrsc_concurrent_claim.py`.
+
+**The operator's quick reference:**
+
+| To check… | grep the audit log for | Act when you see it |
+| --- | --- | --- |
+| a payout waiting on the treasury leg | `vrsc_payout_pending_treasury` — or `tx_hash = pending_manual_treasury` rows in the 💸 card | send the VRSC, flip the row |
+| a stale-rate warn | `vrsc_rate_stale_warned` | rates are > 15 min old — refresh before the next same-coin claim |
+| a stale-rate block | `vrsc_rate_stale_blocked` | the claim refused; refresh/pin rates and tell the winner to re-claim (window still open) |
+| a lost claim race | `claim_race_lost` | expected under double-clicking; no action unless same drawing repeats |
+
+The claim-window facts the rules sit inside: a drawn prize is
+claimable for `claim_window_days` (db setting, default 7), the sweep
+expires it and returns the earmark to the pool, and everything above
+is retriable inside the still-open window.
+
+All three rules in one envelope: `python test_payout_contract_battery.py`
+runs the three drives together as one battery entry — each drive
+keeps its own child-`result:` echo (15 + 23 + 22 = 60 checks), and
+one entry-wide `RESULT:` sum is what the fleet's ledger parses. The
+entry joins the fleet by the same auto-discovery every `test_*.py`
+ride uses (85 drives today), so the pre-commit gate runs the whole
+envelope on every commit, not just the three drives individually —
+a system-wide regression in the contract is one red row, not three.
+
+## Related one-command tools
+
+The repo root holds the standing entry points; the one-off scripts live
+under `tools/` (below). The :3094 STOP toggle,
+`tools/stop_pool_server.sh`, is documented in Runtime operations.
+
+| Script | What it does | Gated by |
+| --- | --- | --- |
+| `python run_fleet.py` | the one-command fleet: discovers every `test_*.py` drive (the count is never stored), runs them in one pass, reruns failure triage (repeat failure = regression, failure that passes on rerun = flake), prints the coverage table | graded itself: a green fleet is evidence, not recollection |
+| `python setup_dev.py` | new-clone setup: venv from `uv.lock` (including the push delivery + encryption layers) ‡ the commit-gate hook, then verifies both; idempotent | its own end-of-run verification |
+| `python make_bundle.py` | regenerate the site-review bundle `dist_site_review/` from the live template + statics (a reviewers-only artifact; LOCAL serving model, no deploy target) | runs the parity drive as its own gate |
+| `python ops_status.py` | the one-command health receipt: bundle version, :3094 listener PID + `/api/stats` health, scheduler heartbeat age, last orphan scan (age + totals), scheduled task Last/Next Run + Last Result, dead-man marker age, and the scout sibling's guard factor (a read-only peek; absence is an honest NONE, never an alert). Strictly read-only (the DB opens `mode=ro`); exit code is the alert: 0 all-clear, 1 when any surface needs a human. `--json` for machines | `test_ops_status.py` |
+
+### One-off scripts (moved under `tools/`, the Oct 29 root organization)
+
+One-off scripts do not live in the repo root any more - the root stays
+the drives (`test_*.py`, auto-discovered) plus the standing entry
+points above. The sweep discipline that also moved in this round
+(`tools/sweep_db.py`, `tools/sweep_lib.py`, its scheduled wrappers
+`tools/run_sweep_report.cmd`, `tools/run_sweep_report_task.ps1`,
+`tools/register_sweep_report_task.py`) and the :3094 stop toggle
+(`tools/stop_pool_server.sh`) are documented in Runtime operations
+above. The sweep tooling's flag surface, one row per invocation:
+
+| Tool / invocation | Flag | What it does / exits with |
+| --- | --- | --- |
+| `python tools/sweep_db.py` | *(bare)* | read-only dry run on `pool/jackpot.db`: rehearses on a throwaway backup-API copy, prints per-label counts + gate verdict, writes nothing; rc 0 (`--report` rc semantics do NOT apply) |
+| | `--report` | the orphan detector's receipt, mode=ro; rc is the alert: 0 all-clear, 1 violations (all planned), 2 an edge is UNPLANNED (needs a human first) |
+| | `--apply` | the real sweep through `sweep_lib`: backup beside the DB, in-transaction `foreign_key_check` gate, manifest audit row; rc 0 committed, 1 the discipline refused (rolled back, data untouched) |
+| | `--db PATH` | target another file; the default resolves from the checkout root this `tools/` sits in (identical from any cwd) |
+| | *(unknown arg, or `--db` with no path)* | rc 2 + usage line; a missing `--db` file exits 1 |
+| `python tools/register_sweep_report_task.py` | *(bare)* | register / update the `CodebuffWeeklyOrphanReport` task (StartWhenAvailable, 1h limit, battery kill-switches off) |
+| | `--check` | verify-only self-audit (both triggers, wrapper command, time limit, dead-man marker freshness); rc 0 wired, 1 drifted |
+| `tools/run_sweep_report.cmd` / `tools/run_sweep_report_task.ps1` | *(no flags)* | the Task Scheduler wrappers; the .ps1 is due-gated (max one actual report per 7d window, exits 0 when fresh) and an actual run exits with the report's rc (0/1/2 above) for Last Result |
+
+The remaining scripts under `tools/`, with their purposes:
+
+- `tools/cta_probe.sh` - SOURCED (not executed) browser-shaped curl
+  probes for :3094 and the tunnel front; the single definition of the
+  probe contract, content-pinned by `test_kraken_cta_counter.py`.
+- `tools/rebuild_bundle_watch.py` - the bundle rebuild watcher: the
+  served zip is built from `git archive HEAD` on both repos, so it
+  goes stale whenever either head moves. This compares the stamped
+  HEAD pair against both repos' current HEAD, rebuilds through
+  `installer/build_bundle.ps1` -> `installer/finalize_bundle.py`,
+  re-verifies with the three bundle drives, then stamps the pair;
+  no drift is a quiet no-op, any drive failure exits 1.
+- `tools/_probe_e2e_capture.py` - throwaway receiver-side push proof
+  (Sep 25): a local HTTP receiver stands in for the push endpoint
+  while the REAL sender chain runs, then the captured wire bytes are
+  verified independently - the VAPID ES256 signature against the
+  provisioned public key and the aes128gcm payload by hand-rolled
+  RFC 8188. Sandbox DB throughout.
+- `tools/_sweep_retire_r111_miner.py` - one-shot sweep caller that
+  retires the R111 playtest zombie miner rows through
+  `sweep_db`/`sweep_lib` (full-wallet match, zero-shares guard so a
+  real miner with shares can never retire, loud no-op), dry run by
+  default, `--apply` for the real sweep.
+- `tools/diag_adminflow.py` - one-off Playwright probe of the exact
+  admin flow: real admin session minted in the live DB, phone-sized
+  viewport, xmrjackpot.com -> Admin tab -> embedded Scout console
+  iframe.
+- `tools/diag_threeleg.py` - one-off three-leg websocket probe with
+  the real first console message: leg 1 direct to console :8501, leg
+  2 through the local proxy :3094 (admin cookie), leg 3 through the
+  public Cloudflare tunnel.
+- `tools/rpc_resilience.ts` - the ONE Solana RPC layer shared by both
+  XMRJ devnet clients, read out of the installed @solana/web3.js
+  rather than guessed: rate-limit retries plus timeout handling,
+  born from three devnet runs the free public endpoint's 429s
+  stopped.
+- `tools/xmrj_devnet_run.sh` - the XMRJ devnet runbook executor:
+  preflight the pinned toolchain, then build -> deploy -> e2e -> mint
+  -> stress with every step's output and exit status captured into
+  one log; the destructive and SOL-costing steps run only behind
+  explicit flags, so the default invocation touches no chain state.
+- `tools/xmrj_loadtest.ts` - the XMRJ stress harness: every scenario
+  pins BOTH directions, including the expected failures - a stress
+  test whose only possible outcome is "passed" is a smoke test.

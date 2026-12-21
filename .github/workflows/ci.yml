@@ -1,0 +1,26 @@
+name: CI
+
+# Scout only (Dec 11). The site jobs (build, lint, alerts, bundle, funding,
+# push-path, hygiene, static invariants, xmrj, install smoke, lifecycle,
+# pro-gating) are gone: they tested files this repo no longer holds. Nothing
+# that tests Scout code was removed, and no new test was added in this pass.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Scout tests
+        run: |
+          python test_onewriter.py
+          python test_contestselect.py
+          python test_ledgerowner.py
