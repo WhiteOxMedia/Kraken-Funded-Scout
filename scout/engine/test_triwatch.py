@@ -32,11 +32,13 @@ into a temp dir; the candles come from a synthetic ohlcv db written
 there. No network, no live state touched.
 Run: .venv\\Scripts\\python.exe -X utf8 test_triwatch.py
 """
+import importlib
 import json
 import math
 import sqlite3
 import sys
 import tempfile
+from datetime import timedelta
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -125,12 +127,14 @@ check("1.1 the exit stamp rides the guard-breakdown heartbeat",
           "w[\"exit_watch\"]"))
 check("1.2 the force GATE runs LAST (after the trend sell bar)",
       bs_src.index("THE EXIT WATCH'S FORCE GATE")
-      > bs_src.index("Trend broke — {sig.confidence:.0f}% bearish"))
+      > bs_src.index("TREND BROKE — {sig.confidence:.0f}% bearish"))
 check("1.3 the gate reads the stamp, never recomputes (one-brain)",
       'w.get("exit_watch")' in bs_src and "force_reason" in bs_src)
-check("1.4 the cooldown snapshot follows the cross-exam tick",
-      bs_src.index("_tws.snapshot(now)")
-      > bs_src.index("_co_x._schedule_exam(now)"))
+check("1.4 the daily snapshot runs outside the 20:00 cooldown-review branch",
+      "_tws.snapshot_due(now)" in bs_src
+      and "_tws.snapshot(now)" not in bs_src
+      and bs_src.index("_tws.snapshot_due(now)")
+      < bs_src.index("if no_buy and now.hour == 20 and not _day_review_spoken(now)"))
 check("1.5 tri_watch reuses meta_layers' candle read (one-brain)",
       "_ml._candles(pair, 60)" in tw_src)
 check("1.6 tri_watch reuses patterns' trend and indicators' health",
@@ -246,6 +250,30 @@ check("6.4 the high-water mark is retrievable",
 check("6.5 the snapshot carries the per-pair readability",
       day["pairs"]["CLIMB/USD"]["readable"] is True
       and day["pairs"]["CLIMB/USD"]["force_exit"] is False)
+
+# ── daily guard: once per day; restart keeps the guard on disk ─────────
+# Simulate a scanner restart: reload the module from disk. The guard is
+# STATE_FILE, so a same-day restart must skip and a new day must write.
+tw = importlib.reload(tw)
+tw.STATE_FILE = TMP / "tri_watch_state.json"
+tw.ROOT = TMP
+check("6.6 a restart on the same day skips the snapshot",
+      tw.snapshot_due(NOW) is None)
+TOMORROW = NOW + timedelta(days=1)
+day2 = tw.snapshot_due(TOMORROW)
+check("6.7 a restart on the next day writes one new snapshot",
+      day2 is not None
+      and tw._state().get("last_snapshot") == TOMORROW.strftime("%Y-%m-%d")
+      and TOMORROW.strftime("%Y-%m-%d") in tw._state().get("days", {}),
+      day2)
+tw = importlib.reload(tw)
+tw.STATE_FILE = TMP / "tri_watch_state.json"
+tw.ROOT = TMP
+kept = ((tw._state().get("days") or {}).get(TOMORROW.strftime("%Y-%m-%d")) or {})
+check("6.8 another restart on that day does not duplicate the snapshot",
+      tw.snapshot_due(TOMORROW) is None
+      and kept.get("force_exits") == day2.get("force_exits") == 1,
+      kept)
 
 # ═══ 7. fail-neutral (the dark path) ═════════════════════════════════
 _db = TMP / "ohlcv_cache.db"

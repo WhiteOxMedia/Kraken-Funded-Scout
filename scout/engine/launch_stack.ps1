@@ -34,10 +34,131 @@
 
 param(
     [switch]$Visible,
-    [switch]$Hidden
+    [switch]$Hidden,
+    # -PickupOnly: run the late-wallet pickup and exit (Launch Scout.bat has
+    # no stack to launch, but it is still the launcher that starts Scout).
+    [switch]$PickupOnly
 )
 
 $ErrorActionPreference = "SilentlyContinue"
+
+# ── THE LATE ADDRESS (Nov 22) ──────────────────────────────────────────
+# A wallet-free install is the COMMON one (10 of 11 production installs
+# carried no address): Scout lands, the Miner Bot stays off, and the
+# address is typed into the free account afterwards. That address used to
+# reach the miner only when the customer re-ran "Setup Miner Bot" -
+# launching Scout did nothing with it, so a late address could sit unused
+# for as long as the machine kept starting normally. The pickup itself is
+# NOT reimplemented here: installer.py --apply-wallet is the same code the
+# setup helper runs, and this launcher just calls it once per start.
+#
+#   * FAIL-SOFT  - a missing tree, an offline box or a refused run prints
+#                  one line and the stack still starts. The pickup is not
+#                  part of the trading stack and must never flip $okAll
+#                  (a pool outage would disarm the console watchdog).
+#   * IDEMPOTENT - the record's pending flag is the switch: a record that
+#                  is no longer pending is not even asked about, so an
+#                  ordinary start makes no pool call and cannot register
+#                  this machine twice.
+function Invoke-LateWalletPickup([string]$Root, [string]$Python = "") {
+    $py = if ($Python) { $Python } else { Join-Path $Root "scout\.venv\Scripts\python.exe" }
+    $inst = Join-Path $Root "monero_project\installer\installer.py"
+    $rec = Join-Path $Root "monero_project\installer\install_config.json"
+    if (-not (Test-Path $py)) { return $false }
+    if (-not (Test-Path $inst)) { return $false }
+
+    $before = $null
+    try { $before = Get-Content $rec -Raw -ErrorAction Stop | ConvertFrom-Json } catch { }
+    if (-not $before -or -not $before.pending_wallet) { return $false }
+
+    $api = if ($env:XMRJ_API) { $env:XMRJ_API.TrimEnd("/") } else { "https://xmrjackpot.com" }
+    Write-Host "[..]  An address in your free account? asking the pool..."
+    try {
+        # Out-Host, NOT the pipeline: the CLI prints prose, and prose in the
+        # output stream turns "return $false" into a 2-item array that a
+        # caller's [bool] reads as TRUE (the drive caught this on the
+        # offline path). The verdict must be this function's own.
+        & $py $inst --apply-wallet --api $api | Out-Host
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "[WARN] the address could not be picked up yet - the Miner Bot stays off; the next start retries"
+            return $false
+        }
+    } catch {
+        Write-Host ("[WARN] the address pickup could not run: " + $_.Exception.Message)
+        return $false
+    }
+
+    # The record is the truth (the CLI prints prose): a wallet with no
+    # pending flag means it is bound.
+    $after = $null
+    try { $after = Get-Content $rec -Raw -ErrorAction Stop | ConvertFrom-Json } catch { }
+    if ($after -and [string]$after.wallet_address -and -not $after.pending_wallet) {
+        Write-Host ("[OK]  picked up this account's address: " + [string]$after.wallet_address)
+        return $true
+    }
+    Write-Host "[..]  no address on this machine's free account yet - the Miner Bot stays off"
+    return $false
+}
+
+# THE MINER, AFTER THE ADDRESS (Nov 22): binding the address wrote the
+# config and started nothing, so the address only earned once the customer
+# re-ran "Setup Miner Bot". This is the decision that helper's step 4 makes,
+# extracted as Start-MinerIfArmed and loaded from the shipped helper - not a
+# second copy of it. Armed record (miner_bot_opt_in + a valid wallet) and
+# this install's own exe not already running => start it. The record is the
+# switch, so a spawn that failed yesterday and a reboot both recover on the
+# next start, and an unarmed install costs one file read and says nothing.
+#
+#   * FAIL-SOFT  - one line, then $false: Scout is not the miner, so a
+#                  missing exe or a Defender quarantine must never keep the
+#                  scanner from starting, and this is not part of the stack -
+#                  it never touches $okAll.
+#   * NEVER WAITS - no pool poll here (step 4's wait belongs to the guided
+#                  helper); xmrig retries its own stratum connection.
+function Start-LateMiner([string]$Root) {
+    $helper = Join-Path $Root "Setup Miner Bot.ps1"
+    if (-not (Test-Path $helper)) { return $false }
+    $prevLib = $env:XMRJ_HELPER_LIB
+    $env:XMRJ_HELPER_LIB = "1"
+    try {
+        # Dot-sourced INSIDE this function: the helper's functions land in
+        # this scope and die with it, and its XMRJ_HELPER_LIB guard means
+        # nothing below the guard (no download, no install, no prompt) runs.
+        . $helper
+        $start = Start-MinerIfArmed -Root $Root
+    } catch {
+        Write-Host ("[WARN] the Miner Bot could not be started: " + $_.Exception.Message + " - Scout starts anyway")
+        return $false
+    } finally {
+        if ($null -eq $prevLib) { Remove-Item Env:\XMRJ_HELPER_LIB -ErrorAction SilentlyContinue }
+        else { $env:XMRJ_HELPER_LIB = $prevLib }
+    }
+    switch ([string]$start.Status) {
+        "Started"        { Write-Host ("[OK]  Miner Bot started: " + $start.Exe); return $true }
+        "WouldStart"     { Write-Host ("[..]  Miner Bot would start: " + $start.Exe + ' --config="' + $start.Config + '"'); return $false }
+        "AlreadyRunning" { Write-Host ("[..]  this install's Miner Bot is already running (pid " + $start.Pid + ")"); return $true }
+        "NotArmed"       { return $false }
+        default          { Write-Host ("[WARN] the Miner Bot did not start: " + $start.Why + " - Scout starts anyway"); return $false }
+    }
+}
+
+# LIBRARY MODE (the drives dot-source this file to test the pickup): define
+# the function, then stop. A test harness must never be able to start the
+# trading stack by loading this script.
+if ($env:KRAKEN_LAUNCHER_LIB -eq "1") { return }
+
+# PICKUP ONLY (Nov 22): Launch Scout.bat starts the scanner and the
+# dashboard directly - it has no stack to launch, so it never reaches the
+# call below. It calls back here for exactly that one step instead: the
+# same function, the same fail-soft / idempotent contract, and exit 0
+# either way, so a pending address (or a pool outage) can never stop Scout
+# from starting. The install root is the parent of this Scout tree.
+if ($PickupOnly) {
+    $lateRoot = Split-Path -Parent $PSScriptRoot
+    Invoke-LateWalletPickup -Root $lateRoot | Out-Null
+    Start-LateMiner -Root $lateRoot | Out-Null
+    exit 0
+}
 
 # ── LAUNCHER MUTEX ─────────────────────────────────────────────────────
 # Only ONE launch_stack.ps1 may run at a time. If the shortcut is fired
@@ -146,6 +267,14 @@ if ($showWin) {
     Write-Host "  MODE: hidden - components run detached, logs in logs\"
 }
 Write-Host "============================================================"
+
+# ── 0. THE LATE ADDRESS, BEFORE ANYTHING STARTS ────────────────────────
+# The install root is the parent of this Scout tree (install.ps1 stages
+# monero_project beside scout). Its own record decides whether there is
+# anything to ask about, so an ordinary start here costs one file read.
+# Out-Null: the pickup's verdict is informational, never a stack result.
+Invoke-LateWalletPickup -Root (Split-Path -Parent $base) | Out-Null
+Start-LateMiner -Root (Split-Path -Parent $base) | Out-Null
 
 # ── STACK = THE FOUR TRADING PIECES (the operator's decision, Sep 29) ──
 # $okAll is now the TRADING stack: engine, scanner, bot, console. The

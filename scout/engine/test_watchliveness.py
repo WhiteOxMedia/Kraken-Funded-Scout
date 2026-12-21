@@ -52,7 +52,7 @@ HERE = Path(__file__).parent
 TMP = HERE / "test_tmp_liveness"
 TMP.mkdir(exist_ok=True)
 
-P, F = [], []
+P, F, S = [], [], []
 
 
 def check(n, ok, extra=""):
@@ -60,9 +60,16 @@ def check(n, ok, extra=""):
     print(("  PASS " if ok else "  FAIL ") + str(n) + (f"  [{extra}]" if extra else ""))
 
 
+def skip(n, reason=""):
+    S.append(n)
+    print("  SKIP " + str(n) + (f"  [{reason}]" if reason else ""))
+
+
 print("== 1. the scanner stamps every pair it actually checks ==")
 import background_scanner as bs
 import meta_layers as ml
+import profit_guard as pg
+import contest_account as ca
 
 # hermetic state: the watch lives in a dict, saves are captured
 WATCH = {
@@ -98,6 +105,25 @@ try:
     bs._fleet_tide = lambda max_age_s=300: (55.0, "FLAT")
 except Exception:
     pass
+# This drive tests the liveness stamp, not the guard or rotation state.
+# Isolate the live ledgers/DB and rotation canary so the proof does not
+# depend on live files or take ~40s inside profit_guard/discipline.
+_pg_guard0, _pg_chan0 = pg.guard_factor, pg.channel_verdict
+_rot0 = bs._rotation_window
+_ca_load0 = ca.load_state
+_ml_fin0, _ml_shadow0, _ml_end0 = (ml.finalize, ml.shadow_trail_tick,
+                                    ml.endgame_trigger_check)
+pg.guard_factor = lambda *a, **k: {
+    "factor": 1.0, "readable": False, "operator_override": None,
+    "carried_from": None, "env": None, "disc_mod": None, "mlt_corr": None,
+    "vol_mod": None, "asset_mem": None, "funding_mod": None,
+    "decay_mod": None, "decay_rail": None}
+pg.channel_verdict = lambda *a, **k: None
+bs._rotation_window = lambda: (None, None, None)
+ca.load_state = lambda: {}
+ml.finalize = lambda pair, gf, res=None, **k: (gf, {})
+ml.shadow_trail_tick = lambda *a, **k: None
+ml.endgame_trigger_check = lambda *a, **k: None
 # the meta tickers ride the cycle — hermetic state file for them:
 # each cycle's swap lives INSIDE its try and the finally restores the
 # production paths (diag_testleaks class 2: a module-global path swap
@@ -152,6 +178,12 @@ finally:
 _ts2 = float(_saved2.get("FAKE/USD", {}).get("checked_ts") or 0)
 check(2.1, _ts2 >= time.time() - 5,
       "a stale stamp is overwritten the moment the watcher checks again")
+# restore the production callables before the remaining hermetic sections
+pg.guard_factor, pg.channel_verdict = _pg_guard0, _pg_chan0
+bs._rotation_window = _rot0
+ca.load_state = _ca_load0
+ml.finalize, ml.shadow_trail_tick, ml.endgame_trigger_check = (
+    _ml_fin0, _ml_shadow0, _ml_end0)
 
 print("== 3. the console reads the heartbeat (census) ==")
 app = (HERE / "app.py").read_text(encoding="utf-8")
@@ -172,35 +204,11 @@ src_bs = (HERE / "background_scanner.py").read_text(encoding="utf-8")
 check(3.8, src_bs.count('w["checked_ts"] = time.time()') == 1,
       "exactly one stamp site in the scanner (after the ticker + entry gates)")
 
-print("== 4. LIVE probe: the real watch file's heartbeat right now ==")
-# (CodeRabbit minor) a fresh checkout has no runtime watch file — the
-# probe is operational, not hermetic, and must not fail the drive for
-# an environmental absence. The hermetic sections stay authoritative.
-_RealWatch = HERE / "contest_watch.json"
-if not _RealWatch.exists():
-    check(4.1, True, "skip: no runtime watch file yet (fresh checkout) — "
-          "the hermetic sections above are the contract")
-else:
-    try:
-        real = json.loads(_RealWatch.read_text(encoding="utf-8"))
-        for pair, row in real.items():
-            # THE TOMBSTONE SHAPE (the fleet-run lesson, Sep 30): cleared
-            # books are stored as null rows (the tombstone cleanup), and a
-            # tombstone has no heartbeat to render — it must not fail the
-            # probe (production legitimately ships nulls; the drive red
-            # was data shape, not a contract breach).
-            if not isinstance(row, dict):
-                print(f"      {pair}: tombstone (cleared)")
-                continue
-            ts = float(row.get("checked_ts") or 0)
-            age = time.time() - ts if ts else None
-            state = ("NEVER" if age is None else
-                     f"{age:.0f}s" if age <= 180 else
-                     f"SILENT {age / 60:.0f}m")
-            print(f"      {pair}: {state}")
-        check(4.1, True, "read-only probe (the running scanner stamps on its next cycle)")
-    except Exception as exc:
-        check(4.1, False, f"probe failed: {exc!r}")
+print("== 4. the live watch-file probe is skipped (hermetic test) ==")
+# Section 1-2 prove the heartbeat hermetically; reading the real runtime
+# watch file is an operational probe, not part of this green/red contract.
+skip(4.1, "live contest_watch.json is outside this hermetic test; "
+          "sections 1-2 prove the checked_ts heartbeat")
 
 print("== 5. the scanner pulse — the whole-machine heartbeat ==")
 _pulse_file = TMP / "scanner_pulse.json"
@@ -228,13 +236,19 @@ check(5.4, (_p2 or {}).get("operator_key") == "keep-me" and (_p2 or {}).get("cyc
       "the beat MERGES — it never clobbers keys another writer added")
 # the freeze contract: the beat lives INSIDE the loop's try, AFTER the
 # contest_light call — a raise (or a dead thread) freezes the counter.
-_call = src_bs.find("contest_light(exchange, cfg)",
-                    src_bs.find("last_contest_light = 0"))
-_window = src_bs[_call:src_bs.find("sure thing scan error", _call)]
-_beat_at = _window.find("_pulse_beat()")
+# Nov 25: the pass moved into its own scheduler (_run_light_pass) so the
+# exit watch keeps its own tick. The freeze contract rides THERE: one
+# completed beat AFTER the contest_light call, inside the try, before the
+# except — the counter still only moves when a pass completes.
+_sched = src_bs[src_bs.find("def _run_light_pass"):
+                src_bs.find(chr(10) + "def ", src_bs.find("def _run_light_pass") + 10)]
+_BEAT = '_pulse_beat("light")'
+_call = src_bs.find("contest_light(exchange, cfg)", src_bs.find("def _run_light_pass"))
+_window = src_bs[_call:src_bs.find('_LIGHT_SCOPE["pairs"] = None', _call)]
+_beat_at = _window.find(_BEAT)
 _except_at = _window.find("except Exception as exc:")
-check(5.5, _window.count("_pulse_beat()") == 1,
-      f"exactly one beat site in the loop (got {_window.count('_pulse_beat()')})")
+check(5.5, _window.count(_BEAT) == 1,
+      f"exactly one beat site in the loop (got {_window.count(_BEAT)})")
 check(5.6, 0 < _beat_at < _except_at,
       "the beat sits AFTER the contest_light call, INSIDE the try — "
       "a crashed cycle never advances the counter (freeze = visible)")
@@ -250,17 +264,10 @@ check(5.9, all(w in app for w in
 check(5.10, "def _scanner_pulse" in app and "86400" in app,
       "the pulse reader distrusts missing/absurd files (a stale file "
       "can't fake a live machine)")
-# live probe (operational, read-only — the running scanner beats on its
-# next restart; absence must not fail the drive)
-_RealPulse = HERE / "scanner_pulse.json"
-if _RealPulse.exists():
-    try:
-        _rp = json.loads(_RealPulse.read_text(encoding="utf-8"))
-        _age = time.time() - float(_rp.get("last_cycle_ts") or 0)
-        print(f"      live pulse: cycle #{_rp.get('cycles')} finished {_age:.0f}s ago")
-    except Exception as exc:
-        print(f"      live pulse unreadable: {exc!r}")
-check(5.11, True, "live-pulse probe is read-only")
+# The live scanner pulse is an operational probe, not part of this
+# hermetic contract; sections 5-8 prove the pulse with a temp file.
+skip(5.11, "live scanner_pulse.json is outside this hermetic test; "
+          "sections 5-8 use a temp pulse file")
 
 print("== 6. the pulse is scan-aware — a 9-minute tournament is alive, not FROZEN ==")
 # busy-beat semantics (hermetic: same guarded swap as section 5)
@@ -314,10 +321,7 @@ check(6.7, 0 < _fin < _w6.find("except Exception as exc:\n                logger
       and "_pulse_beat()" in _w6[_fin:_fin + 200]
       and '_pulse_beat("busy")' not in _w6[_fin:_fin + 200],
       "the clear lives in the tournament's finally — idle on EVERY path, success or crash")
-_lw = src_bs[src_bs.find("contest_light(exchange, cfg)",
-                          src_bs.find("last_contest_light = 0")):
-             src_bs.find("sure thing scan error")]
-check(6.8, "_pulse_beat()" in _lw and '_pulse_beat("busy")' not in _lw,
+check(6.8, _BEAT in _window and '_pulse_beat("busy")' not in _window,
       "the per-cycle completed beat is untouched — cycles still count light cycles only")
 # THE FREEZE CONTRACT'S NEGATIVE SPACE (Sep 23): the light's BODY sits
 # BEFORE the call site, so every post-call window census above stays green
@@ -451,21 +455,22 @@ try:
           "after the light block's reset the NEXT slow episode announces again")
     # wiring census: the call sits between the light block and the exit gate,
     # the completion timestamp rides the light try, the reset rides the finally
-    _w7 = src_bs[src_bs.find("contest_light(exchange, cfg)",
-                              src_bs.find("last_contest_light = 0")):
+    # Nov 25: the light block IS _run_light_pass now; main calls it, reads
+    # the completed pass's stamp, then alarms before the exit gate.
+    _w7 = src_bs[src_bs.find('_run_light_pass(exchange, cfg, source="loop"'):
                  src_bs.find("(every 5 minutes on open positions)")]
     _call7 = _w7.find("_cycle_slow_alarm(_slow_episode")
-    _fin7 = _w7.find("finally:")
     _exit7 = _w7.find("# ── Exit check")
-    check(7.10, 0 < _fin7 < _call7 < _exit7,
-          "the watch runs between light passes — after the light block's "
-          "finally, before the exit gate")
-    check(7.11, "last_cycle_done = time.time()" in _w7
-          and _w7.find("last_cycle_done = time.time()") < _w7.find("except Exception as exc:"),
+    check(7.10, 0 < _call7 < _exit7,
+          "the watch runs between the light pass and the exit gate")
+    check(7.11, '_LIGHT_CLOCK["last_done"] = time.time()' in _sched
+          and _sched.find('_LIGHT_CLOCK["last_done"] = time.time()')
+          < _sched.find("except Exception as exc:")
+          and 'last_cycle_done = float(_LIGHT_CLOCK["last_done"])' in _w7,
           "the completion timestamp is set INSIDE the light try — only a real "
           "completed pass moves the clock")
-    _lf7 = _w7.find("finally:")
-    check(7.12, 0 < _lf7 and "_slow_episode.update(start=0.0" in _w7[_lf7:_lf7 + 150],
+    _lf7 = _sched.find("finally:")
+    check(7.12, 0 < _lf7 and "episode.update(start=0.0" in _sched[_lf7:_lf7 + 250],
           "the light block's finally resets the episode — announce-once, not announce-ever")
     check(7.13, "_SLOW_CYCLE_S = 180.0" in src_bs,
           "the 3-minute bar is one named constant")
@@ -601,7 +606,7 @@ check(9.3, bool(_src9) and "_push_to_phone" not in _src9
       "the ops page rides its own ntfy leg — the trade-push rule admits "
       "only BUY NOW / GET OUT NOW and stays untouched")
 check(9.4, src_bs.count("_aa_box_watermark_watch()") == 1
-      and src_bs.find("_aa_box_watermark_watch()") > src_bs.find("_pulse_beat()"),
+      and src_bs.find("_aa_box_watermark_watch()") > src_bs.find('_pulse_beat("light")'),
       "the watch is called once per completed pass, after the beat (the "
       "stamp advances inside contest_light — a pre-pass call would page "
       "one pass early)")
@@ -708,7 +713,7 @@ else:
 
 import shutil
 shutil.rmtree(TMP, ignore_errors=True)
-print(f"\nRESULT: {len(P)} passed, {len(F)} failed")
+print(f"\nRESULT: {len(P)} passed, {len(F)} failed, {len(S)} skipped")
 
 
 def main():

@@ -319,7 +319,8 @@ def tick(exchange, track, logger=None, now: float | None = None,
                 _log("info", "BOUNCE LIVE: PEPE GO BIG refused — %s", gb_why)
                 return None
             plan = ca.go_big_plan(
-                balance, float(state["start_balance"]), supported=True,
+                balance, float(state.get("start_balance")
+                               or state.get("contest_size") or 0.0), supported=True,
                 stopped=False, min_buffer_usd=PEPE_MIN_BUFFER_USD)
         except Exception as exc:
             _log("warning", "BOUNCE LIVE: PEPE GO BIG gate failed (%s)", exc)

@@ -16,6 +16,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import telemetry_guard as _telemetry_guard
+
 ROOT = Path(__file__).resolve().parent
 TELEMETRY_PATH = ROOT / "artifacts" / "auto_adjust" / "telemetry.jsonl"
 
@@ -147,10 +149,19 @@ def emit(event: dict, path: Path | None = None) -> Path:
         print(f"⚠️ TELEMETRY SCHEMA BREACH ({len(_breaches)} consumer "
               f"fields missing): {'; '.join(_breaches)}",
               file=sys.stderr)
-    p = path or TELEMETRY_PATH
+    p = Path(path or TELEMETRY_PATH)
+    live = _telemetry_guard.is_live_path(p)
+    if live:
+        if _telemetry_guard.in_test_context():
+            raise RuntimeError(
+                "refusing to write the live telemetry stream from a test; "
+                "pass a sandbox path or rebind TELEMETRY_PATH")
+        _telemetry_guard.ensure_live_telemetry()
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a", encoding="utf-8") as f:
         f.write(json.dumps(event) + "\n")
+    if live:
+        _telemetry_guard.sync_live_after_write()
     return p
 
 
@@ -192,7 +203,8 @@ def emit_adjustment(rotation_id: str, rec: dict, B: int, P: int,
 
 def read_events(path: Path | None = None) -> list[dict]:
     """The audit trail, replayed — the dashboard/API's read side."""
-    p = path or TELEMETRY_PATH
+    p = Path(path or TELEMETRY_PATH)
+    _telemetry_guard.ensure_if_live(p)
     if not p.exists():
         return []
     out = []

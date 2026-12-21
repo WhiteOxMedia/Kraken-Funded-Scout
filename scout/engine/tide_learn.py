@@ -256,28 +256,73 @@ def _outcome_records():
     return pd.DataFrame(rows)
 
 
+def _pair_5m_from_cache(pair):
+    """Fallback: build 5m (ts_s, high, close) from the live OHLCV cache
+    (ohlcv1m resampled to 5m; else ohlcv5m) when the old 5m feather store
+    is absent.  The live 1m cache carries the current week, so the weekly
+    driver can join this week's candidates again."""
+    import sqlite3
+    import numpy as np
+    import pandas as pd
+    db = ROOT / "ohlcv_cache.db"
+    if not db.exists():
+        return None
+    keys = (pair, pair.replace("/", ""))
+    cc = None
+    try:
+        cc = sqlite3.connect(str(db))
+        for tbl in ("ohlcv1m", "ohlcv5m"):
+            try:
+                rows = cc.execute(
+                    f"SELECT ts, high, close FROM {tbl} "
+                    "WHERE pair IN (?, ?) ORDER BY ts", keys).fetchall()
+            except Exception:
+                continue
+            if not rows:
+                continue
+            raw_ts = [int(r[0]) for r in rows]
+            unit = "ms" if max(raw_ts) > 10**11 else "s"
+            df = pd.DataFrame(rows, columns=["ts", "high", "close"])
+            df["dt"] = pd.to_datetime(df["ts"], unit=unit, utc=True)
+            df = (df.set_index("dt").resample("5min")
+                  .agg(high=("high", "max"), close=("close", "last"))
+                  .dropna(subset=["close"]))
+            if df.empty:
+                continue
+            ts = (df.index.astype("datetime64[ns, UTC]")
+                  .astype("int64") // 10**9).to_numpy(np.int64)
+            return (ts, df["high"].to_numpy(float),
+                    df["close"].to_numpy(float))
+        return None
+    except Exception:
+        return None
+    finally:
+        if cc is not None:
+            cc.close()
+
+
 def _pair_5m_arrs(pair):
     """(ts_s int64 sorted, high, close) from the pair's native 5m
-    feather, or None."""
+    feather, else the live OHLCV cache fallback, or None."""
     import numpy as np
     import pandas as pd
     fn = DEEP_DIR / (pair.replace("/", "_") + "-5m.feather")
-    if not fn.exists():
-        return None
-    try:
-        df = pd.read_feather(fn)
-        cols = {c.lower(): c for c in df.columns}
-        tcol = cols.get("date") or cols.get("ts")
-        if tcol is None or "close" not in cols or "high" not in cols:
-            return None
-        ts = (pd.to_datetime(df[tcol], utc=True)
-              .astype("datetime64[ns, UTC]").astype("int64") // 10**9
-              ).to_numpy(np.int64)
-        order = np.argsort(ts)
-        return (ts[order], df["high"].to_numpy(float)[order],
-                df["close"].to_numpy(float)[order])
-    except Exception:
-        return None
+    if fn.exists():
+        try:
+            df = pd.read_feather(fn)
+            cols = {c.lower(): c for c in df.columns}
+            tcol = cols.get("date") or cols.get("ts")
+            if tcol is None or "close" not in cols or "high" not in cols:
+                return _pair_5m_from_cache(pair)
+            ts = (pd.to_datetime(df[tcol], utc=True)
+                  .astype("datetime64[ns, UTC]").astype("int64") // 10**9
+                  ).to_numpy(np.int64)
+            order = np.argsort(ts)
+            return (ts[order], df["high"].to_numpy(float)[order],
+                    df["close"].to_numpy(float)[order])
+        except Exception:
+            return _pair_5m_from_cache(pair)
+    return _pair_5m_from_cache(pair)
 
 
 def _ev_ladder_floor(fit: dict | None) -> float:

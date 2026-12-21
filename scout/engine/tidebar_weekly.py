@@ -2113,8 +2113,12 @@ def classify_decisions(recs, weeks_list, evs, flips):
                 verdict_of[i] = "PAYING"    # its live bench is paying
             elif act == "flip_back" and not flipped_now:
                 verdict_of[i] = "COSTING"   # its live re-arm is paying
+    # Census counts are REAL decisions only: the diag's simulated worked
+    # examples keep their per-row verdict chip but are never verdicts.
     counts = {"PAYING": 0, "COSTING": 0, "pending": 0}
-    for v in verdict_of.values():
+    for i, v in verdict_of.items():
+        if evs[i].get("sim"):
+            continue
         counts[v] = counts.get(v, 0) + 1
     return am_of, verdict_of, counts
 

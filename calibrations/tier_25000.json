@@ -1,0 +1,40 @@
+{
+ "tier_usd": 25000,
+ "label": "$25,000",
+ "slots": [
+  5000,
+  5000,
+  5000,
+  5000,
+  5000
+ ],
+ "slot_count": 5,
+ "money_cap_usd": 25000,
+ "cost_line_pct": 0.075,
+ "push_usd": 1.25,
+ "goal_usd": 1.0,
+ "goal_times_cost": 5,
+ "stop_share": 0.0015,
+ "trail_pct": 0.003,
+ "wait_min": 15,
+ "first_minute_exit": true,
+ "rise_minutes": 2,
+ "thrust": 0.005,
+ "clock_min": 120,
+ "max_per_coin": 1,
+ "win_rearms": true,
+ "coins": [
+  "XRPUSD",
+  "SOLUSD",
+  "BTCUSD",
+  "ETHUSD"
+ ],
+ "known": "Five $5,000 slots on paper, four coins that can fill them: the same list as $10,000. Four orders is $20,000, or 80% of the tier. The highest honest fill is $20,000 and the tape only ever opened three at once.",
+ "tape": "not run at $25,000: the only fillable slots are $5,000, and those lose at both sizes tested",
+ "depth_line_pct": {
+  "25000": 0.05
+ },
+ "depth_window_min": 60,
+ "depth_window_stat": "p10",
+ "depth_safety": 0.5
+}

@@ -1,0 +1,1663 @@
+"""Live watcher for the Scout Racer active rule (Dec 16).
+
+Reads racer_config.json's active_setting each scan. Implements the same
+thrust entry, % risk sizing, stop, hold clock and exit plan as the clean
+simulator, and sends hand-followable BUY / SELL pushes to the existing ntfy
+topic through background_scanner._send_ntfy (or SCOUT_PUSH_DRY_RUN).
+
+The first Buy push after a rule switch carries the full plan. Later Buy
+pushes are short. Each sell push gives the coin, the exact step, the percent
+of the position, and the dollar amount at the current entry size.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import sqlite3
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import scout_push as sp
+
+ROOT = Path(__file__).resolve().parent
+CONFIG_PATH = ROOT / "racer_config.json"
+STATE_PATH = ROOT / "racer_live_state.json"
+DB_PATH = ROOT / "ohlcv_cache.db"
+SPREAD_PATH = ROOT / "spread_table.json"
+MST = ZoneInfo("America/Denver")
+
+COINS = [
+    "ADAUSD", "AVAXUSD", "BTCUSD", "ETHUSD", "HYPEUSD", "NEARUSD",
+    "SOLUSD", "SUIUSD", "TAOUSD", "TRXUSD", "UNIUSD", "XRPUSD", "ZECUSD",
+]
+PUSH_BUFFER = 0.0007
+SCAN_INTERVAL_S = 15.0
+# ITEM 4 (stalled_exit_wired, default OFF): one fixed-age stall tighten.
+STALL_AGE_MIN = 240          # fixed age = 4h
+STALL_MIN_FAVORABLE = 0.004  # minimum favorable move = 0.4%
+ROUND_TRIP_COST_PCT = 0.08   # Funded round trip, percent (0.04% a side)
+# ITEM 5 (tide_state_wired, default OFF): unfavorable tide raises the bar
+# by one step and cuts size into 0.5-1.0.
+TIDE_BAR_STEP = 0.005        # +0.5 percentage point on the thrust bar
+TIDE_SIZE_MULT = 0.50        # size multiplier for the OUT (unfavorable) state
+PUSH_RETRY_S = 60.0
+STATE_VERSION = 1
+CATCHUP_MAX_MIN = 1440          # if no checkpoint exists, replay at most 24h
+PREV_NEAREST_MAX_AGE_MIN = 60   # nearest 24m-ago bar may be at most 1h older
+MISSED_KEEP = 200
+HEARTBEAT_PATH = ROOT / "logs" / "racer_live.hb"
+PID_PATH = ROOT / "racer_live.pid"
+SUSPEND_PATH = ROOT / "racer_suspend.json"
+
+logger = logging.getLogger("racer_live")
+PUSH_SENT_KEEP_S = 48 * 3600
+_last_rule_block_log = {"ts": 0.0, "key": ""}
+_last_suspend_log = {"ts": 0.0, "key": ""}
+
+
+class RuleChangeBlocked(RuntimeError):
+    """A live rule change was refused because a position is still open."""
+
+
+def _state_path() -> Path:
+    return Path(os.environ.get("SCOUT_RACER_STATE_FILE") or STATE_PATH)
+
+
+def _cursor_path() -> Path:
+    return Path(_state_path()).with_name("racer_cursor.json")
+
+
+def _config_path() -> Path:
+    return Path(os.environ.get("SCOUT_RACER_CONFIG") or CONFIG_PATH)
+
+
+def _plate_dial_on(name: str) -> bool:
+    try:
+        import plate_wiring
+        return bool(plate_wiring.dial_on(name))
+    except Exception:
+        return False
+
+
+def _tide_state_now():
+    """Current causal tide state from the fresh 1h candle cache (fail closed)."""
+    try:
+        import background_scanner as bs
+        _pct, state = bs._fleet_tide()
+    except Exception:
+        return None
+    st = str(state or "").strip().upper()
+    return st if st in ("RISING", "FLAT", "OUT") else None
+
+
+def _tide_unfavorable() -> bool:
+    """True only when tide_state_wired is ON and the current tide is OUT."""
+    if not _plate_dial_on("tide_state_wired"):
+        return False
+    return _tide_state_now() == "OUT"
+
+
+def _load_champion(now: float | None = None):
+    """Read the scanner's chosen champion. Fail-closed when absent/stale."""
+    try:
+        import champion_state
+        return champion_state.load_champion(now=now)
+    except Exception:
+        return None
+
+
+def _suspend_path() -> Path:
+    return Path(os.environ.get("SCOUT_RACER_SUSPEND_FILE") or SUSPEND_PATH)
+
+
+def _suspend_state(rule_hash: str | None = None) -> dict | None:
+    """Read the rule suspension file. Match setting_sha256 when given.
+
+    A suspended rule takes no new entries and clears old pending triggers.
+    Exit handling for open positions still runs. Delete the file (or set
+    suspended false) to resume.
+    """
+    path = _suspend_path()
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return None
+    except Exception:
+        # Fail closed: an unreadable suspend file stays suspended.
+        return {"suspended": True, "rule": "unreadable suspend file",
+                "by": "fail-closed", "at": None,
+                "reason": f"cannot read {path.name}"}
+    try:
+        doc = json.loads(raw)
+    except Exception:
+        return {"suspended": True, "rule": "unreadable suspend file",
+                "by": "fail-closed", "at": None,
+                "reason": f"cannot parse {path.name}"}
+    if not isinstance(doc, dict) or not doc.get("suspended"):
+        return None
+    h = str(doc.get("setting_sha256") or "").strip()
+    if h and rule_hash and h != rule_hash:
+        return None
+    return doc
+
+
+def _push_sent_path() -> Path:
+    return Path(os.environ.get("SCOUT_PUSH_SENT_FILE") or (ROOT / "push_sent.json"))
+
+
+def _log_path() -> Path:
+    return Path(os.environ.get("SCOUT_RACER_LOG_FILE")
+                or (ROOT / "logs" / "racer_live.log"))
+
+
+def _setup_logging() -> None:
+    path = _log_path()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
+    fmt = logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
+    root = logging.getLogger()
+    root.setLevel(logging.INFO)
+    for h in list(root.handlers):
+        if getattr(h, "_racer_live_handler", False):
+            root.removeHandler(h)
+            try:
+                h.close()
+            except Exception:
+                pass
+    try:
+        fh = logging.FileHandler(path, encoding="utf-8")
+        fh.setFormatter(fmt)
+        fh._racer_live_handler = True
+        root.addHandler(fh)
+    except OSError:
+        pass
+    sh = logging.StreamHandler()
+    sh.setFormatter(fmt)
+    sh._racer_live_handler = True
+    root.addHandler(sh)
+
+
+def _load_push_sent() -> dict:
+    try:
+        doc = json.loads(_push_sent_path().read_text(encoding="utf-8"))
+        if isinstance(doc, dict):
+            out = {}
+            for k, v in doc.items():
+                try:
+                    out[str(k)] = float(v)
+                except (TypeError, ValueError):
+                    continue
+            return out
+    except Exception:
+        pass
+    return {}
+
+
+def _save_push_sent(doc: dict) -> None:
+    path = _push_sent_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(doc, indent=1), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _push_already_sent(key: str, now: float) -> bool:
+    if not key:
+        return False
+    doc = _load_push_sent()
+    try:
+        ts = float(doc.get(str(key)))
+    except (TypeError, ValueError):
+        return False
+    return 0.0 <= (now - ts) < PUSH_SENT_KEEP_S
+
+
+def _mark_push_sent(key: str, now: float) -> None:
+    if not key:
+        return
+    doc = _load_push_sent()
+    cut = now - PUSH_SENT_KEEP_S
+    doc = {k: v for k, v in doc.items() if float(v) >= cut}
+    doc[str(key)] = float(now)
+    _save_push_sent(doc)
+
+
+def _load_cursor() -> dict:
+    try:
+        doc = json.loads(_cursor_path().read_text(encoding="utf-8"))
+        return doc if isinstance(doc, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_cursor(state: dict, now: float) -> None:
+    try:
+        path = _cursor_path()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text(json.dumps({
+            "coin_cursor": state.get("coin_cursor") or {},
+            "last_scan_at": _now_iso(now),
+            "rule_hash": state.get("rule_hash"),
+        }, indent=2), encoding="utf-8")
+        os.replace(tmp, path)
+    except OSError:
+        pass
+
+
+def _beat() -> None:
+    try:
+        path = Path(os.environ.get("SCOUT_RACER_HB_FILE") or HEARTBEAT_PATH)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(str(time.time()), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def _now_iso(now: float | None = None) -> str:
+    return datetime.fromtimestamp(now if now is not None else time.time(),
+                                  timezone.utc).isoformat()
+
+
+def _usd(x: float) -> str:
+    return f"${float(x):,.2f}"
+
+
+def _pct(x: float) -> str:
+    return f"{float(x) * 100:.4f}".rstrip("0").rstrip(".") + "%"
+
+
+def _coin_short(pair: str) -> str:
+    return str(pair).replace("/", "").replace("USD", "").upper()
+
+
+def _tier_key(cfg: dict, account: dict | None) -> str:
+    tiers = cfg.get("tiers") or {}
+    acct = account or {}
+    try:
+        contest_tier = int(acct.get("tier") or 0)
+    except (TypeError, ValueError):
+        contest_tier = 0
+    table = {1000: "1k", 10000: "10k", 25000: "25k", 100000: "100k"}
+    key = table.get(contest_tier)
+    if key and key in tiers:
+        return key
+    bal = float(acct.get("current_balance") or 0.0)
+    if tiers:
+        return min(tiers, key=lambda k: abs(float((tiers[k] or {}).get("start") or 0) - bal))
+    return "1k"
+
+
+def _account_state() -> dict:
+    try:
+        import contest_account as ca
+        st = ca.load_state()
+        if isinstance(st, dict):
+            return st
+    except Exception:
+        pass
+    try:
+        return json.loads((ROOT / "contest_account.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _tier_push_figure(account: dict | None = None) -> float:
+    """The phone push fires at the tier's own push figure, not $1.00.
+
+    push_rule.push_usd(tier) reads the tier ($1,000 -> $0.10). Tier comes
+    from the contest account state (`tier`), never from round(balance): a
+    balance of $1,000.x rounds to 1001 and misses the tier map.
+    """
+    acct = account if isinstance(account, dict) else _account_state()
+    try:
+        tier = int(acct.get("tier") or 0)
+    except (TypeError, ValueError):
+        tier = 0
+    try:
+        import push_rule as pr
+        if tier:
+            return float(pr.push_usd(tier))
+        try:
+            bal = float(acct.get("contest_size") or acct.get("current_balance") or 0.0)
+        except (TypeError, ValueError):
+            bal = 0.0
+        if bal > 0:
+            return float(pr.push_usd(int(bal)))
+        return float(getattr(pr, "DEFAULT_PUSH_USD", 0.10))
+    except Exception:
+        return 0.10
+
+
+def _net_pnl_at(entry: float, price: float, size: float, pair: str) -> float:
+    """Contest paper net PnL at a price, after the pair's round-trip cost."""
+    try:
+        import contest_account as ca
+        p = str(pair or "").upper().strip()
+        if "/" not in p and p.endswith("USD") and len(p) > 3:
+            p = p[:-3] + "/USD"
+        _gross, _cost, net = ca.pnl_net_usd(
+            float(entry), float(price), float(size), p)
+        return float(net)
+    except Exception:
+        return 0.0
+
+
+def _load_spreads() -> dict:
+    try:
+        doc = json.loads(SPREAD_PATH.read_text(encoding="utf-8"))
+        return doc.get("pairs") or {}
+    except Exception:
+        return {}
+
+
+def _spread_pct(spreads: dict, pair: str) -> float:
+    base = _coin_short(pair)
+    ent = spreads.get(base) or spreads.get(base + "USD") or {}
+    try:
+        return float(ent.get("avg_pct") or 0.08)
+    except (TypeError, ValueError):
+        return 0.08
+
+
+def _setting_hash(setting: dict) -> str:
+    import hashlib
+    raw = json.dumps(setting or {}, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _load_config() -> dict:
+    return json.loads(_config_path().read_text(encoding="utf-8"))
+
+
+def _load_state() -> dict:
+    try:
+        doc = json.loads(_state_path().read_text(encoding="utf-8"))
+        if isinstance(doc, dict):
+            return doc
+    except Exception:
+        pass
+    return {}
+
+
+def _save_state(state: dict) -> None:
+    path = _state_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(state, indent=2, default=str), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _connect_ro(db_path: Path | None = None) -> sqlite3.Connection:
+    p = Path(db_path or DB_PATH).resolve()
+    return sqlite3.connect(f"{p.as_uri()}?mode=ro", uri=True, timeout=5)
+
+
+def _cutoff(now: float) -> int:
+    """Latest closed 1-minute bar timestamp (bar open time)."""
+    return int(now // 60) * 60 - 60
+
+
+def _latest_closed_ts(con: sqlite3.Connection, pair: str, cutoff: int) -> int:
+    row = con.execute(
+        "SELECT MAX(ts) FROM ohlcv1m WHERE pair=? AND ts<=?", (pair, cutoff)
+    ).fetchone()
+    return int(row[0] or 0)
+
+
+def _new_bars(con: sqlite3.Connection, pair: str, after_ts: int, cutoff: int):
+    return con.execute(
+        "SELECT ts, open, high, low, close, volume FROM ohlcv1m "
+        "WHERE pair=? AND ts>? AND ts<=? ORDER BY ts",
+        (pair, int(after_ts), int(cutoff)),
+    ).fetchall()
+
+
+def _close_at(con: sqlite3.Connection, pair: str, ts: int):
+    row = con.execute(
+        "SELECT close FROM ohlcv1m WHERE pair=? AND ts=?", (pair, int(ts))
+    ).fetchone()
+    return float(row[0]) if row and row[0] is not None else None
+
+
+def _last_trade_bar(con: sqlite3.Connection, pair: str, ts: int):
+    """Latest real trade bar at or before ts; fall back to any priced bar."""
+    row = con.execute(
+        "SELECT ts, open, high, low, close, volume FROM ohlcv1m "
+        "WHERE pair=? AND ts<=? AND volume>0 AND close>0 "
+        "ORDER BY ts DESC LIMIT 1", (pair, int(ts))
+    ).fetchone()
+    if row is None:
+        row = con.execute(
+            "SELECT ts, open, high, low, close, volume FROM ohlcv1m "
+            "WHERE pair=? AND ts<=? AND close>0 "
+            "ORDER BY ts DESC LIMIT 1", (pair, int(ts))
+        ).fetchone()
+    return row
+
+
+def _nearest_price(con: sqlite3.Connection, pair: str, ts: int):
+    """Nearest available priced bar at or before ts (even zero-volume)."""
+    row = con.execute(
+        "SELECT ts, close FROM ohlcv1m WHERE pair=? AND ts<=? AND close>0 "
+        "ORDER BY ts DESC LIMIT 1", (pair, int(ts))
+    ).fetchone()
+    if row is None:
+        return None, None
+    return int(row[0]), float(row[1])
+
+
+def signal_strength(con: sqlite3.Connection, pair: str, ts_b: int,
+                    bar: tuple, mins: int):
+    """Evaluate the 24m thrust without dropping a valid signal on a
+    missing or zero-volume minute.
+
+    - A real-volume bar is used as-is; green means close > open.
+    - A zero-volume/missing minute uses the last known trade price and the
+      last real trade bar's green/red state.
+    - The 24m-ago price uses the nearest available bar at or before the
+      target time, not an exact timestamp lookup.
+    """
+    ts_b = int(ts_b)
+    _ts, op, _hi, _lo, cl, vol = bar
+    op = float(op) if op is not None else 0.0
+    cl = float(cl) if cl is not None else 0.0
+    vol = float(vol or 0.0)
+    if vol > 0.0 and cl > 0.0:
+        px = cl
+        green = cl > op if op > 0.0 else True
+        used = "bar"
+    else:
+        row = _last_trade_bar(con, pair, ts_b)
+        if row is None:
+            return None
+        px = float(row[4])
+        if px <= 0.0:
+            return None
+        row_op = float(row[1]) if row[1] is not None else 0.0
+        green = px > row_op if row_op > 0.0 else True
+        used = "last_trade"
+    if not green:
+        return None
+    target = ts_b - int(mins) * 60
+    prev_ts, prev_px = _nearest_price(con, pair, target)
+    if prev_px is None or prev_px <= 0.0:
+        return None
+    if prev_ts is None or (target - int(prev_ts)) > PREV_NEAREST_MAX_AGE_MIN * 60:
+        return None
+    strength = px / prev_px - 1.0
+    return {
+        "px": px,
+        "prev_px": prev_px,
+        "prev_ts": prev_ts,
+        "strength": strength,
+        "used": used,
+    }
+
+
+def hump_signal_strength(con: sqlite3.Connection, pair: str, ts_b: int,
+                         threshold: float):
+    """Evaluate a 5-minute hump trigger from live 1m bars ending at ts_b.
+
+    Causal state machine: hunt a low, signal when close rises threshold from
+    the low, then wait for a fall of threshold from the high before the next
+    hump.  Only evaluated when the 1m bar closes a 5m bucket.
+    """
+    ts_b = int(ts_b)
+    lo_ts = ts_b - 1200 * 60
+    rows = con.execute(
+        "SELECT ts, open, high, low, close, volume FROM ohlcv1m "
+        "WHERE pair=? AND ts>? AND ts<=? ORDER BY ts",
+        (pair, lo_ts, ts_b)).fetchall()
+    if len(rows) < 10:
+        return None
+    groups = {}
+    for ts, op, hi, lo, cl, _vol in rows:
+        if cl is None or float(cl) <= 0:
+            continue
+        g = (int(ts) // 300) * 300
+        cl = float(cl)
+        if g not in groups:
+            groups[g] = {"h": float(hi or cl), "l": float(lo or cl),
+                         "c": cl, "last_ts": int(ts)}
+        else:
+            gr = groups[g]
+            gr["h"] = max(gr["h"], float(hi or cl))
+            gr["l"] = min(gr["l"], float(lo or cl))
+            gr["c"] = cl
+            gr["last_ts"] = int(ts)
+    bars = [groups[g] for g in sorted(groups)]
+    if len(bars) < 5 or bars[-1]["last_ts"] != ts_b:
+        return None
+    hunting = True
+    low = float("inf")
+    high = float("-inf")
+    triggered = False
+    for bar in bars:
+        cv = bar["c"]
+        triggered = False
+        if hunting:
+            if cv < low:
+                low = cv
+            if low > 0 and cv >= low * (1.0 + threshold):
+                triggered = True
+                hunting = False
+                high = cv
+        else:
+            if cv > high:
+                high = cv
+            if high > 0 and cv <= high * (1.0 - threshold):
+                hunting = True
+                low = cv
+    if not triggered:
+        return None
+    px = bars[-1]["c"]
+    return {"px": px, "strength": float(px / low - 1.0), "used": "hump_5m"}
+
+
+# ── The plan (from the active setting's clean simulator definitions) ────
+def plan_steps(setting: dict) -> list[dict]:
+    """Executable hand plan.
+
+    The simulator plan is ladder + partial with an 80% aggregate cap, so the
+    raw fractions of half1 + 3step over-allocate if read literally. Anthony's
+    rule in words is: sell half at +1%, then sell the rest in the 3-step
+    ladder. This turns that into copyable steps without ever selling more than
+    100%: the ladder percentages are taken against the rest left after the
+    partial (the half), at the ladder levels +1%, +3%, +6%.
+    """
+    partial = str(setting.get("partial") or "none")
+    ladder = str(setting.get("ladder") or "none")
+    steps: list[dict] = []
+    rest_frac = 1.0
+    partial_defs = {
+        "half1": [(0.5, 0.010, "HALF AT +1%")],
+        "half2": [(0.5, 0.020, "HALF AT +2%")],
+        "half3": [(0.5, 0.030, "HALF AT +3%")],
+    }
+    ladder_defs = {
+        "none": [],
+        "2step": [(0.5, 0.020), (0.25, 0.050)],
+        "3step": [(0.4, 0.010), (0.3, 0.030), (0.3, 0.060)],
+        "trail2": [(0.5, 0.020)],
+    }
+    for i, (frac, lev, label) in enumerate(partial_defs.get(partial, []), 1):
+        steps.append({
+            "key": f"partial{i}",
+            "label": label,
+            "level": float(lev),
+            "frac_of_orig": float(frac),
+            "basis": f"{_pct(frac)} of position",
+            "desc": f"{_pct(frac)} of position",
+        })
+        rest_frac -= float(frac)
+    rest_frac = max(0.0, rest_frac)
+    ladder_rows = ladder_defs.get(ladder, [])
+    for i, (frac, lev) in enumerate(ladder_rows, 1):
+        frac_orig = rest_frac * float(frac)
+        label = f"LADDER STEP {i}/{len(ladder_rows)} (+{_pct(lev)})"
+        steps.append({
+            "key": f"ladder{i}",
+            "label": label,
+            "level": float(lev),
+            "frac_of_orig": float(frac_orig),
+            "ladder_frac": float(frac),
+            "basis": f"{_pct(frac)} of the rest ({_pct(frac_orig)} of position)",
+            "desc": f"{_pct(frac)} of the rest ({_pct(frac_orig)} of position)",
+        })
+    return steps
+
+
+def _risk_values(setting: dict, tier: dict, balance: float) -> tuple[float, float, float]:
+    """Return (risk_dollars, notional, stop_fraction)."""
+    stop = float(setting.get("stop") or 0.05)
+    rv = float(setting.get("risk_value") or 0.05)
+    mode = str(setting.get("risk_mode") or "percent")
+    base_slot = float(tier.get("slot_usd") or tier.get("start") or 1000.0)
+    if mode == "percent":
+        risk_d = rv * max(0.0, float(balance))
+        notional = min(base_slot, risk_d / stop) if stop > 0 else 0.0
+    elif mode == "dollar":
+        risk_d = rv * float(tier.get("unit") or 1.0)
+        notional = min(base_slot, risk_d / stop) if stop > 0 else 0.0
+    else:
+        risk_d = rv * max(0.0, float(balance))
+        notional = base_slot
+    return risk_d, notional, stop
+
+
+def _entry_rule_text(setting: dict) -> str:
+    params = setting.get("params") or {}
+    if str(setting.get("family") or "") == "hump":
+        th = float(params.get("threshold") or 0.02)
+        return (f"Hump — +{_pct(th)} rise from the swing low on any of the 13 coins")
+    mins = int(params.get("mins") or 24)
+    mv = float(params.get("mv") or 0.025)
+    return (f"Thrust — +{_pct(mv)} move over {mins} min on any of the 13 coins")
+
+
+def format_plan_lines(setting: dict, tier_key: str, tier: dict,
+                      balance: float, notional: float, risk_d: float,
+                      entry: float | None = None) -> list[str]:
+    stop = float(setting.get("stop") or 0.05)
+    hold = int(setting.get("hold") or 720)
+    steps = plan_steps(setting)
+    lines = [
+        f"FULL PLAN — ${tier_key} contest · risk {_pct(float(setting.get('risk_value') or 0.05))} per trade = {_usd(risk_d)}",
+        f"Entry: {_entry_rule_text(setting)}",
+        f"Size: {_usd(notional)} (tier slot cap {_usd(float(tier.get('slot_usd') or 0))})",
+    ]
+    for i, st in enumerate(steps, 1):
+        amt = notional * st["frac_of_orig"]
+        lines.append(f"{i}. {st['label']}: sell {st['desc']} = {_usd(amt)}")
+    stop_px = f" ({sp.px(entry * (1.0 - stop))})" if entry else ""
+    lines.append(f"Stop: -{_pct(stop)}{stop_px} — sell 100% of what is left")
+    lines.append(f"Hold limit: {hold} min ({hold / 60:g} h) — sell 100% of what is left")
+    goal = setting.get("goal")
+    goal_txt = ("Goal: none" if goal is None else
+                f"Goal: +{_pct(float(goal))} — sell 100% of what is left")
+    gate_txt = str(setting.get("gate") or "none")
+    rotate_txt = "No rotation" if setting.get("no_rotate") else "Rotation on"
+    lines.append(f"{goal_txt} · Gate: {gate_txt} · {rotate_txt}")
+    return lines
+
+
+def format_buy_push(pair: str, entry: float, notional: float, risk_d: float,
+                    balance: float, tier_key: str, tier: dict, setting: dict,
+                    reasons: str, full_plan: bool, now: datetime | None = None) -> str:
+    c = _coin_short(pair)
+    goal = setting.get("goal")
+    stop = float(setting.get("stop") or 0.05)
+    hold = int(setting.get("hold") or 720)
+    at = now or datetime.now(MST)
+    out_by = at + timedelta(minutes=hold)
+    goal_txt = ("none — sell half at +1%, then 3-step ladder +1%/+3%/+6%"
+                if goal is None else f"+{_pct(float(goal))}")
+    lines = [
+        f"Buy {c} Now — {_usd(notional)}",
+        f"in {sp.px(entry)} · stop {sp.px(entry * (1.0 - stop))} · goal {goal_txt}",
+        f"get out by {out_by:%H:%M} MST ({hold} min) · risk {_pct(float(setting.get('risk_value') or 0.05))} ({_usd(risk_d)})",
+        f"why: {reasons}",
+    ]
+    if full_plan:
+        lines.append("")
+        lines.extend(format_plan_lines(setting, tier_key, tier, balance,
+                                       notional, risk_d, entry=entry))
+    return "\n".join(lines)
+
+
+def format_sell_step_push(pair: str, entry: float, notional: float,
+                          kind: str, step: dict | None,
+                          remaining_before: float, last_px: float | None = None,
+                          reason: str | None = None,
+                          goal: float | None = None,
+                          stop: float | None = None,
+                          hold: int | None = None) -> str:
+    """A hand-copyable sell push for one step, goal, stop or hold expiry."""
+    c = _coin_short(pair)
+    rem_usd = notional * max(0.0, remaining_before)
+    stop_frac = float(stop if stop is not None else 0.05)
+    hold_min = int(hold if hold is not None else 720)
+    if kind in ("stop", "time", "goal"):
+        if kind == "stop":
+            if stop_frac < 0:
+                word = f"STOP HIT (entry +{_pct(-stop_frac)})"
+            else:
+                word = f"STOP HIT (-{_pct(stop_frac)})"
+        elif kind == "time":
+            word = f"HOLD LIMIT {hold_min / 60:g}H ({hold_min} min)"
+        else:
+            word = f"GOAL HIT (+{_pct(float(goal or 0.0))})"
+        head = f"SELL {c} NOW — {word}"
+        lines = [head, f"Sell 100% of what is left = {_usd(rem_usd)}",
+                 f"100% of your remaining position ({_usd(rem_usd)})"]
+        if last_px:
+            lines.append(f"last {sp.px(last_px)}")
+    else:
+        st = step or {}
+        pct_level = float(st.get("level") or 0.0)
+        amt = notional * float(st.get("frac_of_orig") or 0.0)
+        rem_after = max(0.0, remaining_before - float(st.get("frac_of_orig") or 0.0))
+        head = f"SELL {c} NOW — {st.get('label') or 'SELL STEP'}"
+        lines = [head,
+                 f"Sell {st.get('desc') or ''} = {_usd(amt)}",
+                 f"Target price {sp.px(entry * (1.0 + pct_level))} (+{_pct(pct_level)} from entry {sp.px(entry)})"
+                 + (f" · last {sp.px(last_px)}" if last_px else "")
+                 + f" · after this {_usd(notional * rem_after)} left"]
+    if reason:
+        lines.append(f"why: {reason}")
+    return "\n".join(lines)
+
+
+def _spread_reason(pair: str, strength: float, setting: dict, notional: float,
+                   spreads: dict, min_strength: float | None = None) -> str:
+    params = setting.get("params") or {}
+    spct = _spread_pct(spreads, pair)
+    if str(setting.get("family") or "") == "hump":
+        th = float(params.get("threshold") or 0.02)
+        return (f"HUMP — +{_pct(strength)} from the swing low "
+                f"(rule +{_pct(th)}) on any of the 13 coins · "
+                f"spread {spct:.3f}% (about {_usd(notional * spct / 100.0)} on this size)")
+    mins = int(params.get("mins") or 24)
+    mv = float(params.get("mv") or 0.025)
+    return (f"THRUST — +{_pct(strength)} move over {mins} min "
+            f"(rule +{_pct(mv)}) on any of the 13 coins · "
+            f"spread {spct:.3f}% (about {_usd(notional * spct / 100.0)} on this size)")
+
+
+# ── State / scanning ────────────────────────────────────────────────────
+def _default_send(text: str, prio: str, attempt: str, **kw) -> bool:
+    """The ONE phone push path: Scout Pro's _push_to_phone.
+
+    The racer's own hand-followable text and plan are kept verbatim
+    (keep_text=True); the call adds the Scout Pro rules (one push per trade,
+    ledger, popup journal) to the same push that already carries the words.
+    """
+    import background_scanner as bs
+    side = str(kw.get("signal_side") or "")
+    res = bs._push_to_phone(
+        text,
+        title=kw.get("title") or "Scout Pro",
+        signal_side=(side or None),
+        keep_text=True,
+        trade_key=kw.get("trade_key"),
+        ledger_price=kw.get("ledger_price"),
+        ledger_price_source=kw.get("ledger_price_source"),
+        record_ledger=bool(kw.get("record_ledger", True)),
+        journal_kind=kw.get("journal_kind") or ("BUY" if side == "buy" else "GET OUT"),
+        pair_window=False,
+    )
+    if not isinstance(res, dict):
+        return False
+    if res.get("skipped"):
+        return True  # already claimed/sent through the shared push path
+    return bool(res.get("ok") or res.get("confirmed")
+                or res.get("delivery") in ("sent", "dry_run", "retry_queued"))
+
+
+def _queue_push(state: dict, text: str, kind: str, prio: str,
+                trade_key: str, mark_plan: bool = False, now: float | None = None,
+                signal_side: str | None = None,
+                ledger_price: float | None = None,
+                ledger_price_source: str | None = None,
+                record_ledger: bool = True,
+                journal_kind: str | None = None):
+    ts = time.time() if now is None else float(now)
+    item = {
+        "id": f"{trade_key}-{kind}-{int(ts * 1000)}",
+        "text": text,
+        "title": "Scout Pro",
+        "prio": prio,
+        "kind": kind,
+        "trade_key": trade_key,
+        "attempts": 0,
+        "next_ts": ts,
+        "mark_plan": bool(mark_plan),
+        "signal_side": signal_side,
+        "ledger_price": ledger_price,
+        "ledger_price_source": ledger_price_source,
+        "record_ledger": bool(record_ledger),
+        "journal_kind": journal_kind,
+    }
+    state.setdefault("push_queue", []).append(item)
+
+
+def flush_pushes(state: dict, send_fn=None, now: float | None = None) -> int:
+    """Send due pushes. Returns number accepted. Never uses real phone in tests."""
+    ts = time.time() if now is None else float(now)
+    fn = send_fn or _default_send
+    sent = 0
+    if send_fn is None:
+        # The shared push path keeps its own retry queue (no topic / failed
+        # send); drain it here too so the racer process delivers those.
+        try:
+            import background_scanner as _bs_retry
+            _bs_retry._process_push_retries()
+        except Exception as exc:
+            logger.debug("racer live push retry drain skipped: %s", exc)
+    q = list(state.get("push_queue") or [])
+    keep = []
+    for item in q:
+        key = str(item.get("trade_key") or "")
+        if key and _push_already_sent(key, ts):
+            if item.get("mark_plan"):
+                state["plan_announced"] = True
+            logger.info("racer live push already in push_sent — skipped: %s", key)
+            continue
+        if ts < float(item.get("next_ts") or 0.0):
+            keep.append(item)
+            continue
+        attempts = int(item.get("attempts") or 0)
+        if attempts >= 2:
+            continue
+        attempt_label = "try 1" if attempts == 0 else "try 2"
+        ok = False
+        try:
+            ok = bool(fn(item["text"], item["prio"], attempt_label,
+                         title=item.get("title") or "Scout Pro",
+                         kind=item.get("kind") or "other",
+                         trade_key=item.get("trade_key"),
+                         signal_side=item.get("signal_side"),
+                         ledger_price=item.get("ledger_price"),
+                         ledger_price_source=item.get("ledger_price_source"),
+                         record_ledger=item.get("record_ledger", True),
+                         journal_kind=item.get("journal_kind")))
+        except Exception as exc:
+            logger.warning("racer live push error (%s): %s", item.get("trade_key"), exc)
+        if ok:
+            sent += 1
+            if item.get("mark_plan"):
+                state["plan_announced"] = True
+            if key and fn is not _default_send:
+                # _default_send goes through _push_to_phone's claim, which
+                # already wrote push_sent under the cross-process lock.
+                try:
+                    _mark_push_sent(key, ts)
+                except Exception as exc:
+                    logger.warning("racer live push_sent write failed (%s): %s", key, exc)
+        else:
+            attempts += 1
+            if attempts < 2:
+                item["attempts"] = attempts
+                item["next_ts"] = ts + PUSH_RETRY_S
+                keep.append(item)
+            else:
+                logger.warning("racer live push FAILED twice: %s %s",
+                               item.get("kind"), item.get("trade_key"))
+    state["push_queue"] = keep
+    return sent
+
+
+def _ensure_state(state: dict, con: sqlite3.Connection, cutoff: int,
+                  rule_hash: str, now: float) -> dict:
+    if (isinstance(state, dict) and state.get("open")
+            and state.get("rule_hash")
+            and state.get("rule_hash") != rule_hash):
+        pairs = sorted({str(p.get("pair") or "?")
+                        for p in (state.get("open") or [])})
+        raise RuleChangeBlocked(
+            "RULE CHANGE REFUSED — open position(s) " + ", ".join(pairs)
+            + f"; active rule hash {str(state.get('rule_hash'))[:12]} -> "
+            + f"{rule_hash[:12]} while a position is open. State and position "
+            + "kept unchanged; close the position before changing the live rule."
+        )
+    fresh = (not state or int(state.get("version") or 0) != STATE_VERSION
+             or state.get("rule_hash") != rule_hash)
+    if fresh:
+        old_q = state.get("push_queue") if isinstance(state, dict) else []
+        old_cursor = dict((state or {}).get("coin_cursor") or {}) \
+            if isinstance(state, dict) else {}
+        if not old_cursor:
+            old_cursor = dict(_load_cursor().get("coin_cursor") or {})
+        state = {
+            "version": STATE_VERSION,
+            "rule_hash": rule_hash,
+            "started_at": _now_iso(now),
+            "plan_announced": False,
+            "coin_cursor": {},
+            "pending_signals": [],
+            "open": [],
+            "push_queue": old_q if isinstance(old_q, list) else [],
+            "missed_signals": [],
+        }
+        for pair in COINS:
+            prev = int(old_cursor.get(pair) or 0)
+            if prev > 0:
+                state["coin_cursor"][pair] = prev
+            else:
+                latest = _latest_closed_ts(con, pair, cutoff)
+                state["coin_cursor"][pair] = max(
+                    0, latest - CATCHUP_MAX_MIN * 60)
+    state.setdefault("coin_cursor", {})
+    state.setdefault("pending_signals", [])
+    state.setdefault("open", [])
+    state.setdefault("push_queue", [])
+    state.setdefault("missed_signals", [])
+    for pair in COINS:
+        if pair not in state["coin_cursor"]:
+            latest = _latest_closed_ts(con, pair, cutoff)
+            state["coin_cursor"][pair] = max(
+                0, latest - CATCHUP_MAX_MIN * 60)
+    return state
+
+
+def _weighted_exit_px(pos: dict) -> float:
+    """Weighted-average exit price of the legs recorded so far."""
+    legs = pos.get("exit_legs") or []
+    total = sum(float(x.get("frac") or 0.0) for x in legs)
+    if total <= 0:
+        return float(pos.get("last_px") or pos.get("entry_price") or 0.0)
+    return sum(float(x.get("price") or 0.0) * float(x.get("frac") or 0.0)
+               for x in legs) / total
+
+
+def _queue_sell_step(state: dict, pos: dict, st: dict, remaining_before: float,
+                     last_px: float, now: float, closing: bool = False):
+    pair = pos["pair"]
+    reason = f"{st.get('label')} — rule sell step at +{_pct(st.get('level') or 0)}"
+    text = format_sell_step_push(
+        pair, float(pos["entry_price"]), float(pos["notional"]),
+        "step", st, remaining_before, last_px=last_px, reason=reason)
+    key = f"BUY:{_coin_short(pair)}-{int(pos['entry_ts'])}|sell-{st['key']}"
+    lvl_px = float(pos["entry_price"]) * (1.0 + float(st.get("level") or 0.0))
+    _queue_push(state, text, "exit", "urgent", key, now=now,
+                signal_side="exit",
+                ledger_price=(_weighted_exit_px(pos) if closing else lvl_px),
+                ledger_price_source="racer_live_push_price",
+                record_ledger=bool(closing), journal_kind="GET OUT")
+
+
+def _queue_sell_close(state: dict, pos: dict, why: str, last_px: float,
+                      now: float, kind: str, goal: float | None = None,
+                      setting: dict | None = None,
+                      stop_override: float | None = None):
+    pair = pos["pair"]
+    rem = float(pos.get("remaining_frac") or 0.0)
+    stop_frac = float(stop_override if stop_override is not None
+                      else ((setting or {}).get("stop") or 0.05))
+    hold_min = int((setting or {}).get("hold") or 720)
+    if kind == "stop":
+        if stop_frac < 0:
+            why_txt = f"the entry +{_pct(-stop_frac)} stall stop was hit"
+        else:
+            why_txt = f"the -{_pct(stop_frac)} stop was hit"
+    elif kind == "time":
+        why_txt = f"the {hold_min} min hold limit was reached"
+    else:
+        why_txt = f"the +{_pct(float(goal or 0.0))} goal was hit"
+    text = format_sell_step_push(
+        pair, float(pos["entry_price"]), float(pos["notional"]),
+        kind, None, rem, last_px=last_px, reason=why_txt, goal=goal,
+        stop=stop_frac, hold=hold_min)
+    key = f"BUY:{_coin_short(pair)}-{int(pos['entry_ts'])}|{kind}"
+    _queue_push(state, text, f"exit-{kind}", "urgent", key, now=now,
+                signal_side="exit", ledger_price=_weighted_exit_px(pos),
+                ledger_price_source="racer_live_push_price",
+                record_ledger=True, journal_kind="GET OUT")
+
+
+def _record_exit_leg(pos: dict, frac: float, price: float, kind: str,
+                     now: float) -> None:
+    if frac <= 0:
+        return
+    pos.setdefault("exit_legs", []).append({
+        "frac": float(frac), "price": float(price),
+        "kind": str(kind), "ts": _now_iso(now),
+    })
+
+
+def _record_contest_entry(pos: dict, setting: dict) -> None:
+    import contest_account as ca
+    key = str(pos.get("trade_id") or "")
+    if not key:
+        raise ValueError("racer position has no trade_id")
+    goal = setting.get("goal")
+    rec = ca.record_racer_entry(
+        key=key, pair=pos["pair"], entry=float(pos["entry_price"]),
+        size=float(pos["notional"]), entry_time=pos.get("opened_at") or _now_iso(),
+        goal_pct=(round(float(goal) * 100.0, 4) if goal is not None else None),
+        setting=setting,
+        push_ts=pos.get("buy_push_ts") or pos.get("opened_at") or _now_iso(),
+        note="racer_live entry recorded at open; fill unknown — price from entry push",
+    )
+    pos["contest_entry_recorded"] = True
+    logger.info("racer live contest ledger ENTRY %s entry %.6f size $%.2f",
+                key, float(rec["entry"]), float(rec["size"]))
+
+
+def _record_contest_close(pos: dict, setting: dict, now: float,
+                          closed_by: str) -> None:
+    if pos.get("contest_closed"):
+        return
+    import contest_account as ca
+    legs = pos.get("exit_legs") or []
+    total_frac = sum(float(x.get("frac") or 0.0) for x in legs)
+    if total_frac <= 0:
+        raise ValueError("racer close has no exit legs")
+    exit_px = sum(float(x.get("price") or 0.0) * float(x.get("frac") or 0.0)
+                  for x in legs) / total_frac
+    sold_at = datetime.fromtimestamp(now, MST).isoformat()
+    goal = setting.get("goal")
+    goal_pct = round(float(goal) * 100.0, 4) if goal is not None else None
+    held_min = max(0.0, (now - float(pos.get("entry_ts") or now)) / 60.0)
+    note = ("racer_live exit recorded; real fills unknown — entry and exit "
+            "prices are racer push prices")
+    if abs(total_frac - 1.0) > 1e-6:
+        note += f" (exit legs sum {total_frac:.6f})"
+    res = ca.record_racer_exit(
+        key=str(pos.get("trade_id") or ""), pair=pos["pair"],
+        entry=float(pos["entry_price"]), exit=float(exit_px),
+        size=float(pos["notional"]), sold_at=sold_at,
+        goal_pct=goal_pct, held_min=str(round(held_min)),
+        closed_by=f"racer_{closed_by}",
+        exit_reason=f"racer_live {closed_by} sell pushed; fill from push price",
+        push_ts=sold_at, push_price=float(exit_px),
+        entry_source="racer_live_push_price",
+        note=note,
+        dedupe_key=f"{pos['pair']}|{sold_at}|racer_{closed_by}",
+    )
+    pos["contest_closed"] = True
+    pos["contest_close_balance"] = res.get("balance")
+    logger.info("racer live contest ledger EXIT %s exit %.6f net %s balance %s applied=%s",
+                pos.get("trade_id"), exit_px,
+                (res.get("row") or {}).get("pnl_net"), res.get("balance"),
+                res.get("applied"))
+
+
+def _queue_buy_push(state: dict, pos: dict, setting: dict, now: float,
+                    net_usd: float, figure: float) -> None:
+    """Stage the BUY push once the paper PnL reaches the tier figure."""
+    pair = pos["pair"]
+    full_plan = not bool(state.get("plan_announced"))
+    reasons = str(pos.get("buy_reason") or "RACER paper entry")
+    reasons = (f"{reasons} · paper net {_usd(net_usd)} "
+               f"at tier push figure {_usd(figure)}")
+    tier = {"slot_usd": float(pos.get("slot_usd") or pos.get("notional") or 0.0)}
+    text = format_buy_push(
+        pair, float(pos["entry_price"]), float(pos["notional"]),
+        float(pos.get("risk_usd") or 0.0),
+        float(pos.get("balance_at_entry") or 0.0),
+        str(pos.get("tier_key") or "1k"), tier, setting, reasons,
+        full_plan=full_plan,
+        now=datetime.fromtimestamp(now, MST))
+    _queue_push(state, text, "entry", "high", str(pos["trade_id"]),
+                mark_plan=full_plan, now=now,
+                signal_side="buy", ledger_price=float(pos["entry_price"]),
+                ledger_price_source="racer_live_push_price",
+                record_ledger=True, journal_kind="BUY")
+    pos["buy_push_queued"] = True
+    pos["buy_push_ts"] = _now_iso(now)
+    pos["buy_push_net_usd"] = float(net_usd)
+    logger.info("racer live BUY push staged %s paper net %s >= tier figure %s",
+                pos.get("trade_id"), _usd(net_usd), _usd(figure))
+
+
+def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
+                  now: float, push_figure: float | None = None):
+    """Check one minute's bar for every open position; queue sell pushes.
+
+    Safer order: a stop closes the remainder first; then the +goal full exit;
+    then the hold limit; only when no full exit is hit do profit steps fire.
+    If the goal and a profit step are hit on the same bar, ONLY the goal close
+    is sent (never half + ladder + goal together). remaining_frac is updated
+    before every close push so the dollar amount is never the original size.
+    """
+    stop = float(setting.get("stop") or 0.05)
+    hold_min = int(setting.get("hold") or 720)
+    goal = setting.get("goal")
+    goal = None if goal is None else float(goal)
+    keep_open = []
+    for pos in state.get("open") or []:
+        pair = pos.get("pair")
+        bar = bars_by_pair.get(pair)
+        if bar is None:
+            keep_open.append(pos)
+            continue
+        ts_bar, op, hi, lo, cl, _vol = [float(x) if i else int(x) for i, x in enumerate(bar)]
+        if ts_bar <= int(pos.get("entry_ts") or 0):
+            keep_open.append(pos)
+            continue
+        entry = float(pos["entry_price"])
+        if "buy_push_queued" not in pos:
+            pos["buy_push_queued"] = True  # legacy positions pushed at entry
+        if not pos.get("buy_push_queued"):
+            fig = float(push_figure if push_figure is not None else 0.10)
+            net_hi = _net_pnl_at(entry, max(float(hi), entry),
+                                 float(pos.get("notional") or 0.0), pair)
+            if net_hi >= fig:
+                _queue_buy_push(state, pos, setting, now, net_hi, fig)
+        done = set(pos.get("steps_done") or [])
+        steps = pos.get("plan") or plan_steps(setting)
+        rem = float(pos.get("remaining_frac") if pos.get("remaining_frac") is not None else 1.0)
+        rem = max(0.0, min(1.0, rem))
+        stop_px = float(pos.get("stop_px") or (entry * (1.0 - stop)))
+        # ITEM 4: stayed-too-long -> one-step stall tighten (dial OFF by default)
+        if (_plate_dial_on("stalled_exit_wired") and rem > 1e-9
+                and not pos.get("stall_tightened")):
+            age_min = (float(ts_bar) - float(pos.get("entry_ts") or ts_bar)) / 60.0
+            fav = max(0.0, (float(hi) - entry) / entry) if entry > 0 else 0.0
+            max_fav = max(fav, float(pos.get("max_fav_move") or 0.0))
+            pos["max_fav_move"] = max_fav
+            if age_min >= STALL_AGE_MIN and max_fav < STALL_MIN_FAVORABLE:
+                new_stop = round(entry * (1.0 + 2.0 * ROUND_TRIP_COST_PCT / 100.0), 8)
+                if new_stop > stop_px and float(cl) > new_stop:
+                    pos["stop_px"] = new_stop
+                    pos["stall_tightened"] = True
+                    pos["stall_at"] = _now_iso(now)
+                    stop_px = new_stop
+                    logger.info(
+                        "racer live STALL TIGHTEN %s age %.0fm max fav %.2f%% — "
+                        "stop moved to entry + 2x cost %.6f",
+                        pair, age_min, max_fav * 100.0, new_stop)
+        goal_px = entry * (1.0 + goal) if goal is not None else None
+        time_hit = ts_bar >= int(pos["entry_ts"]) + hold_min * 60
+        closed = False
+        close_kind = None
+        if rem > 1e-9 and lo <= stop_px:
+            pos["remaining_frac"] = rem
+            if pos.get("stop_px") and entry and stop_px > entry:
+                # moved stop above entry: negative means "entry + pct" wording
+                eff_stop = -(stop_px / entry - 1.0)
+            else:
+                eff_stop = (stop_px / entry - 1.0) if pos.get("stop_px") else stop
+            _record_exit_leg(pos, rem, stop_px, "stop", now)
+            _queue_sell_close(state, pos, "stop", cl, now, "stop",
+                              setting=setting, stop_override=eff_stop)
+            rem = 0.0
+            closed = True
+            close_kind = "stop"
+        elif rem > 1e-9 and goal is not None and hi >= goal_px:
+            pos["remaining_frac"] = rem
+            _record_exit_leg(pos, rem, goal_px, "goal", now)
+            _queue_sell_close(state, pos, "goal", cl, now, "goal",
+                              goal=goal, setting=setting)
+            rem = 0.0
+            closed = True
+            close_kind = "goal"
+        elif rem > 1e-9 and time_hit:
+            pos["remaining_frac"] = rem
+            _record_exit_leg(pos, rem, cl, "time", now)
+            _queue_sell_close(state, pos, "time", cl, now, "time", setting=setting)
+            rem = 0.0
+            closed = True
+            close_kind = "time"
+        else:
+            for st in steps:
+                if st["key"] in done or rem <= 1e-9:
+                    continue
+                lvl_px = entry * (1.0 + float(st["level"]))
+                if hi >= lvl_px:
+                    frac = min(float(st["frac_of_orig"]), rem)
+                    rem_before = rem
+                    pos["remaining_frac"] = rem_before
+                    done.add(st["key"])
+                    rem = max(0.0, rem_before - frac)
+                    pos["remaining_frac"] = rem
+                    pos.setdefault("steps_done", []).append(st["key"])
+                    _record_exit_leg(pos, frac, lvl_px, st["key"], now)
+                    _queue_sell_step(state, pos, st, rem_before, cl, now,
+                                     closing=(rem <= 1e-9))
+            if rem <= 1e-9:
+                closed = True
+                close_kind = "all_sell_steps"
+        if closed:
+            pos["remaining_frac"] = 0.0
+            if not pos.get("buy_push_queued"):
+                pos["buy_push_dropped"] = True
+                tid = str(pos.get("trade_id") or "")
+                state["push_queue"] = [
+                    it for it in (state.get("push_queue") or [])
+                    if not (str(it.get("kind")) == "entry"
+                            and str(it.get("trade_key")) == tid)]
+                logger.info("racer live %s closed before tier figure — "
+                            "no buy push, no exit push", tid)
+            pos["closed_at"] = _now_iso(now)
+            pos["close_kind"] = close_kind
+            try:
+                _record_contest_close(pos, setting, now, close_kind or "close")
+            except Exception as exc:
+                logger.error("racer live CONTEST LEDGER EXIT WRITE FAILED %s: %s",
+                             pair, exc)
+                raise
+            finally:
+                try:
+                    import background_scanner as _bs_watch
+                    _bs_watch.racer_watch_close(pair, pos.get("trade_id"))
+                except Exception as exc:
+                    logger.warning("racer live watch close failed for %s: %s",
+                                   pair, exc)
+        else:
+            pos["remaining_frac"] = rem
+            keep_open.append(pos)
+        pos["last_bar_ts"] = ts_bar
+        pos["last_px"] = cl
+    state["open"] = keep_open
+
+
+def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
+                   setting: dict, tier_key: str, tier: dict,
+                   account: dict, spreads: dict, now: float) -> bool:
+    pair = pending["pair"]
+    slots = int(tier.get("slots") or tier.get("n_slots") or 1)
+    if len(state.get("open") or []) >= slots:
+        return False  # no_rotate: skip new signal while all slots are full
+    ts_bar, op, hi, lo, cl, _vol = bar
+    entry = max(float(op), float(pending["trigger_px"]))
+    balance = float(account.get("current_balance") or tier.get("start") or 0.0)
+    if balance <= 0:
+        return False
+    risk_d, notional, _stop = _risk_values(setting, tier, balance)
+    # ITEM 5: unfavorable current tide cuts size into 0.5-1.0 (dial OFF by default)
+    tide_mult = 1.0
+    if _tide_unfavorable():
+        tide_mult = TIDE_SIZE_MULT
+        notional = float(notional) * tide_mult
+        risk_d = float(risk_d) * tide_mult
+    # CHAMPION AS ANOTHER ENTRY REASON: the Overwatch tuner weighs it with
+    # its size multiplier.  The racer's own signals keep their normal size.
+    champ = pending.get("champion") if isinstance(pending.get("champion"), dict) else None
+    champion_mult = 1.0
+    if champ:
+        try:
+            import overwatch_optimizer as _ow
+            champion_mult = max(0.5, min(1.5, float(_ow.size_multiplier() or 1.0)))
+        except Exception:
+            champion_mult = 1.0
+        if champion_mult != 1.0:
+            notional = float(notional) * champion_mult
+            risk_d = float(risk_d) * champion_mult
+    if notional <= 0:
+        return False
+    steps = plan_steps(setting)
+    pos = {
+        "pair": pair,
+        "coin": _coin_short(pair),
+        "entry_ts": int(ts_bar),
+        "entry_price": float(entry),
+        "signal_ts": int(pending["signal_ts"]),
+        "signal_px": float(pending["signal_px"]),
+        "strength": float(pending.get("strength") or 0.0),
+        "notional": float(notional),
+        "risk_usd": float(risk_d),
+        "balance_at_entry": balance,
+        "remaining_frac": 1.0,
+        "steps_done": [],
+        "exit_legs": [],
+        "trade_id": f"BUY:{_coin_short(pair)}-{int(ts_bar)}",
+        "plan": steps,
+        "opened_at": _now_iso(now),
+        "tide_size_mult": float(tide_mult),
+        "tide_state": ("OUT" if tide_mult < 1.0 else None),
+    }
+    full_plan = not bool(state.get("plan_announced"))
+    reasons = _spread_reason(pair, pos["strength"], setting, notional, spreads)
+    if champ:
+        champ_txt = (f"CHAMPION ({str(champ.get('source') or 'MOMENTUM')}) "
+                     f"{champ.get('pair') or pair} "
+                     f"{float(champ.get('confidence') or 0.0):.0f}%")
+        reasons = (champ_txt + " — scanner head-to-head pick"
+                   if pending.get("champion_only") else champ_txt + " — " + reasons)
+    pos.update({
+        "buy_push_queued": False,
+        "buy_reason": reasons,
+        "tier_key": str(tier_key),
+        "slot_usd": float(tier.get("slot_usd") or tier.get("start") or notional),
+        "champion_reason": (dict(champ) if champ else None),
+        "champion_size_mult": float(champion_mult),
+    })
+    state.setdefault("open", []).append(pos)
+    try:
+        _record_contest_entry(pos, setting)
+    except Exception as exc:
+        logger.error("racer live CONTEST LEDGER ENTRY WRITE FAILED %s: %s",
+                     _coin_short(pair), exc)
+        state["open"] = [p for p in state.get("open", []) if p is not pos]
+        raise
+    try:
+        import background_scanner as bs
+        bs.racer_trade_open(pair, pos["trade_id"], entry, ts=float(ts_bar))
+        goal = setting.get("goal")
+        bs.racer_watch_open(
+            pair, entry, notional,
+            (float(goal) * 100.0 if goal is not None else 0.0),
+            int(setting.get("hold") or 720),
+            pos["trade_id"],
+            why=f"RACER paper entry — {reasons}",
+            added=pos.get("opened_at"),
+        )
+    except Exception as exc:
+        logger.warning("racer live trade-open/watch failed for %s: %s", pair, exc)
+    logger.info("racer live PAPER ENTRY %s entry %.6f size $%.2f%s — "
+                "BUY push held until paper net reaches tier figure",
+                _coin_short(pair), entry, notional,
+                " (full plan when it fires)" if full_plan else "")
+    return True
+
+
+def scan_once(config_path: Path | None = None, state_path: Path | None = None,
+              db_path: Path | None = None, now: float | None = None,
+              send_fn=None) -> dict:
+    """One live-rule scan: entries, exits and pending push delivery."""
+    ts_now = time.time() if now is None else float(now)
+    old_cfg = os.environ.get("SCOUT_RACER_CONFIG")
+    old_state = os.environ.get("SCOUT_RACER_STATE_FILE")
+    if config_path:
+        os.environ["SCOUT_RACER_CONFIG"] = str(config_path)
+    if state_path:
+        os.environ["SCOUT_RACER_STATE_FILE"] = str(state_path)
+    try:
+        cfg = _load_config()
+        setting = cfg.get("active_setting") or {}
+        fam = str(setting.get("family") or "")
+        if fam not in ("thrust", "hump"):
+            logger.warning("racer live: active family %r is not supported — skipped",
+                           setting.get("family"))
+            return _load_state()
+        account = _account_state()
+        tier_key = _tier_key(cfg, account)
+        tier = (cfg.get("tiers") or {}).get(tier_key) or {}
+        spreads = _load_spreads()
+        rule_hash = _setting_hash(setting)
+        susp = _suspend_state(rule_hash)
+        if susp is not None:
+            _skey = str(susp.get("setting_sha256") or susp.get("rule") or "")
+            if (_last_suspend_log.get("key") != _skey
+                    or ts_now - float(_last_suspend_log.get("ts") or 0.0) >= 300.0):
+                logger.info(
+                    "racer live rule %s SUSPENDED by %s — no new entries; "
+                    "open exits still managed",
+                    susp.get("rule") or susp.get("label") or "?",
+                    susp.get("by") or "owner")
+                _last_suspend_log.update(ts=ts_now, key=_skey)
+        cutoff = _cutoff(ts_now)
+        con = _connect_ro(db_path)
+        try:
+            try:
+                state = _ensure_state(_load_state(), con, cutoff, rule_hash, ts_now)
+            except RuleChangeBlocked as exc:
+                msg = str(exc)
+                if (_last_rule_block_log.get("key") != msg
+                        or ts_now - float(_last_rule_block_log.get("ts") or 0.0) >= 60.0):
+                    logger.error("racer live %s", msg)
+                    _last_rule_block_log.update(ts=ts_now, key=msg)
+                return _load_state()
+            # Chosen champion from the scanner tournament: an additional entry
+            # reason.  It may live outside the racer's 13 coins, so add its DB
+            # pair to this scan when it is fresh and buying.
+            champ = _load_champion(ts_now)
+            pvp = None
+            pvp_state = None
+            try:
+                import pick_vs_pick as _pvp
+                pvp = _pvp
+                pvp_state = pvp.load_state()
+            except Exception as _pvp_exc:
+                logger.debug("racer live pick_vs_pick init skipped: %s", _pvp_exc)
+            champ_db = ""
+            scan_pairs = list(COINS)
+            if champ:
+                champ_db = str(champ.get("pair") or "").replace("/", "")
+                if champ_db and champ_db not in scan_pairs:
+                    scan_pairs.append(champ_db)
+                if champ_db and champ_db not in (state.get("coin_cursor") or {}):
+                    latest = _latest_closed_ts(con, champ_db, cutoff)
+                    state.setdefault("coin_cursor", {})[champ_db] = max(
+                        0, latest - CATCHUP_MAX_MIN * 60)
+            new_by_pair = {}
+            max_ts_by_pair = {}
+            for pair in scan_pairs:
+                cursor = int((state.get("coin_cursor") or {}).get(pair) or 0)
+                rows = _new_bars(con, pair, cursor, cutoff)
+                new_by_pair[pair] = rows
+                if rows:
+                    max_ts_by_pair[pair] = int(rows[-1][0])
+            by_ts: dict[int, dict[str, tuple]] = {}
+            for pair, rows in new_by_pair.items():
+                for row in rows:
+                    by_ts.setdefault(int(row[0]), {})[pair] = row
+            params = setting.get("params") or {}
+            if fam == "hump":
+                mins = 5
+                mv = float(params.get("threshold") or 0.02)
+                mv_eff = mv
+            else:
+                mins = int(params.get("mins") or 24)
+                mv = float(params.get("mv") or 0.025)
+                # ITEM 5: unfavorable current tide raises the entry bar one step
+                tide_unfav = _tide_unfavorable()
+                mv_eff = (mv + TIDE_BAR_STEP) if tide_unfav else mv
+            push_usd = float(setting.get("push_usd") or 0.1)
+            slot_usd = float(tier.get("slot_usd") or tier.get("start") or 1000.0)
+            push_figure = _tier_push_figure(account)
+            frac = push_usd / slot_usd + PUSH_BUFFER
+            try:
+                _pvp_bal = float(account.get("current_balance")
+                                 or tier.get("start") or 0.0)
+                pvp_size = _risk_values(setting, tier, _pvp_bal)[1]
+            except Exception:
+                pvp_size = float(tier.get("slot_usd") or tier.get("start") or 1000.0)
+            if pvp_state is not None:
+                # Paper-only champion mover side for the pick-vs-pick ledger.
+                # This does not place a live entry; racer entries are unchanged.
+                try:
+                    import champion_mover_picks as _cmp
+                    _cmp.sync_pvp(pvp_state, con, ts_now,
+                                  push_usd=push_usd, slot_usd=slot_usd,
+                                  rt_frac=0.0008, now=ts_now)
+                except Exception as _cmp_exc:
+                    logger.warning("champion mover pick_vs_pick sync failed: %s",
+                                   _cmp_exc)
+            missed = list(state.get("missed_signals") or [])
+            if susp is not None:
+                # Clear stale triggers even when no new bars arrive.
+                state["pending_signals"] = []
+            for ts_bar in sorted(by_ts):
+                bars_here = by_ts[ts_bar]
+                past = int(ts_bar) < int(cutoff)
+                # 1) exits first (risk management still runs on missed bars)
+                _advance_open(state, setting, bars_here, ts_bar, ts_now,
+                              push_figure=push_figure)
+                if pvp_state is not None:
+                    try:
+                        pvp.advance(pvp_state, bars_here, ts_bar,
+                                    setting=setting, size=pvp_size, now=ts_now)
+                    except Exception as _pvp_exc:
+                        logger.warning("racer live pick_vs_pick advance failed: %s",
+                                       _pvp_exc)
+                # 2) expire old pending signals
+                pend = []
+                for p in state.get("pending_signals") or []:
+                    if ts_bar > int(p.get("expires_ts") or 0):
+                        continue
+                    pend.append(p)
+                # 3) pending entry triggers at this bar (COINS order)
+                remaining_pend = []
+                counters = {"entered": 0}
+                for p in sorted(pend, key=lambda x: (COINS.index(x["pair"])
+                                                     if x["pair"] in COINS else 99,
+                                                     int(x.get("signal_ts") or 0))):
+                    pair = p["pair"]
+                    bar = bars_here.get(pair)
+                    if bar is None:
+                        remaining_pend.append(p)
+                        continue
+                    ts_b, op, hi, lo, cl, _v = bar
+                    if int(ts_b) > int(p.get("expires_ts") or 0):
+                        continue
+                    if float(hi) >= float(p["trigger_px"]):
+                        if past:
+                            # Never take a trade from a missed bar. Record it
+                            # honestly so the downtime gap is visible.
+                            msg = (f"MISSED ENTRY: {_coin_short(pair)} signal "
+                                   f"{_utc(int(p.get('signal_ts') or 0))} trigger "
+                                   f"{_utc(int(ts_b))} — too old to enter "
+                                   f"(catch-up, {max(0.0, (ts_now - int(ts_b)) / 60.0):.1f}m old)")
+                            logger.warning("racer live %s", msg)
+                            missed.append({
+                                "pair": pair, "signal_ts": int(p.get("signal_ts") or 0),
+                                "trigger_ts": int(ts_b), "reason": "too_old_catchup",
+                                "text": msg,
+                            })
+                            continue
+                        # consumed whether or not a slot was free
+                        if _open_position(state, p, bar, cfg, setting, tier_key,
+                                          tier, account, spreads, ts_now):
+                            counters["entered"] += 1
+                    else:
+                        remaining_pend.append(p)
+                # 4) new signals from this closed bar (thrust or hump)
+                for pair, bar in bars_here.items():
+                    if susp is not None:
+                        continue
+                    ts_b, op, hi, lo, cl, vol = bar
+                    if fam == "hump":
+                        if (int(ts_b) + 60) % 300 != 0:
+                            continue
+                        sig = hump_signal_strength(con, pair, int(ts_b), mv)
+                    else:
+                        sig = signal_strength(con, pair, int(ts_b), bar, mins)
+                    if sig is None:
+                        continue
+                    strength = float(sig["strength"])
+                    if strength < mv_eff:
+                        if fam == "thrust" and strength >= mv:
+                            logger.info(
+                                "racer live TIDE OUT — entry bar raised to +%.2f%% "
+                                "— skip %s +%.2f%%",
+                                mv_eff * 100.0, _coin_short(pair),
+                                strength * 100.0)
+                        continue
+                    if past:
+                        if fam == "hump":
+                            msg = (f"MISSED SIGNAL: {_coin_short(pair)} "
+                                   f"+{_pct(strength)} hump at {_utc(int(ts_b))} "
+                                   f"— too old to enter (catch-up, "
+                                   f"{max(0.0, (ts_now - int(ts_b)) / 60.0):.1f}m old)")
+                        else:
+                            msg = (f"MISSED SIGNAL: {_coin_short(pair)} "
+                                   f"+{_pct(strength)} over {mins}m at {_utc(int(ts_b))} "
+                                   f"— too old to enter (catch-up, "
+                                   f"{max(0.0, (ts_now - int(ts_b)) / 60.0):.1f}m old)")
+                        logger.warning("racer live %s", msg)
+                        missed.append({
+                            "pair": pair, "signal_ts": int(ts_b),
+                            "strength": strength, "px": float(sig["px"]),
+                            "used": sig["used"], "reason": "too_old_catchup",
+                            "text": msg,
+                        })
+                        continue
+                    if pvp_state is not None:
+                        try:
+                            pvp.arm_racer(
+                                pvp_state, pair, signal_ts=int(ts_b),
+                                signal_px=float(sig["px"]),
+                                trigger_px=float(sig["px"]) * (1.0 + frac),
+                                strength=strength,
+                                expires_ts=int(ts_b) + 60 * 60,
+                                now=ts_now,
+                                source=("racer_hump" if fam == "hump"
+                                        else "racer_thrust"))
+                        except Exception as _pvp_exc:
+                            logger.warning("racer live pick_vs_pick arm failed: %s",
+                                           _pvp_exc)
+                    _pend = {
+                        "pair": pair,
+                        "signal_ts": int(ts_b),
+                        "signal_px": float(sig["px"]),
+                        "strength": strength,
+                        "trigger_px": float(sig["px"]) * (1.0 + frac),
+                        "expires_ts": int(ts_b) + 60 * 60,
+                    }
+                    if champ and pair == champ_db:
+                        _pend["champion"] = {
+                            k: champ.get(k) for k in
+                            ("pair", "source", "confidence", "entry_price",
+                             "ts", "cvc_reason")}
+                    remaining_pend.append(_pend)
+                # Champion-only entry reason: keep own signals untouched, add
+                # the chosen champion as a second path when no entry is armed.
+                if (champ and champ_db and susp is None and champ_db in bars_here
+                        and not past
+                        and not any(p.get("pair") == champ_db for p in remaining_pend)
+                        and not any(p.get("pair") == champ_db
+                                    for p in (state.get("open") or []))):
+                    c_ts, c_op, c_hi, c_lo, c_cl, _cv = bars_here[champ_db]
+                    c_entry = float(champ.get("entry_price") or c_cl)
+                    remaining_pend.append({
+                        "pair": champ_db,
+                        "signal_ts": int(c_ts),
+                        "signal_px": float(c_cl),
+                        "strength": 0.0,
+                        "trigger_px": c_entry,
+                        "expires_ts": int(c_ts) + 60 * 60,
+                        "champion": {
+                            k: champ.get(k) for k in
+                            ("pair", "source", "confidence", "entry_price",
+                             "ts", "cvc_reason")},
+                        "champion_only": True,
+                    })
+                    logger.info(
+                        "racer live CHAMPION ENTRY armed: %s (%s %.0f%%) "
+                        "as another entry reason",
+                        _coin_short(champ_db), champ.get("source") or "MOMENTUM",
+                        float(champ.get("confidence") or 0.0))
+                state["pending_signals"] = remaining_pend
+            if len(missed) > MISSED_KEEP:
+                missed = missed[-MISSED_KEEP:]
+            state["missed_signals"] = missed
+            state["suspended"] = (
+                {"rule": susp.get("rule"), "at": susp.get("at"),
+                 "by": susp.get("by"), "reason": susp.get("reason")}
+                if susp is not None else None)
+            for pair, mts in max_ts_by_pair.items():
+                state["coin_cursor"][pair] = mts
+            flush_pushes(state, send_fn=send_fn, now=ts_now)
+            if pvp_state is not None:
+                try:
+                    pvp.save_state(pvp_state)
+                except Exception as _pvp_exc:
+                    logger.warning("racer live pick_vs_pick save failed: %s",
+                                   _pvp_exc)
+            state["last_scan_at"] = _now_iso(ts_now)
+            _save_state(state)
+            _save_cursor(state, ts_now)
+            return state
+        finally:
+            con.close()
+    finally:
+        if config_path:
+            if old_cfg is None:
+                os.environ.pop("SCOUT_RACER_CONFIG", None)
+            else:
+                os.environ["SCOUT_RACER_CONFIG"] = old_cfg
+        if state_path:
+            if old_state is None:
+                os.environ.pop("SCOUT_RACER_STATE_FILE", None)
+            else:
+                os.environ["SCOUT_RACER_STATE_FILE"] = old_state
+
+
+def _utc(ts: int) -> str:
+    return datetime.fromtimestamp(int(ts), timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+
+
+def _pid_alive_python(pid: int) -> bool:
+    try:
+        import subprocess as _sp
+        r = _sp.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
+                    capture_output=True, text=True, timeout=5)
+        return "python" in (r.stdout or "").lower()
+    except Exception:
+        return False
+
+
+def run_forever(interval: float = SCAN_INTERVAL_S):
+    try:
+        old = int(PID_PATH.read_text(encoding="ascii").strip())
+        if old != os.getpid() and _pid_alive_python(old):
+            logger.warning("racer live already running (pid %s) — exiting", old)
+            return
+    except Exception:
+        pass
+    logger.info("racer live watcher started (active rule from racer_config.json)")
+    try:
+        PID_PATH.write_text(str(os.getpid()), encoding="ascii")
+    except OSError:
+        pass
+    while True:
+        _beat()
+        try:
+            scan_once()
+        except Exception as exc:
+            logger.warning("racer live scan failed: %s", exc)
+        time.sleep(max(5.0, float(interval)))
+
+
+if __name__ == "__main__":
+    _setup_logging()
+    run_forever()

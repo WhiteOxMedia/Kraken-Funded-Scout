@@ -30,6 +30,7 @@ RUNTIME_LITERALS = [
     "sure_thing_autoweights.json", "coin_floors.json", "discipline_state.json",
     "scanner_state.json", "scanner.lock", "voice_log.jsonl", "scanner.log",
     "console_state.json", "console_prefs.json", "popup_suppressions.jsonl",
+    "telemetry.jsonl",
     "payout_track.json", "hype_now.txt", "why_rejected.txt", "pending_check.txt",
     "speech_queue", "tide_bar_reckoning_window.jsonl",
 ]

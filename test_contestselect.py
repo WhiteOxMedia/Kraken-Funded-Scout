@@ -39,7 +39,7 @@ state = tmp / "contest_account.json"
 sel = tmp / "contest_selection.json"
 
 check("0.1 the selector lists the contests the Scout knows",
-      len(cs.choices()) == 3 and [t for t, _ in cs.choices()] == [1000, 5000, 10000],
+      [t for t, _ in cs.choices()] == [1000, 10000, 25000, 100000],
       cs.choices())
 
 s = cs.select(1000, state_path=state, selection_path=sel)

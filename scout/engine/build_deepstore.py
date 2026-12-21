@@ -101,6 +101,7 @@ def build(limit: int | None = None) -> dict:
     """Merge every source per pair and write the -1h.feather store.
     Returns the summary dict (also written to _deepstore_build.txt)."""
     t0 = time.time()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     long = _cache_frame()
     pairs = sorted(long["pair"].unique())
     if limit:

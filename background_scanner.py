@@ -55,6 +55,7 @@ import near_miss as _near_miss                            # noqa: E402
 _MOVER_BRIDGE_ROUTE = "mover-bridge"                 # journalled by the gate and the shadow
 from entry_timing import apply as _entry_timing_apply    # noqa: E402
 from spend_capacity import SPEND_STAMP_VERSION         # noqa: E402
+import timing_feedback as _tf                          # noqa: E402
 
 # the drive asserts these exist on the scanner module (0.1): the seam
 # callable + the guard marker that says the wiring is live
@@ -1030,6 +1031,30 @@ def crown_cycle(exchange, results, all_data, cfg, min_conf, *, fire=None,
     return out
 
 
+class _CcxtKrakenAdapter:
+    """Adapter so scanner's KrakenAPI-shaped evaluator accepts ccxt exchange."""
+
+    def __init__(self, exchange):
+        self.exchange = exchange
+
+    def fetch_ohlcv(self, pair, interval_minutes=60, limit=200):
+        from kraken_api import KrakenAPI
+        return self.exchange.fetch_ohlcv(
+            pair, timeframe=KrakenAPI._minutes_to_timeframe(interval_minutes),
+            limit=limit)
+
+    def fetch_ticker(self, pair):
+        return self.exchange.fetch_ticker(pair)
+
+
+def _bounce_api(exchange):
+    """Return a KrakenAPI-compatible client for the bounce tournament."""
+    from kraken_api import KrakenAPI
+    if isinstance(exchange, KrakenAPI):
+        return exchange
+    return _CcxtKrakenAdapter(exchange)
+
+
 def bounce_tournament(exchange, cfg, loser_pairs: list[str]) -> tuple[Any, list[dict]]:
     """Run a tournament on yesterday's losers to find the best bounce candidate.
 
@@ -1042,6 +1067,7 @@ def bounce_tournament(exchange, cfg, loser_pairs: list[str]) -> tuple[Any, list[
     if len(loser_pairs) < 2:
         return None, []
 
+    api = _bounce_api(exchange)
     import random
     pairs = list(loser_pairs)
     random.shuffle(pairs)
@@ -1062,14 +1088,16 @@ def bounce_tournament(exchange, cfg, loser_pairs: list[str]) -> tuple[Any, list[
 
             if pair_a not in evaluated:
                 try:
-                    evaluated[pair_a] = _evaluate_single(exchange, pair_a, cfg)
-                except Exception:
+                    evaluated[pair_a] = _evaluate_single(api, pair_a, cfg)
+                except Exception as exc:
+                    logger.warning("  Bounce eval failed for %s: %s", pair_a, exc)
                     evaluated[pair_a] = ScanResult(pair=pair_a, signal=Signal(action="hold", confidence=0, price=None, reasons=["Error"]), error="error")
 
             if pair_b not in evaluated:
                 try:
-                    evaluated[pair_b] = _evaluate_single(exchange, pair_b, cfg)
-                except Exception:
+                    evaluated[pair_b] = _evaluate_single(api, pair_b, cfg)
+                except Exception as exc:
+                    logger.warning("  Bounce eval failed for %s: %s", pair_b, exc)
                     evaluated[pair_b] = ScanResult(pair=pair_b, signal=Signal(action="hold", confidence=0, price=None, reasons=["Error"]), error="error")
 
             winner, loser, reason = _compare_signals(evaluated[pair_a], evaluated[pair_b])
@@ -1116,7 +1144,7 @@ def champion_vs_champion(momentum_champion, bounce_champion) -> tuple[Any, str]:
 #    closed): every-minute Zira voice on contest positions. ALL GOOD with
 #    dollars / GET OUT NOW on exits / scalp alerts. The console visual
 #    popups are separate; this is the voice that never sleeps.
-CONTEST_WATCH_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "contest_watch.json")
+CONTEST_WATCH_JSON = os.environ.get("SCOUT_CONTEST_WATCH_FILE") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "contest_watch.json")
 # THE TRADES JOURNAL, RESOLVABLE (the test-pollutes-live-state sweep,
 # Sep 29): the realized-P&L readers and the auto-close append go through
 # this constant, so a drive rebinds ONE name to a tempdir sink instead
@@ -1133,13 +1161,20 @@ CONTEST_TRADES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "
 #    not a console-only truth) and prompts ONCE per contest at the win line.
 CONTEST_PAYCHECK_STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                       "contest_paycheck_state.json")
+CONTEST_LOSS_STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                  "contest_loss_state.json")
 
 
 def contest_standing_text(acct=None) -> str:
     """One log line: the contest graded against its FIXED baseline."""
     import contest_account as _ca
     st = _ca.standing(acct)
-    tail = "WON — take the paycheck" if st["won"] else "NOT WON"
+    if st.get("result") == "DEAD":
+        tail = "LOST — below the death line"
+    elif st["won"]:
+        tail = "WON — take the paycheck"
+    else:
+        tail = "NOT WON"
     return ("CONTEST STANDING: start $%s | win $%s (+%.0f%%) | "
             "death $%s (-%.0f%%, anchored) | now $%s | "
             "progress %+.2f%% of +%.0f%% (%.1f%% there, $%s to go) | %s"
@@ -1220,7 +1255,7 @@ def contest_paycheck_check(acct=None) -> dict:
     try:
         import contest_watchdog as _cw
         _cwrec = _cw.report_win(
-            contest_id=cid, contest_size=st["contest_size"],
+            contest_id=cid, start_balance=st["contest_size"],
             final_balance=st["current_balance"],
             won_at=new.get("updated_at"), closes_path=CONTEST_TRADES_FILE)
         logger.info("📊 WATCHDOG REPORT: %s", _cw.report_text(_cwrec))
@@ -1242,6 +1277,142 @@ def contest_paycheck_check(acct=None) -> dict:
         logger.warning("paycheck marker write failed (%s) — the re-anchor "
                        "is the primary dedupe", _pc_exc)
     return {"prompted": True, "won": True, "standing": nst}
+
+
+def contest_loss_check(acct=None) -> dict:
+    """Record a LOST contest once, grade its cause, restart at the tier start.
+
+    Runs beside the paycheck check every scanner cycle. A contest is lost when
+    the balance has reached the -3% death line. The loss is appended to
+    contest_history.jsonl (with a cause summary), graded by
+    contest_watchdog.report_loss, and the next contest starts at the tier's
+    own starting amount ($1,000 / $10,000 / $25,000 / $100,000). Best-effort
+    push and death-mandate arm never block the record or the restart.
+    """
+    import json as _json
+    import contest_account as _ca
+    s = acct or _ca.load_state()
+    st = _ca.standing(s)
+    if st.get("result") != "DEAD":
+        return {"recorded": False, "lost": False, "result": st.get("result"),
+                "standing": st}
+    cid = str(s.get("contest_id") or "")
+    # a stale caller must not restart a contest that already restarted
+    try:
+        cur = _ca.load_state()
+    except Exception:
+        cur = s
+    if str(cur.get("contest_id") or "") != cid:
+        return {"recorded": False, "lost": False, "duplicate": True,
+                "reason": "contest already restarted",
+                "standing": _ca.standing(cur)}
+    already = any(
+        str(r.get("contest_id") or "") == cid
+        and str(r.get("result") or "").lower() in ("lost", "loss", "dead")
+        for r in _ca.load_history())
+    marker = {}
+    try:
+        with open(CONTEST_LOSS_STATE, "r", encoding="utf-8") as _fh:
+            marker = _json.loads(_fh.read())
+    except Exception:
+        marker = {}
+    seen_marker = str(marker.get("contest_id") or "") == cid
+    rec = {}
+    detail = {}
+    cause = None
+    if not already:
+        try:
+            import contest_watchdog as _cw
+            rec = _cw.report_loss(
+                contest_id=cid, tier=s.get("tier"),
+                start_balance=st["contest_size"],
+                final_balance=st["current_balance"],
+                contest_high=st.get("contest_high"),
+                death_line=st["death_line"],
+                lost_at=_now_mst().isoformat(),
+                closes_path=CONTEST_TRADES_FILE,
+            )
+        except Exception as _cw_exc:
+            logger.warning("loss watchdog report failed (%s) — the loss still records",
+                           _cw_exc)
+        try:
+            _arm_death_mandate(s)
+        except Exception as _dm_exc:
+            logger.debug("death mandate arm at loss skipped: %s", _dm_exc)
+        if isinstance(rec, dict):
+            cause_obj = rec.get("cause") if isinstance(rec.get("cause"), dict) else {}
+            cause = cause_obj.get("summary")
+            detail = {
+                "days": rec.get("days"),
+                "peak_gain_pct": rec.get("peak_gain_pct"),
+                "largest_loss": cause_obj.get("largest_loss"),
+                "top_loss_pairs": cause_obj.get("top_loss_pairs"),
+                "top_loss_exits": cause_obj.get("top_loss_exits"),
+                "fees_usd": rec.get("fees_usd"),
+                "gross_usd": rec.get("gross_usd"),
+                "trades": rec.get("trades"),
+                "crossed_at": cause_obj.get("crossed_at"),
+                "crossed_by": cause_obj.get("crossed_by"),
+                "closes_after_line": cause_obj.get("closes_after_line"),
+                "duplicate_closes": cause_obj.get("duplicate_closes"),
+                "lessons": rec.get("lessons"),
+            }
+        if not cause:
+            cause = (f"balance ${st['current_balance']:,.2f} reached the "
+                     f"${st['death_line']:,.2f} death line")
+    else:
+        cause = next((r.get("cause") for r in _ca.load_history()
+                      if str(r.get("contest_id") or "") == cid
+                      and str(r.get("result") or "").lower() in ("lost", "loss", "dead")),
+                     None)
+    out = _ca.score_loss_and_restart(
+        tier=int(s.get("tier") or _ca.DEFAULT_TIER), cause=cause, detail=detail)
+    new = out.get("new") or {}
+    if not already and not seen_marker:
+        try:
+            import contest_watchdog as _cw2
+            if isinstance(rec, dict) and rec:
+                logger.warning("📉 LOSS REPORT: %s", _cw2.report_text(rec))
+                for _lesson in (rec.get("lessons") or [])[:3]:
+                    logger.warning("📉 LOSS LESSON: %s", _lesson)
+                for _miss in (rec.get("mistakes") or [])[:3]:
+                    logger.warning("📉 LOSS MISTAKE: %s", _miss)
+        except Exception as _lr_exc:
+            logger.debug("loss report log skipped: %s", _lr_exc)
+        logger.warning("CONTEST LOST: %s", cause)
+        logger.warning("  CONTEST RESTARTED AT TIER START: %s -> $%s | "
+                       "start $%s | win $%s (+%.0f%%) | death $%s (-%.0f%%)",
+                       _ca.TIERS[int(new.get("tier") or 1000)]["label"],
+                       f"{float(new.get('current_balance') or 0):,.2f}",
+                       f"{float(new.get('contest_size') or 0):,.2f}",
+                       f"{float(new.get('contest_size') or 0) * 1.12:,.2f}",
+                       _ca.PROFIT_TARGET_PCT,
+                       f"{float(new.get('contest_size') or 0) * 0.97:,.2f}",
+                       _ca.MAX_LOSS_PCT)
+        try:
+            _send_ntfy(
+                f"CONTEST LOST — ${float(s.get('current_balance') or 0):,.2f} "
+                f"reached the ${float(st['death_line']):,.2f} death line on the "
+                f"{_ca.TIERS[int(s.get('tier') or 1000)]['label']} tier. "
+                f"Cause: {str(cause)[:220]}. A new contest starts at "
+                f"${float(new.get('current_balance') or 0):,.2f}.",
+                "high", "loss", tag="chart_with_downwards_trend",
+                title="Kraken Scout - CONTEST LOST - restarted")
+        except Exception as _loss_push_exc:
+            logger.warning("loss phone alert failed (%s) — the record and "
+                           "restart stand", _loss_push_exc)
+        try:
+            with open(CONTEST_LOSS_STATE, "w", encoding="utf-8") as _fh:
+                _fh.write(_json.dumps(
+                    {"contest_id": cid,
+                     "recorded_at": _now_mst().isoformat(),
+                     "cause": str(cause)[:400],
+                     "new_contest_id": new.get("contest_id")}))
+        except Exception as _ls_exc:
+            logger.warning("loss marker write failed (%s) — the history "
+                           "record is the primary dedupe", _ls_exc)
+    return {"recorded": not already, "lost": True, "cause": cause,
+            "new": new, "tally": out.get("tally")}
 
 
 _DEATH_FLOOR_SEEN = {"halted": None}
@@ -1369,13 +1540,28 @@ def contest_watchdog_boot() -> dict:
     logger.info("📊 WATCHDOG: %s", _cw.playbook_text(doc))
     return {"ok": True, "playbook": doc}
 TRADES_ENV = "CONTEST_TRADES_FILE"
-POPUPS_JSONL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "popups.jsonl")
+_RUNTIME_DIR = os.environ.get("SCOUT_RUNTIME_DIR") or os.path.dirname(os.path.abspath(__file__))
+POPUPS_JSONL = os.environ.get("SCOUT_POPUPS_FILE") or os.path.join(_RUNTIME_DIR, "popups.jsonl")
 
 
-_popup_journal_last = {"title": "", "ts": 0.0}
+_popup_journal_last = {"title": "", "ts": 0.0, "key": ""}
+QUIET_NOTICE_FILE = os.environ.get("SCOUT_NOTICES_FILE") or os.path.join(
+    _RUNTIME_DIR, "scout_notices.jsonl")
 
 
-def popup_journal(kind: str, title: str, text: str):
+def quiet_notice(kind: str, text: str):
+    """The one quiet console notice: push fired, trade opened/closed, fatal error."""
+    try:
+        import json as _qn_json
+        row = {"ts": _now_mst().isoformat(timespec="seconds"),
+               "kind": str(kind), "text": str(text)[:300]}
+        with open(QUIET_NOTICE_FILE, "a", encoding="utf-8") as _qnf:
+            _qnf.write(_qn_json.dumps(row, ensure_ascii=False) + "\n")
+    except Exception as exc:
+        logger.debug("quiet notice write failed: %s", exc)
+
+
+def popup_journal(kind: str, title: str, text: str, once_key: str | None = None):
     """THE POPUP LEDGER (Sep 21, user rule: 'All popups are now visible from
     the console'): every BUY NOW / GET OUT NOW the scanner fires lands here,
     one JSON object per line, APPEND-ONLY — nothing (a clobbered watch, a
@@ -1386,7 +1572,14 @@ def popup_journal(kind: str, title: str, text: str):
     try:
         import json as _pj_json
         now = time.time()
-        if str(title) == _popup_journal_last["title"] and \
+        if once_key is not None:
+            # A distinct trade event (the racer's BUY + sell legs on one bar)
+            # journals each push; only the same trade key repeats within 5m.
+            if (str(once_key) == _popup_journal_last.get("key")
+                    and (now - _popup_journal_last["ts"]) < 300):
+                return
+            _popup_journal_last["key"] = str(once_key)
+        elif str(title) == _popup_journal_last["title"] and \
                 (now - _popup_journal_last["ts"]) < 300:
             return
         _popup_journal_last["title"] = str(title)
@@ -1398,6 +1591,81 @@ def popup_journal(kind: str, title: str, text: str):
             _pjf.write(_pj_json.dumps(row) + "\n")
     except Exception:
         logger.debug("popup journal write failed", exc_info=True)
+
+
+# ── THE PUSH QUALIFICATION NOTICE (Dec 17) ────────────────────────────
+# The watch tells the cherry-picker when a paper row's real net PnL reaches
+# the tier push figure (the same crossing that fires the Scout Pro push for
+# the phone). One append-only JSONL line per qualified paper trade; the
+# cherry-picker reads it read-only. A notice, never an order.
+PUSH_QUALIFICATIONS_FILE = os.environ.get("SCOUT_PUSH_QUALIFICATIONS_FILE") or os.path.join(
+    _RUNTIME_DIR, "scout_push_qualifications.jsonl")
+
+
+def notify_push_qualification(pair: str, w: dict, stamp: dict | None = None,
+                              live=None, source: str | None = None) -> dict | None:
+    """Append the one notice when a watch row's paper PnL reaches the figure."""
+    try:
+        import json as _pq_json
+        if not isinstance(w, dict):
+            return None
+        w_src = str(source or w.get("source") or "")
+        added = str(w.get("added") or "")
+        tid = str(w.get("racer_trade_id") or "")
+        key = f"{pair}|{tid or added}|{w_src}"
+        rows = []
+        try:
+            with open(PUSH_QUALIFICATIONS_FILE, "r", encoding="utf-8") as _pqf:
+                for _line in _pqf:
+                    _line = _line.strip()
+                    if not _line:
+                        continue
+                    try:
+                        rows.append(_pq_json.loads(_line))
+                    except Exception:
+                        continue
+        except FileNotFoundError:
+            pass
+        if any(str(r.get("key")) == key for r in rows[-500:]):
+            return None
+        try:
+            import contest_account as _ca_pq
+            tier = int(_ca_pq.load_state().get("tier") or 0) or None
+        except Exception:
+            tier = None
+        try:
+            import push_rule as _pr_pq
+            figure = (float(_pr_pq.push_usd(tier)) if tier
+                      else float(_pr_pq.DEFAULT_PUSH_USD))
+        except Exception:
+            figure = None
+        st = stamp or {}
+        row = {
+            "key": key,
+            "ts": _now_mst().isoformat(),
+            "action": "push_qualified",
+            "pair": str(pair),
+            "coin": str(pair).split("/")[0],
+            "source": w_src,
+            "entry": w.get("entry"),
+            "size": w.get("size"),
+            "net_pnl_usd": st.get("profit_pnl_usd", w.get("profit_pnl_usd")),
+            "profit_ts": st.get("profit_ts", w.get("profit_ts")),
+            "profit_min": st.get("profit_min", w.get("profit_min")),
+            "live_price": live,
+            "tier": tier,
+            "figure_usd": figure,
+            "trade_id": tid or None,
+        }
+        with open(PUSH_QUALIFICATIONS_FILE, "a", encoding="utf-8") as _pqf:
+            _pqf.write(_pq_json.dumps(row, ensure_ascii=False) + "\n")
+            _pqf.flush()
+        logger.info("🎯 PUSH QUALIFIED: %s net $%s reached tier figure $%s (%s) — cherry-picker told",
+                    pair, row.get("net_pnl_usd"), figure, w_src)
+        return row
+    except Exception as exc:
+        logger.warning("push qualification notice failed for %s: %s", pair, exc)
+        return None
 # ── THE POPUP-FAMINE GUARD (Nov 7, user: "flag when no popup has fired
 #    for N hours while the death line is the blocking gate") ────────────
 # Silence is ambiguous: a dead scanner and a market the gates buried both
@@ -1736,8 +2004,17 @@ EXIT_GRACE_RISE = 0.05        # ...exit_mod this much above the entry stamp
 # checks a minute missing for an hour; override with SCOUT_LOST_ROW_MIN.
 LOST_ROW_MIN = float(os.environ.get("SCOUT_LOST_ROW_MIN") or 60.0)
 TIDE_OUT_MAX = 35.0
-_tide_cache = {"ts": 0.0, "pct": None, "state": None}
+# THE CANDLE-AGE LIMIT (Dec 16): 1h breadth candles + a 5m cache. Two
+# hours allows the newest closed 1h candle (up to 60 min old) plus one
+# missed scan/replace cycle; older than that is not the live fleet.
+TIDE_MAX_AGE_MIN = 120.0
+TIDE_CACHE_DB = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "ohlcv_cache.db")
+_tide_cache = {"ts": 0.0, "pct": None, "state": None, "checked": False,
+               "fresh": False, "age_min": None, "candle_ts": None,
+               "reason": "no reading"}
 _tide_last_state = None
+_tide_behind_log = {"ts": 0.0}
 
 
 def _tide_class(pct: float) -> str:
@@ -1749,20 +2026,92 @@ def _tide_class(pct: float) -> str:
     return "FLAT"
 
 
-def _fleet_tide(max_age_s: int = 300):
-    """(breadth_pct, state) — % of the cached universe above its EMA21."""
+def _tide_stale_reason(age_min) -> str:
+    if isinstance(age_min, (int, float)):
+        return (f"newest candle {age_min:.0f} min old "
+                f"(limit {TIDE_MAX_AGE_MIN:.0f} min) — collector behind")
+    return "no fresh hourly candles — collector behind"
+
+
+def _warn_collector_behind(status: dict, now_ts: float) -> None:
+    """Log plainly that the hourly collector is behind (one line per 5 min)."""
+    if status.get("fresh"):
+        return
+    last = float(_tide_behind_log.get("ts") or 0.0)
+    if last and now_ts - last < 300.0:
+        return
+    _tide_behind_log["ts"] = now_ts
+    logger.warning("COLLECTOR BEHIND: %s — tide STALE",
+                   status.get("reason") or "no fresh hourly candles")
+
+
+def _tide_status_copy(_now: float) -> dict:
+    _st = dict(_tide_cache)
+    _ct = _st.get("candle_ts")
+    if _ct is not None:
+        try:
+            _age = max(0.0, (_now - float(_ct)) / 60.0)
+            _st["age_min"] = round(_age, 1)
+            if _age > TIDE_MAX_AGE_MIN:
+                _st.update(pct=None, state=None, fresh=False,
+                           reason=_tide_stale_reason(_age))
+        except Exception:
+            pass
+    return _st
+
+
+def _fleet_tide_status(max_age_s: int = 300, db_path: str | None = None,
+                       now_ts: float | None = None) -> dict:
+    """Full tide reading with freshness. Fresh = newest 1h candle is no
+    older than TIDE_MAX_AGE_MIN. Stale or missing -> fresh False, pct
+    None, state None, and a reason the console can show. Callers must
+    fail closed when fresh is False."""
     import time as _time
-    _now = _time.time()
-    if _tide_cache["pct"] is not None and _now - _tide_cache["ts"] < max_age_s:
-        return _tide_cache["pct"], _tide_cache["state"]
+    _now = _time.time() if now_ts is None else float(now_ts)
+    _use_cache = db_path is None and now_ts is None
+    if _use_cache and _now - float(_tide_cache.get("ts") or 0.0) < max_age_s:
+        if _tide_cache.get("checked"):
+            _st_cached = _tide_status_copy(_now)
+            if _use_cache:
+                _warn_collector_behind(_st_cached, _now)
+            return _st_cached
+        # Test/drive injection through the legacy cache shape.
+        if _tide_cache.get("pct") is not None:
+            return {"pct": _tide_cache.get("pct"),
+                    "state": _tide_cache.get("state"), "fresh": True,
+                    "age_min": _tide_cache.get("age_min"),
+                    "candle_ts": _tide_cache.get("candle_ts"), "reason": ""}
+    _db = db_path or TIDE_CACHE_DB
     try:
+        if not os.path.exists(_db):
+            raise FileNotFoundError(
+                f"candle cache missing: {os.path.basename(str(_db))}")
         import sqlite3
         import pandas as _pd
         from indicators import ema as _ema
-        _cc = sqlite3.connect(os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                           "ohlcv_cache.db"))
-        _rows = _cc.execute("SELECT pair, ts, close FROM ohlcv ORDER BY pair, ts").fetchall()
-        _cc.close()
+        _cc = sqlite3.connect(_db)
+        try:
+            _rows = _cc.execute(
+                "SELECT pair, ts, close FROM ohlcv ORDER BY pair, ts").fetchall()
+        finally:
+            _cc.close()
+        if not _rows:
+            raise ValueError("no candles in candle cache")
+        _max_raw = max(float(r[1]) for r in _rows)
+        _max_s = _max_raw / 1000.0 if _max_raw > 1e11 else _max_raw
+        _age_min = max(0.0, (_now - _max_s) / 60.0)
+        if _age_min > TIDE_MAX_AGE_MIN:
+            _reason = _tide_stale_reason(_age_min)
+            _st = {"pct": None, "state": None, "fresh": False,
+                   "age_min": round(_age_min, 1), "candle_ts": _max_s,
+                   "reason": _reason}
+            if _use_cache:
+                _tide_cache.update(ts=_now, pct=None, state=None,
+                                   checked=True, fresh=False,
+                                   age_min=_st["age_min"],
+                                   candle_ts=_max_s, reason=_reason)
+                _warn_collector_behind(_st, _now)
+            return _st
         _series = {}
         for _p, _ts, _c in _rows:
             _series.setdefault(_p, []).append(_c)
@@ -1775,13 +2124,41 @@ def _fleet_tide(max_age_s: int = 300):
             if _closes[-1] > _trend:
                 _above += 1
         if _total < 10:
-            return None, None
+            raise ValueError(f"only {_total} pairs (need >= 10)")
         _pct = 100.0 * _above / _total
         _state = _tide_class(_pct)
-        _tide_cache.update(ts=_now, pct=_pct, state=_state)
-        return _pct, _state
-    except Exception:
+        _st = {"pct": _pct, "state": _state, "fresh": True,
+               "age_min": round(_age_min, 1), "candle_ts": _max_s,
+               "reason": ""}
+        if _use_cache:
+            _tide_cache.update(ts=_now, pct=_pct, state=_state,
+                               checked=True, fresh=True,
+                               age_min=_st["age_min"],
+                               candle_ts=_max_s, reason="")
+        return _st
+    except Exception as _exc:
+        _reason = str(_exc) or "tide read failed"
+        if "collector behind" not in _reason.lower():
+            _reason = f"{_reason} — collector behind"
+        _st = {"pct": None, "state": None, "fresh": False,
+               "age_min": None, "candle_ts": None, "reason": _reason}
+        if _use_cache:
+            _tide_cache.update(ts=_now, pct=None, state=None, checked=True,
+                               fresh=False, age_min=None, candle_ts=None,
+                               reason=_reason)
+            _warn_collector_behind(_st, _now)
+        return _st
+
+
+def _fleet_tide(max_age_s: int = 300, db_path: str | None = None,
+                now_ts: float | None = None):
+    """(breadth_pct, state) — % of the cached universe above its EMA21.
+    A stale or missing reading fails closed: (None, None)."""
+    _st = _fleet_tide_status(max_age_s=max_age_s, db_path=db_path,
+                             now_ts=now_ts)
+    if not _st.get("fresh"):
         return None, None
+    return _st.get("pct"), _st.get("state")
 
 
 # ── LONE WOLF EXCEPTION (user rule, Aug 31: "make an exception in low
@@ -2761,13 +3138,97 @@ def _worth_floor_frac() -> float:
 STALE_MOVE_H = 2.0
 STALE_MOVE_DROP_PCT = 1.5
 
+# ── THE PER-COIN PREDICTION MATRIX GOAL ────────────────────────────────
+# The goal watch reads each coin's goal from coin_prediction_models.json.
+# Each call re-reads the matrix when its file timestamp changes, so a newly
+# recorded proven setup (for example AVAX dip G5%) takes effect without a
+# restart.  The rotation window stays part of the goal path: open watch rows
+# keep their stamped goal, and coins without a matrix model keep the existing
+# rotation/day Volatility Engine goal below.
+PREDICTION_MODELS_FILE = (Path(__file__).resolve().parent.parent
+                          / "scout_sandbox" / "coin_prediction_models.json")
+_matrix_goal_cache = {"key": None, "goals": {}}
+
+
+def _coin_key(pair: str) -> str:
+    return str(pair or "").upper().replace("/", "").replace("-", "").strip()
+
+
+def _model_goal_pct(model: dict):
+    """Pull one model's percent goal: goal_pct is %, exit.goal is fraction."""
+    if not isinstance(model, dict):
+        return None
+    try:
+        v = float(model.get("goal_pct"))
+        if v > 0:
+            return v
+    except (TypeError, ValueError):
+        pass
+    ex = model.get("exit") if isinstance(model.get("exit"), dict) else {}
+    for src, key in ((ex, "goal_pct"), (ex, "goal"), (model, "goal")):
+        try:
+            v = float(src.get(key))
+        except (TypeError, ValueError):
+            continue
+        if v <= 0:
+            continue
+        if key == "goal" and v <= 1.0:
+            v *= 100.0
+        return v
+    return None
+
+
+def _prediction_matrix_goal_pct(pair: str, now=None):
+    """Per-coin goal from the prediction matrix, re-read for this rotation."""
+    try:
+        _rotation_window(now or _now_mst())
+    except Exception:
+        pass
+    try:
+        p = Path(PREDICTION_MODELS_FILE)
+        st = p.stat()
+        key = (str(p), st.st_mtime_ns, st.st_size)
+        if _matrix_goal_cache.get("key") != key:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+            goals = {}
+            for coin, models in (doc.get("models") or {}).items():
+                if isinstance(models, dict):
+                    models = [models]
+                best, best_rank = None, -1
+                for m in models or []:
+                    g = _model_goal_pct(m)
+                    if g is None or g <= 0:
+                        continue
+                    status = str((m or {}).get("status") or "").lower()
+                    rank = 2 if status in ("paper_forward", "proven",
+                                           "active", "proven_contest_setup") \
+                        else (1 if status else 0)
+                    if rank > best_rank:
+                        best, best_rank = g, rank
+                if best is not None:
+                    goals[_coin_key(coin)] = float(best)
+            _matrix_goal_cache["key"] = key
+            _matrix_goal_cache["goals"] = goals
+        return _matrix_goal_cache["goals"].get(_coin_key(pair))
+    except Exception as exc:
+        logger.debug("prediction matrix goal unavailable for %s: %s",
+                     pair, exc)
+        return None
+
 
 def _window_goal_pct(pair: str) -> float:
-    """The trade's % goal: the Volatility Engine's expected move (standard
-    threshold) for this coin at this rotation/day — the 'market analysis'
-    that sets 1-3% goals. Clamped to the band; moderate default when the
-    profile is young. The overwatch's micro goal bias applies to NEW goals
-    only, so an already-stamped watch row keeps the target it was fired on."""
+    """The trade's % goal: the per-coin goal from the prediction matrix when
+    that coin has a model; else the Volatility Engine's expected move
+    (standard threshold) for this coin at this rotation/day.  The matrix path
+    is re-read for the current rotation and is not clamped to the 1-3% band;
+    the fallback stays clamped to the band.  A stamped watch row keeps its
+    target."""
+    try:
+        _mg = _prediction_matrix_goal_pct(pair)
+        if _mg is not None and _mg > 0:
+            return float(_mg)
+    except Exception as exc:
+        logger.debug("matrix goal path skipped for %s: %s", pair, exc)
     base = GOAL_DEFAULT_PCT
     try:
         from volatility_engine import get_move_threshold
@@ -3005,12 +3466,15 @@ def lone_wolf_discount(exchange, pair: str, max_age_s: float = 900.0) -> tuple[i
         _cres = _co.gate(pair=pair)
         req = float(_co.required_own_move(_cres))
         _lw_scale = float(_cres.get("lw_scale") or 1.0)
-        _mode = bool(_cres.get("lone_wolf"))
+        # Fresh inputs are the permission: no stale tide, drift verdict,
+        # vol_mod, or null modifier can ever earn a discount (Dec 16).
+        _mode = (bool(_cres.get("lone_wolf"))
+                 and _cres.get("fresh_inputs") is True)
     except Exception:
         req, _lw_scale, _mode = LONE_WOLF_MOVE_MIN, 1.0, False
     big = req * 1.6                       # the old 5->8 tier ratio
-    if _ts == "OUT" and not _mode:
-        return 0, ""                      # the permission gate: hatch closed
+    if not _mode:
+        return 0, ""                      # stale/missing inputs: no discount
     _why_tail = f" ({_tp:.0f}% of the fleet up; carve req {req:.1f}%)"
     if own >= big:
         return int(round(LONE_WOLF_PTS_BIG * _lw_scale)), f"+{own:.0f}% on her own {_tide_txt}{_why_tail}"
@@ -3498,11 +3962,10 @@ def _begin_fire_snapshot(exchange, pair: str, quick_conf, **extras) -> dict:
 
 def _deep_read(exchange, pair, cfg):
     """The deep scan: the 1h x 200 strategy read behind every fire-time
-    verdict. ONE implementation (Sep 7): the champion path's closure and
-    the Sure Thing's pre-fire gate both call this — every popup is
-    brain-read BEFORE it fires (the Sep 6 post-entry waiver retired at
-    the user's call). Returns (signal, df) or (None, None). Never
-    raises — the callers own the fail-closed decision."""
+    verdict. ONE implementation (Sep 7): every popup route calls this —
+    every popup is brain-read BEFORE it fires (the Sep 6 post-entry
+    waiver retired at the user's call). Returns (signal, df) or
+    (None, None). Never raises — the callers own the fail-closed decision."""
     try:
         import pandas as _pd
         from strategy import evaluate_strategy as _eval_deep, \
@@ -4140,7 +4603,7 @@ def _weakened_fire_size(pair: str, base_spend: float,
 
 
 def _economics_plan_for(pair: str, goal_pct: float, stop_pct: float):
-    """The shared money verdict for every fire path (champion + Sure Thing).
+    """The shared money verdict for every fire path (champion + mover).
 
     Returns the strategy_economics.assess() plan, or None when the account or
     ledger cannot be read (callers fail closed: no new risk). It never writes
@@ -5099,15 +5562,52 @@ def _danger_zone_panel(exchange, pair: str, spend: float, goal_pct: float,
 # The PnL is contest_account's own arithmetic (the pair's measured round trip
 # included), i.e. exactly the dollars apply_pnl books into the balance.
 # SCOUT_PRO_PNL_USD = 0.0 disables the hold (popups fire at signal time).
-SCOUT_PRO_PNL_USD = 1.00
+SCOUT_PRO_PNL_USD = 1.00        # the default dollar: every tier but the 1k
 SCOUT_PRO_TITLE = "Scout Pro"
+
+
+def _is_contest_push_coin(coin: str | None) -> bool:
+    """True only for the 13 contest coins (Dec 19 phone push rule)."""
+    if not coin:
+        return False
+    try:
+        import scout_push as _sp_coins
+        return bool(_sp_coins.is_contest_coin(coin))
+    except Exception:
+        return False
+
+
+def _scout_push_usd() -> float:
+    """THE TIER'S FIGURE (user rule, Dec 11): the push figure for the live
+    contest tier. The number lives in push_rule.py and racer_config.json, so a
+    new tier is one line there and nothing here changes.
+
+    Dec 12: the tier is read from the LIVE contest account, not from a default
+    that only existed inside main() — that name was undefined here, so the bar
+    silently fell back to a dollar while the contest ran at the 1k tier.
+    """
+    try:
+        import push_rule as _pr
+        tier = None
+        try:
+            import contest_account as _ca_usd
+            tier = _ca_usd.load_state().get("tier")
+        except Exception as _ca_exc:
+            logger.debug("tier read unavailable (%s) — the default tier stands",
+                         _ca_exc)
+        if not tier:
+            from config import DEFAULT_CONFIG as _dc_usd
+            tier = float(_dc_usd.challenge_balance)
+        return _pr.push_usd(float(tier))
+    except Exception:
+        return SCOUT_PRO_PNL_USD
 _PENDING_BUY_POPUPS: dict = {}   # pair -> the BUY popup held for the bar
 _PENDING_BUY_MAX = 50
 _PENDING_BUY_TTL_S = 6 * 3600    # a held call nobody ever priced is not news
 _PENDING_BUY_GRACE_S = 120        # hold -> track is two steps; let them land
 
-_PENDING_BUY_STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                       "scout_pending_buys.json")
+_PENDING_BUY_STATE_FILE = os.environ.get("SCOUT_PENDING_BUYS_FILE") or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "scout_pending_buys.json")
 _PENDING_BUY_HISTORY: list = []
 
 
@@ -5171,9 +5671,16 @@ def _popup_box(title: str, message: str) -> None:
 
 
 def _hold_buy_popup(pair: str, title: str, message: str, spoken,
-                    ref_price=None, size=None, estimate_text: str = "") -> bool:
-    """Hold a BUY popup for +$1.00. The hold survives a restart."""
-    if not pair or SCOUT_PRO_PNL_USD <= 0:
+                    ref_price=None, size=None, estimate_text: str = "",
+                    rules=None, bridge_payload=None) -> bool:
+    """Hold a BUY popup for the tier figure. The hold survives a restart.
+
+    rules: the rule engine's own reasons for this buy, in plain words. They ride
+    the buy push so the phone says why it fired (breakout, move size), not just
+    the coin.
+    """
+    _bar = _scout_push_usd()
+    if not pair or not _bar or _bar <= 0:
         return False
     if not _PUSH_BUY_RE.search(str(title).lower()):
         return False
@@ -5193,14 +5700,25 @@ def _hold_buy_popup(pair: str, title: str, message: str, spoken,
                                      "dropped_at": _now_mst().isoformat(),
                                      "why": "hold queue full"})
         logger.warning("BUY popup hold queue full — dropped %s", _old)
+    # THE TRADE'S BUY-PUSH RECORD (Dec 12): the trade exists from now and has
+    # NOT sent its buy push yet. The exit gate reads this flag — no buy push,
+    # no exit push — so the record must open before the tier figure is reached.
+    _bpk = "BUY:" + str(pair).split("/")[0].upper()
+    _trade_open_load()
+    _TRADE_OPEN[_bpk] = {"id": f"{_bpk}-{int(now)}", "ts": now,
+                         "pushed": False}
+    _trade_open_save()
     _PENDING_BUY_POPUPS[pair] = {
         "title": title, "message": message, "spoken": spoken, "epoch": now,
         "ts": _now_mst().isoformat(), "armed_at": _now_mst().isoformat(),
         "ref_price": ref_price, "size": size,
         "estimate_text": str(estimate_text or ""), "fired": False,
+        "rules": [str(r)[:200] for r in (rules or [])][:4],
+        # The bridge payload is written ONLY after the buy push confirms.
+        "bridge_payload": dict(bridge_payload) if isinstance(bridge_payload, dict) else None,
     }
     _pending_buy_save()
-    logger.info("⏳ BUY NOW HELD for +$%.2f: %s", SCOUT_PRO_PNL_USD, pair)
+    logger.info("⏳ BUY NOW HELD for +$%.2f: %s", _scout_push_usd(), pair)
     return True
 
 
@@ -5214,8 +5732,11 @@ def _scout_pro_profit_stamp(w: dict, pair: str, live) -> dict | None:
                     "profit_pnl_usd": w.get("profit_pnl_usd"),
                     "profit_min": w.get("profit_min")}
         return None
+    _bar_usd = _scout_push_usd()
+    if not _bar_usd or _bar_usd <= 0:
+        return None
     net = _net_pnl_usd(w.get("entry"), live, w.get("size"), pair)
-    if net is None or net < SCOUT_PRO_PNL_USD:
+    if net is None or net < _bar_usd:
         return None
     now = _now_mst()
     stamp = {"profit_ts": now.isoformat(), "profit_pnl_usd": round(net, 2)}
@@ -5228,8 +5749,108 @@ def _scout_pro_profit_stamp(w: dict, pair: str, live) -> dict | None:
     return stamp
 
 
+def _buy_push_reason(pair: str, pend: dict) -> str:
+    """Why this buy fired, in plain words, and what the spread takes.
+
+    The rule engine's own reason line comes first (a breakout with its move
+    size and volume, a rebirth, a momentum push). The coin's measured round
+    trip is added as the cost on this size, so the phone shows what the trade
+    must earn back before it is green.
+    """
+    pick = ""
+    for r in (pend.get("rules") or []):
+        s = "".join(ch for ch in str(r) if 32 <= ord(ch) < 127).strip()
+        low = s.lower()
+        if not s or low.startswith("regime:") or low.startswith("signal confidence"):
+            continue
+        pick = s
+        break
+    parts = []
+    if pick:
+        parts.append(pick)
+    try:
+        import spread_book as _sb
+        pct = float(_sb.round_trip(pair, 0.08))
+        usd = abs(float(pend.get("size") or 0.0)) * pct / 100.0
+        parts.append(f"spread {pct:.3f}% (about ${usd:,.2f} on this size)")
+    except Exception as exc:
+        logger.debug("buy reason spread unavailable (%s): %s", pair, exc)
+    return " · ".join(parts)
+
+
+def _buy_push_text(pair: str, pend: dict) -> str:
+    """The entry push: Buy X Now, then the rule that fired and its cost."""
+    asset = str(pair).split("/")[0]
+    out = f"Buy {asset} Now"
+    why = _buy_push_reason(pair, pend)
+    if why:
+        out += chr(10) + "why: " + why
+    return out
+
+
+def _write_confirmed_buy_bridge(pair: str, payload: dict | None,
+                                push_ts: str, trade_key: str | None) -> str | None:
+    """Write the BUY bridge row only after the buy push is confirmed.
+
+    The row uses the confirmed push time and the same trade_key as the phone
+    push. No push, no row.
+    """
+    if not isinstance(payload, dict) or not payload:
+        logger.debug("Bridge BUY not written for %s: no payload on the held buy", pair)
+        return None
+    try:
+        from signal_bridge import write_buy_signal
+        _p = dict(payload)
+        _go_big = bool(_p.pop("_go_big", False))
+        _go_big_usd = float(_p.pop("_go_big_usd", 0.0) or 0.0)
+        _go_big_why = str(_p.pop("_go_big_why", "") or "")
+        _min_conf = float(_p.pop("min_confidence", 0) or 0)
+        _is_dca = bool(_p.pop("_is_dca", False))
+        _written = write_buy_signal(
+            pair=pair, action="buy",
+            confidence=float(_p.get("confidence") or 0.0),
+            entry_price=_p.get("entry_price"),
+            stop_loss=_p.get("stop_loss"),
+            take_profit=_p.get("take_profit"),
+            risk_reward=_p.get("risk_reward"),
+            position_size_usd=_p.get("position_size_usd"),
+            reasons=list(_p.get("reasons") or []),
+            source=str(_p.get("source") or "scout_auto"),
+            min_confidence=_min_conf,
+            is_dca=_is_dca,
+            tide_state=str(_p.get("tide_state") or ""),
+            tide_pct=_p.get("tide_pct"),
+            push_ts=push_ts,
+            trade_key=trade_key,
+        )
+        if _written:
+            logger.info("📡 Bridge BUY written after confirmed push: %s signal=%s "
+                        "trade_key=%s push_ts=%s", pair, _written, trade_key,
+                        push_ts)
+            if _go_big:
+                try:
+                    import go_big_week as _gbw_rec
+                    _gbw_rec.note_fire(pair=pair, usd=_go_big_usd,
+                                       why=_go_big_why)
+                    logger.info("  GO BIG WEEK: slot spent on %s ($%.0f) — "
+                                "next all-in in %.0f days",
+                                pair.split("/")[0], _go_big_usd,
+                                _gbw_rec.MIN_DAYS)
+                except Exception:
+                    logger.debug("GO BIG week record failed", exc_info=True)
+        else:
+            logger.info("Bridge BUY not written after push (duplicate/gate): "
+                        "%s trade_key=%s", pair, trade_key)
+        return _written
+    except Exception as exc:
+        logger.warning("Could not write confirmed bridge BUY for %s: %s",
+                       pair, exc)
+        return None
+
+
 def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
-    """Deliver the one BUY push earned at +$1.00. The message is Buy X Now."""
+    """Deliver the one BUY push earned at the tier figure. The message is
+    Buy X Now, with the entry, the size, the stop and the rule that fired."""
     pend = _PENDING_BUY_POPUPS.pop(pair, None)
     logger.info("🎯 %s trigger: %s — signal %s -> profit %s",
                 SCOUT_PRO_TITLE, pair, w.get("added"), stamp.get("profit_ts"))
@@ -5246,7 +5867,6 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
             push_price = float(w.get("last") or 0.0) or None
         except (TypeError, ValueError):
             push_price = None
-    w["push_ts"] = now.isoformat()
     if push_price is not None:
         w["push_price"] = round(push_price, 10)
     w["signal_entry"] = w.get("signal_entry") or w.get("entry")
@@ -5262,12 +5882,41 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
                   ". Your real entry is separate.")
     _popup_box(pend["title"], popup)
     popup_journal("BUY", pend["title"], popup)
-    _push_to_phone(f"Buy {asset} Now", title=SCOUT_PRO_TITLE)
+    _pt_kw = {"title": SCOUT_PRO_TITLE}
+    try:
+        import inspect as _insp
+        _pt_params = _insp.signature(_push_to_phone).parameters
+        if "pair" in _pt_params:
+            _pt_kw.update(pair=pair,
+                          bridge_payload=pend.get("bridge_payload"),
+                          watch_row=w)
+        if "signal_side" in _pt_params:
+            _pt_kw["signal_side"] = "buy"
+    except (TypeError, ValueError):
+        pass
+    _push_res = _push_to_phone(_buy_push_text(pair, pend), **_pt_kw)
+    # Legacy test stubs return None / True; the real function returns a dict.
+    if _push_res is None or _push_res is True:
+        _push_res = {"ok": True, "confirmed": True,
+                     "push_ts": _now_mst().isoformat(), "trade_key": None}
+    elif not isinstance(_push_res, dict):
+        _push_res = {"ok": False, "confirmed": False, "trade_key": None}
+    _confirmed = bool(_push_res.get("ok") and _push_res.get("confirmed"))
+    _pt = _push_res.get("push_ts") if _confirmed else None
+    _tkey = _push_res.get("trade_key")
+    if _confirmed and _pt:
+        w["push_ts"] = _pt
+        # ONE PATH: the bridge BUY row exists only now, after the push lands.
+        _write_confirmed_buy_bridge(pair, pend.get("bridge_payload"),
+                                    _pt, _tkey)
+        quiet_notice("TRADE OPEN", f"Trade opened — BUY {asset} confirmed")
     _PENDING_BUY_HISTORY.append({
-        "pair": pair, "fired": True, "armed_at": pend.get("armed_at"),
+        "pair": pair, "fired": bool(_confirmed), "armed_at": pend.get("armed_at"),
         "ref_price": pend.get("ref_price"), "size": pend.get("size"),
-        "push_ts": w["push_ts"], "push_price": w.get("push_price"),
+        "push_ts": _pt, "push_price": w.get("push_price"),
         "profit_ts": stamp.get("profit_ts"), "real_entry": w.get("real_entry"),
+        "trade_key": _tkey,
+        "delivery": _push_res.get("delivery") or _push_res.get("skipped"),
     })
     _pending_buy_save()
 
@@ -5284,6 +5933,20 @@ def _drop_held_buy(pair: str, why: str, force: bool = False) -> bool:
         return False
     if not force and time.time() - float(pend.get("epoch") or 0) < _PENDING_BUY_GRACE_S:
         return False
+    # THE BUY NEVER WENT OUT (Dec 12, found live on ALGO): the trade's record
+    # must say so BEFORE the hold vanishes. The exit that closes this position
+    # drops the hold first, so without this the gate would find no flag and the
+    # phone would buzz for a trade it was never told about.
+    _dpk = "BUY:" + str(pair).split("/")[0].upper()
+    _trade_open_load()
+    _drec = dict(_TRADE_OPEN.get(_dpk) or {})
+    if _drec.get("pushed") is not True:
+        _drec.setdefault("id", f"{_dpk}-{int(time.time())}")
+        _drec.setdefault("ts", time.time())
+        _drec["pushed"] = False
+        _drec["buy_dropped"] = str(why)[:200]
+        _TRADE_OPEN[_dpk] = _drec
+        _trade_open_save()
     _PENDING_BUY_POPUPS.pop(pair, None)
     _PENDING_BUY_HISTORY.append({"pair": pair, "fired": False,
                                  "dropped_at": _now_mst().isoformat(),
@@ -5304,14 +5967,28 @@ def _reconcile_held_buys(watch) -> None:
                                "outside this cycle — SOLD, tombstone or wipe)")
 
 
+def _push_to_phone_sided(text: str, signal_side: str | None = None, **kwargs):
+    """Call _push_to_phone with the signal's own side when supported."""
+    try:
+        import inspect as _insp
+        if "signal_side" in _insp.signature(_push_to_phone).parameters:
+            kwargs["signal_side"] = signal_side
+    except (TypeError, ValueError):
+        pass
+    return _push_to_phone(text, **kwargs)
+
+
 def _speak_server(text: str, rate: int = 2, push_text: str | None = None,
-                  voice: str = "", push_title: str | None = None):
+                  voice: str = "", push_title: str | None = None,
+                  signal_side: str | None = None):
     """Zira out loud from the SCANNER process — runs whether or not any
     browser is open. Same amplified speak script the console uses.
     Every line ALSO goes to the phone as a push notification (ntfy).
     push_text: a richer body for the phone than what she speaks aloud
     (the GET OUT popup's full reasons) — the voice stays short, the
     push carries everything.
+    signal_side: "buy" or "exit" from the signal itself. When present it
+    decides the phone push type; words in the body cannot change it.
     voice (legacy knob, Oct 9 revert: empty for everything now — Mira
     speaks all calls including GET OUT, the "!" carries the urgency).
     Kept so a passed-but-missing name still falls back to the script's
@@ -5375,9 +6052,16 @@ def _speak_server(text: str, rate: int = 2, push_text: str | None = None,
     # while the spoken line stays short. The wav attaches when the fresh
     # render landed (the file IS the push body on ntfy's attach route);
     # a stale/absent render ships the text alone.
-    _push_to_phone(push_text if push_text else text,
-                   wav_path=_wav_path if _render_fresh else None,
-                   title=push_title)
+    _push_to_phone_sided(push_text if push_text else text,
+                         signal_side=signal_side,
+                         wav_path=_wav_path if _render_fresh else None,
+                         title=push_title)
+
+
+def _push_dry_run() -> bool:
+    """True when test pushes must go through the real path with no phone send."""
+    return str(os.environ.get("SCOUT_PUSH_DRY_RUN", "")).strip().lower() in (
+        "1", "true", "yes", "on", "dry")
 
 
 def _push_topic() -> str | None:
@@ -5504,8 +6188,8 @@ _push_retry_q = []  # [{"text":…, "prio":…, "due": epoch, "why":…}]
 # again: "the push failed" and "no signal came" were indistinguishable
 # from the phone, and that ambiguity is what this file ends. It carries
 # no secret: the topic is recorded only as set / not set.
-PUSH_RESULTS_FILE = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "push_results.jsonl")
+PUSH_RESULTS_FILE = os.environ.get("SCOUT_PUSH_RESULTS_FILE") or os.path.join(
+    _RUNTIME_DIR, "push_results.jsonl")
 
 
 # ── ONE PUSH PER TRADE (Dec 11, user rule) ────────────────────────────
@@ -5513,34 +6197,70 @@ PUSH_RESULTS_FILE = os.path.join(
 # same trade's get-out was pushed again on every cycle it stayed open. A trade
 # is pushed ONCE, at the close, naming its cause. The claim is persisted, so a
 # restart does not re-push a trade that already rang.
-PUSH_SENT_FILE = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "push_sent.json")
+PUSH_SENT_FILE = os.environ.get("SCOUT_PUSH_SENT_FILE") or os.path.join(
+    _RUNTIME_DIR, "push_sent.json")
 _PUSH_SENT: dict = {}
 _PUSH_SENT_LOADED = {"done": False}
 _LAST_TRADE_KEY = {"k": None}
 PUSH_SENT_KEEP_S = 48 * 3600
 
 
-def _push_sent_load() -> None:
-    if _PUSH_SENT_LOADED["done"]:
-        return
-    _PUSH_SENT_LOADED["done"] = True
+def _exclusive_lock(path: str, timeout: float = 4.0):
+    """Small cross-process file lock (scanner and racer share the push files)."""
+    import contextlib
+
+    @contextlib.contextmanager
+    def _cm():
+        lock = str(path) + ".lock"
+        deadline = time.time() + timeout
+        fd = None
+        while time.time() < deadline:
+            try:
+                fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(fd, f"{os.getpid()} {time.time()}".encode("ascii"))
+                break
+            except FileExistsError:
+                try:
+                    if time.time() - os.path.getmtime(lock) > 20.0:
+                        os.unlink(lock)
+                        continue
+                except OSError:
+                    pass
+                time.sleep(0.01)
+        if fd is None:
+            raise TimeoutError(f"lock busy: {lock}")
+        try:
+            yield
+        finally:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+            try:
+                os.unlink(lock)
+            except OSError:
+                pass
+    return _cm()
+
+
+def _push_sent_read_disk() -> dict:
     try:
         with open(PUSH_SENT_FILE, "r", encoding="utf-8") as fh:
             doc = json.load(fh)
         if isinstance(doc, dict):
-            _PUSH_SENT.update({str(k): float(v) for k, v in doc.items()})
+            return {str(k): float(v) for k, v in doc.items()}
     except Exception:
         pass
+    return {}
 
 
-def _push_sent_save() -> None:
+def _push_sent_write_unlocked() -> None:
     try:
         cut = time.time() - PUSH_SENT_KEEP_S
         keep = {k: v for k, v in _PUSH_SENT.items() if v >= cut}
         _PUSH_SENT.clear()
         _PUSH_SENT.update(keep)
-        tmp = PUSH_SENT_FILE + ".tmp"
+        tmp = PUSH_SENT_FILE + f".tmp.{os.getpid()}"
         with open(tmp, "w", encoding="utf-8") as fh:
             json.dump(keep, fh, indent=1)
         os.replace(tmp, PUSH_SENT_FILE)
@@ -5548,18 +6268,52 @@ def _push_sent_save() -> None:
         logger.warning("push_sent write failed: %s", exc)
 
 
+def _push_sent_load() -> None:
+    if _PUSH_SENT_LOADED["done"]:
+        return
+    _PUSH_SENT_LOADED["done"] = True
+    _PUSH_SENT.update(_push_sent_read_disk())
+
+
+def _push_sent_save() -> None:
+    try:
+        with _exclusive_lock(PUSH_SENT_FILE):
+            disk = _push_sent_read_disk()
+            for k, v in disk.items():
+                if k not in _PUSH_SENT or float(_PUSH_SENT.get(k) or 0.0) < v:
+                    _PUSH_SENT[k] = v
+            if not _PUSH_SENT:
+                _PUSH_SENT.update(disk)
+            _push_sent_write_unlocked()
+    except Exception as exc:
+        logger.warning("push_sent write failed: %s", exc)
+
+
 def _claim_trade_push(key: str) -> bool:
     """True only for the first push of this trade. One trade, one buzz."""
-    _push_sent_load()
     if not key:
         return True
-    now = time.time()
-    if now - float(_PUSH_SENT.get(key) or 0.0) < PUSH_SENT_KEEP_S:
-        logger.info("📵 ONE PUSH PER TRADE: %s already pushed — no repeat", key)
-        return False
-    _PUSH_SENT[key] = now
-    _push_sent_save()
-    return True
+    try:
+        with _exclusive_lock(PUSH_SENT_FILE):
+            _PUSH_SENT.clear()
+            _PUSH_SENT.update(_push_sent_read_disk())
+            _PUSH_SENT_LOADED["done"] = True
+            now = time.time()
+            if now - float(_PUSH_SENT.get(key) or 0.0) < PUSH_SENT_KEEP_S:
+                logger.info("📵 ONE PUSH PER TRADE: %s already pushed — no repeat", key)
+                return False
+            _PUSH_SENT[key] = now
+            _push_sent_write_unlocked()
+            return True
+    except Exception as exc:
+        logger.warning("push_sent claim failed (%s): %s", key, exc)
+        _push_sent_load()
+        now = time.time()
+        if now - float(_PUSH_SENT.get(key) or 0.0) < PUSH_SENT_KEEP_S:
+            return False
+        _PUSH_SENT[key] = now
+        _push_sent_save()
+        return True
 
 
 # ── THE TRADE ID (Dec 11, user rule) ──────────────────────────────────
@@ -5568,38 +6322,111 @@ def _claim_trade_push(key: str) -> bool:
 # A trade now has an id: the coin and the minute it was entered. The entry
 # push claims the id; the exit push claims the id plus its cause. Two trades
 # on one coin are two ids and both buzz.
-TRADE_OPEN_FILE = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "trade_ids.json")
+TRADE_OPEN_FILE = os.environ.get("SCOUT_TRADE_OPEN_FILE") or os.path.join(
+    _RUNTIME_DIR, "trade_ids.json")
 _TRADE_OPEN: dict = {}
 _TRADE_OPEN_LOADED = {"done": False}
 
 
+def _trade_open_merge(disk: dict, local: dict) -> dict:
+    """Merge two trade-id maps: newest timestamp wins per pair; on a tie
+    keep the flags/entry price already known instead of un-pushing a trade."""
+    merged = {}
+    for src in (disk, local):
+        for k, v in (src or {}).items():
+            if not isinstance(v, dict):
+                continue
+            cur = merged.get(k)
+            if cur is None:
+                merged[k] = dict(v)
+                continue
+            try:
+                v_ts = float(v.get("ts") or 0)
+            except (TypeError, ValueError):
+                v_ts = 0.0
+            try:
+                c_ts = float(cur.get("ts") or 0)
+            except (TypeError, ValueError):
+                c_ts = 0.0
+            if v_ts > c_ts:
+                merged[k] = dict(v)
+                continue
+            if v_ts < c_ts:
+                continue
+            # Same trade at the same timestamp: a stale copy must
+            # never un-push a pushed trade, drop a dropped buy, or
+            # erase a known entry price.
+            rec = dict(cur)
+            if v.get("pushed"):
+                rec["pushed"] = True
+                if v.get("pushed_at"):
+                    rec["pushed_at"] = v["pushed_at"]
+            if v.get("entry") and not cur.get("entry"):
+                rec["entry"] = v["entry"]
+            if v.get("buy_dropped") and not cur.get("buy_dropped"):
+                rec["buy_dropped"] = v["buy_dropped"]
+            if v.get("racer"):
+                rec["racer"] = True
+            merged[k] = rec
+    return merged
+
+
 def _trade_open_load() -> None:
-    if _TRADE_OPEN_LOADED["done"]:
-        return
+    """Refresh the shared trade-id map from disk (not just once per process).
+
+    racer_live and background_scanner are separate processes. racer_live
+    registers today's trade id through racer_trade_open(), but the scanner
+    kept its first loaded copy for the whole process. On Dec 20 the scanner
+    exit watch read yesterday's closed ZEC id (BUY:ZEC-1797701244) for the
+    new racer ZEC trade (BUY:ZEC-1797774780) and pushed the 07:01 exit under
+    the old id. Refresh and merge the disk copy on every read.
+    """
     _TRADE_OPEN_LOADED["done"] = True
     try:
         with open(TRADE_OPEN_FILE, "r", encoding="utf-8") as fh:
             doc = json.load(fh)
-        if isinstance(doc, dict):
-            _TRADE_OPEN.update(doc)
     except Exception:
-        pass
+        return
+    if not isinstance(doc, dict):
+        return
+    merged = _trade_open_merge(doc, _TRADE_OPEN)
+    _TRADE_OPEN.clear()
+    _TRADE_OPEN.update(merged)
 
 
 def _trade_open_save() -> None:
     try:
-        cut = time.time() - 48 * 3600
-        keep = {k: v for k, v in _TRADE_OPEN.items()
-                if float((v or {}).get("ts") or 0) >= cut}
-        _TRADE_OPEN.clear()
-        _TRADE_OPEN.update(keep)
-        tmp = TRADE_OPEN_FILE + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as fh:
-            json.dump(keep, fh, indent=1)
-        os.replace(tmp, TRADE_OPEN_FILE)
+        with _exclusive_lock(TRADE_OPEN_FILE):
+            try:
+                with open(TRADE_OPEN_FILE, "r", encoding="utf-8") as fh:
+                    disk = json.load(fh)
+                disk = disk if isinstance(disk, dict) else {}
+            except Exception:
+                disk = {}
+            merged = _trade_open_merge(disk, _TRADE_OPEN)
+            cut = time.time() - 48 * 3600
+            keep = {k: v for k, v in merged.items()
+                    if float((v or {}).get("ts") or 0) >= cut}
+            _TRADE_OPEN.clear()
+            _TRADE_OPEN.update(keep)
+            tmp = TRADE_OPEN_FILE + f".tmp.{os.getpid()}"
+            with open(tmp, "w", encoding="utf-8") as fh:
+                json.dump(keep, fh, indent=1)
+            os.replace(tmp, TRADE_OPEN_FILE)
     except Exception as exc:
         logger.warning("trade_ids write failed: %s", exc)
+
+
+def _buy_rec_key(pk: str | None) -> str | None:
+    """The trade's OWN record key for a push key, whichever side it names.
+
+    A trade row is opened on the buy side and closed on the sell side; looking
+    it up by "SELL:X" found nothing, which is how exits used to lose their
+    trade id (and, after Dec 12, how they lost their buy-push flag).
+    """
+    if not pk or ":" not in str(pk):
+        return None
+    return "BUY:" + str(pk).split(":", 1)[1]
 
 
 def _trade_key_for(pk: str | None, is_sell: bool, now: float,
@@ -5609,27 +6436,85 @@ def _trade_key_for(pk: str | None, is_sell: bool, now: float,
     if not pk:
         return f"unknown-{int(now)}"
     if not is_sell:
-        tid = f"{pk}-{int(now)}"
-        _TRADE_OPEN[pk] = {"id": tid, "ts": now}
+        # KEEP THE ROW (Dec 12): the entry text is stamped into this record
+        # before the id is asked for, and pushed must survive the same write.
+        rec = dict(_TRADE_OPEN.get(pk) or {})
+        tid = rec.get("id")
+        if not tid or now - float(rec.get("ts") or 0.0) > 6 * 3600:
+            tid = f"{pk}-{int(now)}"
+            rec = {"id": tid, "ts": now, "pushed": False}
+        rec.setdefault("pushed", False)
+        _TRADE_OPEN[pk] = rec
         _trade_open_save()
         return tid
-    rec = _TRADE_OPEN.get(pk) or {}
+    rec = _TRADE_OPEN.get(_buy_rec_key(pk)) or {}
     tid = rec.get("id")
     if not tid or now - float(rec.get("ts") or 0) > 24 * 3600:
         tid = f"{pk}-orphan-{int(now // 3600)}"
     return f"{tid}|{kind or 'exit'}"
 
 
+def _mark_trade_pushed(pk: str | None, trade_id: str | None = None) -> None:
+    """THE BUY PUSH LANDED (Dec 12): the trade's buy push went out, so its
+    exit may buzz the phone. Set only after the send was accepted."""
+    if not pk:
+        return
+    _trade_open_load()
+    rec = dict(_TRADE_OPEN.get(pk) or {})
+    if trade_id and rec.get("id") and rec.get("id") != trade_id:
+        return
+    rec["pushed"] = True
+    rec["pushed_at"] = _now_mst().isoformat()
+    _TRADE_OPEN[pk] = rec
+    _trade_open_save()
+
+
+def _exit_push_gate(pk: str | None) -> str | None:
+    """ANTHONY'S RULE (Dec 12): no buy push, no exit push.
+
+    Returns "no_buy_push" when this trade never sent its buy push — the exit
+    then goes to the record only. A trade that opened before this rule carries
+    no flag and is judged as it always was; an unreadable alert (no coin) is
+    never silenced.
+    """
+    if not pk:
+        return None
+    _trade_open_load()
+    _key = _buy_rec_key(pk) or ""
+    rec = _TRADE_OPEN.get(_key) or {}
+    if "pushed" not in rec:
+        # a trade armed before this rule has no flag. If its buy is still held
+        # (the hold survives a restart), the buy never reached the bar: the
+        # exit is held back. A genuinely old row is judged as it always was.
+        _coin = _key.split(":", 1)[1] if ":" in _key else ""
+        if _coin and any(str(p).split("/")[0].upper() == _coin
+                         for p in _PENDING_BUY_POPUPS):
+            return "no_buy_push"
+        return None
+    return None if rec.get("pushed") is True else "no_buy_push"
+
+
 def _record_push_result(kind: str, ok: bool, http_code, error,
                         attempt: str = "", title: str | None = None,
-                        trade_key: str | None = None) -> dict:
+                        trade_key: str | None = None,
+                        skipped: str | None = None,
+                        text: str | None = None,
+                        mode: str = "live",
+                        book: str | None = None,
+                        trade_id: str | None = None,
+                        pnl_usd=None,
+                        record_file: str | None = None) -> dict:
     """Append one push result and write the same line to the log.
 
     Never raises: a record that cannot be written must not stop a push.
+    The full push text is stored so the phone copy can be checked later.
+    Live and paper pushes share this one record and the same fields.
+    mode is only a label: "live" or "paper".
     """
     row = {
         "time": _now_mst().isoformat(),
         "kind": str(kind or "other"),
+        "mode": str(mode or "live"),
         "topic_set": bool(_push_topic()),
         "http_code": (int(http_code) if http_code is not None else None),
         "ok": bool(ok),
@@ -5637,13 +6522,23 @@ def _record_push_result(kind: str, ok: bool, http_code, error,
         "attempt": str(attempt or ""),
         "title": str(title or "")[:80],
         "trade_key": (trade_key or _LAST_TRADE_KEY.get("k")),
+        "text": (str(text) if text is not None else None),
+        "book": (str(book) if book else None),
+        "at": _now_mst().isoformat(),
+        "sent": bool(ok),
+        "http": (int(http_code) if http_code is not None else None),
+        "trade_id": trade_id,
+        "pnl_usd": (round(float(pnl_usd), 2)
+                    if pnl_usd is not None else None),
+        "phone_skipped": (str(skipped) if skipped else None),
     }
+    _path = record_file or PUSH_RESULTS_FILE
     try:
-        with open(PUSH_RESULTS_FILE, "a", encoding="utf-8") as fh:
+        with open(_path, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row) + "\n")
     except Exception as exc:
         logger.warning("push result write FAILED (%s) — the record is lost: %s",
-                       PUSH_RESULTS_FILE, exc)
+                       _path, exc)
     if row["ok"]:
         logger.info("📲 PUSH RESULT ok: %s, HTTP %s, %s",
                     row["kind"], row["http_code"], row["time"])
@@ -5657,7 +6552,14 @@ def _send_ntfy(text: str, prio: str, attempt: str, tag: str | None = None,
                attach_path: str | None = None,
                title: str | None = None,
                kind: str = "other",
-               trade_key: str | None = None) -> bool:
+               trade_key: str | None = None,
+               mode: str = "live",
+               book: str | None = None,
+               trade_id: str | None = None,
+               pnl_usd=None,
+               record_file: str | None = None,
+               topic_override: str | None = None,
+               urlopen_fn=None) -> bool:
     """One logged ntfy attempt. True only on an HTTP accept — which is
     delivery to the server, never proof the PHONE received it.
     attach_path: when given and readable, the call rides ntfy's file
@@ -5666,10 +6568,25 @@ def _send_ntfy(text: str, prio: str, attempt: str, tag: str | None = None,
     context and the phone gets the rendered voice as tap-to-play audio
     (the out-of-coverage leg: service returns, the play button is there)."""
     _LAST_TRADE_KEY["k"] = trade_key
-    topic = _push_topic()
+    _rec_kw = dict(mode=mode, book=book, trade_id=trade_id,
+                   pnl_usd=pnl_usd, record_file=record_file)
+    # NEW RULE (Dec 19): a paper push never reaches any phone route.
+    if str(mode or "live") == "paper":
+        _record_push_result(kind, False, None, "paper_not_pushed", "not sent",
+                            title, trade_key=trade_key,
+                            skipped="paper_not_pushed", text=text, **_rec_kw)
+        return False
+    if _push_dry_run():
+        logger.info("🧪 DRY RUN push ok (%s, %s): %s",
+                    attempt, kind, str(text)[:90])
+        _record_push_result(kind, True, None, "dry_run", attempt, title,
+                            trade_key=trade_key, text=text, **_rec_kw)
+        return True
+    topic = topic_override if topic_override is not None else _push_topic()
     if not topic:
         logger.warning("phone push skipped (%s) — no push_topic.txt", attempt)
-        _record_push_result(kind, False, None, "no push_topic.txt", attempt, title)
+        _record_push_result(kind, False, None, "no push_topic.txt", attempt, title,
+                            text=text, **_rec_kw)
         return False
     _status = None
     try:
@@ -5691,7 +6608,8 @@ def _send_ntfy(text: str, prio: str, attempt: str, tag: str | None = None,
             req = urllib.request.Request(
                 f"https://ntfy.sh/{urllib.parse.quote(topic)}",
                 data=str(text).encode("utf-8"), headers=_headers)
-        with urllib.request.urlopen(req, timeout=20 if attach_path else 10) as _resp:
+        _opener = urlopen_fn or urllib.request.urlopen
+        with _opener(req, timeout=20 if attach_path else 10) as _resp:
             _status = int(getattr(_resp, "status", 0) or 0)
             try:
                 import json as _json
@@ -5704,20 +6622,26 @@ def _send_ntfy(text: str, prio: str, attempt: str, tag: str | None = None,
             logger.warning("phone push REJECTED HTTP %s (%s) — the phone "
                            "missed: %s", _status, attempt, str(text)[:90])
             _record_push_result(kind, False, _status, f"HTTP {_status}",
-                                attempt, title)
+                                attempt, title, text=text, **_rec_kw)
             return False
-        logger.info("📲 PUSHED (%s, %s, HTTP %s, id %s, title %r)%s: %s",
-                    prio, attempt, _status or "?", _mid,
+        logger.info("📲 sent ok (%s): prio %s, HTTP %s, id %s, title %r%s: %s",
+                    attempt, prio, _status or "?", _mid,
                     _headers.get("Title", ""),
                     " +voice" if attach_path else "", str(text)[:90])
-        _record_push_result(kind, True, _status, None, attempt, title)
+        _record_push_result(kind, True, _status, None, attempt, title,
+                            text=text, **_rec_kw)
+        try:
+            quiet_notice("PUSH", f"Phone push fired — {title or 'Kraken Scout'} ({attempt})")
+        except Exception:
+            pass
         return True
     except Exception as exc:
         # push is best-effort — the PC voice already spoke — but it is
         # never SILENT: the scanner log carries every failure
         logger.warning("phone push failed (%s, %s) — the phone missed: %s",
                        exc, attempt, str(text)[:90])
-        _record_push_result(kind, False, _status, exc, attempt, title)
+        _record_push_result(kind, False, _status, exc, attempt, title,
+                            text=text, **_rec_kw)
         return False
 
 
@@ -5733,10 +6657,30 @@ def _process_push_retries():
         if now < _r["due"]:
             continue
         _push_retry_q.remove(_r)
-        _send_ntfy(_r["text"], _r["prio"],
-                   f"attempt 2/2, first sent {now - _r['why']:.0f}s earlier",
-                   attach_path=_r.get("attach"), title=_r.get("title"),
-                   kind=_r.get("kind") or "other")
+        _ok = _send_ntfy(_r["text"], _r["prio"],
+                         f"try 2, first try was {now - _r['why']:.0f}s earlier",
+                         attach_path=_r.get("attach"), title=_r.get("title"),
+                         kind=_r.get("kind") or "other",
+                         trade_key=_r.get("trade_key"),
+                         mode=_r.get("mode") or "live",
+                         book=_r.get("book"),
+                         trade_id=_r.get("trade_id"),
+                         pnl_usd=_r.get("pnl_usd"),
+                         record_file=_r.get("record_file"),
+                         topic_override=_r.get("topic_override"),
+                         urlopen_fn=_r.get("urlopen_fn"))
+        # a retry that lands is the buy push going out — the exit gate must see it
+        if _ok and _r.get("pk") and not _r.get("sell") and _r.get("mode") != "paper":
+            _mark_trade_pushed(_r["pk"], _r.get("trade_key"))
+            # ONE PATH: a buy bridge row lands only after the retry push
+            # confirms. Use the confirmed retry time and the same trade_key.
+            _rts = _now_mst().isoformat()
+            if isinstance(_r.get("watch_row"), dict):
+                _r["watch_row"]["push_ts"] = _rts
+            if _r.get("pair") and _r.get("bridge_payload"):
+                _write_confirmed_buy_bridge(_r.get("pair"),
+                                            _r.get("bridge_payload"),
+                                            _rts, _r.get("trade_key"))
     if len(_push_retry_q) > 8:
         del _push_retry_q[8:]
 
@@ -5750,8 +6694,8 @@ def _process_push_retries():
 # connection is dead and FIXING it doesn't wait for an emergency.
 # State: push_canary.json (runtime state — gitignored; owned by the
 # running scanner like every other live store).
-_PUSH_CANARY_JSON = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "push_canary.json")
+_PUSH_CANARY_JSON = os.environ.get("SCOUT_PUSH_CANARY_JSON") or os.path.join(
+    _RUNTIME_DIR, "push_canary.json")
 _CANARY_HOUR = 9  # MST
 # Nov 13 (the operator's ask): the canary is also the only thing arriving
 # on a quiet day, so it carries the frame as well as the proof. A dead
@@ -5891,6 +6835,16 @@ def _scout_instruction(text: str, is_sell: bool, kind: str) -> str:
         bal = float(ca.load_state().get("current_balance") or 0.0)
         if bal <= 0:
             return str(text)
+        try:
+            import json as _pj
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                   "racer_config.json"), "r", encoding="utf-8") as _pf:
+                _aset = (_pj.load(_pf) or {}).get("active_setting") or {}
+        except Exception:
+            _aset = {}
+        _goal_pct = float(_aset.get("goal") or 0.005)
+        _stop_pct = float(_aset.get("stop") or 0.0075)
+        _hold_min = int(_aset.get("hold") or 180)
         con = sqlite3.connect("file:ohlcv_cache.db?mode=ro", uri=True)
         try:
             row = con.execute("select close from ohlcv1m where pair=? "
@@ -5928,32 +6882,82 @@ def _scout_instruction(text: str, is_sell: bool, kind: str) -> str:
                         break
             except Exception:
                 entry = last
-            out = sp.entry_text(pair, bal, entry, entry * 1.015, entry * 0.997, 120)
+            out = sp.entry_text(pair, bal, entry, entry * (1.0 + _goal_pct),
+                                entry * (1.0 - _stop_pct), _hold_min)
+            # THE CALL IS NAMED FIRST (Dec 12, Anthony's rule): the push opens
+            # with Buy X Now, then the size, the entry, the stop and the clock.
+            _lines = out.split(chr(10))
+            if len(_lines) > 1:
+                out = chr(10).join(_lines[1:])
+            out = f"Buy {sp.coin(pair)} Now — ${bal:,.0f}" + chr(10) + out
+            # THE REASON RIDES ALONG (Dec 12): the rule that fired and the
+            # spread it costs, carried through from the held BUY.
+            for _ln in str(text).splitlines():
+                if _ln.strip().lower().startswith("why:"):
+                    out += chr(10) + _ln.strip()
+                    break
             _trade_open_load()
             rec = _TRADE_OPEN.get(pk) or {}
             rec["entry"] = entry
             _TRADE_OPEN[pk] = rec
             _trade_open_save()
             return out
-        rec = _TRADE_OPEN.get(pk) or {}
+        rec = _TRADE_OPEN.get(_buy_rec_key(pk)) or {}
         entry = float(rec.get("entry") or last)
         net = (last / entry - 1.0) * bal - bal * 0.0008
         cause = kind.replace("exit-", "") if kind.startswith("exit-") else "stop"
         cause = {"breakout": "target", "time": "clock", "trend": "stop"}.get(cause, cause)
-        return sp.exit_text(pair, cause, last, net, bal + net)
+        _ex = sp.exit_text(pair, cause, last, net, bal + net).splitlines()
+        out = f"GET OUT NOW — Sell {sp.coin(pair)}!"
+        if len(_ex) > 1:
+            out += chr(10) + _ex[1]
+        _why = ""
+        for _ln in str(text).splitlines():
+            if _ln.strip().lower().startswith("why:"):
+                _why = _ln.strip()
+                break
+        out += chr(10) + (_why or f"WHY: {cause}")
+        for _prefix in ("position:", "goal was"):
+            for _ln in str(text).splitlines():
+                if _ln.strip().lower().startswith(_prefix):
+                    out += chr(10) + _ln.strip()
+                    break
+        out += (f"\ngoal +{_goal_pct * 100:.2f}% · hold limit "
+                f"{_hold_min} min · get out now")
+        return out
     except Exception as exc:
         logger.warning("scout instruction fell back to the old text: %s", exc)
         return str(text)
 
 
 def _push_to_phone(text: str, wav_path: str | None = None,
-                   title: str | None = None):
+                   title: str | None = None,
+                   pair: str | None = None,
+                   bridge_payload: dict | None = None,
+                   watch_row: dict | None = None,
+                   signal_side: str | None = None,
+                   keep_text: bool = False,
+                   trade_key: str | None = None,
+                   ledger_price: float | None = None,
+                   ledger_price_source: str | None = None,
+                   record_ledger: bool = True,
+                   journal_kind: str | None = None,
+                   pair_window: bool = True,
+                   paper: bool = False,
+                   paper_book: str | None = None,
+                   paper_trade_id=None,
+                   paper_pnl=None,
+                   send_enabled: bool = True,
+                   forced_skip: str | None = None,
+                   record_file: str | None = None,
+                   topic_override: str | None = None,
+                   urlopen_fn=None):
     """BUY NOW / GET OUT NOW only on the phone (user rule, Aug 30: 'Just
     have the ntfy.sh do the buy now and sell now priority alerts only';
     tightened Aug 31: ".ntfy doesn't need the 'take it' alerts. Just
     'buy now' and 'Get out now'"). Buy calls push HIGH; GET OUT / SELL /
     STOPPED OUT push URGENT — and every GET OUT-class push arms ONE
-    automatic second attempt ~60s later (attempt 2/2), because ntfy's
+    automatic second attempt ~60s later (try 2), because ntfy's
     200 says nothing about the phone. TAKE IT does NOT push — the
     take-profit nudges repeat every minute during a run (Aug 31: the
     ARB run pushed ~8 of them) and there's nothing to act on that the
@@ -5962,19 +6966,43 @@ def _push_to_phone(text: str, wav_path: str | None = None,
     far under ntfy.sh's ~60/hour rate limit (Aug 30 incident:
     every-minute position pushes burned the    quota -> 429s -> the phone
     went silent)."""
+    # ONE PATH, ONE NAME (Dec 19): live and paper Scout both use this path,
+    # the name "Scout Pro", and the same record. mode is only a label.
+    _mode = "paper" if paper else "live"
+    _book = str(paper_book) if paper_book else None
+    title = SCOUT_PRO_TITLE
+    _rec_kw = dict(mode=_mode, book=_book, record_file=record_file,
+                   trade_id=None,
+                   pnl_usd=(paper_pnl if paper else None))
     # REVIEW TRIAGE (Sep 25): classification+throttle govern both legs; the topic gates only ntfy's.
     _t = str(text).lower().strip()
-    if _t.startswith("warning"):
-        return  # warnings are voice + console only (user rule, Sep 22:
-                # "Get out or hold!" phrasing must not masquerade as a
-                # GET OUT call — that is exactly how the 06:41 loss
-                # warning pushed URGENT to the phone)
-    is_sell = bool(_PUSH_SELL_RE.search(_t))
-    is_buy = (not is_sell) and (bool(_PUSH_BUY_RE.search(_t))
-                                or bool(_PUSH_GO_BIG_RE.search(_t))
-                                or _t.startswith("go!"))
+    _push_t = (f"[{_mode}:{_book}] {_t}" if paper else _t)
+    # THE TYPE FOLLOWS THE SIGNAL (Dec 15): real callers pass signal_side
+    # ("buy" or "exit") from the signal itself. When present, the body
+    # words are never consulted for the type, so a BUY body that says
+    # "get out by 18:05" is still a BUY. The old text fallback stays only
+    # for legacy text-only callers/tests.
+    _side = str(signal_side or "").strip().lower()
+    if _side in ("buy", "entry", "long"):
+        is_sell = False
+        is_buy = True
+    elif _side in ("exit", "sell", "get_out"):
+        is_sell = True
+        is_buy = False
+    else:
+        if _t.startswith("warning"):
+            return {"ok": False, "confirmed": False, "push_ts": None,
+                    "trade_key": None, "skipped": "warning"}  # warnings are voice + console only (user rule, Sep 22:
+                    # "Get out or hold!" phrasing must not masquerade as a
+                    # GET OUT call — that is exactly how the 06:41 loss
+                    # warning pushed URGENT to the phone)
+        is_sell = bool(_PUSH_SELL_RE.search(_t))
+        is_buy = (not is_sell) and (bool(_PUSH_BUY_RE.search(_t))
+                                    or bool(_PUSH_GO_BIG_RE.search(_t))
+                                    or _t.startswith("go!"))
     if not (is_buy or is_sell):
-        return  # not a BUY NOW / GET OUT NOW alert — don't push
+        return {"ok": False, "confirmed": False, "push_ts": None,
+                "trade_key": None, "skipped": "not a buy/sell push"}
     now = time.time()
     # THE PER-PAIR WINDOW (Nov 25): the same coin cannot buzz the phone
     # twice on the same side inside PUSH_PAIR_WINDOW_S, however different
@@ -5983,18 +7011,26 @@ def _push_to_phone(text: str, wav_path: str | None = None,
     # committed at the bottom, once every gate has passed, so a muted or
     # unsent alert never spends the pair's ten minutes.
     _pk = _push_pair_key(str(text), is_sell)
-    _pp = _PUSH_PAIR_STATE.get(_pk) if _pk else None
-    if _pp and (now - _pp) < PUSH_PAIR_WINDOW_S:
-        logger.info("📵 PUSH DEDUPE: %s %s suppressed — the last phone push "
-                    "for this pair was %.1f min ago",
-                    _pk.split(":", 1)[1], "GET OUT" if is_sell else "BUY",
-                    (now - _pp) / 60.0)
-        return
-    # same text (a repeating GET OUT) pushes at most every 5 minutes
-    if _t == _push_state["text"] and (now - _push_state["ts"]) < 300:
-        return
-    _push_state["text"] = _t
-    _push_state["ts"] = now
+    _coin = (_pk.split(":", 1)[1] if _pk else "")
+    if paper and _pk:
+        _side_tag, _sym = _pk.split(":", 1)
+        _pk = f"{_side_tag}:PAPER/{_book or 'book'}/{_sym}"
+    if pair_window and not paper:
+        _pp = _PUSH_PAIR_STATE.get(_pk) if _pk else None
+        if _pp and (now - _pp) < PUSH_PAIR_WINDOW_S:
+            logger.info("📵 PUSH DEDUPE: %s %s suppressed — the last phone push "
+                        "for this pair was %.1f min ago",
+                        _pk.split(":", 1)[1], "GET OUT" if is_sell else "BUY",
+                        (now - _pp) / 60.0)
+            return {"ok": False, "confirmed": False, "push_ts": None,
+                    "trade_key": None, "skipped": "pair dedupe"}
+        # same text (a repeating GET OUT) pushes at most every 5 minutes
+        if _push_t == _push_state["text"] and (now - _push_state["ts"]) < 300:
+            return {"ok": False, "confirmed": False, "push_ts": None,
+                    "trade_key": None, "skipped": "same text recent"}
+    if not paper:
+        _push_state["text"] = _push_t
+        _push_state["ts"] = now
     # ntfy is the primary phone leg. The native charter push is a fallback
     # only, so one event cannot arrive twice.
     prio = "urgent" if is_sell else "high"
@@ -6012,41 +7048,210 @@ def _push_to_phone(text: str, wav_path: str | None = None,
             _kind = "exit"
     else:
         _kind = "entry"
-    # THE WHOLE INSTRUCTION (Dec 11): three lines a person can act on.
-    text = _scout_instruction(str(text), is_sell, _kind)
     # ONE PUSH PER TRADE (Dec 11): the key is the TRADE ID — the coin and the
     # minute it was entered — not the pair plus the cause. Two trades on one
-    # coin are two ids, so the second one still buzzes.
-    _tkey = _trade_key_for(_pk, is_sell, now, _kind)
+    # coin are two ids, so the second one still buzzes. The racer passes its
+    # own trade key so its buy and sell pushes pair in the ledger.
+    if trade_key:
+        _tkey = str(trade_key)
+        if not is_sell:
+            _trade_open_load()
+            _rec = dict(_TRADE_OPEN.get(_pk) or {}) if _pk else {}
+            if _rec.get("id") != _tkey:
+                _rec = {"id": _tkey, "ts": now, "pushed": False,
+                        "entry": ledger_price, "racer": True}
+            if ledger_price is not None:
+                _rec["entry"] = float(ledger_price)
+            _rec.setdefault("pushed", False)
+            if _pk:
+                _TRADE_OPEN[_pk] = _rec
+                _trade_open_save()
+    else:
+        _tkey = _trade_key_for(_pk, is_sell, now, _kind)
+    _rec_kw["trade_id"] = (paper_trade_id
+                           if (paper and paper_trade_id is not None)
+                           else _tkey.split("|", 1)[0])
+    # PAPER NEVER RINGS THE PHONE (Dec 19, Anthony): paper books, wick paper
+    # and test ideas go through this same Scout Pro path and record, with the
+    # same name and fields, but they record only. No ntfy, no native charter
+    # fallback, no retry queue, no ledger.
+    if paper:
+        logger.info("📵 PAPER PUSH NOT SENT: %s — record only, no phone call",
+                    _pk or "?")
+        _record_push_result(_kind, False, None, "paper_not_pushed",
+                            "not sent", title, trade_key=_tkey,
+                            skipped="paper_not_pushed", text=text, **_rec_kw)
+        return {"ok": False, "confirmed": False, "push_ts": None,
+                "trade_key": _tkey, "skipped": "paper_not_pushed",
+                "delivery": "record_only", "mode": _mode, "kind": _kind}
+    # Preserve the original message (WHY line) for the append-only ledger
+    # before _scout_instruction rewrites the exit text.
+    _orig_text = str(text)
+    # THE WHOLE INSTRUCTION (Dec 11): three lines a person can act on.
+    # The racer's own hand-followable text and plan are already complete:
+    # keep_text skips the rewrite so one push path cannot change its words.
+    if not keep_text:
+        text = _scout_instruction(str(text), is_sell, _kind)
+    # ANTHONY'S RULE (Dec 12): no buy push, no exit push. The exit is still
+    # written to the push record, with the reason, and ntfy is never called.
+    _skip = (forced_skip if forced_skip else
+             (_exit_push_gate(_pk) if is_sell else None))
+    if _skip:
+        logger.info("📵 EXIT PUSH HELD BACK (%s): %s — this trade sent no "
+                    "buy push; the exit is recorded only",
+                    _skip, _pk.split(":", 1)[1] if _pk else "?")
+        _record_push_result(_kind, False, None,
+                            "held back: no buy push went out",
+                            "not sent", title, trade_key=_tkey, skipped=_skip,
+                            text=text, **_rec_kw)
+        return {"ok": False, "confirmed": False, "push_ts": None,
+                "trade_key": _tkey, "skipped": _skip, "mode": _mode}
+    # ANTHONY'S RULE (Dec 19): phone pushes go out ONLY for contest coins.
+    # Every other coin is recorded as held back and goes to the trading bot
+    # with no phone push.
+    if not _is_contest_push_coin(_coin):
+        logger.info("📵 PUSH HELD BACK: %s is not a contest coin — no phone "
+                    "push (goes to the trading bot)", _coin or "?")
+        _record_push_result(_kind, False, None,
+                            "not a contest coin — no phone push",
+                            "not sent", title, trade_key=_tkey,
+                            skipped="not_contest_coin", text=text, **_rec_kw)
+        return {"ok": False, "confirmed": False, "push_ts": None,
+                "trade_key": _tkey, "skipped": "not_contest_coin",
+                "mode": _mode}
+    # Paper books with push_phone false still record their line, with no call.
+    if not send_enabled:
+        _record_push_result(_kind, False, None, "paper book phone off",
+                            "not sent", title, trade_key=_tkey, text=text,
+                            **_rec_kw)
+        return {"ok": False, "confirmed": False, "push_ts": None,
+                "trade_key": _tkey, "delivery": "record_only",
+                "mode": _mode, "kind": _kind}
     if not _claim_trade_push(_tkey):
-        return
-    topic = _push_topic()
+        return {"ok": False, "confirmed": False, "push_ts": None,
+                "trade_key": _tkey, "skipped": "duplicate trade key"}
+    _dry = _push_dry_run()
+    topic = None if _dry else (topic_override if topic_override is not None
+                               else _push_topic())
     ntfy_ok = False
-    if topic:
+    native_ok = False
+    _delivery = "failed"
+    if _dry:
+        ntfy_ok = True
+        _delivery = "dry_run"
+        logger.info("🧪 DRY RUN push accepted (%s, %s): %s",
+                    _kind, _pk or "?", str(text)[:90])
+        _record_push_result(_kind, True, None, "dry_run", "dry run",
+                            title, trade_key=_tkey, text=text, **_rec_kw)
+    elif topic:
         try:
-            ntfy_ok = bool(_send_ntfy(str(text), prio, "attempt 1/2",
+            ntfy_ok = bool(_send_ntfy(str(text), prio, "try 1",
                                       attach_path=wav_path, trade_key=_tkey, title=title,
-                                      kind=_kind))
+                                      kind=_kind, mode=_mode, book=_book,
+                                      trade_id=_rec_kw.get("trade_id"),
+                                      pnl_usd=_rec_kw.get("pnl_usd"),
+                                      record_file=record_file,
+                                      topic_override=topic_override,
+                                      urlopen_fn=urlopen_fn))
         except Exception as exc:
             logger.warning("phone push failed (%s) — the phone missed: %s",
                            exc, str(text)[:90])
-            _record_push_result(_kind, False, None, exc, "attempt 1/2", title)
-    native_ok = False
-    if not ntfy_ok:
+            _record_push_result(_kind, False, None, exc, "try 1", title,
+                                trade_key=_tkey, text=text, **_rec_kw)
+    if not ntfy_ok and not _dry and not paper:
         native_ok = _charter_push("signal_exit" if is_sell else "signal_buy")
+    _confirmed = bool((ntfy_ok or native_ok) and not _dry)
+    _push_ts = _now_mst().isoformat() if _confirmed else None
     if ntfy_ok or native_ok:
+        _delivery = "sent" if not _dry else "dry_run"
+        if not is_sell:
+            # the buy push landed: this trade's exit may now reach the phone
+            _mark_trade_pushed(_pk, _tkey)
         _push_arm_pair(_pk, is_sell, now)
-        return
-    _push_unarm(_pk)
-    if topic:
-        _push_retry_q.append({"text": str(text), "prio": prio,
-                              "due": now + 60.0, "why": now,
-                              "attach": wav_path, "title": title,
-                              "kind": _kind})
     else:
-        _warn_push_no_topic("_push_to_phone")
-        _record_push_result(_kind, False, None, "no push_topic.txt",
-                            "attempt 1/2", title)
+        _push_unarm(_pk)
+        if topic:
+            _delivery = "retry_queued"
+            _push_retry_q.append({"text": str(text), "prio": prio,
+                                  "due": now + 60.0, "why": now,
+                                  "attach": wav_path, "title": title,
+                                  "kind": _kind, "pk": _pk, "sell": is_sell,
+                                  "trade_key": _tkey, "pair": pair,
+                                  "bridge_payload": bridge_payload,
+                                  "watch_row": watch_row,
+                                  "mode": _mode, "book": _book,
+                                  "trade_id": _rec_kw.get("trade_id"),
+                                  "pnl_usd": _rec_kw.get("pnl_usd"),
+                                  "record_file": record_file,
+                                  "topic_override": topic_override,
+                                  "urlopen_fn": urlopen_fn})
+        else:
+            _delivery = "no_topic"
+            if not paper:
+                _warn_push_no_topic("_push_to_phone")
+            _record_push_result(_kind, False, None, "no push_topic.txt",
+                                "try 1", title, trade_key=_tkey, text=text,
+                                **_rec_kw)
+    # THE SCOUT'S OWN APPEND-ONLY LEDGER (Dec 15): every push that passed the
+    # one-push gates writes its own trade row. No tap, no fill inference, no
+    # row for a suppressed duplicate or a held-back exit. This is fail-soft:
+    # a ledger problem must not break the push path, but it is never silent.
+    try:
+        import scout_trade_ledger as _ld
+        _why = ""
+        for _ln in _orig_text.splitlines():
+            _ls = _ln.strip()
+            if _ls.lower().startswith("why:"):
+                _why = _ls.split(":", 1)[1].strip()
+                break
+        if not _why:
+            _why = (_orig_text.splitlines()[0].strip() if _orig_text.strip()
+                    else _kind)
+        _ledger_price = ledger_price
+        _ledger_price_src = ledger_price_source
+        if _ledger_price is None and not is_sell:
+            _tr_rec = _TRADE_OPEN.get(_buy_rec_key(_pk)) or {}
+            try:
+                _ep = float(_tr_rec.get("entry") or 0.0)
+                if _ep > 0:
+                    _ledger_price = _ep
+                    _ledger_price_src = "kraken_ohlcv1m_wick_midpoint"
+            except (TypeError, ValueError):
+                pass
+        if _ledger_price is not None and not _ledger_price_src:
+            _ledger_price_src = ("racer_live_push_price" if keep_text
+                                 else "kraken_ohlcv1m_close")
+        _ctx = _ld.live_context()
+        if record_ledger:
+            _ld.record_push(
+                side="exit" if is_sell else "buy",
+                pair=((_coin if paper and _coin else
+                       (_pk.split(":", 1)[1] if _pk else "")) + "USD"),
+                ts=now,
+                price=_ledger_price,
+                price_source=_ledger_price_src,
+                rule=_why,
+                rule_detail=_orig_text,
+                kind=_kind,
+                trade_id=(_tkey.split("|", 1)[0] if is_sell else _tkey),
+                trade_key=_tkey,
+                context=_ctx,
+                delivery=_delivery,
+                dry_run=_dry,
+            )
+    except Exception as _ld_exc:
+        logger.warning("SCOUT TRADE LEDGER write failed (%s, %s): %s",
+                       _kind, _pk or "?", _ld_exc)
+    if journal_kind and (ntfy_ok or native_ok or _dry):
+        try:
+            popup_journal(str(journal_kind), title or SCOUT_PRO_TITLE, str(text),
+                          once_key=_tkey)
+        except Exception as exc:
+            logger.debug("push journal write failed: %s", exc)
+    return {"ok": bool(ntfy_ok or native_ok), "confirmed": _confirmed,
+            "push_ts": _push_ts, "trade_key": _tkey,
+            "delivery": _delivery, "dry_run": _dry, "kind": _kind,
+            "mode": _mode}
 
 
 # THE AA-BOX WATERMARK WATCH (Oct 3): grace past the watermark's
@@ -6124,7 +7329,7 @@ def _aa_box_watermark_watch(now=None, state=None, push=None):
         if push is not None:
             push(text)
         else:
-            _send_ntfy(text, "high", "ops 1/2")
+            _send_ntfy(text, "high", "ops try 1")
             _push_retry_q.append({"text": text, "prio": "high",
                                   "due": time.time() + 60.0,
                                   "why": time.time()})
@@ -6295,6 +7500,109 @@ def _save_contest_watch(watch: dict, fresh_keys=None):
         return False
 
 
+RACER_WATCH_SOURCE = "racer"
+
+
+def _racer_watch_pair(pair: str) -> str:
+    """Watch-book key form: ADAUSD -> ADA/USD (exchange.fetch_ticker key)."""
+    p = str(pair or "").strip().upper()
+    if "/" not in p and p.endswith("USD") and len(p) > 3:
+        p = p[:-3] + "/USD"
+    return p
+
+
+def racer_trade_open(pair: str, trade_id: str, entry: float,
+                     ts: float | None = None) -> None:
+    """Register the racer's paper trade so the exit gate pairs its pushes.
+
+    The record carries pushed=False: no BUY push has gone out yet. The exit
+    gate reads this flag, so a paper trade that closes before its tier figure
+    never sends an exit push (the record keeps it, the phone stays silent).
+    """
+    p = str(pair or "").replace("/", "").upper()
+    coin = p[:-3] if p.endswith("USD") and len(p) > 3 else p
+    if not coin or not trade_id:
+        return
+    pk = "BUY:" + coin
+    _trade_open_load()
+    _TRADE_OPEN[pk] = {"id": str(trade_id),
+                       "ts": float(ts if ts is not None else time.time()),
+                       "pushed": False,
+                       "entry": float(entry or 0.0),
+                       "racer": True}
+    _trade_open_save()
+
+
+def racer_watch_open(pair: str, entry: float, size: float, goal_pct: float,
+                     hold_min: float, trade_id: str, why: str = "",
+                     added: str | None = None) -> bool:
+    """Add the racer's paper row to contest_watch.json (source='racer').
+
+    The row rides the same watch book the console and contest_light read, so
+    the watch prices the paper PnL and stamps the tier-figure crossing. The
+    racer owns its exits; contest_light skips its exit gates for these rows.
+    A pair already watched by another source is never replaced.
+    """
+    try:
+        pair = _racer_watch_pair(pair)
+        watch = _load_contest_watch()
+        if pair in watch:
+            logger.info("RACER WATCH: %s already watched by %s — row not replaced",
+                        pair, (watch.get(pair) or {}).get("source"))
+            return False
+        try:
+            import contest_account as _ca_rw
+            contest_id = _ca_rw.current_contest_id()
+        except Exception:
+            contest_id = ""
+        now_iso = _now_mst().isoformat()
+        row = {
+            "entry": float(entry or 0.0),
+            "high": float(entry or 0.0),
+            "added": added or now_iso,
+            "opened_ts": added or now_iso,
+            "contest_id": contest_id,
+            "size": float(size or 0.0),
+            "goal_pct": float(goal_pct or 0.0),
+            "goal_usd": 0.0,
+            "window_min": float(hold_min or 0.0),
+            "plan_basis": "racer_live paper trade",
+            "pace_pct_per_hour": None,
+            "why": [str(why or "RACER paper entry")],
+            "source": RACER_WATCH_SOURCE,
+            "racer_trade_id": str(trade_id),
+        }
+        _save_contest_watch({pair: row}, fresh_keys=[pair])
+        logger.info("RACER WATCH: %s watched at paper entry $%.8g size $%.2f (%s)",
+                    pair, float(entry or 0.0), float(size or 0.0), trade_id)
+        return True
+    except Exception as exc:
+        logger.warning("RACER WATCH open failed for %s: %s", pair, exc)
+        return False
+
+
+def racer_watch_close(pair: str, trade_id: str | None = None) -> bool:
+    """Tombstone the racer's own watch row when its paper trade closes."""
+    try:
+        pair = _racer_watch_pair(pair)
+        watch = _load_contest_watch()
+        row = watch.get(pair)
+        if not isinstance(row, dict):
+            return False
+        if str(row.get("source") or "") != RACER_WATCH_SOURCE:
+            return False
+        rid = row.get("racer_trade_id")
+        if trade_id and rid and str(rid) != str(trade_id):
+            return False
+        _save_contest_watch({pair: None})
+        logger.info("RACER WATCH: %s row removed on paper close (%s)",
+                    pair, trade_id or rid or "?")
+        return True
+    except Exception as exc:
+        logger.warning("RACER WATCH close failed for %s: %s", pair, exc)
+        return False
+
+
 def _popup_already_watched(pair: str) -> bool:
     """THE ONE-WATCH RULE (user rule, Sep 21; SHARPENED Oct 9: "currently
     watching, not recently watched"): a BUY NOW popup never fires for an
@@ -6304,9 +7612,8 @@ def _popup_already_watched(pair: str) -> bool:
     state leaked — a manual sell with no tombstone sync left the pair
     gated for the rest of the rotation). The merged WATCHING rows live
     in HER WORDS; the wipe row is a distinct event from the watcher.
-    Checked on all three contest BUY routes (champion, Sure Thing
-    breakout, mover) — the bot's own DCA 'BUY MORE' is a different book
-    and stays ungated."""
+    Checked on every contest BUY route (champion, mover) — the bot's
+    own DCA 'BUY MORE' is a different book and stays ungated."""
     try:
         if pair in _load_contest_watch():
             _log_suppression(pair, "already-watched",
@@ -6443,14 +7750,14 @@ def auto_track_popup(pair: str, entry: float, size: float, goal_pct: float,
                      buy_low: dict | None = None,
                      buy_low_rank: dict | None = None) -> bool:
     """THE POPUP IS THE CONTRACT (Sep 21): every popup that fires —
-    champion, Sure Thing, mover, DCA — auto-tracks at fire time. One
-    writer for every route: never displaces an entry the user already
-    has, never resurrects a row the machine itself closed (the GET OUT
-    auto-close removes it — a later fire re-adds fresh).
+    champion, mover, DCA — auto-tracks at fire time. One writer for
+    every route: never displaces an entry the user already has, never
+    resurrects a row the machine itself closed (the GET OUT auto-close
+    removes it — a later fire re-adds fresh).
 
     THE DEATH FLOOR sits here too (Nov 12): this is the single writer for
-    every popup route, so a Sure Thing or mover cannot add a row while the
-    marked book is at/below $9,850 even if its own gates passed."""
+    every popup route, so no route can add a row while the marked book is
+    at/below $9,850 even if its own gates passed."""
     try:
         _at_watch = _load_contest_watch() or {}
         _at_marks = {}
@@ -7107,7 +8414,8 @@ def _light_watchdog(exchange, cfg, stop: threading.Event, episode=None):
                 try:
                     import bounce_live as _blw
                     _blw.tick(exchange, auto_track_popup, logger,
-                              push=_push_to_phone)
+                              push=lambda _t: _push_to_phone_sided(
+                                  _t, signal_side="buy"))
                 except Exception as _blw_exc:
                     logger.debug("5m bounce edge watchdog tick skipped: %s",
                                  _blw_exc)
@@ -7843,6 +9151,11 @@ def contest_light(exchange, cfg):
         logger.warning("auto-adjust canary hook failed (%s) — the "
                        "rotation boundary proceeds without it", _aa_exc)
     watch = _load_contest_watch()
+    # Timing feedback: keep the losing-trade tally current as trades close.
+    try:
+        _tf.auto_refresh()
+    except Exception:
+        pass
     # ── A HELD BUY NEVER OUTLIVES ITS ROW (Nov 25): the console's SOLD tap
     #    and every tombstone close happen in OTHER processes; none of them
     #    can touch this hold dict, so a row that is simply gone is the
@@ -8007,10 +9320,27 @@ def contest_light(exchange, cfg):
             _spro = _scout_pro_profit_stamp(w, pair, live)
             if _spro:
                 dirty = True
+                try:
+                    notify_push_qualification(pair, w, _spro, live)
+                except Exception as _pq_exc:
+                    logger.debug("push qualification notice skipped for %s: %s",
+                                 pair, _pq_exc)
+                if str(w.get("source") or "") == RACER_WATCH_SOURCE:
+                    # The racer owns its exits and its own push timing; the
+                    # watch only prices the paper row and stamps the crossing.
+                    continue
                 _fire_pending_buy(pair, w, _spro, live)
         except Exception as _spro_exc:
             logger.warning("Scout Pro +$1.00 stamp failed for %s: %s",
                            pair, _spro_exc)
+
+        # THE RACER OWNS ITS EXITS (Dec 20): racer_live records its own close
+        # through record_racer_exit. The scanner watch row is for pricing and
+        # the +$1 stamp only — the scanner exit gate must never close the
+        # same position again (the ZEC double count, -$77.06, that lost the
+        # first live contest).
+        if str(w.get("source") or "") == RACER_WATCH_SOURCE:
+            continue
 
         # ── 1. profit guard: trail off the peak, RATCHETED by run size, ──
         # then SCALED BY THE ADAPTIVE GUARD FACTOR (user spec, Sep 22:
@@ -8130,6 +9460,10 @@ def contest_light(exchange, cfg):
                              pair, _tw_exc)
             dirty = True
         _trail = _ratchet_trail_pct(entry, high, size)
+        try:
+            _trail = _tf.apply_trail_factor(pair, _trail)
+        except Exception:
+            pass
         if _pgf is not None:
             _trail = round(_trail * _pgf, 3)
         if _eg_m is not None:
@@ -8478,6 +9812,30 @@ def contest_light(exchange, cfg):
                       f"peak, so this is the watch recovering the row, "
                       f"not a signal")
         if should_exit:
+            try:
+                _hs_tf, _hs_tf_reason = _hard_stop_breached(w, live)
+                if _hs_tf:
+                    reason = _hs_tf_reason
+                _tf_exit = _tf.exit_timing_check(
+                    pair, w, live, entry, high, str(reason),
+                    now=time.time(), hard_stop=_hs_tf,
+                    floor_exit=bool(_floor.get("exit_warning")))
+                if not _tf_exit.get("allow"):
+                    if _tf_exit.get("pending_changed"):
+                        dirty = True
+                    logger.info("  TIMING EXIT: %s — %s", pair,
+                                _tf_exit.get("detail"))
+                    should_exit = False
+                    reason = ""
+            except Exception as _tf_exc:
+                logger.warning("timing feedback exit check failed for %s: %s — fail-open", pair, _tf_exc)
+        else:
+            try:
+                if _tf.clear_exit_pending(w):
+                    dirty = True
+            except Exception:
+                pass
+        if should_exit:
             # ── THE HARD-STOP INDEPENDENT JUDGE (the recovered ordering
             # majors, Sep 29: CR 09:52 on :3842 and 15:18 on :3969): the
             # gates above run `if not should_exit`, so on a book past its
@@ -8632,7 +9990,8 @@ def contest_light(exchange, cfg):
                 # now!" — nothing more.
                 _speak_server(f"Get out now! Sell {asset}! {_why}"
                               f"I'll base-call the next one the moment it sets up — no clock-waiting!", rate=1,
-                              push_text=_push_txt, push_title=SCOUT_PRO_TITLE)
+                              push_text=_push_txt, push_title=SCOUT_PRO_TITLE,
+                              signal_side="exit")
             # ── AUTO-CLOSE AT FIRE TIME (Sep 21, user rule: "after the
             # 'Get out Now' fires a popup, it closes the virtual trade and
             # counts the PnL so the brain can learn from the results every
@@ -8726,6 +10085,10 @@ def contest_light(exchange, cfg):
                             # so the entry/exit split is readable per row
                             **_timing_fields(w, _entry_x, pair),
                         }) + "\n")
+                    try:
+                        _tf.notify_close(pair)
+                    except Exception:
+                        pass
                     _journaled = True   # the receipt is on disk — the row may go
                     # THE PACE GOVERNOR RECOMPUTES ON THE CLOSE ANNOTATION:
                     # ETA, checkpoint and any 3-loss micro gate tune update
@@ -8807,6 +10170,7 @@ def contest_light(exchange, cfg):
                 # re-added by the update pass).
                 watch[pair] = None
                 _save_contest_watch(watch)
+                quiet_notice("TRADE CLOSED", f"Trade closed — SELL {asset}: {_closed_note}")
                 # ── THE BOOK FOLLOWS THE LEDGER (Sep 29, the INJ ghost):
                 # this auto-close sold REAL coins but only journaled the
                 # sale — the signal bridge's filled row kept saying
@@ -8940,6 +10304,10 @@ def contest_light(exchange, cfg):
             except Exception:
                 _vgf = None
             _trail_now = _ratchet_trail_pct(entry, high, size)
+            try:
+                _trail_now = _tf.apply_trail_factor(pair, _trail_now)
+            except Exception:
+                pass
             _cap_now = _armed_cap_base(_goal)
             try:
                 import spread_table as _st_sp
@@ -9063,6 +10431,20 @@ def main():
                     else "a broken-trend fire lands at MINIMUM SIZE (Oct 9 rule)")
     except Exception as _kb_exc:
         logger.warning("  ENTRY GATE: KNIFE_BLOCK unreadable (%s) — fail-closed, armed", _kb_exc)
+    try:
+        import plate_wiring as _pw_boot
+        _boot_dials = _pw_boot.dial_states()
+        logger.info("  PLATE DIALS: %s", " ".join(
+            f"{_k}={'ON' if _v else 'OFF'}" for _k, _v in _boot_dials.items()))
+    except Exception as _pw_exc:
+        logger.warning("  PLATE DIALS: unreadable (%s)", _pw_exc)
+    try:
+        import telemetry_guard as _tg_boot
+        _tg_res = _tg_boot.ensure_live_telemetry()
+        logger.info("  TELEMETRY GUARD: %s (%s rows)",
+                    _tg_res.get("action"), _tg_res.get("rows"))
+    except Exception as _tg_exc:
+        logger.warning("  TELEMETRY GUARD: unavailable (%s)", _tg_exc)
     # ── THE RISK ENVELOPE (Nov 6, the getout-cascade review): the boot
     #    line that names which funnel THIS process runs. The dial is
     #    invisible otherwise — a strict refusal and a dial-off skip look
@@ -9093,6 +10475,7 @@ def main():
         _ca.capture_contest_high()
         logger.info("  %s", contest_standing_text())
         contest_paycheck_check()
+        contest_loss_check()
     except Exception as _cs_boot_exc:
         logger.debug("contest standing at boot failed: %s", _cs_boot_exc)
 
@@ -9102,6 +10485,12 @@ def main():
                 MAX_AGGREGATE_EXPOSURE_FRAC * 100.0, MAX_FIRES_PER_DAY,
                 HARD_STOP_MAX_PCT, HARD_STOP_ABS_FLOOR_USD)
     _push_channel_boot()
+    # THE CLEAN RACER LIVE RULE (Dec 16): racer_live.py runs as its own
+    # process now, not as a daemon thread inside the Scanner. racer_watch.py
+    # and watchdog_jobs.py keep it alive; a dead Scanner can no longer take
+    # the racer watcher down with it, and racer_watch.py can restart the
+    # Scanner when the Scanner is down.
+    logger.info("  RACER LIVE: standalone job (racer_live.py via racer_watch.py)")
     contest_watchdog_boot()
     death_floor_boot()
     # ── THE LOST-ROW CAP (Nov 6, the nine-day ride): the watch recovers a
@@ -9267,13 +10656,16 @@ def main():
     # ── Notification ──────────────────────────────────────────────────
     def notify_big(title: str, message: str, spoken: str | None = None,
                    pair: str | None = None, ref_price=None, size=None,
-                   estimate_text: str = ""):
+                   estimate_text: str = "", rules=None, bridge_payload=None,
+                   signal_side: str | None = None):
         # ── THE SCOUT PRO HOLD (Nov 25 user rule): the row is already
         # tracked at signal time; the BUY popup and its phone push wait for
-        # the coin's real net PnL to reach +$1.00 (contest_light fires it).
+        # the coin's real net PnL to reach the tier figure (contest_light
+        # fires it).
         if _hold_buy_popup(pair or "", title, message, spoken,
                            ref_price=ref_price, size=size,
-                           estimate_text=estimate_text):
+                           estimate_text=estimate_text, rules=rules,
+                           bridge_payload=bridge_payload):
             return
         # THE DEATH FLOOR is advisory for popups: it never silences a BUY.
         # At/below the halt line it says its piece and the signal still lands.
@@ -9313,7 +10705,10 @@ def main():
                 say = "".join(ch for ch in say if 32 <= ord(ch) < 127).strip()
                 say = say.replace("%", " percent")
                 if say:
-                    _speak_server(say)
+                    if signal_side:
+                        _speak_server(say, signal_side=signal_side)
+                    else:
+                        _speak_server(say)
         except Exception as exc:
             logger.warning("voice announce failed (%s) — the popup "
                            "surfaces silent", exc)
@@ -9389,6 +10784,48 @@ def main():
         if signal.action != "buy":
             logger.info("  %s %s signal suppressed — longs only (never short)", asset, signal.action.upper())
             return
+
+        # ── THE TIDE FRESHNESS GATE (Dec 16): stale/missing tide = no buys.
+        #    A 17-hour-old candle read is not a live breadth; fail closed
+        #    ahead of every route, popup and bridge write.
+        if is_buy:
+            _tide_gate = _fleet_tide_status()
+            if not _tide_gate.get("fresh"):
+                _tide_why = str(_tide_gate.get("reason") or "no fresh tide")
+                _tide_msg = f"TIDE STALE — {_tide_why}; no buys"
+                if "limit" not in _tide_why:
+                    _tide_msg += f" (limit {TIDE_MAX_AGE_MIN:.0f} min)"
+                logger.warning("  %s — %s refused before the funnel",
+                               _tide_msg, asset)
+                try:
+                    _log_suppression(pair, "tide-stale", _tide_msg,
+                                     quick=float(signal.confidence))
+                except Exception:
+                    pass
+                return
+
+        # ── THE TIMING FEEDBACK GATE: the losing-trade tally sets each
+        #    coin's entry timing (rotation aware).  A late chase for an
+        #    "enter earlier" coin or an unconfirmed early buy for an
+        #    "enter later" coin waits for the next setup.  Fail-open.
+        if is_buy:
+            try:
+                _tf_res = _tf.entry_check(
+                    pair, float(signal.entry_price or 0.0))
+                if not _tf_res.get("allow"):
+                    _tf_msg = _tf_res.get("reason") or "timing tally says wait"
+                    logger.info("  TIMING FEEDBACK: %s — %s", asset, _tf_msg)
+                    try:
+                        _log_suppression(pair, "timing-feedback", _tf_msg,
+                                         quick=float(signal.confidence))
+                    except Exception:
+                        pass
+                    return
+                if _tf_res.get("adjusted"):
+                    logger.info("  TIMING FEEDBACK: %s — %s", asset,
+                                _tf_res.get("detail"))
+            except Exception as _tf_exc:
+                logger.warning("timing feedback entry check failed for %s: %s — fail-open", pair, _tf_exc)
 
         # ── THE BREAKOUT GATE (Nov 15) — THE FIRE CHOKE POINT. Every route
         #    (champion, fast, opportunistic, mover) reaches the popup and the
@@ -9570,8 +11007,8 @@ def main():
 
         def _do_deep_read():
             # (Sep 7) ONE implementation lives module-level (_deep_read):
-            # the Sure Thing's pre-fire gate shares it, so every popup —
-            # champion or coil — is brain-read before it fires.
+            # every popup route shares it, so every candidate is
+            # brain-read before it fires.
             return _deep_read(exchange, pair, cfg)
 
         # ── SEPARATED GATES: the DESKTOP alert (contest) uses the original
@@ -11365,27 +12802,53 @@ def main():
                             asset, _book_advisory)
                 _min_size_weaken(_book_advisory.split(":", 1)[0],
                                  _book_advisory.split(":", 1)[-1].strip())
-            if not gate_notes:
-                signal_written = _bridge_write_now(signal.action)
-            # THE WEEKLY SLOT IS SPENT ONLY WHEN THE ALL-IN ACTUALLY WROTE:
-            # a refused or duplicate signal burned nothing. Recording here (and
-            # not at the sizing decision above) is what keeps the calendar
-            # honest — the ledger counts all-ins, not intentions.
-            if _go_big and signal_written:
-                try:
-                    import go_big_week as _gbw_rec
-                    _gbw_rec.note_fire(pair=pair, usd=float(_spend or 0.0),
-                                       why=str(_go_big_why or ""))
-                    logger.info("  GO BIG WEEK: slot spent on %s ($%.0f) — "
-                                "next all-in in %.0f days", asset, _spend,
-                                _gbw_rec.MIN_DAYS)
-                except Exception:
-                    logger.debug("GO BIG week record failed", exc_info=True)
-            # The bot's own answer, in plain English, right after the write
-            # it describes (moved here with the write, never before it).
+            # ONE PATH FOR PUSH AND BRIDGE: build the payload now, but do NOT
+            # write the bridge row here. _fire_pending_buy writes it only after
+            # the buy push succeeds, with the same trade_key and push_ts.
+            _buy_bridge_payload = None
+            if is_buy and not gate_notes:
+                _bpw_pw, _bpw_tsw = _fleet_tide()
+                _bpw_tide = _bpw_tsw or "UNKNOWN"
+                if _bpw_tide == "OUT" and _bot_out_priced_pass:
+                    _bpw_tide = f"OUT|BAR PASSED {_bot_out_pbar:.0f}"
+                _bpw_stop, _bpw_take, _bpw_rr = (signal.stop_loss,
+                                                 signal.take_profit,
+                                                 signal.risk_reward)
+                if _go_big:
+                    try:
+                        _bpw_entry = float(signal.entry_price or 0.0)
+                        _bpw_size = float(_spend or 0.0)
+                        if _bpw_entry > 0.0 and _bpw_size > 0.0:
+                            _bpw_stop = _bpw_entry * (1.0 - 30.0 / _bpw_size)
+                    except (TypeError, ValueError):
+                        pass
+                _buy_bridge_payload = {
+                    "confidence": (float(_deep.confidence) if _deep is not None
+                                   else float(signal.confidence)),
+                    "entry_price": signal.entry_price,
+                    "stop_loss": _bpw_stop,
+                    "take_profit": _bpw_take,
+                    "risk_reward": _bpw_rr,
+                    "position_size_usd": (float(_spend) if _go_big
+                                          else sizing.position_size_usd if sizing
+                                          else None),
+                    "reasons": (["GO BIG: 100% notional, momentum exit, $30 net stop",
+                                 *signal.reasons] if _go_big else list(signal.reasons)),
+                    "source": "scout_go_big" if _go_big else "scout_auto",
+                    "tide_state": _bpw_tide,
+                    "tide_pct": _bpw_pw,
+                    "_go_big": bool(_go_big),
+                    "_go_big_usd": float(_spend or 0.0),
+                    "_go_big_why": str(_go_big_why or ""),
+                }
+            signal_written = bool(_buy_bridge_payload) if is_buy else False
+            # The bot's own answer, in plain English. A buy's bridge row is
+            # written only after its push confirms.
             bot_note = ""
             if gate_notes:
                 bot_note = "BOT'S OUT: " + " / ".join(gate_notes) + "\n"
+            elif is_buy:
+                bot_note = "BOT'S IN: bridge row is written after the buy push confirms.\n"
             elif not signal_written:
                 bot_note = "BOT'S OUT: bot's full or already holds it.\n"
             message = (
@@ -11442,7 +12905,10 @@ def main():
         notify_big(title, message, spoken=_spoken if is_buy else None,
                    pair=pair, ref_price=signal.entry_price,
                    size=sizing.position_size_usd,
-                   estimate_text=(_est.get("text") if _est else ""))
+                   estimate_text=(_est.get("text") if _est else ""),
+                   rules=(list(signal.reasons or []) if is_buy else None),
+                   bridge_payload=_buy_bridge_payload,
+                   signal_side=("buy" if is_buy else "exit"))
         if is_buy:
             # ROTATION LOCKOUT: the alert fired — this asset is now cold
             # until the next rotation boundary (no back-to-back re-entry).
@@ -11654,6 +13120,22 @@ def main():
         hour = now.hour
         dow = now.weekday()  # 0=Mon, 6=Sun
         block_name, full_interval, min_conf, auto_trade_threshold, block_desc, no_buy, rot_key = get_time_block(hour, dow)
+        # ── THE TRI-WATCH DAILY SNAPSHOT (Dec 19): once per MST day on
+        # the first scanner pass, independent of the 20:00 cooldown
+        # review. The state file (last_snapshot) is the restart-proof
+        # guard: a same-day restart skips it, a new-day restart runs it.
+        # Read-only observation — no trading rule or exit gate changes.
+        try:
+            import tri_watch as _tws
+            _snap = _tws.snapshot_due(now)
+            if _snap:
+                logger.info("👁 TRI-WATCH snapshot: %d pair(s) read, "
+                            "day ExitMod high %.2f, forced exits %d",
+                            len(_snap.get("pairs") or {}),
+                            float(_snap.get("exitmod_high") or 0),
+                            int(_snap.get("force_exits") or 0))
+        except Exception as _exc:
+            logger.debug("tri-watch daily snapshot failed: %s", _exc)
         # THE OVERWATCH'S ENTRY-GATE MICRO-TUNE (Nov 12): a 3-loss streak
         # moves the confidence gate one point, then keeps trading at full
         # speed. No pause, no suspension, no risk cut.
@@ -12037,22 +13519,6 @@ def main():
                     _co_x._schedule_exam(now)
                 except Exception as _exc:
                     logger.debug("boundary cross-exam tick failed: %s", _exc)
-                # THE TRI-WATCH COOLDOWN SNAPSHOT (user spec, Sep 23,
-                # section 5): one read of every watched pair's exit
-                # state at the cooldown boundary — the day's ExitMod
-                # high-water mark and the near-missed force exits ride
-                # the ledger for tomorrow's exam.
-                try:
-                    import tri_watch as _tws
-                    _snap = _tws.snapshot(now)
-                    if _snap:
-                        logger.info("👁 TRI-WATCH snapshot: %d pair(s) read, "
-                                    "day ExitMod high %.2f, forced exits %d",
-                                    len(_snap.get("pairs") or {}),
-                                    float(_snap.get("exitmod_high") or 0),
-                                    int(_snap.get("force_exits") or 0))
-                except Exception as _exc:
-                    logger.debug("tri-watch snapshot failed: %s", _exc)
             except Exception as _exc:
                 logger.debug("cooldown review failed: %s", _exc)
 
@@ -12280,6 +13746,29 @@ def main():
                                 logger.debug("near-miss mover record skipped: %s", exc)
                             continue
 
+                        try:
+                            _tf_m_res = _tf.entry_check(
+                                pair, float(getattr(signal, "price", 0.0)
+                                            or getattr(signal, "entry_price", 0.0)
+                                            or 0.0))
+                            if not _tf_m_res.get("allow"):
+                                _tf_m_why = (_tf_m_res.get("reason")
+                                             or "timing tally says wait")
+                                logger.info("  MOVER TIMING FEEDBACK: %s — %s",
+                                            asset, _tf_m_why)
+                                try:
+                                    _log_suppression(pair, "timing-feedback",
+                                                     _tf_m_why,
+                                                     quick=float(signal.confidence))
+                                except Exception:
+                                    pass
+                                continue
+                            if _tf_m_res.get("adjusted"):
+                                logger.info("  MOVER TIMING FEEDBACK: %s — %s",
+                                            asset, _tf_m_res.get("detail"))
+                        except Exception as _tf_m_exc:
+                            logger.warning("mover timing feedback failed for %s: %s — fail-open", pair, _tf_m_exc)
+
                         logger.info("  🚀 MOVER SIGNAL: %s %s (%.0f%%, 24h %+.0f%%) — mover outside the 54",
                                     signal.action.upper(), asset, signal.confidence, _mv_pct)
 
@@ -12298,27 +13787,36 @@ def main():
                         # CONTEST popup only; two ledgers, different rules).
                         if _tsw != "OUT":
                             try:
-                                from signal_bridge import write_buy_signal
-                                sid = write_buy_signal(
-                                    pair=pair,
-                                    action=signal.action,
-                                    confidence=signal.confidence,
-                                    entry_price=signal.price,
-                                    stop_loss=signal.stop_loss,
-                                    take_profit=signal.take_profit,
-                                    risk_reward=signal.risk_reward,
-                                    position_size_usd=0,
-                                    reasons=[f"Mover: {_mv_pct:+.0f}% on 24h — running outside the 54", *signal.reasons],
-                                    source="scout_mover",
-                                    reason_summary=f"Mover: {_mv_pct:+.0f}% on 24h",
-                                    min_confidence=50,
-                                    tide_state=(_tsw or "UNKNOWN"),
-                                    tide_pct=_tpw,
-                                )
-                                if sid:
-                                    logger.info("  Mover signal written — Trader will evaluate %s", asset)
+                                _mv_payload = {
+                                    "confidence": signal.confidence,
+                                    "entry_price": signal.price,
+                                    "stop_loss": signal.stop_loss,
+                                    "take_profit": signal.take_profit,
+                                    "risk_reward": signal.risk_reward,
+                                    "position_size_usd": 0,
+                                    "reasons": [f"Mover: {_mv_pct:+.0f}% on 24h — running outside the 54", *signal.reasons],
+                                    "source": "scout_mover",
+                                    "min_confidence": 50,
+                                    "tide_state": (_tsw or "UNKNOWN"),
+                                    "tide_pct": _tpw,
+                                }
+                                _mv_res = _push_to_phone_sided(
+                                    f"Buy {asset} Now\nwhy: Mover: {_mv_pct:+.0f}% on 24h — running outside the 54",
+                                    signal_side="buy",
+                                    title=SCOUT_PRO_TITLE, pair=pair,
+                                    bridge_payload=_mv_payload)
+                                if _mv_res is None or _mv_res is True:
+                                    _mv_res = {"ok": True, "confirmed": True,
+                                               "push_ts": _now_mst().isoformat(),
+                                               "trade_key": None}
+                                if isinstance(_mv_res, dict) and _mv_res.get("ok") and _mv_res.get("confirmed"):
+                                    sid = _write_confirmed_buy_bridge(
+                                        pair, _mv_payload, _mv_res.get("push_ts"),
+                                        _mv_res.get("trade_key"))
+                                    if sid:
+                                        logger.info("  Mover signal written — Trader will evaluate %s", asset)
                             except Exception as exc:
-                                logger.warning("  Could not write mover to bridge: %s", exc)
+                                logger.warning("  Could not push/write mover to bridge: %s", exc)
 
                         # CONTEST POPUPS ARE THE 54 (user rule, Sep 9: XMR
                         # popped on the desktop but "popups are for the 54
@@ -12790,7 +14288,7 @@ def main():
                                     # mover above, before its bridge write —
                                     # one judgement per fire, no second choke)
                                     notify_big(_m_title, _m_msg, spoken=_m_spoken,
-                                               pair=pair)
+                                               pair=pair, signal_side="buy")
                                     # AUTO-TRACK AT FIRE TIME — the mover
                                     # popup tracks too (the ZEC lesson: a
                                     # fired mover must never sit unwatched)
@@ -12871,7 +14369,8 @@ def main():
         try:
             import bounce_live as _bl
             _bl.tick(exchange, auto_track_popup, logger,
-                     push=_push_to_phone)
+                     push=lambda _t: _push_to_phone_sided(
+                         _t, signal_side="buy"))
         except Exception as _bl_exc:
             logger.warning("5m bounce edge tick failed (%s) — the normal "
                            "scanner continues", _bl_exc)
@@ -12970,21 +14469,32 @@ def main():
                                         and count_dca_signals(pair) == 0
                                         and exit_sig.entry_price and exit_sig.stop_loss
                                         and exit_sig.take_profit):
-                                    dca_sid = write_buy_signal(
-                                        pair=pair,
-                                        action="buy",
-                                        confidence=exit_sig.confidence,
-                                        entry_price=exit_sig.entry_price,
-                                        stop_loss=exit_sig.stop_loss,
-                                        take_profit=exit_sig.take_profit,
-                                        risk_reward=exit_sig.risk_reward,
-                                        position_size_usd=0,
-                                        reasons=[f"DCA tranche: dipped {dip_pct:.1f}% from entry, trend intact", *exit_sig.reasons],
-                                        source="scout_dca",
-                                        reason_summary=f"DCA tranche: dipped {dip_pct:.1f}%, strategy still buy",
-                                        min_confidence=50,
-                                        is_dca=True,
-                                    )
+                                    _dca_payload = {
+                                        "confidence": exit_sig.confidence,
+                                        "entry_price": exit_sig.entry_price,
+                                        "stop_loss": exit_sig.stop_loss,
+                                        "take_profit": exit_sig.take_profit,
+                                        "risk_reward": exit_sig.risk_reward,
+                                        "position_size_usd": 0,
+                                        "reasons": [f"DCA tranche: dipped {dip_pct:.1f}% from entry, trend intact", *exit_sig.reasons],
+                                        "source": "scout_dca",
+                                        "min_confidence": 50,
+                                        "_is_dca": True,
+                                    }
+                                    _dca_res = _push_to_phone_sided(
+                                        f"Buy {pair.split('/')[0]} Now\nwhy: DCA tranche: dipped {dip_pct:.1f}% from entry, trend intact",
+                                        signal_side="buy",
+                                        title=SCOUT_PRO_TITLE, pair=pair,
+                                        bridge_payload=_dca_payload)
+                                    if _dca_res is None or _dca_res is True:
+                                        _dca_res = {"ok": True, "confirmed": True,
+                                                    "push_ts": _now_mst().isoformat(),
+                                                    "trade_key": None}
+                                    dca_sid = None
+                                    if isinstance(_dca_res, dict) and _dca_res.get("ok") and _dca_res.get("confirmed"):
+                                        dca_sid = _write_confirmed_buy_bridge(
+                                            pair, _dca_payload, _dca_res.get("push_ts"),
+                                            _dca_res.get("trade_key"))
                                     if dca_sid:
                                         alerted_recently[pair] = now.timestamp()
                                         logger.info("  ⤵️ DCA tranche signal: %s dipped %.1f%% from $%.4f, "
@@ -12999,6 +14509,7 @@ def main():
                                             # NOT held: a DCA is an add to a
                                             # position that may already be
                                             # past +$1.00 — it fires now.
+                                            signal_side="buy",
                                         )
                                         continue  # skip exit logic this round — we just added
                         except Exception as exc:
@@ -13176,7 +14687,12 @@ def main():
                     if last_loser_fetch != today_str:
                         losers = fetch_kraken_losers(exchange, top_n=20, min_volume_usd=5_000_000)
                         if losers:
-                            cached_loser_pairs = [l["pair"] for l in losers if l["pair"] not in all_pairs]
+                            # Keep every yesterday loser, including coins that are
+                            # already in the main 54-coin universe.  Those are
+                            # valid bounce candidates; dropping them left < 2
+                            # pairs and the head-to-head never ran.
+                            cached_loser_pairs = list(dict.fromkeys(
+                                l["pair"] for l in losers if l.get("pair")))
                             last_loser_fetch = today_str
                             logger.info("  📉 Yesterday's losers (bounce candidates): %s",
                                         ", ".join(l["asset"] + f"({l['pct']:.0f}%)" for l in losers[:5]))
@@ -13216,6 +14732,17 @@ def main():
                         logger.info("  ⚔️ Champion vs Champion: %s wins — %s",
                                     "BOUNCE " + winner_asset if is_bounce else "MOMENTUM " + winner_asset,
                                     cvc_reason)
+                        try:
+                            from champion_state import save_champion as _save_champ
+                            _save_champ(
+                                winner_pair, winner_sig,
+                                source=("BOUNCE" if is_bounce else "MOMENTUM"),
+                                reason=cvc_reason)
+                            logger.info("  🏆 CHAMPION STATE: wrote %s (%s) for racer",
+                                        winner_asset,
+                                        "BOUNCE" if is_bounce else "MOMENTUM")
+                        except Exception as _champ_exc:
+                            logger.debug("champion state write failed: %s", _champ_exc)
 
                         # Only alert if winner ≥ 89% confidence
                         if winner_sig.confidence >= 89:
@@ -13243,6 +14770,14 @@ def main():
                             logger.info("  Overall champion (%.0f%%) below 89%% threshold — no alert", winner_sig.confidence)
                     else:
                         # No bounce champion — just use momentum champion as before
+                        try:
+                            from champion_state import save_champion as _save_champ
+                            _save_champ(best_pair, best_signal, source="MOMENTUM",
+                                        reason="momentum champion (no bounce champion)")
+                            logger.info("  🏆 CHAMPION STATE: wrote %s (MOMENTUM) for racer",
+                                        best_pair.split("/")[0])
+                        except Exception as _champ_exc:
+                            logger.debug("champion state write failed: %s", _champ_exc)
                         # Check checklist
                         passes = (
                             best_signal.entry_price and best_signal.stop_loss
@@ -13275,6 +14810,13 @@ def main():
 
         # ── Sleep until next check (30 seconds) ──────────────────────
         _n = _now_mst()
+        # COLLECTOR FRESHNESS (Dec 16): read the tide every cycle so a cold
+        # hourly cache logs "COLLECTOR BEHIND" with its true age even when
+        # no candidate exists (the alert gate alone was silent on quiet tape).
+        try:
+            _fleet_tide_status()
+        except Exception as _tide_cycle_exc:
+            logger.debug("cycle tide freshness read failed: %s", _tide_cycle_exc)
         # THE DIAL IS READ ONCE PER CYCLE (Nov 10): a flip has to land on the
         # NEXT CYCLE, not on the next candidate that happens to reach the
         # knife -- a quiet tape would otherwise hide the revert for an hour
@@ -13320,6 +14862,11 @@ def main():
             # that happens between two cycles is never lost to a fall-back.
             import contest_account as _ca
             _ca.capture_contest_high()
+            # Stamp the account file on every scan, even with no closed trade:
+            # updated_at only moves on a trade/balance change, so the console
+            # kept calling a quiet Scout stale. last_scan_at + file mtime are
+            # the scan heartbeat the freshness check reads.
+            _ca.stamp_scan()
             # THE CONTROLLER'S CYCLE (Nov 16): refresh the edge read and say
             # what it decides. Advisory while ARMED is False.
             try:
@@ -13353,6 +14900,7 @@ def main():
                 logger.debug("contest controller cycle failed: %s", _cc_cyc_exc)
             logger.info("  %s", contest_standing_text())
             contest_paycheck_check()
+            contest_loss_check()
             death_floor_cycle()
         except Exception as _cs_exc:
             logger.debug("contest standing read failed: %s", _cs_exc)
@@ -13365,7 +14913,7 @@ def main():
             logger.info("  Next check in 30s | %s %s | threshold %d%% | full scan every %dm%s",
                         next_block_name, _day_label, auto_trade_threshold, next_interval,
                         _guard_tag)
-        _process_push_retries()   # GET OUT attempt 2/2, ~60s after attempt 1
+        _process_push_retries()   # GET OUT try 2, ~60s after try 1
         _process_daily_canary()   # one pipe-alive push per day at/after 09:00 MST
         _popup_famine_guard()     # flags silence the DEATH LINE is causing
         time.sleep(30)
@@ -13405,3 +14953,9 @@ if __name__ == "__main__":
         main()
     except KeyboardInterrupt:
         print("\nStopped.")
+    except Exception as _fatal_exc:
+        try:
+            quiet_notice("ERROR", f"Trading stopped — scanner crashed: {_fatal_exc}")
+        except Exception:
+            pass
+        raise

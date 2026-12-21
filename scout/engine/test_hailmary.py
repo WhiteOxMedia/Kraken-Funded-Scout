@@ -65,7 +65,7 @@ ap_src = Path("app.py").read_text(encoding="utf-8")
 
 
 def state(cur=10000.0, start=10000.0, **kw):
-    s = {"tier": 10000, "start_balance": start, "current_balance": cur,
+    s = {"tier": 10000, "contest_size": start, "current_balance": cur,
          "updated_at": datetime.now(MST).isoformat()}
     s.update(kw)
     return s
@@ -141,7 +141,7 @@ check("during the window sizing = the platform guard cap (the lock that "
       "used to crush it is gone — there is nothing to yield)",
       abs(ca.max_entry_usd(9990.0, 3.0, 10000.0) - _platform_cap) < 0.01)
 check("max_entry_usd takes no state param anymore (platform-only math)",
-      "def max_entry_usd(current_balance: float, window_dd_pct: float,\n                  start_balance: float | None = None) -> float:"
+      "def max_entry_usd(current_balance: float, window_dd_pct: float,\n                  contest_size: float | None = None) -> float:"
       in ca_src)
 check("at the platform line = $0 even mid-window "
       "(the death line never yields)",
@@ -300,7 +300,7 @@ check("8.9 the consumer tries the champion bar FIRST and the opp door "
       and 0 < bs_src.find("_op_q, _op_why = _hail_mary_opp_qualifies(")
       and bs_src.find("_op_q, _op_why = _hail_mary_opp_qualifies(")
           > bs_src.find("if _hm_q:")
-      and 'balance=float(_acct["start_balance"])' in bs_src)
+      and 'balance=float(_acct["contest_size"])' in bs_src)
 check("8.10 the opp activation stamps the OPPORTUNISTIC mode",
       '_ca.activate_hail_mary(_acct, mode="opportunistic")' in bs_src)
 check("8.11 the opp spend is capped by the guard AND the $300 hard cap "
@@ -322,7 +322,7 @@ check("8.16 the QC mirror passes the SAME bars (the deep read, the "
       "frame, the book carry and the window's whole balance — the QC "
       "agrees with the alert, never disagrees)",
       "deep=sig," in ap_src
-      and 'balance=float(_acct["start_balance"])' in ap_src)
+      and 'balance=float(_acct["contest_size"])' in ap_src)
 # (Oct 2 — THE FIRST-FIRE REMINDER: the opp class was born
 # KEEP-PROVISIONAL — zero graded fires, the hindsight grader re-runs at
 # 10 fires or 7 days. The first champion-opportunistic popup ever is the
@@ -374,7 +374,7 @@ check("8.36 the route local exists and is assigned ONCE in send_alert "
       "helpers are loads by design)",
       bool(_fn_hm) and "_opp_route" in _assigned_hm
       and '"route": _opp_route' in bs_src
-      and bs_src.count('_opp_route = (') == 1)
+      and bs_src.count('_opp_route = ') == 1)
 check("8.16 auto_track_popup carries the hm_mode stamp into the watch row",
       'w[pair]["hm_mode"] = str(hm_mode)' in bs_src)
 check("8.17 the light's exit watch judges the 2% stop on the stamp "

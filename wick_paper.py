@@ -77,31 +77,26 @@ def save_state(s):
 
 
 def push(text: str, title: str = "Scout Paper") -> int | str | None:
-    """One phone push for a PAPER event. No order, no money — a note only."""
-    import urllib.request
+    """Record a paper push through Scout Pro's ONE path (Dec 19).
+
+    Paper never calls the phone. The record says sent false, reason
+    paper_not_pushed, with the same name and fields as live Scout.
+    """
     try:
-        topic = open("push_topic.txt", encoding="utf-8").read().strip()
+        import background_scanner as _bs
+        side = ("exit" if str(text).lstrip().lower().startswith(
+                    ("sell", "get out")) else "buy")
+        res = _bs._push_to_phone(
+            str(text), title="Scout Pro", signal_side=side,
+            keep_text=True, record_ledger=False,
+            paper=True, paper_book=str(title),
+            send_enabled=True,
+        )
+        if isinstance(res, dict):
+            return res.get("http_code", res.get("ok"))
     except Exception:
-        return None
-    if not topic:
-        return None
-    req = urllib.request.Request(
-        f"https://ntfy.sh/{topic}", data=str(text).encode("utf-8"),
-        headers={"Title": title, "Priority": "high", "Tags": "chart_with_upwards_trend"})
-    code = None
-    try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            code = r.status
-    except Exception as exc:
-        code = f"error: {exc}"
-    try:
-        with open("wick_paper_push.jsonl", "a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"at": datetime.now(MST).isoformat(),
-                                 "text": text, "title": title,
-                                 "http": code}) + "\n")
-    except OSError:
         pass
-    return code
+    return None
 
 
 def log(row):

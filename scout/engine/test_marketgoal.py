@@ -93,6 +93,10 @@ def goal(candles, tide_mult=1.0):
 # every engine read in the file.
 import volatility_engine as _ve
 _ve.get_move_threshold = lambda *a, **k: 2.0
+# Dec 21: the Overwatch tuner now adds its own goal bias inside
+# _window_goal_pct; pin that bias to 0 for the same hermetic drive.
+import overwatch_optimizer as _ow
+_ow.goal_bias_pct = lambda *a, **k: 0.0
 ENG = bs._window_goal_pct("T/USD")
 check("the engine side resolves (the real derivation over a pinned threshold)",
       1.0 <= ENG <= 3.0, ENG)
@@ -209,7 +213,9 @@ check("the bot's exit check carries NO goal clock (contest-only)",
       and "_rotation_window_min" not in _ec_blk)
 check("the champion popup: the engine goal capped by the week + the rotation-bounded window",
       "_goal_pct = _market_goal_pct(exchange, pair)" in src
-      and "_win_min = _rotation_window_min()" in src)
+      and "_rotation_window_min()" in src[
+          src.find("_goal_pct = _market_goal_pct(exchange, pair)"):
+          src.find("_goal_pct = _market_goal_pct(exchange, pair)") + 6000])
 check("the mover popup: same math",
       "_m_goal = _market_goal_pct(exchange, pair)" in src
       and "_m_win = _rotation_window_min()" in src)

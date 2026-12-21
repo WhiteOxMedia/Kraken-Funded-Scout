@@ -17,7 +17,10 @@ from typing import Any
 
 import pandas as pd
 
+import buy_low as _buy_low
+import spend_capacity as _spend
 from config import TradingConfig
+from entry_timing import apply as apply_entry_timing
 from kraken_api import KrakenAPI
 from strategy import Signal, evaluate_strategy
 
@@ -43,6 +46,12 @@ class ScanResult:
     spread_pct: float | None = None
     volume_24h_usd: float | None = None
     liquid: bool = True
+    # Entry timing: where the last close sits inside the prior N-bar range.
+    # 0.0 = at the recent low (buying low), 1.0 = at the recent high (stretched).
+    # None = not computed (too little data). See _entry_quality.
+    entry_quality: float | None = None
+    # The coin's deep read + what it can carry (see spend_capacity.deep_scan).
+    spend: dict | None = None
 
     @property
     def actionable(self) -> bool:
@@ -177,7 +186,13 @@ def _check_liquidity(
 
 # ── Tournament scanner ───────────────────────────────────────────────────
 
-def _compare_signals(a: ScanResult, b: ScanResult, long_only: bool = True) -> tuple[ScanResult, ScanResult, str]:
+TIMING_RANGE_CANDLES = 12      # the 1h range on a 5m book
+TIMING_CONF_TOLERANCE = 10.0   # points of confidence within which timing may decide
+TIMING_STRETCHED = 0.75        # champion above this is flagged, never blocked
+
+
+def _compare_signals(a: ScanResult, b: ScanResult, long_only: bool = True,
+                     timing_tolerance: float = TIMING_CONF_TOLERANCE) -> tuple[ScanResult, ScanResult, str]:
     """Compare two scan results head-to-head. Returns (winner, loser, reason).
 
     long_only=True  → BOT/BRIDGE mode: a buy ALWAYS beats a sell (we never
@@ -206,6 +221,24 @@ def _compare_signals(a: ScanResult, b: ScanResult, long_only: bool = True) -> tu
         if b_buy and not a_buy:
             return b, a, f"{_asset(b.pair)} buy({b.signal.confidence:.0f}%) beats {_asset(a.pair)} short — longs only"
 
+    # Both actionable, same direction, comparable confidence — the cheaper entry
+    # wins. Measured on 1,106 entries (5m bars, Sep-Nov): the cheapest fifth of
+    # the 1h range won 52% in BOTH halves of the ledger, against 31-40% for entries
+    # bought mid-range or near the high, and expectancy in that fifth was about
+    # breakeven. So timing is a tiebreak that selects the less-bad population; it
+    # is deliberately NOT allowed to override a materially stronger signal.
+    if (a.signal.action == b.signal.action
+            and abs(a.signal.confidence - b.signal.confidence) <= timing_tolerance
+            and a.entry_quality is not None and b.entry_quality is not None
+            and abs(a.entry_quality - b.entry_quality) >= 0.15):
+        if a.entry_quality < b.entry_quality:
+            return a, b, (f"{_asset(a.pair)} {a.signal.action}({a.signal.confidence:.0f}%) "
+                          f"beats {_asset(b.pair)}({b.signal.confidence:.0f}%) on entry timing — "
+                          f"{a.entry_quality:.2f} vs {b.entry_quality:.2f} of the 1h range")
+        return b, a, (f"{_asset(b.pair)} {b.signal.action}({b.signal.confidence:.0f}%) "
+                      f"beats {_asset(a.pair)}({a.signal.confidence:.0f}%) on entry timing — "
+                      f"{b.entry_quality:.2f} vs {a.entry_quality:.2f} of the 1h range")
+
     # Both actionable — higher confidence wins (original contest rule)
     if a.signal.confidence > b.signal.confidence:
         return a, b, f"{_asset(a.pair)} {a.signal.action}({a.signal.confidence:.0f}%) beats {_asset(b.pair)} {b.signal.action}({b.signal.confidence:.0f}%)"
@@ -222,6 +255,32 @@ def _compare_signals(a: ScanResult, b: ScanResult, long_only: bool = True) -> tu
 
 def _asset(pair: str) -> str:
     return pair.split("/")[0] if "/" in pair else pair
+
+
+# ── Entry timing ────────────────────────────────────────────────────────
+# The bracket used to compare assets only on signal confidence, which selects
+# the asset that has already moved hardest — the tournament could not tell a
+# champion bought at the bottom of its range from one bought at the top. These
+# constants add that dimension and nothing else.
+
+def _entry_quality(df: "pd.DataFrame", n: int = TIMING_RANGE_CANDLES) -> float | None:
+    """Where the last close sits in the previous n bars' range: 0 low, 1 high.
+
+    Uses only the bars BEFORE the current one, so it is computable live at the
+    moment of the scan and carries no lookahead.
+    """
+    try:
+        if df is None or len(df) <= n:
+            return None
+        window = df.iloc[-(n + 1):-1]
+        hi = float(window["high"].max())
+        lo = float(window["low"].min())
+        px = float(df["close"].iloc[-1])
+    except Exception:
+        return None
+    if not (hi > lo) or px <= 0:
+        return None
+    return max(0.0, min(1.0, (px - lo) / (hi - lo)))
 
 
 def tournament_scan(
@@ -341,6 +400,62 @@ def tournament_scan(
     champion_pair = bracket[0]
     champion = evaluated[champion_pair]
 
+    # THE ENTRY-TIMING DECISION (Nov 15). The bracket ranks on signal
+    # confidence, which selects whatever has already moved hardest; this asks
+    # whether a rival entered materially lower in its own prior-hour range at
+    # no real cost in signal. The flag decides whether the answer is honoured —
+    # off, the champion stands and only the verdict is recorded (`would`), so
+    # the choice can be graded against the close the shadow never took.
+    champion, _entry_timing = apply_entry_timing(champion, evaluated, config)
+    champion.signal.entry_timing = _entry_timing
+
+    # THE SPEND QUESTION (Nov 15): of the coins that fit the bracket, which one
+    # could carry the most money? Same discipline as the timing decision — the
+    # verdict is recorded on every fire, and only `spend_rank` lets it move the
+    # champion. Runs after the timing decision, so with both flags on the spend
+    # ranking has the last word (and says so in its own record).
+    champion, _spend_rank = _spend.apply(champion, evaluated, config)
+    champion.signal.spend_rank = _spend_rank
+    champion.signal.spend_capacity = (champion.spend
+                                      if isinstance(champion.spend, dict) else None)
+
+    # BUY LOW, SELL HIGH (Nov 15), last so it sees the champion the earlier
+    # rankings produced: is a near-equal candidate being bought cheaper right
+    # now (low in its hour and low in its day)? Same discipline — the record is
+    # written every fire, and only `buy_low_rank` lets it move the champion.
+    champion, _buy_low_rank = _buy_low.apply(champion, evaluated, config)
+    champion.signal.buy_low_rank = _buy_low_rank
+    champion.signal.buy_low = _buy_low.cheapness(champion.spend,
+                                                champion.entry_quality)
+
+    # A bracket that ranks on signal confidence picks momentum, so say out loud
+    # when the winner is expensive relative to its own recent range. This is a
+    # label on the champion, never a veto: the entry still fires.
+    #
+    # IT GOES FIRST, NOT LAST (Nov 15). Every consumer of reasons truncates from
+    # the head: the bridge stores "; ".join(reasons[:3])[:200] (signal_bridge),
+    # the winner row stores reasons[:5] (log_winner), only the console reads
+    # nine. A champion carries five reasons already, so an appended label lived
+    # at index 5 and was dropped by BOTH the bridge and the DB — the warning
+    # existed only in the console. Nothing parses these strings (every reader is
+    # a substring test or a slice), so the fix is the position, not the text.
+    # the number the label describes, carried on the signal itself so every
+    # fire route can persist it without reaching back into the bracket
+    champion.signal.entry_quality = champion.entry_quality
+    if champion.entry_quality is not None:
+        if champion.entry_quality >= TIMING_STRETCHED:
+            champion.signal.reasons.insert(
+                0,
+                "Timing: bought at %.0f%% of the 1h range — stretched, not a low"
+                % (100 * champion.entry_quality)
+            )
+        elif champion.entry_quality <= (1.0 - TIMING_STRETCHED):
+            champion.signal.reasons.insert(
+                0,
+                "Timing: bought at %.0f%% of the 1h range — near the low"
+                % (100 * champion.entry_quality)
+            )
+
     return champion, match_history
 
 
@@ -361,6 +476,30 @@ def _evaluate_single(kraken: KrakenAPI, pair: str, config: TradingConfig) -> Sca
     signal = evaluate_strategy(df, config)
 
     result = ScanResult(pair=pair, signal=signal, ohlcv_df=df)
+    result.entry_quality = _entry_quality(df)
+
+    # THE DEEP READ (Nov 15): the tournament used to judge a coin on this
+    # window alone. Now every candidate also carries its own deeper history,
+    # the drawdowns and volatility that history proves, the day's market read,
+    # and the dollars the 3% guard would allow on it — so "which coin can carry
+    # the most spend" is a number at decision time, not a guess afterwards.
+    # Only an actionable read can be a champion, so only it pays for the deep
+    # fetch: a pass of holds stays as cheap as it was.
+    if (getattr(config, "deep_scan_enabled", False)
+            and signal.action in ("buy", "sell")):
+        result.spend = _spend.deep_scan(kraken, pair, config, bars=ohlcv)
+        # A one-line receipt, so the running scanner's own log proves the deep
+        # path executed on a real candidate even when no popup fires.
+        try:
+            logger.info("DEEP %s: %s bars, dd %.2f%% (%s), cap $%.0f, "
+                        "daypos %s, src=%s", pair.split("/")[0],
+                        result.spend.get("bars"), float(result.spend.get("dd_pct") or 0.0),
+                        result.spend.get("dd_src"),
+                        float(result.spend.get("cap_usd") or 0.0),
+                        result.spend.get("pos_in_day_pct"),
+                        ",".join(result.spend.get("src") or []))
+        except Exception:
+            pass
 
     # Liquidity check
     if config.liquidity_filter_enabled:
@@ -409,6 +548,10 @@ def scan_pairs(
             signal = evaluate_strategy(df, config)
 
             result = ScanResult(pair=pair, signal=signal, ohlcv_df=df)
+            result.entry_quality = _entry_quality(df)
+            if (getattr(config, "deep_scan_enabled", False)
+                    and signal.action in ("buy", "sell")):
+                result.spend = _spend.deep_scan(kraken, pair, config, bars=ohlcv)
 
             # ── Multi-timeframe confluence ─────────────────────────────
             if config.mtf_enabled and signal.action in ("buy", "sell"):

@@ -139,13 +139,27 @@ for _n in range(ap[:_main_i].count("\n"), ap[:_hdr_i].count("\n")):
     for _p, _nm in _PATS:
         if _re.search(_p, _txt):
             _SITES.append((_n + 1, _nm, _txt.strip())); break
-check("exactly four file-read sites in the sidebar window", len(_SITES) == 4, _SITES)
+# The contest selector callback (Dec 11) reads the current tier at click
+# time to decide whether a pick starts a new contest. It is user-input
+# code, not a display read, and is pinned separately below.
+_CB0 = ap.find("def _on_contest_pick() -> None:")
+_CB1 = ap.find("\n        _want = ", _CB0) if _CB0 != -1 else -1
+_CB_OK = 0 < _CB0 < _CB1
+_CB_LO = ap[:_CB0].count("\n") + 1 if _CB_OK else -1
+_CB_HI = ap[:_CB1].count("\n") + 1 if _CB_OK else -1
+_CB_SITES = ([s for s in _SITES if _CB_LO <= s[0] <= _CB_HI]
+             if _CB_OK else [])
+_DISP_SITES = [s for s in _SITES if s not in _CB_SITES]
+check("exactly four display file-read sites in the sidebar window",
+      len(_DISP_SITES) == 4, _DISP_SITES)
+check("the contest selector callback has only the click-time tier read",
+      _CB_OK and len(_CB_SITES) == 1 and _CB_SITES[0][1] == "load_state"
+      and '_ca.load_state().get("tier")' in ap[_CB0:_CB1], _CB_SITES)
 
-# the two ALLOWED reads: widget defaults — the tier select and the
+# the two ALLOWED display reads: widget defaults — the tier select and the
 # balance input are user INPUTS; their value must track the file (the
 # Sep 9 no-explicit-key lesson: pinning it silently UNDOES booked PnL).
-# Verified empirically against HEAD (4 sites: lines 8037/8040 widget
-# feeds, 8095 in _balance_tick, 8212 in _brain_count_tick).
+# Four display sites: two widget feeds, _balance_tick and _brain_count_tick.
 
 
 def _body_end(def_ln):
@@ -164,8 +178,8 @@ check("brain count fragment exists", _BC0 > 0)
 _BT0 = ap[:_BT0].count("\n") + 1 if _BT0 > 0 else 0
 _BC0 = ap[:_BC0].count("\n") + 1 if _BC0 > 0 else 0
 _BODIES = [(_BT0, _body_end(_BT0), "_balance_tick"), (_BC0, _body_end(_BC0), "_brain_count_tick")]
-_DISP = sorted(s for s in _SITES if any(b[0] < s[0] < b[1] for b in _BODIES))
-_STRAND = [s for s in _SITES if s not in _DISP
+_DISP = sorted(s for s in _DISP_SITES if any(b[0] < s[0] < b[1] for b in _BODIES))
+_STRAND = [s for s in _DISP_SITES if s not in _DISP
            and not (s[1] in ("load_state", "console_state") and s[0] < _BT0)]
 check("every display-class read rides a live fragment (nothing stranded)",
       len(_STRAND) == 0, _STRAND)
@@ -175,9 +189,9 @@ check("the account read rides _balance_tick (15s re-read)",
 check("the snapshot count rides _brain_count_tick (15s re-read)",
       len(_DISP) == 2 and _DISP[1][1] == "open" and _DISP[1][0] > _BC0, _DISP[1:])
 check("the widget-default loads sit before the fragments (tier + settings feeds)",
-      len([s for s in _SITES if s[1] in ("load_state", "console_state")
+      len([s for s in _DISP_SITES if s[1] in ("load_state", "console_state")
            and s[0] < _BT0]) == 2,
-      [s for s in _SITES if s[1] in ("load_state", "console_state") and s[0] < _BT0])
+      [s for s in _DISP_SITES if s[1] in ("load_state", "console_state") and s[0] < _BT0])
 check("both live fragments re-read every 15s",
       "st.fragment(run_every=15)(_balance_tick)" in ap
       and "@st.fragment(run_every=15)\n    def _brain_count_tick():" in ap)

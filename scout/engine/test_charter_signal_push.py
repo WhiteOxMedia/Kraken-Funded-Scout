@@ -81,6 +81,17 @@ UID = int(db.create_user("siguser", _hl.sha256(b"x").hexdigest(),
                          "sig@example.com"))
 ps.subscribe(UID, {"endpoint": "https://push.example/s/sig",
                    "keys": {"p256dh": "k", "auth": "a"}})
+# THE ENTITLEMENT (Nov 15): push_service.send_to_user gained the Oct 24 gate —
+# "a signal is the paid product", so signal_buy / signal_exit are refused to an
+# account without Kraken Scout Pro, however its toggles read. This fixture's
+# user is a real recipient (section 6 grades the TEMPLATING), so it must hold
+# what a paying customer holds; the drive drifted, not the server. The gate
+# itself is pinned below (6.2) so the grant can never be mistaken for a bypass.
+db.set_user_scout_pro(UID, time.time() + 3600)
+UNPAID = int(db.create_user("nocoin", _hl.sha256(b"y").hexdigest(),
+                            "nocoin@example.com"))
+ps.subscribe(UNPAID, {"endpoint": "https://push.example/s/unpaid",
+                      "keys": {"p256dh": "k", "auth": "a"}})
 
 # the fake webpush BEFORE background_scanner imports anything pushy
 _boxes = []
@@ -115,7 +126,8 @@ import background_scanner as _bs_precheck  # noqa: E402  (loaded once
 # here so the patch below lands on the module the gate actually uses)
 _bs_precheck._push_topic = lambda: None
 _ntfy_calls = []
-_bs_precheck._send_ntfy = (lambda text, prio, note, attach_path=None:
+_bs_precheck._send_ntfy = (lambda text, prio, note, attach_path=None,
+                           title=None:
                            _ntfy_calls.append((str(text)[:40], prio)))
 # a sandboxed client BEFORE the scanner module loads: its import of
 # push_client (inside _charter_push) must bind THIS spool, not the
@@ -138,6 +150,7 @@ except Exception:
 
 print("== 2. BUY NOW, EMITTED ==")
 pc.SPOOL.write_text("", encoding="utf-8")
+bs._PUSH_PAIR_STATE.clear()   # Nov 25: per-pair window fresh per check
 bs._push_state["text"] = ""
 bs._push_state["ts"] = 0.0
 bs._push_to_phone("BUY NOW — SOL/USD looks ready! Entry 100.2")
@@ -148,6 +161,7 @@ check(2.1, len(rows) == 1 and rows[0]["event"] == "signal_buy",
 
 print("== 3. GET OUT, EMITTED ==")
 pc.SPOOL.write_text("", encoding="utf-8")
+bs._PUSH_PAIR_STATE.clear()   # Nov 25: per-pair window fresh per check
 bs._push_state["text"] = ""
 bs._push_state["ts"] = 0.0
 bs._push_to_phone("GET OUT NOW — Sell SOL/USD! Down 60 dollars")
@@ -158,6 +172,7 @@ check(3.1, len(rows) == 1 and rows[0]["event"] == "signal_exit",
 
 print("== 4. THE THROTTLE GOVERNS BOTH LEGS ==")
 pc.SPOOL.write_text("", encoding="utf-8")
+bs._PUSH_PAIR_STATE.clear()   # Nov 25: per-pair window fresh per check
 bs._push_state["text"] = ""
 bs._push_state["ts"] = 0.0
 bs._push_to_phone("GET OUT NOW — Sell SOL/USD! Down 61 dollars")
@@ -171,6 +186,7 @@ check(4.1, len(rows) == 1 and _ntfy_calls == [],
 
 print("== 5. ONLY THE SIGNAL CLASSES EMIT ==")
 pc.SPOOL.write_text("", encoding="utf-8")
+bs._PUSH_PAIR_STATE.clear()   # Nov 25: per-pair window fresh per check
 bs._push_state["text"] = ""
 bs._push_state["ts"] = 0.0
 bs._push_to_phone("Warning: the tide is turning, get out or hold!")
@@ -197,9 +213,24 @@ check(6.1, handed == 2 and len(sigs) == 2
       f"the scanner's spool drained into {len(sigs)} real templated "
       f"sends (BUY NOW + GET OUT NOW titles byte-exact)")
 
+# 6.2 THE GATE STILL GATES (Nov 15): the grant above is an entitlement, not a
+# bypass — a subscribed but unpaid account receives no signal.
+before_unpaid = len(_boxes)
+pc.SPOOL.write_text(json.dumps({"event": "signal_buy", "ts": time.time(),
+                                "user_id": UNPAID}) + "\n", encoding="utf-8")
+handed_unpaid = ps.drain_spool(pc.SPOOL)
+unpaid_sends = [p for _e, p in _boxes[before_unpaid:]
+                if p["tag"] in ("signal-buy", "signal-exit")]
+check(6.2, handed_unpaid == 0 and unpaid_sends == []
+      and db.has_scout_pro(UNPAID) is False and db.has_scout_pro(UID) is True,
+      f"an unentitled subscriber is still refused the signal "
+      f"(handed={handed_unpaid}, sends={len(unpaid_sends)}) while the paid "
+      f"one is served")
+
 print("== 7. FAIL-SOFT BY CONTRACT ==")
 pc.SPOOL = SANDBOX / "no_dir_here" / "x" / "spool.jsonl"   # unwritable
 try:
+    bs._PUSH_PAIR_STATE.clear()   # Nov 25: per-pair window fresh per check
     bs._push_state["text"] = ""
     bs._push_state["ts"] = 0.0
     bs._push_to_phone("GET OUT NOW — Sell DOGE/USD! Down 10 dollars")
@@ -299,6 +330,7 @@ print("== 9. THE TOPIC GATES ONLY THE NTFY LEG (review triage, Sep 25) ==")
 # answer to its own gate only.
 pc.SPOOL = SANDBOX / "twolegs_spool.jsonl"
 pc.SPOOL.write_text("", encoding="utf-8")
+bs._PUSH_PAIR_STATE.clear()   # Nov 25: per-pair window fresh per check
 bs._push_state["text"] = ""
 bs._push_state["ts"] = 0.0
 bs._push_to_phone("BUY NOW — SOL/USD looks ready! Entry 100.3")
@@ -312,6 +344,7 @@ check(9.1, len(rows) == 1 and rows[0]["event"] == "signal_buy"
 bs._push_topic = lambda: "sandbox-topic"      # now the ntfy leg is armed
 _ntfy_calls.clear()
 pc.SPOOL.write_text("", encoding="utf-8")
+bs._PUSH_PAIR_STATE.clear()   # Nov 25: per-pair window fresh per check
 bs._push_state["text"] = ""
 bs._push_state["ts"] = 0.0
 bs._push_to_phone("GET OUT NOW — Sell SOL/USD! Down 62 dollars")
@@ -332,6 +365,7 @@ _emits = []
 _orig_emit = pc.emit
 pc.emit = (lambda event, extra=None, user_id=None:
            (_emits.append(event), {"ok": False, "via": "spool"})[1])
+bs._PUSH_PAIR_STATE.clear()   # Nov 25: per-pair window fresh per check
 bs._push_state["text"] = ""
 bs._push_state["ts"] = 0.0
 bs._push_to_phone("GET OUT NOW — Sell SOL/USD! Down 63 dollars")

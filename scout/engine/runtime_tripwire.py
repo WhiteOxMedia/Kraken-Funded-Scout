@@ -34,6 +34,7 @@ RUNTIME_FILES = [
     "sure_thing_autoweights.json", "coin_floors.json", "discipline_state.json",
     "scanner_state.json", "scanner.lock", "voice_log.jsonl", "scanner.log",
     "console_state.json", "console_prefs.json", "popup_suppressions.jsonl",
+    "artifacts/auto_adjust/telemetry.jsonl",
 ]
 
 
@@ -84,9 +85,12 @@ def main():
         head_prev = old.get("_head") if isinstance(old.get("_head"), str) else None
         if head_prev and head_prev != head_now:
             touched = git("diff", "--name-only", f"{head_prev}..{head_now}")
+            runtime_rel = {n.replace("\\", "/") for n in RUNTIME_FILES}
+            runtime_base = {os.path.basename(n) for n in RUNTIME_FILES}
             for line in touched.splitlines():
-                if os.path.basename(line.strip()) in RUNTIME_FILES:
-                    alerts.append(f"COMMIT {head_now[:8]} touched runtime path: {line.strip()}")
+                rel = line.strip().replace("\\", "/")
+                if rel in runtime_rel or os.path.basename(rel) in runtime_base:
+                    alerts.append(f"COMMIT {head_now[:8]} touched runtime path: {rel}")
         new["_head"] = head_now
         # 3. any stash existence is a violation while the scanner runs
         if os.path.exists(os.path.join(BASE, ".git", "refs", "stash")):

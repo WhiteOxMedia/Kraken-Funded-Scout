@@ -46,9 +46,9 @@ check("the reckoning tally rides the shared census (the chip and the "
       "trail line both append it, both surfaces one format)",
       "verdict_census(_counts_chip)" in
       (BASE / "app.py").read_text(encoding="utf-8")
-      and "reckoning_tally(_evs_all)" in
+      and       "reckoning_tally(_evs_real)" in
       (BASE / "app.py").read_text(encoding="utf-8")
-      and "reckoning_tally(evs)" in
+      and "reckoning_tally(_real_evs)" in
       (BASE / "app.py").read_text(encoding="utf-8"))
 check("the tally counts only REAL stamped flip-backs (sims never "
       "count; a malformed stamp is skipped, not fatal)",

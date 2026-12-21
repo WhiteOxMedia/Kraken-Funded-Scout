@@ -43,16 +43,31 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 MST = ZoneInfo("America/Denver")
-STATE_FILE = Path(__file__).parent / "contest_account.json"
-TRADES_FILE = Path(__file__).parent / "contest_trades.jsonl"
+STATE_FILE = Path(os.environ.get("SCOUT_CONTEST_ACCOUNT_FILE")
+                  or (Path(__file__).parent / "contest_account.json"))
+TRADES_FILE = Path(os.environ.get("SCOUT_CONTEST_TRADES_FILE")
+                   or (Path(__file__).parent / "contest_trades.jsonl"))
 ROLLING_ETA_WINDOWS = (3, 5, 10, 20, 50, 100)
 
 # ── The platform's rules (one source of truth) ─────────────────────────
+# THE FOUR FUNDED SIZES (Dec 13, Anthony: Kraken Funded now has $1,000,
+# $10,000, $25,000 and $100,000). The $5,000 is a KRAKEN PROP size, not a
+# Funded one. It stays in the table because the console, the saved selection
+# and the tests still read it, but `funded` is False and FUNDED_TIERS leaves it
+# out, so nothing offers it as a Funded contest.
+#
+# Fee is the platform's one-off challenge fee: $20 at $1,000 and $90 at
+# $10,000 are the published Funded figures. The $25,000 and $100,000 fees are
+# not published here, so they are None (nothing in the Scout formats it).
 TIERS = {
-    1000: {"start": 1_000.0, "fee": 20.0, "label": "$1,000"},
-    5000: {"start": 5_000.0, "fee": 50.0, "label": "$5,000"},
-    10000: {"start": 10_000.0, "fee": 90.0, "label": "$10,000"},
+    1000: {"start": 1_000.0, "fee": 20.0, "label": "$1,000", "funded": True},
+    5000: {"start": 5_000.0, "fee": 50.0, "label": "$5,000", "funded": False},
+    10000: {"start": 10_000.0, "fee": 90.0, "label": "$10,000", "funded": True},
+    25000: {"start": 25_000.0, "fee": None, "label": "$25,000", "funded": True},
+    100000: {"start": 100_000.0, "fee": None, "label": "$100,000",
+             "funded": True},
 }
+FUNDED_TIERS = (1000, 10000, 25000, 100000)   # the sizes the selector offers
 DEFAULT_TIER = 10000          # user, Sep 1: "set the default around the 10k contest"
 
 MAX_LOSS_PCT = 3.0            # the death line: -3% from start, never moves
@@ -68,7 +83,24 @@ WEEKLY_GOAL_PCT = 12.0        # the user's pace: 12%/week ($1,200 on 10k)
 WEEKLY_DAYS = 7.0             # the contest bar is $1,200 cumulative by day 7
 TRADING_DAYS_PER_WEEK = 7     # crypto trades 7 days; normal pace = weekly/7
 ONE_DAY_SPRINT_PCT = PROFIT_TARGET_PCT  # 12%/day: separate one-day sprint
+
+# THE FUNDED LINES IN DOLLARS (Dec 13). Every tier carries its own floor and
+# target, taken from the two percentages above so there is one source:
+#   floor  3%  -> $30 / $300 / $750 / $3,000   (5000: $150, not Funded)
+#   target 12% -> $120 / $1,200 / $3,000 / $12,000 (5000: $600)
+for _t in TIERS.values():
+    _t["floor_usd"] = round(_t["start"] * MAX_LOSS_PCT / 100.0, 2)
+    _t["target_usd"] = round(_t["start"] * PROFIT_TARGET_PCT / 100.0, 2)
 COST_ROUNDTRIP_PCT = 0.08     # the platform spread: 0.04% each side
+
+# Manual-click lag for the Funded forward sim (Dec 21 work order).
+# A hand-followed push fills 15-30 seconds later, priced off the next 1m
+# bar plus half the spread.  Raw push-price tracking stays beside it.
+MANUAL_CLICK_LAG_MIN_SEC = 15.0
+MANUAL_CLICK_LAG_MAX_SEC = 30.0
+MANUAL_CLICK_LAG_DEFAULT_SEC = 20.0
+CACHE_DB = Path(os.environ.get("SCOUT_CACHE_DB")
+                or (Path(__file__).parent / "ohlcv_cache.db"))
 
 # THE SMALLEST TICKET THAT CAN FILL (Dec 11). The old $100 floor was 5.5x the
 # practice cash ($18.10) and refused 98.9% of the signals that reached the bot.
@@ -333,6 +365,7 @@ def _contest_high_of(s: dict) -> float:
     cur = float(s.get("current_balance") or 0.0)
     try:
         high = max(float(s.get("contest_high") or 0.0),
+                   float(s.get("peak_balance") or 0.0),
                    float(s.get("max_balance") or 0.0))
     except (TypeError, ValueError):
         high = 0.0
@@ -382,6 +415,27 @@ def capture_contest_high(state: dict | None = None, at: str | None = None,
         return s
 
 
+def stamp_scan(at: str | None = None) -> dict | None:
+    """Stamp contest_account.json on every Scout scan, even with no trade.
+
+    updated_at only moves when a trade or balance changes, so a quiet Scout
+    looked stale to the console. This writes last_scan_at (the scan
+    heartbeat) under the state lock; the atomic file replace also moves the
+    file mtime. Fail-soft: a busy lock or unreadable state returns None and
+    never changes a balance.
+    """
+    try:
+        with _StateLock() as _lk:
+            if not _lk.held:
+                return None
+            s = load_state()
+            s["last_scan_at"] = at or _now_iso()
+            _write_state(s)
+        return s
+    except Exception:
+        return None
+
+
 def save_state(tier: int, current_balance: float) -> dict:
     """Write the account state (the console owns this — the user sets the
     tier and updates the balance as the contest account moves). The daily
@@ -393,14 +447,15 @@ def save_state(tier: int, current_balance: float) -> dict:
     prev = load_state()
     s = {
         "tier": tier,
-        "contest_size": float(prev.get("contest_size") or TIERS[tier]["start"]),
+        "contest_size": float(TIERS[tier]["start"]),
         "current_balance": max(float(current_balance or 0), 0.0),
         "updated_at": datetime.now(MST).isoformat(),
     }
     for _k in ("hail_mary_until", "hail_mary_date", "hail_mary_rot",
                "hail_mary_count", "hail_mary_mode", "contest_id",
                "applied_trades", "applied_pnl_total", "applied_closes",
-               "migration", "contest_high", "contest_high_at"):
+               "migration", "contest_high", "contest_high_at",
+               "last_scan_at"):
         if prev.get(_k) is not None:
             s[_k] = prev[_k]
     # THE HIGH-WATER MARK SURVIVES A CONSOLE BALANCE EDIT: a hand-entered
@@ -427,8 +482,10 @@ def contest_ledger() -> dict:
     Balance, size, high and the ledger count come from HERE and nowhere else.
     A panel that reads a second file can disagree with the contest; that is
     how the console showed $5,000 and 0 rows while the contest was $1,000 with
-    3,412 rows. The ledger count is every clean applied row (the ledger is
-    shared across contests, so a new contest does not hide it).
+    3,412 rows. The ledger is shared across contests, so this read keeps only
+    rows from the current contest and only rows the book applied. Older rows
+    and `applied is False` rows stay in the file as history, not as this
+    balance's explanation.
     """
     s = load_state()
     rows = []
@@ -447,8 +504,16 @@ def contest_ledger() -> dict:
     except OSError:
         rows = []
     seen = set()
-    clean, fake, dup = [], [], []
+    clean, fake, dup, old, not_applied = [], [], [], [], []
+    start_iso = str(s.get("contest_id") or "")
     for row in rows:
+        sold = str(row.get("sold_at") or row.get("ts") or "")
+        if start_iso and sold and sold < start_iso:
+            old.append(row)
+            continue
+        if row.get("applied") is False:
+            not_applied.append(row)
+            continue
         if str(row.get("pair") or "").upper().startswith("FAKE"):
             fake.append(row)
             continue
@@ -478,6 +543,8 @@ def contest_ledger() -> dict:
         "rows": len(clean),
         "excluded_fake": len(fake),
         "excluded_duplicate": len(dup),
+        "excluded_old": len(old),
+        "excluded_not_applied": len(not_applied),
         "excluded_fake_usd": _net(fake),
         "excluded_duplicate_usd": _net(dup),
         "recent": [
@@ -532,16 +599,46 @@ def standing(state: dict | None = None) -> dict:
     so every surface (scanner log, console) grades the contest the same way.
     """
     s = state or load_state()
-    start = float(s["contest_size"])
+    start = float(s.get("contest_size") or s.get("start_balance") or 0.0)
     now = float(s["current_balance"])
     win = round(start * (1.0 + PROFIT_TARGET_PCT / 100.0), 2)
     dead = round(start * (1.0 - MAX_LOSS_PCT / 100.0), 2)
     prog = ((now / start - 1.0) * 100.0) if start > 0 else 0.0
     high = _contest_high_of(s)
+    window_days = 30
+    window_start = window_end = None
+    days_remaining = None
+    window_closed = False
+    try:
+        began = datetime.fromisoformat(
+            str(s.get("contest_id") or "").replace("Z", "+00:00"))
+        if began.tzinfo is None:
+            began = began.replace(tzinfo=MST)
+        ended = began + timedelta(days=window_days)
+        window_start = began.isoformat(timespec="seconds")
+        window_end = ended.isoformat(timespec="seconds")
+        left = (ended - datetime.now(MST)).total_seconds() / 86400.0
+        days_remaining = round(max(0.0, left), 1)
+        window_closed = left <= 0
+    except (TypeError, ValueError, OverflowError):
+        pass
+    # THE DEATH LINE IS A TOUCH (Dec 20): a close that put the balance at or
+    # below -3% ends the contest even if a later close climbs back above it.
+    low = min(now, float(s.get("contest_low") or now))
+    won = high >= win
+    if won:
+        result = "WON"
+    elif low <= dead:
+        result = "DEAD"
+    elif window_closed:
+        result = "PASSED"
+    else:
+        result = "ALIVE"
     return {
         "contest_size": round(start, 2),
         "current_balance": round(now, 2),
         "contest_high": round(high, 2),
+        "peak_balance": round(high, 2),
         "contest_high_at": s.get("contest_high_at"),
         "win_line": win,
         "death_line": dead,
@@ -551,9 +648,19 @@ def standing(state: dict | None = None) -> dict:
                            if PROFIT_TARGET_PCT else 0.0),
         "to_go_usd": round(max(win - now, 0.0), 2),
         "buffer_usd": round(now - dead, 2),
-        "won": high >= win,
+        "contest_low": round(low, 2),
+        "won": won,
         # the touch-and-fall-back tell: the line was crossed, the money is back
-        "won_on_touch": high >= win and now < win,
+        "won_on_touch": won and now < win,
+        "dead_on_touch": low <= dead,
+        "result": result,
+        "survived": result != "DEAD",
+        "passed_window": result in ("WON", "PASSED"),
+        "window_days": window_days,
+        "window_start": window_start,
+        "window_end": window_end,
+        "days_remaining": days_remaining,
+        "window_closed": window_closed,
         "contest_id": s.get("contest_id"),
     }
 
@@ -680,7 +787,7 @@ def _setup_family(row: dict) -> str:
     if route.startswith("contest-mover") or route.startswith("mover"):
         return "SCOUT MOVER"
     if route.startswith("sure"):
-        return "SURE-THING"
+        return "RETIRED-SURE"
     return "OTHER"
 
 
@@ -772,6 +879,179 @@ def rolling_eta_report(state: dict | None = None,
 CONTEST_HISTORY_FILE = STATE_FILE.parent / "contest_history.jsonl"
 
 
+def _history_path() -> Path:
+    return Path(CONTEST_HISTORY_FILE)
+
+
+def _tally_path() -> Path:
+    return _history_path().with_name("contest_tally.json")
+
+
+def load_history() -> list[dict]:
+    """Every finished-contest record (won or lost), oldest first. Bad lines
+    are skipped: the tally needs the record, not a guarantee."""
+    rows: list[dict] = []
+    try:
+        with open(_history_path(), "r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    doc = json.loads(line)
+                except (ValueError, TypeError):
+                    continue
+                if isinstance(doc, dict):
+                    rows.append(doc)
+    except OSError:
+        return []
+    return rows
+
+
+def _result_of(rec: dict) -> str:
+    r = str(rec.get("result") or "").strip().lower()
+    if r in ("won", "win"):
+        return "won"
+    if r in ("lost", "loss", "dead"):
+        return "lost"
+    return r or "unknown"
+
+
+def tally() -> dict:
+    """The running win/loss tally, computed from contest_history.jsonl."""
+    rows = load_history()
+    wins = losses = 0
+    by_tier: dict[str, dict] = {}
+    recent: list[dict] = []
+    streak_kind = None
+    streak = 0
+    for rec in rows:
+        res = _result_of(rec)
+        if res not in ("won", "lost"):
+            continue
+        tier = str(rec.get("tier") if rec.get("tier") is not None else "?")
+        bucket = by_tier.setdefault(tier, {"wins": 0, "losses": 0})
+        if res == "won":
+            wins += 1
+            bucket["wins"] += 1
+        else:
+            losses += 1
+            bucket["losses"] += 1
+        if res == streak_kind:
+            streak += 1
+        else:
+            streak_kind, streak = res, 1
+        recent.append({
+            "contest_id": rec.get("contest_id"),
+            "tier": rec.get("tier"),
+            "result": res,
+            "contest_size": rec.get("contest_size"),
+            "final_balance": rec.get("final_balance"),
+            "pnl_usd": rec.get("pnl_usd"),
+            "pnl_pct": rec.get("pnl_pct"),
+            "scored_at": rec.get("scored_at"),
+            "cause": rec.get("cause"),
+        })
+    total = wins + losses
+    return {
+        "updated_at": _now_iso(),
+        "contests": total,
+        "wins": wins,
+        "losses": losses,
+        "win_rate": round(100.0 * wins / total, 1) if total else None,
+        "by_tier": by_tier,
+        "streak": ({"result": streak_kind, "count": streak}
+                   if streak_kind else None),
+        "last_result": recent[-1]["result"] if recent else None,
+        "last": recent[-1] if recent else None,
+        "recent": recent[-10:][::-1],
+    }
+
+
+def _write_tally() -> dict:
+    doc = tally()
+    try:
+        p = _tally_path()
+        tmp = str(p) + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(doc, fh, indent=1)
+        os.replace(tmp, p)
+    except OSError:
+        pass
+    return doc
+
+
+def _append_history(record: dict) -> None:
+    with open(CONTEST_HISTORY_FILE, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(record) + "\n")
+    _write_tally()
+
+
+def _remember_selection(state: dict) -> None:
+    """Keep contest_selection.json in step with the live window so a restart
+    resumes the NEW contest, not the old one. Never starts a contest."""
+    try:
+        import contest_select as _cs_sel
+        _cs_sel.remember(state, path=STATE_FILE.parent / "contest_selection.json")
+    except Exception:
+        pass
+
+
+def score_loss_and_restart(tier: int | None = None, *, cause=None,
+                           detail: dict | None = None) -> dict:
+    """Score a LOST contest, record the cause, restart at the tier start.
+
+    A contest is lost when its balance has reached the -3% death line and is
+    not won. The record is appended once per contest_id to
+    contest_history.jsonl (the running win/loss tally reads it). The next
+    contest starts at the tier's own starting amount, not at the fallen
+    balance. Raises ValueError when the contest is not dead.
+    """
+    s = load_state()
+    st = standing(s)
+    if st["result"] != "DEAD":
+        raise ValueError(
+            f"contest not lost: balance {float(s['current_balance']):,.2f} "
+            f"is above the death line {st['death_line']:,.2f} "
+            f"(result {st['result']})")
+    cid = str(s.get("contest_id") or "")
+    tier_n = int(tier or s.get("tier") or DEFAULT_TIER)
+    if tier_n not in TIERS:
+        tier_n = DEFAULT_TIER
+    start = float(s["contest_size"])
+    bal = float(s["current_balance"])
+    record = {
+        "contest_id": cid,
+        "tier": s.get("tier"),
+        "contest_size": start,
+        "final_balance": bal,
+        "contest_high": round(_contest_high_of(s), 2),
+        "win_line": round(win_line(s), 2),
+        "death_line": st["death_line"],
+        "result": "lost",
+        "pnl_usd": round(bal - start, 2),
+        "pnl_pct": round(100.0 * (bal / start - 1.0), 4) if start else None,
+        "cause": cause if cause is not None else "reached the death line",
+        "scored_at": _now_iso(),
+    }
+    if isinstance(detail, dict):
+        for key in ("days", "peak_gain_pct", "largest_loss", "top_loss_pairs",
+                    "top_loss_exits", "fees_usd", "gross_usd", "trades",
+                    "crossed_at", "crossed_by", "closes_after_line",
+                    "duplicate_closes", "lessons"):
+            if key in detail:
+                record[key] = detail[key]
+    already = any(str(r.get("contest_id") or "") == cid
+                  and _result_of(r) == "lost" for r in load_history())
+    if not already:
+        _append_history(record)
+    else:
+        _write_tally()
+    new = new_contest(tier_n, contest_size=TIERS[tier_n]["start"],
+                      reason="loss")
+    return {"lost": record, "new": new, "tally": tally()}
+
+
 def score_and_restart(tier: int | None = None) -> dict:
     """Score a WON contest and start the next one (Console-triggered).
 
@@ -785,18 +1065,22 @@ def score_and_restart(tier: int | None = None) -> dict:
         raise ValueError(
             f"contest not won yet: balance {float(s['current_balance']):,.2f} "
             f"is below the win line {win_line(s):,.2f}")
+    _start = float(s["contest_size"])
+    _bal = float(s["current_balance"])
     record = {
         "contest_id": s.get("contest_id"),
         "tier": s.get("tier"),
-        "contest_size": float(s["contest_size"]),
-        "final_balance": float(s["current_balance"]),
+        "contest_size": _start,
+        "final_balance": _bal,
         "contest_high": round(_contest_high_of(s), 2),
         "win_line": round(win_line(s), 2),
+        "death_line": round(death_line(s), 2),
         "result": "won",
+        "pnl_usd": round(_bal - _start, 2),
+        "pnl_pct": round(100.0 * (_bal / _start - 1.0), 4) if _start else None,
         "scored_at": _now_iso(),
     }
-    with open(CONTEST_HISTORY_FILE, "a", encoding="utf-8") as fh:
-        fh.write(json.dumps(record) + "\n")
+    _append_history(record)
     return new_contest(int(tier or s.get("tier") or DEFAULT_TIER),
                        contest_size=float(s["current_balance"]), reason="win")
 
@@ -822,19 +1106,23 @@ def reanchor_after_win(state: dict | None = None) -> dict:
             f"{float(s['current_balance']):,.2f}) is below the win line "
             f"{win_line(s):,.2f}")
     high = _contest_high_of(s)
+    _start = float(s["contest_size"])
+    _bal = float(s["current_balance"])
     record = {
         "contest_id": s.get("contest_id"),
         "tier": s.get("tier"),
-        "contest_size": float(s["contest_size"]),
-        "final_balance": float(s["current_balance"]),
+        "contest_size": _start,
+        "final_balance": _bal,
         "contest_high": round(high, 2),
-        "won_on_touch": high >= win_line(s) and float(s["current_balance"]) < win_line(s),
+        "won_on_touch": high >= win_line(s) and _bal < win_line(s),
         "win_line": round(win_line(s), 2),
+        "death_line": round(death_line(s), 2),
         "result": "won",
+        "pnl_usd": round(_bal - _start, 2),
+        "pnl_pct": round(100.0 * (_bal / _start - 1.0), 4) if _start else None,
         "scored_at": _now_iso(),
     }
-    with open(CONTEST_HISTORY_FILE, "a", encoding="utf-8") as fh:
-        fh.write(json.dumps(record) + "\n")
+    _append_history(record)
     out = dict(s)
     out["contest_size"] = float(s["current_balance"])
     # THE MARK RESETS WITH THE WINDOW: the new contest starts at the balance
@@ -843,6 +1131,8 @@ def reanchor_after_win(state: dict | None = None) -> dict:
     # against the old contest's money.
     out["contest_high"] = float(s["current_balance"])
     out["contest_high_at"] = datetime.now(MST).isoformat()
+    out["contest_low"] = float(s["current_balance"])
+    out["contest_low_at"] = datetime.now(MST).isoformat()
     out["contest_id"] = datetime.now(MST).isoformat()
     out["updated_at"] = datetime.now(MST).isoformat()
     with _StateLock() as _lk:
@@ -856,6 +1146,7 @@ def reanchor_after_win(state: dict | None = None) -> dict:
                                       reason="reanchor_after_win")
     except Exception as _sg_new_exc:
         logging.getLogger(__name__).warning("guard reset after new contest failed: %s", _sg_new_exc)
+    _remember_selection(out)
     _observer_mark(out, [])
     return out
 
@@ -881,11 +1172,11 @@ def new_contest(tier: int, contest_size: float | None = None, *,
     # choice or by a won contest. A boot, a loop, a timer or a missing file
     # must never mint one — that is how the contest reset 4 times in 18
     # minutes and made every number built on it wrong.
-    if reason not in ("user", "win", "won"):
+    if reason not in ("user", "win", "won", "loss"):
         raise RuntimeError(
-            f"new_contest REFUSED: reason {reason!r} is not a user choice or "
-            "a won contest — no new contest is created by a boot, loop, "
-            "timer or missing file")
+            f"new_contest REFUSED: reason {reason!r} is not a user choice, "
+            "a won contest or a lost contest — no new contest is created by "
+            "a boot, loop, timer or missing file")
     tier = int(tier) if int(tier) in TIERS else DEFAULT_TIER
     # a restart after a win starts from the balance it was won at; a plain
     # new contest starts at the tier amount
@@ -897,6 +1188,8 @@ def new_contest(tier: int, contest_size: float | None = None, *,
         "current_balance": start,
         "contest_high": start,
         "contest_high_at": datetime.now(MST).isoformat(),
+        "contest_low": start,
+        "contest_low_at": datetime.now(MST).isoformat(),
         "contest_id": datetime.now(MST).isoformat(),
         "updated_at": datetime.now(MST).isoformat(),
     }
@@ -1004,6 +1297,7 @@ def new_contest(tier: int, contest_size: float | None = None, *,
         # caught a whole wipe silently skipped behind this bare pass,
         # and the skip was undiagnosable. Loud beats silent here.
         pass  # the watch panel would still show the ghost card -- tappable SOLD
+    _remember_selection(s)
     _observer_mark(s, [])
     return s
 
@@ -1080,7 +1374,8 @@ def _apply_pnl(net, contest_id, dedupe_key, journal):
         if key in seen:
             return _settle((False, float(s["current_balance"]),
                             "trade already applied (replayed SOLD)"))
-        nb = max(float(s["current_balance"]) + float(net or 0), 0.0)
+        net_rounded = round(float(net or 0), 2)
+        nb = max(float(s["current_balance"]) + net_rounded, 0.0)
         # EVERY CLOSE ROLLS THE HIGH-WATER MARK (Nov 16): a close is the one
         # moment the balance is known to have moved, and a crossing that
         # happens here must be recorded here -- a later read of a fallen-back
@@ -1089,12 +1384,19 @@ def _apply_pnl(net, contest_id, dedupe_key, journal):
         if nb > _contest_high_of(s) + 1e-9:
             s["contest_high"] = nb
             s["contest_high_at"] = _now_iso()
+        # THE LOW-WATER MARK (Dec 20): a close below the death line ends the
+        # contest at that touch; record it here so a later bounce cannot hide
+        # the loss between two scanner cycles.
+        _low_prev = float(s.get("contest_low") or float(s.get("contest_size") or nb))
+        if nb < _low_prev - 1e-9:
+            s["contest_low"] = nb
+            s["contest_low_at"] = _now_iso()
         # THE RECEIPT FIRST (Nov 6). It runs inside the lock so no other
         # writer can move the balance between the receipt and its commit;
         # a raise here aborts before any state is written.
         if journal is not None:
             journal(True, nb, "")
-        seen[key] = round(float(net or 0), 2)
+        seen[key] = net_rounded
         s["applied_trades"] = dict(seen)
         s["applied_pnl_total"] = round(sum(float(v or 0) for v in seen.values()), 2)
         s["applied_closes"] = len(seen)
@@ -1150,14 +1452,46 @@ PNL_LOCK_STALE_S = 10.0
 
 
 def _pid_alive(pid: int) -> bool:
+    """True only for a running process, not a dead PID kept open by a handle.
+
+    OpenProcess alone stays true for a dead process while a watchdog still
+    holds a handle to it. WaitForSingleObject(handle, 0) sees the exit.
+    """
+    try:
+        pid = int(pid)
+    except Exception:
+        return False
+    if pid <= 0:
+        return False
     try:
         import ctypes
-        k32 = ctypes.windll.kernel32
-        SYNCHRONIZE = 0x00100000
-        h = k32.OpenProcess(SYNCHRONIZE, False, int(pid))
-        if h:
-            k32.CloseHandle(h)
-            return True
+        if os.name == "nt":
+            from ctypes import wintypes
+            k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            k32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL,
+                                        wintypes.DWORD]
+            k32.OpenProcess.restype = wintypes.HANDLE
+            k32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+            k32.WaitForSingleObject.restype = wintypes.DWORD
+            k32.CloseHandle.argtypes = [wintypes.HANDLE]
+            k32.CloseHandle.restype = wintypes.BOOL
+            PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+            SYNCHRONIZE = 0x00100000
+            WAIT_TIMEOUT = 0x00000102
+            h = k32.OpenProcess(
+                PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE,
+                False, pid)
+            if not h:
+                # Error 5 = access denied: a real process we cannot open.
+                # Other errors (87 invalid parameter) mean the PID is gone.
+                return ctypes.get_last_error() == 5
+            try:
+                return k32.WaitForSingleObject(h, 0) == WAIT_TIMEOUT
+            finally:
+                k32.CloseHandle(h)
+        os.kill(pid, 0)
+        return True
+    except OSError:
         return False
     except Exception:
         return True    # probe broken: assume alive, let staleness decide
@@ -1342,16 +1676,42 @@ def hail_mary_minutes_left(state: dict | None = None) -> float:
         return 0.0
 
 
+def _start_of_state(s: dict | None) -> float:
+    """Contest start from the current key, legacy key, or the tier.
+
+    Fail-soft: a thin or old state must never crash the death line."""
+    if not isinstance(s, dict):
+        return 0.0
+    for key in ("contest_size", "start_balance"):
+        try:
+            v = float(s.get(key) or 0.0)
+        except (TypeError, ValueError):
+            v = 0.0
+        if v > 0:
+            return v
+    try:
+        tier = int(s.get("tier") or 0)
+        if tier in TIERS:
+            return float(TIERS[tier]["start"])
+    except (TypeError, ValueError):
+        pass
+    return 0.0
+
+
 def death_line(state: dict | None = None) -> float:
-    """The line: start - 3%. It NEVER moves."""
+    """The line: start - 3%. It NEVER moves, and never crashes."""
     s = state or load_state()
-    return float(s["contest_size"]) * (1.0 - MAX_LOSS_PCT / 100.0)
+    return _start_of_state(s) * (1.0 - MAX_LOSS_PCT / 100.0)
 
 
 def buffer(state: dict | None = None) -> float:
     """How much room is left before the account dies."""
     s = state or load_state()
-    return float(s["current_balance"]) - death_line(s)
+    try:
+        bal = float((s or {}).get("current_balance") or 0.0)
+    except (TypeError, ValueError):
+        bal = 0.0
+    return bal - death_line(s)
 
 
 def daily_pace_usd(state: dict | None = None) -> float:
@@ -1363,7 +1723,7 @@ def daily_pace_usd(state: dict | None = None) -> float:
     a separate stretch target (see `one_day_sprint_usd`).
     """
     s = state or load_state()
-    return (float(s["contest_size"]) * WEEKLY_GOAL_PCT / 100.0
+    return (_start_of_state(s) * WEEKLY_GOAL_PCT / 100.0
             / WEEKLY_DAYS)
 
 
@@ -1467,6 +1827,274 @@ def pnl_net_usd(entry_price: float, exit_price: float, size_usd: float,
     gross = float(size_usd) * (float(exit_price) / float(entry_price) - 1.0)
     cost = float(size_usd) * _st.roundtrip_pct(pair) / 100.0
     return gross, cost, gross - cost
+
+
+# ── RACER LIVE CONTEST LEDGER BRIDGE (Dec 16) ────────────────────────
+# The racer's pushes are part of the Scout's own simulated contest. The
+# old racer never wrote here, so the ZEC trade vanished from the ledger.
+# Entry is recorded in the account state under racer_open_trades; exit writes
+# the close row and moves the balance under the same state lock. Fills are
+# unknown for a hand-followed push, so prices are marked as push prices.
+def _racer_pair(pair: str) -> str:
+    """Contest ledger pair form: ZECUSD -> ZEC/USD (never a bare symbol)."""
+    p = str(pair or "").upper().strip()
+    if "/" not in p and p.endswith("USD") and len(p) > 3:
+        p = p[:-3] + "/USD"
+    return p
+
+
+def manual_click_lag_sec() -> float:
+    """Configurable hand-follow delay (seconds), clamped to 15..30."""
+    raw = os.environ.get("SCOUT_MANUAL_CLICK_LAG_SEC")
+    if raw:
+        try:
+            val = float(raw)
+            if val == val:
+                return max(MANUAL_CLICK_LAG_MIN_SEC,
+                           min(MANUAL_CLICK_LAG_MAX_SEC, val))
+        except (TypeError, ValueError):
+            pass
+    return MANUAL_CLICK_LAG_DEFAULT_SEC
+
+
+def _ts_seconds(value) -> float | None:
+    if value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=MST)
+        return dt.timestamp()
+    except (ValueError, TypeError):
+        return None
+
+
+def _next_1m_bar(pair: str, after_ts: float, cache_path=None) -> tuple[int, float] | None:
+    """Read-only lookup of the next 1m bar after the manual click."""
+    import sqlite3
+    path = Path(cache_path) if cache_path else CACHE_DB
+    if not path.exists():
+        return None
+    cache_pair = _racer_pair(pair).replace("/", "")
+    try:
+        con = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True,
+                              timeout=2)
+        try:
+            con.execute("PRAGMA query_only = ON")
+            row = con.execute(
+                "SELECT ts, close FROM ohlcv1m WHERE pair=? AND ts>? "
+                "ORDER BY ts ASC LIMIT 1", (cache_pair, int(after_ts))).fetchone()
+        finally:
+            con.close()
+    except Exception:
+        return None
+    if not row:
+        return None
+    try:
+        ts, close = int(row[0]), float(row[1])
+    except (TypeError, ValueError):
+        return None
+    return (ts, close) if close > 0 else None
+
+
+def manual_click_fill(pair: str, push_price: float, side: str, *,
+                      push_ts=None, lag_sec: float | None = None,
+                      cache_path=None) -> dict:
+    """Simulate a hand-followed fill after the push, beside the raw push price.
+
+    Fill time = push timestamp + lag (15..30s).  Fill price = next 1m bar
+    close adjusted by half the pair's spread (buy pays up, sell sells down).
+    Falls back to push price when no next bar or cache is available.
+    """
+    push = float(push_price)
+    push_ts = push_ts or _now_iso()
+    push_sec = _ts_seconds(push_ts)
+    if push_sec is None:
+        push_sec = time.time()
+    lag = float(lag_sec) if lag_sec is not None else manual_click_lag_sec()
+    lag = max(MANUAL_CLICK_LAG_MIN_SEC, min(MANUAL_CLICK_LAG_MAX_SEC, lag))
+    click_sec = push_sec + lag
+    bar = _next_1m_bar(pair, click_sec, cache_path)
+    try:
+        import spread_table as _st
+        spread_pct = float(_st.roundtrip_pct(_racer_pair(pair)))
+    except Exception:
+        spread_pct = float(COST_ROUNDTRIP_PCT)
+    half = max(0.0, spread_pct) / 2.0
+    out = {
+        "push_ts": push_ts,
+        "push_price": push,
+        "lag_sec": lag,
+        "click_ts": datetime.fromtimestamp(click_sec, MST).isoformat(),
+        "side": str(side).lower(),
+        "spread_pct": round(spread_pct, 4),
+        "bar_ts": None,
+        "bar_close": None,
+        "fill_price": push,
+        "fill_source": "push_price_fallback",
+        "available": False,
+    }
+    if bar is not None:
+        bar_ts, bar_close = bar
+        if str(side).lower() == "sell":
+            fill = bar_close * (1.0 - half / 100.0)
+        else:
+            fill = bar_close * (1.0 + half / 100.0)
+        out.update({
+            "bar_ts": bar_ts,
+            "bar_close": bar_close,
+            "click_ts": datetime.fromtimestamp(bar_ts, MST).isoformat(),
+            "fill_price": round(fill, 8),
+            "fill_source": "next_1m_bar_plus_spread",
+            "available": True,
+        })
+    return out
+
+
+def record_racer_entry(*, key: str, pair: str, entry: float, size: float,
+                       entry_time: str | None = None,
+                       goal_pct: float | None = None,
+                       setting: dict | None = None,
+                       note: str = "", push_ts: str | None = None,
+                       lag_sec: float | None = None,
+                       cache_path=None) -> dict:
+    if not key or not pair:
+        raise ValueError("racer entry needs a key and pair")
+    if float(entry) <= 0 or float(size) <= 0:
+        raise ValueError("racer entry needs positive entry price and size")
+    pair = _racer_pair(pair)
+    push_ts = push_ts or entry_time or _now_iso()
+    manual = manual_click_fill(pair, entry, "buy", push_ts=push_ts,
+                               lag_sec=lag_sec, cache_path=cache_path)
+    rec = {
+        "key": str(key),
+        "pair": pair,
+        "entry": float(entry),
+        "size": float(size),
+        "entry_time": entry_time or _now_iso(),
+        "goal_pct": goal_pct,
+        "closed_by": "racer_live",
+        "entry_source": "racer_live_push_price",
+        "price_source": "push_price",
+        "push_ts": push_ts,
+        "raw_push_price": float(entry),
+        "push_price": float(entry),
+        "manual_fill": manual,
+        "setting": dict(setting) if isinstance(setting, dict) else None,
+        "note": str(note or "racer_live entry; fill unknown — price from entry push"),
+    }
+    with _StateLock() as _lk:
+        if not _lk.held:
+            raise RuntimeError("account state busy -- racer entry not recorded")
+        s = load_state()
+        opens = dict(s.get("racer_open_trades") or {})
+        opens[str(key)] = rec
+        s["racer_open_trades"] = opens
+        s["updated_at"] = _now_iso()
+        _write_state(s)
+    return rec
+
+
+def record_racer_exit(*, key: str | None = None, pair: str,
+                      entry: float, exit: float, size: float,
+                      sold_at: str | None = None,
+                      goal_pct: float | None = None,
+                      held_min: str = "", closed_by: str = "racer_live",
+                      exit_reason: str = "", push_ts: str | None = None,
+                      push_price: float | None = None,
+                      signal_entry: str | None = None,
+                      entry_source: str = "racer_live_push_price",
+                      real_entry: float | None = None,
+                      note: str = "", dedupe_key: str | None = None,
+                      contest_id: str | None = None,
+                      lag_sec: float | None = None,
+                      cache_path=None) -> dict:
+    """Write one racer close to contest_trades.jsonl and move the balance.
+
+    Called once per closed racer trade (exit). The row is appended under the
+    state lock before the state is written, matching the journaled-close order.
+    """
+    if not pair or float(entry) <= 0 or float(exit) <= 0 or float(size) <= 0:
+        raise ValueError("racer exit needs pair, positive entry/exit/size")
+    pair = _racer_pair(pair)
+    sold_at = sold_at or _now_iso()
+    raw_exit_push = push_price if push_price is not None else float(exit)
+    manual = manual_click_fill(pair, raw_exit_push, "sell",
+                               push_ts=(push_ts or sold_at),
+                               lag_sec=lag_sec, cache_path=cache_path)
+    gross, cost, net = pnl_net_usd(entry, exit, size, pair)
+    with _StateLock() as _lk:
+        if not _lk.held:
+            raise RuntimeError("account state busy -- racer exit not recorded")
+        s = load_state()
+        here = str(s.get("contest_id") or "")
+        why = ""
+        dkey = dedupe_key or f"{pair}|{sold_at}|{closed_by}"
+        cur_bal = float(s.get("current_balance") or 0.0)
+        if contest_id and here and str(contest_id) != here:
+            applied = False
+            why = (f"trade from another contest window "
+                   f"(record {contest_id} vs here {here})")
+            nb = cur_bal
+        else:
+            seen = dict(s.get("applied_trades") or {})
+            if dkey in seen:
+                applied = False
+                why = "trade already applied (replayed racer close)"
+                nb = cur_bal
+            else:
+                applied = True
+                nb = max(cur_bal + round(float(net), 2), 0.0)
+        row = {
+            "sold_at": sold_at,
+            "pair": str(pair),
+            "entry": float(entry),
+            "exit": float(exit),
+            "size": float(size),
+            "pnl_gross": round(gross, 2),
+            "cost_rt": round(cost, 2),
+            "pnl_net": round(net, 2),
+            "balance_after": round(nb, 2),
+            "applied": bool(applied),
+            "note": why or str(note or ""),
+            "goal_pct": goal_pct,
+            "held_min": str(held_min or ""),
+            "closed_by": str(closed_by),
+            "exit_reason": str(exit_reason or "")[:200],
+            "push_ts": push_ts or sold_at,
+            "push_price": raw_exit_push,
+            "raw_push_price": raw_exit_push,
+            "manual_fill": manual,
+            "signal_entry": signal_entry,
+            "entry_source": entry_source,
+            "real_entry": real_entry,
+            "source": "racer_live",
+            "price_source": "push_price",
+            "racer_key": key,
+        }
+        TRADES_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with open(TRADES_FILE, "a", encoding="utf-8") as _fh:
+            _fh.write(json.dumps(row, default=str) + "\n")
+        if applied:
+            seen = dict(s.get("applied_trades") or {})
+            if nb > _contest_high_of(s) + 1e-9:
+                s["contest_high"] = nb
+                s["contest_high_at"] = _now_iso()
+            seen[dkey] = round(float(net), 2)
+            s["applied_trades"] = seen
+            s["applied_pnl_total"] = round(sum(float(v or 0) for v in seen.values()), 2)
+            s["applied_closes"] = len(seen)
+            s["current_balance"] = nb
+        opens = dict(s.get("racer_open_trades") or {})
+        if key and str(key) in opens:
+            opens.pop(str(key), None)
+            s["racer_open_trades"] = opens
+        s["updated_at"] = _now_iso()
+        _write_state(s)
+    return {"applied": bool(applied), "balance": nb, "row": row,
+            "note": why or str(note or "")}
 
 
 # ── THE SEPTEMBER GIVE-BACK TUNING, TIER-SCALED (Sep 29) ────────────

@@ -14,6 +14,31 @@ from zoneinfo import ZoneInfo
 
 MST = ZoneInfo("America/Denver")
 
+# THE CONTEST COINS (Dec 19): only these coins may send a phone push.
+# Every other coin goes to the trading bot with no phone push.
+CONTEST_COINS = (
+    "XRP", "SOL", "ETH", "BTC", "ADA", "HYPE", "SUI", "AVAX",
+    "UNI", "NEAR", "TAO", "TRX", "ZEC",
+)
+CONTEST_COIN_SET = frozenset(CONTEST_COINS)
+
+
+def coin_name(pair_or_coin) -> str:
+    """The base coin from a pair or coin: 'SOL/USD' or 'SOLUSD' -> 'SOL'."""
+    s = str(pair_or_coin or "").upper().strip()
+    if "/" in s:
+        return s.split("/", 1)[0]
+    if s.endswith("USDT"):
+        return s[:-4]
+    if s.endswith("USD"):
+        return s[:-3]
+    return s
+
+
+def is_contest_coin(pair_or_coin) -> bool:
+    """True only for the 13 contest coins."""
+    return coin_name(pair_or_coin) in CONTEST_COIN_SET
+
 
 def px(x: float) -> str:
     """A price a person can read: 6 places under $1, 2 places above."""

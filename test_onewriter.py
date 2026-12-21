@@ -35,8 +35,9 @@ for bad in ("boot", "loop", "timer", "missing", "resume", ""):
         ok = True
     check(f"1.1 new_contest refuses reason={bad!r}", ok)
 
-check("1.2 new_contest still takes only the real reasons",
-      "reason not in (\"user\", \"win\", \"won\")" in inspect.getsource(ca.new_contest))
+check("1.2 new_contest still takes only the real reasons (user, win, loss)",
+      "reason not in (\"user\", \"win\", \"won\", \"loss\")"
+      in inspect.getsource(ca.new_contest))
 
 # ── 2. a missing state mints no contest and writes no file ────────────────
 live_state, live_lock = ca.STATE_FILE, ca.STATE_LOCK_FILE

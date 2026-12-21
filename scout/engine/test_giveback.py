@@ -209,7 +209,8 @@ try:
           "cross-process stamp: no invented peak-of-zero), naming the "
           "day and the reason",
           "no watermark yet today" in _asrc
-          and "_gb.get('peak_ts', '')[:14]" in _asrc)
+          and "_gb.get('peak_ts', '')}" in _asrc
+          and "_gb.get('peak_ts', '')[:14]" not in _asrc)
     check("a dead guard file degrades the gauge, never the plate "
           "(fail-soft, logged at debug)",
           "watermark unreadable" in _asrc

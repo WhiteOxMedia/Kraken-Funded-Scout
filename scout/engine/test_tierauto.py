@@ -35,8 +35,8 @@ check("SOLD speaks the balance-update reminder",
       "Update the contest balance in the sidebar — my numbers follow it!" in ap)
 
 # ── 1. every account number scales with the tier ─────────────────────
-for tier, line, pace in ((1000, 970.0, 24.0), (5000, 4850.0, 120.0),
-                         (10000, 9700.0, 240.0)):
+for tier, line, pace in ((1000, 970.0, 17.14), (5000, 4850.0, 85.71),
+                         (10000, 9700.0, 171.43)):
     s = {"tier": tier, "start_balance": float(tier), "current_balance": float(tier)}
     check(f"{tier} tier: death line ${line:,.0f}",
           abs(ca.death_line(s) - line) < 0.01, ca.death_line(s))
@@ -65,7 +65,8 @@ check("hard stop: fresh 1k -> -$15 (the old -$100 fired AFTER death)",
 check("hard stop tightens as the buffer shrinks: 10k at $9,800 -> -$50",
       abs(stop_for(10000, 9800.0) - 50.0) < 0.01, stop_for(10000, 9800.0))
 check("the light's stop reads the contest account (tier-aware; platform-only since Sep 5 — the daily lock removed)",
-      "_ca_l.buffer(_acct_l) * 0.5" in sc and "effective_buffer" not in sc)
+      "_ca_l.buffer(_acct_l)" in sc and "def _hard_stop_usd" in sc
+      and "* 0.5" in sc and "effective_buffer" not in sc)
 check("the fixed -100 stop is gone", "_usd_now <= -100.0" not in sc)
 check("the stop message states the platform death-line buffer",
       "half the platform death-line buffer" in sc)

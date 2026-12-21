@@ -113,6 +113,9 @@ tide_retune_state.json.lock
 # idiom — a repo operation must never re-fire the toast)
 _opp_first_fire_reminder.done
 voice_log.jsonl
+# auto-adjust telemetry (append-only live audit trail; guarded by telemetry_guard.py)
+artifacts/auto_adjust/telemetry.jsonl
+backups/live_telemetry_guard/
 *.db
 scanner.log
 scanner.lock
@@ -179,6 +182,10 @@ secrets*.json
 push_topic.txt
 push_sent.json
 push_results.jsonl
+racer_live_state.json
+racer_live_state.json.tmp*
+champion_state.json
+champion_state.json.tmp*
 wick_paper.jsonl
 wick_paper_push.jsonl
 wick_paper_state.json

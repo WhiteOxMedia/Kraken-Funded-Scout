@@ -1,4 +1,33 @@
 === THE TIDE BAR WEEKLY — outcome bar vs the quantile ===
+graded at: 2026-12-21 21:02 UTC  (2026-W52, trailing 7 days; the pass runs daily, the grade stays weekly)
+fleet-level replay on the fits' 60-min contract (+1.5% MFE); $ = 1055 x size mult x 1.5% per payer
+
+── REAL FILLS: the fires that actually traded ──
+  (fire-event coverage begins Dec 20 23:42 UTC — earlier fills are unattributable; the join thickens as the ledger ages)
+  OUT: 54 fills, 8 winners, realized $-1.31
+  TOTAL: 54 fills, realized $-1.31 — realized dollars, not the candle counterfactual
+
+OUT  (250 candidates this week; in force: outcomes bar 80)
+  IN FORCE  bar 80: 51 fires, 0 payers (0.0%), $0.00 ($+0.00/fire)
+  quantile  bar 86: 43 fires, 0 payers (0.0%), $0.00 ($+0.00/fire)   [in-force Δ$/fire +0.00]
+
+FLAT: no grade (no candidates this week)
+
+RISING: no grade (no candidates this week)
+
+
+── THE RETUNE VALVE'S RECKONING (the gate-quality audit's recalibration) ──
+  dial: armed, quick_min 66, cap 1/day (the code default cap is 3) — naive week budget 7, releasable bound 2 (2 date(s) in the band; the per-day cap is not fungible across them)
+  the band only the valve admits (quick 66–79): 95 candidates, 0 payers (0.0%), $0.00/fire
+  slots spent today (ledger): 1
+  verdict: SLOTS BIND (no pricing case) — the band prices $0.00/fire under the house convention (payers only, gross of costs); no evidence to widen the cap
+
+── THE ROLLING GRADE (pooled 4 weeks, the fit vs the quantile, canonical axis) ──
+  OUT pooled 3w: FIT 150 fires $+2.74/fire  vs  QUANTILE 134 fires $+2.36/fire   fit edge +0.38
+  FLAT pooled 2w: FIT 60 fires $+2.64/fire  vs  QUANTILE 68 fires $+2.33/fire   fit edge +0.31
+  RISING pooled 2w: FIT 29 fires $+5.46/fire  vs  QUANTILE 30 fires $+5.27/fire   fit edge +0.18
+
+=== THE TIDE BAR WEEKLY — outcome bar vs the quantile ===
 graded at: 2026-09-14 01:10 UTC  (2026-W38, trailing 7 days; the pass runs daily, the grade stays weekly)
 fleet-level replay on the fits' 60-min contract (+1.5% MFE); $ = 1055 x size mult x 1.5% per payer
 

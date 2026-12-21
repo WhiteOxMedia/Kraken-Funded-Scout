@@ -11,6 +11,7 @@ Authentication uses API keys from st.secrets.
 from __future__ import annotations
 
 import logging
+import os
 from typing import Any
 
 import ccxt
@@ -96,6 +97,22 @@ class KrakenAPI:
         return float(free)
 
     # ── Trading ──────────────────────────────────────────────────────────
+    #
+    # ⛔ NOT THE FUNDED ACCOUNT. These four methods place orders on the SPOT
+    # account through ccxt. The Kraken Funded challenge is traded BY HAND in
+    # the Kraken app: it has no API, and no order written here can reach it.
+    # A Funded order path does not exist and must not be invented. If a caller
+    # asks for one, _refuse_funded() raises instead of pretending.
+    #
+    # The Scout's product for the Funded challenge is the PUSH (scout_push.py),
+    # not an order.
+
+    def _refuse_funded(self) -> None:
+        """The Funded challenge cannot be traded by API. Say so, loudly."""
+        if str(os.environ.get("SCOUT_ACCOUNT", "")).strip().lower() == "funded":
+            raise RuntimeError(
+                "The Kraken Funded challenge is traded by hand in the Kraken "
+                "app. This API cannot place a Funded order. Use the push.")
 
     def place_market_buy(
         self, pair: str, volume: float, validate: bool = False
@@ -153,6 +170,7 @@ class KrakenAPI:
         self, pair: str, volume: float, price: float, validate: bool = False
     ) -> dict[str, Any]:
         """Place a limit buy order."""
+        self._refuse_funded()
         params = {}
         if validate:
             params["validate"] = True
@@ -171,6 +189,7 @@ class KrakenAPI:
         self, pair: str, volume: float, price: float, validate: bool = False
     ) -> dict[str, Any]:
         """Place a limit sell order."""
+        self._refuse_funded()
         params = {}
         if validate:
             params["validate"] = True

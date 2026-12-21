@@ -1,0 +1,2288 @@
+{
+  "generated_at": "2026-12-20T17:18:37.568918+00:00",
+  "rules": {
+    "entry_lookback_min": 24,
+    "entry_peak_window_min": 30,
+    "late_progress_cutoff": 0.65,
+    "near_peak_pct": 0.005,
+    "exit_lookahead_min": 30,
+    "flat_band_pct": 0.001,
+    "note": "Read-only on bot code and DB; the scanner reads this tally for per-coin entry and exit timing."
+  },
+  "sources": {
+    "trading_bot": {
+      "record": "Kraken bot trades table (Neon), read-only",
+      "losing_trades_on_record": 199
+    },
+    "scout_racer": {
+      "record": "C:\\Users\\birds\\Workspace\\kraken_scout\\contest_trades.jsonl",
+      "closed_trades_on_record": 5,
+      "losing_trades_on_record": 1
+    }
+  },
+  "losing_trades_recorded": 200,
+  "judged": 22,
+  "unjudged": 178,
+  "unjudged_reasons": {
+    "no collected 1m bars before entry": 177,
+    "no collected 1m bars after exit": 1
+  },
+  "by_coin": {
+    "AAVE": {
+      "trades": 0,
+      "unjudged": 2,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -1.58,
+      "sources": {
+        "trading_bot": 2
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "AAVE has no recent 1m pace data."
+      }
+    },
+    "ADA": {
+      "trades": 3,
+      "unjudged": 6,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 3,
+        "cost_usd": 0.26
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 3,
+        "cost_usd": 0.29
+      },
+      "net_result_usd": -4.37,
+      "sources": {
+        "trading_bot": 9
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.244,
+        "typical_30m_range_pct": 0.6582,
+        "trend_24h_pct": -0.0903
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 0.716,
+        "entry_progress_cutoff": 0.61,
+        "exit_rebound_window_min": 22,
+        "best_entry_timing": "enter later",
+        "entry_detail": "Early entries dominate (3 early, 0 late; early drawdown $0.26). Wait for confirmation; allow progress up to 61% of the move.",
+        "best_exit_timing": "exit sooner",
+        "exit_detail": "Late exits dominate (3 late, 0 early; give-back $0.29). Exit near the coin's own peak; do not wait 22 min on a fade.",
+        "rotation_note": "ADA is flat (24h -0.09%, typical 24m move 0.24%, speed x0.72)."
+      }
+    },
+    "AIXBT": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -1.17,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "AIXBT has no recent 1m pace data."
+      }
+    },
+    "ALGO": {
+      "trades": 0,
+      "unjudged": 3,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -3.78,
+      "sources": {
+        "trading_bot": 3
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.4617,
+        "typical_30m_range_pct": 1.1119,
+        "trend_24h_pct": 5.3934
+      },
+      "best_timing": {
+        "rotation_class": "rising_fast",
+        "speed_vs_global_median": 1.354,
+        "entry_progress_cutoff": 0.8,
+        "exit_rebound_window_min": 41,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 80% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 41 min.",
+        "rotation_note": "ALGO is rising_fast (24h +5.39%, typical 24m move 0.46%, speed x1.35)."
+      }
+    },
+    "APT": {
+      "trades": 0,
+      "unjudged": 3,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -1.91,
+      "sources": {
+        "trading_bot": 3
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.3536,
+        "typical_30m_range_pct": 0.7894,
+        "trend_24h_pct": -4.7303
+      },
+      "best_timing": {
+        "rotation_class": "falling_fast",
+        "speed_vs_global_median": 1.037,
+        "entry_progress_cutoff": 0.56,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 56% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "APT is falling_fast (24h -4.73%, typical 24m move 0.35%, speed x1.04)."
+      }
+    },
+    "AR": {
+      "trades": 0,
+      "unjudged": 2,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -2.01,
+      "sources": {
+        "trading_bot": 2
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "AR has no recent 1m pace data."
+      }
+    },
+    "ARB": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.12,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.404,
+        "typical_30m_range_pct": 0.9288,
+        "trend_24h_pct": 2.9358
+      },
+      "best_timing": {
+        "rotation_class": "rising_fast",
+        "speed_vs_global_median": 1.185,
+        "entry_progress_cutoff": 0.78,
+        "exit_rebound_window_min": 36,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 78% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 36 min.",
+        "rotation_note": "ARB is rising_fast (24h +2.94%, typical 24m move 0.40%, speed x1.19)."
+      }
+    },
+    "ASTER": {
+      "trades": 0,
+      "unjudged": 3,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -4.16,
+      "sources": {
+        "trading_bot": 3
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "ASTER has no recent 1m pace data."
+      }
+    },
+    "ATOM": {
+      "trades": 2,
+      "unjudged": 2,
+      "late_entries": {
+        "count": 1,
+        "cost_usd": 0.06
+      },
+      "early_entries": {
+        "count": 1,
+        "cost_usd": 0.08
+      },
+      "early_exits": {
+        "count": 2,
+        "cost_usd": 0.32
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -4.62,
+      "sources": {
+        "trading_bot": 4
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.2811,
+        "typical_30m_range_pct": 0.722,
+        "trend_24h_pct": -2.929
+      },
+      "best_timing": {
+        "rotation_class": "falling_slow",
+        "speed_vs_global_median": 0.825,
+        "entry_progress_cutoff": 0.52,
+        "exit_rebound_window_min": 25,
+        "best_entry_timing": "enter later",
+        "entry_detail": "Early entries dominate (1 early, 1 late; early drawdown $0.08). Wait for confirmation; allow progress up to 52% of the move.",
+        "best_exit_timing": "exit later",
+        "exit_detail": "Early exits dominate (2 early, 0 late; missed $0.32). Give this coin 25 min to rebound before closing.",
+        "rotation_note": "ATOM is falling_slow (24h -2.93%, typical 24m move 0.28%, speed x0.82)."
+      }
+    },
+    "AVAX": {
+      "trades": 1,
+      "unjudged": 3,
+      "late_entries": {
+        "count": 1,
+        "cost_usd": 0.01
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 1,
+        "cost_usd": 0.15
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -5.48,
+      "sources": {
+        "trading_bot": 4
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.2588,
+        "typical_30m_range_pct": 0.6319,
+        "trend_24h_pct": -1.4087
+      },
+      "best_timing": {
+        "rotation_class": "falling_slow",
+        "speed_vs_global_median": 0.759,
+        "entry_progress_cutoff": 0.51,
+        "exit_rebound_window_min": 23,
+        "best_entry_timing": "enter earlier",
+        "entry_detail": "Late entries dominate (1 late, 0 early; late paid $0.01). Use this coin's cutoff: buy before 51% of its 24m move or within 0.5% of the peak; do not chase after its own typical 24m move of 0.26%.",
+        "best_exit_timing": "exit later",
+        "exit_detail": "Early exits dominate (1 early, 0 late; missed $0.15). Give this coin 23 min to rebound before closing.",
+        "rotation_note": "AVAX is falling_slow (24h -1.41%, typical 24m move 0.26%, speed x0.76)."
+      }
+    },
+    "BCH": {
+      "trades": 0,
+      "unjudged": 2,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.86,
+      "sources": {
+        "trading_bot": 2
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "BCH has no recent 1m pace data."
+      }
+    },
+    "BNB": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.42,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "BNB has no recent 1m pace data."
+      }
+    },
+    "CRV": {
+      "trades": 1,
+      "unjudged": 3,
+      "late_entries": {
+        "count": 1,
+        "cost_usd": 0.05
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 1,
+        "cost_usd": 0.21
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -53.29,
+      "sources": {
+        "trading_bot": 4
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.3802,
+        "typical_30m_range_pct": 0.8922,
+        "trend_24h_pct": -2.5386
+      },
+      "best_timing": {
+        "rotation_class": "falling_fast",
+        "speed_vs_global_median": 1.115,
+        "entry_progress_cutoff": 0.57,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "enter earlier",
+        "entry_detail": "Late entries dominate (1 late, 0 early; late paid $0.05). Use this coin's cutoff: buy before 57% of its 24m move or within 0.5% of the peak; do not chase after its own typical 24m move of 0.38%.",
+        "best_exit_timing": "exit later",
+        "exit_detail": "Early exits dominate (1 early, 0 late; missed $0.21). Give this coin 30 min to rebound before closing.",
+        "rotation_note": "CRV is falling_fast (24h -2.54%, typical 24m move 0.38%, speed x1.12)."
+      }
+    },
+    "DGAI": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.45,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "DGAI has no recent 1m pace data."
+      }
+    },
+    "DOGE": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.08,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "DOGE has no recent 1m pace data."
+      }
+    },
+    "DRV": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.4,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "DRV has no recent 1m pace data."
+      }
+    },
+    "ETC": {
+      "trades": 0,
+      "unjudged": 2,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.27,
+      "sources": {
+        "trading_bot": 2
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "ETC has no recent 1m pace data."
+      }
+    },
+    "ETH": {
+      "trades": 1,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 1,
+        "cost_usd": 3.63
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 1,
+        "cost_usd": 0.49
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -5.29,
+      "sources": {
+        "trading_bot": 2
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.2186,
+        "typical_30m_range_pct": 0.5758,
+        "trend_24h_pct": -0.5156
+      },
+      "best_timing": {
+        "rotation_class": "falling_slow",
+        "speed_vs_global_median": 0.641,
+        "entry_progress_cutoff": 0.5,
+        "exit_rebound_window_min": 22,
+        "best_entry_timing": "enter earlier",
+        "entry_detail": "Late entries dominate (1 late, 0 early; late paid $3.63). Use this coin's cutoff: buy before 50% of its 24m move or within 0.5% of the peak; do not chase after its own typical 24m move of 0.22%.",
+        "best_exit_timing": "exit later",
+        "exit_detail": "Early exits dominate (1 early, 0 late; missed $0.49). Give this coin 22 min to rebound before closing.",
+        "rotation_note": "ETH is falling_slow (24h -0.52%, typical 24m move 0.22%, speed x0.64)."
+      }
+    },
+    "FARTCOIN": {
+      "trades": 0,
+      "unjudged": 2,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -8.27,
+      "sources": {
+        "trading_bot": 2
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.4723,
+        "typical_30m_range_pct": 1.1469,
+        "trend_24h_pct": -1.985
+      },
+      "best_timing": {
+        "rotation_class": "falling_fast",
+        "speed_vs_global_median": 1.385,
+        "entry_progress_cutoff": 0.61,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 61% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "FARTCOIN is falling_fast (24h -1.99%, typical 24m move 0.47%, speed x1.39)."
+      }
+    },
+    "FIL": {
+      "trades": 1,
+      "unjudged": 2,
+      "late_entries": {
+        "count": 1,
+        "cost_usd": 0.22
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 1,
+        "cost_usd": 0.54
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -1.11,
+      "sources": {
+        "trading_bot": 3
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.388,
+        "typical_30m_range_pct": 0.9298,
+        "trend_24h_pct": -2.5927
+      },
+      "best_timing": {
+        "rotation_class": "falling_fast",
+        "speed_vs_global_median": 1.138,
+        "entry_progress_cutoff": 0.57,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "enter earlier",
+        "entry_detail": "Late entries dominate (1 late, 0 early; late paid $0.22). Use this coin's cutoff: buy before 57% of its 24m move or within 0.5% of the peak; do not chase after its own typical 24m move of 0.39%.",
+        "best_exit_timing": "exit later",
+        "exit_detail": "Early exits dominate (1 early, 0 late; missed $0.54). Give this coin 30 min to rebound before closing.",
+        "rotation_note": "FIL is falling_fast (24h -2.59%, typical 24m move 0.39%, speed x1.14)."
+      }
+    },
+    "GALA": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.46,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "GALA has no recent 1m pace data."
+      }
+    },
+    "GWEI": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.19,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "GWEI has no recent 1m pace data."
+      }
+    },
+    "HBAR": {
+      "trades": 0,
+      "unjudged": 3,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -1.04,
+      "sources": {
+        "trading_bot": 3
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.279,
+        "typical_30m_range_pct": 0.6761,
+        "trend_24h_pct": -1.6632
+      },
+      "best_timing": {
+        "rotation_class": "falling_slow",
+        "speed_vs_global_median": 0.818,
+        "entry_progress_cutoff": 0.52,
+        "exit_rebound_window_min": 25,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 52% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 25 min.",
+        "rotation_note": "HBAR is falling_slow (24h -1.66%, typical 24m move 0.28%, speed x0.82)."
+      }
+    },
+    "HYPE": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.23,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.2678,
+        "typical_30m_range_pct": 0.6606,
+        "trend_24h_pct": 0.8525
+      },
+      "best_timing": {
+        "rotation_class": "rising_slow",
+        "speed_vs_global_median": 0.786,
+        "entry_progress_cutoff": 0.72,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 72% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "HYPE is rising_slow (24h +0.85%, typical 24m move 0.27%, speed x0.79)."
+      }
+    },
+    "INJ": {
+      "trades": 0,
+      "unjudged": 6,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -5.59,
+      "sources": {
+        "trading_bot": 6
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "INJ has no recent 1m pace data."
+      }
+    },
+    "JTO": {
+      "trades": 0,
+      "unjudged": 4,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -2.13,
+      "sources": {
+        "trading_bot": 4
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "JTO has no recent 1m pace data."
+      }
+    },
+    "JUP": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -1.73,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.4095,
+        "typical_30m_range_pct": 0.9132,
+        "trend_24h_pct": -0.6814
+      },
+      "best_timing": {
+        "rotation_class": "falling_fast",
+        "speed_vs_global_median": 1.201,
+        "entry_progress_cutoff": 0.58,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 58% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "JUP is falling_fast (24h -0.68%, typical 24m move 0.41%, speed x1.20)."
+      }
+    },
+    "KAITO": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.39,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "KAITO has no recent 1m pace data."
+      }
+    },
+    "LDO": {
+      "trades": 1,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 1,
+        "cost_usd": 0.13
+      },
+      "early_exits": {
+        "count": 1,
+        "cost_usd": 1.2
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -1.44,
+      "sources": {
+        "trading_bot": 2
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.3696,
+        "typical_30m_range_pct": 0.8121,
+        "trend_24h_pct": -1.8336
+      },
+      "best_timing": {
+        "rotation_class": "falling_fast",
+        "speed_vs_global_median": 1.084,
+        "entry_progress_cutoff": 0.56,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "enter later",
+        "entry_detail": "Early entries dominate (1 early, 0 late; early drawdown $0.13). Wait for confirmation; allow progress up to 56% of the move.",
+        "best_exit_timing": "exit later",
+        "exit_detail": "Early exits dominate (1 early, 0 late; missed $1.20). Give this coin 30 min to rebound before closing.",
+        "rotation_note": "LDO is falling_fast (24h -1.83%, typical 24m move 0.37%, speed x1.08)."
+      }
+    },
+    "LINK": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.49,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.2562,
+        "typical_30m_range_pct": 0.6551,
+        "trend_24h_pct": -0.2566
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 0.752,
+        "entry_progress_cutoff": 0.61,
+        "exit_rebound_window_min": 23,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 61% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 23 min.",
+        "rotation_note": "LINK is flat (24h -0.26%, typical 24m move 0.26%, speed x0.75)."
+      }
+    },
+    "MET": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.02,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "MET has no recent 1m pace data."
+      }
+    },
+    "MOODENG": {
+      "trades": 1,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 1,
+        "cost_usd": 0.11
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 1,
+        "cost_usd": 0.4
+      },
+      "net_result_usd": -2.19,
+      "sources": {
+        "trading_bot": 2
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.3217,
+        "typical_30m_range_pct": 0.6593,
+        "trend_24h_pct": -3.1275
+      },
+      "best_timing": {
+        "rotation_class": "falling_slow",
+        "speed_vs_global_median": 0.944,
+        "entry_progress_cutoff": 0.54,
+        "exit_rebound_window_min": 28,
+        "best_entry_timing": "enter earlier",
+        "entry_detail": "Late entries dominate (1 late, 0 early; late paid $0.11). Use this coin's cutoff: buy before 54% of its 24m move or within 0.5% of the peak; do not chase after its own typical 24m move of 0.32%.",
+        "best_exit_timing": "exit sooner",
+        "exit_detail": "Late exits dominate (1 late, 0 early; give-back $0.40). Exit near the coin's own peak; do not wait 28 min on a fade.",
+        "rotation_note": "MOODENG is falling_slow (24h -3.13%, typical 24m move 0.32%, speed x0.94)."
+      }
+    },
+    "NEAR": {
+      "trades": 0,
+      "unjudged": 3,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -1.91,
+      "sources": {
+        "trading_bot": 3
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.3812,
+        "typical_30m_range_pct": 1.0173,
+        "trend_24h_pct": -1.5531
+      },
+      "best_timing": {
+        "rotation_class": "falling_fast",
+        "speed_vs_global_median": 1.118,
+        "entry_progress_cutoff": 0.57,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 57% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "NEAR is falling_fast (24h -1.55%, typical 24m move 0.38%, speed x1.12)."
+      }
+    },
+    "ONDO": {
+      "trades": 0,
+      "unjudged": 4,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -9.8,
+      "sources": {
+        "trading_bot": 4
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.3371,
+        "typical_30m_range_pct": 0.7531,
+        "trend_24h_pct": -9.1255
+      },
+      "best_timing": {
+        "rotation_class": "falling_slow",
+        "speed_vs_global_median": 0.989,
+        "entry_progress_cutoff": 0.55,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 55% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "ONDO is falling_slow (24h -9.13%, typical 24m move 0.34%, speed x0.99)."
+      }
+    },
+    "OP": {
+      "trades": 2,
+      "unjudged": 3,
+      "late_entries": {
+        "count": 2,
+        "cost_usd": 1.07
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 1,
+        "cost_usd": 0.22
+      },
+      "late_exits": {
+        "count": 1,
+        "cost_usd": 1.43
+      },
+      "net_result_usd": -4.07,
+      "sources": {
+        "trading_bot": 5
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.3681,
+        "typical_30m_range_pct": 0.857,
+        "trend_24h_pct": -5.7659
+      },
+      "best_timing": {
+        "rotation_class": "falling_fast",
+        "speed_vs_global_median": 1.08,
+        "entry_progress_cutoff": 0.56,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "enter earlier",
+        "entry_detail": "Late entries dominate (2 late, 0 early; late paid $1.07). Use this coin's cutoff: buy before 56% of its 24m move or within 0.5% of the peak; do not chase after its own typical 24m move of 0.37%.",
+        "best_exit_timing": "exit sooner",
+        "exit_detail": "Late exits dominate (1 late, 1 early; give-back $1.43). Exit near the coin's own peak; do not wait 30 min on a fade.",
+        "rotation_note": "OP is falling_fast (24h -5.77%, typical 24m move 0.37%, speed x1.08)."
+      }
+    },
+    "PENGU": {
+      "trades": 0,
+      "unjudged": 4,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -2.01,
+      "sources": {
+        "trading_bot": 4
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.3447,
+        "typical_30m_range_pct": 0.8359,
+        "trend_24h_pct": -2.6995
+      },
+      "best_timing": {
+        "rotation_class": "falling_fast",
+        "speed_vs_global_median": 1.011,
+        "entry_progress_cutoff": 0.55,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 55% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "PENGU is falling_fast (24h -2.70%, typical 24m move 0.34%, speed x1.01)."
+      }
+    },
+    "PNUT": {
+      "trades": 0,
+      "unjudged": 2,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.42,
+      "sources": {
+        "trading_bot": 2
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "PNUT has no recent 1m pace data."
+      }
+    },
+    "POL": {
+      "trades": 2,
+      "unjudged": 3,
+      "late_entries": {
+        "count": 2,
+        "cost_usd": 0.64
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 2,
+        "cost_usd": 0.82
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -2.45,
+      "sources": {
+        "trading_bot": 5
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.2894,
+        "typical_30m_range_pct": 0.7035,
+        "trend_24h_pct": -2.464
+      },
+      "best_timing": {
+        "rotation_class": "falling_slow",
+        "speed_vs_global_median": 0.849,
+        "entry_progress_cutoff": 0.53,
+        "exit_rebound_window_min": 25,
+        "best_entry_timing": "enter earlier",
+        "entry_detail": "Late entries dominate (2 late, 0 early; late paid $0.64). Use this coin's cutoff: buy before 53% of its 24m move or within 0.5% of the peak; do not chase after its own typical 24m move of 0.29%.",
+        "best_exit_timing": "exit later",
+        "exit_detail": "Early exits dominate (2 early, 0 late; missed $0.82). Give this coin 25 min to rebound before closing.",
+        "rotation_note": "POL is falling_slow (24h -2.46%, typical 24m move 0.29%, speed x0.85)."
+      }
+    },
+    "POPCAT": {
+      "trades": 0,
+      "unjudged": 2,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -1.17,
+      "sources": {
+        "trading_bot": 2
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "POPCAT has no recent 1m pace data."
+      }
+    },
+    "PUMP": {
+      "trades": 0,
+      "unjudged": 2,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -1.19,
+      "sources": {
+        "trading_bot": 2
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.446,
+        "typical_30m_range_pct": 1.0158,
+        "trend_24h_pct": -1.145
+      },
+      "best_timing": {
+        "rotation_class": "falling_fast",
+        "speed_vs_global_median": 1.308,
+        "entry_progress_cutoff": 0.6,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 60% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "PUMP is falling_fast (24h -1.15%, typical 24m move 0.45%, speed x1.31)."
+      }
+    },
+    "RENDER": {
+      "trades": 0,
+      "unjudged": 5,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -1.39,
+      "sources": {
+        "trading_bot": 5
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.3119,
+        "typical_30m_range_pct": 0.7797,
+        "trend_24h_pct": -1.9355
+      },
+      "best_timing": {
+        "rotation_class": "falling_slow",
+        "speed_vs_global_median": 0.915,
+        "entry_progress_cutoff": 0.54,
+        "exit_rebound_window_min": 27,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 54% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 27 min.",
+        "rotation_note": "RENDER is falling_slow (24h -1.94%, typical 24m move 0.31%, speed x0.91)."
+      }
+    },
+    "S": {
+      "trades": 0,
+      "unjudged": 4,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -9.72,
+      "sources": {
+        "trading_bot": 4
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "S has no recent 1m pace data."
+      }
+    },
+    "SOL": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.17,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.219,
+        "typical_30m_range_pct": 0.5734,
+        "trend_24h_pct": 0.3503
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 0.642,
+        "entry_progress_cutoff": 0.6,
+        "exit_rebound_window_min": 22,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 60% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 22 min.",
+        "rotation_note": "SOL is flat (24h +0.35%, typical 24m move 0.22%, speed x0.64)."
+      }
+    },
+    "TAO": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.12,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.3261,
+        "typical_30m_range_pct": 0.7816,
+        "trend_24h_pct": -4.6328
+      },
+      "best_timing": {
+        "rotation_class": "falling_slow",
+        "speed_vs_global_median": 0.957,
+        "entry_progress_cutoff": 0.54,
+        "exit_rebound_window_min": 29,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 54% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 29 min.",
+        "rotation_note": "TAO is falling_slow (24h -4.63%, typical 24m move 0.33%, speed x0.96)."
+      }
+    },
+    "TIA": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.09,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.3747,
+        "typical_30m_range_pct": 0.9224,
+        "trend_24h_pct": -2.1127
+      },
+      "best_timing": {
+        "rotation_class": "falling_fast",
+        "speed_vs_global_median": 1.099,
+        "entry_progress_cutoff": 0.56,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 56% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "TIA is falling_fast (24h -2.11%, typical 24m move 0.37%, speed x1.10)."
+      }
+    },
+    "TRUMP": {
+      "trades": 0,
+      "unjudged": 4,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -17.34,
+      "sources": {
+        "trading_bot": 4
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "TRUMP has no recent 1m pace data."
+      }
+    },
+    "TRX": {
+      "trades": 1,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 1,
+        "cost_usd": 0.17
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 1,
+        "cost_usd": 0.05
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.68,
+      "sources": {
+        "trading_bot": 2
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.058,
+        "typical_30m_range_pct": 0.1351,
+        "trend_24h_pct": -0.9479
+      },
+      "best_timing": {
+        "rotation_class": "falling_slow",
+        "speed_vs_global_median": 0.5,
+        "entry_progress_cutoff": 0.48,
+        "exit_rebound_window_min": 22,
+        "best_entry_timing": "enter earlier",
+        "entry_detail": "Late entries dominate (1 late, 0 early; late paid $0.17). Use this coin's cutoff: buy before 48% of its 24m move or within 0.5% of the peak; do not chase after its own typical 24m move of 0.06%.",
+        "best_exit_timing": "exit later",
+        "exit_detail": "Early exits dominate (1 early, 0 late; missed $0.05). Give this coin 22 min to rebound before closing.",
+        "rotation_note": "TRX is falling_slow (24h -0.95%, typical 24m move 0.06%, speed x0.50)."
+      }
+    },
+    "UNI": {
+      "trades": 3,
+      "unjudged": 2,
+      "late_entries": {
+        "count": 3,
+        "cost_usd": 6.42
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 3,
+        "cost_usd": 1.2
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -125.5,
+      "sources": {
+        "trading_bot": 5
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.3273,
+        "typical_30m_range_pct": 0.7997,
+        "trend_24h_pct": -0.687
+      },
+      "best_timing": {
+        "rotation_class": "falling_slow",
+        "speed_vs_global_median": 0.96,
+        "entry_progress_cutoff": 0.54,
+        "exit_rebound_window_min": 29,
+        "best_entry_timing": "enter earlier",
+        "entry_detail": "Late entries dominate (3 late, 0 early; late paid $6.42). Use this coin's cutoff: buy before 54% of its 24m move or within 0.5% of the peak; do not chase after its own typical 24m move of 0.33%.",
+        "best_exit_timing": "exit later",
+        "exit_detail": "Early exits dominate (3 early, 0 late; missed $1.20). Give this coin 29 min to rebound before closing.",
+        "rotation_note": "UNI is falling_slow (24h -0.69%, typical 24m move 0.33%, speed x0.96)."
+      }
+    },
+    "VIRTUAL": {
+      "trades": 0,
+      "unjudged": 7,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -9.5,
+      "sources": {
+        "trading_bot": 7
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "VIRTUAL has no recent 1m pace data."
+      }
+    },
+    "VVV": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.29,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "VVV has no recent 1m pace data."
+      }
+    },
+    "WIF": {
+      "trades": 0,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.13,
+      "sources": {
+        "trading_bot": 1
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.4172,
+        "typical_30m_range_pct": 0.905,
+        "trend_24h_pct": -3.164
+      },
+      "best_timing": {
+        "rotation_class": "falling_fast",
+        "speed_vs_global_median": 1.224,
+        "entry_progress_cutoff": 0.58,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 58% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "WIF is falling_fast (24h -3.16%, typical 24m move 0.42%, speed x1.22)."
+      }
+    },
+    "XMR": {
+      "trades": 0,
+      "unjudged": 35,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -31.53,
+      "sources": {
+        "trading_bot": 35
+      },
+      "pace": {
+        "available": false,
+        "typical_24m_move_pct": null,
+        "typical_30m_range_pct": null,
+        "trend_24h_pct": null
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.0,
+        "entry_progress_cutoff": 0.65,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 65% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 30 min.",
+        "rotation_note": "XMR has no recent 1m pace data."
+      }
+    },
+    "XPL": {
+      "trades": 1,
+      "unjudged": 1,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 1,
+        "cost_usd": 0.11
+      },
+      "early_exits": {
+        "count": 1,
+        "cost_usd": 0.26
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -0.51,
+      "sources": {
+        "trading_bot": 2
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.5177,
+        "typical_30m_range_pct": 1.2843,
+        "trend_24h_pct": -2.2084
+      },
+      "best_timing": {
+        "rotation_class": "falling_fast",
+        "speed_vs_global_median": 1.519,
+        "entry_progress_cutoff": 0.63,
+        "exit_rebound_window_min": 30,
+        "best_entry_timing": "enter later",
+        "entry_detail": "Early entries dominate (1 early, 0 late; early drawdown $0.11). Wait for confirmation; allow progress up to 63% of the move.",
+        "best_exit_timing": "exit later",
+        "exit_detail": "Early exits dominate (1 early, 0 late; missed $0.26). Give this coin 30 min to rebound before closing.",
+        "rotation_note": "XPL is falling_fast (24h -2.21%, typical 24m move 0.52%, speed x1.52)."
+      }
+    },
+    "XRP": {
+      "trades": 0,
+      "unjudged": 24,
+      "late_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_entries": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "early_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "late_exits": {
+        "count": 0,
+        "cost_usd": 0
+      },
+      "net_result_usd": -57.07,
+      "sources": {
+        "trading_bot": 24
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.2066,
+        "typical_30m_range_pct": 0.5329,
+        "trend_24h_pct": -1.1181
+      },
+      "best_timing": {
+        "rotation_class": "falling_slow",
+        "speed_vs_global_median": 0.606,
+        "entry_progress_cutoff": 0.49,
+        "exit_rebound_window_min": 22,
+        "best_entry_timing": "no entry sample yet",
+        "entry_detail": "No judged losing entry timing yet; default cutoff 49% of the move.",
+        "best_exit_timing": "no exit sample yet",
+        "exit_detail": "No judged losing exit timing yet; default rebound window 22 min.",
+        "rotation_note": "XRP is falling_slow (24h -1.12%, typical 24m move 0.21%, speed x0.61)."
+      }
+    },
+    "ZEC": {
+      "trades": 2,
+      "unjudged": 3,
+      "late_entries": {
+        "count": 1,
+        "cost_usd": 34.93
+      },
+      "early_entries": {
+        "count": 1,
+        "cost_usd": 7.14
+      },
+      "early_exits": {
+        "count": 1,
+        "cost_usd": 6.53
+      },
+      "late_exits": {
+        "count": 1,
+        "cost_usd": 11.11
+      },
+      "net_result_usd": -61.23,
+      "sources": {
+        "trading_bot": 4,
+        "scout_racer": 1
+      },
+      "pace": {
+        "available": true,
+        "typical_24m_move_pct": 0.3689,
+        "typical_30m_range_pct": 0.8994,
+        "trend_24h_pct": 0.03
+      },
+      "best_timing": {
+        "rotation_class": "flat",
+        "speed_vs_global_median": 1.082,
+        "entry_progress_cutoff": 0.66,
+        "exit_rebound_window_min": 32,
+        "best_entry_timing": "enter earlier",
+        "entry_detail": "Late entries dominate (1 late, 1 early; late paid $34.93). Use this coin's cutoff: buy before 66% of its 24m move or within 0.5% of the peak; do not chase after its own typical 24m move of 0.37%.",
+        "best_exit_timing": "exit sooner",
+        "exit_detail": "Late exits dominate (1 late, 1 early; give-back $11.11). Exit near the coin's own peak; do not wait 32 min on a fade.",
+        "rotation_note": "ZEC is flat (24h +0.03%, typical 24m move 0.37%, speed x1.08)."
+      }
+    }
+  }
+}

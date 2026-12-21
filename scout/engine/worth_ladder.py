@@ -6,9 +6,12 @@ calibration may raise the worth floor only when money confirmed the
 score; QC and the ladder must agree on the same number before anything
 applies; the exit-watch preflight protects the apply; and every decision
 leaves atomic, checksummed evidence in an immutable append-only ledger."""
-import hashlib, json, os
+import contextlib, hashlib, json, logging, os, threading, time, uuid
 from datetime import datetime, timezone
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)
 
 ROOT = Path(__file__).resolve().parent
 EVIDENCE_DIR = ROOT / "scratch" / "hailmary"
@@ -105,6 +108,70 @@ def _decided(rotation_id: str) -> bool:
     immutability rule (hard rule 3)."""
     return any(_r.get("rotation_id") == str(rotation_id)
                for _r in _ledger_rows(kind="qc_decision"))
+
+
+_QC_THREAD_LOCK = threading.RLock()
+_QC_LOCK_RETRY_S = 0.02
+_QC_LOCK_TIMEOUT_S = 10.0
+
+
+@contextlib.contextmanager
+def _decision_lock():
+    """Cross-thread + cross-process lock for the check-and-write part of a
+    QC decision. Two Streamlit reruns cannot both pass the undecided check;
+    the loser waits, sees the ledger row and raises before any write/apply.
+    Uses the OS file lock (released automatically if a process crashes),
+    so lock-file content or a stale PID can never unlock a live decision."""
+    lock_path = Path(str(LEDGER_FILE) + ".lock")
+    with _QC_THREAD_LOCK:
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(str(lock_path), os.O_CREAT | os.O_RDWR)
+        locked = False
+        try:
+            if os.fstat(fd).st_size == 0:
+                try:
+                    os.write(fd, b" ")
+                except Exception:
+                    pass
+            deadline = time.monotonic() + _QC_LOCK_TIMEOUT_S
+            while True:
+                try:
+                    os.lseek(fd, 0, os.SEEK_SET)
+                    if os.name == "nt":
+                        import msvcrt
+                        msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+                    else:
+                        import fcntl
+                        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    locked = True
+                    break
+                except OSError:
+                    if time.monotonic() >= deadline:
+                        raise RuntimeError("worth ladder decision lock busy")
+                    time.sleep(_QC_LOCK_RETRY_S)
+            try:
+                os.lseek(fd, 0, os.SEEK_SET)
+                os.ftruncate(fd, 0)
+                os.write(fd, f"{os.getpid()}|{time.time()}|{uuid.uuid4().hex}".encode())
+            except Exception:
+                pass
+            yield
+        finally:
+            if locked:
+                try:
+                    os.lseek(fd, 0, os.SEEK_SET)
+                    if os.name == "nt":
+                        import msvcrt
+                        msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+                    else:
+                        import fcntl
+                        fcntl.flock(fd, fcntl.LOCK_UN)
+                except Exception:
+                    pass
+            try:
+                os.close(fd)
+            except Exception:
+                pass
 
 
 def _evidence_write(kind: str, payload: dict, ledger_kind=None,
@@ -339,18 +406,26 @@ def _apply_console_floor(applied_floor) -> None:
 
 def qc_decide(pay, operator, decision, reason="", watch_rows=None,
               daily_pace=None, channel_apply=None) -> dict:
-    """THE QC SEAM (hard rule 3): the operator decides ONCE, on the same
-    candidate number the ladder minted. A decided rotation can never
-    re-decide (the ledger's immutability); a rejection writes its row
-    and applies nothing; a confirmation runs the exit-watch preflight
-    and only a servable book applies - and an UNPROVEN payload is
-    THE GATE CHANNELS (user ask, Oct 6): a payload carrying a channel
-    ("pool_min" or "fbw_weeks") rides the SAME confirm + exit-watch
-    path; its apply dispatches by channel - pool_min through the
-    registered channel applier (the guarded confirm-to-apply),
-    fbw_weeks as the LEDGERED hand-apply instruction - and a gate
-    apply NEVER touches the console worth floor.
-    refused outright, because nothing unproven ever moves the floor."""
+    """THE QC SEAM (hard rule 3): decide ONCE, atomically. The lock wraps
+    the undecided check, the immutable ledger write and any apply, so two
+    concurrent console reruns cannot both apply or both drop a candidate."""
+    if not isinstance(pay, dict) or pay.get("verdict") != "PROVEN":
+        raise ValueError("qc_decide requires a PROVEN payload")
+    with _decision_lock():
+        return _qc_decide_locked(pay, operator, decision, reason=reason,
+                                 watch_rows=watch_rows,
+                                 daily_pace=daily_pace,
+                                 channel_apply=channel_apply)
+
+
+def _qc_decide_locked(pay, operator, decision, reason="", watch_rows=None,
+                      daily_pace=None, channel_apply=None) -> dict:
+    """The body of qc_decide; always called under _decision_lock().
+    THE GATE CHANNELS: a payload carrying a channel ("pool_min" or
+    "fbw_weeks") rides the SAME confirm + exit-watch path; its apply
+    dispatches by channel - pool_min through the registered channel
+    applier, fbw_weeks as the LEDGERED hand-apply instruction - and a
+    gate apply NEVER touches the console worth floor."""
     if not isinstance(pay, dict) or pay.get("verdict") != "PROVEN":
         raise ValueError("qc_decide requires a PROVEN payload")
     _rid = str(pay.get("rotation_id", ""))
@@ -385,7 +460,7 @@ def qc_decide(pay, operator, decision, reason="", watch_rows=None,
         "evidence_checksum": _sum},
         ledger_kind="qc_decision",
         extra={"rotation_id": _rid, "operator": _op,
-               "decision": "confirmed"})
+               "decision": "confirmed", "reason": str(reason or "")})
     _sim_floor = _candf
     if _ch != "worth_floor":
         # A gate apply leaves the worth floor in force - the preflight
@@ -482,6 +557,117 @@ def qc_decide(pay, operator, decision, reason="", watch_rows=None,
             "rotation_id": _rid, "operator": _op,
             "preflight_file": _pf["file"],
             "evidence_checksum": _pf["evidence_checksum"]}
+
+
+def _candidate_payload(row: dict) -> dict:
+    """Build the QC payload from a candidate ledger row."""
+    _cur = row.get("current_floor")
+    if _cur is None:
+        _cur = current_floor_frac()
+    return {
+        "rotation_id": str(row.get("rotation_id") or ""),
+        "verdict": str(row.get("verdict") or "PROVEN"),
+        "candidate_floor": row.get("candidate_floor"),
+        "current_floor": _cur,
+        "channel": str(row.get("channel") or "worth_floor"),
+        "score": row.get("score"),
+        "evidence_checksum": str(row.get("evidence_checksum") or ""),
+    }
+
+
+def auto_decide_pending(watch_rows=None, daily_pace=None, channel_apply=None,
+                        operator="auto") -> list:
+    """THE AUTO-QC SEAM (user rule, Dec 16): the ladder decides every
+    undecided PROVEN candidate by its own exit-watch bar. Pass -> apply;
+    fail -> drop. Each decision writes the normal immutable QC row and
+    emits ONE log line with the choice and the reason. No console click
+    is involved. Returns one result dict per decision."""
+    if not worth_ladder_enabled():
+        return []
+    decided = {str(r.get("rotation_id")) for r in _ledger_rows(kind="qc_decision")}
+    out = []
+    for row in _ledger_rows(kind="candidate"):
+        rid = str(row.get("rotation_id") or "")
+        if not rid or rid in decided:
+            continue
+        if str(row.get("verdict") or "") != "PROVEN":
+            continue
+        pay = _candidate_payload(row)
+        ch = str(pay.get("channel") or "worth_floor")
+        try:
+            candf = round(float(pay.get("candidate_floor")), 6)
+        except Exception:
+            continue
+        if isinstance(channel_apply, dict):
+            ch_apply = channel_apply.get(ch)
+        else:
+            ch_apply = channel_apply if callable(channel_apply) else None
+        try:
+            sim_floor = candf if ch == "worth_floor" else current_floor_frac()
+            sim = _exit_watch_sim(watch_rows, sim_floor, daily_pace)
+            if not sim.get("ok"):
+                reason = ("bar failed: "
+                          + str(sim.get("reason") or "exit-watch preflight failed"))
+                res = qc_decide(pay, operator=operator, decision="rejected",
+                                reason=reason, watch_rows=watch_rows,
+                                daily_pace=daily_pace, channel_apply=ch_apply)
+                choice = "DROPPED"
+                final_reason = reason
+            elif ch == "pool_min" and not callable(ch_apply):
+                reason = "bar passed but no apply channel registered for pool_min"
+                res = qc_decide(pay, operator=operator, decision="rejected",
+                                reason=reason, watch_rows=watch_rows,
+                                daily_pace=daily_pace, channel_apply=None)
+                choice = "DROPPED"
+                final_reason = reason
+            else:
+                reason = ("bar passed: exit-watch fill {:.0f}% on {} row(s)".format(
+                    100.0 * float(sim.get("fill_probability") or 0.0),
+                    int(sim.get("rows") or 0)))
+                res = qc_decide(pay, operator=operator, decision="confirmed",
+                                reason=reason, watch_rows=watch_rows,
+                                daily_pace=daily_pace, channel_apply=ch_apply)
+                if res.get("applied"):
+                    choice = "APPLIED"
+                    if res.get("hand_apply"):
+                        extra = "; hand-apply instruction recorded"
+                    elif res.get("channel") and res.get("channel") != "worth_floor":
+                        extra = "; channel {} applied".format(res.get("channel"))
+                    else:
+                        extra = "; floor {:.3f} -> {:.3f}".format(
+                            float(pay.get("current_floor") or 0.0),
+                            float(res.get("applied_floor") or candf))
+                    final_reason = reason + extra
+                else:
+                    choice = "DROPPED"
+                    final_reason = (reason + "; apply refused: "
+                                    + str(res.get("reason") or "unknown"))
+        except Exception as exc:
+            if "already decided" in str(exc):
+                # Another concurrent rerun won the atomic decision race.
+                continue
+            final_reason = "auto decision failed: " + str(exc)
+            line = "QC AUTO: DROPPED {} candidate {:.3f} ({}) — {}".format(
+                rid, candf, ch, final_reason.replace("\n", " ").strip())
+            logger.warning(line)
+            out.append({"choice": "DROPPED", "rotation_id": rid,
+                        "candidate_floor": candf, "channel": ch,
+                        "applied": False, "decision": "error",
+                        "reason": final_reason, "operator": operator,
+                        "log_line": line, "evidence_checksum": ""})
+            continue
+        line = "QC AUTO: {} {} candidate {:.3f} ({}) — {}".format(
+            choice, rid, candf, ch,
+            str(final_reason).replace("\n", " ").strip())
+        logger.info(line)
+        out.append({
+            "choice": choice, "rotation_id": rid, "candidate_floor": candf,
+            "channel": ch, "applied": bool(res.get("applied")),
+            "decision": res.get("decision"), "reason": final_reason,
+            "operator": operator, "log_line": line,
+            "evidence_checksum": res.get("evidence_checksum", ""),
+        })
+    return out
 
 
 def reconciler_flip(rotation_id, realized_usd, total_left_usd,

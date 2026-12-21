@@ -64,6 +64,31 @@ class Signal:
     stop_loss: float | None = None
     take_profit: float | None = None
     risk_reward: float | None = None
+    # THE TIMING NUMBER (Nov 15): the tournament's 0..1 position of this entry
+    # inside its prior-hour range (0 = the low, 1 = the high). Stamped on the
+    # CHAMPION by tournament_scan and carried onto the fire's watch row and the
+    # journal row, so the effect of buying low can be measured on real closes
+    # instead of reconstructed from bars afterwards. None = not scored (the
+    # mover/DCA routes never run the bracket).
+    entry_quality: float | None = None
+    # THE TIMING DECISION (Nov 15): what the bracket's entry-timing ranking
+    # decided about this champion — `would` = hold/prefer/insufficient/
+    # no_bracket, whether it was applied, and the swing. Recorded on every fire
+    # so the outcome can be graded; the flag decides whether it changes the
+    # champion. See entry_timing.py.
+    entry_timing: dict | None = None
+    # THE DEEP READ + THE SPEND DECISION (Nov 15): `spend_capacity` is the
+    # champion's own deep read (history depth, drawdowns, volatility, market,
+    # and the dollars the guard would allow); `spend_rank` is what the bracket
+    # decided about preferring the coin that carries more. Both recorded on
+    # every fire; see spend_capacity.py.
+    spend_capacity: dict | None = None
+    spend_rank: dict | None = None
+    # THE BUY-LOW DECISION (Nov 15): how cheap this champion is right now (0 at
+    # the lows, 1 extended) and what the bracket decided about preferring a
+    # cheaper near-equal candidate. See buy_low.py.
+    buy_low: dict | None = None
+    buy_low_rank: dict | None = None
     # Regime detected at signal time (for display + multi-timeframe logic)
     regime: str = "unknown"       # "bull_trend", "bear_trend", "ranging", "high_vol", "low_vol"
     volatility_rank: float = 0.0  # ATR as % of price, percentile rank (0-100)
