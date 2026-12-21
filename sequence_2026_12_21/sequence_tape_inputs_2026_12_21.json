@@ -8,23 +8,12 @@
   "end": "2026-08-12",
   "unseen_days": 224
  },
- "tape_sha256": "11cff943599dfd78e4b6c8532e8083e6e31bc1f865261104bfd7ab2618125480",
- "tape_size_bytes_compressed": 76546718,
+ "tape_sha256": "PENDING",
+ "tape_size_bytes_compressed": 0,
  "tape_size_bytes_uncompressed": 162500050,
  "coins": [
-  "ADAUSD",
-  "AVAXUSD",
-  "BTCUSD",
-  "ETHUSD",
-  "HYPEUSD",
-  "NEARUSD",
-  "SOLUSD",
-  "SUIUSD",
-  "TAOUSD",
-  "TRXUSD",
-  "UNIUSD",
-  "XRPUSD",
-  "ZECUSD"
+  "ADAUSD", "AVAXUSD", "BTCUSD", "ETHUSD", "HYPEUSD", "NEARUSD",
+  "SOLUSD", "SUIUSD", "TAOUSD", "TRXUSD", "UNIUSD", "XRPUSD", "ZECUSD"
  ],
  "fixed_rule": "racer_config.json active_setting",
  "fee_first": {
@@ -34,54 +23,11 @@
  },
  "holdout": "Never read holdout days 92-122.",
  "tasks": {
-  "S1": {
-   "worker": "Rocky",
-   "tape_file": "race_bars_back.npz",
-   "meta": "race_tape_back.json",
-   "spec": "sweep_specs/sequence_S1_back.json",
-   "days": 224,
-   "result": "sweep_out/sequence_S1_back_result.json"
-  },
-  "S2": {
-   "worker": "Rocky",
-   "tape_file": "race_bars_back.npz",
-   "meta": "race_tape_back.json",
-   "spec": "sweep_specs/sequence_S2_back.json",
-   "days": 224,
-   "result": "sweep_out/sequence_S2_back_result.json"
-  },
-  "S5": {
-   "worker": "Rambo",
-   "tape_file": "race_bars_back.npz",
-   "meta": "race_tape_back.json",
-   "spec": "sweep_specs/sequence_S5_back.json",
-   "days": 224,
-   "result": "sweep_out/sequence_S5_back_result.json"
-  },
-  "S6": {
-   "worker": "Rambo",
-   "tape_file": "race_bars_back.npz",
-   "meta": "race_tape_back.json",
-   "spec": "sweep_specs/sequence_S6_back.json",
-   "days": 224,
-   "result": "sweep_out/sequence_S6_back_result.json"
-  },
-  "S7": {
-   "worker": "Rambo",
-   "tape_file": "race_bars_back.npz",
-   "meta": "race_tape_back.json",
-   "spec": "sweep_specs/sequence_S7_back.json",
-   "days": 224,
-   "result": "sweep_out/sequence_S7_back_result.json"
-  },
-  "S8": {
-   "worker": "Rocky",
-   "tape_file": "race_bars_back.npz",
-   "meta": "race_tape_back.json",
-   "spec": "sweep_specs/sequence_S8_back.json",
-   "days": 224,
-   "result": "sweep_out/sequence_S8_back_result.json"
-  }
- },
- "tape_size_mb_compressed": 76.55
+  "S1": {"worker": "Rocky", "tape_file": "race_bars_back.npz", "meta": "race_tape_back.json", "spec": "sweep_specs/sequence_S1_back.json", "days": 224, "result": "sweep_out/sequence_S1_back_result.json"},
+  "S2": {"worker": "Rocky", "tape_file": "race_bars_back.npz", "meta": "race_tape_back.json", "spec": "sweep_specs/sequence_S2_back.json", "days": 224, "result": "sweep_out/sequence_S2_back_result.json"},
+  "S5": {"worker": "Rambo", "tape_file": "race_bars_back.npz", "meta": "race_tape_back.json", "spec": "sweep_specs/sequence_S5_back.json", "days": 224, "result": "sweep_out/sequence_S5_back_result.json"},
+  "S6": {"worker": "Rambo", "tape_file": "race_bars_back.npz", "meta": "race_tape_back.json", "spec": "sweep_specs/sequence_S6_back.json", "days": 224, "result": "sweep_out/sequence_S6_back_result.json"},
+  "S7": {"worker": "Rambo", "tape_file": "race_bars_back.npz", "meta": "race_tape_back.json", "spec": "sweep_specs/sequence_S7_back.json", "days": 224, "result": "sweep_out/sequence_S7_back_result.json"},
+  "S8": {"worker": "Rocky", "tape_file": "race_bars_back.npz", "meta": "race_tape_back.json", "spec": "sweep_specs/sequence_S8_back.json", "days": 224, "result": "sweep_out/sequence_S8_back_result.json"}
+ }
 }

@@ -1,6 +1,6 @@
 {
  "kind": "phase1_sequence_work_queue_2026_12_21",
- "as_of": "2026-12-21T18:24:47+00:00",
+ "as_of": "2026-12-21T18:42:39+00:00",
  "paper_only": true,
  "live_config_changed": false,
  "sent": false,
@@ -28,7 +28,7 @@
   "Rocky": "python -X utf8 sequence_queue_2026_12_21.py --claim Rocky --where Rocky",
   "Rambo": "python -X utf8 sequence_queue_2026_12_21.py --claim Rambo --where Rambo"
  },
- "run_command": "python -X utf8 race_sequence_tests.py --spec sweep_specs/sequence_<TEST>_back.json --result sweep_out/sequence_<TEST>_back_result.json --report <TEST>_REPORT.md --workers 4",
+ "run_command": "python -X utf8 sequence_queue_2026_12_21.py --run <TEST>",
  "repo": {
   "remote": "https://github.com/WhiteOxMedia/Kraken-Funded-Scout.git",
   "branch": "sandbox-results",
@@ -64,7 +64,7 @@
    "result_path": "sweep_out/sequence_S1_back_result.json",
    "report_path": "S1_REPORT.md",
    "worker_command": "python -X utf8 sequence_queue_2026_12_21.py --claim Rocky --where Rocky",
-   "run_command": "python -X utf8 race_sequence_tests.py --spec sweep_specs/sequence_S1_back.json --result sweep_out/sequence_S1_back_result.json --report S1_REPORT.md --workers 4"
+   "run_command": "python -X utf8 sequence_queue_2026_12_21.py --run S1"
   },
   {
    "queue_rank": 2,
@@ -92,7 +92,7 @@
    "result_path": "sweep_out/sequence_S2_back_result.json",
    "report_path": "S2_REPORT.md",
    "worker_command": "python -X utf8 sequence_queue_2026_12_21.py --claim Rocky --where Rocky",
-   "run_command": "python -X utf8 race_sequence_tests.py --spec sweep_specs/sequence_S2_back.json --result sweep_out/sequence_S2_back_result.json --report S2_REPORT.md --workers 4"
+   "run_command": "python -X utf8 sequence_queue_2026_12_21.py --run S2"
   },
   {
    "queue_rank": 3,
@@ -120,7 +120,7 @@
    "result_path": "sweep_out/sequence_S5_back_result.json",
    "report_path": "S5_REPORT.md",
    "worker_command": "python -X utf8 sequence_queue_2026_12_21.py --claim Rambo --where Rambo",
-   "run_command": "python -X utf8 race_sequence_tests.py --spec sweep_specs/sequence_S5_back.json --result sweep_out/sequence_S5_back_result.json --report S5_REPORT.md --workers 4"
+   "run_command": "python -X utf8 sequence_queue_2026_12_21.py --run S5"
   },
   {
    "queue_rank": 4,
@@ -148,7 +148,7 @@
    "result_path": "sweep_out/sequence_S6_back_result.json",
    "report_path": "S6_REPORT.md",
    "worker_command": "python -X utf8 sequence_queue_2026_12_21.py --claim Rambo --where Rambo",
-   "run_command": "python -X utf8 race_sequence_tests.py --spec sweep_specs/sequence_S6_back.json --result sweep_out/sequence_S6_back_result.json --report S6_REPORT.md --workers 4"
+   "run_command": "python -X utf8 sequence_queue_2026_12_21.py --run S6"
   },
   {
    "queue_rank": 5,
@@ -176,7 +176,7 @@
    "result_path": "sweep_out/sequence_S7_back_result.json",
    "report_path": "S7_REPORT.md",
    "worker_command": "python -X utf8 sequence_queue_2026_12_21.py --claim Rambo --where Rambo",
-   "run_command": "python -X utf8 race_sequence_tests.py --spec sweep_specs/sequence_S7_back.json --result sweep_out/sequence_S7_back_result.json --report S7_REPORT.md --workers 4"
+   "run_command": "python -X utf8 sequence_queue_2026_12_21.py --run S7"
   },
   {
    "queue_rank": 6,
@@ -206,7 +206,7 @@
    "result_path": "sweep_out/sequence_S8_back_result.json",
    "report_path": "S8_REPORT.md",
    "worker_command": "python -X utf8 sequence_queue_2026_12_21.py --claim Rocky --where Rocky",
-   "run_command": "python -X utf8 race_sequence_tests.py --spec sweep_specs/sequence_S8_back.json --result sweep_out/sequence_S8_back_result.json --report S8_REPORT.md --workers 4"
+   "run_command": "python -X utf8 sequence_queue_2026_12_21.py --run S8"
   }
  ]
 }

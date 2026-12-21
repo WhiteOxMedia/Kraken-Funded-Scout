@@ -1,8 +1,15 @@
 {
   "format": "scout_sequence_spec_v1",
   "label": "sequence_S7_back",
-  "tests": ["S7"],
-  "tiers": ["1k", "10k", "25k", "100k"],
+  "tests": [
+    "S7"
+  ],
+  "tiers": [
+    "1k",
+    "10k",
+    "25k",
+    "100k"
+  ],
   "tape": "race_bars_back.npz",
   "tape_meta": "race_tape_back.json",
   "days": 224,
@@ -10,5 +17,6 @@
   "stress_rt": 0.0012,
   "min_trades_per_half": 10,
   "setting": null,
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "shuffles": 20
 }

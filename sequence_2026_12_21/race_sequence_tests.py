@@ -1,5 +1,4 @@
-"""Phase 1 sequence test runner: S1 gate order, S2 coin memory order,
-S8 shuffled control, S3 same-bar exit order and S4 push-to-buy timing.
+"""Phase 1 sequence test runner: S3 same-bar exit order and S4 push-to-buy timing.
 
 Uses the strict unseen back tape (race_bars_back.npz, first 224 days,
 2026-01-01..2026-08-12) and the fee-first bar.  One fixed rule is held for
@@ -65,33 +64,36 @@ import racer_learn as rl
 
 S3_ORDERS = ("stop_first", "goal_first", "trail_first", "time_first")
 S4_TIMINGS = ("push_fill_now", "same_bar_close", "next_bar_open", "plus_60s")
-S1_VARIANTS = ("pick_before_gate", "gate_before_pick")
-S2_VARIANTS = ("memory_after_pick", "memory_before_pick")
-S8_SEEDS = (20261221, 20261222, 20261223)
-S8_VARIANTS = ("real",) + tuple(f"shuffle_{s}" for s in S8_SEEDS)
-TESTS = ("S1", "S2", "S3", "S4", "S8")
-TEST_QUESTIONS = {
-    "S1": "Does a gate before the pick give the same entries with less work?",
-    "S2": "Does coin memory before the pick avoid bad coins or cut winners?",
+S1_VARIANTS = ("gate_before_pick", "pick_before_gate")
+S2_VARIANTS = ("memory_before_pick", "memory_after_pick")
+S5_VARIANTS = ("reserve_before_pick", "reserve_after_pick")
+S6_VARIANTS = ("each_trade", "daily", "weekly")
+S7_VARIANTS = ("current_order", "deliver_before_validate")
+S8_VARIANTS = ("best_sequence",)
+VARIANTS_BY_TEST = {
+    "S3": S3_ORDERS,
+    "S4": S4_TIMINGS,
+    "S1": S1_VARIANTS,
+    "S2": S2_VARIANTS,
+    "S5": S5_VARIANTS,
+    "S6": S6_VARIANTS,
+    "S7": S7_VARIANTS,
+    "S8": S8_VARIANTS,
+}
+TESTS = ("S3", "S4", "S1", "S2", "S5", "S6", "S7", "S8")
+S3_QUESTIONS = {
     "S3": "Which same-bar exit order is honest and best after fees?",
     "S4": "Does delay from push to paper buy lose the edge?",
-    "S8": "Is the gain of the best sequence real or luck?",
+    "S1": "Gate before pick vs pick before gate: same entries? Less work?",
+    "S2": "Coin memory before pick vs after pick: avoid bad coins or cut winners?",
+    "S5": "Floor and fee reserve check before pick vs after pick: fewer broken floors, fewer fee-negative trades?",
+    "S6": "Overwatch tune cadence: each trade, daily, weekly: better forward numbers without overfit?",
+    "S7": "Push chain order: generate, validate, deliver, ledger write, console: no orphan push, no ledger gap?",
+    "S8": "Shuffled control for the best sequence: is the gain real or luck?",
 }
-S3_QUESTIONS = {
-    "S3": TEST_QUESTIONS["S3"],
-    "S4": TEST_QUESTIONS["S4"],
-}
-S1_ORDER_NOTE = {
-    "pick_before_gate": "current: pick the next entry, then check the entry gate",
-    "gate_before_pick": "gate the entry stream first, then pick only gated entries",
-}
-S2_ORDER_NOTE = {
-    "memory_after_pick": "raw pick first, coin memory entry hours veto it after the pick",
-    "memory_before_pick": "coin memory shapes signals, wait and entry hours before the pick",
-}
-S8_SHUFFLE_MODE = ("same entry count per coin per UTC day, random minute inside "
-                   "that day, same exits, risk, gate and cost")
 ALL_TIERS = ("1k", "10k", "25k", "100k")
+DEFAULT_SHUFFLES = 20
+SHUFFLE_BASE_SEED = 20261221
 SUPPORTED_GATES = ("none", "depth", "loudest_hours", "btc_trend", "vol_confirm",
                    "spread_filter", "anti_chase", "session_open")
 ORDER_PRIORITY = {
@@ -204,256 +206,6 @@ def entries_for_timing(bars, pushes, timing, T_end, D=None, tier_name=None,
                 dtype=bool)
         out[c] = ent
     return out
-
-
-def variants_for(test):
-    if test == "S1":
-        return S1_VARIANTS
-    if test == "S2":
-        return S2_VARIANTS
-    if test == "S3":
-        return S3_ORDERS
-    if test == "S4":
-        return S4_TIMINGS
-    if test == "S8":
-        return S8_VARIANTS
-    raise ValueError(f"unknown test: {test}")
-
-
-def load_coin_memory():
-    """Read per-coin timing memory (read-only input for S2 and S8)."""
-    try:
-        doc = json.loads((ROOT / "racer_coin_timing.json").read_text(
-            encoding="utf-8"))
-        return doc if isinstance(doc, dict) else {}
-    except Exception:
-        return {}
-
-
-def _entry_flags(D, bars, c, t_arr, tier):
-    b = bars[c]
-    prev = np.where(t_arr >= 60, b["C"][np.maximum(t_arr - 60, 0)],
-                    b["O"][0])
-    return {
-        "depth": D.avg15[c][t_arr] >= tier["depth"],
-        "vol": b["V"][t_arr] > D.volmed20[c][t_arr],
-        "loud": np.asarray([((int(k) % 1440) // 60) in D.loud_hours
-                            for k in t_arr], dtype=bool),
-        "spread": np.full(len(t_arr), bool(D.spread_ok[c]), dtype=bool),
-        "chase": (b["C"][t_arr] / prev - 1.0) <= 0.02,
-        "session": np.asarray([12 <= ((int(k) % 1440) // 60) < 16
-                               for k in t_arr], dtype=bool),
-    }
-
-
-def push_candidates_memory(bars, sigs, tier, push_usd, T_end, memory,
-                           coins=None):
-    """Push validity with coin memory before the pick.
-
-    Signals come from signals_for(..., timing=memory): each coin uses its
-    thrust_mins / thrust_move.  The push window starts after the coin's
-    wait_before_entry_min and the entry hour must be in its entry_hours.
-    """
-    frac = float(push_usd) / float(tier["slot"]) + rg.PUSH_BUFFER
-    coin_list = list(sigs.keys() if coins is None else coins)
-    out = {}
-    for c in coin_list:
-        b = bars[c]
-        tk = (memory or {}).get(c) or {}
-        wait = max(0, int(tk.get("wait_before_entry_min", 0)))
-        hours = tk.get("entry_hours")
-        allowed = set(int(h) for h in hours) if hours is not None else None
-        ks = []
-        lvls = []
-        for (ts, spx, _strength) in sigs.get(c, []):
-            ts = int(ts)
-            start = ts + wait
-            if start >= T_end:
-                continue
-            lvl = float(spx) * (1.0 + frac)
-            hi = b["H"][start:min(start + 60, T_end)]
-            if len(hi) == 0:
-                continue
-            hit = hi >= lvl
-            if not hit.any():
-                continue
-            k = start + int(np.argmax(hit))
-            if allowed is not None and ((k % 1440) // 60) not in allowed:
-                continue
-            ks.append(k)
-            lvls.append(lvl)
-        out[c] = (np.asarray(ks, dtype=np.int64),
-                  np.asarray(lvls, dtype=np.float64))
-    return out
-
-
-def _subset_entries(ent, keep_by_coin):
-    out = {}
-    for c, e in ent.items():
-        n = len(e["t"])
-        idx = np.asarray(keep_by_coin[c], dtype=np.int64)
-        out[c] = {k: (v[idx] if (isinstance(v, np.ndarray) and len(v) == n)
-                      else v) for k, v in e.items()}
-    return out
-
-
-def filter_entries_by_gate(D, ent, gate, slot, goal, cost, coins=None):
-    """Gate the entry stream before the pick; return streams and work counts."""
-    coin_list = list(ent.keys() if coins is None else coins)
-    keep = {}
-    stats = {"stream_entries_before_gate": 0,
-             "gate_rejections_before_pick": 0,
-             "stream_entries_after_gate": 0, "rejected_by_coin": {}}
-    for c in coin_list:
-        e = ent[c]
-        n = len(e["t"])
-        stats["stream_entries_before_gate"] += n
-        kept = []
-        for i in range(n):
-            if core._gate_ok(D, ent, c, i, gate, slot, goal, cost):
-                kept.append(i)
-            else:
-                stats["gate_rejections_before_pick"] += 1
-        keep[c] = kept
-        stats["stream_entries_after_gate"] += len(kept)
-        rej = n - len(kept)
-        if rej:
-            stats["rejected_by_coin"][c] = rej
-    return _subset_entries(ent, keep), stats
-
-
-def memory_veto_entries(ent, memory, coins=None):
-    """Split entries by the coin memory entry_hours veto (after-pick check)."""
-    coin_list = list(ent.keys() if coins is None else coins)
-    keep = {}
-    drop = {}
-    stats = {"raw_entries": 0, "memory_kept": 0, "memory_rejected": 0,
-             "rejected_by_coin": {}}
-    for c in coin_list:
-        e = ent[c]
-        n = len(e["t"])
-        stats["raw_entries"] += n
-        hours = ((memory or {}).get(c) or {}).get("entry_hours")
-        allowed = set(int(h) for h in hours) if hours is not None else None
-        kept = []
-        dropped = []
-        for i in range(n):
-            hour = (int(e["t"][i]) % 1440) // 60
-            if allowed is None or hour in allowed:
-                kept.append(i)
-            else:
-                dropped.append(i)
-        keep[c] = kept
-        drop[c] = dropped
-        stats["memory_kept"] += len(kept)
-        stats["memory_rejected"] += len(dropped)
-        if dropped:
-            stats["rejected_by_coin"][c] = len(dropped)
-    return _subset_entries(ent, keep), _subset_entries(ent, drop), stats
-
-
-def shuffle_entries(D, ent, seed, T_end, tier, coins=None):
-    """Shuffled control: same count per coin per UTC day, random minute in
-    that day, same exit/risk/gate rule."""
-    rng = np.random.default_rng(int(seed))
-    coin_list = list(ent.keys() if coins is None else coins)
-    out = {}
-    for c in coin_list:
-        e = ent[c]
-        n = len(e["t"])
-        if n == 0:
-            t_new = np.zeros(0, dtype=np.int64)
-        else:
-            t_new = np.empty(n, dtype=np.int64)
-            days = e["t"] // 1440
-            for day in np.unique(days):
-                idx = np.where(days == day)[0]
-                lo = int(day) * 1440
-                hi = min(lo + 1440, int(T_end))
-                if hi <= lo:
-                    t_new[idx] = min(lo, int(T_end) - 1)
-                else:
-                    t_new[idx] = rng.integers(lo, hi, size=len(idx))
-            t_new = np.clip(t_new, 0, int(T_end) - 1)
-            order = np.argsort(t_new)
-            t_new = t_new[order]
-        arr = {"t": t_new,
-               "px": D.bars[c]["O"][t_new].astype(np.float64)}
-        arr.update(_entry_flags(D, D.bars, c, t_new, tier))
-        out[c] = arr
-    return out
-
-
-def _seg_summary(sc):
-    if not sc:
-        return None
-    f = sc["full"]
-    return {
-        "trades": f["trades"], "wins": f["wins"],
-        "win_rate": f["win_rate"], "mean_net_pct": f["mean_net_pct"],
-        "half1_trades": sc["half1"]["trades"],
-        "half1_mean_net_pct": sc["half1"]["mean_net_pct"],
-        "half2_trades": sc["half2"]["trades"],
-        "half2_mean_net_pct": sc["half2"]["mean_net_pct"],
-    }
-
-
-def _shuffle_compare(tier_results):
-    ex = {}
-    for tier, rec in tier_results.items():
-        sh = rec.get("shuffle")
-        if not sh:
-            continue
-        real_x = float(rec.get("mean_net_pct_exact", rec.get("mean_net_pct", 0.0)))
-        sh_x = float(sh.get("mean_net_pct_exact", sh.get("mean_net_pct", 0.0)))
-        ex[tier] = {
-            "real_mean_net_pct_exact": real_x,
-            "shuffle_mean_net_pct_exact": sh_x,
-            "delta_exact": round(real_x - sh_x, 6),
-            "beats_shuffle": bool(real_x > sh_x),
-            "shuffle_seed": sh.get("seed"),
-        }
-    if not ex:
-        return None
-    return {
-        "primary": ex.get("1k"),
-        "by_tier": ex,
-        "beats_shuffle": all(v["beats_shuffle"] for v in ex.values()),
-        "beats_shuffle_primary_1k": ex.get("1k", {}).get("beats_shuffle", False),
-        "mode": S8_SHUFFLE_MODE,
-    }
-
-
-def build_chosen_entries(D, ec, tier, T_end, choice, raw_pushes, memory):
-    """Build the entry stream for the sequence chosen by S8."""
-    test = choice.get("test")
-    variant = choice.get("variant")
-    cost_rt = float(_W.get("cost_rt", FEE_FIRST_COST_RT))
-    if test == "S2" and variant == "memory_before_pick":
-        sigs_m = rg.signals_for(D, ec["family"], ec["params"], memory)
-        pushes_m = push_candidates_memory(D.bars, sigs_m, rg.TIERS[tier],
-                                          ec["push_usd"], T_end, memory,
-                                          rg.COINS)
-        ent = entries_for_timing(D.bars, pushes_m, "push_fill_now", T_end,
-                                 D=D, tier_name=tier, gate=ec["gate"])
-        return ent, ec["gate"]
-    if test == "S2" and variant == "memory_after_pick":
-        ent_all = entries_for_timing(D.bars, raw_pushes, "push_fill_now",
-                                     T_end, D=D, tier_name=tier,
-                                     gate=ec["gate"])
-        ent, _drop, _stats = memory_veto_entries(ent_all, memory, rg.COINS)
-        return ent, ec["gate"]
-    if test == "S1" and variant == "gate_before_pick":
-        ent_all = entries_for_timing(D.bars, raw_pushes, "push_fill_now",
-                                     T_end, D=D, tier_name=tier,
-                                     gate=ec["gate"])
-        ent, _stats = filter_entries_by_gate(
-            D, ent_all, ec["gate"], rg.TIERS[tier]["slot"], ec["goal"],
-            cost_rt, rg.COINS)
-        return ent, "none"
-    ent = entries_for_timing(D.bars, raw_pushes, "push_fill_now", T_end,
-                             D=D, tier_name=tier, gate=ec["gate"])
-    return ent, ec["gate"]
 
 
 # ── Exits ────────────────────────────────────────────────────────────────
@@ -634,7 +386,7 @@ def tier_gate_pass(sc, min_half=MIN_HALF_TRADES):
 
 def assess_fee_first(tier_results, min_half=MIN_HALF_TRADES,
                      cost_rt=FEE_FIRST_COST_RT,
-                     tiers_expected=ALL_TIERS, beats_shuffle=None):
+                     tiers_expected=ALL_TIERS):
     """Check one variant against the fee-first back-tape bar."""
     failing = []
     checks = {}
@@ -687,22 +439,15 @@ def assess_fee_first(tier_results, min_half=MIN_HALF_TRADES,
     base_pass = bool(
         cost_ok and all_four and primary is not None
         and h1_ok and h2_ok and q_ok and t100_trades and t100_pos)
-    if beats_shuffle is None:
-        beats_val = "not_run_S8"
-        still = list(failing) + ["S8 shuffled control", "live forward proof"]
-    else:
-        beats_val = bool(beats_shuffle)
-        still = (list(failing)
-                 + ([] if beats_val else ["S8 shuffled control"])
-                 + ["live forward proof"])
     return {
         "checks": checks,
         "failing_cells": failing,
         "fee_first_bar_pass": base_pass,
-        "beats_shuffled_control": beats_val,
+        "beats_shuffled_control": "not_run_S8",
         "live_forward_proof": "not_started",
         "promotable": False,
-        "still_required": still,
+        "still_required": list(failing) + ["S8 shuffled control",
+                                           "live forward proof"],
     }
 
 
@@ -755,12 +500,473 @@ def run_contest(D, ent, outs, tier, ec, T_end, unseen_days, coins):
     }
 
 
+# ── S1-S8 helpers and 20-shuffle control ─────────────────────────────────
+class _TapeView:
+    """Light-weight tape view for shuffled day blocks (same fixed rule path)."""
+
+    def __init__(self, bars, cost, tape_name="race_bars_back.npz"):
+        self.bars = bars
+        self.cost = cost
+        self.tape_name = tape_name
+        self.sig_cache = {}
+        self.entry_cache = {}
+        self.out_cache = {}
+
+
+def _shuffled_view(D, unseen_days, rng):
+    """Permute whole UTC day blocks inside tune half and test half; stitch."""
+    days = int(unseen_days)
+    T_use = days * 1440
+    half = days // 2
+    perm = np.r_[rng.permutation(half), half + rng.permutation(days - half)]
+    bars = {}
+    for c in rg.COINS:
+        b = D.bars[c]
+        O0 = np.asarray(b["O"][:T_use], dtype=np.float64).reshape(days, 1440)
+        C0 = np.asarray(b["C"][:T_use], dtype=np.float64).reshape(days, 1440)
+        prev = float(C0[0, -1])
+        if not np.isfinite(prev) or prev <= 0:
+            prev = 1.0
+        scales = np.ones(days, dtype=np.float64)
+        for di, src in enumerate(perm):
+            src = int(src)
+            op = float(O0[src, 0])
+            if not np.isfinite(op) or op <= 0:
+                op = prev
+            scale = prev / op
+            scales[di] = scale
+            cl = float(C0[src, -1]) * scale
+            if np.isfinite(cl) and cl > 0:
+                prev = cl
+        out_c = {}
+        for k in "OHLCV":
+            src = np.asarray(b[k][:T_use], dtype=np.float64).reshape(days, 1440)
+            arr = src[perm].copy()
+            if k != "V":
+                arr *= scales[:, None]
+            out_c[k] = arr.reshape(-1)
+        bars[c] = out_c
+    return _TapeView(bars, D.cost, getattr(D, "tape_name", "race_bars_back.npz"))
+
+
+def _load_coin_memory():
+    p = ROOT / "racer_coin_timing.json"
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        return doc if isinstance(doc, dict) else None
+    except Exception:
+        return None
+
+
+def _base_sigs_pushes(D, ec, tier_name, T_end, timing=None):
+    sigs = rg.signals_for(D, ec["family"], ec["params"], timing)
+    pushes = push_candidates(D.bars, sigs, rg.TIERS[tier_name]["slot"],
+                             ec["push_usd"], T_end, rg.COINS)
+    return sigs, pushes
+
+
+def _ent_from_pushes(D, ec, tier_name, pushes, timing, T_end):
+    has_flags = hasattr(D, "avg15")
+    return entries_for_timing(D.bars, pushes, timing, T_end,
+                              D=D if has_flags else None,
+                              tier_name=tier_name if has_flags else None,
+                              gate=ec["gate"])
+
+
+def _empty_ent_like(ent, mask_fn):
+    out = {}
+    for c, e in ent.items():
+        t = e["t"]
+        mask = mask_fn(c, t)
+        out[c] = {k: (v[mask] if hasattr(v, "shape") else v)
+                  for k, v in e.items()}
+    return out
+
+
+def entries_with_coin_timing(D, sigs, slot, push_usd, T_end, timing, coins=None):
+    """Build push entries with per-coin memory wait/hours (S2 before pick)."""
+    frac = float(push_usd) / float(slot) + rg.PUSH_BUFFER
+    out = {}
+    for c in list(sigs.keys() if coins is None else coins):
+        b = D.bars[c]
+        tk = timing.get(c) if timing else None
+        wait = max(0, int(tk.get("wait_before_entry_min", 0))) if tk else 0
+        allowed = None
+        if tk and tk.get("entry_hours") is not None:
+            allowed = set(int(h) for h in tk["entry_hours"])
+        ts = []
+        pxs = []
+        for (sig_ts, spx, _strength) in sigs.get(c, []):
+            sig_ts = int(sig_ts)
+            start = sig_ts + wait
+            if start >= T_end:
+                continue
+            lvl = float(spx) * (1.0 + frac)
+            hi = b["H"][start:min(start + 60, T_end)]
+            if len(hi) == 0:
+                continue
+            hit = hi >= lvl
+            if not hit.any():
+                continue
+            k = start + int(np.argmax(hit))
+            if allowed is not None and ((k % 1440) // 60) not in allowed:
+                continue
+            px = max(float(b["O"][k]), lvl)
+            if not math.isfinite(px) or px <= 0.0:
+                continue
+            ts.append(k)
+            pxs.append(px)
+        out[c] = {"t": np.asarray(ts, dtype=np.int64),
+                  "px": np.asarray(pxs, dtype=np.float64)}
+    return out
+
+
+def _signal_time_entries(sigs, T_end, coins=None):
+    out = {}
+    for c in list(sigs.keys() if coins is None else coins):
+        ts = []
+        pxs = []
+        for (t, px, _strength) in sigs.get(c, []):
+            t = int(t)
+            px = float(px)
+            if t >= T_end or not math.isfinite(px) or px <= 0.0:
+                continue
+            ts.append(t)
+            pxs.append(px)
+        out[c] = {"t": np.asarray(ts, dtype=np.int64),
+                  "px": np.asarray(pxs, dtype=np.float64)}
+    return out
+
+
+def _reserve_before_filter(ent, ec, tier_name, cost_rt, T_end):
+    tier = rg.TIERS[tier_name]
+    start = float(tier["start"])
+    floor = float(tier["floor"])
+    slot = float(tier["slot"])
+    cushion = start - floor
+    stop = float(ec.get("stop") or 0.0)
+    mode = ec.get("risk_mode", "percent")
+    rv = float(ec.get("risk_value", 0.25))
+    if mode == "percent":
+        risk_d = rv * start
+    elif mode == "dollar":
+        risk_d = rv * float(tier.get("unit", 1.0))
+    else:
+        risk_d = 0.5 * cushion
+    notional = min(slot, risk_d / stop) if stop > 0 else 0.0
+    worst_loss = notional * stop
+    fee = notional * float(cost_rt)
+    goal = ec.get("goal")
+    fee_ok = (goal is None) or (float(goal) > float(cost_rt))
+    floor_ok = cushion > (worst_loss + fee)
+    keep_ok = bool(fee_ok and floor_ok)
+    before = int(sum(len(e["t"]) for e in ent.values()))
+    out = _empty_ent_like(ent, lambda c, t: (t < T_end) & keep_ok)
+    after = int(sum(len(e["t"]) for e in out.values()))
+    return out, {
+        "reserve_check_pass": keep_ok,
+        "cushion_usd": round(cushion, 4),
+        "worst_loss_usd": round(worst_loss, 4),
+        "fee_usd": round(fee, 4),
+        "fee_ok": fee_ok,
+        "floor_ok": floor_ok,
+        "gated_entries": before - after,
+    }
+
+
+def _entry_records(ent, outs, stop_idx, cost_rt, T_end):
+    recs = []
+    for ci, c in enumerate(rg.COINS):
+        if c not in ent:
+            continue
+        e = ent[c]
+        o = outs[c]
+        n = len(e["t"])
+        for i in range(n):
+            ti = int(e["t"][i])
+            if ti >= T_end:
+                continue
+            eg = float(o["exit_gross"][i, stop_idx])
+            if not math.isfinite(eg):
+                continue
+            ex_t = int(o["exit_idx"][i, stop_idx])
+            net = (eg - float(cost_rt)) * 100.0
+            recs.append((ti, ci, i, c, ex_t, net))
+    recs.sort(key=lambda r: (r[0], r[1], r[2]))
+    return recs
+
+
+def _cadence_filter(ent, outs, recs, cadence, T_end):
+    keep = {c: np.zeros(len(ent[c]["t"]), dtype=bool) for c in ent}
+    trades_sorted = sorted(recs, key=lambda r: (r[4], r[0], r[1], r[2]))
+    stats = {}
+    allowed = {}
+    state = {"i": 0}
+
+    def apply_closed(until):
+        while (state["i"] < len(trades_sorted)
+               and trades_sorted[state["i"]][4] <= until):
+            r = trades_sorted[state["i"]]
+            s = stats.setdefault(r[3], [0, 0.0])
+            s[0] += 1
+            s[1] += r[5]
+            state["i"] += 1
+
+    def refresh():
+        for c in rg.COINS:
+            s = stats.get(c)
+            allowed[c] = (s is None or s[0] == 0 or (s[1] / s[0]) > 0.0)
+
+    refresh()
+    if cadence == "each_trade":
+        for r in recs:
+            apply_closed(r[0])
+            refresh()
+            if allowed.get(r[3], True):
+                keep[r[3]][r[2]] = True
+    elif cadence in ("daily", "weekly"):
+        step = 1 if cadence == "daily" else 7
+        cur_bucket = None
+        for r in recs:
+            day = int(r[0] // 1440)
+            bucket = (day // step) * step * 1440
+            if bucket != cur_bucket:
+                apply_closed(bucket)
+                refresh()
+                cur_bucket = bucket
+            if allowed.get(r[3], True):
+                keep[r[3]][r[2]] = True
+    else:
+        raise ValueError(f"unknown cadence: {cadence}")
+    out = {}
+    for c in ent:
+        mask = keep[c]
+        out[c] = {k: (v[mask] if hasattr(v, "shape") else v)
+                  for k, v in ent[c].items()}
+    outs2 = {}
+    for c in outs:
+        mask = keep.get(c)
+        if mask is None:
+            outs2[c] = outs[c]
+        else:
+            outs2[c] = {k: (v[mask] if hasattr(v, "shape") and v.ndim >= 1
+                            and len(v) == len(mask) else v)
+                        for k, v in outs[c].items()}
+    kept = int(sum(int(v.sum()) for v in keep.values()))
+    return out, outs2, {"records": len(recs), "kept": kept,
+                        "dropped": len(recs) - kept}
+
+
+def _choose_s8_sequence():
+    best = None
+    for test in ("S1", "S2", "S5", "S6", "S7"):
+        p = ROOT / "sweep_out" / f"sequence_{test}_back_result.json"
+        if not p.exists():
+            continue
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        td = (doc.get("tests") or {}).get(test) or {}
+        for variant, vd in (td.get("variants") or {}).items():
+            s = vd.get("summary") or {}
+            val = s.get("primary_test_half_mean_net_pct")
+            if val is None:
+                val = s.get("primary_mean_net_pct")
+            if val is None:
+                continue
+            cand = (float(val), test, variant, p.name)
+            if best is None or cand[0] > best[0]:
+                best = cand
+    if best is None:
+        return {"test": "S3", "variant": "stop_first",
+                "from_result": None, "reason": "no prior S1/S2/S5/S6/S7 result"}
+    return {"test": best[1], "variant": best[2],
+            "from_result": best[3],
+            "test_half_mean_net_pct": best[0]}
+
+
+def _build_variant(D, ec, test, variant, tier, T_end, cost_rt, s8_choice=None):
+    plan = list(ec.get("ladder_plan") or []) + list(ec.get("partial_plan") or [])
+    meta = {"sequence_test": test, "variant": variant}
+    eff_test = test
+    eff_variant = variant
+    ec_eval = ec
+    if test == "S8":
+        ch = s8_choice or _choose_s8_sequence()
+        eff_test = ch.get("test", "S3")
+        eff_variant = ch.get("variant", "stop_first")
+        meta["chosen_from"] = ch
+        meta["sequence_test"] = eff_test
+        meta["variant"] = eff_variant
+    ties = {"stop_and_goal_same_bar": 0, "stop_and_trail_same_bar": 0,
+            "goal_and_trail_same_bar": 0, "stop_on_hold_end_bar": 0,
+            "goal_on_hold_end_bar": 0, "trail_on_hold_end_bar": 0}
+    reasons = {}
+    sigs = None
+    if eff_test == "S3":
+        sigs, pushes = _base_sigs_pushes(D, ec, tier, T_end, None)
+        ent = _ent_from_pushes(D, ec, tier, pushes, "push_fill_now", T_end)
+        outs, ties, reasons = build_exits(
+            D.bars, ent, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
+            ec["hold"], plan, eff_variant, T_end, rg.COINS)
+        meta["exit_order"] = eff_variant
+    elif eff_test == "S4":
+        sigs, pushes = _base_sigs_pushes(D, ec, tier, T_end, None)
+        ent = _ent_from_pushes(D, ec, tier, pushes, eff_variant, T_end)
+        outs, ties, reasons = build_exits(
+            D.bars, ent, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
+            ec["hold"], plan, "stop_first", T_end, rg.COINS)
+        meta["push_timing"] = eff_variant
+    elif eff_test == "S1":
+        sigs, pushes = _base_sigs_pushes(D, ec, tier, T_end, None)
+        ent = _ent_from_pushes(D, ec, tier, pushes, "push_fill_now", T_end)
+        total = int(sum(len(e["t"]) for e in ent.values()))
+        gate = ec.get("gate", "none")
+        gated = 0
+        if eff_variant == "gate_before_pick":
+            if gate not in ("none", None) and hasattr(D, "avg15"):
+                ent2 = {}
+                for c, e in ent.items():
+                    n = len(e["t"])
+                    keep = np.zeros(n, dtype=bool)
+                    for i in range(n):
+                        if int(e["t"][i]) >= T_end:
+                            continue
+                        keep[i] = core._gate_ok(
+                            D, ent, c, i, gate, rg.TIERS[tier]["slot"],
+                            ec["goal"], float(cost_rt))
+                    ent2[c] = {k: (v[keep] if hasattr(v, "shape") else v)
+                               for k, v in e.items()}
+                ent = ent2
+                gated = total - int(sum(len(e["t"]) for e in ent.values()))
+                ec_eval = copy.copy(ec)
+                ec_eval["gate"] = "none"
+            meta["gate_check"] = "before pick"
+        else:
+            meta["gate_check"] = "after pick (inside contest)"
+        meta["candidates_before_gate"] = total
+        meta["gated_before_pick"] = gated
+        meta["same_entries_as_pick_before_gate"] = (gate in ("none", None))
+        outs, ties, reasons = build_exits(
+            D.bars, ent, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
+            ec["hold"], plan, "stop_first", T_end, rg.COINS)
+    elif eff_test == "S2":
+        timing = _load_coin_memory() if eff_variant == "memory_before_pick" else None
+        sigs, pushes = _base_sigs_pushes(D, ec, tier, T_end, timing)
+        if eff_variant == "memory_before_pick":
+            ent = entries_with_coin_timing(
+                D, sigs, rg.TIERS[tier]["slot"], ec["push_usd"], T_end,
+                timing, rg.COINS)
+        else:
+            ent = _ent_from_pushes(D, ec, tier, pushes, "push_fill_now", T_end)
+        meta["coin_memory_used"] = timing is not None
+        meta["coin_memory_coins"] = len(timing or {})
+        outs, ties, reasons = build_exits(
+            D.bars, ent, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
+            ec["hold"], plan, "stop_first", T_end, rg.COINS)
+    elif eff_test == "S5":
+        sigs, pushes = _base_sigs_pushes(D, ec, tier, T_end, None)
+        ent = _ent_from_pushes(D, ec, tier, pushes, "push_fill_now", T_end)
+        if eff_variant == "reserve_before_pick":
+            ent, fmeta = _reserve_before_filter(ent, ec, tier, cost_rt, T_end)
+        else:
+            fmeta = {"reserve_check_pass": None, "gated_entries": 0,
+                     "check_timing": "after pick (contest floor and fee exit)"}
+        meta.update(fmeta)
+        outs, ties, reasons = build_exits(
+            D.bars, ent, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
+            ec["hold"], plan, "stop_first", T_end, rg.COINS)
+    elif eff_test == "S6":
+        sigs, pushes = _base_sigs_pushes(D, ec, tier, T_end, None)
+        ent = _ent_from_pushes(D, ec, tier, pushes, "push_fill_now", T_end)
+        outs, ties, reasons = build_exits(
+            D.bars, ent, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
+            ec["hold"], plan, "stop_first", T_end, rg.COINS)
+        recs = _entry_records(ent, outs, ec["stop_idx"], cost_rt, T_end)
+        ent, outs, cmeta = _cadence_filter(ent, outs, recs, eff_variant, T_end)
+        meta.update(cmeta)
+        meta["cadence"] = eff_variant
+    elif eff_test == "S7":
+        sigs, pushes = _base_sigs_pushes(D, ec, tier, T_end, None)
+        base_ent = _ent_from_pushes(D, ec, tier, pushes, "push_fill_now", T_end)
+        gen = int(sum(1 for c in rg.COINS for (t, _px, _s) in sigs.get(c, [])
+                      if int(t) < T_end))
+        validated = int(sum(len(e["t"]) for e in base_ent.values()))
+        if eff_variant == "current_order":
+            ent = base_ent
+            outs, ties, reasons = build_exits(
+                D.bars, ent, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
+                ec["hold"], plan, "stop_first", T_end, rg.COINS)
+            delivered = validated
+            ledger_rows = validated
+            console_rows = ledger_rows
+            orphan = 0
+            gap = 0
+        else:
+            ent = _signal_time_entries(sigs, T_end, rg.COINS)
+            outs, ties, reasons = build_exits(
+                D.bars, ent, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
+                ec["hold"], plan, "stop_first", T_end, rg.COINS)
+            delivered = int(sum(len(e["t"]) for e in ent.values()))
+            matched = int(sum(min(len(ent[c]["t"]), len(base_ent[c]["t"]))
+                              for c in rg.COINS))
+            ledger_rows = matched
+            console_rows = matched
+            orphan = max(0, delivered - matched)
+            gap = max(0, delivered - ledger_rows - orphan)
+        meta.update({
+            "chain_order": eff_variant,
+            "generated": gen, "validated": validated, "delivered": delivered,
+            "ledger_rows": ledger_rows, "console_rows": console_rows,
+            "orphan_pushes": orphan, "ledger_gaps": gap,
+        })
+    else:
+        raise ValueError(f"unknown test: {test}")
+    return ent, outs, ties, reasons, ec_eval, meta
+
+
+def _run_shuffle_check(D, ec, test, variant, tier, T_end, unseen_days,
+                       cost_rt, n_shuffles, real_test_pct, s8_choice=None):
+    if int(n_shuffles) <= 0:
+        return {"runs": 0, "test_nets_pct": [], "max_test_net_pct": None,
+                "median_test_net_pct": None, "beats_shuffle": False,
+                "real_test_net_pct": real_test_pct}
+    test_idx = TESTS.index(test) if test in TESTS else 0
+    var_idx = list(VARIANTS_BY_TEST.get(test, (variant,))).index(variant) \
+        if variant in VARIANTS_BY_TEST.get(test, (variant,)) else 0
+    vals = []
+    for rep in range(int(n_shuffles)):
+        rng = np.random.default_rng(
+            SHUFFLE_BASE_SEED + 100003 * test_idx + 1009 * var_idx + 97 * rep)
+        view = _shuffled_view(D, unseen_days, rng)
+        ent, outs, _ties, _reasons, ec_eval, _meta = _build_variant(
+            view, ec, test, variant, tier, T_end, cost_rt, s8_choice)
+        sc = trade_scoring(ent, outs, ec_eval["stop_idx"], unseen_days, cost_rt,
+                           rg.COINS, D=None, gate="none", tier=tier,
+                           goal=ec_eval["goal"])
+        vals.append(float(sc["half2"]["mean_net_pct"]))
+    mx = max(vals) if vals else None
+    med = float(np.median(vals)) if vals else None
+    return {
+        "runs": len(vals),
+        "test_nets_pct": [round(v, 6) for v in vals],
+        "max_test_net_pct": round(mx, 6) if mx is not None else None,
+        "median_test_net_pct": round(med, 6) if med is not None else None,
+        "real_test_net_pct": round(float(real_test_pct), 6)
+        if real_test_pct is not None else None,
+        "beats_shuffle": bool(mx is not None and real_test_pct is not None
+                              and float(real_test_pct) > float(mx)),
+    }
+
+
 # ── Worker ───────────────────────────────────────────────────────────────
 _W = {}
 
 
 def _init_worker(tape_path, meta_path, setting, cost_rt, stress_rt,
-                 unseen_days, min_half, extra=None):
+                 unseen_days, min_half, n_shuffles=DEFAULT_SHUFFLES,
+                 primary_tier="1k", s8_choice=None):
     meta = json.loads(Path(meta_path).read_text(encoding="utf-8"))
     rg.use_tape(tape_path, meta["t0"], meta["days"])
     core.T = rg.T
@@ -771,7 +977,9 @@ def _init_worker(tape_path, meta_path, setting, cost_rt, stress_rt,
         "D": D, "ec": ec, "setting": setting, "cost_rt": cost_rt,
         "stress_rt": stress_rt, "unseen_days": int(unseen_days),
         "min_half": int(min_half), "sigs": None, "pushes": {},
-        "extra": extra or {},
+        "n_shuffles": int(n_shuffles),
+        "primary_tier": primary_tier,
+        "s8_choice": s8_choice,
     })
 
 
@@ -783,155 +991,44 @@ def _tier_task(task):
     T_end = unseen_days * 1440
     cost_rt = float(_W["cost_rt"])
     stress_rt = float(_W["stress_rt"])
-    min_half = int(_W["min_half"])
     for c in rg.COINS:
         D.cost[c] = cost_rt
-    if _W["sigs"] is None:
-        _W["sigs"] = rg.signals_for(D, ec["family"], ec["params"], None)
-    if tier not in _W["pushes"]:
-        _W["pushes"][tier] = push_candidates(
-            D.bars, _W["sigs"], rg.TIERS[tier]["slot"], ec["push_usd"],
-            T_end, rg.COINS)
-    pushes = _W["pushes"][tier]
-    plan = list(ec.get("ladder_plan") or []) + list(ec.get("partial_plan") or [])
-    memory = load_coin_memory()
-    gate_run = ec["gate"]
-    extra = {}
-    if test == "S3":
-        ent = entries_for_timing(D.bars, pushes, "push_fill_now", T_end,
-                                 D=D, tier_name=tier, gate=ec["gate"])
-        outs, ties, reasons = build_exits(
-            D.bars, ent, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
-            ec["hold"], plan, variant, T_end, rg.COINS)
-    elif test == "S4":
-        ent = entries_for_timing(D.bars, pushes, variant, T_end,
-                                 D=D, tier_name=tier, gate=ec["gate"])
-        outs, ties, reasons = build_exits(
-            D.bars, ent, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
-            ec["hold"], plan, "stop_first", T_end, rg.COINS)
-    elif test == "S1":
-        ent_all = entries_for_timing(D.bars, pushes, "push_fill_now", T_end,
-                                     D=D, tier_name=tier, gate=ec["gate"])
-        n_all = int(sum(len(ent_all[c]["t"]) for c in rg.COINS))
-        if variant == "pick_before_gate":
-            ent = ent_all
-            gate_run = ec["gate"]
-            extra["work"] = {
-                "order_note": S1_ORDER_NOTE[variant],
-                "gate": ec["gate"],
-                "stream_entries_before_gate": n_all,
-                "gate_rejections_before_pick": 0,
-                "stream_entries_after_gate": n_all,
-                "pick_stream_entries": n_all,
-            }
-        elif variant == "gate_before_pick":
-            ent, wstats = filter_entries_by_gate(
-                D, ent_all, ec["gate"], rg.TIERS[tier]["slot"], ec["goal"],
-                cost_rt, rg.COINS)
-            gate_run = "none"
-            extra["work"] = dict(
-                wstats, order_note=S1_ORDER_NOTE[variant], gate=ec["gate"],
-                pick_stream_entries=int(sum(len(ent[c]["t"])
-                                            for c in rg.COINS)))
-        else:
-            raise ValueError(f"unknown S1 variant: {variant}")
-        outs, ties, reasons = build_exits(
-            D.bars, ent, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
-            ec["hold"], plan, "stop_first", T_end, rg.COINS)
-    elif test == "S2":
-        raw_ent = entries_for_timing(D.bars, pushes, "push_fill_now", T_end,
-                                     D=D, tier_name=tier, gate=ec["gate"])
-        raw_kept, raw_drop, raw_stats = memory_veto_entries(
-            raw_ent, memory, rg.COINS)
-
-        def _scored(sub):
-            if sum(len(sub[c]["t"]) for c in rg.COINS) == 0:
-                return None
-            o, _t, _r = build_exits(
-                D.bars, sub, ec["stop_idx"], ec["stop"], ec["goal"],
-                ec["trail"], ec["hold"], plan, "stop_first", T_end,
-                rg.COINS)
-            return _seg_summary(trade_scoring(
-                sub, o, ec["stop_idx"], unseen_days, cost_rt, rg.COINS,
-                D=D, gate=ec["gate"], tier=tier, goal=ec["goal"]))
-
-        diag = {
-            "raw_entries": raw_stats["raw_entries"],
-            "allowed_hours_trades": raw_stats["memory_kept"],
-            "blocked_hours_trades": raw_stats["memory_rejected"],
-            "blocked_hours_outcomes": _scored(raw_drop),
-            "allowed_hours_outcomes": _scored(raw_kept),
-        }
-        if variant == "memory_after_pick":
-            ent = raw_kept
-            gate_run = ec["gate"]
-            stream_n = raw_stats["raw_entries"]
-        elif variant == "memory_before_pick":
-            sigs_m = rg.signals_for(D, ec["family"], ec["params"], memory)
-            pushes_m = push_candidates_memory(
-                D.bars, sigs_m, rg.TIERS[tier], ec["push_usd"], T_end,
-                memory, rg.COINS)
-            ent = entries_for_timing(D.bars, pushes_m, "push_fill_now",
-                                     T_end, D=D, tier_name=tier,
-                                     gate=ec["gate"])
-            gate_run = ec["gate"]
-            stream_n = int(sum(len(ent[c]["t"]) for c in rg.COINS))
-        else:
-            raise ValueError(f"unknown S2 variant: {variant}")
-        extra["memory"] = {
-            "order_note": S2_ORDER_NOTE[variant],
-            "memory_source": "racer_coin_timing.json (read only)",
-            "raw_hour_veto": diag,
-            "pick_stream_entries": int(stream_n),
-            "entries_after_memory": int(sum(len(ent[c]["t"])
-                                            for c in rg.COINS)),
-        }
-        outs, ties, reasons = build_exits(
-            D.bars, ent, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
-            ec["hold"], plan, "stop_first", T_end, rg.COINS)
-    elif test == "S8":
-        choice = ((_W.get("extra") or {}).get("s8_choice") or {})
-        ent_real, gate_run = build_chosen_entries(
-            D, ec, tier, T_end, choice, pushes, memory)
-        if variant == "real":
-            ent = ent_real
-        elif variant.startswith("shuffle_"):
-            seed = int(variant.split("_", 1)[1])
-            ent = shuffle_entries(D, ent_real, seed, T_end, rg.TIERS[tier],
-                                  rg.COINS)
-        else:
-            raise ValueError(f"unknown S8 variant: {variant}")
-        outs, ties, reasons = build_exits(
-            D.bars, ent, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
-            ec["hold"], plan, "stop_first", T_end, rg.COINS)
-    else:
-        raise ValueError(f"unknown test: {test}")
-    sc = trade_scoring(ent, outs, ec["stop_idx"], unseen_days, cost_rt,
-                       rg.COINS, D=D, gate=gate_run, tier=tier,
-                       goal=ec["goal"])
-    sc_stress = trade_scoring(ent, outs, ec["stop_idx"], unseen_days, stress_rt,
-                              rg.COINS, D=D, gate=gate_run, tier=tier,
-                              goal=ec["goal"])
-    ec_run = dict(ec)
-    ec_run["gate"] = gate_run
-    contest = run_contest(D, ent, outs, tier, ec_run, T_end, unseen_days,
+    ent, outs, ties, reasons, ec_eval, meta = _build_variant(
+        D, ec, test, variant, tier, T_end, cost_rt, _W.get("s8_choice"))
+    gate_used = ec_eval.get("gate", "none")
+    sc = trade_scoring(ent, outs, ec_eval["stop_idx"], unseen_days, cost_rt,
+                       rg.COINS, D=D, gate=gate_used, tier=tier,
+                       goal=ec_eval["goal"])
+    sc_stress = trade_scoring(ent, outs, ec_eval["stop_idx"], unseen_days,
+                              stress_rt, rg.COINS, D=D, gate=gate_used,
+                              tier=tier, goal=ec_eval["goal"])
+    contest = run_contest(D, ent, outs, tier, ec_eval, T_end, unseen_days,
                           rg.COINS)
     q_means = [sc["quarters"][f"q{i + 1}"]["mean_net_pct"] for i in range(4)]
     sq_means = [sc_stress["quarters"][f"q{i + 1}"]["mean_net_pct"]
                 for i in range(4)]
-    rec = {
+    shuffle = None
+    if tier == _W.get("primary_tier") and _W.get("n_shuffles", 0) > 0:
+        shuffle = _run_shuffle_check(
+            D, ec, test, variant, tier, T_end, unseen_days, cost_rt,
+            _W["n_shuffles"], sc["half2"]["mean_net_pct"],
+            _W.get("s8_choice"))
+    return (test, variant, tier, {
         "tier": tier,
         "trades": sc["full"]["trades"],
         "win_rate": sc["full"]["win_rate"],
         "mean_net_pct": sc["full"]["mean_net_pct"],
         "mean_net_pct_exact": sc["full"]["mean_net_pct_exact"],
-        "gate_pass": tier_gate_pass(sc, min_half),
+        "net_negative_trades": max(0, sc["full"]["trades"] - sc["full"]["wins"]),
+        "gate_pass": tier_gate_pass(sc, _W["min_half"]),
         "gate_detail": {
-            "min_trades_per_half": min_half,
+            "min_trades_per_half": _W["min_half"],
             "half1_trades": sc["half1"]["trades"],
             "half2_trades": sc["half2"]["trades"],
             "half1_mean_net_pct": sc["half1"]["mean_net_pct"],
             "half2_mean_net_pct": sc["half2"]["mean_net_pct"],
+            "tune_half": sc["half1"],
+            "test_half": sc["half2"],
             "quarter_means_pct": q_means,
             "quarters": sc["quarters"],
         },
@@ -940,7 +1037,7 @@ def _tier_task(task):
             "trades": sc_stress["full"]["trades"],
             "mean_net_pct": sc_stress["full"]["mean_net_pct"],
             "mean_net_pct_exact": sc_stress["full"]["mean_net_pct_exact"],
-            "gate_pass": tier_gate_pass(sc_stress, min_half),
+            "gate_pass": tier_gate_pass(sc_stress, _W["min_half"]),
             "half1_trades": sc_stress["half1"]["trades"],
             "half2_trades": sc_stress["half2"]["trades"],
             "half1_mean_net_pct": sc_stress["half1"]["mean_net_pct"],
@@ -950,34 +1047,9 @@ def _tier_task(task):
         "contest": contest,
         "same_bar_ties": ties,
         "exit_reasons": reasons,
-    }
-    if extra:
-        rec.update(extra)
-    if test in ("S1", "S2"):
-        seed = int(S8_SEEDS[0])
-        ent_sh = shuffle_entries(D, ent, seed, T_end, rg.TIERS[tier], rg.COINS)
-        outs_sh, _ties_sh, _reasons_sh = build_exits(
-            D.bars, ent_sh, ec["stop_idx"], ec["stop"], ec["goal"], ec["trail"],
-            ec["hold"], plan, "stop_first", T_end, rg.COINS)
-        sc_sh = trade_scoring(ent_sh, outs_sh, ec["stop_idx"], unseen_days,
-                              cost_rt, rg.COINS, D=D, gate=gate_run, tier=tier,
-                              goal=ec["goal"])
-        contest_sh = run_contest(D, ent_sh, outs_sh, tier, ec_run, T_end,
-                                 unseen_days, rg.COINS)
-        rec["shuffle"] = {
-            "seed": seed,
-            "mode": S8_SHUFFLE_MODE,
-            "trades": sc_sh["full"]["trades"],
-            "mean_net_pct": sc_sh["full"]["mean_net_pct"],
-            "mean_net_pct_exact": sc_sh["full"]["mean_net_pct_exact"],
-            "half1_trades": sc_sh["half1"]["trades"],
-            "half1_mean_net_pct": sc_sh["half1"]["mean_net_pct"],
-            "half2_trades": sc_sh["half2"]["trades"],
-            "half2_mean_net_pct": sc_sh["half2"]["mean_net_pct"],
-            "gate_pass": tier_gate_pass(sc_sh, min_half),
-            "contest": contest_sh,
-        }
-    return (test, variant, tier, rec)
+        "shuffle": shuffle,
+        "sequence_metrics": meta,
+    })
 
 
 # ── Summaries and report ─────────────────────────────────────────────────
@@ -1026,9 +1098,9 @@ def _honesty(order, ties, trail):
 
 
 def _variant_summary(tier_results, test, variant, ec, min_half, cost_rt,
-                     tiers_expected, beats_shuffle=None):
+                     tiers_expected):
     assessment = assess_fee_first(tier_results, min_half, cost_rt,
-                                  tiers_expected, beats_shuffle=beats_shuffle)
+                                  tiers_expected)
     tr = sum(int(t["trades"]) for t in tier_results.values())
     tot = sum(float(t["trades"]) * float(t.get("mean_net_pct_exact",
                                                  t["mean_net_pct"]))
@@ -1052,6 +1124,31 @@ def _variant_summary(tier_results, test, variant, ec, min_half, cost_rt,
         and all(t["gate_pass"] for t in tier_results.values()),
         "fee_first_bar": assessment,
     }
+    primary_rd = (tier_results.get(primary) if primary
+                  else (next(iter(tier_results.values()))
+                        if tier_results else None))
+    if primary_rd:
+        gd = primary_rd["gate_detail"]
+        summary["primary_tune_half"] = {
+            "trades": gd["half1_trades"],
+            "mean_net_pct": gd["half1_mean_net_pct"],
+        }
+        summary["primary_test_half"] = {
+            "trades": gd["half2_trades"],
+            "mean_net_pct": gd["half2_mean_net_pct"],
+        }
+        summary["primary_tune_half_trades"] = gd["half1_trades"]
+        summary["primary_test_half_trades"] = gd["half2_trades"]
+        summary["primary_tune_half_mean_net_pct"] = gd["half1_mean_net_pct"]
+        summary["primary_test_half_mean_net_pct"] = gd["half2_mean_net_pct"]
+        summary["shuffle"] = primary_rd.get("shuffle")
+        summary["beats_shuffle"] = bool(
+            (primary_rd.get("shuffle") or {}).get("beats_shuffle"))
+        summary["sequence_metrics"] = primary_rd.get("sequence_metrics")
+        summary["contest_floor_hits"] = (primary_rd.get("contest") or {}).get(
+            "floor_hits")
+        summary["net_negative_trades"] = primary_rd.get(
+            "net_negative_trades")
     if test == "S3":
         ties = (tier_results[primary]["same_bar_ties"] if primary
                 else next(iter(tier_results.values()))["same_bar_ties"])
@@ -1060,168 +1157,60 @@ def _variant_summary(tier_results, test, variant, ec, min_half, cost_rt,
     return summary
 
 
-def collect_sequence_candidates(result_dir):
-    """Read S1, S2, S5, S6, S7 result files and rank their variants."""
-    out = []
-    for test in ("S1", "S2", "S5", "S6", "S7"):
-        p = Path(result_dir) / f"sequence_{test}_back_result.json"
-        if not p.exists():
-            continue
-        try:
-            doc = json.loads(p.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        td = (doc.get("tests") or {}).get(test) or {}
-        for variant, vd in (td.get("variants") or {}).items():
-            s = vd.get("summary") or {}
-            exact = s.get("primary_mean_net_pct_exact")
-            if exact is None:
-                exact = s.get("primary_mean_net_pct")
-            if exact is None:
-                continue
-            out.append({
-                "test": test,
-                "variant": variant,
-                "primary_mean_net_pct_exact": float(exact),
-                "weighted_mean_net_pct": s.get("weighted_mean_net_pct"),
-                "fee_first_bar_pass": bool(
-                    (s.get("fee_first_bar") or {}).get("fee_first_bar_pass")),
-                "beats_shuffle": s.get("beats_shuffle"),
-                "source": p.name,
-            })
-    out.sort(key=lambda r: -r["primary_mean_net_pct_exact"])
-    return out
-
-
-def select_s8_choice(result_dir):
-    """Pick the best available S1/S2/S5/S6/S7 sequence for S8."""
-    candidates = collect_sequence_candidates(result_dir)
-    if not candidates:
-        raise SystemExit(
-            "S8 needs at least one S1/S2/S5/S6/S7 result file in sweep_out/")
-    best = candidates[0]
-    replayable = [c for c in candidates
-                  if c["test"] in ("S1", "S2")
-                  and c["variant"] in (S1_VARIANTS + S2_VARIANTS)]
-    chosen = best if best in replayable else (replayable[0] if replayable else None)
-    if chosen is None:
-        raise SystemExit("S8: no replayable S1/S2 sequence result found")
-    return {
-        "best_ranked": best,
-        "chosen": chosen,
-        "replayable": best is chosen,
-        "fallback_reason": (None if best is chosen else
-                            "best ranked sequence is not replayable by this runner"),
-        "candidates": candidates,
-    }
-
-
 def build_report(doc):
     lines = []
     t = doc["tape"]
     fr = doc["fixed_rule"]
-    tests = list(doc["tests"].keys())
-    lines.append("# Phase 1 sequence tests " + ", ".join(tests) + " (back tape)\n")
+    lines.append("# Phase 1 sequence tests S3 and S4 (back tape)\n")
     lines.append(f"- Created: {doc['created_at']}")
     lines.append(f"- Tape: `{t['file']}` strict unseen window "
                  f"{t['start']}..{t['end']} ({t['unseen_days']} days). "
                  "Exits are clipped at the unseen end; holdout front days "
                  "92-122 are never read.")
     lines.append(f"- Fixed rule: `racer_config.json` active_setting (rule 71, "
-                 f"locked={fr['rule_71_locked']}). S3/S4 use raw entry timing; "
-                 "S2 uses racer_coin_timing.json as the test input on purpose.")
+                 f"locked={fr['rule_71_locked']}), raw entry timing.")
     lines.append(f"- Cost: flat {fr['cost_rt'] * 100:.2f}% round trip on the "
                  f"Scout Funded path, charged once on exit "
                  f"(stress {fr['stress_rt'] * 100:.2f}%).")
     lines.append("- Fee-first bar: halves > 0 with >= 10 trades each and >= 3 of "
                  "4 quarters positive on tier 1k; all four tiers checked; tier "
-                 "100k must trade and be positive. Shuffled control is required "
-                 "and checked here. No promotion without live forward proof.\n")
-    for test in tests:
+                 "100k must trade and be positive. S8 shuffled control and live "
+                 "forward proof are still required. No promotion.\n")
+    for test in ("S3", "S4"):
+        if test not in doc["tests"]:
+            continue
         td = doc["tests"][test]
         lines.append(f"## {test} — {td['question']}\n")
         lines.append("| Variant | Tier | Trades | Win % | Mean net % | Half 1 % (n) | "
                      "Half 2 % (n) | Q positive | Gate | Contest wins/paths | "
-                     "Contest worst $ | Shuffle mean net % | Beats shuffle |")
-        lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+                     "Contest worst $ | Stop+goal ties |")
+        lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
         for variant, vd in td["variants"].items():
             for tier, rd in vd["tiers"].items():
                 gd = rd["gate_detail"]
                 qs = gd["quarter_means_pct"]
                 qpos = sum(1 for q in qs if q > 0)
                 c = rd["contest"]
-                sh = rd.get("shuffle")
-                sh_net = sh["mean_net_pct"] if sh else "-"
-                if sh:
-                    beat = (float(rd.get("mean_net_pct_exact", 0.0))
-                            > float(sh.get("mean_net_pct_exact", 0.0)))
-                elif test == "S8" and variant.startswith("shuffle_"):
-                    beat = "-"
-                else:
-                    beat = (vd["summary"].get("beats_shuffle")
-                            if tier == "1k" else "-")
+                ties = rd["same_bar_ties"]["stop_and_goal_same_bar"]
                 lines.append(
                     f"| {variant} | {tier} | {rd['trades']} | {rd['win_rate']} | "
                     f"{rd['mean_net_pct']} | {gd['half1_mean_net_pct']} "
                     f"({gd['half1_trades']}) | {gd['half2_mean_net_pct']} "
                     f"({gd['half2_trades']}) | {qpos}/4 | {rd['gate_pass']} | "
-                    f"{c['wins']}/{c['paths']} | {c['worst_bal']} | "
-                    f"{sh_net} | {beat} |")
+                    f"{c['wins']}/{c['paths']} | {c['worst_bal']} | {ties} |")
         lines.append("")
         lines.append("| Variant | Fee-first bar | Failing cells | Stress mean % "
-                     "(1k) | Shuffle check | Verdict |")
-        lines.append("|---|---|---|---|---|---|")
+                     "(1k) |")
+        lines.append("|---|---|---|---|")
         for variant, vd in td["variants"].items():
-            s = vd["summary"]
-            fb = s["fee_first_bar"]
+            fb = vd["summary"]["fee_first_bar"]
             p = "1k" if "1k" in vd["tiers"] else None
             sm = vd["tiers"][p]["stress"]["mean_net_pct"] if p else None
-            sc = s.get("beats_shuffle")
-            if test == "S8" and variant != "real":
-                verdict = "control"
-            elif test == "S8":
-                verdict = s.get("verdict", "FAIL")
-            else:
-                verdict = s.get("verdict", "-")
             lines.append(
                 f"| {variant} | {fb['fee_first_bar_pass']} | "
-                f"{', '.join(fb['failing_cells']) or 'none'} | {sm} | "
-                f"{sc} | {verdict} |")
+                f"{', '.join(fb['failing_cells']) or 'none'} | {sm} |")
         lines.append("")
-        if test == "S1":
-            for variant, vd in td["variants"].items():
-                w = (vd["tiers"].get("1k") or {}).get("work") or {}
-                lines.append(
-                    f"- {variant}: {w.get('order_note')}; stream before "
-                    f"gate={w.get('stream_entries_before_gate')}, gate "
-                    f"rejected={w.get('gate_rejections_before_pick')}, "
-                    f"pick stream={w.get('pick_stream_entries')}.")
-            comp = td.get("comparison") or {}
-            if comp.get("answer"):
-                lines.append(f"- Answer: {comp['answer']}")
-            lines.append("")
-        elif test == "S2":
-            for variant, vd in td["variants"].items():
-                m = (vd["tiers"].get("1k") or {}).get("memory") or {}
-                lines.append(
-                    f"- {variant}: {m.get('order_note')}; pick stream="
-                    f"{m.get('pick_stream_entries')}, entries after memory="
-                    f"{m.get('entries_after_memory')}.")
-                diag = m.get("raw_hour_veto") or {}
-                bl = diag.get("blocked_hours_outcomes")
-                al = diag.get("allowed_hours_outcomes")
-                if bl and al:
-                    lines.append(
-                        f"  Raw entries blocked by coin memory hours: "
-                        f"{bl['trades']} trades, win {bl['win_rate']}%, mean "
-                        f"net {bl['mean_net_pct']}% ({bl['wins']} winners). "
-                        f"Allowed: {al['trades']} trades, win {al['win_rate']}%, "
-                        f"mean net {al['mean_net_pct']}%.")
-            comp = td.get("comparison") or {}
-            if comp.get("answer"):
-                lines.append(f"- Answer: {comp['answer']}")
-            lines.append("")
-        elif test == "S3":
+        if test == "S3":
             lines.append("Honesty and ranking:")
             for variant, vd in td["variants"].items():
                 s = vd["summary"]
@@ -1258,7 +1247,7 @@ def build_report(doc):
                              "6 dp): " + ", ".join(
                                  f"{v}={diff[v]}" for v in diff) + ".")
             lines.append("")
-        elif test == "S4":
+        else:
             d = td["comparison"].get("delta_vs_baseline", {})
             lines.append("Delta in mean net % vs current push fill (tier 1k):")
             for variant, dv in d.items():
@@ -1266,42 +1255,14 @@ def build_report(doc):
                     lines.append(f"- {variant}: {dv['1k']['mean_net_pct_delta']} "
                                  f"(trades delta {dv['1k']['trades_delta']}).")
             lines.append("")
-        elif test == "S8":
-            comp = td.get("comparison") or {}
-            sel = comp.get("selection") or {}
-            chosen = comp.get("choice") or {}
-            best = sel.get("best_ranked") or {}
-            lines.append(
-                f"- Chosen sequence: {chosen.get('test')} {chosen.get('variant')} "
-                f"(best ranked: {best.get('test')} {best.get('variant')}; "
-                f"replayable={sel.get('replayable')}).")
-            if sel.get("fallback_reason"):
-                lines.append(f"- Fallback note: {sel.get('fallback_reason')}.")
-            lines.append(f"- Shuffle: {comp.get('shuffle_mode')}; "
-                         f"seeds={comp.get('shuffle_seeds')}.")
-            for tier, v in (comp.get("by_tier") or {}).items():
-                lines.append(
-                    f"- Tier {tier}: real {v['real_mean_net_pct_exact']}% vs "
-                    f"shuffle mean {v['shuffle_mean_net_pct_exact']}% (min "
-                    f"{v['shuffle_min_exact']}%, max {v['shuffle_max_exact']}%); "
-                    f"beats mean={v['beats_shuffle_mean']}, beats every "
-                    f"shuffle={v['beats_every_shuffle']}.")
-            lines.append(f"- Beats its shuffle: {comp.get('beats_shuffle')}. "
-                         f"Fee-first bar: {comp.get('fee_first_bar_pass')}. "
-                         f"Verdict: {comp.get('verdict')}.")
-            if not comp.get("beats_shuffle"):
-                lines.append("- This test did not beat its shuffle. It is a FAIL.")
-            lines.append("")
     lines.append("## Limits\n")
     lines.append("- This is simulation only. No live rule, book, bot, console or "
                  "`active_setting` changes.")
     lines.append("- Rule 71 stays locked. A sequence change is promoted only "
-                 "after the fee-first bar, shuffled control and live forward proof.")
+                 "after S8 shuffled control and live forward proof.")
     lines.append("- 1-minute OHLC bars cannot show the order inside a bar. "
-                 "stop_first is the conservative tie fill.")
-    lines.append("- S8 ranks the best available S1/S2/S5/S6/S7 result in "
-                 "`sweep_out/` at run time. S5-S7 results from Rambo are used "
-                 "only if they are present.")
+                 "stop_first is the conservative tie fill; goal_first and "
+                 "trail_first assume a favorable tie when a tie exists.")
     return "\n".join(lines) + "\n"
 
 
@@ -1348,16 +1309,9 @@ def main():
     if setting.get("risk_mode", "percent") not in ("dollar", "percent", "last_shot"):
         raise SystemExit("risk_mode must use one fixed stop (dollar/percent/last_shot)")
 
-    extra = {}
-    s8_sel = None
-    if "S8" in tests:
-        s8_sel = select_s8_choice(ROOT / "sweep_out")
-        extra["s8_choice"] = {"test": s8_sel["chosen"]["test"],
-                              "variant": s8_sel["chosen"]["variant"]}
-
     tasks = []
     for test in tests:
-        variants = variants_for(test)
+        variants = S3_ORDERS if test == "S3" else S4_TIMINGS
         for variant in variants:
             for tier in tiers_expected:
                 tasks.append((test, variant, tier))
@@ -1366,7 +1320,7 @@ def main():
     workers = max(1, int(args.workers))
     if workers == 1:
         _init_worker(str(tape_path), str(meta_path), setting, cost_rt,
-                     stress_rt, unseen_days, min_half, extra)
+                     stress_rt, unseen_days, min_half)
         for task in tasks:
             test, variant, tier, rec = _tier_task(task)
             raw[(test, variant, tier)] = rec
@@ -1377,7 +1331,7 @@ def main():
         with ProcessPoolExecutor(
                 max_workers=workers, initializer=_init_worker,
                 initargs=(str(tape_path), str(meta_path), setting, cost_rt,
-                          stress_rt, unseen_days, min_half, extra)) as ex:
+                          stress_rt, unseen_days, min_half)) as ex:
             futs = {ex.submit(_tier_task, task): task for task in tasks}
             for fut in as_completed(futs):
                 test, variant, tier, rec = fut.result()
@@ -1389,26 +1343,15 @@ def main():
     ec = rl._cfg_for_eval(setting)
     tests_doc = {}
     for test in tests:
-        variants = variants_for(test)
+        variants = S3_ORDERS if test == "S3" else S4_TIMINGS
         vdoc = {}
         for variant in variants:
             tiers_doc = {}
             for tier in tiers_expected:
                 if (test, variant, tier) in raw:
                     tiers_doc[tier] = raw[(test, variant, tier)]
-            sh_cmp = (_shuffle_compare(tiers_doc)
-                      if test in ("S1", "S2") else None)
-            summary = _variant_summary(
-                tiers_doc, test, variant, ec, min_half, cost_rt,
-                tiers_expected,
-                beats_shuffle=(sh_cmp["beats_shuffle"] if sh_cmp else None))
-            if sh_cmp:
-                summary["shuffle"] = sh_cmp
-                summary["beats_shuffle"] = sh_cmp["beats_shuffle"]
-                fb = summary["fee_first_bar"]
-                summary["verdict"] = (
-                    "PASS" if (fb["fee_first_bar_pass"]
-                               and sh_cmp["beats_shuffle"]) else "FAIL")
+            summary = _variant_summary(tiers_doc, test, variant, ec, min_half,
+                                       cost_rt, tiers_expected)
             vdoc[variant] = {"tiers": tiers_doc, "summary": summary}
         comparison = {}
         if test == "S3":
@@ -1421,6 +1364,347 @@ def main():
             comparison = {
                 "ranking_by_primary_tier_mean_net_pct": ranked,
                 "best_primary_tier": ranked[0] if ranked else None,
+                "baseline": "stop_first",
+                "between_variant_differences_pct": {
+                    v: round(_pex(v) - base_exact, 6) for v in vdoc
+                },
+            }
+        else:
+            base = vdoc.get("push_fill_now", {}).get("tiers", {})
+            deltas = {}
+            for v in vdoc:
+                if v == "push_fill_now":
+                    continue
+                deltas[v] = {}
+                for tier, tr in vdoc[v]["tiers"].items():
+                    b = base.get(tier)
+                    if not b:
+                        continue
+                    deltas[v][tier] = {
+                        "mean_net_pct_delta": round(
+                            float(tr.get("mean_net_pct_exact",
+                                         tr["mean_net_pct"]))
+                            - float(b.get("mean_net_pct_exact",
+                                         b["mean_net_pct"])), 6),
+                        "trades_delta": tr["trades"] - b["trades"],
+                    }
+            comparison = {"baseline": "push_fill_now",
+                          "delta_vs_baseline": deltas}
+        tests_doc[test] = {
+            "question": S3_QUESTIONS[test],
+            "variants": vdoc,
+            "comparison": comparison,
+        }
+
+    cfg_after = _setting_sha(json.loads(
+        (ROOT / "racer_config.json").read_text(encoding="utf-8"))["active_setting"])
+    doc = {
+        "format": "scout_sequence_result_v1",
+        "created_at": _now(),
+        "job_id": spec.get("job_id"),
+        "shard": spec.get("shard"),
+        "label": spec.get("label") or "sequence_s3_s4_back",
+        "phase": "Phase 1 — Scout finds its own mind",
+        "tape": {
+            "file": tape_path.name,
+            "source": meta.get("source", "prints_back.db"),
+            "start": "2026-01-01",
+            "end": "2026-08-12",
+            "unseen_days": unseen_days,
+            "loaded_days": int(meta.get("days") or unseen_days),
+            "clipped_at_unseen_end": True,
+            "read_days_92_122": False,
+        },
+        "fixed_rule": {
+            "source": ("spec setting" if spec.get("setting")
+                       else "racer_config.json active_setting"),
+            "setting": setting,
+            "setting_sha256": _setting_sha(setting),
+            "active_setting_sha256": cfg_before,
+            "active_setting_changed": cfg_before != cfg_after,
+            "rule_71_locked": bool(lock.get("locked")),
+            "timing": "raw entry timing (no per-coin timing memory)",
+            "cost_rt": cost_rt,
+            "stress_rt": stress_rt,
+            "cost_path": "Kraken Funded (Scout) 0.08% round trip",
+            "charged": "once on exit",
+            "min_trades_per_half": min_half,
+        },
+        "fee_first_bar": {
+            "tiers_checked": tiers_expected,
+            "bar": ("halves mean net > 0 with >= 10 trades each and >= 3 of 4 "
+                    "quarters positive on tier 1k; all four tiers checked; "
+                    "tier 100k must trade and be positive; S8 shuffled control "
+                    "and live forward proof still required"),
+            "promotion_in_this_run": False,
+            "rule_71_stays_locked": True,
+        },
+        "tests": tests_doc,
+        "live_files_touched": [],
+        "date": str(spec.get("date") or "2026-12-18"),
+        "elapsed_s": round(time.time() - t0, 2),
+    }
+    result_path = args.result or spec.get("result") or (
+        "sweep_out/sequence_s3_s4_back_result.json")
+    out_path = Path(result_path)
+    if not out_path.is_absolute():
+        out_path = ROOT / out_path
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_path.with_suffix(out_path.suffix + ".tmp")
+    tmp.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(out_path)
+    print(f"wrote {out_path} elapsed={doc['elapsed_s']}s")
+    if args.report:
+        report_path = Path(args.report)
+        if not report_path.is_absolute():
+            report_path = ROOT / report_path
+        report_path.write_text(build_report(doc), encoding="utf-8")
+        print(f"wrote {report_path}")
+    return 0
+
+
+def build_report(doc):
+    lines = []
+    t = doc["tape"]
+    fr = doc["fixed_rule"]
+    tests_present = list(doc["tests"].keys())
+    lines.append(f"# Phase 1 sequence tests {', '.join(tests_present)} (back tape)\n")
+    if doc.get("short_slice_proof_only"):
+        lines.append("> SHORT SLICE PROOF ONLY — NOT A RESULT.\n")
+    lines.append(f"- Created: {doc['created_at']}")
+    lines.append(f"- Spec: `{doc.get('spec_file') or 'inline'}`")
+    lines.append(f"- Tape: `{t['file']}` strict unseen window "
+                 f"{t['start']}..{t['end']} ({t['unseen_days']} days). "
+                 "Exits are clipped at the unseen end; holdout front days "
+                 "92-122 are never read.")
+    lines.append(f"- Fixed rule: `racer_config.json` active_setting "
+                 f"(rule 71 locked={fr['rule_71_locked']}).")
+    lines.append(f"- Cost: flat {fr['cost_rt'] * 100:.2f}% round trip on the "
+                 f"Scout Funded path, charged once on exit "
+                 f"(stress {fr['stress_rt'] * 100:.2f}%).")
+    sh = doc.get("shuffle_check") or {}
+    lines.append(f"- Shuffle control: {sh.get('runs', 0)} runs; "
+                 "permute whole UTC day blocks inside tune half and test "
+                 "half, stitch at previous close, compare test-half mean "
+                 "net % to the shuffle max.")
+    lines.append("- Fee-first bar: halves > 0 with >= 10 trades each and >= 3 of "
+                 "4 quarters positive on tier 1k; all four tiers checked; tier "
+                 "100k must trade and be positive. No promotion.\n")
+    for test in tests_present:
+        td = doc["tests"][test]
+        lines.append(f"## {test} — {td['question']}\n")
+        lines.append("| Variant | Tier | Trades | Win % | Mean net % | Tune half % (n) | "
+                     "Test half % (n) | Q positive | Gate | Contest wins/paths | "
+                     "Contest worst $ | Shuffle max test % | Beats shuffle |")
+        lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        for variant, vd in td["variants"].items():
+            for tier, rd in vd["tiers"].items():
+                gd = rd["gate_detail"]
+                qpos = sum(1 for q in gd["quarter_means_pct"] if q > 0)
+                c = rd["contest"]
+                sv = rd.get("shuffle") or {}
+                lines.append(
+                    f"| {variant} | {tier} | {rd['trades']} | {rd['win_rate']} | "
+                    f"{rd['mean_net_pct']} | {gd['half1_mean_net_pct']} "
+                    f"({gd['half1_trades']}) | {gd['half2_mean_net_pct']} "
+                    f"({gd['half2_trades']}) | {qpos}/4 | {rd['gate_pass']} | "
+                    f"{c['wins']}/{c['paths']} | {c['worst_bal']} | "
+                    f"{sv.get('max_test_net_pct')} | {sv.get('beats_shuffle')} |")
+        lines.append("")
+        lines.append("| Variant | Fee-first bar | Failing cells | Stress mean % "
+                     "(1k) | Shuffle runs | Real test half % | Shuffle max % | "
+                     "Beats shuffle |")
+        lines.append("|---|---|---|---|---:|---|---|---|")
+        for variant, vd in td["variants"].items():
+            fb = vd["summary"]["fee_first_bar"]
+            p = "1k" if "1k" in vd["tiers"] else None
+            sm = vd["tiers"][p]["stress"]["mean_net_pct"] if p else None
+            sv = vd["summary"].get("shuffle") or {}
+            lines.append(
+                f"| {variant} | {fb['fee_first_bar_pass']} | "
+                f"{', '.join(fb['failing_cells']) or 'none'} | {sm} | "
+                f"{sv.get('runs')} | {sv.get('real_test_net_pct')} | "
+                f"{sv.get('max_test_net_pct')} | {sv.get('beats_shuffle')} |")
+        lines.append("")
+        if test == "S3":
+            lines.append("Honesty and ranking:")
+            for variant, vd in td["variants"].items():
+                s = vd["summary"]
+                h = s["honesty"]
+                extra = ""
+                if variant == "goal_first":
+                    extra = (f" stop+goal same-bar ties="
+                             f"{h.get('ties_stop_and_goal', 0)}.")
+                elif variant == "trail_first":
+                    if h.get("note"):
+                        extra = f" {h['note']}."
+                    else:
+                        extra = (f" stop+trail ties="
+                                 f"{h.get('ties_stop_and_trail', 0)}, "
+                                 f"goal+trail ties="
+                                 f"{h.get('ties_goal_and_trail', 0)}.")
+                elif variant == "time_first":
+                    extra = (f" ties at hold-end bar="
+                             f"{h.get('ties_at_hold_end_bar', 0)}"
+                             f" (stop={h.get('ties_stop_at_hold_end', 0)}, "
+                             f"goal={h.get('ties_goal_at_hold_end', 0)}).")
+                lines.append(
+                    f"- {variant}: honest_under_1m_bars="
+                    f"{h['honest_under_1m_bars']}; {h['tie_policy']}."
+                    + extra)
+            best = td["comparison"].get("best_primary_tier")
+            if best:
+                lines.append(
+                    f"- Best by tier-1k mean net: {best} "
+                    f"({td['variants'][best]['summary']['primary_mean_net_pct']}%).")
+            lines.append("")
+        elif test == "S4":
+            d = td["comparison"].get("delta_vs_baseline", {})
+            lines.append("Delta in mean net % vs current push fill (tier 1k):")
+            for variant, dv in d.items():
+                if "1k" in dv:
+                    lines.append(f"- {variant}: {dv['1k']['mean_net_pct_delta']} "
+                                 f"(trades delta {dv['1k']['trades_delta']}).")
+            lines.append("")
+        else:
+            for variant, vd in td["variants"].items():
+                s = vd["summary"]
+                sm = s.get("sequence_metrics") or {}
+                sv = s.get("shuffle") or {}
+                keep = {k: v for k, v in sm.items()
+                        if k not in ("sequence_test", "variant")}
+                lines.append(
+                    f"- {variant}: tune half {s.get('primary_tune_half_trades')} "
+                    f"trades {s.get('primary_tune_half_mean_net_pct')}%, "
+                    f"test half {s.get('primary_test_half_trades')} trades "
+                    f"{s.get('primary_test_half_mean_net_pct')}%, "
+                    f"beats shuffle={sv.get('beats_shuffle')}; "
+                    f"metrics={json.dumps(keep, sort_keys=True)}.")
+            best = td["comparison"].get("best")
+            if best:
+                lines.append(f"- Best by test-half mean net: {best}.")
+            if test == "S8":
+                lines.append("- Chosen sequence: " + json.dumps(
+                    td.get("s8_choice"), sort_keys=True) + ".")
+            lines.append("")
+    lines.append("## Limits\n")
+    lines.append("- This is simulation only. No live rule, book, bot, console or "
+                 "`active_setting` changes.")
+    lines.append("- Rule 71 stays locked. A sequence change is promoted only "
+                 "after S8 shuffled control and live forward proof.")
+    lines.append("- 1-minute OHLC bars cannot show the order inside a bar. "
+                 "stop_first is the conservative tie fill.")
+    if doc.get("short_slice_proof_only"):
+        lines.append("- This run is a SHORT SLICE PROOF ONLY. It is not a result.")
+    return "\n".join(lines) + "\n"
+
+
+def run_spec(spec_path, result_path=None, report_path=None, slice_days=None,
+             tiers=None, shuffles=None, workers=1, quiet=False):
+    t0 = time.time()
+    sp = Path(spec_path)
+    if not sp.is_absolute():
+        sp = ROOT / sp
+    spec = json.loads(sp.read_text(encoding="utf-8"))
+    if spec.get("format") != "scout_sequence_spec_v1":
+        raise SystemExit(f"unsupported spec format: {spec.get('format')}")
+    tests = list(spec.get("tests") or ["S3", "S4"])
+    for test in tests:
+        if test not in TESTS:
+            raise SystemExit(f"unknown test: {test}")
+    tiers_expected = list(tiers if tiers is not None
+                          else spec.get("tiers") or ALL_TIERS)
+    for tier in tiers_expected:
+        if tier not in rg.TIERS:
+            raise SystemExit(f"unknown tier: {tier}")
+    meta_path = ROOT / spec.get("tape_meta", "race_tape_back.json")
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    tape_path = ROOT / spec.get("tape", meta.get("file", "race_bars_back.npz"))
+    if not tape_path.exists():
+        raise SystemExit(f"back tape missing: {tape_path}")
+    unseen_days = int(spec.get("days") or meta.get("unseen_days") or 224)
+    short_slice = False
+    if slice_days is not None:
+        unseen_days = max(2, min(unseen_days, int(slice_days)))
+        short_slice = True
+    n_shuffles = int(shuffles if shuffles is not None
+                     else spec.get("shuffles", DEFAULT_SHUFFLES))
+    cost_rt = float(spec.get("cost_rt", FEE_FIRST_COST_RT))
+    stress_rt = float(spec.get("stress_rt", FEE_FIRST_STRESS_RT))
+    min_half = int(spec.get("min_trades_per_half", MIN_HALF_TRADES))
+    cfg = json.loads((ROOT / "racer_config.json").read_text(encoding="utf-8"))
+    setting = copy.deepcopy(spec.get("setting") or cfg["active_setting"])
+    cfg_before = _setting_sha(cfg["active_setting"])
+    lock = cfg.get("live_rule_lock") or {}
+    if setting.get("gate", "none") not in SUPPORTED_GATES:
+        raise SystemExit(f"gate not supported by this runner: {setting.get('gate')}")
+    if setting.get("risk_mode", "percent") not in ("dollar", "percent", "last_shot"):
+        raise SystemExit("risk_mode must use one fixed stop (dollar/percent/last_shot)")
+    s8_choice = _choose_s8_sequence() if "S8" in tests else None
+    primary_tier = tiers_expected[0] if tiers_expected else "1k"
+    tasks = []
+    for test in tests:
+        for variant in VARIANTS_BY_TEST[test]:
+            for tier in tiers_expected:
+                tasks.append((test, variant, tier))
+    raw = {}
+    workers = max(1, int(workers))
+    initargs = (str(tape_path), str(meta_path), setting, cost_rt, stress_rt,
+                unseen_days, min_half, n_shuffles, primary_tier, s8_choice)
+    if workers == 1:
+        _init_worker(*initargs)
+        for task in tasks:
+            test, variant, tier, rec = _tier_task(task)
+            raw[(test, variant, tier)] = rec
+            if not quiet:
+                print(f"{test} {variant} {tier} trades={rec['trades']} "
+                      f"mean={rec['mean_net_pct']}% gate={rec['gate_pass']}",
+                      flush=True)
+    else:
+        with ProcessPoolExecutor(max_workers=workers,
+                                 initializer=_init_worker,
+                                 initargs=initargs) as ex:
+            futs = {ex.submit(_tier_task, task): task for task in tasks}
+            for fut in as_completed(futs):
+                test, variant, tier, rec = fut.result()
+                raw[(test, variant, tier)] = rec
+                if not quiet:
+                    print(f"{test} {variant} {tier} trades={rec['trades']} "
+                          f"mean={rec['mean_net_pct']}% gate={rec['gate_pass']}",
+                          flush=True)
+    ec = rl._cfg_for_eval(setting)
+    tests_doc = {}
+    for test in tests:
+        variants_list = VARIANTS_BY_TEST[test]
+        vdoc = {}
+        for variant in variants_list:
+            tiers_doc = {}
+            for tier in tiers_expected:
+                if (test, variant, tier) in raw:
+                    tiers_doc[tier] = raw[(test, variant, tier)]
+            summary = _variant_summary(tiers_doc, test, variant, ec,
+                                       min_half, cost_rt, tiers_expected)
+            vdoc[variant] = {"tiers": tiers_doc, "summary": summary}
+        comparison = {}
+
+        def _test_metric(v):
+            s = vdoc[v]["summary"]
+            x = s.get("primary_test_half_mean_net_pct")
+            if x is None:
+                x = s.get("primary_mean_net_pct")
+            return x if x is not None else -1e9
+
+        ranked = sorted(vdoc, key=_test_metric, reverse=True)
+        if test == "S3":
+            def _pex(v):
+                s = vdoc[v]["summary"]
+                x = s.get("primary_mean_net_pct_exact")
+                return x if x is not None else -1e9
+            ranked3 = sorted(vdoc, key=_pex, reverse=True)
+            base_exact = _pex("stop_first") if "stop_first" in vdoc else 0.0
+            comparison = {
+                "ranking_by_primary_tier_mean_net_pct": ranked3,
+                "best_primary_tier": ranked3[0] if ranked3 else None,
                 "baseline": "stop_first",
                 "between_variant_differences_pct": {
                     v: round(_pex(v) - base_exact, 6) for v in vdoc
@@ -1447,143 +1731,20 @@ def main():
                     }
             comparison = {"baseline": "push_fill_now",
                           "delta_vs_baseline": deltas}
-        elif test == "S1":
-            a = vdoc.get("pick_before_gate", {}).get("tiers", {}).get("1k")
-            b = vdoc.get("gate_before_pick", {}).get("tiers", {}).get("1k")
-            if a and b:
-                wa = a.get("work") or {}
-                wb = b.get("work") or {}
-                same_trades = a["trades"] == b["trades"]
-                same_exact = (a.get("mean_net_pct_exact")
-                              == b.get("mean_net_pct_exact"))
-                saved = (int(wa.get("pick_stream_entries", 0))
-                         - int(wb.get("pick_stream_entries", 0)))
-                gate = wa.get("gate")
-                if same_trades and same_exact and saved == 0:
-                    answer = ("Same entries and same net. With fixed gate "
-                              f"'{gate}', gating before the pick rejects no "
-                              "entries and saves no pick work.")
-                elif same_trades and same_exact:
-                    answer = ("Same entries and same net. Gating before the "
-                              f"pick removes {saved} entries from the pick "
-                              "stream (less work).")
-                else:
-                    answer = ("Entries or net differ between gate-before-pick "
-                              "and pick-before-gate.")
-                comparison = {
-                    "same_primary_trades": same_trades,
-                    "same_primary_mean_net_pct": same_exact,
-                    "gate": gate,
-                    "work_saved_entries": saved,
-                    "answer": answer,
-                }
-        elif test == "S2":
-            a = vdoc.get("memory_after_pick", {}).get("tiers", {}).get("1k")
-            b = vdoc.get("memory_before_pick", {}).get("tiers", {}).get("1k")
-            if a and b:
-                diag = ((a.get("memory") or {}).get("raw_hour_veto") or {})
-                blocked = diag.get("blocked_hours_outcomes") or {}
-                allowed = diag.get("allowed_hours_outcomes") or {}
-                delta = round(float(b.get("mean_net_pct_exact", 0.0))
-                              - float(a.get("mean_net_pct_exact", 0.0)), 6)
-                parts = [f"memory before pick minus memory after pick = "
-                         f"{delta} percentage points at tier 1k."]
-                if blocked and allowed:
-                    parts.append(
-                        f"Raw entries blocked by coin memory hours: "
-                        f"{blocked['trades']} trades, win {blocked['win_rate']}%, "
-                        f"mean net {blocked['mean_net_pct']}% "
-                        f"({blocked['wins']} winners). Allowed: "
-                        f"{allowed['trades']} trades, mean net "
-                        f"{allowed['mean_net_pct']}%.")
-                    if (blocked.get("mean_net_pct", 0.0)
-                            < allowed.get("mean_net_pct", 0.0)
-                            and blocked.get("win_rate", 0.0)
-                            <= allowed.get("win_rate", 0.0)):
-                        parts.append("The block avoids more bad trades than it "
-                                     "cuts winners.")
-                    elif blocked.get("wins", 0) > 0:
-                        parts.append("The block cuts some winners too.")
-                comparison = {
-                    "memory_after_pick_primary_mean_net_pct":
-                        a.get("mean_net_pct_exact"),
-                    "memory_before_pick_primary_mean_net_pct":
-                        b.get("mean_net_pct_exact"),
-                    "delta_before_minus_after_pct": delta,
-                    "answer": " ".join(parts),
-                }
-        elif test == "S8":
-            real = vdoc.get("real", {})
-            sh_variants = [v for v in vdoc if v.startswith("shuffle_")]
-            per_tier = {}
-            for tier in tiers_expected:
-                r = raw.get((test, "real", tier))
-                shs = [raw.get((test, v, tier)) for v in sh_variants
-                       if (test, v, tier) in raw]
-                if not r or not shs:
-                    continue
-                real_ex = float(r.get("mean_net_pct_exact", r["mean_net_pct"]))
-                sh_exs = [float(s.get("mean_net_pct_exact", s["mean_net_pct"]))
-                          for s in shs]
-                sh_mean = round(sum(sh_exs) / len(sh_exs), 6)
-                per_tier[tier] = {
-                    "real_mean_net_pct_exact": real_ex,
-                    "real_trades": r["trades"],
-                    "shuffle_mean_net_pct_exact": sh_mean,
-                    "shuffle_min_exact": min(sh_exs),
-                    "shuffle_max_exact": max(sh_exs),
-                    "shuffle_means_exact": sh_exs,
-                    "delta_vs_shuffle_mean_pct": round(real_ex - sh_mean, 6),
-                    "beats_shuffle_mean": bool(real_ex > sh_mean),
-                    "beats_every_shuffle": bool(real_ex > max(sh_exs)),
-                }
-            primary_name = "1k" if "1k" in per_tier else None
-            primary = per_tier.get(primary_name, {}) if primary_name else {}
-            all_beat = bool(per_tier) and all(
-                v["beats_shuffle_mean"] and v["beats_every_shuffle"]
-                for v in per_tier.values())
-            primary_beat = bool(
-                primary
-                and primary.get("beats_shuffle_mean")
-                and primary.get("beats_every_shuffle"))
-            beats = bool(all_beat and primary_beat)
-            real_sum = real.get("summary", {})
-            fb = real_sum.get("fee_first_bar") or {}
-            if fb:
-                fb["beats_shuffled_control"] = bool(beats)
-                fb["still_required"] = (
-                    list(fb.get("failing_cells", []))
-                    + ([] if beats else ["S8 shuffled control"])
-                    + ["live forward proof"])
-            verdict = ("PASS" if (beats and fb.get("fee_first_bar_pass"))
-                       else "FAIL")
-            if real_sum:
-                real_sum["beats_shuffle"] = beats
-                real_sum["verdict"] = verdict
+        else:
             comparison = {
-                "choice": extra.get("s8_choice"),
-                "selection": s8_sel,
-                "shuffle_seeds": list(S8_SEEDS),
-                "shuffle_mode": S8_SHUFFLE_MODE,
-                "by_tier": per_tier,
-                "primary_tier": primary_name,
-                "real_primary_mean_net_pct_exact":
-                    primary.get("real_mean_net_pct_exact"),
-                "shuffle_primary_mean_net_pct_exact":
-                    primary.get("shuffle_mean_net_pct_exact"),
-                "beats_shuffle": beats,
-                "beats_shuffle_primary_1k": primary_beat,
-                "fee_first_bar_pass": bool(fb.get("fee_first_bar_pass")),
-                "verdict": verdict,
-                "promotable": False,
-                "still_required": fb.get("still_required"),
+                "ranking_by_test_half_mean_net_pct": ranked,
+                "best": ranked[0] if ranked else None,
             }
+            if test == "S8":
+                comparison["chosen_from"] = s8_choice
         tests_doc[test] = {
-            "question": TEST_QUESTIONS[test],
+            "question": S3_QUESTIONS[test],
             "variants": vdoc,
             "comparison": comparison,
         }
-
+        if test == "S8":
+            tests_doc[test]["s8_choice"] = s8_choice
     cfg_after = _setting_sha(json.loads(
         (ROOT / "racer_config.json").read_text(encoding="utf-8"))["active_setting"])
     doc = {
@@ -1591,7 +1752,9 @@ def main():
         "created_at": _now(),
         "job_id": spec.get("job_id"),
         "shard": spec.get("shard"),
-        "label": spec.get("label") or "sequence_back",
+        "label": spec.get("label") or "sequence_s3_s4_back",
+        "spec_file": sp.name,
+        "short_slice_proof_only": bool(short_slice),
         "phase": "Phase 1 — Scout finds its own mind",
         "tape": {
             "file": tape_path.name,
@@ -1611,45 +1774,96 @@ def main():
             "active_setting_sha256": cfg_before,
             "active_setting_changed": cfg_before != cfg_after,
             "rule_71_locked": bool(lock.get("locked")),
-            "timing": ("raw entry timing for S1/S3/S4; S2 uses the coin "
-                       "memory file racer_coin_timing.json as the test input"),
+            "timing": "raw entry timing (no per-coin timing memory)",
             "cost_rt": cost_rt,
             "stress_rt": stress_rt,
             "cost_path": "Kraken Funded (Scout) 0.08% round trip",
             "charged": "once on exit",
             "min_trades_per_half": min_half,
         },
+        "shuffle_check": {
+            "runs": n_shuffles,
+            "rule": ("permute whole UTC day blocks inside tune half and "
+                     "inside test half, stitch each day at previous close, "
+                     "compare real test-half mean net % to max shuffle "
+                     "test-half mean net %"),
+        },
         "fee_first_bar": {
             "tiers_checked": tiers_expected,
             "bar": ("halves mean net > 0 with >= 10 trades each and >= 3 of 4 "
                     "quarters positive on tier 1k; all four tiers checked; "
-                    "tier 100k must trade and be positive; shuffled control "
-                    "checked here; live forward proof still required"),
+                    "tier 100k must trade and be positive; S8 shuffled control "
+                    "and live forward proof still required"),
             "promotion_in_this_run": False,
             "rule_71_stays_locked": True,
         },
         "tests": tests_doc,
-        "s8_selection": s8_sel,
         "live_files_touched": [],
-        "date": str(spec.get("date") or "2026-12-21"),
+        "date": str(spec.get("date") or "2026-12-18"),
         "elapsed_s": round(time.time() - t0, 2),
     }
-    result_path = args.result or spec.get("result") or (
-        "sweep_out/sequence_s3_s4_back_result.json")
-    out_path = Path(result_path)
-    if not out_path.is_absolute():
-        out_path = ROOT / out_path
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = out_path.with_suffix(out_path.suffix + ".tmp")
-    tmp.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(out_path)
-    print(f"wrote {out_path} elapsed={doc['elapsed_s']}s")
-    if args.report:
-        report_path = Path(args.report)
-        if not report_path.is_absolute():
-            report_path = ROOT / report_path
-        report_path.write_text(build_report(doc), encoding="utf-8")
-        print(f"wrote {report_path}")
+    if result_path is not None:
+        out_path = Path(result_path)
+        if not out_path.is_absolute():
+            out_path = ROOT / out_path
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = out_path.with_suffix(out_path.suffix + ".tmp")
+        tmp.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+        tmp.replace(out_path)
+        if not quiet:
+            print(f"wrote {out_path} elapsed={doc['elapsed_s']}s")
+    if report_path is not None:
+        report_path_obj = Path(report_path)
+        if not report_path_obj.is_absolute():
+            report_path_obj = ROOT / report_path_obj
+        report_path_obj.write_text(build_report(doc), encoding="utf-8")
+        if not quiet:
+            print(f"wrote {report_path_obj}")
+    if not quiet:
+        for test in tests:
+            for variant, vd in tests_doc[test]["variants"].items():
+                s = vd["summary"]
+                sv = s.get("shuffle") or {}
+                print(
+                    f"SUMM {test} {variant} "
+                    f"tune_trades={s.get('primary_tune_half_trades')} "
+                    f"test_trades={s.get('primary_test_half_trades')} "
+                    f"tune_net={s.get('primary_tune_half_mean_net_pct')} "
+                    f"test_net={s.get('primary_test_half_mean_net_pct')} "
+                    f"beats_shuffle={sv.get('beats_shuffle')}",
+                    flush=True)
+    return doc
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--spec", default=None)
+    ap.add_argument("--result", default=None)
+    ap.add_argument("--report", default=None)
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--slice-days", type=int, default=None,
+                    help="short tape slice for a runner proof only")
+    ap.add_argument("--tiers", default=None,
+                    help="comma list of tiers, e.g. 1k")
+    ap.add_argument("--shuffles", type=int, default=None,
+                    help="number of shuffle control runs")
+    args = ap.parse_args()
+    spec = {}
+    spec_path = None
+    if args.spec:
+        spec_path = Path(args.spec)
+        if not spec_path.is_absolute():
+            spec_path = ROOT / spec_path
+        spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    tiers = ([x.strip() for x in args.tiers.split(",") if x.strip()]
+             if args.tiers else None)
+    result_path = args.result
+    if result_path is None and args.spec:
+        label = spec.get("label") or "sequence_s3_s4_back"
+        result_path = spec.get("result") or f"sweep_out/{label}_result.json"
+    run_spec(spec_path, result_path=result_path, report_path=args.report,
+             slice_days=args.slice_days, tiers=tiers, shuffles=args.shuffles,
+             workers=args.workers, quiet=False)
     return 0
 
 

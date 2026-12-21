@@ -1,6 +1,6 @@
 # Phase 1 sequence work queue — 6 open tests
 
-As of 2026-12-21T18:24:47+00:00. Paper only. No live change. sent:false, phone_push:false, paper_only:true.
+As of 2026-12-21T18:42:39+00:00. Paper only. No live change. sent:false, phone_push:false, paper_only:true.
 
 Rainforest coordinates and reviews. Rocky and Rambo own all six test builds and runs. Rainforest takes no new simulation share.
 
@@ -32,18 +32,20 @@ Everything a worker needs is on branch `sandbox-results` of `WhiteOxMedia/Kraken
    - **Rocky:** `python -X utf8 sequence_queue_2026_12_21.py --claim Rocky --where Rocky`
    - **Rambo:** `python -X utf8 sequence_queue_2026_12_21.py --claim Rambo --where Rambo`
 
-4. Run each claimed test. Write the result to `sweep_out/sequence_<TEST>_back_result.json` and the short report to `<TEST>_REPORT.md`:
+4. Run each claimed test. The runner support is already included. The command writes `sweep_out/sequence_<TEST>_back_result.json` and `<TEST>_REPORT.md`:
 
    ```
-   python -X utf8 race_sequence_tests.py --spec sweep_specs/sequence_<TEST>_back.json --result sweep_out/sequence_<TEST>_back_result.json --report <TEST>_REPORT.md --workers 4
+   python -X utf8 sequence_queue_2026_12_21.py --run <TEST>
    ```
 
-   Replace `<TEST>` with your test id (S1, S2, S8 for Rocky; S5, S6, S7 for Rambo). If the runner does not support that test id yet, add its runner support in `race_sequence_tests.py` first, then run the command.
+   Replace `<TEST>` with your test id (S1, S2, S8 for Rocky; S5, S6, S7 for Rambo). Do not edit the runner.
 
-5. Commit and push your claim, runner change, result, and report:
+5. Read `sweep_out/sequence_<TEST>_back_result.json` and `<TEST>_REPORT.md`. Check the fee-first bar, the tune half, the test half, and whether the variant beat its 20-run shuffle.
+
+6. Commit and push your claim, result, and report:
 
    ```
-   git add sequence_claims sweep_out sweep_specs race_sequence_tests.py *_REPORT.md
+   git add sequence_claims sweep_out *_REPORT.md
    git commit -m "Sequence <TEST>: claim, result, report"
    git push origin sandbox-results
    ```

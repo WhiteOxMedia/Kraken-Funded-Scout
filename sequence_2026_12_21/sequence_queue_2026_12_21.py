@@ -22,6 +22,8 @@ import argparse
 import json
 import os
 import socket
+import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -39,12 +41,7 @@ COMMANDS = {
     "Rambo": ("python -X utf8 sequence_queue_2026_12_21.py --claim Rambo "
               "--where Rambo"),
 }
-RUN_COMMAND = (
-    "python -X utf8 race_sequence_tests.py --spec "
-    "sweep_specs/sequence_<TEST>_back.json --result "
-    "sweep_out/sequence_<TEST>_back_result.json --report "
-    "<TEST>_REPORT.md --workers 4"
-)
+RUN_COMMAND = "python -X utf8 sequence_queue_2026_12_21.py --run <TEST>"
 TAPE_NAME = "race_bars_back.npz"
 TAPE_META = "race_tape_back.json"
 TAPE_WINDOW = ("2026-01-01..2026-08-12", 224)
@@ -278,8 +275,8 @@ def write_queue() -> dict:
         f"   - **Rocky:** `{COMMANDS['Rocky']}`",
         f"   - **Rambo:** `{COMMANDS['Rambo']}`",
         "",
-        "4. Run each claimed test. Write the result to "
-        "`sweep_out/sequence_<TEST>_back_result.json` and the short report to "
+        "4. Run each claimed test. The runner support is already included. "
+        "The command writes `sweep_out/sequence_<TEST>_back_result.json` and "
         "`<TEST>_REPORT.md`:",
         "",
         "   ```",
@@ -287,15 +284,16 @@ def write_queue() -> dict:
         "   ```",
         "",
         "   Replace `<TEST>` with your test id (S1, S2, S8 for Rocky; S5, S6, "
-        "S7 for Rambo). If the runner does not support that test id yet, add "
-        "its runner support in `race_sequence_tests.py` first, then run the "
-        "command.",
+        "S7 for Rambo). Do not edit the runner.",
         "",
-        "5. Commit and push your claim, runner change, result, and report:",
+        "5. Read `sweep_out/sequence_<TEST>_back_result.json` and "
+        "`<TEST>_REPORT.md`. Check the fee-first bar, the tune half, the test "
+        "half, and whether the variant beat its 20-run shuffle.",
+        "",
+        "6. Commit and push your claim, result, and report:",
         "",
         "   ```",
-        "   git add sequence_claims sweep_out sweep_specs race_sequence_tests.py "
-        "*_REPORT.md",
+        "   git add sequence_claims sweep_out *_REPORT.md",
         '   git commit -m "Sequence <TEST>: claim, result, report"',
         f"   git push origin {REPO_BRANCH}",
         "   ```",
@@ -386,17 +384,44 @@ def write_queue() -> dict:
     return doc
 
 
+def run_test(test: str, workers: int = 8, slice_days: int | None = None) -> int:
+    """Run one sequence test with the bundled runner and write result/report."""
+    ids = [t["id"] for t in TESTS]
+    if test not in ids:
+        print(f"unknown test: {test}")
+        return 1
+    cmd = [
+        sys.executable, "-X", "utf8", str(HERE / "race_sequence_tests.py"),
+        "--spec", f"sweep_specs/sequence_{test}_back.json",
+        "--result", f"sweep_out/sequence_{test}_back_result.json",
+        "--report", f"{test}_REPORT.md",
+        "--workers", str(max(1, int(workers))),
+    ]
+    if slice_days is not None:
+        cmd += ["--slice-days", str(int(slice_days))]
+    print("run:", " ".join(cmd), flush=True)
+    return subprocess.run(cmd, cwd=str(HERE), check=False).returncode
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--claim", choices=("Rocky", "Rambo"), default=None)
     ap.add_argument("--where", default=None,
                     help="machine name recorded in the claim file "
                          "(default: host name)")
+    ap.add_argument("--run", choices=tuple(t["id"] for t in TESTS),
+                    default=None,
+                    help="run one test and write its result and report")
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--slice-days", type=int, default=None,
+                    help="short tape slice proof only; not a result")
     args = ap.parse_args()
     if args.claim:
         rc = claim_worker(args.claim, args.where)
         write_queue()
         return rc
+    if args.run:
+        return run_test(args.run, args.workers, args.slice_days)
     doc = write_queue()
     print(f"wrote sequence queue {len(doc['entries'])} tests -> "
           f"{OUT_JSON.name}, {OUT_MD.name} in {HERE}")

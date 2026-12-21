@@ -194,5 +194,24 @@ check("6.5 a cost below the Funded 0.08% round trip fails the cost law",
       a5["fee_first_bar_pass"] is False
       and any(c.startswith("cost_law") for c in a5["failing_cells"]), a5)
 
+# S1, S2, S5, S6, S7, S8 specs: each spec loads and runs on a short slice.
+for _test in ("S1", "S2", "S5", "S6", "S7", "S8"):
+    _spec = ROOT / "sweep_specs" / f"sequence_{_test}_back.json"
+    _ok = False
+    _detail = ""
+    try:
+        _doc = sqr.run_spec(_spec, slice_days=2, tiers=["1k"], shuffles=1,
+                            workers=1, quiet=True)
+        _ok = bool(_doc.get("short_slice_proof_only")
+                   and _test in _doc.get("tests", {})
+                   and _doc["tests"][_test].get("variants")
+                   and all("1k" in vd.get("tiers", {})
+                           for vd in _doc["tests"][_test]["variants"].values()))
+        if not _ok:
+            _detail = f"bad result for {_test}"
+    except Exception as _exc:
+        _detail = f"{type(_exc).__name__}: {_exc}"
+    check(f"7.{_test} spec loads and runs on short slice", _ok, _detail)
+
 print(f"\nRESULT: {passed} passed, {failed} failed")
 sys.exit(0 if failed == 0 else 1)
