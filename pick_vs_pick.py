@@ -138,6 +138,13 @@ def _public_record(rec: dict) -> dict:
 
 def _pair_context(state: dict, side: str):
     for rec in state.get("records") or []:
+        # Ignore records whose entry predates the pick (old catch-up bug).
+        try:
+            if (rec.get("entry_ts") is not None and rec.get("pick_ts") is not None
+                    and int(rec.get("entry_ts")) < int(rec.get("pick_ts"))):
+                continue
+        except (TypeError, ValueError):
+            pass
         if (rec.get("side") != side and rec.get("pair_id") is None
                 and rec.get("status") != "expired"):
             return rec

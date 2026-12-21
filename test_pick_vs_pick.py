@@ -124,5 +124,18 @@ check("current bar triggers the fresh pick at its own bar time",
       and c2.get("entry_ts") == 1020,
       (c2.get("status"), c2.get("entry"), c2.get("entry_ts")))
 
+# An old bad record with entry before pick must not pair with a new pick.
+state3 = pvp.load_state(TP / "state3.json")
+bad = pvp.arm_pick(state3, "champion", pair="POL/USD", confidence=60.0,
+                   pick_ts=2000, trigger_px=1.0, expires_ts=5600,
+                   source="MOMENTUM", now=2000)
+bad.update({"status": "closed", "entry_ts": 1000, "entry": 1.0})
+r3 = pvp.arm_racer(state3, "SOLUSD", signal_ts=3000, signal_px=99.0,
+                   trigger_px=100.0, strength=0.03, expires_ts=6600,
+                   now=3000, source="racer_thrust")
+check("old invalid closed record does not pair with a new pick",
+      r3.get("pair_id") is None and bad.get("pair_id") is None,
+      (r3.get("pair_id"), bad.get("pair_id")))
+
 print(f"\nRESULT: {PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)
