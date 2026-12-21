@@ -12,6 +12,7 @@ Dials:
   burial_alpha_wired   Burial hindsight -> causal alpha multiplier
   stalled_exit_wired   Stayed-too-long -> racer stall exit tighten
   tide_state_wired     Tide history -> racer entry bar and size
+  capture_ratio_wired  Learning plate median payer capture -> alpha fill scaling
 """
 from __future__ import annotations
 
@@ -27,6 +28,7 @@ DIALS = (
     "burial_alpha_wired",
     "stalled_exit_wired",
     "tide_state_wired",
+    "capture_ratio_wired",
 )
 
 
@@ -56,5 +58,5 @@ def dial_on(name: str) -> bool:
 
 
 def dial_states() -> dict:
-    """Current state of all five dials (for the console and reports)."""
+    """Current state of every dial (for the console and reports)."""
     return {name: dial_on(name) for name in DIALS}

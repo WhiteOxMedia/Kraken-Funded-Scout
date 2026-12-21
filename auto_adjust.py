@@ -134,6 +134,9 @@ def compute_delta(B: int, P: int, alpha: float | None = None,
             from overwatch_gate_learning import burial_alpha_multiplier as _bam
             _mult = max(0.85, min(1.15, float(_bam() or 1.0)))
             _a = _a * _mult
+        if _pw.dial_on("capture_ratio_wired"):
+            from overwatch_gate_learning import live_capture_ratio as _lcr
+            _a = scale_alpha_for_fills(_a, max(0.10, min(1.0, float(_lcr() or 1.0))))
     except Exception:
         pass
     _dm = DELTA_MAX if delta_max is None else float(delta_max)

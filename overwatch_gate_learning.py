@@ -73,6 +73,15 @@ R_BAR = 0.25               # the machine's r = 0.25 tighten bar
 ALPHA_MIN, ALPHA_MAX = 0.85, 1.15
 ALPHA_MIN_SAMPLE = 30
 
+# ── causal tuning inputs for the Overwatch auto-tune (2026-12-21) ────────
+# Same closed-window rules as the weekly loop.  These values feed entry and
+# size tuning in overwatch_optimizer only when the existing gate_quality_wired
+# / payer_ratio_wired dials are ON.
+TUNE_MIN_WINDOWS = MIN_WINDOWS
+TUNE_MIN_BURIALS = MIN_BURIALS
+TUNE_SIZE_FLOOR = 0.8
+_TUNE_CACHE = {"key": None, "doc": None}
+
 # ── the tape-pricing model (read-only OHLCV; representative $1,000) ─────
 STAKE_USD = 1000.0
 GOAL_PCT = 1.5
@@ -484,6 +493,81 @@ def choose_proposal(stats, min_windows=MIN_WINDOWS,
             })
             return out
     return None
+
+
+def causal_tuning_inputs(now=None, events=None, telemetry_path=None):
+    """Causal gate-quality and window payer-ratio values for the auto-tune.
+
+    Uses only closed 7-hour windows, read-only.  Gate quality is the pooled
+    would-be-payer share of refusals over the trailing week; it is poor when
+    that share is at least GAP_MIN above the R_BAR (0.25) bar.  The window
+    payer ratio is the causal EWMA over the last 6 complete windows (need 5+)
+    and is low when its Wilson upper bound is below R_BAR.  Fail-open: a
+    missing or small sample is reported as unavailable and changes nothing.
+    """
+    now = _now_aware(now)
+    key = None
+    if events is None:
+        path = Path(telemetry_path or TELEMETRY_PATH)
+        try:
+            mtime = path.stat().st_mtime
+        except OSError:
+            mtime = None
+        key = (str(path), mtime, int(now.timestamp() // 30))
+        with _LOCK:
+            if (_TUNE_CACHE.get("key") == key
+                    and _TUNE_CACHE.get("doc") is not None):
+                return dict(_TUNE_CACHE["doc"])
+        events = _read_jsonl(path)
+    stats = compute_weekly_stats(events, now=now)
+    n_windows = int(stats.get("windows") or 0)
+    burials = int(stats.get("burials") or 0)
+    payers = int(stats.get("payers") or 0)
+    share = _fv(stats.get("base_share"))
+    gq_ok = (n_windows >= TUNE_MIN_WINDOWS and burials >= TUNE_MIN_BURIALS
+             and share is not None)
+    gate_quality = {
+        "available": bool(gq_ok),
+        "share": round(share, 6) if share is not None else None,
+        "bar": R_BAR,
+        "windows": n_windows,
+        "burials": burials,
+        "payers": payers,
+        "poor": bool(gq_ok and (share - R_BAR) >= GAP_MIN),
+        "reason": ("" if gq_ok else
+                   f"need {TUNE_MIN_WINDOWS} closed windows / "
+                   f"{TUNE_MIN_BURIALS} burials"),
+    }
+    ew_windows = int(stats.get("ewma_windows") or 0)
+    ewma_r = _fv(stats.get("ewma_r"))
+    ewma_upper = _fv(stats.get("ewma_upper"))
+    low = bool(ew_windows >= EWMA_MIN_WINDOWS and ewma_upper is not None
+               and ewma_upper < R_BAR)
+    size_mult = 1.0
+    if low:
+        size_mult = max(TUNE_SIZE_FLOOR,
+                        min(1.0, 1.0 - (R_BAR - float(ewma_upper))))
+    payer_ratio = {
+        "available": bool(ew_windows >= EWMA_MIN_WINDOWS
+                          and ewma_upper is not None),
+        "ewma_windows": ew_windows,
+        "ewma_r": round(ewma_r, 6) if ewma_r is not None else None,
+        "ewma_upper": round(ewma_upper, 6) if ewma_upper is not None else None,
+        "bar": R_BAR,
+        "low_persist": low,
+        "size_multiplier": round(size_mult, 4),
+    }
+    doc = {
+        "causal": True,
+        "closed_window_h": HORIZON_H,
+        "as_of": now.isoformat(),
+        "gate_quality": gate_quality,
+        "payer_ratio": payer_ratio,
+    }
+    if key is not None:
+        with _LOCK:
+            _TUNE_CACHE.update({"key": key, "doc": doc})
+    return doc
 
 
 # ── 3. the ledger tape and the both-halves test ─────────────────────────
@@ -1044,6 +1128,86 @@ def burial_alpha_multiplier(now=None, ledger_paths=None, ohlcv_path=None):
         doc = causal_burial_alpha(ledger_paths=ledger_paths,
                                   ohlcv_path=ohlcv_path, now=now)
         return float(doc.get("multiplier") or 1.0)
+    except Exception:
+        return 1.0
+
+
+def causal_capture_ratio(now=None, ledger_paths=None, ohlcv_path=None,
+                         min_payers=30):
+    """Median payer capture from CLOSED refusal windows (Learning plate).
+
+    Mirrors the console fill model: half spread each side, round-trip fee,
+    capture = max(fill, 0) / peak for payers whose 7h peak run >= 1.5%.
+    Only refusals whose 7-hour window has closed are used.  When fewer
+    than `min_payers` payer windows exist, returns unavailable -> 1.0.
+    """
+    now = _now_aware(now)
+    rows = _all_ledger_rows(ledger_paths or LEDGER_PATHS)
+    ohlcv = _load_ohlcv(ohlcv_path or OHLCV_PATH)
+    first = {}
+    for row in rows:
+        key = (str(row.get("pair")),
+               str(row.get("rot") or row["_ts"].strftime("%Y-%m-%d-%H-%M")))
+        if key not in first:
+            first[key] = row
+    caps = []
+    for row in first.values():
+        ts = row["_ts"]
+        if ts.timestamp() + HORIZON_H * 3600.0 > now.timestamp():
+            continue
+        pair = str(row.get("pair"))
+        arr = ohlcv.get(pair) or ohlcv.get(pair.replace("/", ""))
+        if not arr:
+            continue
+        ts_list, highs, _lows, closes = arr
+        ts_ms = int(ts.timestamp() * 1000)
+        end_ms = ts_ms + HORIZON_H * 3_600_000
+        i = bisect_left(ts_list, ts_ms)
+        if i <= 0:
+            continue
+        pre = closes[i - 1]
+        if not pre or pre <= 0:
+            continue
+        hi = None
+        j = i
+        while j < len(ts_list) and ts_list[j] <= end_ms:
+            h = highs[j]
+            if hi is None or h > hi:
+                hi = h
+            j += 1
+        if hi is None:
+            continue
+        peak = (hi / pre - 1.0) * 100.0
+        if peak < 1.5:
+            continue
+        fill_entry = pre * (1.0 + 0.001 * 0.5)
+        fill_exit = hi * (1.0 - 0.001 * 0.5)
+        fill = (fill_exit / fill_entry - 1.0) * 100.0 - 0.26
+        caps.append(max(fill, 0.0) / peak)
+    n = len(caps)
+    if n < int(min_payers):
+        return {"available": False, "capture_ratio": 1.0,
+                "n_payers": n, "min_payers": int(min_payers),
+                "causal": True, "closed_window_h": HORIZON_H,
+                "as_of": now.isoformat()}
+    caps.sort()
+    med = caps[(n - 1) // 2]      # lower-middle, conservative
+    return {"available": True, "capture_ratio": round(med, 4),
+            "n_payers": n, "min_payers": int(min_payers),
+            "causal": True, "closed_window_h": HORIZON_H,
+            "as_of": now.isoformat()}
+
+
+def live_capture_ratio(now=None, ledger_paths=None, ohlcv_path=None):
+    """Live capture ratio: 1.0 unless capture_ratio_wired is ON."""
+    if not _dial_on("capture_ratio_wired"):
+        return 1.0
+    try:
+        doc = causal_capture_ratio(ledger_paths=ledger_paths,
+                                   ohlcv_path=ohlcv_path, now=now)
+        if not doc.get("available"):
+            return 1.0
+        return max(0.10, min(1.0, float(doc.get("capture_ratio") or 1.0)))
     except Exception:
         return 1.0
 

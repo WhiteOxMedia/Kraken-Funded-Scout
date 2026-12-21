@@ -42,6 +42,12 @@ GOAL_MAX_PCT = 0.50
 SIZE_STEP = 0.10
 SIZE_MIN = 0.50
 SIZE_MAX = 1.50
+# CAUSAL PLATE TUNING (2026-12-21): gate quality and window payer ratio feed
+# the entry gate and size only when their existing dials are ON.  Small
+# steps, never raise size above the base, rollback by setting the dial to 0.
+GATE_QUALITY_CONF_STEP = 0.5
+GATE_QUALITY_SIZE_MULT = 0.9
+PAYER_RATIO_CONF_STEP = 0.5
 RESULT_MIN_CLOSES = 3        # closes after a change before it is graded
 ADJUSTMENTS_KEPT = 500       # the state keeps its whole recent history
 STATE_FILE = Path(__file__).with_name("overwatch_state.json")
@@ -912,13 +918,91 @@ def refresh(*, state=None, rows=None, now=None, persist=True,
     return snap
 
 
+def _tune_dials():
+    """Read the two existing plate dials live; default both OFF."""
+    try:
+        import plate_wiring as pw
+        return {"gate_quality_wired": bool(pw.dial_on("gate_quality_wired")),
+                "payer_ratio_wired": bool(pw.dial_on("payer_ratio_wired"))}
+    except Exception:
+        return {"gate_quality_wired": False, "payer_ratio_wired": False}
+
+
+def _live_tuning_inputs():
+    """Causal gate-quality and payer-ratio values (closed windows only)."""
+    try:
+        import overwatch_gate_learning as gl
+        return gl.causal_tuning_inputs()
+    except Exception:
+        return None
+
+
+def apply_gate_learning_tune(conf, size, inputs=None, dials=None):
+    """Pure: apply the two causal plate signals to entry and size.
+
+    OFF dials leave conf and size unchanged.  gate_quality_wired: poor gate
+    quality (refused would-be-payer share at least 5 pp above the 0.25 bar)
+    loosens the entry gate by 0.5 pt and trims size by 0.9x.  payer_ratio_wired:
+    a low causal payer EWMA (upper bound below 0.25) tightens the entry gate
+    by 0.5 pt and multiplies size by 0.8..1.0.  Size is never raised here.
+    """
+    conf = _clamp(conf, CONFIDENCE_MIN, CONFIDENCE_MAX)
+    size = _clamp(size, SIZE_MIN, SIZE_MAX)
+    dials = dials or {}
+    inputs = inputs or {}
+    notes = []
+    gq = inputs.get("gate_quality") or {}
+    if (dials.get("gate_quality_wired") and gq.get("available")
+            and gq.get("poor")):
+        conf = _clamp(conf - GATE_QUALITY_CONF_STEP,
+                      CONFIDENCE_MIN, CONFIDENCE_MAX)
+        size = _clamp(size * GATE_QUALITY_SIZE_MULT, SIZE_MIN, SIZE_MAX)
+        notes.append(
+            f"gate quality poor (share {gq.get('share')} above bar "
+            f"{gq.get('bar')}): entry {-GATE_QUALITY_CONF_STEP:+.1f} pt, "
+            f"size x{GATE_QUALITY_SIZE_MULT:.2f}")
+    pr = inputs.get("payer_ratio") or {}
+    if dials.get("payer_ratio_wired") and pr.get("low_persist"):
+        mult = max(0.8, min(1.0, float(pr.get("size_multiplier") or 1.0)))
+        conf = _clamp(conf + PAYER_RATIO_CONF_STEP,
+                      CONFIDENCE_MIN, CONFIDENCE_MAX)
+        size = _clamp(size * mult, SIZE_MIN, SIZE_MAX)
+        notes.append(
+            f"window payer ratio low (EWMA upper {pr.get('ewma_upper')} "
+            f"below bar {pr.get('bar')}): entry +{PAYER_RATIO_CONF_STEP:.1f} "
+            f"pt, size x{mult:.2f}")
+    return {"confidence_bias_points": round(conf, 3),
+            "size_mult": round(size, 4), "notes": notes}
+
+
+def effective_gate_learning_tune(base_conf, base_size, inputs=None,
+                                 dials=None):
+    """Live wrapper: read dials and causal inputs only when a dial is ON."""
+    if dials is None:
+        dials = _tune_dials()
+    if not any(bool(v) for v in dials.values()):
+        return {"confidence_bias_points": round(_clamp(
+                    base_conf, CONFIDENCE_MIN, CONFIDENCE_MAX), 3),
+                "size_mult": round(_clamp(base_size, SIZE_MIN, SIZE_MAX), 4),
+                "notes": []}
+    if inputs is None:
+        inputs = _live_tuning_inputs()
+    return apply_gate_learning_tune(base_conf, base_size, inputs, dials)
+
+
 def confidence_bias_points() -> float:
     """Entry-confidence gate offset in points (negative = more permissive)."""
     try:
-        return _clamp(_load_prior().get("confidence_bias_points") or 0.0,
+        base = _clamp(_load_prior().get("confidence_bias_points") or 0.0,
                       CONFIDENCE_MIN, CONFIDENCE_MAX)
     except (TypeError, ValueError):
-        return 0.0
+        base = 0.0
+    try:
+        return _clamp(effective_gate_learning_tune(
+            base, 1.0)["confidence_bias_points"],
+            CONFIDENCE_MIN, CONFIDENCE_MAX)
+    except Exception:
+        return base
 
 
 def goal_bias_pct() -> float:
@@ -933,9 +1017,15 @@ def goal_bias_pct() -> float:
 def size_multiplier() -> float:
     """How much of the normal ticket the optimizer wants (0.5x .. 1.5x)."""
     try:
-        return _clamp(_load_prior().get("size_mult") or 1.0, SIZE_MIN, SIZE_MAX)
+        base = _clamp(_load_prior().get("size_mult") or 1.0,
+                      SIZE_MIN, SIZE_MAX)
     except (TypeError, ValueError):
-        return 1.0
+        base = 1.0
+    try:
+        return _clamp(effective_gate_learning_tune(0.0, base)["size_mult"],
+                      SIZE_MIN, SIZE_MAX)
+    except Exception:
+        return base
 
 
 # =====================================================================

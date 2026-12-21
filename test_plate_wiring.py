@@ -56,10 +56,13 @@ import plate_wiring as pw
 import racer_live as rl
 
 # ── 1. dials default OFF, env override, dial file, rollback ─────────────
+# Point every dial at a missing temp file so the test is independent of
+# live dial files that are switched ON in the repo.
 for _name in pw.DIALS:
     os.environ.pop(_name.upper(), None)
-check("all five dials exist and default OFF",
-      len(pw.DIALS) == 5 and all(pw.dial_on(n) is False for n in pw.DIALS),
+    os.environ[_name.upper() + "_DIAL_FILE"] = str(TD / ("missing_" + _name + ".json"))
+check("all six dials exist and default OFF when no file/env is set",
+      len(pw.DIALS) == 6 and all(pw.dial_on(n) is False for n in pw.DIALS),
       pw.dial_states())
 os.environ["STALLED_EXIT_WIRED"] = "1"
 check("env override turns a dial ON only on exactly '1'",

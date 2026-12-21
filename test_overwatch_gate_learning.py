@@ -299,7 +299,7 @@ with tempfile.TemporaryDirectory() as td:
     climb_p = td / "climb_rules.json"
     climb_p.write_text("{}", encoding="utf-8")
     for _k in ("GATE_QUALITY_WIRED", "PAYER_RATIO_WIRED"):
-        os.environ.pop(_k, None)
+        os.environ[_k] = "0"   # live dial files are ON now; force OFF for this test
     out = gl.run_weekly(
         now=NOW, force=True, telemetry_path=tel, state_path=state_p,
         decisions_path=dec_p, rules_path=rules_p, climb_rules_path=climb_p,
@@ -461,6 +461,8 @@ with tempfile.TemporaryDirectory() as td:
               min_sample=100)["multiplier"])
 
     import auto_adjust as aa
+    os.environ["CAPTURE_RATIO_WIRED"] = "0"   # isolate: live capture dial is ON
+    os.environ["BURIAL_ALPHA_WIRED"] = "0"
     base_delta, _ = aa.compute_delta(20, 8)
     os.environ["BURIAL_ALPHA_WIRED"] = "1"
     _saved = gl.burial_alpha_multiplier
@@ -469,8 +471,10 @@ with tempfile.TemporaryDirectory() as td:
         dial_delta, _ = aa.compute_delta(20, 8)
     finally:
         gl.burial_alpha_multiplier = _saved
-        os.environ.pop("BURIAL_ALPHA_WIRED", None)
+        os.environ["BURIAL_ALPHA_WIRED"] = "0"
     off_delta, _ = aa.compute_delta(20, 8)
+    os.environ.pop("CAPTURE_RATIO_WIRED", None)
+    os.environ.pop("BURIAL_ALPHA_WIRED", None)
     check("burial_alpha_wired feeds the multiplier into compute_delta; OFF restores exact old alpha",
           abs(dial_delta - base_delta * 0.85) < 1e-9
           and abs(off_delta - base_delta) < 1e-12,

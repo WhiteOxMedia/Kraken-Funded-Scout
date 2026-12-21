@@ -6217,17 +6217,70 @@ _TRADE_OPEN: dict = {}
 _TRADE_OPEN_LOADED = {"done": False}
 
 
+def _trade_open_merge(disk: dict, local: dict) -> dict:
+    """Merge two trade-id maps: newest timestamp wins per pair; on a tie
+    keep the flags/entry price already known instead of un-pushing a trade."""
+    merged = {}
+    for src in (disk, local):
+        for k, v in (src or {}).items():
+            if not isinstance(v, dict):
+                continue
+            cur = merged.get(k)
+            if cur is None:
+                merged[k] = dict(v)
+                continue
+            try:
+                v_ts = float(v.get("ts") or 0)
+            except (TypeError, ValueError):
+                v_ts = 0.0
+            try:
+                c_ts = float(cur.get("ts") or 0)
+            except (TypeError, ValueError):
+                c_ts = 0.0
+            if v_ts > c_ts:
+                merged[k] = dict(v)
+                continue
+            if v_ts < c_ts:
+                continue
+            # Same trade at the same timestamp: a stale copy must
+            # never un-push a pushed trade, drop a dropped buy, or
+            # erase a known entry price.
+            rec = dict(cur)
+            if v.get("pushed"):
+                rec["pushed"] = True
+                if v.get("pushed_at"):
+                    rec["pushed_at"] = v["pushed_at"]
+            if v.get("entry") and not cur.get("entry"):
+                rec["entry"] = v["entry"]
+            if v.get("buy_dropped") and not cur.get("buy_dropped"):
+                rec["buy_dropped"] = v["buy_dropped"]
+            if v.get("racer"):
+                rec["racer"] = True
+            merged[k] = rec
+    return merged
+
+
 def _trade_open_load() -> None:
-    if _TRADE_OPEN_LOADED["done"]:
-        return
+    """Refresh the shared trade-id map from disk (not just once per process).
+
+    racer_live and background_scanner are separate processes. racer_live
+    registers today's trade id through racer_trade_open(), but the scanner
+    kept its first loaded copy for the whole process. On Dec 20 the scanner
+    exit watch read yesterday's closed ZEC id (BUY:ZEC-1797701244) for the
+    new racer ZEC trade (BUY:ZEC-1797774780) and pushed the 07:01 exit under
+    the old id. Refresh and merge the disk copy on every read.
+    """
     _TRADE_OPEN_LOADED["done"] = True
     try:
         with open(TRADE_OPEN_FILE, "r", encoding="utf-8") as fh:
             doc = json.load(fh)
-        if isinstance(doc, dict):
-            _TRADE_OPEN.update(doc)
     except Exception:
-        pass
+        return
+    if not isinstance(doc, dict):
+        return
+    merged = _trade_open_merge(doc, _TRADE_OPEN)
+    _TRADE_OPEN.clear()
+    _TRADE_OPEN.update(merged)
 
 
 def _trade_open_save() -> None:
@@ -6239,37 +6292,7 @@ def _trade_open_save() -> None:
                 disk = disk if isinstance(disk, dict) else {}
             except Exception:
                 disk = {}
-            merged = {}
-            for src in (disk, _TRADE_OPEN):
-                for k, v in src.items():
-                    if not isinstance(v, dict):
-                        continue
-                    cur = merged.get(k)
-                    if cur is None:
-                        merged[k] = dict(v)
-                        continue
-                    v_ts = float(v.get("ts") or 0)
-                    c_ts = float(cur.get("ts") or 0)
-                    if v_ts > c_ts:
-                        merged[k] = dict(v)
-                        continue
-                    if v_ts < c_ts:
-                        continue
-                    # Same trade at the same timestamp: a stale copy must
-                    # never un-push a pushed trade, drop a dropped buy, or
-                    # erase a known entry price.
-                    rec = dict(cur)
-                    if v.get("pushed"):
-                        rec["pushed"] = True
-                        if v.get("pushed_at"):
-                            rec["pushed_at"] = v["pushed_at"]
-                    if v.get("entry") and not cur.get("entry"):
-                        rec["entry"] = v["entry"]
-                    if v.get("buy_dropped") and not cur.get("buy_dropped"):
-                        rec["buy_dropped"] = v["buy_dropped"]
-                    if v.get("racer"):
-                        rec["racer"] = True
-                    merged[k] = rec
+            merged = _trade_open_merge(disk, _TRADE_OPEN)
             cut = time.time() - 48 * 3600
             keep = {k: v for k, v in merged.items()
                     if float((v or {}).get("ts") or 0) >= cut}
@@ -10297,6 +10320,13 @@ def main():
                     else "a broken-trend fire lands at MINIMUM SIZE (Oct 9 rule)")
     except Exception as _kb_exc:
         logger.warning("  ENTRY GATE: KNIFE_BLOCK unreadable (%s) — fail-closed, armed", _kb_exc)
+    try:
+        import plate_wiring as _pw_boot
+        _boot_dials = _pw_boot.dial_states()
+        logger.info("  PLATE DIALS: %s", " ".join(
+            f"{_k}={'ON' if _v else 'OFF'}" for _k, _v in _boot_dials.items()))
+    except Exception as _pw_exc:
+        logger.warning("  PLATE DIALS: unreadable (%s)", _pw_exc)
     # ── THE RISK ENVELOPE (Nov 6, the getout-cascade review): the boot
     #    line that names which funnel THIS process runs. The dial is
     #    invisible otherwise — a strict refusal and a dial-off skip look
