@@ -39,12 +39,14 @@ _base_ns = {"datetime": datetime, "timedelta": timedelta,
             "Path": Path, "MST": MST}
 
 
-def _build(ns_extra=None, log_text=None, log_name="scanner_console.log"):
+def _build(ns_extra=None, log_text=None, log_name="scanner_console.log",
+           at_root=False):
     td = tempfile.TemporaryDirectory()
     logdir = Path(td.name) / "logs"
     logdir.mkdir()
     if log_text is not None:
-        (logdir / log_name).write_text(log_text, encoding="utf-8")
+        target = (Path(td.name) if at_root else logdir) / log_name
+        target.write_text(log_text, encoding="utf-8")
     ns = dict(_base_ns)
     ns["__file__"] = str(Path(td.name) / "app.py")
     if ns_extra:
@@ -85,8 +87,8 @@ ns, td = _build(log_text=None)
 check("missing log file -> None", ns["_scanned_assets"]() is None)
 td.cleanup()
 
-ns, td = _build(log_text=FRESH, log_name="scanner.log")
-check("scanner.log fallback parses the live scan set",
+ns, td = _build(log_text=FRESH, log_name="scanner.log", at_root=True)
+check("root scanner.log fallback parses the live scan set",
       ns["_scanned_assets"]() == {"AAVE", "ALGO", "ZEC", "TRUMP"})
 td.cleanup()
 

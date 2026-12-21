@@ -447,7 +447,7 @@ def _scanned_assets() -> set | None:
         import re as _re
         log = Path(__file__).resolve().parent / "logs" / "scanner_console.log"
         if not log.exists():
-            log = Path(__file__).resolve().parent / "logs" / "scanner.log"
+            log = Path(__file__).resolve().parent / "scanner.log"
         with open(log, encoding="utf-8", errors="replace") as f:
             lines = f.readlines()
         _stamp_re = _re.compile(r"^(\d{1,2}):(\d{2}) (AM|PM) \[")
