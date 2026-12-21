@@ -20,6 +20,11 @@ Any file the running stack *writes while trading*:
   `volatility_universe.json`, `sure_thing_autoweights.json`, `coin_floors.json`,
   `tide_bar_*`, `tide_retune_state.json` (its `.json.lock` anchor too — only the kernel's byte-range on it is the lock), `discipline_state.json`,
   `scanner_state.json`, `scanner.lock`
+- **Auto-adjust audit trail:** `artifacts/auto_adjust/telemetry.jsonl`
+  (append-only; owned by the scanner. Git must never track it. Guarded by
+  `telemetry_guard.py`, which keeps an ignored backup under
+  `backups/live_telemetry_guard/` and restores the live file if git or a
+  test replaces or truncates it.)
 - **Voice & logs:** `voice_log.jsonl`, `speech_queue/`, `scanner.log`,
   `logs/`, every `*.log`
 - **Console state:** `console_state.json`, `console_prefs.json`,
@@ -114,6 +119,8 @@ stash guard, the commit gate, and the tripwires do not run):
 | `test_no_runtime_stash.py` | fails if hooks/scripts/aliases contain stash invocations; fails if `git stash list` is non-empty |
 | `test_hooks_ignore_runtime_state.py` | fails if any active hook references runtime paths; fails if the machine-local `.git/hooks/pre-commit` drifts from the tracked `hooks/pre-commit` (byte-census, CRLF-normalized — the fallback lives outside git, so the census is its only pin) |
 | `runtime_tripwire.py` | passive monitor: checksums runtime state, reports commits/stashes/scripts touching it |
+| `telemetry_guard.py` | ignored backup + restore guard for live auto-adjust telemetry; `telemetry_adjust.emit` refuses test-context writes to the live path; boot + reads self-heal from backup |
+| `test_live_telemetry_guard.py` | pins the telemetry path as ignored/untracked, verifies restore from backup, and verifies tests cannot write the live stream |
 | `safe_commit.py` | refuses to commit while the scanner is mid-write (live pid + watch rows) |
 
 ## If the stash list is ever non-empty again

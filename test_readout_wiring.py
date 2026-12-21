@@ -251,14 +251,18 @@ with tempfile.TemporaryDirectory() as td:
     check("bones extractor reads absolute balance-vs-ledger residual",
           bi["available"] and bi["residual_abs"] == 2.25, bi)
 
-# ── 6. UTC-vs-local week fix: one boundary, fires once, no skip ──────────
+# ── 6. local-week fix: trigger and gate learning share local ISO week ────
 MST = ZoneInfo("America/Denver")
 mismatch = datetime(2026, 12, 21, 0, 4, tzinfo=timezone.utc)  # Sun 17:04 MST
 local_week = f"{mismatch.astimezone(MST).isocalendar().year}-W{mismatch.astimezone(MST).isocalendar().week:02d}"
-utc_week = gl.week_key(mismatch)
-check("week fix: old local/UTC mismatch exists at 00:04 UTC Monday",
+utc_week = f"{mismatch.isocalendar().year}-W{mismatch.isocalendar().week:02d}"
+trigger_week = gl.week_key(mismatch)
+check("week fix: old UTC/local mismatch exists at 00:04 UTC Monday",
       utc_week == "2026-W52" and local_week == "2026-W51",
       (utc_week, local_week))
+check("week fix: trigger and gate learning both use the local ISO week",
+      trigger_week == local_week == gl._iso_week(mismatch),
+      (trigger_week, gl._iso_week(mismatch)))
 with tempfile.TemporaryDirectory() as td:
     td = Path(td)
     tel = td / "telemetry.jsonl"
@@ -274,18 +278,47 @@ with tempfile.TemporaryDirectory() as td:
                          state_path=state_p, decisions_path=dec_p,
                          rules_path=rules_p, climb_rules_path=climb_p)
     check("week fix: weekly learning fires at 00:04 UTC with no skip",
-          out1.get("skipped") is False and out1.get("last_run_week") == utc_week,
+          out1.get("skipped") is False and out1.get("last_run_week") == local_week,
           (out1.get("skipped"), out1.get("last_run_week")))
-    check("week fix: second call in the same UTC week skips once",
+    check("week fix: second call in the same local week skips once",
           out2.get("skipped") is True, out2.get("skipped"))
     next_week = mismatch + timedelta(days=7)
+    next_week_local = next_week.astimezone(MST)
+    next_key = f"{next_week_local.isocalendar().year}-W{next_week_local.isocalendar().week:02d}"
     out3 = gl.run_weekly(now=next_week, force=False, telemetry_path=tel,
                          state_path=state_p, decisions_path=dec_p,
                          rules_path=rules_p, climb_rules_path=climb_p)
-    check("week fix: next UTC week fires again with no skip",
+    check("week fix: next local week fires again with no skip",
           out3.get("skipped") is False
-          and out3.get("last_run_week") == "2026-W53",
-          (out3.get("skipped"), out3.get("last_run_week")))
+          and out3.get("last_run_week") == next_key,
+          (out3.get("skipped"), out3.get("last_run_week"), next_key))
+    # Restored telemetry: guard restores a truncated live copy, then the next
+    # weekly run reads it and produces non-empty windows (no skip).
+    import telemetry_guard as tg
+    live = td / "telemetry_live.jsonl"
+    backup = td / "telemetry_backup.jsonl"
+    ev = {"event": "auto_adjust", "timestamp": "2026-12-15T00:00:00+00:00",
+          "rotation_id": "2026-12-15-00-04", "B": 10, "P": 2,
+          "per_gate": [{"gate": "climb-floor", "B_g": 10, "P_g": 2}]}
+    backup.write_text(json.dumps(ev) + "\n", encoding="utf-8")
+    live.write_text("", encoding="utf-8")
+    restored = tg.ensure_live_telemetry(live_path=live, backup_path=backup)
+    state_r = td / "restore_state.json"
+    out4 = gl.run_weekly(now=datetime(2026, 12, 16, 12, 0, tzinfo=MST),
+                         force=False, telemetry_path=live,
+                         state_path=state_r, decisions_path=td / "restore_dec.jsonl",
+                         rules_path=td / "restore_rules.json",
+                         climb_rules_path=td / "restore_climb.json",
+                         tape_eval=lambda p: {"passed": False,
+                                              "reason": "proof test"})
+    check("week fix: restored telemetry feeds the next gate-learning run",
+          restored.get("action") == "restored"
+          and out4.get("skipped") is False
+          and int((out4.get("stats") or {}).get("windows") or 0) >= 1
+          and int((out4.get("stats") or {}).get("burials") or 0) == 10,
+          (restored.get("action"), out4.get("last_run_week"),
+           (out4.get("stats") or {}).get("windows"),
+           (out4.get("stats") or {}).get("burials")))
 ow_src = (BASE / "overwatch_optimizer.py").read_text(encoding="utf-8")
 check("week fix: optimizer trigger and init both call gl.week_key",
       "week = _week_gl.week_key(now)" in ow_src

@@ -10327,6 +10327,13 @@ def main():
             f"{_k}={'ON' if _v else 'OFF'}" for _k, _v in _boot_dials.items()))
     except Exception as _pw_exc:
         logger.warning("  PLATE DIALS: unreadable (%s)", _pw_exc)
+    try:
+        import telemetry_guard as _tg_boot
+        _tg_res = _tg_boot.ensure_live_telemetry()
+        logger.info("  TELEMETRY GUARD: %s (%s rows)",
+                    _tg_res.get("action"), _tg_res.get("rows"))
+    except Exception as _tg_exc:
+        logger.warning("  TELEMETRY GUARD: unavailable (%s)", _tg_exc)
     # ── THE RISK ENVELOPE (Nov 6, the getout-cascade review): the boot
     #    line that names which funnel THIS process runs. The dial is
     #    invisible otherwise — a strict refusal and a dial-off skip look

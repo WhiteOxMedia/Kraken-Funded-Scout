@@ -2572,7 +2572,7 @@ def _ow_cycle():
         import overwatch_gate_learning as _week_gl
         week = _week_gl.week_key(now)
     except Exception:
-        cal = now.astimezone(timezone.utc).isocalendar()
+        cal = now.astimezone().isocalendar()
         week = f"{cal[0]}-W{cal[1]:02d}"
     doc = _ow_read_state()
     if doc.get("last_daily_date") != today:

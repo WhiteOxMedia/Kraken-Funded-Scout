@@ -38,7 +38,7 @@ import sqlite3
 import sys
 import threading
 from bisect import bisect_left
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -161,6 +161,11 @@ def _read_json(path, default=None):
 def _read_jsonl(path):
     out = []
     try:
+        import telemetry_guard as _telemetry_guard
+        _telemetry_guard.ensure_if_live(path)
+    except Exception:
+        pass
+    try:
         with open(path, "r", encoding="utf-8", errors="replace") as fh:
             for line in fh:
                 line = line.strip()
@@ -187,21 +192,20 @@ def _write_json_atomic(path, doc):
 
 
 def week_key(now=None) -> str:
-    """ONE ISO-week boundary for the trigger and gate learning: UTC.
+    """ONE local ISO-week boundary for the trigger and gate learning.
 
-    The Overwatch weekly trigger used datetime.now(timezone.utc) while gate
-    learning used the local timezone.  At 00:04 UTC Monday that marked the
-    new UTC week done while local Sunday still belonged to the old week, so
-    learning skipped until the local Monday (six hours late).  Both sides
-    now call this function.
+    The Overwatch weekly trigger used UTC while gate learning used the local
+    timezone.  At 00:04 UTC Monday the trigger marked UTC W52 done while
+    local Sunday still belonged to W51, so gate learning skipped.  Both
+    sides now call this function with the local ISO week.
     """
     if now is None:
-        dt = datetime.now(timezone.utc)
+        dt = datetime.now().astimezone()
     elif isinstance(now, datetime):
-        dt = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
+        dt = now.astimezone()
     else:
-        dt = _parse_ts(now) or datetime.now(timezone.utc)
-    dt = dt.astimezone(timezone.utc)
+        parsed = _parse_ts(now)
+        dt = parsed.astimezone() if parsed is not None else datetime.now().astimezone()
     cal = dt.isocalendar()
     return f"{cal[0]}-W{cal[1]:02d}"
 
