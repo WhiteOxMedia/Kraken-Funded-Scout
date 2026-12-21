@@ -920,13 +920,55 @@ def bot_status() -> tuple[str, str]:
     except Exception as exc:
         return "UNKNOWN", str(exc)[:40]
 
+def _load_bot_dotenv_db_url() -> None:
+    """Fallback: read DB_URL from the bot's gitignored .env if unset."""
+    if (os.environ.get("DB_URL") or "").strip():
+        return
+    try:
+        p = Path(BOT_DIR) / ".env"
+        if not p.exists():
+            return
+        for raw in p.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            if key.strip() == "DB_URL":
+                val = val.strip().strip('"').strip("'")
+                if val and not (os.environ.get("DB_URL") or "").strip():
+                    os.environ["DB_URL"] = val
+                return
+    except Exception:
+        return
+
+
+def bot_db_url() -> str:
+    """Same DB env order as the bot: DB_URL first, then legacy names."""
+    _load_bot_dotenv_db_url()
+    for key in ("DB_URL", "DB195374BC_DATABASE_URL",
+                "DB1005AA9E_DATABASE_URL", "DATABASE_URL"):
+        val = (os.environ.get(key) or "").strip()
+        if val:
+            return val
+    return ""
+
+
+def bot_db_warning() -> str:
+    """Clear warning text when the bot DB env var is unset (empty if set)."""
+    if bot_db_url():
+        return ""
+    return ("BOT DB NOT CONFIGURED: DB_URL is unset (same env var as the bot). "
+            "Set DB_URL or add it to the bot .env file. "
+            "Open bot positions cannot be shown and ghost cleanup cannot run.")
+
+
 @st.cache_data(ttl=10)
 def bot_positions_core() -> list[dict]:
     """Open positions from the bot's Postgres DB. ttl=10 = the ADAPTIVE
     MIN (the burst shield); the adaptive layer sets the cadence (30s base,
     10-45s — tightens when the bot is trading or vol spikes)."""
     try:
-        url = os.environ.get("DB195374BC_DATABASE_URL") or os.environ.get("DB1005AA9E_DATABASE_URL")
+        url = bot_db_url()
         if not url:
             return []
         from sqlalchemy import create_engine, text
@@ -1723,7 +1765,7 @@ def reconcile(kraken) -> dict:
 def _close_bot_positions(ids: list[int]) -> int:
     """Close stale bot-DB positions (asset confirmed gone from Kraken)."""
     try:
-        url = os.environ.get("DB195374BC_DATABASE_URL") or os.environ.get("DB1005AA9E_DATABASE_URL")
+        url = bot_db_url()
         if not url or not ids:
             return 0
         from sqlalchemy import create_engine, text
@@ -8150,12 +8192,29 @@ def render_master_bones(cfg: TradingConfig, kraken):
             knob(max(0, 100 - kill_pct), 0, 100, "Breaker Room", lambda v: f"{v:.0f}%")
         )
         st.markdown(plate("Master Bus — Live Wallet", f'<div class="knob-row">{knobs}</div>'), unsafe_allow_html=True)
-        st.markdown(plate("Kill Switch Bus", lcd([
+        _db_warn = bot_db_warning()
+        if _db_warn:
+            st.warning(_db_warn)
+        _bus_lines = [
             f"DAILY LOSS LIMIT <span class='dim'>.......</span> -{sb.MAX_DAILY_LOSS_PCT:.0f}% of day start",
             f"DAY START <span class='dim'>..........</span> ${day_start:,.2f}" if day_start else "DAY START <span class='dim'>..........</span> not snapshotted yet",
             f"CURRENT VALUE <span class='dim'>......</span> ${bal:,.2f}  <span class='dim'>(cash ${wallet['cash']:,.2f})</span>",
             f"ROOM TO LIMIT <span class='dim'>......</span> ${loss_room:,.2f}",
-        ], tone="red" if kill_pct > 50 else "")), unsafe_allow_html=True)
+        ]
+        try:
+            _kb = json.loads((Path(__file__).resolve().parent /
+                              "kill_switch_bus.json").read_text(encoding="utf-8"))
+            _bb = _kb.get("bot_breaker") if isinstance(_kb, dict) else None
+            if isinstance(_bb, dict):
+                _bb_state = "TRIPPED" if _bb.get("triggered") else "OK"
+                _bus_lines.append(
+                    f"BOT BREAKER <span class='dim'>.........</span> {_bb_state} "
+                    f"{_bb.get('reason') or ''} "
+                    f"<span class='dim'>(checked {_bb.get('checked_at') or '?'})</span>")
+        except Exception:
+            pass
+        st.markdown(plate("Kill Switch Bus", lcd(
+            _bus_lines, tone="red" if kill_pct > 50 else "")), unsafe_allow_html=True)
 
     # (Channel Bank removed — bot spot holdings don't belong on the contest
     #  console. The reconcile data below still catches ghost/untracked wallet
