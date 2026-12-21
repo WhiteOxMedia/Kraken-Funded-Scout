@@ -65,8 +65,8 @@ check("same champion episode is not armed twice",
       }, now=200) is None)
 
 # Bar 1: both triggers hit at open/trigger 100.
-bars1 = {"SOL/USD": (120, 100.0, 105.0, 99.0, 102.0, 1.0),
-         "ETH/USD": (120, 100.0, 105.0, 99.0, 102.0, 1.0)}
+bars1 = {"SOLUSD": (120, 100.0, 105.0, 99.0, 102.0, 1.0),
+         "ETHUSD": (120, 100.0, 105.0, 99.0, 102.0, 1.0)}
 pvp.advance(state, bars1, 120, setting=SETTING, size=SIZE, now=120)
 check("both sides fill with the same size",
       all(rec.get("entry") == 100.0 and rec.get("size") == SIZE
@@ -74,8 +74,8 @@ check("both sides fill with the same size",
       [(r.get("entry"), r.get("size")), (c.get("entry"), c.get("size"))])
 
 # Bar 2: racer hits +1% goal; champion hits -5% stop.
-bars2 = {"SOL/USD": (180, 100.5, 101.5, 100.0, 101.2, 1.0),
-         "ETH/USD": (180, 100.0, 100.2, 94.0, 95.0, 1.0)}
+bars2 = {"SOLUSD": (180, 100.5, 101.5, 100.0, 101.2, 1.0),
+         "ETHUSD": (180, 100.0, 100.2, 94.0, 95.0, 1.0)}
 pvp.advance(state, bars2, 180, setting=SETTING, size=SIZE, now=180)
 score = pvp.save_state(state)
 check("both picks close with exit and net",

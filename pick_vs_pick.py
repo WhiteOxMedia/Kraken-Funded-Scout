@@ -310,6 +310,16 @@ def _close_record(rec: dict, close_kind: str, now, ts_bar: int) -> None:
     rec["last_bar_ts"] = int(ts_bar)
 
 
+def _bar_for(bars_by_pair: dict, pair: str):
+    """Find a bar whether the map uses HYPE/USD or HYPEUSD keys."""
+    norm = _pair_norm(pair)
+    for key in (pair, norm, norm.replace("/", ""),
+                str(pair).replace("/", "")):
+        if key in bars_by_pair:
+            return bars_by_pair.get(key)
+    return None
+
+
 def advance(state: dict, bars_by_pair: dict, ts: int, *, setting: dict,
             size: float, now=None) -> None:
     """Trigger pending picks and advance open shadow positions one bar."""
@@ -329,7 +339,7 @@ def advance(state: dict, bars_by_pair: dict, ts: int, *, setting: dict,
         if ts > int(rec.get("expires_ts") or 0):
             rec["status"] = "expired"
             continue
-        bar = bars_by_pair.get(rec["pair"])
+        bar = _bar_for(bars_by_pair, rec["pair"])
         if bar is None:
             keep_pending.append(pick_id)
             continue
@@ -363,7 +373,7 @@ def advance(state: dict, bars_by_pair: dict, ts: int, *, setting: dict,
         rec = _record(state, pick_id)
         if rec is None or rec.get("status") != "open":
             continue
-        bar = bars_by_pair.get(rec["pair"])
+        bar = _bar_for(bars_by_pair, rec["pair"])
         if bar is None:
             keep_open.append(pick_id)
             continue
