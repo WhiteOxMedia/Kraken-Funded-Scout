@@ -61,8 +61,8 @@ import racer_live as rl
 for _name in pw.DIALS:
     os.environ.pop(_name.upper(), None)
     os.environ[_name.upper() + "_DIAL_FILE"] = str(TD / ("missing_" + _name + ".json"))
-check("all six dials exist and default OFF when no file/env is set",
-      len(pw.DIALS) == 6 and all(pw.dial_on(n) is False for n in pw.DIALS),
+check("all 17 dials exist and default OFF when no file/env is set",
+      len(pw.DIALS) == 17 and all(pw.dial_on(n) is False for n in pw.DIALS),
       pw.dial_states())
 os.environ["STALLED_EXIT_WIRED"] = "1"
 check("env override turns a dial ON only on exactly '1'",

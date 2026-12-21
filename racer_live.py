@@ -100,6 +100,15 @@ def _tide_unfavorable() -> bool:
     return _tide_state_now() == "OUT"
 
 
+def _load_champion(now: float | None = None):
+    """Read the scanner's chosen champion. Fail-closed when absent/stale."""
+    try:
+        import champion_state
+        return champion_state.load_champion(now=now)
+    except Exception:
+        return None
+
+
 def _suspend_path() -> Path:
     return Path(os.environ.get("SCOUT_RACER_SUSPEND_FILE") or SUSPEND_PATH)
 
@@ -1160,6 +1169,19 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         tide_mult = TIDE_SIZE_MULT
         notional = float(notional) * tide_mult
         risk_d = float(risk_d) * tide_mult
+    # CHAMPION AS ANOTHER ENTRY REASON: the Overwatch tuner weighs it with
+    # its size multiplier.  The racer's own signals keep their normal size.
+    champ = pending.get("champion") if isinstance(pending.get("champion"), dict) else None
+    champion_mult = 1.0
+    if champ:
+        try:
+            import overwatch_optimizer as _ow
+            champion_mult = max(0.5, min(1.5, float(_ow.size_multiplier() or 1.0)))
+        except Exception:
+            champion_mult = 1.0
+        if champion_mult != 1.0:
+            notional = float(notional) * champion_mult
+            risk_d = float(risk_d) * champion_mult
     if notional <= 0:
         return False
     steps = plan_steps(setting)
@@ -1185,11 +1207,19 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
     }
     full_plan = not bool(state.get("plan_announced"))
     reasons = _spread_reason(pair, pos["strength"], setting, notional, spreads)
+    if champ:
+        champ_txt = (f"CHAMPION ({str(champ.get('source') or 'MOMENTUM')}) "
+                     f"{champ.get('pair') or pair} "
+                     f"{float(champ.get('confidence') or 0.0):.0f}%")
+        reasons = (champ_txt + " — scanner head-to-head pick"
+                   if pending.get("champion_only") else champ_txt + " — " + reasons)
     pos.update({
         "buy_push_queued": False,
         "buy_reason": reasons,
         "tier_key": str(tier_key),
         "slot_usd": float(tier.get("slot_usd") or tier.get("start") or notional),
+        "champion_reason": (dict(champ) if champ else None),
+        "champion_size_mult": float(champion_mult),
     })
     state.setdefault("open", []).append(pos)
     try:
@@ -1266,9 +1296,23 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                     logger.error("racer live %s", msg)
                     _last_rule_block_log.update(ts=ts_now, key=msg)
                 return _load_state()
+            # Chosen champion from the scanner tournament: an additional entry
+            # reason.  It may live outside the racer's 13 coins, so add its DB
+            # pair to this scan when it is fresh and buying.
+            champ = _load_champion(ts_now)
+            champ_db = ""
+            scan_pairs = list(COINS)
+            if champ:
+                champ_db = str(champ.get("pair") or "").replace("/", "")
+                if champ_db and champ_db not in scan_pairs:
+                    scan_pairs.append(champ_db)
+                if champ_db and champ_db not in (state.get("coin_cursor") or {}):
+                    latest = _latest_closed_ts(con, champ_db, cutoff)
+                    state.setdefault("coin_cursor", {})[champ_db] = max(
+                        0, latest - CATCHUP_MAX_MIN * 60)
             new_by_pair = {}
             max_ts_by_pair = {}
-            for pair in COINS:
+            for pair in scan_pairs:
                 cursor = int((state.get("coin_cursor") or {}).get(pair) or 0)
                 rows = _new_bars(con, pair, cursor, cutoff)
                 new_by_pair[pair] = rows
@@ -1369,14 +1413,47 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                             "text": msg,
                         })
                         continue
-                    remaining_pend.append({
+                    _pend = {
                         "pair": pair,
                         "signal_ts": int(ts_b),
                         "signal_px": float(sig["px"]),
                         "strength": strength,
                         "trigger_px": float(sig["px"]) * (1.0 + frac),
                         "expires_ts": int(ts_b) + 60 * 60,
+                    }
+                    if champ and pair == champ_db:
+                        _pend["champion"] = {
+                            k: champ.get(k) for k in
+                            ("pair", "source", "confidence", "entry_price",
+                             "ts", "cvc_reason")}
+                    remaining_pend.append(_pend)
+                # Champion-only entry reason: keep own signals untouched, add
+                # the chosen champion as a second path when no entry is armed.
+                if (champ and champ_db and susp is None and champ_db in bars_here
+                        and not past
+                        and not any(p.get("pair") == champ_db for p in remaining_pend)
+                        and not any(p.get("pair") == champ_db
+                                    for p in (state.get("open") or []))):
+                    c_ts, c_op, c_hi, c_lo, c_cl, _cv = bars_here[champ_db]
+                    c_entry = float(champ.get("entry_price") or c_cl)
+                    remaining_pend.append({
+                        "pair": champ_db,
+                        "signal_ts": int(c_ts),
+                        "signal_px": float(c_cl),
+                        "strength": 0.0,
+                        "trigger_px": c_entry,
+                        "expires_ts": int(c_ts) + 60 * 60,
+                        "champion": {
+                            k: champ.get(k) for k in
+                            ("pair", "source", "confidence", "entry_price",
+                             "ts", "cvc_reason")},
+                        "champion_only": True,
                     })
+                    logger.info(
+                        "racer live CHAMPION ENTRY armed: %s (%s %.0f%%) "
+                        "as another entry reason",
+                        _coin_short(champ_db), champ.get("source") or "MOMENTUM",
+                        float(champ.get("confidence") or 0.0))
                 state["pending_signals"] = remaining_pend
             if len(missed) > MISSED_KEEP:
                 missed = missed[-MISSED_KEEP:]

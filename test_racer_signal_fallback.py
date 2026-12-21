@@ -19,6 +19,7 @@ from pathlib import Path
 _TEST_RUNTIME = tempfile.TemporaryDirectory(prefix="racer_fallback_test_")
 _TD = Path(_TEST_RUNTIME.name)
 os.environ["SCOUT_RUNTIME_DIR"] = str(_TD)
+os.environ["SCOUT_RACER_SUSPEND_FILE"] = str(_TD / "missing_suspend.json")
 os.environ["SCOUT_PUSH_SENT_FILE"] = str(_TD / "push_sent.json")
 os.environ["SCOUT_RACER_LOG_FILE"] = str(_TD / "racer_live.log")
 os.environ["SCOUT_CONTEST_WATCH_FILE"] = str(_TD / "contest_watch.json")

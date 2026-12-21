@@ -14569,7 +14569,12 @@ def main():
                     if last_loser_fetch != today_str:
                         losers = fetch_kraken_losers(exchange, top_n=20, min_volume_usd=5_000_000)
                         if losers:
-                            cached_loser_pairs = [l["pair"] for l in losers if l["pair"] not in all_pairs]
+                            # Keep every yesterday loser, including coins that are
+                            # already in the main 54-coin universe.  Those are
+                            # valid bounce candidates; dropping them left < 2
+                            # pairs and the head-to-head never ran.
+                            cached_loser_pairs = list(dict.fromkeys(
+                                l["pair"] for l in losers if l.get("pair")))
                             last_loser_fetch = today_str
                             logger.info("  📉 Yesterday's losers (bounce candidates): %s",
                                         ", ".join(l["asset"] + f"({l['pct']:.0f}%)" for l in losers[:5]))
@@ -14609,6 +14614,17 @@ def main():
                         logger.info("  ⚔️ Champion vs Champion: %s wins — %s",
                                     "BOUNCE " + winner_asset if is_bounce else "MOMENTUM " + winner_asset,
                                     cvc_reason)
+                        try:
+                            from champion_state import save_champion as _save_champ
+                            _save_champ(
+                                winner_pair, winner_sig,
+                                source=("BOUNCE" if is_bounce else "MOMENTUM"),
+                                reason=cvc_reason)
+                            logger.info("  🏆 CHAMPION STATE: wrote %s (%s) for racer",
+                                        winner_asset,
+                                        "BOUNCE" if is_bounce else "MOMENTUM")
+                        except Exception as _champ_exc:
+                            logger.debug("champion state write failed: %s", _champ_exc)
 
                         # Only alert if winner ≥ 89% confidence
                         if winner_sig.confidence >= 89:
@@ -14636,6 +14652,14 @@ def main():
                             logger.info("  Overall champion (%.0f%%) below 89%% threshold — no alert", winner_sig.confidence)
                     else:
                         # No bounce champion — just use momentum champion as before
+                        try:
+                            from champion_state import save_champion as _save_champ
+                            _save_champ(best_pair, best_signal, source="MOMENTUM",
+                                        reason="momentum champion (no bounce champion)")
+                            logger.info("  🏆 CHAMPION STATE: wrote %s (MOMENTUM) for racer",
+                                        best_pair.split("/")[0])
+                        except Exception as _champ_exc:
+                            logger.debug("champion state write failed: %s", _champ_exc)
                         # Check checklist
                         passes = (
                             best_signal.entry_price and best_signal.stop_loss

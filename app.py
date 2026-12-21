@@ -2661,7 +2661,7 @@ def _render_watchdog_plate() -> None:
         st.markdown(
             plate("📊 CONTEST WATCHDOG — what the wins taught the book",
                   lcd([_htmlw.escape(r) for r in _cw.playbook_rows(doc)]
-                      + [_fresh.provenance("display", "contest-win playbook; no process reads this plate back")])),
+                      + [_fresh.provenance("wired", "playbook, lessons and win rate feed the Overwatch governor (watchdog_lesson_wired ON)")])),
             unsafe_allow_html=True)
         if not recs:
             st.caption("the first paycheck at the +12% line writes the first "
@@ -2670,7 +2670,7 @@ def _render_watchdog_plate() -> None:
         st.markdown(
             plate("🧾 LAST CONTEST GRADED — lessons ✓ and mistakes ✗",
                   lcd([_htmlw.escape(r) for r in _cw.contest_rows(recs[-1])]
-                      + [_fresh.provenance("display", "graded contest report; no process reads this plate back")])),
+                      + [_fresh.provenance("wired", "graded lessons and win rate feed the Overwatch governor (watchdog_lesson_wired ON)")])),
             unsafe_allow_html=True)
         with st.expander(f"📚 Every graded contest ({len(recs)}) — the "
                          f"lesson each one wrote"):

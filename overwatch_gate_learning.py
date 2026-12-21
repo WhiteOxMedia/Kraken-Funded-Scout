@@ -38,7 +38,7 @@ import sqlite3
 import sys
 import threading
 from bisect import bisect_left
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -186,9 +186,28 @@ def _write_json_atomic(path, doc):
     os.replace(tmp, path)
 
 
-def _iso_week(now: datetime) -> str:
-    cal = now.isocalendar()
+def week_key(now=None) -> str:
+    """ONE ISO-week boundary for the trigger and gate learning: UTC.
+
+    The Overwatch weekly trigger used datetime.now(timezone.utc) while gate
+    learning used the local timezone.  At 00:04 UTC Monday that marked the
+    new UTC week done while local Sunday still belonged to the old week, so
+    learning skipped until the local Monday (six hours late).  Both sides
+    now call this function.
+    """
+    if now is None:
+        dt = datetime.now(timezone.utc)
+    elif isinstance(now, datetime):
+        dt = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
+    else:
+        dt = _parse_ts(now) or datetime.now(timezone.utc)
+    dt = dt.astimezone(timezone.utc)
+    cal = dt.isocalendar()
     return f"{cal[0]}-W{cal[1]:02d}"
+
+
+def _iso_week(now: datetime) -> str:
+    return week_key(now)
 
 
 def wilson_interval(k, n, z=WILSON_Z):

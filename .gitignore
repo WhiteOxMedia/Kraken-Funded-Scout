@@ -181,6 +181,8 @@ push_sent.json
 push_results.jsonl
 racer_live_state.json
 racer_live_state.json.tmp*
+champion_state.json
+champion_state.json.tmp*
 wick_paper.jsonl
 wick_paper_push.jsonl
 wick_paper_state.json

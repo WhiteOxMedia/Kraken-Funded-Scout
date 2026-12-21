@@ -919,22 +919,27 @@ def refresh(*, state=None, rows=None, now=None, persist=True,
 
 
 def _tune_dials():
-    """Read the two existing plate dials live; default both OFF."""
+    """Read every wired plate dial live; default OFF on any read failure."""
     try:
         import plate_wiring as pw
-        return {"gate_quality_wired": bool(pw.dial_on("gate_quality_wired")),
-                "payer_ratio_wired": bool(pw.dial_on("payer_ratio_wired"))}
+        return {name: bool(pw.dial_on(name)) for name in pw.DIALS}
     except Exception:
         return {"gate_quality_wired": False, "payer_ratio_wired": False}
 
 
 def _live_tuning_inputs():
-    """Causal gate-quality and payer-ratio values (closed windows only)."""
+    """Causal gate-quality/payer values plus every wired readout input."""
     try:
         import overwatch_gate_learning as gl
-        return gl.causal_tuning_inputs()
+        inputs = dict(gl.causal_tuning_inputs() or {})
     except Exception:
-        return None
+        inputs = {}
+    try:
+        import readout_wiring as rw
+        inputs.update(rw.collect_inputs() or {})
+    except Exception:
+        pass
+    return inputs or None
 
 
 def apply_gate_learning_tune(conf, size, inputs=None, dials=None):
@@ -971,6 +976,17 @@ def apply_gate_learning_tune(conf, size, inputs=None, dials=None):
             f"window payer ratio low (EWMA upper {pr.get('ewma_upper')} "
             f"below bar {pr.get('bar')}): entry +{PAYER_RATIO_CONF_STEP:.1f} "
             f"pt, size x{mult:.2f}")
+    # READOUT GROUP (2026-12-21): each wired console field feeds the same
+    # entry bar and size multiplier behind its own ON dial.  Dial OFF keeps
+    # the exact old output.  The existing rails stay the only clamp.
+    try:
+        import readout_wiring as _rw
+        conf, size, _ro_notes = _rw.apply_readout_tune(
+            conf, size, inputs, dials,
+            clamp=lambda v, lo, hi: _clamp(v, lo, hi))
+        notes.extend(_ro_notes)
+    except Exception:
+        pass
     return {"confidence_bias_points": round(conf, 3),
             "size_mult": round(size, 4), "notes": notes}
 
@@ -2552,7 +2568,12 @@ def _ow_cycle():
     _ow_promote()
     now = datetime.now(timezone.utc)
     today = now.date().isoformat()
-    week = f"{now.isocalendar().year}-W{now.isocalendar().week:02d}"
+    try:
+        import overwatch_gate_learning as _week_gl
+        week = _week_gl.week_key(now)
+    except Exception:
+        cal = now.astimezone(timezone.utc).isocalendar()
+        week = f"{cal[0]}-W{cal[1]:02d}"
     doc = _ow_read_state()
     if doc.get("last_daily_date") != today:
         _ow_job("daily")
@@ -2623,8 +2644,8 @@ def _ow_init_state():
             return None
     def week_of(s):
         try:
-            d = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
-            return f"{d.isocalendar().year}-W{d.isocalendar().week:02d}"
+            import overwatch_gate_learning as _week_gl
+            return _week_gl.week_key(s)
         except Exception:
             return None
     doc = {

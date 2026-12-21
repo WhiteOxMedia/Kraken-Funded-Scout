@@ -13,6 +13,17 @@ Dials:
   stalled_exit_wired   Stayed-too-long -> racer stall exit tighten
   tide_state_wired     Tide history -> racer entry bar and size
   capture_ratio_wired  Learning plate median payer capture -> alpha fill scaling
+  watchdog_lesson_wired  Watchdog playbook/lessons/win rate -> Overwatch entry + size
+  setup_eta_wired        Setup ETA subset mean -> Overwatch entry + size
+  rolling_eta_wired      Rolling ETA rate -> Overwatch entry + size
+  weekly_projection_wired Weekly projection recent mean -> Overwatch entry + size
+  mover_ledger_wired     Scout mover ledger net -> Overwatch entry + size
+  popup_history_wired    Popup history sell share -> Overwatch entry + size
+  suppression_strip_wired Suppression rate -> Overwatch entry bar
+  buried_popups_wired    Buried popups money left -> Overwatch entry bar
+  her_words_wired        Her words urgent share -> Overwatch entry + size
+  light_panel_wired      Light panel silent watch count -> Overwatch entry + size
+  bones_wired            Bones balance-ledger residual -> Overwatch entry + size
 """
 from __future__ import annotations
 
@@ -29,6 +40,17 @@ DIALS = (
     "stalled_exit_wired",
     "tide_state_wired",
     "capture_ratio_wired",
+    "watchdog_lesson_wired",
+    "setup_eta_wired",
+    "rolling_eta_wired",
+    "weekly_projection_wired",
+    "mover_ledger_wired",
+    "popup_history_wired",
+    "suppression_strip_wired",
+    "buried_popups_wired",
+    "her_words_wired",
+    "light_panel_wired",
+    "bones_wired",
 )
 
 
