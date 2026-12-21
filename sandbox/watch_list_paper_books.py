@@ -248,7 +248,12 @@ def ensure_pass_rule_doc():
     ]
     for key, cfg in BOOKS.items():
         rule = forward_pass_rule(cfg)
-        trail = "none" if cfg["trail_mode"] == "none" else ("rule " + (f"{cfg['trail']*100:g}%" if cfg["trail"] else "(none)"))
+        if cfg["trail_mode"] == "none":
+            trail = "none"
+        elif cfg.get("partial_at_goal"):
+            trail = f"half at goal, trail {cfg['trail']*100:g}%"
+        else:
+            trail = "rule " + (f"{cfg['trail']*100:g}%" if cfg["trail"] else "(none)")
         conf = "off" if cfg["conf_floor"] is None else f"{cfg['conf_floor']:.0f}%"
         win = ("console rotation" if cfg.get("window_min") is None
                else f"{cfg['window_min']}m")
@@ -262,8 +267,9 @@ def ensure_pass_rule_doc():
         start_note = (
             "Each book gets a fresh $1,000 start balance. Champion mover books use "
             "0.08% contest round-trip cost; exits and stops are the selected survivor "
-            "setting (racer active exits or fixed goal/stop/hold). Position size is "
-            "5% risk notional capped at $1,000.")
+            "setting (racer active exits, fixed goal/stop/hold, or variant 2 half at "
+            "goal plus trail on the rest). Variant 2 books also use the selected "
+            "per-coin cooldown. Position size is 5% risk notional capped at $1,000.")
     else:
         start_note = (
             "Each book gets a fresh $1,000 start balance. Trades use the fixed goal exit at 5% risk "
@@ -397,8 +403,11 @@ def new_state(book_key, con, latest):
         "open": None,
         "watch": None,
         "cooldown_until_ts": 0,
+        "cooldown_min": int(cfg.get("cooldown_min") or 0),
+        "partial_at_goal": bool(cfg.get("partial_at_goal")),
         "trades": [],
         "skipped_active": 0,
+        "skipped_cooldown": 0,
         "rejected_conf": 0,
         "no_push": 0,
         "watch_added": 0,
@@ -415,7 +424,9 @@ def new_state(book_key, con, latest):
         "thin_reason": cfg.get("thin_reason"),
         "settings": {"push_usd": cfg["push_usd"], "window_min": cfg["window_min"],
                      "trail_mode": cfg["trail_mode"], "trail": cfg["trail"],
-                     "conf_floor": cfg["conf_floor"]},
+                     "conf_floor": cfg["conf_floor"],
+                     "cooldown_min": int(cfg.get("cooldown_min") or 0),
+                     "partial_at_goal": bool(cfg.get("partial_at_goal"))},
         "pass_rule": forward_pass_rule(cfg),
         "started_at": state["started_at"],
         "last_price": last_price,
@@ -450,7 +461,13 @@ def close_trade(book_key, state, pos, exit_px, exit_ts, reason, outcome):
     entry_px = float(pos["entry_px"])
     rt_frac = float(state["fee_round_trip_pct"]) / 100.0
     notional = float(pos["notional_usd"])
-    gross_pct = exit_px / entry_px - 1.0
+    partial_done = bool(pos.get("partial_done"))
+    if partial_done:
+        partial_px = float(pos["partial_px"])
+        gross_pct = 0.5 * (partial_px / entry_px - 1.0) + 0.5 * (exit_px / entry_px - 1.0)
+    else:
+        partial_px = None
+        gross_pct = exit_px / entry_px - 1.0
     gross = notional * gross_pct
     cost = notional * rt_frac
     net = gross - cost
@@ -475,6 +492,11 @@ def close_trade(book_key, state, pos, exit_px, exit_ts, reason, outcome):
         "net_result_usd": round(net, 2),
         "outcome": outcome,
         "exit_reason": reason,
+        "partial_at_goal": bool(cfg.get("partial_at_goal")),
+        "partial_done": partial_done,
+        "partial_px": round(partial_px, 10) if partial_px is not None else None,
+        "partial_iso": ts_iso(pos["partial_ts"]) if pos.get("partial_ts") else None,
+        "partial_ts": int(pos["partial_ts"]) if pos.get("partial_ts") else None,
         "bars_held": int(pos.get("bars_held") or 0),
         "stop_px": round(float(pos.get("stop_px") or pos["stop0"]), 10),
         "goal_pct": cfg["goal"],
@@ -512,6 +534,8 @@ def close_trade(book_key, state, pos, exit_px, exit_ts, reason, outcome):
         "exit_ts": trade["exit_ts"], "exit_iso": trade["exit_iso"],
         "entry_px": trade["entry_px"], "exit_px": trade["exit_px"],
         "notional_usd": trade["notional_usd"],
+        "partial_done": trade["partial_done"], "partial_px": trade["partial_px"],
+        "partial_iso": trade["partial_iso"],
         "gross_pnl": trade["gross_pnl"], "cost_usd": trade["cost_usd"],
         "net_pnl": trade["net_pnl"], "net_result_usd": trade["net_result_usd"],
         "balance_after": round(float(state["balance"]), 4),
@@ -566,6 +590,56 @@ def check_exit(pos, bar, cfg):
                               float(pos["high"]) * (1.0 - float(trail)))
     if int(pos["bars_held"]) >= int(cfg["hold_bars5"]):
         return C, "timeout", f"hold cap {cfg['hold_hours']}h"
+    return None
+
+
+def check_exit_partial(pos, bar, cfg):
+    """Variant 2 exit: stop, sell half at goal, trail rest by cfg trail.
+
+    Returns None (hold), ("partial", partial_px), ("partial_exit", partial_px,
+    exit_px, outcome, reason), or ("exit", exit_px, outcome, reason).
+    """
+    if int(bar["ts"]) <= int(pos["entry_bar_open_ts"]):
+        return None
+    pos["bars_held"] = int(pos.get("bars_held") or 0) + 1
+    entry = float(pos["entry_px"])
+    stop0 = float(pos["stop0"])
+    O, H, L, C = (float(bar["O"]), float(bar["H"]),
+                  float(bar["L"]), float(bar["C"]))
+    partial_done = bool(pos.get("partial_done"))
+    if partial_done:
+        level = max(stop0, float(pos.get("trail_px") or stop0))
+    else:
+        level = stop0
+    if L <= level:
+        px = min(O, level)
+        if partial_done:
+            trail_hit = float(pos.get("trail_px") or 0.0) > stop0 * 1.0000001
+            return ("exit", px, "goal+trail" if trail_hit else "goal+stop",
+                    "trail hit after half at goal" if trail_hit else "stop hit after half at goal")
+        return ("exit", px, "stop", "stop hit")
+    if not partial_done:
+        target = entry * (1.0 + float(cfg["goal"]))
+        if H >= target:
+            partial_px = max(O, target)
+            pos["partial_done"] = True
+            pos["partial_px"] = partial_px
+            pos["partial_ts"] = int(bar.get("exit_ts") or int(bar["ts"]) + 300)
+            pos["remaining_frac"] = 0.5
+            pos["high"] = max(float(pos.get("high") or entry), H)
+            tr = float(cfg["trail"])
+            pos["trail_active"] = True
+            pos["trail_px"] = max(stop0, float(pos["high"]) * (1.0 - tr))
+            if int(pos["bars_held"]) >= int(cfg["hold_bars5"]):
+                return ("partial_exit", partial_px, C, "goal+timeout",
+                        f"half at goal +{cfg['goal']*100:g}%, rest hold cap {cfg['hold_hours']}h")
+            return ("partial", partial_px)
+    elif H > float(pos.get("high") or entry):
+        pos["high"] = H
+        pos["trail_px"] = max(stop0, H * (1.0 - float(cfg["trail"])))
+    if int(pos["bars_held"]) >= int(cfg["hold_bars5"]):
+        return ("exit", C, "goal+timeout" if partial_done else "timeout",
+                f"hold cap {cfg['hold_hours']}h")
     return None
 
 
@@ -634,10 +708,44 @@ def process_new_5m(book_key, state, bars5, bars1m):
         # 1. Manage an open position on this closed 5m bar.
         pos = state.get("open")
         if pos is not None:
-            res = check_exit(pos, bar, cfg)
-            if res is not None:
-                exit_px, outcome, reason = res
-                close_trade(book_key, state, pos, exit_px, bar_close, reason, outcome)
+            if cfg.get("partial_at_goal"):
+                res = check_exit_partial(pos, bar, cfg)
+                if res is not None:
+                    if res[0] == "partial":
+                        partial_px = float(res[1])
+                        log_event(book_key, {
+                            "event": "partial_exit",
+                            "trade_id": pos["trade_id"],
+                            "partial_ts": int(pos["partial_ts"]),
+                            "partial_iso": ts_iso(pos["partial_ts"]),
+                            "partial_px": round(partial_px, 10),
+                            "fraction": 0.5,
+                            "reason": f"half sold at goal +{cfg['goal']*100:g}%; rest trails {cfg['trail']*100:g}%",
+                            "trail_px": round(float(pos.get("trail_px") or 0.0), 10),
+                        })
+                        log(f"partial {book_key} {cfg['coin']} half@goal px={partial_px:.10g} "
+                            f"trail={pos.get('trail_px'):.10g}")
+                    else:
+                        if res[0] == "partial_exit":
+                            partial_px = float(res[1]); exit_px = float(res[2])
+                            outcome = res[3]; reason = res[4]
+                            log_event(book_key, {
+                                "event": "partial_exit",
+                                "trade_id": pos["trade_id"],
+                                "partial_ts": int(pos["partial_ts"]),
+                                "partial_iso": ts_iso(pos["partial_ts"]),
+                                "partial_px": round(partial_px, 10),
+                                "fraction": 0.5,
+                                "reason": f"half sold at goal +{cfg['goal']*100:g}%; rest hold cap",
+                            })
+                        else:
+                            exit_px = float(res[1]); outcome = res[2]; reason = res[3]
+                        close_trade(book_key, state, pos, exit_px, bar_close, reason, outcome)
+            else:
+                res = check_exit(pos, bar, cfg)
+                if res is not None:
+                    exit_px, outcome, reason = res
+                    close_trade(book_key, state, pos, exit_px, bar_close, reason, outcome)
 
         # 2. Manage the active watch row while flat.
         if state.get("open") is None and state.get("watch") is not None:
@@ -702,6 +810,8 @@ def process_new_5m(book_key, state, bars5, bars1m):
                         }
                         state["open"] = pos
                         state["watch"] = None
+                        state["cooldown_until_ts"] = (
+                            int(push_ts) + int(cfg.get("cooldown_min") or 0) * 60)
                         log_event(book_key, {
                             "event": "buy",
                             "trade_id": pos["trade_id"],
@@ -762,7 +872,19 @@ def process_new_5m(book_key, state, bars5, bars1m):
             last_cand = state.get("last_candidate_chart_ts")
             is_spaced = (last_cand is None or
                          chart_ts - int(last_cand) >= spacing_sec)
-            if bool(sig[idx]) and is_spaced:
+            cd_min = int(cfg.get("cooldown_min") or 0)
+            cd_until = int(state.get("cooldown_until_ts") or 0)
+            cd_blocked = bool(cd_min > 0 and bar_close < cd_until)
+            if bool(sig[idx]) and is_spaced and cd_blocked:
+                state["skipped_cooldown"] = int(state.get("skipped_cooldown") or 0) + 1
+                log_event(book_key, {
+                    "event": "signal_skipped_cooldown",
+                    "signal_ts": chart_ts, "signal_iso": ts_iso(chart_ts),
+                    "cooldown_min": cd_min, "cooldown_until_ts": cd_until,
+                    "cooldown_until_iso": ts_iso(cd_until),
+                    "reason": "signal arrived inside per-coin cooldown; no watch row",
+                })
+            if bool(sig[idx]) and is_spaced and not cd_blocked:
                 state["last_candidate_chart_ts"] = chart_ts
                 if state.get("open") is not None or state.get("watch") is not None:
                     state["skipped_active"] = int(state.get("skipped_active") or 0) + 1
@@ -931,6 +1053,8 @@ def update_tally(book_key, state):
             "chart": cfg["chart"],
             "entry_family": cfg.get("entry_family", "rule"),
             "stop_pct": cfg.get("stop_pct"),
+            "cooldown_min": int(cfg.get("cooldown_min") or 0),
+            "partial_at_goal": bool(cfg.get("partial_at_goal")),
         },
         "started_at": state.get("started_at"),
         "started_ts": state.get("started_ts"),
@@ -963,6 +1087,7 @@ def update_tally(book_key, state):
             "no_push": int(state.get("no_push") or 0),
             "rejected_conf": int(state.get("rejected_conf") or 0),
             "skipped_active": int(state.get("skipped_active") or 0),
+            "skipped_cooldown": int(state.get("skipped_cooldown") or 0),
         },
         "forward_pass_rule": state.get("pass_rule") or forward_pass_rule(cfg),
         "forward_score": forward_score(book_key, state),

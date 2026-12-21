@@ -1,52 +1,4 @@
 {
-  "champ_susd_dip_2pct_0p25pct_g3_s1p5_h120": {
-    "coin": "SUSD",
-    "pair": "S/USD",
-    "relative": 0,
-    "entry_family": "champion_mover",
-    "model_id": "champ_susd_dip_2pct_0p25pct_g3_s1p5_h120_paper",
-    "chart": "5m",
-    "chart_minutes": 5,
-    "bar_minutes": 5,
-    "hold_hours": 2.0,
-    "hold_bars5": 24,
-    "spacing_chart_bars": 0,
-    "params": {
-      "direction": "dip",
-      "t6": 0.02,
-      "t5": 0.0025,
-      "bar": "5m"
-    },
-    "goal": 0.03,
-    "trail": null,
-    "trail_mode": "none",
-    "stop_pct": 0.015,
-    "push_usd": 0.1,
-    "window_min": null,
-    "conf_floor": null,
-    "fee_rt_pct": 0.08,
-    "thin": false,
-    "thin_reason": null,
-    "setting": "champion mover dip 2% over 6h, then 0.25% in 5m; goal 3%, stop 1.5%, hold 120m; push $0.10, console rotation window, cost 0.08% round trip; 5% risk size",
-    "entry_rule": "On each closed 5m bar: close 6h move down 2% or more and 5m close move down 0.25% or more -> add watch row at signal close, no confidence floor. Push when watch net reaches $0.10 inside the console rotation window (60-180m); enter at push price. Else no trade.",
-    "exit_rule": "goal 3%, stop 1.5%, hold 120m; fixed stop at 1.5% below push entry; no trail; 5% risk size capped at $1,000 start stake.",
-    "backtest": {
-      "tune_net": 131.88,
-      "tune_n": 493,
-      "test_net": 291.07,
-      "test_n": 155,
-      "shuffle_max": 250.16,
-      "shuffle_test_n": 155
-    },
-    "survivor_source": {
-      "coin": "SUSD",
-      "family": "dip",
-      "entry": "dip_t6_2_t5_0.25",
-      "exit": "fixed_g3_s1.5_h120",
-      "entry_label": "down 2% over 6h, then down 0.25% in 5m",
-      "exit_label": "goal 3%, stop 1.5%, hold 120m"
-    }
-  },
   "champ_xrp_up_3pct_0p5pct_racer_exits": {
     "coin": "XRPUSD",
     "pair": "XRP/USD",
@@ -95,27 +47,29 @@
       "exit_label": "racer exits (goal 0.8%, stop 5%, hold 720m)"
     }
   },
-  "champ_aixbt_dip_3pct_0p5pct_g3_s1p5_h60": {
-    "coin": "AIXBTUSD",
-    "pair": "AIXBT/USD",
+  "champ_v2_ldo_dip_1pct_0p5pct_cd240_g3_s1p5_h120_half_trail": {
+    "coin": "LDOUSD",
+    "pair": "LDO/USD",
     "relative": 0,
     "entry_family": "champion_mover",
-    "model_id": "champ_aixbt_dip_3pct_0p5pct_g3_s1p5_h60_paper",
+    "model_id": "champ_v2_ldo_dip_1pct_0p5pct_cd240_g3_s1p5_h120_half_trail_paper",
     "chart": "5m",
     "chart_minutes": 5,
     "bar_minutes": 5,
-    "hold_hours": 1.0,
-    "hold_bars5": 12,
+    "hold_hours": 2.0,
+    "hold_bars5": 24,
     "spacing_chart_bars": 0,
     "params": {
       "direction": "dip",
-      "t6": 0.03,
+      "t6": 0.01,
       "t5": 0.005,
       "bar": "5m"
     },
     "goal": 0.03,
-    "trail": null,
-    "trail_mode": "none",
+    "trail": 0.015,
+    "trail_mode": "after_goal",
+    "partial_at_goal": true,
+    "cooldown_min": 240,
     "stop_pct": 0.015,
     "push_usd": 0.1,
     "window_min": null,
@@ -123,24 +77,226 @@
     "fee_rt_pct": 0.08,
     "thin": false,
     "thin_reason": null,
-    "setting": "champion mover dip 3% over 6h, then 0.5% in 5m; goal 3%, stop 1.5%, hold 60m; push $0.10, console rotation window, cost 0.08% round trip; 5% risk size",
-    "entry_rule": "On each closed 5m bar: close 6h move down 3% or more and 5m close move down 0.5% or more -> add watch row at signal close, no confidence floor. Push when watch net reaches $0.10 inside the console rotation window (60-180m); enter at push price. Else no trade.",
-    "exit_rule": "goal 3%, stop 1.5%, hold 60m; fixed stop at 1.5% below push entry; no trail; 5% risk size capped at $1,000 start stake.",
+    "setting": "champion mover variant 2 dip 1% over 6h, then 0.5% in 5m; cooldown 240m; goal 3%, stop 1.5%, hold 120m; sell half at goal and trail rest 1.5%; push $0.10, console rotation window, cost 0.08% round trip; 5% risk size",
+    "entry_rule": "On each closed 5m bar: close 6h move down 1% or more and 5m close move down 0.5% or more, and no watch/trade in the last 240 minutes of closed time from the coin's last entry -> add watch row at signal close, no confidence floor. Push when watch net reaches $0.10 inside the console rotation window (60-180m); enter at push price. Else no trade.",
+    "exit_rule": "goal 3% and stop 1.5% below push entry; sell half at first goal; trail the rest 1.5% under the high after the partial; hold cap 120m; 5% risk size capped at $1,000 start stake.",
     "backtest": {
-      "tune_net": 183.35,
-      "tune_n": 391,
-      "test_net": 124.71,
-      "test_n": 56,
-      "shuffle_max": 109.27,
-      "shuffle_test_n": 56
+      "tune_net": 533.14,
+      "tune_n": 233,
+      "test_net": 85.79,
+      "test_n": 235,
+      "shuffle_max": 71.3,
+      "shuffle_test_n": 235
     },
     "survivor_source": {
-      "coin": "AIXBTUSD",
+      "variant": "champion_mover_variant2_2026_12_21",
+      "coin": "LDOUSD",
       "family": "dip",
-      "entry": "dip_t6_3_t5_0.5",
-      "exit": "fixed_g3_s1.5_h60",
-      "entry_label": "down 3% over 6h, then down 0.5% in 5m",
-      "exit_label": "goal 3%, stop 1.5%, hold 60m"
+      "entry": "dip_t6_1_t5_0.5",
+      "exit": "g3_s1.5_h120_half_trail",
+      "cooldown_min": 240,
+      "entry_label": "down 1% over 6h, then down 0.5% in 5m",
+      "exit_label": "goal 3%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+      "monthly_test": {
+        "2026-07": {
+          "n": 37,
+          "net": 15.82,
+          "wins": 17
+        },
+        "2026-08": {
+          "n": 40,
+          "net": 64.78,
+          "wins": 23
+        },
+        "2026-09": {
+          "n": 51,
+          "net": -45.86,
+          "wins": 23
+        },
+        "2026-10": {
+          "n": 50,
+          "net": -22.74,
+          "wins": 24
+        },
+        "2026-11": {
+          "n": 35,
+          "net": -8.02,
+          "wins": 16
+        },
+        "2026-12": {
+          "n": 22,
+          "net": 81.81,
+          "wins": 13
+        }
+      }
+    }
+  },
+  "champ_v2_trump_up_1pct_1pct_cd240_g8_s2p5_h240_half_trail": {
+    "coin": "TRUMPUSD",
+    "pair": "TRUMP/USD",
+    "relative": 0,
+    "entry_family": "champion_mover",
+    "model_id": "champ_v2_trump_up_1pct_1pct_cd240_g8_s2p5_h240_half_trail_paper",
+    "chart": "5m",
+    "chart_minutes": 5,
+    "bar_minutes": 5,
+    "hold_hours": 4.0,
+    "hold_bars5": 48,
+    "spacing_chart_bars": 0,
+    "params": {
+      "direction": "up",
+      "t6": 0.01,
+      "t5": 0.01,
+      "bar": "5m"
+    },
+    "goal": 0.08,
+    "trail": 0.025,
+    "trail_mode": "after_goal",
+    "partial_at_goal": true,
+    "cooldown_min": 240,
+    "stop_pct": 0.025,
+    "push_usd": 0.1,
+    "window_min": null,
+    "conf_floor": null,
+    "fee_rt_pct": 0.08,
+    "thin": false,
+    "thin_reason": null,
+    "setting": "champion mover variant 2 up 1% over 6h, then 1% in 5m; cooldown 240m; goal 8%, stop 2.5%, hold 240m; sell half at goal and trail rest 2.5%; push $0.10, console rotation window, cost 0.08% round trip; 5% risk size",
+    "entry_rule": "On each closed 5m bar: close 6h move up 1% or more and 5m close move up 1% or more, and no watch/trade in the last 240 minutes of closed time from the coin's last entry -> add watch row at signal close, no confidence floor. Push when watch net reaches $0.10 inside the console rotation window (60-180m); enter at push price. Else no trade.",
+    "exit_rule": "goal 8% and stop 2.5% below push entry; sell half at first goal; trail the rest 2.5% under the high after the partial; hold cap 240m; 5% risk size capped at $1,000 start stake.",
+    "backtest": {
+      "tune_net": 338.22,
+      "tune_n": 53,
+      "test_net": 182.88,
+      "test_n": 83,
+      "shuffle_max": 69.52,
+      "shuffle_test_n": 83
+    },
+    "survivor_source": {
+      "variant": "champion_mover_variant2_2026_12_21",
+      "coin": "TRUMPUSD",
+      "family": "up",
+      "entry": "up_t6_1_t5_1",
+      "exit": "g8_s2.5_h240_half_trail",
+      "cooldown_min": 240,
+      "entry_label": "up 1% over 6h, then up 1% in 5m",
+      "exit_label": "goal 8%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+      "monthly_test": {
+        "2026-07": {
+          "n": 6,
+          "net": -12.49,
+          "wins": 3
+        },
+        "2026-08": {
+          "n": 27,
+          "net": 358.83,
+          "wins": 10
+        },
+        "2026-09": {
+          "n": 18,
+          "net": -210.15,
+          "wins": 4
+        },
+        "2026-10": {
+          "n": 3,
+          "net": -8.71,
+          "wins": 2
+        },
+        "2026-11": {
+          "n": 10,
+          "net": -138.21,
+          "wins": 2
+        },
+        "2026-12": {
+          "n": 19,
+          "net": 193.61,
+          "wins": 9
+        }
+      }
+    }
+  },
+  "champ_v2_etc_dip_1pct_1pct_cd60_g5_s1p5_h240_half_trail": {
+    "coin": "ETCUSD",
+    "pair": "ETC/USD",
+    "relative": 0,
+    "entry_family": "champion_mover",
+    "model_id": "champ_v2_etc_dip_1pct_1pct_cd60_g5_s1p5_h240_half_trail_paper",
+    "chart": "5m",
+    "chart_minutes": 5,
+    "bar_minutes": 5,
+    "hold_hours": 4.0,
+    "hold_bars5": 48,
+    "spacing_chart_bars": 0,
+    "params": {
+      "direction": "dip",
+      "t6": 0.01,
+      "t5": 0.01,
+      "bar": "5m"
+    },
+    "goal": 0.05,
+    "trail": 0.015,
+    "trail_mode": "after_goal",
+    "partial_at_goal": true,
+    "cooldown_min": 60,
+    "stop_pct": 0.015,
+    "push_usd": 0.1,
+    "window_min": null,
+    "conf_floor": null,
+    "fee_rt_pct": 0.08,
+    "thin": false,
+    "thin_reason": null,
+    "setting": "champion mover variant 2 dip 1% over 6h, then 1% in 5m; cooldown 60m; goal 5%, stop 1.5%, hold 240m; sell half at goal and trail rest 1.5%; push $0.10, console rotation window, cost 0.08% round trip; 5% risk size",
+    "entry_rule": "On each closed 5m bar: close 6h move down 1% or more and 5m close move down 1% or more, and no watch/trade in the last 60 minutes of closed time from the coin's last entry -> add watch row at signal close, no confidence floor. Push when watch net reaches $0.10 inside the console rotation window (60-180m); enter at push price. Else no trade.",
+    "exit_rule": "goal 5% and stop 1.5% below push entry; sell half at first goal; trail the rest 1.5% under the high after the partial; hold cap 240m; 5% risk size capped at $1,000 start stake.",
+    "backtest": {
+      "tune_net": 190.68,
+      "tune_n": 43,
+      "test_net": 27.79,
+      "test_n": 47,
+      "shuffle_max": 24.63,
+      "shuffle_test_n": 47
+    },
+    "survivor_source": {
+      "variant": "champion_mover_variant2_2026_12_21",
+      "coin": "ETCUSD",
+      "family": "dip",
+      "entry": "dip_t6_1_t5_1",
+      "exit": "g5_s1.5_h240_half_trail",
+      "cooldown_min": 60,
+      "entry_label": "down 1% over 6h, then down 1% in 5m",
+      "exit_label": "goal 5%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+      "monthly_test": {
+        "2026-07": {
+          "n": 2,
+          "net": 24.47,
+          "wins": 1
+        },
+        "2026-08": {
+          "n": 4,
+          "net": 13.59,
+          "wins": 2
+        },
+        "2026-09": {
+          "n": 11,
+          "net": -15.97,
+          "wins": 5
+        },
+        "2026-10": {
+          "n": 9,
+          "net": 59.63,
+          "wins": 6
+        },
+        "2026-11": {
+          "n": 10,
+          "net": -18.62,
+          "wins": 4
+        },
+        "2026-12": {
+          "n": 11,
+          "net": -35.31,
+          "wins": 4
+        }
+      }
     }
   }
 }

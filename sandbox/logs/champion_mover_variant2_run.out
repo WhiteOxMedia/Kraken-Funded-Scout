@@ -1,0 +1,54 @@
+2026-12-21 21:27:06Z start variant2 eligible=30 dropped=12 wanted=30 workers=10 shuffles=20
+2026-12-21 21:27:17Z BTCUSD done 2.7s up=tune 84.82(12) test -47.08(16) shuf=-41.37 surv=False dip=tune 143.24(15) test -22.38(19) shuf=-17.1 surv=False
+2026-12-21 21:27:18Z ETHUSD done 3.6s up=tune 228.52(39) test 37.17(28) shuf=74.78 surv=False dip=tune 124.77(50) test -75.44(38) shuf=-28.77 surv=False
+2026-12-21 21:27:20Z AVAXUSD done 5.1s up=tune 109.44(56) test 5.61(58) shuf=115.35 surv=False dip=tune 138.77(258) test 13.13(223) shuf=68.87 surv=False
+2026-12-21 21:27:23Z DOTUSD done 8.1s up=tune 280.22(71) test -177.33(79) shuf=-60.08 surv=False dip=tune 152.69(217) test -273.02(169) shuf=-33.12 surv=False
+2026-12-21 21:27:25Z ADAUSD done 5.5s up=tune 117.26(62) test -106.94(80) shuf=-70.73 surv=False dip=tune 125.77(57) test -61.39(48) shuf=54.03 surv=False
+2026-12-21 21:27:26Z CRVUSD done 11.5s up=tune 74.63(75) test -182.59(95) shuf=-108.72 surv=False dip=tune 270.02(221) test 95.5(206) shuf=408.86 surv=False
+2026-12-21 21:27:27Z FILUSD done 9.4s up=tune 174.49(141) test -22.55(144) shuf=88.51 surv=False dip=tune 295.21(86) test -60.33(92) shuf=-5.01 surv=False
+2026-12-21 21:27:30Z SOLUSD done 3.6s up=tune 36.41(41) test -64.85(32) shuf=15.73 surv=False dip=tune 114.68(92) test -75.44(58) shuf=-20.8 surv=False
+2026-12-21 21:27:32Z GRASSUSD done 14.2s up=tune 1034.48(401) test -506.89(345) shuf=145.73 surv=False dip=tune 871.64(437) test 711.91(346) shuf=781.7 surv=False
+2026-12-21 21:27:33Z XRPUSD done 5.4s up=tune 216.17(74) test 106.23(67) shuf=132.93 surv=False dip=tune 98.07(10) test -99.52(11) shuf=-74.67 surv=False
+2026-12-21 21:27:35Z LDOUSD done 9.6s up=tune 137.53(108) test -257.81(145) shuf=-150.56 surv=False dip=tune 533.14(233) test 85.79(235) shuf=71.3 surv=True
+2026-12-21 21:27:37Z TRUMPUSD done 10.3s up=tune 338.22(53) test 182.88(83) shuf=69.52 surv=True dip=tune 244.38(213) test -257.83(265) shuf=18.94 surv=False
+2026-12-21 21:27:38Z KAITOUSD done 14.5s up=tune 302.87(323) test 49.86(349) shuf=180.4 surv=False dip=tune 309.46(142) test -58.32(225) shuf=169.65 surv=False
+2026-12-21 21:27:41Z APTUSD done 12.6s up=tune 85.56(33) test 33.16(41) shuf=120.5 surv=False dip=tune 301.69(84) test -58.9(68) shuf=-45.33 surv=False
+2026-12-21 21:27:42Z MOODENGUSD done 15.1s up=tune 694.08(148) test -216.23(107) shuf=66.05 surv=False dip=tune 264.42(80) test -150.6(37) shuf=-18.49 surv=False
+2026-12-21 21:27:43Z ETCUSD done 12.9s up=tune 66.59(22) test 16.08(28) shuf=18.79 surv=False dip=tune 190.68(43) test 27.79(47) shuf=24.63 surv=True
+2026-12-21 21:27:44Z POLUSD done 9.2s up=tune 188.67(82) test -36.6(76) shuf=11.79 surv=False dip=tune 232.12(152) test 47.41(121) shuf=177.47 surv=False
+2026-12-21 21:27:45Z JUPUSD done 12.6s up=tune 356.19(298) test 400.33(268) shuf=544.05 surv=False dip=tune 473.4(227) test 100.23(234) shuf=236.66 surv=False
+2026-12-21 21:27:46Z TRXUSD done 3.2s up=tune 14.0(2) test -56.38(8) shuf=-36.51 surv=False dip=tune -10.32(10) test -87.57(22) shuf=-90.59 surv=False
+2026-12-21 21:27:49Z TAOUSD done 11.2s up=tune 545.18(245) test -36.48(120) shuf=21.6 surv=False dip=tune 556.8(161) test 36.17(94) shuf=281.01 surv=False
+2026-12-21 21:27:49Z POPCATUSD done 16.4s up=tune 41.23(56) test -13.85(29) shuf=8.62 surv=False dip=tune 478.97(35) test 189.91(24) shuf=192.55 surv=False
+2026-12-21 21:27:50Z STXUSD done 14.8s up=tune 387.67(202) test 43.96(270) shuf=201.05 surv=False dip=tune 92.45(284) test 146.83(356) shuf=272.8 surv=False
+2026-12-21 21:27:51Z SUIUSD done 13.5s up=tune 199.3(54) test -60.0(46) shuf=3.12 surv=False dip=tune 171.79(255) test -265.0(197) shuf=-159.88 surv=False
+2026-12-21 21:27:51Z ASTERUSD done 9.5s up=tune 49.24(62) test -23.63(18) shuf=68.7 surv=False dip=tune 431.32(76) test -6.92(51) shuf=17.63 surv=False
+2026-12-21 21:27:54Z VIRTUALUSD done 11.1s up=tune 211.53(43) test -97.2(21) shuf=-60.2 surv=False dip=tune 710.35(86) test 9.47(52) shuf=57.54 surv=False
+2026-12-21 21:27:55Z JTOUSD done 25.6s up=tune 1449.32(346) test -587.29(289) shuf=-124.27 surv=False dip=tune 411.31(183) test -264.45(157) shuf=-68.49 surv=False
+2026-12-21 21:27:57Z WIFUSD done 15.3s up=tune 497.35(377) test 32.56(313) shuf=295.66 surv=False dip=tune 324.65(262) test 438.28(201) shuf=524.78 surv=False
+2026-12-21 21:27:58Z TIAUSD done 17.2s up=tune 624.05(426) test -195.85(428) shuf=90.28 surv=False dip=tune 370.65(40) test 52.36(47) shuf=134.98 surv=False
+2026-12-21 21:28:02Z ZECUSD done 13.2s up=tune 790.14(350) test 479.02(299) shuf=655.77 surv=False dip=tune 532.55(443) test 26.96(343) shuf=386.54 surv=False
+2026-12-21 21:28:04Z XPLUSD done 19.2s up=tune 596.15(73) test -83.85(49) shuf=79.43 surv=False dip=tune 816.91(587) test 118.48(440) shuf=342.24 surv=False
+2026-12-21 21:28:05Z loading coins for strongest mode...
+2026-12-21 21:28:43Z coins loaded for strongest mode
+2026-12-21 21:28:43Z strongest up up_t6_1_t5_0.5 events tune=27002 test=23272
+2026-12-21 21:28:46Z strongest up up_t6_1_t5_1 events tune=5688 test=4568
+2026-12-21 21:28:48Z strongest up up_t6_1_t5_1.5 events tune=1782 test=1368
+2026-12-21 21:28:50Z strongest up up_t6_2_t5_0.5 events tune=20294 test=17302
+2026-12-21 21:28:53Z strongest up up_t6_2_t5_1 events tune=4779 test=3877
+2026-12-21 21:28:56Z strongest up up_t6_2_t5_1.5 events tune=1583 test=1215
+2026-12-21 21:28:57Z strongest up up_t6_3_t5_0.5 events tune=14758 test=12533
+2026-12-21 21:28:59Z strongest up up_t6_3_t5_1 events tune=3965 test=3181
+2026-12-21 21:29:01Z strongest up up_t6_3_t5_1.5 events tune=1365 test=1048
+2026-12-21 21:29:17Z strongest up selected up_t6_2_t5_0.5/60/g8_s2.5_h120_half_trail tune=1382.52(1404) test=206.3(1264) shuf=728.64 surv=False
+2026-12-21 21:29:17Z strongest dip dip_t6_1_t5_0.5 events tune=24810 test=20878
+2026-12-21 21:29:21Z strongest dip dip_t6_1_t5_1 events tune=4753 test=4007
+2026-12-21 21:29:23Z strongest dip dip_t6_1_t5_1.5 events tune=1371 test=1330
+2026-12-21 21:29:24Z strongest dip dip_t6_2_t5_0.5 events tune=17932 test=15299
+2026-12-21 21:29:27Z strongest dip dip_t6_2_t5_1 events tune=3992 test=3397
+2026-12-21 21:29:28Z strongest dip dip_t6_2_t5_1.5 events tune=1229 test=1208
+2026-12-21 21:29:29Z strongest dip dip_t6_3_t5_0.5 events tune=12287 test=10589
+2026-12-21 21:29:32Z strongest dip dip_t6_3_t5_1 events tune=3177 test=2709
+2026-12-21 21:29:33Z strongest dip dip_t6_3_t5_1.5 events tune=1035 test=1046
+2026-12-21 21:29:49Z strongest dip selected dip_t6_1_t5_0.5/60/g5_s1.5_h240_half_trail tune=1949.93(1126) test=-759.75(1076) shuf=-475.59 surv=False
+2026-12-21 21:29:49Z done variant2 tested=30 elapsed=162.9s

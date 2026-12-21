@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T21:09:28+00:00",
+ "generated_at": "2026-12-21T21:34:06+00:00",
  "book": "champ_aixbt_dip_3pct_0p5pct_g3_s1p5_h60",
  "coin": "AIXBTUSD",
  "pair": "AIXBT/USD",
@@ -27,11 +27,11 @@
  },
  "started_at": "2026-12-21T21:02:28+00:00",
  "started_ts": 1797886948.010229,
- "last_check_at": "2026-12-21T21:09:13+00:00",
+ "last_check_at": "2026-12-21T21:33:49+00:00",
  "heartbeat": {
   "path": "logs/paper_forward_champ_aixbt_dip_3pct_0p5pct_g3_s1p5_h60.hb",
-  "timestamp": 1797887368.4605927,
-  "age_s": 0.0,
+  "timestamp": 1797888846.544889,
+  "age_s": 0.2,
   "interval_s": 15.0
  },
  "pid": 29488,
