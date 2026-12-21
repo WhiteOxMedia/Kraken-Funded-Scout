@@ -645,7 +645,7 @@ def _write_plate_cache_state() -> dict:
 
 
 def _pick_vs_pick_lines() -> list[str]:
-    """Read the running racer-vs-champion pick score from disk."""
+    """Read the running champion-mover-vs-racer pick score from disk."""
     p = Path(os.environ.get("SCOUT_PICK_VS_PICK_SCORE") or
              (Path(__file__).resolve().parent / "pick_vs_pick_score.json"))
     try:
@@ -657,10 +657,11 @@ def _pick_vs_pick_lines() -> list[str]:
     if not sc:
         return ["Wait for the first paper pick pair."]
     return [
-        f"Racer picks <span class='dim'>......</span> {sc.get('racer_wins', 0)} wins "
+        f"Racer picks <span class='dim'>.......</span> {sc.get('racer_wins', 0)} wins "
         f"· net ${float(sc.get('racer_net') or 0):+,.2f}",
-        f"Champion picks <span class='dim'>...</span> {sc.get('champion_wins', 0)} wins "
-        f"· net ${float(sc.get('champion_net') or 0):+,.2f}",
+        f"Champion mover picks <span class='dim'>...</span> "
+        f"{sc.get('champion_mover_wins', 0)} wins "
+        f"· net ${float(sc.get('champion_mover_net') or 0):+,.2f}",
         f"Pairs closed <span class='dim'>.....</span> {sc.get('pairs_closed', 0)}"
         f" · open {sc.get('pairs_open', 0)} · ties {sc.get('ties', 0)}"
         f" · leader {sc.get('leader') or 'waiting'}",
@@ -668,13 +669,144 @@ def _pick_vs_pick_lines() -> list[str]:
 
 
 def _render_pick_vs_pick():
-    with st.expander("🥊 PICK AGAINST PICK — racer vs champion (paper, "
+    with st.expander("🥊 PICK AGAINST PICK — champion mover vs racer (paper, "
                      "sent:false)", expanded=False):
-        st.markdown(plate("🥊 PICK AGAINST PICK — live",
+        st.markdown(plate("🥊 PICK AGAINST PICK — champion mover vs racer",
                           lcd(_pick_vs_pick_lines())),
                     unsafe_allow_html=True)
-        st.caption("Paper only. Racer own pick and scanner champion pick enter "
-                   "with the same exits and the same size. No phone push.")
+        st.caption("Paper only. Racer own thrust pick and champion mover pick "
+                   "enter as separate picks with the same exits and the same "
+                   "size. No phone push.")
+
+
+def _daily_health_result_path() -> Path:
+    p = os.environ.get("SCOUT_DAILY_HEALTH_RESULT")
+    if p:
+        return Path(p)
+    return Path(__file__).resolve().parent / "daily_health_check.json"
+
+
+def _daily_health_check_lines(result_path=None) -> list[str]:
+    """Read the one daily health result file and format the panel lines."""
+    p = Path(result_path) if result_path else _daily_health_result_path()
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(doc, dict):
+            doc = {}
+    except Exception:
+        return ["No daily health result yet.",
+                f"Waiting for the daily job to write {p.name}."]
+    parts = doc.get("parts") or []
+    counts = doc.get("counts") or {}
+    overall = doc.get("overall") or "UNKNOWN"
+    lines = [
+        f"OVERALL <b>{overall}</b> · checked {doc.get('checked_at') or '—'}"
+        f" · read-only · sent:{bool(doc.get('sent'))}",
+        f"PASS {counts.get('PASS', 0)} · WARN {counts.get('WARN', 0)}"
+        f" · FAIL {counts.get('FAIL', 0)}",
+    ]
+    for part in parts:
+        st = part.get("status") or "UNKNOWN"
+        lines.append(f"[{st}] {part.get('part')} — {part.get('detail')}")
+    push = doc.get("push") or {}
+    if push.get("skipped"):
+        lines.append(f"phone push: skipped ({push.get('skipped')})")
+    elif overall == "PASS":
+        lines.append("phone push: all good" if doc.get("sent")
+                     else "phone push: not sent")
+    else:
+        lines.append("phone push: " + ("sent" if doc.get("sent")
+                                       else "not sent"))
+    return lines
+
+
+def _sandbox_dir() -> Path:
+    p = os.environ.get("SCOUT_SANDBOX")
+    if p:
+        return Path(p)
+    return Path(__file__).resolve().parent.parent / "scout_sandbox"
+
+
+def _paper_books_lines(sandbox=None) -> list[str]:
+    """Read each of the 11 paper book tallies (8 family + 3 watchpath)."""
+    root = Path(sandbox) if sandbox else _sandbox_dir()
+    files = sorted(list(root.glob("paper_forward_family_rel*_tally.json"))
+                   + list(root.glob("paper_forward_watchpath_*_tally.json")))
+    if not files:
+        return [f"No paper book tallies found in {root}."]
+    lines = [f"{len(files)} paper forward books · live tally read"]
+    for f in files:
+        try:
+            t = json.loads(f.read_text(encoding="utf-8"))
+        except Exception as exc:
+            lines.append(f"[BAD] {f.name} — {exc}")
+            continue
+        try:
+            s_path = f.with_name(f.name.replace("_tally.json", "_state.json"))
+            st = json.loads(s_path.read_text(encoding="utf-8"))
+        except Exception:
+            st = {}
+        book = t.get("book") or f.stem
+        coin = t.get("coin") or st.get("coin") or "—"
+        setting = (st.get("setting") or st.get("rule") or t.get("setting")
+                   or t.get("settings") or "—")
+        if isinstance(setting, dict):
+            setting = ", ".join(f"{k}={v}" for k, v in setting.items())
+        bal = float(t.get("balance") or 0.0)
+        closed = int(t.get("closed_trades") or 0)
+        wr = t.get("win_rate")
+        wr_txt = "n/a" if wr is None else f"{float(wr) * 100:.1f}%"
+        open_val = (t.get("open_position") or t.get("watch_row")
+                    or st.get("open") or st.get("watch"))
+        if not open_val:
+            open_txt = "flat"
+        elif isinstance(open_val, dict):
+            side = open_val.get("side") or open_val.get("action") or "open"
+            pair = open_val.get("pair") or open_val.get("coin") or coin
+            entry = open_val.get("entry") or open_val.get("entry_px") or "?"
+            open_txt = f"{side} {pair} @ {entry}"
+        else:
+            open_txt = str(open_val)
+        fs = t.get("forward_score") or {}
+        watch_only = bool(t.get("watch_only") or st.get("watch_only"))
+        min_n = int(fs.get("min_closed_trades") or 20)
+        if watch_only:
+            pass_txt = "WATCH ONLY — no size"
+        elif fs:
+            pass_txt = (f"{fs.get('status') or 'pending'} "
+                        f"({closed}/{min_n} closed) · "
+                        f"{'PASS' if fs.get('passes') else 'not passed'}")
+            reasons = fs.get("fail_reasons") or []
+            if reasons:
+                pass_txt += " · " + "; ".join(str(x) for x in reasons[:2])
+        else:
+            pass_txt = (f"{t.get('status') or 'paper_forward'} · "
+                        f"pending ({closed}/{min_n} closed)")
+        lines.append(
+            f"<b>{book}</b> · {coin} · bal ${bal:,.2f} · closed {closed}"
+            f" · WR {wr_txt} · open {open_txt} · pass {pass_txt}")
+        lines.append(f"    settings: {setting}")
+    return lines
+
+
+def _render_daily_health_check():
+    with st.expander("🩺 DAILY HEALTH CHECK — one pass a day, read-only",
+                     expanded=False):
+        st.markdown(plate("🩺 DAILY HEALTH CHECK — live",
+                          lcd(_daily_health_check_lines())),
+                    unsafe_allow_html=True)
+        st.caption("Written once a day by daily_health_check.py. Read-only on "
+                   "money and rules: no restarts, no dial changes, no orders.")
+
+
+def _render_paper_books():
+    with st.expander("📚 PAPER BOOKS — 11 forward books (paper, sent:false)",
+                     expanded=False):
+        st.markdown(plate("📚 PAPER BOOKS — live tallies",
+                          lcd(_paper_books_lines())),
+                    unsafe_allow_html=True)
+        st.caption("Reads the 8 family-relative tallies and the 3 watch-path "
+                   "tallies on every refresh. Paper only; no phone push.")
 
 
 def _render_master_diagnostics():
@@ -2952,6 +3084,8 @@ def render_master(cfg: TradingConfig, kraken):
     # diag_cachesweep's offline audit.
     _render_master_diagnostics()
     _render_pick_vs_pick()
+    _render_daily_health_check()
+    _render_paper_books()
 
 
 def _funnel_plate_rows(rot_key: str, sup_rows: list, fire_rows: list):

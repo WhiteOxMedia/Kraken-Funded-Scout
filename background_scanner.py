@@ -3138,13 +3138,97 @@ def _worth_floor_frac() -> float:
 STALE_MOVE_H = 2.0
 STALE_MOVE_DROP_PCT = 1.5
 
+# ── THE PER-COIN PREDICTION MATRIX GOAL ────────────────────────────────
+# The goal watch reads each coin's goal from coin_prediction_models.json.
+# Each call re-reads the matrix when its file timestamp changes, so a newly
+# recorded proven setup (for example AVAX dip G5%) takes effect without a
+# restart.  The rotation window stays part of the goal path: open watch rows
+# keep their stamped goal, and coins without a matrix model keep the existing
+# rotation/day Volatility Engine goal below.
+PREDICTION_MODELS_FILE = (Path(__file__).resolve().parent.parent
+                          / "scout_sandbox" / "coin_prediction_models.json")
+_matrix_goal_cache = {"key": None, "goals": {}}
+
+
+def _coin_key(pair: str) -> str:
+    return str(pair or "").upper().replace("/", "").replace("-", "").strip()
+
+
+def _model_goal_pct(model: dict):
+    """Pull one model's percent goal: goal_pct is %, exit.goal is fraction."""
+    if not isinstance(model, dict):
+        return None
+    try:
+        v = float(model.get("goal_pct"))
+        if v > 0:
+            return v
+    except (TypeError, ValueError):
+        pass
+    ex = model.get("exit") if isinstance(model.get("exit"), dict) else {}
+    for src, key in ((ex, "goal_pct"), (ex, "goal"), (model, "goal")):
+        try:
+            v = float(src.get(key))
+        except (TypeError, ValueError):
+            continue
+        if v <= 0:
+            continue
+        if key == "goal" and v <= 1.0:
+            v *= 100.0
+        return v
+    return None
+
+
+def _prediction_matrix_goal_pct(pair: str, now=None):
+    """Per-coin goal from the prediction matrix, re-read for this rotation."""
+    try:
+        _rotation_window(now or _now_mst())
+    except Exception:
+        pass
+    try:
+        p = Path(PREDICTION_MODELS_FILE)
+        st = p.stat()
+        key = (str(p), st.st_mtime_ns, st.st_size)
+        if _matrix_goal_cache.get("key") != key:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+            goals = {}
+            for coin, models in (doc.get("models") or {}).items():
+                if isinstance(models, dict):
+                    models = [models]
+                best, best_rank = None, -1
+                for m in models or []:
+                    g = _model_goal_pct(m)
+                    if g is None or g <= 0:
+                        continue
+                    status = str((m or {}).get("status") or "").lower()
+                    rank = 2 if status in ("paper_forward", "proven",
+                                           "active", "proven_contest_setup") \
+                        else (1 if status else 0)
+                    if rank > best_rank:
+                        best, best_rank = g, rank
+                if best is not None:
+                    goals[_coin_key(coin)] = float(best)
+            _matrix_goal_cache["key"] = key
+            _matrix_goal_cache["goals"] = goals
+        return _matrix_goal_cache["goals"].get(_coin_key(pair))
+    except Exception as exc:
+        logger.debug("prediction matrix goal unavailable for %s: %s",
+                     pair, exc)
+        return None
+
 
 def _window_goal_pct(pair: str) -> float:
-    """The trade's % goal: the Volatility Engine's expected move (standard
-    threshold) for this coin at this rotation/day — the 'market analysis'
-    that sets 1-3% goals. Clamped to the band; moderate default when the
-    profile is young. The overwatch's micro goal bias applies to NEW goals
-    only, so an already-stamped watch row keeps the target it was fired on."""
+    """The trade's % goal: the per-coin goal from the prediction matrix when
+    that coin has a model; else the Volatility Engine's expected move
+    (standard threshold) for this coin at this rotation/day.  The matrix path
+    is re-read for the current rotation and is not clamped to the 1-3% band;
+    the fallback stays clamped to the band.  A stamped watch row keeps its
+    target."""
+    try:
+        _mg = _prediction_matrix_goal_pct(pair)
+        if _mg is not None and _mg > 0:
+            return float(_mg)
+    except Exception as exc:
+        logger.debug("matrix goal path skipped for %s: %s", pair, exc)
     base = GOAL_DEFAULT_PCT
     try:
         from volatility_engine import get_move_threshold
