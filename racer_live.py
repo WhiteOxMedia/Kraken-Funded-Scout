@@ -1002,6 +1002,7 @@ def _record_contest_entry(pos: dict, setting: dict) -> None:
         size=float(pos["notional"]), entry_time=pos.get("opened_at") or _now_iso(),
         goal_pct=(round(float(goal) * 100.0, 4) if goal is not None else None),
         setting=setting,
+        push_ts=pos.get("buy_push_ts") or pos.get("opened_at") or _now_iso(),
         note="racer_live entry recorded at open; fill unknown — price from entry push",
     )
     pos["contest_entry_recorded"] = True
@@ -1375,8 +1376,6 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 import pick_vs_pick as _pvp
                 pvp = _pvp
                 pvp_state = pvp.load_state()
-                if susp is None:
-                    pvp.arm_champion(pvp_state, champ, now=ts_now)
             except Exception as _pvp_exc:
                 logger.debug("racer live pick_vs_pick init skipped: %s", _pvp_exc)
             champ_db = ""
@@ -1422,6 +1421,17 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 pvp_size = _risk_values(setting, tier, _pvp_bal)[1]
             except Exception:
                 pvp_size = float(tier.get("slot_usd") or tier.get("start") or 1000.0)
+            if pvp_state is not None:
+                # Paper-only champion mover side for the pick-vs-pick ledger.
+                # This does not place a live entry; racer entries are unchanged.
+                try:
+                    import champion_mover_picks as _cmp
+                    _cmp.sync_pvp(pvp_state, con, ts_now,
+                                  push_usd=push_usd, slot_usd=slot_usd,
+                                  rt_frac=0.0008, now=ts_now)
+                except Exception as _cmp_exc:
+                    logger.warning("champion mover pick_vs_pick sync failed: %s",
+                                   _cmp_exc)
             missed = list(state.get("missed_signals") or [])
             if susp is not None:
                 # Clear stale triggers even when no new bars arrive.

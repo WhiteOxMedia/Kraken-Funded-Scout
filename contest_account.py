@@ -93,6 +93,15 @@ for _t in TIERS.values():
     _t["target_usd"] = round(_t["start"] * PROFIT_TARGET_PCT / 100.0, 2)
 COST_ROUNDTRIP_PCT = 0.08     # the platform spread: 0.04% each side
 
+# Manual-click lag for the Funded forward sim (Dec 21 work order).
+# A hand-followed push fills 15-30 seconds later, priced off the next 1m
+# bar plus half the spread.  Raw push-price tracking stays beside it.
+MANUAL_CLICK_LAG_MIN_SEC = 15.0
+MANUAL_CLICK_LAG_MAX_SEC = 30.0
+MANUAL_CLICK_LAG_DEFAULT_SEC = 20.0
+CACHE_DB = Path(os.environ.get("SCOUT_CACHE_DB")
+                or (Path(__file__).parent / "ohlcv_cache.db"))
+
 # THE SMALLEST TICKET THAT CAN FILL (Dec 11). The old $100 floor was 5.5x the
 # practice cash ($18.10) and refused 98.9% of the signals that reached the bot.
 # $1 is the venue's practical minimum, so a small account can still take a
@@ -1834,16 +1843,131 @@ def _racer_pair(pair: str) -> str:
     return p
 
 
+def manual_click_lag_sec() -> float:
+    """Configurable hand-follow delay (seconds), clamped to 15..30."""
+    raw = os.environ.get("SCOUT_MANUAL_CLICK_LAG_SEC")
+    if raw:
+        try:
+            val = float(raw)
+            if val == val:
+                return max(MANUAL_CLICK_LAG_MIN_SEC,
+                           min(MANUAL_CLICK_LAG_MAX_SEC, val))
+        except (TypeError, ValueError):
+            pass
+    return MANUAL_CLICK_LAG_DEFAULT_SEC
+
+
+def _ts_seconds(value) -> float | None:
+    if value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=MST)
+        return dt.timestamp()
+    except (ValueError, TypeError):
+        return None
+
+
+def _next_1m_bar(pair: str, after_ts: float, cache_path=None) -> tuple[int, float] | None:
+    """Read-only lookup of the next 1m bar after the manual click."""
+    import sqlite3
+    path = Path(cache_path) if cache_path else CACHE_DB
+    if not path.exists():
+        return None
+    cache_pair = _racer_pair(pair).replace("/", "")
+    try:
+        con = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True,
+                              timeout=2)
+        try:
+            con.execute("PRAGMA query_only = ON")
+            row = con.execute(
+                "SELECT ts, close FROM ohlcv1m WHERE pair=? AND ts>? "
+                "ORDER BY ts ASC LIMIT 1", (cache_pair, int(after_ts))).fetchone()
+        finally:
+            con.close()
+    except Exception:
+        return None
+    if not row:
+        return None
+    try:
+        ts, close = int(row[0]), float(row[1])
+    except (TypeError, ValueError):
+        return None
+    return (ts, close) if close > 0 else None
+
+
+def manual_click_fill(pair: str, push_price: float, side: str, *,
+                      push_ts=None, lag_sec: float | None = None,
+                      cache_path=None) -> dict:
+    """Simulate a hand-followed fill after the push, beside the raw push price.
+
+    Fill time = push timestamp + lag (15..30s).  Fill price = next 1m bar
+    close adjusted by half the pair's spread (buy pays up, sell sells down).
+    Falls back to push price when no next bar or cache is available.
+    """
+    push = float(push_price)
+    push_ts = push_ts or _now_iso()
+    push_sec = _ts_seconds(push_ts)
+    if push_sec is None:
+        push_sec = time.time()
+    lag = float(lag_sec) if lag_sec is not None else manual_click_lag_sec()
+    lag = max(MANUAL_CLICK_LAG_MIN_SEC, min(MANUAL_CLICK_LAG_MAX_SEC, lag))
+    click_sec = push_sec + lag
+    bar = _next_1m_bar(pair, click_sec, cache_path)
+    try:
+        import spread_table as _st
+        spread_pct = float(_st.roundtrip_pct(_racer_pair(pair)))
+    except Exception:
+        spread_pct = float(COST_ROUNDTRIP_PCT)
+    half = max(0.0, spread_pct) / 2.0
+    out = {
+        "push_ts": push_ts,
+        "push_price": push,
+        "lag_sec": lag,
+        "click_ts": datetime.fromtimestamp(click_sec, MST).isoformat(),
+        "side": str(side).lower(),
+        "spread_pct": round(spread_pct, 4),
+        "bar_ts": None,
+        "bar_close": None,
+        "fill_price": push,
+        "fill_source": "push_price_fallback",
+        "available": False,
+    }
+    if bar is not None:
+        bar_ts, bar_close = bar
+        if str(side).lower() == "sell":
+            fill = bar_close * (1.0 - half / 100.0)
+        else:
+            fill = bar_close * (1.0 + half / 100.0)
+        out.update({
+            "bar_ts": bar_ts,
+            "bar_close": bar_close,
+            "click_ts": datetime.fromtimestamp(bar_ts, MST).isoformat(),
+            "fill_price": round(fill, 8),
+            "fill_source": "next_1m_bar_plus_spread",
+            "available": True,
+        })
+    return out
+
+
 def record_racer_entry(*, key: str, pair: str, entry: float, size: float,
                        entry_time: str | None = None,
                        goal_pct: float | None = None,
                        setting: dict | None = None,
-                       note: str = "") -> dict:
+                       note: str = "", push_ts: str | None = None,
+                       lag_sec: float | None = None,
+                       cache_path=None) -> dict:
     if not key or not pair:
         raise ValueError("racer entry needs a key and pair")
     if float(entry) <= 0 or float(size) <= 0:
         raise ValueError("racer entry needs positive entry price and size")
     pair = _racer_pair(pair)
+    push_ts = push_ts or entry_time or _now_iso()
+    manual = manual_click_fill(pair, entry, "buy", push_ts=push_ts,
+                               lag_sec=lag_sec, cache_path=cache_path)
     rec = {
         "key": str(key),
         "pair": pair,
@@ -1854,6 +1978,10 @@ def record_racer_entry(*, key: str, pair: str, entry: float, size: float,
         "closed_by": "racer_live",
         "entry_source": "racer_live_push_price",
         "price_source": "push_price",
+        "push_ts": push_ts,
+        "raw_push_price": float(entry),
+        "push_price": float(entry),
+        "manual_fill": manual,
         "setting": dict(setting) if isinstance(setting, dict) else None,
         "note": str(note or "racer_live entry; fill unknown — price from entry push"),
     }
@@ -1880,7 +2008,9 @@ def record_racer_exit(*, key: str | None = None, pair: str,
                       entry_source: str = "racer_live_push_price",
                       real_entry: float | None = None,
                       note: str = "", dedupe_key: str | None = None,
-                      contest_id: str | None = None) -> dict:
+                      contest_id: str | None = None,
+                      lag_sec: float | None = None,
+                      cache_path=None) -> dict:
     """Write one racer close to contest_trades.jsonl and move the balance.
 
     Called once per closed racer trade (exit). The row is appended under the
@@ -1890,6 +2020,10 @@ def record_racer_exit(*, key: str | None = None, pair: str,
         raise ValueError("racer exit needs pair, positive entry/exit/size")
     pair = _racer_pair(pair)
     sold_at = sold_at or _now_iso()
+    raw_exit_push = push_price if push_price is not None else float(exit)
+    manual = manual_click_fill(pair, raw_exit_push, "sell",
+                               push_ts=(push_ts or sold_at),
+                               lag_sec=lag_sec, cache_path=cache_path)
     gross, cost, net = pnl_net_usd(entry, exit, size, pair)
     with _StateLock() as _lk:
         if not _lk.held:
@@ -1930,7 +2064,9 @@ def record_racer_exit(*, key: str | None = None, pair: str,
             "closed_by": str(closed_by),
             "exit_reason": str(exit_reason or "")[:200],
             "push_ts": push_ts or sold_at,
-            "push_price": push_price if push_price is not None else float(exit),
+            "push_price": raw_exit_push,
+            "raw_push_price": raw_exit_push,
+            "manual_fill": manual,
             "signal_entry": signal_entry,
             "entry_source": entry_source,
             "real_entry": real_entry,
