@@ -88,7 +88,7 @@ check("missing log file -> None", ns["_scanned_assets"]() is None)
 td.cleanup()
 
 ns, td = _build(log_text=FRESH, log_name="scanner.log", at_root=True)
-check("root scanner.log fallback parses the live scan set",
+check("root scanner.log is preferred and parses the live scan set",
       ns["_scanned_assets"]() == {"AAVE", "ALGO", "ZEC", "TRUMP"})
 td.cleanup()
 
