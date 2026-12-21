@@ -182,6 +182,20 @@
       "stuck_s": 120,
       "enabled": true
     },
+    "daily_health_check": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Users\\birds\\Workspace\\kraken_scout\\.venv\\Scripts\\python.exe",
+      "script": "daily_health_check.py",
+      "args": [
+        "--loop"
+      ],
+      "heartbeat": "logs/daily_health_check.hb",
+      "pid": "daily_health_check.pid",
+      "log": "logs/daily_health_check.log",
+      "err": "logs/daily_health_check.err",
+      "stuck_s": 180,
+      "enabled": true
+    },
     "watchdog": {
       "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
       "python": "C:\\Python314\\python.exe",
