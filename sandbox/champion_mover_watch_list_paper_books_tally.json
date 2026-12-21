@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T21:39:47+00:00",
+ "generated_at": "2026-12-21T22:15:57+00:00",
  "kind": "watch_list_paper_forward_tally",
  "paper_only": true,
  "sent": false,
@@ -16,7 +16,7 @@
  },
  "books": {
   "champ_xrp_up_3pct_0p5pct_racer_exits": {
-   "generated_at": "2026-12-21T21:39:47+00:00",
+   "generated_at": "2026-12-21T22:15:57+00:00",
    "book": "champ_xrp_up_3pct_0p5pct_racer_exits",
    "coin": "XRPUSD",
    "pair": "XRP/USD",
@@ -46,14 +46,14 @@
    },
    "started_at": "2026-12-21T21:02:27+00:00",
    "started_ts": 1797886947.4267924,
-   "last_check_at": "2026-12-21T21:39:31+00:00",
+   "last_check_at": "2026-12-21T22:15:41+00:00",
    "heartbeat": {
     "path": "logs/paper_forward_champ_xrp_up_3pct_0p5pct_racer_exits.hb",
-    "timestamp": 1797889187.064919,
+    "timestamp": 1797891357.2612672,
     "age_s": 0.1,
     "interval_s": 15.0
    },
-   "pid": 29660,
+   "pid": 4444,
    "fee_model": "contest_pair_spread",
    "fee_round_trip_pct": 0.08,
    "fee_side_pct": 0.04,
@@ -120,7 +120,7 @@
    "recent_trades": []
   },
   "champ_v2_ldo_dip_1pct_0p5pct_cd240_g3_s1p5_h120_half_trail": {
-   "generated_at": "2026-12-21T21:39:47+00:00",
+   "generated_at": "2026-12-21T22:15:57+00:00",
    "book": "champ_v2_ldo_dip_1pct_0p5pct_cd240_g3_s1p5_h120_half_trail",
    "coin": "LDOUSD",
    "pair": "LDO/USD",
@@ -150,14 +150,14 @@
    },
    "started_at": "2026-12-21T21:36:20+00:00",
    "started_ts": 1797888979.6020005,
-   "last_check_at": "2026-12-21T21:39:31+00:00",
+   "last_check_at": "2026-12-21T22:15:42+00:00",
    "heartbeat": {
     "path": "logs/paper_forward_champ_v2_ldo_dip_1pct_0p5pct_cd240_g3_s1p5_h120_half_trail.hb",
-    "timestamp": 1797889187.187712,
-    "age_s": 0.2,
+    "timestamp": 1797891357.3757567,
+    "age_s": 0.1,
     "interval_s": 15.0
    },
-   "pid": 29660,
+   "pid": 4444,
    "fee_model": "contest_pair_spread",
    "fee_round_trip_pct": 0.08,
    "fee_side_pct": 0.04,
@@ -224,7 +224,7 @@
    "recent_trades": []
   },
   "champ_v2_trump_up_1pct_1pct_cd240_g8_s2p5_h240_half_trail": {
-   "generated_at": "2026-12-21T21:39:47+00:00",
+   "generated_at": "2026-12-21T22:15:57+00:00",
    "book": "champ_v2_trump_up_1pct_1pct_cd240_g8_s2p5_h240_half_trail",
    "coin": "TRUMPUSD",
    "pair": "TRUMP/USD",
@@ -254,14 +254,14 @@
    },
    "started_at": "2026-12-21T21:36:20+00:00",
    "started_ts": 1797888980.0894299,
-   "last_check_at": "2026-12-21T21:39:31+00:00",
+   "last_check_at": "2026-12-21T22:15:42+00:00",
    "heartbeat": {
     "path": "logs/paper_forward_champ_v2_trump_up_1pct_1pct_cd240_g8_s2p5_h240_half_trail.hb",
-    "timestamp": 1797889187.399481,
+    "timestamp": 1797891357.4657388,
     "age_s": 0.1,
     "interval_s": 15.0
    },
-   "pid": 29660,
+   "pid": 4444,
    "fee_model": "contest_pair_spread",
    "fee_round_trip_pct": 0.08,
    "fee_side_pct": 0.04,
@@ -324,110 +324,6 @@
     "test_n": 83,
     "shuffle_max": 69.52,
     "shuffle_test_n": 83
-   },
-   "recent_trades": []
-  },
-  "champ_v2_etc_dip_1pct_1pct_cd60_g5_s1p5_h240_half_trail": {
-   "generated_at": "2026-12-21T21:39:47+00:00",
-   "book": "champ_v2_etc_dip_1pct_1pct_cd60_g5_s1p5_h240_half_trail",
-   "coin": "ETCUSD",
-   "pair": "ETC/USD",
-   "relative": 0,
-   "model_id": "champ_v2_etc_dip_1pct_1pct_cd60_g5_s1p5_h240_half_trail_paper",
-   "status": "paper_forward",
-   "paper_only": true,
-   "sent": false,
-   "phone_push": false,
-   "live_config_changed": false,
-   "thin": false,
-   "thin_reason": null,
-   "settings": {
-    "push_usd": 0.1,
-    "window_min": null,
-    "trail_mode": "after_goal",
-    "trail": 0.015,
-    "conf_floor": null,
-    "goal": 0.05,
-    "hold_hours": 4.0,
-    "risk_pct": 0.05,
-    "chart": "5m",
-    "entry_family": "champion_mover",
-    "stop_pct": 0.015,
-    "cooldown_min": 60,
-    "partial_at_goal": true
-   },
-   "started_at": "2026-12-21T21:36:20+00:00",
-   "started_ts": 1797888980.1619096,
-   "last_check_at": "2026-12-21T21:39:32+00:00",
-   "heartbeat": {
-    "path": "logs/paper_forward_champ_v2_etc_dip_1pct_1pct_cd60_g5_s1p5_h240_half_trail.hb",
-    "timestamp": 1797889187.492987,
-    "age_s": 0.1,
-    "interval_s": 15.0
-   },
-   "pid": 29660,
-   "fee_model": "contest_pair_spread",
-   "fee_round_trip_pct": 0.08,
-   "fee_side_pct": 0.04,
-   "stake_usd": 1000.0,
-   "start_balance": 1000.0,
-   "balance": 1000.0,
-   "realized_pnl": 0.0,
-   "closed_trades": 0,
-   "wins": 0,
-   "losses": 0,
-   "win_rate": null,
-   "loss_streak": 0,
-   "max_loss_streak": 0,
-   "watch_only": false,
-   "size_enabled": true,
-   "watch_only_reason": null,
-   "open_position": null,
-   "watch_row": null,
-   "counters": {
-    "watch_added": 0,
-    "no_push": 0,
-    "rejected_conf": 0,
-    "skipped_active": 0,
-    "skipped_cooldown": 0
-   },
-   "forward_pass_rule": {
-    "text": "Pass only when ALL are true after at least 20 closed trades: (1) both halves of the closed trades pay (first floor(n/2) trades net > 0 and remaining trades net > 0); (2) the book's net per closed trade beats the 20-shuffle test maximum per trade from its backtest. Any 3 consecutive losing closed trades moves the book to watch-list only with no size (watch_only=true, size_enabled=false) until manually reset.",
-    "min_closed_trades": 20,
-    "halves": "first floor(n/2) closed trades vs remaining closed trades; both net > 0",
-    "shuffle_benchmark_per_trade": 0.524,
-    "shuffle_benchmark_source": "backtest 20-shuffle test max / backtest test trade count",
-    "backtest_shuffle_max_usd": 24.63,
-    "backtest_shuffle_test_n": 47,
-    "consecutive_loss_limit": 3,
-    "watch_only_action": "watch list only, no size (no new position opens)"
-   },
-   "forward_score": {
-    "status": "pending",
-    "closed_trades": 0,
-    "min_closed_trades": 20,
-    "first_half_trades": 0,
-    "second_half_trades": 0,
-    "first_half_net": 0.0,
-    "second_half_net": 0.0,
-    "both_halves_pay": null,
-    "total_net": 0,
-    "book_net_per_trade": null,
-    "shuffle_benchmark_per_trade": 0.524,
-    "shuffle_benchmark_total_for_closed_trades": 0.0,
-    "beats_shuffle": null,
-    "passes": false,
-    "fail_reasons": [
-     "needs 20 more closed trades"
-    ]
-   },
-   "backtest_reference": {
-    "tune_net": 190.68,
-    "tune_n": 43,
-    "test_net": 27.79,
-    "test_n": 47,
-    "shuffle_max": 24.63,
-    "shuffle_test_n": 47
    },
    "recent_trades": []
   }

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T21:39:47+00:00",
+ "generated_at": "2026-12-21T22:15:57+00:00",
  "book": "champ_v2_trump_up_1pct_1pct_cd240_g8_s2p5_h240_half_trail",
  "coin": "TRUMPUSD",
  "pair": "TRUMP/USD",
@@ -29,14 +29,14 @@
  },
  "started_at": "2026-12-21T21:36:20+00:00",
  "started_ts": 1797888980.0894299,
- "last_check_at": "2026-12-21T21:39:31+00:00",
+ "last_check_at": "2026-12-21T22:15:42+00:00",
  "heartbeat": {
   "path": "logs/paper_forward_champ_v2_trump_up_1pct_1pct_cd240_g8_s2p5_h240_half_trail.hb",
-  "timestamp": 1797889187.399481,
+  "timestamp": 1797891357.4657388,
   "age_s": 0.1,
   "interval_s": 15.0
  },
- "pid": 29660,
+ "pid": 4444,
  "fee_model": "contest_pair_spread",
  "fee_round_trip_pct": 0.08,
  "fee_side_pct": 0.04,

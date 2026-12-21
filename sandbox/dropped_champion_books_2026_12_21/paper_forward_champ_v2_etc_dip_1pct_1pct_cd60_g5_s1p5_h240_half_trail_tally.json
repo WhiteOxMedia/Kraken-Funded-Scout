@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T21:39:47+00:00",
+ "generated_at": "2026-12-21T22:02:25+00:00",
  "book": "champ_v2_etc_dip_1pct_1pct_cd60_g5_s1p5_h240_half_trail",
  "coin": "ETCUSD",
  "pair": "ETC/USD",
@@ -29,10 +29,10 @@
  },
  "started_at": "2026-12-21T21:36:20+00:00",
  "started_ts": 1797888980.1619096,
- "last_check_at": "2026-12-21T21:39:32+00:00",
+ "last_check_at": "2026-12-21T22:02:10+00:00",
  "heartbeat": {
   "path": "logs/paper_forward_champ_v2_etc_dip_1pct_1pct_cd60_g5_s1p5_h240_half_trail.hb",
-  "timestamp": 1797889187.492987,
+  "timestamp": 1797890545.50656,
   "age_s": 0.1,
   "interval_s": 15.0
  },
