@@ -84,3 +84,53 @@ def dial_on(name: str) -> bool:
 def dial_states() -> dict:
     """Current state of every dial (for the console and reports)."""
     return {name: dial_on(name) for name in DIALS}
+
+
+def dial_why(name: str) -> str:
+    """Short reason for the current dial state (env, file, or default)."""
+    if name not in DIALS:
+        return "unknown dial name"
+    env_key = name.upper()
+    env = os.environ.get(env_key)
+    if env is not None:
+        return f"env {env_key}={env!r} (ON only when '1')"
+    path = dial_path(name)
+    if not path.exists():
+        return f"no dial file {path.name}; default OFF"
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return f"unreadable dial file {path.name} ({type(exc).__name__}); default OFF"
+    if isinstance(doc, dict):
+        val = doc.get(name, doc.get("wired", ""))
+    else:
+        val = doc
+    return f"{path.name}: {name if isinstance(doc, dict) and name in doc else 'wired'}={val!r}"
+
+
+def dial_table() -> list[dict]:
+    """All 18 dials with state and why (stable DIALS order)."""
+    return [{"name": name, "state": dial_on(name), "why": dial_why(name)}
+            for name in DIALS]
+
+
+def format_dial_table(rows: list[dict] | None = None) -> str:
+    rows = rows if rows is not None else dial_table()
+    w_name = max([len("DIAL")] + [len(r["name"]) for r in rows])
+    lines = [f"{'DIAL'.ljust(w_name)}  STATE  WHY",
+             f"{'-' * w_name}  -----  ---"]
+    for r in rows:
+        state = "ON" if r["state"] else "OFF"
+        lines.append(f"{r['name'].ljust(w_name)}  {state:<5}  {r['why']}")
+    on = sum(1 for r in rows if r["state"])
+    lines.append(f"\nTOTAL: {len(rows)} dials, {on} ON, {len(rows) - on} OFF")
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    import sys
+    if "--table" in sys.argv:
+        print(format_dial_table())
+    else:
+        print(format_dial_table())
+        print("\nUsage: python plate_wiring.py --table")
