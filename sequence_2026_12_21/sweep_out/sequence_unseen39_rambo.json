@@ -1,0 +1,5779 @@
+{
+  "format": "scout_sequence_unseen39_result_v1",
+  "kind": "sequence_unseen39_dip_hump_discovery",
+  "created_at": "2026-12-21T20:46:27.885982+00:00",
+  "batch": "rambo",
+  "worker": "Rambo",
+  "paper_only": true,
+  "live_config_changed": false,
+  "book_started": false,
+  "branch": "sandbox-results",
+  "discovery_only": true,
+  "must_revalidate_on_main_tape": true,
+  "tape": {
+    "file": "sequence_2026_12_21/race_bars_back.npz",
+    "slice": "last 39 days of the 263-day file",
+    "start": "2026-08-13",
+    "end": "2026-09-21",
+    "days": 39,
+    "minutes": 56160,
+    "coins": [
+      "ADAUSD",
+      "AVAXUSD",
+      "BTCUSD",
+      "ETHUSD",
+      "HYPEUSD",
+      "NEARUSD",
+      "SOLUSD",
+      "SUIUSD",
+      "TAOUSD",
+      "TRXUSD",
+      "UNIUSD",
+      "XRPUSD",
+      "ZECUSD"
+    ],
+    "note": "Tuned main tape is the first 224 days 2026-01-01..2026-08-12. These 39 days 2026-08-13..2026-09-21 were never read in the tune or prior AVAX checks."
+  },
+  "grid": {
+    "patterns": [
+      "hump",
+      "dip"
+    ],
+    "windows_min": [
+      5,
+      15
+    ],
+    "entry_moves_pct": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "pullback_frac_of_move": 0.25,
+    "stop_pct": "same as entry move",
+    "goals_pct": [
+      2.0,
+      3.0,
+      5.0
+    ],
+    "holds_min": [
+      60,
+      120,
+      240
+    ],
+    "settings_per_coin_pattern": 108,
+    "coin_pattern_rows": 26,
+    "total_settings": 2808
+  },
+  "cost": {
+    "cost_rt": 0.0008,
+    "path": "Kraken Funded (Scout) 0.08% round trip",
+    "charged": "once on exit"
+  },
+  "selection": {
+    "best_setting_rule": "highest average net per trade on the 39 days; trades >= 1; same tie-break as the earlier coin scan",
+    "pays_rule": "best setting has trades > 0 and avg net > 0",
+    "walk_rule": "one position at a time; $1,000 start; order = min($1,000, 5% * balance / stop); cost 0.08%; floor $970 checked on worst open mark and realised close; full 39-day path walked for worst balance"
+  },
+  "locked_avax_dip_check": {
+    "label": "locked old AVAXUSD dip W15 X2.5% P0.25 G5% H60 no trail 1 pos",
+    "grid": {
+      "window_min": 15,
+      "entry_move_pct": 2.5,
+      "stop_pct": 2.5,
+      "pullback_or_bounce_pct": 0.625,
+      "goal_pct": 5.0,
+      "hold_min": 60,
+      "signals": 12,
+      "trades": 12,
+      "wins": 7,
+      "losses": 5,
+      "total_net_pct": 2.78203,
+      "avg_net_pct": 0.231836
+    },
+    "walk": {
+      "start_balance": 1000.0,
+      "floor": 970.0,
+      "slot_usd": 1000.0,
+      "risk_pct": 0.05,
+      "stop_pct": 2.5,
+      "trades": 8,
+      "wins": 6,
+      "losses": 2,
+      "total_net_pct": 2.800233,
+      "avg_net_pct_per_trade": 0.350029,
+      "final_balance": 1028.0023,
+      "total_pnl_usd": 28.0023,
+      "worst_balance": 992.7597,
+      "floor_touched": false,
+      "floor_touch": null,
+      "floor_safe": true
+    },
+    "walk_trade_details": [
+      {
+        "entry_date": "2026-08-21",
+        "exit_date": "2026-08-21",
+        "outcome": "time",
+        "net_pct": 1.382495,
+        "worst_net_pct": -0.724034
+      },
+      {
+        "entry_date": "2026-08-22",
+        "exit_date": "2026-08-22",
+        "outcome": "time",
+        "net_pct": 1.429685,
+        "worst_net_pct": -0.146802
+      },
+      {
+        "entry_date": "2026-09-15",
+        "exit_date": "2026-09-15",
+        "outcome": "time",
+        "net_pct": 0.510656,
+        "worst_net_pct": 0.290878
+      },
+      {
+        "entry_date": "2026-09-19",
+        "exit_date": "2026-09-19",
+        "outcome": "time",
+        "net_pct": 2.481579,
+        "worst_net_pct": -0.353679
+      },
+      {
+        "entry_date": "2026-09-20",
+        "exit_date": "2026-09-20",
+        "outcome": "stop",
+        "net_pct": -2.58,
+        "worst_net_pct": -3.271595
+      },
+      {
+        "entry_date": "2026-09-20",
+        "exit_date": "2026-09-20",
+        "outcome": "stop",
+        "net_pct": -2.58,
+        "worst_net_pct": -2.588026
+      },
+      {
+        "entry_date": "2026-09-20",
+        "exit_date": "2026-09-20",
+        "outcome": "time",
+        "net_pct": 1.260201,
+        "worst_net_pct": -0.410197
+      },
+      {
+        "entry_date": "2026-09-20",
+        "exit_date": "2026-09-20",
+        "outcome": "time",
+        "net_pct": 0.895617,
+        "worst_net_pct": -0.314869
+      }
+    ]
+  },
+  "main_tape_reference": {
+    "file": "sweep_out/sequence_coins_rambo.json",
+    "tape": "2026-01-01..2026-08-12 (224 days)",
+    "passed_rows": [
+      {
+        "coin": "AVAXUSD",
+        "pattern": "dip",
+        "paid_on_39": true,
+        "trades": 58,
+        "total_net_pct": 55.817906,
+        "avg_net_pct": 0.962378,
+        "walk_worst_balance": 999.2,
+        "walk_floor_safe": true
+      },
+      {
+        "coin": "ZECUSD",
+        "pattern": "hump",
+        "paid_on_39": true,
+        "trades": 69,
+        "total_net_pct": 64.029165,
+        "avg_net_pct": 0.927959,
+        "walk_worst_balance": 944.2645,
+        "walk_floor_safe": false
+      }
+    ],
+    "note": "Main tape first-scan passes were AVAXUSD dip and ZECUSD hump. Later robustness check failed ZECUSD hump."
+  },
+  "answers": {
+    "did_avax_dip_stay_best": {
+      "answer": false,
+      "avax_dip_rank_by_avg_net_among_26": 15,
+      "avax_dip_rank_by_total_net_among_26": 3,
+      "avax_coin_rank_by_avg_net_among_13": 10,
+      "avax_dip_best_row": {
+        "setting": {
+          "window_min": 5,
+          "entry_move_pct": 1.0,
+          "stop_pct": 1.0,
+          "pullback_or_bounce_pct": 0.25,
+          "goal_pct": 5.0,
+          "hold_min": 240,
+          "signals": 58,
+          "trades": 58,
+          "wins": 35,
+          "losses": 23,
+          "total_net_pct": 55.817906,
+          "avg_net_pct": 0.962378
+        },
+        "trades": 58,
+        "total_net_pct": 55.817906,
+        "avg_net_pct": 0.962378,
+        "walk_worst_balance": 999.2,
+        "walk_floor_safe": true
+      },
+      "locked_old_avax_dip": {
+        "trades": 8,
+        "total_net_pct": 2.800233,
+        "avg_net_pct_per_trade": 0.350029,
+        "final_balance": 1028.0023,
+        "worst_balance": 992.7597,
+        "floor_safe": true
+      },
+      "top_pattern_row": {
+        "coin": "HYPEUSD",
+        "pattern": "dip",
+        "setting": {
+          "window_min": 5,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "pullback_or_bounce_pct": 0.75,
+          "goal_pct": 5.0,
+          "hold_min": 120,
+          "signals": 2,
+          "trades": 2,
+          "wins": 2,
+          "losses": 0,
+          "total_net_pct": 6.615676,
+          "avg_net_pct": 3.307838
+        },
+        "trades": 2,
+        "total_net_pct": 6.615676,
+        "avg_net_pct": 3.307838
+      },
+      "avax_dip_rank_by_total_among_floor_safe_patterns": 1,
+      "avax_dip_rank_by_final_balance_among_floor_safe_patterns": 1,
+      "answer_plain": "No on average net per trade: AVAX dip best grid row is rank 15/26 and AVAX coin is rank 10/13. Yes on total net and final balance among rows that stayed above $970: AVAX dip best grid row is rank 1/22 by total and rank 1/22 by final balance. Its best setting is W5 X1.0% G5% H240 (58 grid trades, total 55.82%, avg 0.962%/trade, walk 33 trades, final $1,365.11, worst $999.20). The old locked W15 X2.5% G5% H60 paid 2.80% over 8 trades, final $1,028.00, worst $992.76."
+    },
+    "any_other_coin_pay_on_its_own": {
+      "answer": true,
+      "other_paying_coins": [
+        {
+          "coin": "ADAUSD",
+          "pattern": "dip",
+          "trades": 5,
+          "total_net_pct": 6.764206,
+          "avg_net_pct_per_trade": 1.352841,
+          "final_balance": 1067.642,
+          "worst_balance": 990.9656,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "BTCUSD",
+          "pattern": "hump",
+          "trades": 2,
+          "total_net_pct": 1.636079,
+          "avg_net_pct_per_trade": 0.81804,
+          "final_balance": 1016.3608,
+          "worst_balance": 999.1956,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "ETHUSD",
+          "pattern": "hump",
+          "trades": 5,
+          "total_net_pct": 4.200356,
+          "avg_net_pct_per_trade": 0.840071,
+          "final_balance": 992.8036,
+          "worst_balance": 973.4445,
+          "floor_safe": true,
+          "walk_pays": false
+        },
+        {
+          "coin": "HYPEUSD",
+          "pattern": "dip",
+          "trades": 2,
+          "total_net_pct": 6.615676,
+          "avg_net_pct_per_trade": 3.307838,
+          "final_balance": 1049.2,
+          "worst_balance": 1000.0,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "NEARUSD",
+          "pattern": "hump",
+          "trades": 4,
+          "total_net_pct": 8.292206,
+          "avg_net_pct_per_trade": 2.073051,
+          "final_balance": 1082.9221,
+          "worst_balance": 998.1473,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "SOLUSD",
+          "pattern": "hump",
+          "trades": 1,
+          "total_net_pct": 1.92,
+          "avg_net_pct_per_trade": 1.92,
+          "final_balance": 1019.2,
+          "worst_balance": 988.808,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "SUIUSD",
+          "pattern": "dip",
+          "trades": 5,
+          "total_net_pct": 8.651946,
+          "avg_net_pct_per_trade": 1.730389,
+          "final_balance": 1086.5195,
+          "worst_balance": 987.1332,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "TAOUSD",
+          "pattern": "hump",
+          "trades": 5,
+          "total_net_pct": 6.847829,
+          "avg_net_pct_per_trade": 1.369566,
+          "final_balance": 1068.4783,
+          "worst_balance": 999.0833,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "TRXUSD",
+          "pattern": "dip",
+          "trades": 1,
+          "total_net_pct": 0.567317,
+          "avg_net_pct_per_trade": 0.567317,
+          "final_balance": 1005.6732,
+          "worst_balance": 1000.0,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "UNIUSD",
+          "pattern": "dip",
+          "trades": 5,
+          "total_net_pct": 10.486706,
+          "avg_net_pct_per_trade": 2.097341,
+          "final_balance": 1072.4201,
+          "worst_balance": 999.5792,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "XRPUSD",
+          "pattern": "hump",
+          "trades": 22,
+          "total_net_pct": 24.70895,
+          "avg_net_pct_per_trade": 1.123134,
+          "final_balance": 1214.4957,
+          "worst_balance": 996.8282,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "ZECUSD",
+          "pattern": "dip",
+          "trades": 6,
+          "total_net_pct": 15.072333,
+          "avg_net_pct_per_trade": 2.512055,
+          "final_balance": 1150.7233,
+          "worst_balance": 988.5366,
+          "floor_safe": true,
+          "walk_pays": true
+        }
+      ],
+      "count": 12,
+      "other_walk_paying_coins": [
+        "ADAUSD",
+        "BTCUSD",
+        "HYPEUSD",
+        "NEARUSD",
+        "SOLUSD",
+        "SUIUSD",
+        "TAOUSD",
+        "TRXUSD",
+        "UNIUSD",
+        "XRPUSD",
+        "ZECUSD"
+      ],
+      "other_walk_losing_coins": [
+        "ETHUSD"
+      ],
+      "answer_plain": "Yes. 12 other coins had a positive best grid row (all 13 of 13 coins did). In the one-position $1,000 walk, 11 of those other coins finished above $1,000; ETHUSD walk ended at $992.80."
+    },
+    "any_coin_pay_that_failed_main_tape": {
+      "answer": true,
+      "failed_main_paying_pattern_rows": [
+        {
+          "coin": "ADAUSD",
+          "pattern": "hump",
+          "setting": 15,
+          "entry_move_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 120,
+          "trades": 6,
+          "total_net_pct": 2.621115,
+          "avg_net_pct": 0.436853,
+          "walk_worst_balance": 987.2001,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_trades<10"
+          ]
+        },
+        {
+          "coin": "ADAUSD",
+          "pattern": "dip",
+          "setting": 5,
+          "entry_move_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 60,
+          "trades": 5,
+          "total_net_pct": 6.764206,
+          "avg_net_pct": 1.352841,
+          "walk_worst_balance": 990.9656,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_trades<10",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "AVAXUSD",
+          "pattern": "hump",
+          "setting": 15,
+          "entry_move_pct": 1.5,
+          "goal_pct": 5.0,
+          "hold_min": 240,
+          "trades": 64,
+          "total_net_pct": 71.709745,
+          "avg_net_pct": 1.120465,
+          "walk_worst_balance": 938.3877,
+          "walk_floor_safe": false,
+          "main_tape_reasons": [
+            "test_trades<10"
+          ]
+        },
+        {
+          "coin": "BTCUSD",
+          "pattern": "hump",
+          "setting": 5,
+          "entry_move_pct": 1.5,
+          "goal_pct": 2.0,
+          "hold_min": 60,
+          "trades": 2,
+          "total_net_pct": 1.636079,
+          "avg_net_pct": 0.81804,
+          "walk_worst_balance": 999.1956,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_trades<10",
+            "test_net<=0",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "BTCUSD",
+          "pattern": "dip",
+          "setting": 15,
+          "entry_move_pct": 1.0,
+          "goal_pct": 2.0,
+          "hold_min": 60,
+          "trades": 25,
+          "total_net_pct": 5.911175,
+          "avg_net_pct": 0.236447,
+          "walk_worst_balance": 995.3106,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_trades<10",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "ETHUSD",
+          "pattern": "hump",
+          "setting": 15,
+          "entry_move_pct": 2.5,
+          "goal_pct": 5.0,
+          "hold_min": 240,
+          "trades": 5,
+          "total_net_pct": 4.200356,
+          "avg_net_pct": 0.840071,
+          "walk_worst_balance": 973.4445,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_trades<10",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "ETHUSD",
+          "pattern": "dip",
+          "setting": 15,
+          "entry_move_pct": 2.0,
+          "goal_pct": 2.0,
+          "hold_min": 60,
+          "trades": 9,
+          "total_net_pct": 2.073434,
+          "avg_net_pct": 0.230382,
+          "walk_worst_balance": 990.1537,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_trades<10",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "HYPEUSD",
+          "pattern": "hump",
+          "setting": 5,
+          "entry_move_pct": 2.5,
+          "goal_pct": 5.0,
+          "hold_min": 120,
+          "trades": 3,
+          "total_net_pct": 7.690299,
+          "avg_net_pct": 2.563433,
+          "walk_worst_balance": 1000.0,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_trades<10"
+          ]
+        },
+        {
+          "coin": "HYPEUSD",
+          "pattern": "dip",
+          "setting": 5,
+          "entry_move_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 120,
+          "trades": 2,
+          "total_net_pct": 6.615676,
+          "avg_net_pct": 3.307838,
+          "walk_worst_balance": 1000.0,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "NEARUSD",
+          "pattern": "hump",
+          "setting": 5,
+          "entry_move_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 240,
+          "trades": 4,
+          "total_net_pct": 8.292206,
+          "avg_net_pct": 2.073051,
+          "walk_worst_balance": 998.1473,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_net<=0",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "NEARUSD",
+          "pattern": "dip",
+          "setting": 5,
+          "entry_move_pct": 3.0,
+          "goal_pct": 2.0,
+          "hold_min": 60,
+          "trades": 6,
+          "total_net_pct": 8.790189,
+          "avg_net_pct": 1.465032,
+          "walk_worst_balance": 995.5004,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_net<=0"
+          ]
+        },
+        {
+          "coin": "SOLUSD",
+          "pattern": "hump",
+          "setting": 5,
+          "entry_move_pct": 3.0,
+          "goal_pct": 2.0,
+          "hold_min": 240,
+          "trades": 1,
+          "total_net_pct": 1.92,
+          "avg_net_pct": 1.92,
+          "walk_worst_balance": 988.808,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_trades<10",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "SOLUSD",
+          "pattern": "dip",
+          "setting": 5,
+          "entry_move_pct": 3.0,
+          "goal_pct": 2.0,
+          "hold_min": 120,
+          "trades": 2,
+          "total_net_pct": 1.946257,
+          "avg_net_pct": 0.973129,
+          "walk_worst_balance": 975.4951,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_trades<10",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "SUIUSD",
+          "pattern": "hump",
+          "setting": 5,
+          "entry_move_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 120,
+          "trades": 4,
+          "total_net_pct": 6.689511,
+          "avg_net_pct": 1.672378,
+          "walk_worst_balance": 956.4739,
+          "walk_floor_safe": false,
+          "main_tape_reasons": [
+            "tune_net<=0",
+            "test_net<=0",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "SUIUSD",
+          "pattern": "dip",
+          "setting": 5,
+          "entry_move_pct": 3.0,
+          "goal_pct": 3.0,
+          "hold_min": 240,
+          "trades": 5,
+          "total_net_pct": 8.651946,
+          "avg_net_pct": 1.730389,
+          "walk_worst_balance": 987.1332,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_trades<10",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "TAOUSD",
+          "pattern": "hump",
+          "setting": 15,
+          "entry_move_pct": 3.0,
+          "goal_pct": 3.0,
+          "hold_min": 120,
+          "trades": 5,
+          "total_net_pct": 6.847829,
+          "avg_net_pct": 1.369566,
+          "walk_worst_balance": 999.0833,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "TAOUSD",
+          "pattern": "dip",
+          "setting": 5,
+          "entry_move_pct": 2.0,
+          "goal_pct": 2.0,
+          "hold_min": 240,
+          "trades": 9,
+          "total_net_pct": 8.299701,
+          "avg_net_pct": 0.922189,
+          "walk_worst_balance": 993.5553,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_trades<10",
+            "test_net<=0",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "TRXUSD",
+          "pattern": "hump",
+          "setting": 5,
+          "entry_move_pct": 2.0,
+          "goal_pct": 2.0,
+          "hold_min": 240,
+          "trades": 1,
+          "total_net_pct": 0.433182,
+          "avg_net_pct": 0.433182,
+          "walk_worst_balance": 998.6207,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_net<=0",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "TRXUSD",
+          "pattern": "dip",
+          "setting": 5,
+          "entry_move_pct": 1.0,
+          "goal_pct": 2.0,
+          "hold_min": 120,
+          "trades": 1,
+          "total_net_pct": 0.567317,
+          "avg_net_pct": 0.567317,
+          "walk_worst_balance": 1000.0,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "tune_net<=0",
+            "test_net<=0",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "UNIUSD",
+          "pattern": "hump",
+          "setting": 5,
+          "entry_move_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 240,
+          "trades": 6,
+          "total_net_pct": 2.915285,
+          "avg_net_pct": 0.485881,
+          "walk_worst_balance": 946.1381,
+          "walk_floor_safe": false,
+          "main_tape_reasons": [
+            "test_trades<10",
+            "test_net<=0",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "UNIUSD",
+          "pattern": "dip",
+          "setting": 5,
+          "entry_move_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 120,
+          "trades": 5,
+          "total_net_pct": 10.486706,
+          "avg_net_pct": 2.097341,
+          "walk_worst_balance": 999.5792,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_net<=0",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "XRPUSD",
+          "pattern": "hump",
+          "setting": 15,
+          "entry_move_pct": 2.5,
+          "goal_pct": 5.0,
+          "hold_min": 120,
+          "trades": 22,
+          "total_net_pct": 24.70895,
+          "avg_net_pct": 1.123134,
+          "walk_worst_balance": 996.8282,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_trades<10",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "XRPUSD",
+          "pattern": "dip",
+          "setting": 5,
+          "entry_move_pct": 3.0,
+          "goal_pct": 3.0,
+          "hold_min": 60,
+          "trades": 8,
+          "total_net_pct": 5.313669,
+          "avg_net_pct": 0.664209,
+          "walk_worst_balance": 993.6501,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_trades<10",
+            "test_net<=shuffle_max"
+          ]
+        },
+        {
+          "coin": "ZECUSD",
+          "pattern": "dip",
+          "setting": 5,
+          "entry_move_pct": 3.0,
+          "goal_pct": 3.0,
+          "hold_min": 240,
+          "trades": 6,
+          "total_net_pct": 15.072333,
+          "avg_net_pct": 2.512055,
+          "walk_worst_balance": 988.5366,
+          "walk_floor_safe": true,
+          "main_tape_reasons": [
+            "test_net<=0",
+            "test_net<=shuffle_max"
+          ]
+        }
+      ],
+      "failed_main_paying_coins": [
+        {
+          "coin": "ADAUSD",
+          "pattern": "dip",
+          "trades": 5,
+          "total_net_pct": 6.764206,
+          "avg_net_pct_per_trade": 1.352841,
+          "final_balance": 1067.642,
+          "worst_balance": 990.9656,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "BTCUSD",
+          "pattern": "hump",
+          "trades": 2,
+          "total_net_pct": 1.636079,
+          "avg_net_pct_per_trade": 0.81804,
+          "final_balance": 1016.3608,
+          "worst_balance": 999.1956,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "ETHUSD",
+          "pattern": "hump",
+          "trades": 5,
+          "total_net_pct": 4.200356,
+          "avg_net_pct_per_trade": 0.840071,
+          "final_balance": 992.8036,
+          "worst_balance": 973.4445,
+          "floor_safe": true,
+          "walk_pays": false
+        },
+        {
+          "coin": "HYPEUSD",
+          "pattern": "dip",
+          "trades": 2,
+          "total_net_pct": 6.615676,
+          "avg_net_pct_per_trade": 3.307838,
+          "final_balance": 1049.2,
+          "worst_balance": 1000.0,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "NEARUSD",
+          "pattern": "hump",
+          "trades": 4,
+          "total_net_pct": 8.292206,
+          "avg_net_pct_per_trade": 2.073051,
+          "final_balance": 1082.9221,
+          "worst_balance": 998.1473,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "SOLUSD",
+          "pattern": "hump",
+          "trades": 1,
+          "total_net_pct": 1.92,
+          "avg_net_pct_per_trade": 1.92,
+          "final_balance": 1019.2,
+          "worst_balance": 988.808,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "SUIUSD",
+          "pattern": "dip",
+          "trades": 5,
+          "total_net_pct": 8.651946,
+          "avg_net_pct_per_trade": 1.730389,
+          "final_balance": 1086.5195,
+          "worst_balance": 987.1332,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "TAOUSD",
+          "pattern": "hump",
+          "trades": 5,
+          "total_net_pct": 6.847829,
+          "avg_net_pct_per_trade": 1.369566,
+          "final_balance": 1068.4783,
+          "worst_balance": 999.0833,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "TRXUSD",
+          "pattern": "dip",
+          "trades": 1,
+          "total_net_pct": 0.567317,
+          "avg_net_pct_per_trade": 0.567317,
+          "final_balance": 1005.6732,
+          "worst_balance": 1000.0,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "UNIUSD",
+          "pattern": "dip",
+          "trades": 5,
+          "total_net_pct": 10.486706,
+          "avg_net_pct_per_trade": 2.097341,
+          "final_balance": 1072.4201,
+          "worst_balance": 999.5792,
+          "floor_safe": true,
+          "walk_pays": true
+        },
+        {
+          "coin": "XRPUSD",
+          "pattern": "hump",
+          "trades": 22,
+          "total_net_pct": 24.70895,
+          "avg_net_pct_per_trade": 1.123134,
+          "final_balance": 1214.4957,
+          "worst_balance": 996.8282,
+          "floor_safe": true,
+          "walk_pays": true
+        }
+      ],
+      "count_pattern_rows": 24,
+      "count_coins": 11,
+      "answer_plain": "Yes. Main tape first scan passed only AVAXUSD dip and ZECUSD hump. On 39 days all 26 coin-pattern rows paid; 24 of them failed their main-tape row, and 11 coins with no main-tape-passing row paid here: ADAUSD, BTCUSD, ETHUSD, HYPEUSD, NEARUSD, SOLUSD, SUIUSD, TAOUSD, TRXUSD, UNIUSD, XRPUSD. In the one-position walk, 10 of those 11 coins finished above $1,000; ETHUSD ended at $992.80."
+    }
+  },
+  "floor_check": {
+    "start_balance": 1000.0,
+    "floor": 970.0,
+    "paying_coins": 13,
+    "paying_pattern_rows": 26,
+    "floor_safe_paying_coins": [
+      {
+        "coin": "ADAUSD",
+        "pattern": "dip",
+        "worst_balance": 990.9656,
+        "final_balance": 1067.642
+      },
+      {
+        "coin": "BTCUSD",
+        "pattern": "hump",
+        "worst_balance": 999.1956,
+        "final_balance": 1016.3608
+      },
+      {
+        "coin": "ETHUSD",
+        "pattern": "hump",
+        "worst_balance": 973.4445,
+        "final_balance": 992.8036
+      },
+      {
+        "coin": "HYPEUSD",
+        "pattern": "dip",
+        "worst_balance": 1000.0,
+        "final_balance": 1049.2
+      },
+      {
+        "coin": "NEARUSD",
+        "pattern": "hump",
+        "worst_balance": 998.1473,
+        "final_balance": 1082.9221
+      },
+      {
+        "coin": "SOLUSD",
+        "pattern": "hump",
+        "worst_balance": 988.808,
+        "final_balance": 1019.2
+      },
+      {
+        "coin": "SUIUSD",
+        "pattern": "dip",
+        "worst_balance": 987.1332,
+        "final_balance": 1086.5195
+      },
+      {
+        "coin": "TAOUSD",
+        "pattern": "hump",
+        "worst_balance": 999.0833,
+        "final_balance": 1068.4783
+      },
+      {
+        "coin": "TRXUSD",
+        "pattern": "dip",
+        "worst_balance": 1000.0,
+        "final_balance": 1005.6732
+      },
+      {
+        "coin": "UNIUSD",
+        "pattern": "dip",
+        "worst_balance": 999.5792,
+        "final_balance": 1072.4201
+      },
+      {
+        "coin": "XRPUSD",
+        "pattern": "hump",
+        "worst_balance": 996.8282,
+        "final_balance": 1214.4957
+      },
+      {
+        "coin": "ZECUSD",
+        "pattern": "dip",
+        "worst_balance": 988.5366,
+        "final_balance": 1150.7233
+      }
+    ],
+    "floor_breach_paying_coins": [
+      {
+        "coin": "AVAXUSD",
+        "pattern": "hump",
+        "worst_balance": 938.3877,
+        "final_balance": 1239.5353,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-09-14",
+          "entry_minute": 47410,
+          "worst_mark_usd": 967.3197,
+          "balance_before": 983.6733
+        }
+      }
+    ],
+    "walk_paying_coins": 12,
+    "walk_losing_paying_coins": [
+      {
+        "coin": "ETHUSD",
+        "pattern": "hump",
+        "final_balance": 992.8036,
+        "worst_balance": 973.4445
+      }
+    ],
+    "useful_after_floor_walk_coins": [
+      {
+        "coin": "ADAUSD",
+        "pattern": "dip",
+        "final_balance": 1067.642,
+        "worst_balance": 990.9656
+      },
+      {
+        "coin": "BTCUSD",
+        "pattern": "hump",
+        "final_balance": 1016.3608,
+        "worst_balance": 999.1956
+      },
+      {
+        "coin": "HYPEUSD",
+        "pattern": "dip",
+        "final_balance": 1049.2,
+        "worst_balance": 1000.0
+      },
+      {
+        "coin": "NEARUSD",
+        "pattern": "hump",
+        "final_balance": 1082.9221,
+        "worst_balance": 998.1473
+      },
+      {
+        "coin": "SOLUSD",
+        "pattern": "hump",
+        "final_balance": 1019.2,
+        "worst_balance": 988.808
+      },
+      {
+        "coin": "SUIUSD",
+        "pattern": "dip",
+        "final_balance": 1086.5195,
+        "worst_balance": 987.1332
+      },
+      {
+        "coin": "TAOUSD",
+        "pattern": "hump",
+        "final_balance": 1068.4783,
+        "worst_balance": 999.0833
+      },
+      {
+        "coin": "TRXUSD",
+        "pattern": "dip",
+        "final_balance": 1005.6732,
+        "worst_balance": 1000.0
+      },
+      {
+        "coin": "UNIUSD",
+        "pattern": "dip",
+        "final_balance": 1072.4201,
+        "worst_balance": 999.5792
+      },
+      {
+        "coin": "XRPUSD",
+        "pattern": "hump",
+        "final_balance": 1214.4957,
+        "worst_balance": 996.8282
+      },
+      {
+        "coin": "ZECUSD",
+        "pattern": "dip",
+        "final_balance": 1150.7233,
+        "worst_balance": 988.5366
+      }
+    ],
+    "floor_safe_paying_pattern_rows": 22,
+    "floor_breach_paying_pattern_rows": [
+      {
+        "coin": "AVAXUSD",
+        "pattern": "hump",
+        "setting": {
+          "window_min": 15,
+          "entry_move_pct": 1.5,
+          "stop_pct": 1.5,
+          "pullback_or_bounce_pct": 0.375,
+          "goal_pct": 5.0,
+          "hold_min": 240,
+          "signals": 64,
+          "trades": 64,
+          "wins": 36,
+          "losses": 28,
+          "total_net_pct": 71.709745,
+          "avg_net_pct": 1.120465
+        },
+        "worst_balance": 938.3877,
+        "final_balance": 1239.5353,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-09-14",
+          "entry_minute": 47410,
+          "worst_mark_usd": 967.3197,
+          "balance_before": 983.6733
+        }
+      },
+      {
+        "coin": "SUIUSD",
+        "pattern": "hump",
+        "setting": {
+          "window_min": 5,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "pullback_or_bounce_pct": 0.75,
+          "goal_pct": 5.0,
+          "hold_min": 120,
+          "signals": 4,
+          "trades": 4,
+          "wins": 3,
+          "losses": 1,
+          "total_net_pct": 6.689511,
+          "avg_net_pct": 1.672378
+        },
+        "worst_balance": 956.4739,
+        "final_balance": 1009.0679,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-08-22",
+          "entry_minute": 13278,
+          "worst_mark_usd": 957.7764,
+          "balance_before": 1000.0
+        }
+      },
+      {
+        "coin": "UNIUSD",
+        "pattern": "hump",
+        "setting": {
+          "window_min": 5,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "pullback_or_bounce_pct": 0.75,
+          "goal_pct": 5.0,
+          "hold_min": 240,
+          "signals": 6,
+          "trades": 6,
+          "wins": 3,
+          "losses": 3,
+          "total_net_pct": 2.915285,
+          "avg_net_pct": 0.485881
+        },
+        "worst_balance": 946.1381,
+        "final_balance": 1029.1528,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-09-16",
+          "entry_minute": 50070,
+          "worst_mark_usd": 946.1381,
+          "balance_before": 972.2228
+        }
+      },
+      {
+        "coin": "ZECUSD",
+        "pattern": "hump",
+        "setting": {
+          "window_min": 15,
+          "entry_move_pct": 2.5,
+          "stop_pct": 2.5,
+          "pullback_or_bounce_pct": 0.625,
+          "goal_pct": 5.0,
+          "hold_min": 240,
+          "signals": 69,
+          "trades": 69,
+          "wins": 38,
+          "losses": 31,
+          "total_net_pct": 64.029165,
+          "avg_net_pct": 0.927959
+        },
+        "worst_balance": 944.2645,
+        "final_balance": 1366.7583,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-08-20",
+          "entry_minute": 11083,
+          "worst_mark_usd": 956.8073,
+          "balance_before": 983.05
+        }
+      }
+    ]
+  },
+  "coin_table": [
+    {
+      "coin": "ADAUSD",
+      "best_pattern": "dip",
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 60,
+        "signals": 5,
+        "trades": 5,
+        "wins": 4,
+        "losses": 1,
+        "total_net_pct": 6.764206,
+        "avg_net_pct": 1.352841
+      },
+      "pays": true,
+      "trades": 5,
+      "total_net_pct": 6.764206,
+      "avg_net_pct_per_trade": 1.352841,
+      "walk_trades": 5,
+      "walk_total_net_pct": 6.764205,
+      "walk_avg_net_pct_per_trade": 1.352841,
+      "final_balance": 1067.642,
+      "worst_balance": 990.9656,
+      "floor_safe": true,
+      "walk_pays": true,
+      "useful_after_floor_walk": true,
+      "floor_touched": false,
+      "floor_touch": null,
+      "paying_settings_dip": 75,
+      "paying_settings_hump": 21,
+      "main_tape_pass_patterns": [],
+      "main_tape_passed": false,
+      "main_tape_same_pattern_pass": false,
+      "main_tape_same_pattern_reasons": [
+        "test_trades<10",
+        "test_net<=shuffle_max"
+      ]
+    },
+    {
+      "coin": "AVAXUSD",
+      "best_pattern": "hump",
+      "best_setting": {
+        "window_min": 15,
+        "entry_move_pct": 1.5,
+        "stop_pct": 1.5,
+        "pullback_or_bounce_pct": 0.375,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 64,
+        "trades": 64,
+        "wins": 36,
+        "losses": 28,
+        "total_net_pct": 71.709745,
+        "avg_net_pct": 1.120465
+      },
+      "pays": true,
+      "trades": 64,
+      "total_net_pct": 71.709745,
+      "avg_net_pct_per_trade": 1.120465,
+      "walk_trades": 32,
+      "walk_total_net_pct": 23.953534,
+      "walk_avg_net_pct_per_trade": 0.748548,
+      "final_balance": 1239.5353,
+      "worst_balance": 938.3877,
+      "floor_safe": false,
+      "walk_pays": true,
+      "useful_after_floor_walk": false,
+      "floor_touched": true,
+      "floor_touch": {
+        "at": "open_mark",
+        "entry_date": "2026-09-14",
+        "entry_minute": 47410,
+        "worst_mark_usd": 967.3197,
+        "balance_before": 983.6733
+      },
+      "paying_settings_dip": 102,
+      "paying_settings_hump": 52,
+      "main_tape_pass_patterns": [
+        "dip"
+      ],
+      "main_tape_passed": true,
+      "main_tape_same_pattern_pass": false,
+      "main_tape_same_pattern_reasons": [
+        "test_trades<10"
+      ]
+    },
+    {
+      "coin": "BTCUSD",
+      "best_pattern": "hump",
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 1.5,
+        "stop_pct": 1.5,
+        "pullback_or_bounce_pct": 0.375,
+        "goal_pct": 2.0,
+        "hold_min": 60,
+        "signals": 2,
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "total_net_pct": 1.636079,
+        "avg_net_pct": 0.81804
+      },
+      "pays": true,
+      "trades": 2,
+      "total_net_pct": 1.636079,
+      "avg_net_pct_per_trade": 0.81804,
+      "walk_trades": 2,
+      "walk_total_net_pct": 1.636079,
+      "walk_avg_net_pct_per_trade": 0.81804,
+      "final_balance": 1016.3608,
+      "worst_balance": 999.1956,
+      "floor_safe": true,
+      "walk_pays": true,
+      "useful_after_floor_walk": true,
+      "floor_touched": false,
+      "floor_touch": null,
+      "paying_settings_dip": 9,
+      "paying_settings_hump": 58,
+      "main_tape_pass_patterns": [],
+      "main_tape_passed": false,
+      "main_tape_same_pattern_pass": false,
+      "main_tape_same_pattern_reasons": [
+        "test_trades<10",
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ]
+    },
+    {
+      "coin": "ETHUSD",
+      "best_pattern": "hump",
+      "best_setting": {
+        "window_min": 15,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 5,
+        "trades": 5,
+        "wins": 3,
+        "losses": 2,
+        "total_net_pct": 4.200356,
+        "avg_net_pct": 0.840071
+      },
+      "pays": true,
+      "trades": 5,
+      "total_net_pct": 4.200356,
+      "avg_net_pct_per_trade": 0.840071,
+      "walk_trades": 4,
+      "walk_total_net_pct": -0.719644,
+      "walk_avg_net_pct_per_trade": -0.179911,
+      "final_balance": 992.8036,
+      "worst_balance": 973.4445,
+      "floor_safe": true,
+      "walk_pays": false,
+      "useful_after_floor_walk": false,
+      "floor_touched": false,
+      "floor_touch": null,
+      "paying_settings_dip": 32,
+      "paying_settings_hump": 68,
+      "main_tape_pass_patterns": [],
+      "main_tape_passed": false,
+      "main_tape_same_pattern_pass": false,
+      "main_tape_same_pattern_reasons": [
+        "test_trades<10",
+        "test_net<=shuffle_max"
+      ]
+    },
+    {
+      "coin": "HYPEUSD",
+      "best_pattern": "dip",
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 2,
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "total_net_pct": 6.615676,
+        "avg_net_pct": 3.307838
+      },
+      "pays": true,
+      "trades": 2,
+      "total_net_pct": 6.615676,
+      "avg_net_pct_per_trade": 3.307838,
+      "walk_trades": 1,
+      "walk_total_net_pct": 4.92,
+      "walk_avg_net_pct_per_trade": 4.92,
+      "final_balance": 1049.2,
+      "worst_balance": 1000.0,
+      "floor_safe": true,
+      "walk_pays": true,
+      "useful_after_floor_walk": true,
+      "floor_touched": false,
+      "floor_touch": null,
+      "paying_settings_dip": 78,
+      "paying_settings_hump": 51,
+      "main_tape_pass_patterns": [],
+      "main_tape_passed": false,
+      "main_tape_same_pattern_pass": false,
+      "main_tape_same_pattern_reasons": [
+        "test_net<=shuffle_max"
+      ]
+    },
+    {
+      "coin": "NEARUSD",
+      "best_pattern": "hump",
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 4,
+        "trades": 4,
+        "wins": 3,
+        "losses": 1,
+        "total_net_pct": 8.292206,
+        "avg_net_pct": 2.073051
+      },
+      "pays": true,
+      "trades": 4,
+      "total_net_pct": 8.292206,
+      "avg_net_pct_per_trade": 2.073051,
+      "walk_trades": 4,
+      "walk_total_net_pct": 8.292206,
+      "walk_avg_net_pct_per_trade": 2.073052,
+      "final_balance": 1082.9221,
+      "worst_balance": 998.1473,
+      "floor_safe": true,
+      "walk_pays": true,
+      "useful_after_floor_walk": true,
+      "floor_touched": false,
+      "floor_touch": null,
+      "paying_settings_dip": 102,
+      "paying_settings_hump": 83,
+      "main_tape_pass_patterns": [],
+      "main_tape_passed": false,
+      "main_tape_same_pattern_pass": false,
+      "main_tape_same_pattern_reasons": [
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ]
+    },
+    {
+      "coin": "SOLUSD",
+      "best_pattern": "hump",
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 2.0,
+        "hold_min": 240,
+        "signals": 1,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 1.92,
+        "avg_net_pct": 1.92
+      },
+      "pays": true,
+      "trades": 1,
+      "total_net_pct": 1.92,
+      "avg_net_pct_per_trade": 1.92,
+      "walk_trades": 1,
+      "walk_total_net_pct": 1.92,
+      "walk_avg_net_pct_per_trade": 1.92,
+      "final_balance": 1019.2,
+      "worst_balance": 988.808,
+      "floor_safe": true,
+      "walk_pays": true,
+      "useful_after_floor_walk": true,
+      "floor_touched": false,
+      "floor_touch": null,
+      "paying_settings_dip": 50,
+      "paying_settings_hump": 31,
+      "main_tape_pass_patterns": [],
+      "main_tape_passed": false,
+      "main_tape_same_pattern_pass": false,
+      "main_tape_same_pattern_reasons": [
+        "test_trades<10",
+        "test_net<=shuffle_max"
+      ]
+    },
+    {
+      "coin": "SUIUSD",
+      "best_pattern": "dip",
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 240,
+        "signals": 5,
+        "trades": 5,
+        "wins": 4,
+        "losses": 1,
+        "total_net_pct": 8.651946,
+        "avg_net_pct": 1.730389
+      },
+      "pays": true,
+      "trades": 5,
+      "total_net_pct": 8.651946,
+      "avg_net_pct_per_trade": 1.730389,
+      "walk_trades": 5,
+      "walk_total_net_pct": 8.651947,
+      "walk_avg_net_pct_per_trade": 1.730389,
+      "final_balance": 1086.5195,
+      "worst_balance": 987.1332,
+      "floor_safe": true,
+      "walk_pays": true,
+      "useful_after_floor_walk": true,
+      "floor_touched": false,
+      "floor_touch": null,
+      "paying_settings_dip": 68,
+      "paying_settings_hump": 26,
+      "main_tape_pass_patterns": [],
+      "main_tape_passed": false,
+      "main_tape_same_pattern_pass": false,
+      "main_tape_same_pattern_reasons": [
+        "test_trades<10",
+        "test_net<=shuffle_max"
+      ]
+    },
+    {
+      "coin": "TAOUSD",
+      "best_pattern": "hump",
+      "best_setting": {
+        "window_min": 15,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 120,
+        "signals": 5,
+        "trades": 5,
+        "wins": 4,
+        "losses": 1,
+        "total_net_pct": 6.847829,
+        "avg_net_pct": 1.369566
+      },
+      "pays": true,
+      "trades": 5,
+      "total_net_pct": 6.847829,
+      "avg_net_pct_per_trade": 1.369566,
+      "walk_trades": 5,
+      "walk_total_net_pct": 6.847829,
+      "walk_avg_net_pct_per_trade": 1.369566,
+      "final_balance": 1068.4783,
+      "worst_balance": 999.0833,
+      "floor_safe": true,
+      "walk_pays": true,
+      "useful_after_floor_walk": true,
+      "floor_touched": false,
+      "floor_touch": null,
+      "paying_settings_dip": 47,
+      "paying_settings_hump": 44,
+      "main_tape_pass_patterns": [],
+      "main_tape_passed": false,
+      "main_tape_same_pattern_pass": false,
+      "main_tape_same_pattern_reasons": [
+        "test_net<=shuffle_max"
+      ]
+    },
+    {
+      "coin": "TRXUSD",
+      "best_pattern": "dip",
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 2.0,
+        "hold_min": 120,
+        "signals": 1,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 0.567317,
+        "avg_net_pct": 0.567317
+      },
+      "pays": true,
+      "trades": 1,
+      "total_net_pct": 0.567317,
+      "avg_net_pct_per_trade": 0.567317,
+      "walk_trades": 1,
+      "walk_total_net_pct": 0.567317,
+      "walk_avg_net_pct_per_trade": 0.567317,
+      "final_balance": 1005.6732,
+      "worst_balance": 1000.0,
+      "floor_safe": true,
+      "walk_pays": true,
+      "useful_after_floor_walk": true,
+      "floor_touched": false,
+      "floor_touch": null,
+      "paying_settings_dip": 96,
+      "paying_settings_hump": 24,
+      "main_tape_pass_patterns": [],
+      "main_tape_passed": false,
+      "main_tape_same_pattern_pass": false,
+      "main_tape_same_pattern_reasons": [
+        "tune_net<=0",
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ]
+    },
+    {
+      "coin": "UNIUSD",
+      "best_pattern": "dip",
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 5,
+        "trades": 5,
+        "wins": 5,
+        "losses": 0,
+        "total_net_pct": 10.486706,
+        "avg_net_pct": 2.097341
+      },
+      "pays": true,
+      "trades": 5,
+      "total_net_pct": 10.486706,
+      "avg_net_pct_per_trade": 2.097341,
+      "walk_trades": 4,
+      "walk_total_net_pct": 7.242006,
+      "walk_avg_net_pct_per_trade": 1.810501,
+      "final_balance": 1072.4201,
+      "worst_balance": 999.5792,
+      "floor_safe": true,
+      "walk_pays": true,
+      "useful_after_floor_walk": true,
+      "floor_touched": false,
+      "floor_touch": null,
+      "paying_settings_dip": 87,
+      "paying_settings_hump": 63,
+      "main_tape_pass_patterns": [],
+      "main_tape_passed": false,
+      "main_tape_same_pattern_pass": false,
+      "main_tape_same_pattern_reasons": [
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ]
+    },
+    {
+      "coin": "XRPUSD",
+      "best_pattern": "hump",
+      "best_setting": {
+        "window_min": 15,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 22,
+        "trades": 22,
+        "wins": 14,
+        "losses": 8,
+        "total_net_pct": 24.70895,
+        "avg_net_pct": 1.123134
+      },
+      "pays": true,
+      "trades": 22,
+      "total_net_pct": 24.70895,
+      "avg_net_pct_per_trade": 1.123134,
+      "walk_trades": 17,
+      "walk_total_net_pct": 21.449565,
+      "walk_avg_net_pct_per_trade": 1.261739,
+      "final_balance": 1214.4957,
+      "worst_balance": 996.8282,
+      "floor_safe": true,
+      "walk_pays": true,
+      "useful_after_floor_walk": true,
+      "floor_touched": false,
+      "floor_touch": null,
+      "paying_settings_dip": 47,
+      "paying_settings_hump": 89,
+      "main_tape_pass_patterns": [],
+      "main_tape_passed": false,
+      "main_tape_same_pattern_pass": false,
+      "main_tape_same_pattern_reasons": [
+        "test_trades<10",
+        "test_net<=shuffle_max"
+      ]
+    },
+    {
+      "coin": "ZECUSD",
+      "best_pattern": "dip",
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 240,
+        "signals": 6,
+        "trades": 6,
+        "wins": 6,
+        "losses": 0,
+        "total_net_pct": 15.072333,
+        "avg_net_pct": 2.512055
+      },
+      "pays": true,
+      "trades": 6,
+      "total_net_pct": 15.072333,
+      "avg_net_pct_per_trade": 2.512055,
+      "walk_trades": 6,
+      "walk_total_net_pct": 15.072333,
+      "walk_avg_net_pct_per_trade": 2.512056,
+      "final_balance": 1150.7233,
+      "worst_balance": 988.5366,
+      "floor_safe": true,
+      "walk_pays": true,
+      "useful_after_floor_walk": true,
+      "floor_touched": false,
+      "floor_touch": null,
+      "paying_settings_dip": 95,
+      "paying_settings_hump": 56,
+      "main_tape_pass_patterns": [
+        "hump"
+      ],
+      "main_tape_passed": true,
+      "main_tape_same_pattern_pass": false,
+      "main_tape_same_pattern_reasons": [
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ]
+    }
+  ],
+  "pattern_rows": [
+    {
+      "coin": "ADAUSD",
+      "pattern": "hump",
+      "settings_evaluated": 108,
+      "paying_settings": 21,
+      "best_setting": {
+        "window_min": 15,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 6,
+        "trades": 6,
+        "wins": 3,
+        "losses": 3,
+        "total_net_pct": 2.621115,
+        "avg_net_pct": 0.436853
+      },
+      "best_by_avg_net": {
+        "window_min": 15,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 6,
+        "trades": 6,
+        "wins": 3,
+        "losses": 3,
+        "total_net_pct": 2.621115,
+        "avg_net_pct": 0.436853
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 1.5,
+        "stop_pct": 1.5,
+        "pullback_or_bounce_pct": 0.375,
+        "goal_pct": 2.0,
+        "hold_min": 240,
+        "signals": 65,
+        "trades": 65,
+        "wins": 33,
+        "losses": 32,
+        "total_net_pct": 13.270541,
+        "avg_net_pct": 0.204162
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 5,
+        "wins": 2,
+        "losses": 3,
+        "total_net_pct": 1.774721,
+        "avg_net_pct_per_trade": 0.354944,
+        "final_balance": 1017.7472,
+        "total_pnl_usd": 17.7472,
+        "worst_balance": 987.2001,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 5,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-19",
+          "exit_date": "2026-08-19",
+          "outcome": "time",
+          "net_pct": -0.164416,
+          "worst_net_pct": -1.236896
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.115572
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -4.923233
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 1.998251,
+          "worst_net_pct": -1.134052
+        },
+        {
+          "entry_date": "2026-09-11",
+          "exit_date": "2026-09-11",
+          "outcome": "time",
+          "net_pct": -1.899114,
+          "worst_net_pct": -2.632501
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10"
+        ],
+        "best_setting": {
+          "window_min": 5,
+          "entry_move_pct": 2.0,
+          "stop_pct": 2.0,
+          "goal_pct": 5.0,
+          "hold_min": 60,
+          "pullback_or_bounce_pct": 0.5
+        },
+        "tune_trades": 19,
+        "tune_net_pct": 0.242452,
+        "test_trades": 7,
+        "test_net_pct": 0.641067
+      }
+    },
+    {
+      "coin": "ADAUSD",
+      "pattern": "dip",
+      "settings_evaluated": 108,
+      "paying_settings": 75,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 60,
+        "signals": 5,
+        "trades": 5,
+        "wins": 4,
+        "losses": 1,
+        "total_net_pct": 6.764206,
+        "avg_net_pct": 1.352841
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 60,
+        "signals": 5,
+        "trades": 5,
+        "wins": 4,
+        "losses": 1,
+        "total_net_pct": 6.764206,
+        "avg_net_pct": 1.352841
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 1.5,
+        "stop_pct": 1.5,
+        "pullback_or_bounce_pct": 0.375,
+        "goal_pct": 5.0,
+        "hold_min": 60,
+        "signals": 73,
+        "trades": 73,
+        "wins": 44,
+        "losses": 29,
+        "total_net_pct": 19.891091,
+        "avg_net_pct": 0.272481
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 5,
+        "wins": 4,
+        "losses": 1,
+        "total_net_pct": 6.764205,
+        "avg_net_pct_per_trade": 1.352841,
+        "final_balance": 1067.642,
+        "total_pnl_usd": 67.6421,
+        "worst_balance": 990.9656,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 5,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "time",
+          "net_pct": 1.662694,
+          "worst_net_pct": -0.90344
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 4.4308
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -4.011726
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 2.542187,
+          "worst_net_pct": 0.069676
+        },
+        {
+          "entry_date": "2026-09-04",
+          "exit_date": "2026-09-04",
+          "outcome": "time",
+          "net_pct": 0.719324,
+          "worst_net_pct": -0.652683
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 60,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 15,
+        "tune_net_pct": 0.947787,
+        "test_trades": 1,
+        "test_net_pct": 1.894969
+      }
+    },
+    {
+      "coin": "AVAXUSD",
+      "pattern": "hump",
+      "settings_evaluated": 108,
+      "paying_settings": 52,
+      "best_setting": {
+        "window_min": 15,
+        "entry_move_pct": 1.5,
+        "stop_pct": 1.5,
+        "pullback_or_bounce_pct": 0.375,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 64,
+        "trades": 64,
+        "wins": 36,
+        "losses": 28,
+        "total_net_pct": 71.709745,
+        "avg_net_pct": 1.120465
+      },
+      "best_by_avg_net": {
+        "window_min": 15,
+        "entry_move_pct": 1.5,
+        "stop_pct": 1.5,
+        "pullback_or_bounce_pct": 0.375,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 64,
+        "trades": 64,
+        "wins": 36,
+        "losses": 28,
+        "total_net_pct": 71.709745,
+        "avg_net_pct": 1.120465
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 0.5,
+        "stop_pct": 0.5,
+        "pullback_or_bounce_pct": 0.125,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 527,
+        "trades": 527,
+        "wins": 123,
+        "losses": 404,
+        "total_net_pct": 87.171848,
+        "avg_net_pct": 0.165411
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 1.5,
+        "trades": 32,
+        "wins": 17,
+        "losses": 15,
+        "total_net_pct": 23.953534,
+        "avg_net_pct_per_trade": 0.748548,
+        "final_balance": 1239.5353,
+        "total_pnl_usd": 239.5353,
+        "worst_balance": 938.3877,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-09-14",
+          "entry_minute": 47410,
+          "worst_mark_usd": 967.3197,
+          "balance_before": 983.6733
+        },
+        "floor_safe": false
+      },
+      "walk_pays": true,
+      "walk_trades": 32,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-15",
+          "exit_date": "2026-08-15",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.615537
+        },
+        {
+          "entry_date": "2026-08-19",
+          "exit_date": "2026-08-19",
+          "outcome": "time",
+          "net_pct": 1.07991,
+          "worst_net_pct": 0.22931
+        },
+        {
+          "entry_date": "2026-08-19",
+          "exit_date": "2026-08-20",
+          "outcome": "time",
+          "net_pct": 0.632693,
+          "worst_net_pct": 0.083321
+        },
+        {
+          "entry_date": "2026-08-20",
+          "exit_date": "2026-08-20",
+          "outcome": "time",
+          "net_pct": 1.091816,
+          "worst_net_pct": -1.054167
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.703972
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "time",
+          "net_pct": 0.988741,
+          "worst_net_pct": -0.950827
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.321823
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -2.354924
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.649184
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.76561
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.758117
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": -0.705498,
+          "worst_net_pct": -0.945053
+        },
+        {
+          "entry_date": "2026-08-23",
+          "exit_date": "2026-08-23",
+          "outcome": "time",
+          "net_pct": 0.276953,
+          "worst_net_pct": -0.635266
+        },
+        {
+          "entry_date": "2026-09-07",
+          "exit_date": "2026-09-07",
+          "outcome": "time",
+          "net_pct": 0.25389,
+          "worst_net_pct": -0.863361
+        },
+        {
+          "entry_date": "2026-09-07",
+          "exit_date": "2026-09-07",
+          "outcome": "time",
+          "net_pct": -0.426362,
+          "worst_net_pct": -1.477816
+        },
+        {
+          "entry_date": "2026-09-11",
+          "exit_date": "2026-09-11",
+          "outcome": "time",
+          "net_pct": -0.264818,
+          "worst_net_pct": -1.347323
+        },
+        {
+          "entry_date": "2026-09-14",
+          "exit_date": "2026-09-15",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.635352
+        },
+        {
+          "entry_date": "2026-09-15",
+          "exit_date": "2026-09-15",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.59988
+        },
+        {
+          "entry_date": "2026-09-16",
+          "exit_date": "2026-09-16",
+          "outcome": "time",
+          "net_pct": 0.632818,
+          "worst_net_pct": -1.368552
+        },
+        {
+          "entry_date": "2026-09-19",
+          "exit_date": "2026-09-19",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.66529
+        },
+        {
+          "entry_date": "2026-09-19",
+          "exit_date": "2026-09-19",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.068262
+        },
+        {
+          "entry_date": "2026-09-19",
+          "exit_date": "2026-09-19",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.830536
+        },
+        {
+          "entry_date": "2026-09-19",
+          "exit_date": "2026-09-19",
+          "outcome": "time",
+          "net_pct": 3.828409,
+          "worst_net_pct": -1.315359
+        },
+        {
+          "entry_date": "2026-09-19",
+          "exit_date": "2026-09-20",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.572379
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -2.058039
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.070581
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -2.551946
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.037337
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.092467
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -2.393118
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "time",
+          "net_pct": 0.083375,
+          "worst_net_pct": -1.005751
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "time",
+          "net_pct": 1.001607,
+          "worst_net_pct": -1.367209
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 3.0,
+          "hold_min": 120,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 11,
+        "tune_net_pct": 0.904979,
+        "test_trades": 5,
+        "test_net_pct": 0.016261
+      }
+    },
+    {
+      "coin": "AVAXUSD",
+      "pattern": "dip",
+      "settings_evaluated": 108,
+      "paying_settings": 102,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 58,
+        "trades": 58,
+        "wins": 35,
+        "losses": 23,
+        "total_net_pct": 55.817906,
+        "avg_net_pct": 0.962378
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 58,
+        "trades": 58,
+        "wins": 35,
+        "losses": 23,
+        "total_net_pct": 55.817906,
+        "avg_net_pct": 0.962378
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 0.5,
+        "stop_pct": 0.5,
+        "pullback_or_bounce_pct": 0.125,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 580,
+        "trades": 580,
+        "wins": 182,
+        "losses": 398,
+        "total_net_pct": 176.557029,
+        "avg_net_pct": 0.304409
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 1.0,
+        "trades": 33,
+        "wins": 22,
+        "losses": 11,
+        "total_net_pct": 36.511379,
+        "avg_net_pct_per_trade": 1.106405,
+        "final_balance": 1365.1138,
+        "total_pnl_usd": 365.1138,
+        "worst_balance": 999.2,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 33,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-16",
+          "exit_date": "2026-08-16",
+          "outcome": "time",
+          "net_pct": 1.53704,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-08-20",
+          "exit_date": "2026-08-20",
+          "outcome": "time",
+          "net_pct": 1.361082,
+          "worst_net_pct": -0.984212
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "time",
+          "net_pct": 1.329964,
+          "worst_net_pct": -0.643983
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.506611
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 3.746463,
+          "worst_net_pct": -0.374347
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 1.135766,
+          "worst_net_pct": -0.373925
+        },
+        {
+          "entry_date": "2026-08-23",
+          "exit_date": "2026-08-23",
+          "outcome": "time",
+          "net_pct": 0.959724,
+          "worst_net_pct": 0.093287
+        },
+        {
+          "entry_date": "2026-08-25",
+          "exit_date": "2026-08-25",
+          "outcome": "time",
+          "net_pct": -0.119875,
+          "worst_net_pct": -0.438899
+        },
+        {
+          "entry_date": "2026-08-25",
+          "exit_date": "2026-08-26",
+          "outcome": "time",
+          "net_pct": 1.168115,
+          "worst_net_pct": 0.016008
+        },
+        {
+          "entry_date": "2026-08-28",
+          "exit_date": "2026-08-28",
+          "outcome": "stop",
+          "net_pct": -1.08,
+          "worst_net_pct": -1.316744
+        },
+        {
+          "entry_date": "2026-09-04",
+          "exit_date": "2026-09-04",
+          "outcome": "time",
+          "net_pct": 0.436861,
+          "worst_net_pct": -0.800898
+        },
+        {
+          "entry_date": "2026-09-08",
+          "exit_date": "2026-09-08",
+          "outcome": "time",
+          "net_pct": 1.532089,
+          "worst_net_pct": -0.092693
+        },
+        {
+          "entry_date": "2026-09-09",
+          "exit_date": "2026-09-10",
+          "outcome": "time",
+          "net_pct": 0.023291,
+          "worst_net_pct": -0.738491
+        },
+        {
+          "entry_date": "2026-09-11",
+          "exit_date": "2026-09-11",
+          "outcome": "stop",
+          "net_pct": -1.08,
+          "worst_net_pct": -1.133879
+        },
+        {
+          "entry_date": "2026-09-15",
+          "exit_date": "2026-09-15",
+          "outcome": "time",
+          "net_pct": 0.347883,
+          "worst_net_pct": -0.56309
+        },
+        {
+          "entry_date": "2026-09-16",
+          "exit_date": "2026-09-16",
+          "outcome": "time",
+          "net_pct": 2.044703,
+          "worst_net_pct": 0.461585
+        },
+        {
+          "entry_date": "2026-09-18",
+          "exit_date": "2026-09-18",
+          "outcome": "time",
+          "net_pct": 2.111991,
+          "worst_net_pct": -0.205979
+        },
+        {
+          "entry_date": "2026-09-19",
+          "exit_date": "2026-09-19",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.630014
+        },
+        {
+          "entry_date": "2026-09-19",
+          "exit_date": "2026-09-19",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.26733
+        },
+        {
+          "entry_date": "2026-09-19",
+          "exit_date": "2026-09-19",
+          "outcome": "stop",
+          "net_pct": -1.08,
+          "worst_net_pct": -1.269366
+        },
+        {
+          "entry_date": "2026-09-19",
+          "exit_date": "2026-09-19",
+          "outcome": "time",
+          "net_pct": 0.707965,
+          "worst_net_pct": -0.961286
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "stop",
+          "net_pct": -1.08,
+          "worst_net_pct": -1.366688
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "stop",
+          "net_pct": -1.08,
+          "worst_net_pct": -3.404983
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "stop",
+          "net_pct": -1.08,
+          "worst_net_pct": -1.225847
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "stop",
+          "net_pct": -1.08,
+          "worst_net_pct": -1.242553
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "time",
+          "net_pct": 2.419212,
+          "worst_net_pct": -0.405529
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "stop",
+          "net_pct": -1.08,
+          "worst_net_pct": -1.476073
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "stop",
+          "net_pct": -1.08,
+          "worst_net_pct": -1.417084
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "stop",
+          "net_pct": -1.08,
+          "worst_net_pct": -1.367142
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.037337
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.588809
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "time",
+          "net_pct": 0.083375,
+          "worst_net_pct": -1.005751
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "time",
+          "net_pct": 1.88573,
+          "worst_net_pct": -0.503805
+        }
+      ],
+      "main_tape": {
+        "pass": true,
+        "reasons": [],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 2.5,
+          "stop_pct": 2.5,
+          "goal_pct": 5.0,
+          "hold_min": 60,
+          "pullback_or_bounce_pct": 0.625
+        },
+        "tune_trades": 29,
+        "tune_net_pct": 0.729138,
+        "test_trades": 19,
+        "test_net_pct": 1.117533
+      }
+    },
+    {
+      "coin": "BTCUSD",
+      "pattern": "hump",
+      "settings_evaluated": 108,
+      "paying_settings": 58,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 1.5,
+        "stop_pct": 1.5,
+        "pullback_or_bounce_pct": 0.375,
+        "goal_pct": 2.0,
+        "hold_min": 60,
+        "signals": 2,
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "total_net_pct": 1.636079,
+        "avg_net_pct": 0.81804
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 1.5,
+        "stop_pct": 1.5,
+        "pullback_or_bounce_pct": 0.375,
+        "goal_pct": 2.0,
+        "hold_min": 60,
+        "signals": 2,
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "total_net_pct": 1.636079,
+        "avg_net_pct": 0.81804
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 0.5,
+        "stop_pct": 0.5,
+        "pullback_or_bounce_pct": 0.125,
+        "goal_pct": 3.0,
+        "hold_min": 120,
+        "signals": 180,
+        "trades": 180,
+        "wins": 79,
+        "losses": 101,
+        "total_net_pct": 30.666442,
+        "avg_net_pct": 0.170369
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 1.5,
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "total_net_pct": 1.636079,
+        "avg_net_pct_per_trade": 0.81804,
+        "final_balance": 1016.3608,
+        "total_pnl_usd": 16.3608,
+        "worst_balance": 999.1956,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 2,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-19",
+          "exit_date": "2026-08-19",
+          "outcome": "time",
+          "net_pct": 0.945047,
+          "worst_net_pct": -0.080436
+        },
+        {
+          "entry_date": "2026-08-20",
+          "exit_date": "2026-08-20",
+          "outcome": "time",
+          "net_pct": 0.691032,
+          "worst_net_pct": -0.443524
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10",
+          "test_net<=0",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 2.0,
+          "stop_pct": 2.0,
+          "goal_pct": 2.0,
+          "hold_min": 240,
+          "pullback_or_bounce_pct": 0.5
+        },
+        "tune_trades": 15,
+        "tune_net_pct": 0.535086,
+        "test_trades": 4,
+        "test_net_pct": -0.282747
+      }
+    },
+    {
+      "coin": "BTCUSD",
+      "pattern": "dip",
+      "settings_evaluated": 108,
+      "paying_settings": 9,
+      "best_setting": {
+        "window_min": 15,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 2.0,
+        "hold_min": 60,
+        "signals": 25,
+        "trades": 25,
+        "wins": 18,
+        "losses": 7,
+        "total_net_pct": 5.911175,
+        "avg_net_pct": 0.236447
+      },
+      "best_by_avg_net": {
+        "window_min": 15,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 2.0,
+        "hold_min": 60,
+        "signals": 25,
+        "trades": 25,
+        "wins": 18,
+        "losses": 7,
+        "total_net_pct": 5.911175,
+        "avg_net_pct": 0.236447
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 2.0,
+        "hold_min": 60,
+        "signals": 25,
+        "trades": 25,
+        "wins": 18,
+        "losses": 7,
+        "total_net_pct": 5.911175,
+        "avg_net_pct": 0.236447
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 1.0,
+        "trades": 16,
+        "wins": 14,
+        "losses": 2,
+        "total_net_pct": 5.812962,
+        "avg_net_pct_per_trade": 0.36331,
+        "final_balance": 1058.1296,
+        "total_pnl_usd": 58.1296,
+        "worst_balance": 995.3106,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 16,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-20",
+          "exit_date": "2026-08-20",
+          "outcome": "time",
+          "net_pct": 0.194613,
+          "worst_net_pct": -0.07356
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "time",
+          "net_pct": 0.087778,
+          "worst_net_pct": -0.663552
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "time",
+          "net_pct": 0.048014,
+          "worst_net_pct": -0.436542
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 0.141239,
+          "worst_net_pct": -0.730744
+        },
+        {
+          "entry_date": "2026-08-23",
+          "exit_date": "2026-08-23",
+          "outcome": "time",
+          "net_pct": 0.293583,
+          "worst_net_pct": -0.187285
+        },
+        {
+          "entry_date": "2026-08-24",
+          "exit_date": "2026-08-24",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": -0.298225
+        },
+        {
+          "entry_date": "2026-08-24",
+          "exit_date": "2026-08-24",
+          "outcome": "time",
+          "net_pct": -0.099916,
+          "worst_net_pct": -0.743857
+        },
+        {
+          "entry_date": "2026-08-25",
+          "exit_date": "2026-08-25",
+          "outcome": "time",
+          "net_pct": 0.120472,
+          "worst_net_pct": -0.209345
+        },
+        {
+          "entry_date": "2026-08-25",
+          "exit_date": "2026-08-25",
+          "outcome": "time",
+          "net_pct": 0.288074,
+          "worst_net_pct": -0.192276
+        },
+        {
+          "entry_date": "2026-08-25",
+          "exit_date": "2026-08-25",
+          "outcome": "time",
+          "net_pct": 0.884624,
+          "worst_net_pct": -0.134631
+        },
+        {
+          "entry_date": "2026-08-28",
+          "exit_date": "2026-08-28",
+          "outcome": "time",
+          "net_pct": 0.752621,
+          "worst_net_pct": -0.274421
+        },
+        {
+          "entry_date": "2026-08-28",
+          "exit_date": "2026-08-28",
+          "outcome": "time",
+          "net_pct": 0.652272,
+          "worst_net_pct": -0.071999
+        },
+        {
+          "entry_date": "2026-09-04",
+          "exit_date": "2026-09-04",
+          "outcome": "stop",
+          "net_pct": -1.08,
+          "worst_net_pct": -1.11668
+        },
+        {
+          "entry_date": "2026-09-11",
+          "exit_date": "2026-09-11",
+          "outcome": "time",
+          "net_pct": 0.335748,
+          "worst_net_pct": -0.325843
+        },
+        {
+          "entry_date": "2026-09-15",
+          "exit_date": "2026-09-15",
+          "outcome": "time",
+          "net_pct": 0.815675,
+          "worst_net_pct": 0.157717
+        },
+        {
+          "entry_date": "2026-09-16",
+          "exit_date": "2026-09-16",
+          "outcome": "time",
+          "net_pct": 0.458165,
+          "worst_net_pct": -0.235882
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 2.0,
+          "stop_pct": 2.0,
+          "goal_pct": 2.0,
+          "hold_min": 240,
+          "pullback_or_bounce_pct": 0.5
+        },
+        "tune_trades": 17,
+        "tune_net_pct": 0.057681,
+        "test_trades": 1,
+        "test_net_pct": 1.92
+      }
+    },
+    {
+      "coin": "ETHUSD",
+      "pattern": "hump",
+      "settings_evaluated": 108,
+      "paying_settings": 68,
+      "best_setting": {
+        "window_min": 15,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 5,
+        "trades": 5,
+        "wins": 3,
+        "losses": 2,
+        "total_net_pct": 4.200356,
+        "avg_net_pct": 0.840071
+      },
+      "best_by_avg_net": {
+        "window_min": 15,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 5,
+        "trades": 5,
+        "wins": 3,
+        "losses": 2,
+        "total_net_pct": 4.200356,
+        "avg_net_pct": 0.840071
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 0.5,
+        "stop_pct": 0.5,
+        "pullback_or_bounce_pct": 0.125,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 328,
+        "trades": 328,
+        "wins": 111,
+        "losses": 217,
+        "total_net_pct": 36.339013,
+        "avg_net_pct": 0.11079
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 2.5,
+        "trades": 4,
+        "wins": 2,
+        "losses": 2,
+        "total_net_pct": -0.719644,
+        "avg_net_pct_per_trade": -0.179911,
+        "final_balance": 992.8036,
+        "total_pnl_usd": -7.1964,
+        "worst_balance": 973.4445,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": false,
+      "walk_trades": 4,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-19",
+          "exit_date": "2026-08-19",
+          "outcome": "time",
+          "net_pct": 1.030033,
+          "worst_net_pct": -0.356059
+        },
+        {
+          "entry_date": "2026-08-19",
+          "exit_date": "2026-08-20",
+          "outcome": "time",
+          "net_pct": -0.557009,
+          "worst_net_pct": -1.018541
+        },
+        {
+          "entry_date": "2026-09-11",
+          "exit_date": "2026-09-11",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.590786
+        },
+        {
+          "entry_date": "2026-09-18",
+          "exit_date": "2026-09-18",
+          "outcome": "time",
+          "net_pct": 1.387332,
+          "worst_net_pct": -0.548578
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 5,
+          "entry_move_pct": 2.0,
+          "stop_pct": 2.0,
+          "goal_pct": 5.0,
+          "hold_min": 60,
+          "pullback_or_bounce_pct": 0.5
+        },
+        "tune_trades": 17,
+        "tune_net_pct": 0.217355,
+        "test_trades": 4,
+        "test_net_pct": 0.153682
+      }
+    },
+    {
+      "coin": "ETHUSD",
+      "pattern": "dip",
+      "settings_evaluated": 108,
+      "paying_settings": 32,
+      "best_setting": {
+        "window_min": 15,
+        "entry_move_pct": 2.0,
+        "stop_pct": 2.0,
+        "pullback_or_bounce_pct": 0.5,
+        "goal_pct": 2.0,
+        "hold_min": 60,
+        "signals": 9,
+        "trades": 9,
+        "wins": 4,
+        "losses": 5,
+        "total_net_pct": 2.073434,
+        "avg_net_pct": 0.230382
+      },
+      "best_by_avg_net": {
+        "window_min": 15,
+        "entry_move_pct": 2.0,
+        "stop_pct": 2.0,
+        "pullback_or_bounce_pct": 0.5,
+        "goal_pct": 2.0,
+        "hold_min": 60,
+        "signals": 9,
+        "trades": 9,
+        "wins": 4,
+        "losses": 5,
+        "total_net_pct": 2.073434,
+        "avg_net_pct": 0.230382
+      },
+      "best_by_total_net": {
+        "window_min": 5,
+        "entry_move_pct": 0.5,
+        "stop_pct": 0.5,
+        "pullback_or_bounce_pct": 0.125,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 160,
+        "trades": 160,
+        "wins": 55,
+        "losses": 105,
+        "total_net_pct": 15.775289,
+        "avg_net_pct": 0.098596
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 2.0,
+        "trades": 6,
+        "wins": 3,
+        "losses": 3,
+        "total_net_pct": 2.619756,
+        "avg_net_pct_per_trade": 0.436626,
+        "final_balance": 1026.1976,
+        "total_pnl_usd": 26.1976,
+        "worst_balance": 990.1537,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 6,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "time",
+          "net_pct": -0.070841,
+          "worst_net_pct": -0.839455
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": -0.074243,
+          "worst_net_pct": -0.913793
+        },
+        {
+          "entry_date": "2026-08-23",
+          "exit_date": "2026-08-23",
+          "outcome": "time",
+          "net_pct": 1.041455,
+          "worst_net_pct": 0.029547
+        },
+        {
+          "entry_date": "2026-09-04",
+          "exit_date": "2026-09-04",
+          "outcome": "time",
+          "net_pct": -0.699505,
+          "worst_net_pct": -1.21833
+        },
+        {
+          "entry_date": "2026-09-11",
+          "exit_date": "2026-09-11",
+          "outcome": "time",
+          "net_pct": 0.50289,
+          "worst_net_pct": -0.827544
+        },
+        {
+          "entry_date": "2026-09-15",
+          "exit_date": "2026-09-15",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": 0.403222
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 3.0,
+          "hold_min": 60,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 13,
+        "tune_net_pct": 1.315227,
+        "test_trades": 2,
+        "test_net_pct": 0.146952
+      }
+    },
+    {
+      "coin": "HYPEUSD",
+      "pattern": "hump",
+      "settings_evaluated": 108,
+      "paying_settings": 51,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 3,
+        "trades": 3,
+        "wins": 3,
+        "losses": 0,
+        "total_net_pct": 7.690299,
+        "avg_net_pct": 2.563433
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 3,
+        "trades": 3,
+        "wins": 3,
+        "losses": 0,
+        "total_net_pct": 7.690299,
+        "avg_net_pct": 2.563433
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 14,
+        "trades": 14,
+        "wins": 9,
+        "losses": 5,
+        "total_net_pct": 12.200522,
+        "avg_net_pct": 0.871466
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 2.5,
+        "trades": 3,
+        "wins": 3,
+        "losses": 0,
+        "total_net_pct": 7.6903,
+        "avg_net_pct_per_trade": 2.563433,
+        "final_balance": 1076.903,
+        "total_pnl_usd": 76.903,
+        "worst_balance": 1000.0,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 3,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-19",
+          "exit_date": "2026-08-19",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 2.538801
+        },
+        {
+          "entry_date": "2026-08-19",
+          "exit_date": "2026-08-19",
+          "outcome": "time",
+          "net_pct": 1.805714,
+          "worst_net_pct": -2.465712
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 0.964586,
+          "worst_net_pct": -1.430315
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10"
+        ],
+        "best_setting": {
+          "window_min": 5,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 2.0,
+          "hold_min": 240,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 11,
+        "tune_net_pct": 0.556364,
+        "test_trades": 3,
+        "test_net_pct": 1.424361
+      }
+    },
+    {
+      "coin": "HYPEUSD",
+      "pattern": "dip",
+      "settings_evaluated": 108,
+      "paying_settings": 78,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 2,
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "total_net_pct": 6.615676,
+        "avg_net_pct": 3.307838
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 2,
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "total_net_pct": 6.615676,
+        "avg_net_pct": 3.307838
+      },
+      "best_by_total_net": {
+        "window_min": 5,
+        "entry_move_pct": 0.5,
+        "stop_pct": 0.5,
+        "pullback_or_bounce_pct": 0.125,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 545,
+        "trades": 545,
+        "wins": 134,
+        "losses": 411,
+        "total_net_pct": 19.763331,
+        "avg_net_pct": 0.036263
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 4.92,
+        "avg_net_pct_per_trade": 4.92,
+        "final_balance": 1049.2,
+        "total_pnl_usd": 49.2,
+        "worst_balance": 1000.0,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 1,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.634476
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 120,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 12,
+        "tune_net_pct": 2.408552,
+        "test_trades": 10,
+        "test_net_pct": 1.25534
+      }
+    },
+    {
+      "coin": "NEARUSD",
+      "pattern": "hump",
+      "settings_evaluated": 108,
+      "paying_settings": 83,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 4,
+        "trades": 4,
+        "wins": 3,
+        "losses": 1,
+        "total_net_pct": 8.292206,
+        "avg_net_pct": 2.073051
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 4,
+        "trades": 4,
+        "wins": 3,
+        "losses": 1,
+        "total_net_pct": 8.292206,
+        "avg_net_pct": 2.073051
+      },
+      "best_by_total_net": {
+        "window_min": 5,
+        "entry_move_pct": 0.5,
+        "stop_pct": 0.5,
+        "pullback_or_bounce_pct": 0.125,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 1137,
+        "trades": 1137,
+        "wins": 182,
+        "losses": 955,
+        "total_net_pct": 79.402624,
+        "avg_net_pct": 0.069835
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 4,
+        "wins": 3,
+        "losses": 1,
+        "total_net_pct": 8.292206,
+        "avg_net_pct_per_trade": 2.073052,
+        "final_balance": 1082.9221,
+        "total_pnl_usd": 82.9221,
+        "worst_balance": 998.1473,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 4,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.185273
+        },
+        {
+          "entry_date": "2026-09-11",
+          "exit_date": "2026-09-11",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.369754
+        },
+        {
+          "entry_date": "2026-09-16",
+          "exit_date": "2026-09-16",
+          "outcome": "time",
+          "net_pct": 1.532206,
+          "worst_net_pct": -2.695878
+        },
+        {
+          "entry_date": "2026-09-20",
+          "exit_date": "2026-09-20",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.261569
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_net<=0",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 2.5,
+          "stop_pct": 2.5,
+          "goal_pct": 3.0,
+          "hold_min": 120,
+          "pullback_or_bounce_pct": 0.625
+        },
+        "tune_trades": 28,
+        "tune_net_pct": 0.640485,
+        "test_trades": 88,
+        "test_net_pct": -0.014916
+      }
+    },
+    {
+      "coin": "NEARUSD",
+      "pattern": "dip",
+      "settings_evaluated": 108,
+      "paying_settings": 102,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 2.0,
+        "hold_min": 60,
+        "signals": 6,
+        "trades": 6,
+        "wins": 6,
+        "losses": 0,
+        "total_net_pct": 8.790189,
+        "avg_net_pct": 1.465032
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 2.0,
+        "hold_min": 60,
+        "signals": 6,
+        "trades": 6,
+        "wins": 6,
+        "losses": 0,
+        "total_net_pct": 8.790189,
+        "avg_net_pct": 1.465032
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 1.5,
+        "stop_pct": 1.5,
+        "pullback_or_bounce_pct": 0.375,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 193,
+        "trades": 193,
+        "wins": 97,
+        "losses": 96,
+        "total_net_pct": 119.796926,
+        "avg_net_pct": 0.620709
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 6,
+        "wins": 6,
+        "losses": 0,
+        "total_net_pct": 8.790189,
+        "avg_net_pct_per_trade": 1.465032,
+        "final_balance": 1087.9019,
+        "total_pnl_usd": 87.9019,
+        "worst_balance": 995.5004,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 6,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": 0.885896
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": -2.369963
+        },
+        {
+          "entry_date": "2026-08-23",
+          "exit_date": "2026-08-23",
+          "outcome": "time",
+          "net_pct": 1.042614,
+          "worst_net_pct": -0.7031
+        },
+        {
+          "entry_date": "2026-09-04",
+          "exit_date": "2026-09-04",
+          "outcome": "time",
+          "net_pct": 0.067575,
+          "worst_net_pct": -1.99848
+        },
+        {
+          "entry_date": "2026-09-11",
+          "exit_date": "2026-09-11",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": -0.209883
+        },
+        {
+          "entry_date": "2026-09-18",
+          "exit_date": "2026-09-18",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": -0.163416
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_net<=0"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 60,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 21,
+        "tune_net_pct": 1.02826,
+        "test_trades": 39,
+        "test_net_pct": -0.504931
+      }
+    },
+    {
+      "coin": "SOLUSD",
+      "pattern": "hump",
+      "settings_evaluated": 108,
+      "paying_settings": 31,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 2.0,
+        "hold_min": 240,
+        "signals": 1,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 1.92,
+        "avg_net_pct": 1.92
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 2.0,
+        "hold_min": 240,
+        "signals": 1,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 1.92,
+        "avg_net_pct": 1.92
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 0.5,
+        "stop_pct": 0.5,
+        "pullback_or_bounce_pct": 0.125,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 533,
+        "trades": 533,
+        "wins": 149,
+        "losses": 384,
+        "total_net_pct": 35.821344,
+        "avg_net_pct": 0.067207
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 1.92,
+        "avg_net_pct_per_trade": 1.92,
+        "final_balance": 1019.2,
+        "total_pnl_usd": 19.2,
+        "worst_balance": 988.808,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 1,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": -1.119205
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 240,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 11,
+        "tune_net_pct": 1.317275,
+        "test_trades": 2,
+        "test_net_pct": 0.295005
+      }
+    },
+    {
+      "coin": "SOLUSD",
+      "pattern": "dip",
+      "settings_evaluated": 108,
+      "paying_settings": 50,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 2.0,
+        "hold_min": 120,
+        "signals": 2,
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "total_net_pct": 1.946257,
+        "avg_net_pct": 0.973129
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 2.0,
+        "hold_min": 120,
+        "signals": 2,
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "total_net_pct": 1.946257,
+        "avg_net_pct": 0.973129
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 5.0,
+        "hold_min": 60,
+        "signals": 106,
+        "trades": 106,
+        "wins": 60,
+        "losses": 46,
+        "total_net_pct": 22.405115,
+        "avg_net_pct": 0.211369
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 1.92,
+        "avg_net_pct_per_trade": 1.92,
+        "final_balance": 1019.2,
+        "total_pnl_usd": 19.2,
+        "worst_balance": 975.4951,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 1,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": -2.450489
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 60,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 21,
+        "tune_net_pct": 1.141928,
+        "test_trades": 3,
+        "test_net_pct": 2.427593
+      }
+    },
+    {
+      "coin": "SUIUSD",
+      "pattern": "hump",
+      "settings_evaluated": 108,
+      "paying_settings": 26,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 4,
+        "trades": 4,
+        "wins": 3,
+        "losses": 1,
+        "total_net_pct": 6.689511,
+        "avg_net_pct": 1.672378
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 4,
+        "trades": 4,
+        "wins": 3,
+        "losses": 1,
+        "total_net_pct": 6.689511,
+        "avg_net_pct": 1.672378
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 6,
+        "trades": 6,
+        "wins": 4,
+        "losses": 2,
+        "total_net_pct": 9.997858,
+        "avg_net_pct": 1.66631
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "total_net_pct": 0.906785,
+        "avg_net_pct_per_trade": 0.453392,
+        "final_balance": 1009.0679,
+        "total_pnl_usd": 9.0678,
+        "worst_balance": 956.4739,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-08-22",
+          "entry_minute": 13278,
+          "worst_mark_usd": 957.7764,
+          "balance_before": 1000.0
+        },
+        "floor_safe": false
+      },
+      "walk_pays": true,
+      "walk_trades": 2,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -4.222363
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 3.986785,
+          "worst_net_pct": -1.272612
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "tune_net<=0",
+          "test_net<=0",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 5,
+          "entry_move_pct": 1.0,
+          "stop_pct": 1.0,
+          "goal_pct": 3.0,
+          "hold_min": 240,
+          "pullback_or_bounce_pct": 0.25
+        },
+        "tune_trades": 272,
+        "tune_net_pct": -0.01314,
+        "test_trades": 188,
+        "test_net_pct": -0.288317
+      }
+    },
+    {
+      "coin": "SUIUSD",
+      "pattern": "dip",
+      "settings_evaluated": 108,
+      "paying_settings": 68,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 240,
+        "signals": 5,
+        "trades": 5,
+        "wins": 4,
+        "losses": 1,
+        "total_net_pct": 8.651946,
+        "avg_net_pct": 1.730389
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 240,
+        "signals": 5,
+        "trades": 5,
+        "wins": 4,
+        "losses": 1,
+        "total_net_pct": 8.651946,
+        "avg_net_pct": 1.730389
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 2.0,
+        "stop_pct": 2.0,
+        "pullback_or_bounce_pct": 0.5,
+        "goal_pct": 3.0,
+        "hold_min": 60,
+        "signals": 46,
+        "trades": 46,
+        "wins": 31,
+        "losses": 15,
+        "total_net_pct": 24.682372,
+        "avg_net_pct": 0.536573
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 5,
+        "wins": 4,
+        "losses": 1,
+        "total_net_pct": 8.651947,
+        "avg_net_pct_per_trade": 1.730389,
+        "final_balance": 1086.5195,
+        "total_pnl_usd": 86.5195,
+        "worst_balance": 987.1332,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 5,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-18",
+          "exit_date": "2026-08-18",
+          "outcome": "time",
+          "net_pct": 0.275821,
+          "worst_net_pct": -1.286681
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 2.92
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 0.943809
+        },
+        {
+          "entry_date": "2026-08-23",
+          "exit_date": "2026-08-23",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 0.042864
+        },
+        {
+          "entry_date": "2026-09-04",
+          "exit_date": "2026-09-04",
+          "outcome": "time",
+          "net_pct": -0.383874,
+          "worst_net_pct": -2.36564
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 60,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 26,
+        "tune_net_pct": 0.753795,
+        "test_trades": 9,
+        "test_net_pct": 0.237328
+      }
+    },
+    {
+      "coin": "TAOUSD",
+      "pattern": "hump",
+      "settings_evaluated": 108,
+      "paying_settings": 44,
+      "best_setting": {
+        "window_min": 15,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 120,
+        "signals": 5,
+        "trades": 5,
+        "wins": 4,
+        "losses": 1,
+        "total_net_pct": 6.847829,
+        "avg_net_pct": 1.369566
+      },
+      "best_by_avg_net": {
+        "window_min": 15,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 120,
+        "signals": 5,
+        "trades": 5,
+        "wins": 4,
+        "losses": 1,
+        "total_net_pct": 6.847829,
+        "avg_net_pct": 1.369566
+      },
+      "best_by_total_net": {
+        "window_min": 5,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 95,
+        "trades": 95,
+        "wins": 36,
+        "losses": 59,
+        "total_net_pct": 18.179567,
+        "avg_net_pct": 0.191364
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 5,
+        "wins": 4,
+        "losses": 1,
+        "total_net_pct": 6.847829,
+        "avg_net_pct_per_trade": 1.369566,
+        "final_balance": 1068.4783,
+        "total_pnl_usd": 68.4783,
+        "worst_balance": 999.0833,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 5,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.091668
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 0.376127,
+          "worst_net_pct": -1.968322
+        },
+        {
+          "entry_date": "2026-09-06",
+          "exit_date": "2026-09-06",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.295708
+        },
+        {
+          "entry_date": "2026-09-11",
+          "exit_date": "2026-09-11",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.138472
+        },
+        {
+          "entry_date": "2026-09-15",
+          "exit_date": "2026-09-15",
+          "outcome": "time",
+          "net_pct": -2.288298,
+          "worst_net_pct": -2.37878
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 3.0,
+          "hold_min": 240,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 38,
+        "tune_net_pct": 0.514435,
+        "test_trades": 15,
+        "test_net_pct": 0.655476
+      }
+    },
+    {
+      "coin": "TAOUSD",
+      "pattern": "dip",
+      "settings_evaluated": 108,
+      "paying_settings": 47,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 2.0,
+        "stop_pct": 2.0,
+        "pullback_or_bounce_pct": 0.5,
+        "goal_pct": 2.0,
+        "hold_min": 240,
+        "signals": 9,
+        "trades": 9,
+        "wins": 7,
+        "losses": 2,
+        "total_net_pct": 8.299701,
+        "avg_net_pct": 0.922189
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 2.0,
+        "stop_pct": 2.0,
+        "pullback_or_bounce_pct": 0.5,
+        "goal_pct": 2.0,
+        "hold_min": 240,
+        "signals": 9,
+        "trades": 9,
+        "wins": 7,
+        "losses": 2,
+        "total_net_pct": 8.299701,
+        "avg_net_pct": 0.922189
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 1.5,
+        "stop_pct": 1.5,
+        "pullback_or_bounce_pct": 0.375,
+        "goal_pct": 2.0,
+        "hold_min": 60,
+        "signals": 75,
+        "trades": 75,
+        "wins": 43,
+        "losses": 32,
+        "total_net_pct": 11.864299,
+        "avg_net_pct": 0.158191
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 2.0,
+        "trades": 9,
+        "wins": 7,
+        "losses": 2,
+        "total_net_pct": 8.299701,
+        "avg_net_pct_per_trade": 0.922189,
+        "final_balance": 1082.997,
+        "total_pnl_usd": 82.997,
+        "worst_balance": 993.5553,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 9,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": -0.644467
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": 0.907475
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "stop",
+          "net_pct": -2.08,
+          "worst_net_pct": -2.645824
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": -0.586977
+        },
+        {
+          "entry_date": "2026-08-23",
+          "exit_date": "2026-08-23",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": -0.417218
+        },
+        {
+          "entry_date": "2026-08-25",
+          "exit_date": "2026-08-25",
+          "outcome": "time",
+          "net_pct": -0.420377,
+          "worst_net_pct": -1.130895
+        },
+        {
+          "entry_date": "2026-08-27",
+          "exit_date": "2026-08-27",
+          "outcome": "time",
+          "net_pct": 1.102872,
+          "worst_net_pct": -0.984983
+        },
+        {
+          "entry_date": "2026-09-04",
+          "exit_date": "2026-09-04",
+          "outcome": "time",
+          "net_pct": 0.097206,
+          "worst_net_pct": -1.90338
+        },
+        {
+          "entry_date": "2026-09-15",
+          "exit_date": "2026-09-15",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": 0.483851
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10",
+          "test_net<=0",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 5,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 3.0,
+          "hold_min": 240,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 11,
+        "tune_net_pct": 0.312072,
+        "test_trades": 5,
+        "test_net_pct": -0.68
+      }
+    },
+    {
+      "coin": "TRXUSD",
+      "pattern": "hump",
+      "settings_evaluated": 108,
+      "paying_settings": 24,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 2.0,
+        "stop_pct": 2.0,
+        "pullback_or_bounce_pct": 0.5,
+        "goal_pct": 2.0,
+        "hold_min": 240,
+        "signals": 1,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 0.433182,
+        "avg_net_pct": 0.433182
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 2.0,
+        "stop_pct": 2.0,
+        "pullback_or_bounce_pct": 0.5,
+        "goal_pct": 2.0,
+        "hold_min": 240,
+        "signals": 1,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 0.433182,
+        "avg_net_pct": 0.433182
+      },
+      "best_by_total_net": {
+        "window_min": 5,
+        "entry_move_pct": 2.0,
+        "stop_pct": 2.0,
+        "pullback_or_bounce_pct": 0.5,
+        "goal_pct": 2.0,
+        "hold_min": 240,
+        "signals": 1,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 0.433182,
+        "avg_net_pct": 0.433182
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 2.0,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 0.433182,
+        "avg_net_pct_per_trade": 0.433182,
+        "final_balance": 1004.3318,
+        "total_pnl_usd": 4.3318,
+        "worst_balance": 998.6207,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 1,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 0.433182,
+          "worst_net_pct": -0.137932
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_net<=0",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 0.5,
+          "stop_pct": 0.5,
+          "goal_pct": 2.0,
+          "hold_min": 240,
+          "pullback_or_bounce_pct": 0.125
+        },
+        "tune_trades": 46,
+        "tune_net_pct": 0.040987,
+        "test_trades": 25,
+        "test_net_pct": -0.342605
+      }
+    },
+    {
+      "coin": "TRXUSD",
+      "pattern": "dip",
+      "settings_evaluated": 108,
+      "paying_settings": 96,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 2.0,
+        "hold_min": 120,
+        "signals": 1,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 0.567317,
+        "avg_net_pct": 0.567317
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 2.0,
+        "hold_min": 120,
+        "signals": 1,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 0.567317,
+        "avg_net_pct": 0.567317
+      },
+      "best_by_total_net": {
+        "window_min": 5,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 2.0,
+        "hold_min": 120,
+        "signals": 1,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 0.567317,
+        "avg_net_pct": 0.567317
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 1.0,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "total_net_pct": 0.567317,
+        "avg_net_pct_per_trade": 0.567317,
+        "final_balance": 1005.6732,
+        "total_pnl_usd": 5.6732,
+        "worst_balance": 1000.0,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 1,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 0.567317,
+          "worst_net_pct": 0.349315
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "tune_net<=0",
+          "test_net<=0",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 5,
+          "entry_move_pct": 0.5,
+          "stop_pct": 0.5,
+          "goal_pct": 2.0,
+          "hold_min": 120,
+          "pullback_or_bounce_pct": 0.125
+        },
+        "tune_trades": 20,
+        "tune_net_pct": -0.054397,
+        "test_trades": 28,
+        "test_net_pct": -0.09026
+      }
+    },
+    {
+      "coin": "UNIUSD",
+      "pattern": "hump",
+      "settings_evaluated": 108,
+      "paying_settings": 63,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 6,
+        "trades": 6,
+        "wins": 3,
+        "losses": 3,
+        "total_net_pct": 2.915285,
+        "avg_net_pct": 0.485881
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 6,
+        "trades": 6,
+        "wins": 3,
+        "losses": 3,
+        "total_net_pct": 2.915285,
+        "avg_net_pct": 0.485881
+      },
+      "best_by_total_net": {
+        "window_min": 5,
+        "entry_move_pct": 0.5,
+        "stop_pct": 0.5,
+        "pullback_or_bounce_pct": 0.125,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 1093,
+        "trades": 1093,
+        "wins": 192,
+        "losses": 901,
+        "total_net_pct": 110.386506,
+        "avg_net_pct": 0.100994
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 6,
+        "wins": 3,
+        "losses": 3,
+        "total_net_pct": 2.915284,
+        "avg_net_pct_per_trade": 0.485881,
+        "final_balance": 1029.1528,
+        "total_pnl_usd": 29.1528,
+        "worst_balance": 946.1381,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-09-16",
+          "entry_minute": 50070,
+          "worst_mark_usd": 946.1381,
+          "balance_before": 972.2228
+        },
+        "floor_safe": false
+      },
+      "walk_pays": true,
+      "walk_trades": 6,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 3.38228,
+          "worst_net_pct": -0.626679
+        },
+        {
+          "entry_date": "2026-09-06",
+          "exit_date": "2026-09-06",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.339459
+        },
+        {
+          "entry_date": "2026-09-15",
+          "exit_date": "2026-09-15",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.188302
+        },
+        {
+          "entry_date": "2026-09-16",
+          "exit_date": "2026-09-16",
+          "outcome": "time",
+          "net_pct": -0.133328,
+          "worst_net_pct": -2.60847
+        },
+        {
+          "entry_date": "2026-09-18",
+          "exit_date": "2026-09-18",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.723781
+        },
+        {
+          "entry_date": "2026-09-18",
+          "exit_date": "2026-09-18",
+          "outcome": "time",
+          "net_pct": 0.906332,
+          "worst_net_pct": -2.928136
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10",
+          "test_net<=0",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 2.0,
+          "hold_min": 240,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 16,
+        "tune_net_pct": 0.600325,
+        "test_trades": 7,
+        "test_net_pct": -0.043498
+      }
+    },
+    {
+      "coin": "UNIUSD",
+      "pattern": "dip",
+      "settings_evaluated": 108,
+      "paying_settings": 87,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 5,
+        "trades": 5,
+        "wins": 5,
+        "losses": 0,
+        "total_net_pct": 10.486706,
+        "avg_net_pct": 2.097341
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 5,
+        "trades": 5,
+        "wins": 5,
+        "losses": 0,
+        "total_net_pct": 10.486706,
+        "avg_net_pct": 2.097341
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 526,
+        "trades": 526,
+        "wins": 177,
+        "losses": 349,
+        "total_net_pct": 126.785967,
+        "avg_net_pct": 0.241038
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 4,
+        "wins": 4,
+        "losses": 0,
+        "total_net_pct": 7.242006,
+        "avg_net_pct_per_trade": 1.810501,
+        "final_balance": 1072.4201,
+        "total_pnl_usd": 72.4201,
+        "worst_balance": 999.5792,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 4,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.042077
+        },
+        {
+          "entry_date": "2026-09-04",
+          "exit_date": "2026-09-04",
+          "outcome": "time",
+          "net_pct": 1.064775,
+          "worst_net_pct": -2.828748
+        },
+        {
+          "entry_date": "2026-09-10",
+          "exit_date": "2026-09-10",
+          "outcome": "time",
+          "net_pct": 0.724341,
+          "worst_net_pct": -0.84777
+        },
+        {
+          "entry_date": "2026-09-18",
+          "exit_date": "2026-09-18",
+          "outcome": "time",
+          "net_pct": 0.53289,
+          "worst_net_pct": -1.978112
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_net<=0",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 5,
+          "entry_move_pct": 2.0,
+          "stop_pct": 2.0,
+          "goal_pct": 2.0,
+          "hold_min": 60,
+          "pullback_or_bounce_pct": 0.5
+        },
+        "tune_trades": 33,
+        "tune_net_pct": 0.219273,
+        "test_trades": 14,
+        "test_net_pct": -0.311767
+      }
+    },
+    {
+      "coin": "XRPUSD",
+      "pattern": "hump",
+      "settings_evaluated": 108,
+      "paying_settings": 89,
+      "best_setting": {
+        "window_min": 15,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 22,
+        "trades": 22,
+        "wins": 14,
+        "losses": 8,
+        "total_net_pct": 24.70895,
+        "avg_net_pct": 1.123134
+      },
+      "best_by_avg_net": {
+        "window_min": 15,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 120,
+        "signals": 22,
+        "trades": 22,
+        "wins": 14,
+        "losses": 8,
+        "total_net_pct": 24.70895,
+        "avg_net_pct": 1.123134
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 225,
+        "trades": 225,
+        "wins": 82,
+        "losses": 143,
+        "total_net_pct": 120.281422,
+        "avg_net_pct": 0.534584
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 2.5,
+        "trades": 17,
+        "wins": 12,
+        "losses": 5,
+        "total_net_pct": 21.449565,
+        "avg_net_pct_per_trade": 1.261739,
+        "final_balance": 1214.4957,
+        "total_pnl_usd": 214.4956,
+        "worst_balance": 996.8282,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 17,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-20",
+          "exit_date": "2026-08-20",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.317178
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.910241
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.730571
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 2.557926,
+          "worst_net_pct": -1.273309
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.060773
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.794109
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -4.859506
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.321553
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 0.558086,
+          "worst_net_pct": -1.141008
+        },
+        {
+          "entry_date": "2026-08-23",
+          "exit_date": "2026-08-23",
+          "outcome": "time",
+          "net_pct": 0.774082,
+          "worst_net_pct": -0.572613
+        },
+        {
+          "entry_date": "2026-08-25",
+          "exit_date": "2026-08-25",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.591248
+        },
+        {
+          "entry_date": "2026-09-03",
+          "exit_date": "2026-09-03",
+          "outcome": "time",
+          "net_pct": 0.298629,
+          "worst_net_pct": -1.086467
+        },
+        {
+          "entry_date": "2026-09-11",
+          "exit_date": "2026-09-11",
+          "outcome": "time",
+          "net_pct": 2.145707,
+          "worst_net_pct": -0.905207
+        },
+        {
+          "entry_date": "2026-09-15",
+          "exit_date": "2026-09-15",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.807631
+        },
+        {
+          "entry_date": "2026-09-15",
+          "exit_date": "2026-09-15",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.59679
+        },
+        {
+          "entry_date": "2026-09-16",
+          "exit_date": "2026-09-16",
+          "outcome": "time",
+          "net_pct": 2.063512,
+          "worst_net_pct": -2.324794
+        },
+        {
+          "entry_date": "2026-09-18",
+          "exit_date": "2026-09-18",
+          "outcome": "time",
+          "net_pct": 1.351623,
+          "worst_net_pct": -0.410594
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 240,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 20,
+        "tune_net_pct": 0.369767,
+        "test_trades": 1,
+        "test_net_pct": 1.151997
+      }
+    },
+    {
+      "coin": "XRPUSD",
+      "pattern": "dip",
+      "settings_evaluated": 108,
+      "paying_settings": 47,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 60,
+        "signals": 8,
+        "trades": 8,
+        "wins": 5,
+        "losses": 3,
+        "total_net_pct": 5.313669,
+        "avg_net_pct": 0.664209
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 60,
+        "signals": 8,
+        "trades": 8,
+        "wins": 5,
+        "losses": 3,
+        "total_net_pct": 5.313669,
+        "avg_net_pct": 0.664209
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 0.5,
+        "stop_pct": 0.5,
+        "pullback_or_bounce_pct": 0.125,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 1002,
+        "trades": 1002,
+        "wins": 245,
+        "losses": 757,
+        "total_net_pct": 92.456645,
+        "avg_net_pct": 0.092272
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 8,
+        "wins": 5,
+        "losses": 3,
+        "total_net_pct": 5.313669,
+        "avg_net_pct_per_trade": 0.664209,
+        "final_balance": 1053.1367,
+        "total_pnl_usd": 53.1367,
+        "worst_balance": 993.6501,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 8,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.634986
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -2.29359
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -4.944705
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 0.048986
+        },
+        {
+          "entry_date": "2026-08-23",
+          "exit_date": "2026-08-23",
+          "outcome": "time",
+          "net_pct": 0.508923,
+          "worst_net_pct": -0.873687
+        },
+        {
+          "entry_date": "2026-09-04",
+          "exit_date": "2026-09-04",
+          "outcome": "time",
+          "net_pct": -0.715254,
+          "worst_net_pct": -1.597708
+        },
+        {
+          "entry_date": "2026-09-15",
+          "exit_date": "2026-09-15",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.307671
+        },
+        {
+          "entry_date": "2026-09-15",
+          "exit_date": "2026-09-15",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 0.295637
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_trades<10",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 240,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 16,
+        "tune_net_pct": 0.807413,
+        "test_trades": 1,
+        "test_net_pct": 2.323356
+      }
+    },
+    {
+      "coin": "ZECUSD",
+      "pattern": "hump",
+      "settings_evaluated": 108,
+      "paying_settings": 56,
+      "best_setting": {
+        "window_min": 15,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 69,
+        "trades": 69,
+        "wins": 38,
+        "losses": 31,
+        "total_net_pct": 64.029165,
+        "avg_net_pct": 0.927959
+      },
+      "best_by_avg_net": {
+        "window_min": 15,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 69,
+        "trades": 69,
+        "wins": 38,
+        "losses": 31,
+        "total_net_pct": 64.029165,
+        "avg_net_pct": 0.927959
+      },
+      "best_by_total_net": {
+        "window_min": 15,
+        "entry_move_pct": 0.5,
+        "stop_pct": 0.5,
+        "pullback_or_bounce_pct": 0.125,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 1761,
+        "trades": 1761,
+        "wins": 334,
+        "losses": 1427,
+        "total_net_pct": 212.564672,
+        "avg_net_pct": 0.120707
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 2.5,
+        "trades": 49,
+        "wins": 26,
+        "losses": 23,
+        "total_net_pct": 36.675826,
+        "avg_net_pct_per_trade": 0.748486,
+        "final_balance": 1366.7583,
+        "total_pnl_usd": 366.7583,
+        "worst_balance": 944.2645,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-08-20",
+          "entry_minute": 11083,
+          "worst_mark_usd": 956.8073,
+          "balance_before": 983.05
+        },
+        "floor_safe": false
+      },
+      "walk_pays": true,
+      "walk_trades": 49,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-19",
+          "exit_date": "2026-08-19",
+          "outcome": "time",
+          "net_pct": 2.225284,
+          "worst_net_pct": -0.461743
+        },
+        {
+          "entry_date": "2026-08-19",
+          "exit_date": "2026-08-19",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.822755
+        },
+        {
+          "entry_date": "2026-08-19",
+          "exit_date": "2026-08-20",
+          "outcome": "time",
+          "net_pct": -1.340288,
+          "worst_net_pct": -1.600493
+        },
+        {
+          "entry_date": "2026-08-20",
+          "exit_date": "2026-08-20",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.624265
+        },
+        {
+          "entry_date": "2026-08-20",
+          "exit_date": "2026-08-20",
+          "outcome": "time",
+          "net_pct": 0.174674,
+          "worst_net_pct": -1.298544
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.480906
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.459306
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "time",
+          "net_pct": 2.637041,
+          "worst_net_pct": -1.786204
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.886577
+        },
+        {
+          "entry_date": "2026-08-21",
+          "exit_date": "2026-08-21",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.682442
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.307411
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.708223
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -4.836326
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.769524
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.746683
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "time",
+          "net_pct": 1.219944,
+          "worst_net_pct": -0.358376
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.142785
+        },
+        {
+          "entry_date": "2026-08-23",
+          "exit_date": "2026-08-23",
+          "outcome": "time",
+          "net_pct": 0.408416,
+          "worst_net_pct": -2.397608
+        },
+        {
+          "entry_date": "2026-08-23",
+          "exit_date": "2026-08-24",
+          "outcome": "time",
+          "net_pct": -0.629608,
+          "worst_net_pct": -1.041811
+        },
+        {
+          "entry_date": "2026-08-25",
+          "exit_date": "2026-08-25",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.606198
+        },
+        {
+          "entry_date": "2026-08-25",
+          "exit_date": "2026-08-26",
+          "outcome": "time",
+          "net_pct": 1.070343,
+          "worst_net_pct": -1.895583
+        },
+        {
+          "entry_date": "2026-08-26",
+          "exit_date": "2026-08-27",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.686858
+        },
+        {
+          "entry_date": "2026-08-28",
+          "exit_date": "2026-08-28",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.593627
+        },
+        {
+          "entry_date": "2026-08-28",
+          "exit_date": "2026-08-28",
+          "outcome": "time",
+          "net_pct": -0.699716,
+          "worst_net_pct": -2.495158
+        },
+        {
+          "entry_date": "2026-08-29",
+          "exit_date": "2026-08-29",
+          "outcome": "time",
+          "net_pct": -0.526694,
+          "worst_net_pct": -1.682146
+        },
+        {
+          "entry_date": "2026-08-31",
+          "exit_date": "2026-08-31",
+          "outcome": "time",
+          "net_pct": -1.982362,
+          "worst_net_pct": -2.181631
+        },
+        {
+          "entry_date": "2026-09-03",
+          "exit_date": "2026-09-03",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.532209
+        },
+        {
+          "entry_date": "2026-09-03",
+          "exit_date": "2026-09-03",
+          "outcome": "time",
+          "net_pct": 2.175602,
+          "worst_net_pct": -1.694757
+        },
+        {
+          "entry_date": "2026-09-04",
+          "exit_date": "2026-09-04",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.634931
+        },
+        {
+          "entry_date": "2026-09-04",
+          "exit_date": "2026-09-04",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.51114
+        },
+        {
+          "entry_date": "2026-09-06",
+          "exit_date": "2026-09-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.797506
+        },
+        {
+          "entry_date": "2026-09-06",
+          "exit_date": "2026-09-06",
+          "outcome": "time",
+          "net_pct": 2.105788,
+          "worst_net_pct": -1.224352
+        },
+        {
+          "entry_date": "2026-09-06",
+          "exit_date": "2026-09-06",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.47112
+        },
+        {
+          "entry_date": "2026-09-06",
+          "exit_date": "2026-09-06",
+          "outcome": "time",
+          "net_pct": 2.927595,
+          "worst_net_pct": -0.743491
+        },
+        {
+          "entry_date": "2026-09-11",
+          "exit_date": "2026-09-11",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.756295
+        },
+        {
+          "entry_date": "2026-09-11",
+          "exit_date": "2026-09-11",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.18997
+        },
+        {
+          "entry_date": "2026-09-14",
+          "exit_date": "2026-09-14",
+          "outcome": "time",
+          "net_pct": 0.380707,
+          "worst_net_pct": -1.492022
+        },
+        {
+          "entry_date": "2026-09-14",
+          "exit_date": "2026-09-14",
+          "outcome": "time",
+          "net_pct": -1.973928,
+          "worst_net_pct": -2.022444
+        },
+        {
+          "entry_date": "2026-09-15",
+          "exit_date": "2026-09-15",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.38927
+        },
+        {
+          "entry_date": "2026-09-15",
+          "exit_date": "2026-09-15",
+          "outcome": "time",
+          "net_pct": -1.36656,
+          "worst_net_pct": -2.478087
+        },
+        {
+          "entry_date": "2026-09-16",
+          "exit_date": "2026-09-16",
+          "outcome": "time",
+          "net_pct": 3.20234,
+          "worst_net_pct": -0.540857
+        },
+        {
+          "entry_date": "2026-09-16",
+          "exit_date": "2026-09-16",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.491785
+        },
+        {
+          "entry_date": "2026-09-16",
+          "exit_date": "2026-09-16",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.599735
+        },
+        {
+          "entry_date": "2026-09-16",
+          "exit_date": "2026-09-16",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.924048
+        },
+        {
+          "entry_date": "2026-09-17",
+          "exit_date": "2026-09-17",
+          "outcome": "time",
+          "net_pct": 2.139454,
+          "worst_net_pct": -0.390353
+        },
+        {
+          "entry_date": "2026-09-17",
+          "exit_date": "2026-09-17",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.405614
+        },
+        {
+          "entry_date": "2026-09-17",
+          "exit_date": "2026-09-17",
+          "outcome": "time",
+          "net_pct": 1.847794,
+          "worst_net_pct": -1.263044
+        },
+        {
+          "entry_date": "2026-09-18",
+          "exit_date": "2026-09-18",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.770462
+        },
+        {
+          "entry_date": "2026-09-18",
+          "exit_date": "2026-09-19",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.602779
+        }
+      ],
+      "main_tape": {
+        "pass": true,
+        "reasons": [],
+        "best_setting": {
+          "window_min": 15,
+          "entry_move_pct": 2.5,
+          "stop_pct": 2.5,
+          "goal_pct": 5.0,
+          "hold_min": 240,
+          "pullback_or_bounce_pct": 0.625
+        },
+        "tune_trades": 117,
+        "tune_net_pct": 0.268301,
+        "test_trades": 171,
+        "test_net_pct": 0.183978
+      }
+    },
+    {
+      "coin": "ZECUSD",
+      "pattern": "dip",
+      "settings_evaluated": 108,
+      "paying_settings": 95,
+      "best_setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 240,
+        "signals": 6,
+        "trades": 6,
+        "wins": 6,
+        "losses": 0,
+        "total_net_pct": 15.072333,
+        "avg_net_pct": 2.512055
+      },
+      "best_by_avg_net": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 240,
+        "signals": 6,
+        "trades": 6,
+        "wins": 6,
+        "losses": 0,
+        "total_net_pct": 15.072333,
+        "avg_net_pct": 2.512055
+      },
+      "best_by_total_net": {
+        "window_min": 5,
+        "entry_move_pct": 0.5,
+        "stop_pct": 0.5,
+        "pullback_or_bounce_pct": 0.125,
+        "goal_pct": 5.0,
+        "hold_min": 240,
+        "signals": 1324,
+        "trades": 1324,
+        "wins": 245,
+        "losses": 1079,
+        "total_net_pct": 126.793714,
+        "avg_net_pct": 0.095766
+      },
+      "pays": true,
+      "walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 6,
+        "wins": 6,
+        "losses": 0,
+        "total_net_pct": 15.072333,
+        "avg_net_pct_per_trade": 2.512056,
+        "final_balance": 1150.7233,
+        "total_pnl_usd": 150.7233,
+        "worst_balance": 988.5366,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "walk_pays": true,
+      "walk_trades": 6,
+      "walk_trade_details": [
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -1.146342
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 0.074635
+        },
+        {
+          "entry_date": "2026-08-22",
+          "exit_date": "2026-08-22",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -1.960516
+        },
+        {
+          "entry_date": "2026-09-04",
+          "exit_date": "2026-09-04",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -3.033846
+        },
+        {
+          "entry_date": "2026-09-11",
+          "exit_date": "2026-09-11",
+          "outcome": "time",
+          "net_pct": 0.472333,
+          "worst_net_pct": -1.73441
+        },
+        {
+          "entry_date": "2026-09-16",
+          "exit_date": "2026-09-16",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 1.580354
+        }
+      ],
+      "main_tape": {
+        "pass": false,
+        "reasons": [
+          "test_net<=0",
+          "test_net<=shuffle_max"
+        ],
+        "best_setting": {
+          "window_min": 5,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "goal_pct": 5.0,
+          "hold_min": 240,
+          "pullback_or_bounce_pct": 0.75
+        },
+        "tune_trades": 14,
+        "tune_net_pct": 1.654536,
+        "test_trades": 35,
+        "test_net_pct": -0.341269
+      }
+    }
+  ],
+  "support_and_limits": {
+    "can_support": [
+      "A short discovery list of coin/pattern settings that were positive over 2026-08-13..2026-09-21.",
+      "A first look at whether a short 39-day path stayed above the $970 floor.",
+      "Comparison of AVAX dip with the other 12 coins on this short slice."
+    ],
+    "cannot_support": [
+      "A pass verdict or proof of edge; 39 days is much shorter than the 75-day tuned-tape median.",
+      "Robustness or out-of-sample validation; the 39 days were scanned over 2,808 settings, so positive rows can come from selection.",
+      "Live use or a book start; any discovery must be re-validated on the 224-day main tape first.",
+      "Reliable win rate, target timing or stress behavior from small trade counts."
+    ]
+  },
+  "verdict_short": "This 39-day slice is discovery only: all 13 coins had a positive best grid row, 11 coin-best rows were both above $970 and above $1,000 after the walk (AVAX hump breached $970; ETH ended $992.80), and AVAX dip is top floor-safe by total/final but not by average net per trade; it proves no edge until re-validated on the 224-day main tape.",
+  "elapsed_s": 12.47
+}
