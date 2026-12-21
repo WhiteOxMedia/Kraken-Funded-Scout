@@ -1,7 +1,13 @@
 # Handoff to Rainforest: Scout console plate wiring
 
-Date: 2026-12-20 (rev 3). From: Rambo. For: Rainforest (live Scout machine,
+Date: 2026-12-20 (rev 4). From: Rambo. For: Rainforest (live Scout machine,
 `C:\Users\birds\Workspace\kraken_scout`).
+
+Rev 4: Added the comparison with Rainforest branch `08004eb` (and the owner
+rule-71 suspension commits after it, tip `a901da5`). All five dials are now
+wired and OFF. Items 4 and 5 failed the back test, items 1 and 2 have no
+trigger, item 3 is unproven. The 2026-12-20 work order exists and the plate
+wiring is in. "What is left before any dial goes to 1" is below.
 
 Rev 3: Added the direct comparison with Rainforest branch `07f89cf` below:
 what is resolved, what is open, and what needs a new work order.
@@ -12,10 +18,62 @@ shows that `d831024` restored both the gate quality and window payer ratio
 plates, and `4375ae5` already wired gate quality into the weekly Overwatch
 learning loop. Wire the remaining plates. Do not delete any plate.
 
-## Comparison with branch 07f89cf (2026-12-20)
+## Comparison with branch 08004eb (2026-12-20)
+
+Compared `08004eb` (Scout branch `scout/scout-wick-rule-2026-12-11`,
+2026-12-20 14:05 MST) with this handoff. The branch tip after it is `a901da5`
+(14:25 MST). Those 3 later commits do not change the plate wiring.
+
+Result: all 5 items are wired behind 5 dials that start OFF. No dial file
+exists, so all 5 dials are OFF. No plate was deleted. Rule 71 and
+`active_setting` were not changed by the plate wiring. No live setting was
+changed.
+
+| Item | Status on 08004eb | What is resolved | What is open | Dial |
+|---|---|---|---|---|
+| 1. Gate quality -> gate thresholds | Wired behind dial; no proposal today | `overwatch_gate_learning.py` keeps only closed 7h windows, needs B >= 30, uses a Wilson 95% lower bound and small-sample shrink, needs 20+ trades, both halves up and 3 of 4 quarters up. It holds live writes while the dial is OFF. Read-only live run: 20 closed windows, 491 burials, 95 payers, base 19.3%. No gate clears the bound, so no proposal this week. | No qualifying proposal on today's telemetry. Needs a passing tape test against the live decision, then a 14-day paper or canary run, then owner sign-off. | `gate_quality_wired` OFF |
+| 2. Window payer ratio -> gate threshold or size | Wired behind dial; no trigger today | Causal EWMA over the last 6 complete windows (need 5+), upper bound check below 0.25, one-step tighten of the busiest gate, size multiplier in 0.8-1.0. Read-only live run: EWMA r 33.8%, upper bound 45.8%, so no trigger. | The ratio is above the 0.25 trigger bar. Needs a trigger, then the tape test, paper or canary run, and owner sign-off. | `payer_ratio_wired` OFF |
+| 3. Burial hindsight -> alpha | Wired behind dial; unproven | `causal_burial_alpha` and `burial_alpha_multiplier` use completed 7h windows only, min sample 30, payer rate and median capture net of fee and spread, shrunk to 1.0, capped 0.85-1.15. It feeds `compute_delta` in `auto_adjust.py` only when the dial is ON; OFF restores the old alpha. The plate is labelled REVIEW ONLY in `app.py`. Read-only live run: 52,201 closed-window refusals, multiplier 1.0486. | No trade-level tape path exists for the guard-factor alpha: rule 71 has gate none, and the sandbox sim has no scanner `auto_adjust` gates. Needs a tape test against the live decision, then paper or canary and owner sign-off. | `burial_alpha_wired` OFF |
+| 4. Stayed-too-long -> exit timing | Wired behind dial; FAILED back test | One stall tighten in `racer_live.py` `_advance_open`: at 4h with favorable move under 0.4%, the stop moves once to entry + 0.16% (2 x round-trip cost); never widens. Unit tests pass (16 in `test_plate_wiring.py`, existing racer tests green). | Acceptance back test on the 224-day tape: 5,591 trades (67 changed), first half -$163.68, second half -$62.13, 0 of 4 quarters up. Fail is in `scout_sandbox/FAILED_IDEAS.md`. Needs a new rule revision and a new test before it can pass. | `stalled_exit_wired` OFF |
+| 5. Tide history -> entry bar and size | Wired behind dial; FAILED back test | `racer_live.py` raises the thrust bar by 0.5 pp and sizes at 0.5 when the live `_fleet_tide()` is OUT. FLAT or RISING keeps the bar and size 1.0. Stale or missing tide fails closed. Unit tests pass. | A 13-coin proxy passed (+$1,341.90 / +$1,037.16, 3 of 4 quarters), but it matches the live 204-pair tide only 72.9% of the time. With the real live source on the 76 overlapping days from `ohlcv_cache.db`: both halves negative (-$368.05, -$2,151.22), 1 of 4 quarters up. The live tide cache spans only 84 days, so the 62-day halves cannot be built from it. Fail is in `scout_sandbox/FAILED_IDEAS.md`. Needs a longer live tide cache to test the 62-day halves, or a cheaper test that the owner accepts, then a new test. | `tide_state_wired` OFF |
+
+Checks run on `08004eb`: `test_overwatch_gate_learning.py` 38 passed;
+`test_plate_wiring.py` 16 passed; `test_racer_live.py` green;
+`test_autoadjust.py` 94 passed; `test_hindsightapi.py` 53 passed;
+`test_freshnessfix.py` 45 passed and 1 failed on live contest account state
+(not caused by plate wiring).
+
+Rule 71 on the later tip `a901da5`: by owner instruction, Anthony suspended
+rule 71. New `racer_suspend.json` blocks new rule 71 entries and clears
+pending triggers; open exits still run. `live_rule_lock.locked` is false in
+both config copies. `active_setting` is unchanged. This is an owner change
+and is not part of this handoff.
+
+### What is left before any dial goes to 1
+
+- Items 1 and 2: wait for a qualifying trigger or proposal on fresh closed
+  windows. No gate clears the Wilson 95% lower bound today, and the causal
+  EWMA upper bound is 45.8% against the 0.25 bar.
+- Item 3: build a trade-level tape test path for the alpha multiplier. None
+  exists yet.
+- Items 4 and 5: failed the acceptance back test. Keep the dials OFF. Record
+  any new rule revision in `FAILED_IDEAS.md` if it fails again. Item 5 also
+  needs a longer live tide cache (84 days today) to build the 62-day halves.
+- For every item that passes: compare against the current live decision on
+  the same tape and period (both 62-day halves up, at least 3 of 4 fresh
+  31-day quarters up, 20+ trades, real fees and spread charged once).
+- After a pass: run a paper or canary check for at least 14 days or 20
+  rotations before full live use.
+- Get Anthony's sign-off before any dial goes to 1. Log before, after,
+  sample, test result and rollback in the changes/lessons file.
+- Confirm no plate was deleted and all plates still render; goal, stop,
+  hold, risk, floor and size caps stay unchanged.
+
+## Comparison with branch 07f89cf (2026-12-20) - history, resolved by 08004eb
 
 Compared `07f89cf` (Scout branch `scout/scout-wick-rule-2026-12-11`,
-2026-12-20 10:25 MST) with this handoff.
+2026-12-20 10:25 MST) with this handoff. The work order below was issued as
+`docs/WORK_ORDER_2026-12-20.md` and the wiring is in at `08004eb`.
 
 Result: 0 of 5 items are fully done. 1 item is partly done (gate quality has
 a weekly loop, but it does not meet the test bar). 4 items are open. A new
