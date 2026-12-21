@@ -1,0 +1,1434 @@
+{
+  "format": "scout_sequence_result_v1",
+  "created_at": "2026-12-21T18:48:02.416825+00:00",
+  "job_id": null,
+  "shard": null,
+  "label": "sequence_S2_back",
+  "phase": "Phase 1 \u2014 Scout finds its own mind",
+  "tape": {
+    "file": "race_bars_back.npz",
+    "source": "prints_back.db",
+    "start": "2026-01-01",
+    "end": "2026-08-12",
+    "unseen_days": 224,
+    "loaded_days": 263,
+    "clipped_at_unseen_end": true,
+    "read_days_92_122": false
+  },
+  "fixed_rule": {
+    "source": "racer_config.json active_setting",
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 1.25,
+      "goal": 0.008,
+      "stop": 0.05,
+      "trail": null,
+      "hold": 720,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "percent",
+      "risk_value": 0.05,
+      "gate": "none",
+      "floor_lock": "none",
+      "no_rotate": true
+    },
+    "setting_sha256": "6b3b9e406effd54d702c14255b8e5a558811a78b764ae567b77b5cb684967b3f",
+    "active_setting_sha256": "6b3b9e406effd54d702c14255b8e5a558811a78b764ae567b77b5cb684967b3f",
+    "active_setting_changed": false,
+    "rule_71_locked": false,
+    "timing": "raw entry timing for S1/S3/S4; S2 uses the coin memory file racer_coin_timing.json as the test input",
+    "cost_rt": 0.0008,
+    "stress_rt": 0.0012,
+    "cost_path": "Kraken Funded (Scout) 0.08% round trip",
+    "charged": "once on exit",
+    "min_trades_per_half": 10
+  },
+  "fee_first_bar": {
+    "tiers_checked": [
+      "1k",
+      "10k",
+      "25k",
+      "100k"
+    ],
+    "bar": "halves mean net > 0 with >= 10 trades each and >= 3 of 4 quarters positive on tier 1k; all four tiers checked; tier 100k must trade and be positive; shuffled control checked here; live forward proof still required",
+    "promotion_in_this_run": false,
+    "rule_71_stays_locked": true
+  },
+  "tests": {
+    "S2": {
+      "question": "Does coin memory before the pick avoid bad coins or cut winners?",
+      "variants": {
+        "memory_after_pick": {
+          "tiers": {
+            "1k": {
+              "tier": "1k",
+              "trades": 4276,
+              "win_rate": 81.57,
+              "mean_net_pct": -0.0466,
+              "mean_net_pct_exact": -0.046575,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 2343,
+                "half2_trades": 1933,
+                "half1_mean_net_pct": -0.0651,
+                "half2_mean_net_pct": -0.0242,
+                "quarter_means_pct": [
+                  -0.1636,
+                  0.1256,
+                  -0.0127,
+                  -0.1285
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 1545,
+                    "wins": 1211,
+                    "win_rate": 78.38,
+                    "mean_net_pct": -0.1636
+                  },
+                  "q2": {
+                    "trades": 798,
+                    "wins": 669,
+                    "win_rate": 83.83,
+                    "mean_net_pct": 0.1256
+                  },
+                  "q3": {
+                    "trades": 1741,
+                    "wins": 1454,
+                    "win_rate": 83.52,
+                    "mean_net_pct": -0.0127
+                  },
+                  "q4": {
+                    "trades": 192,
+                    "wins": 154,
+                    "win_rate": 80.21,
+                    "mean_net_pct": -0.1285
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 4276,
+                "mean_net_pct": -0.0866,
+                "mean_net_pct_exact": -0.086575,
+                "gate_pass": false,
+                "half1_trades": 2343,
+                "half2_trades": 1933,
+                "half1_mean_net_pct": -0.1051,
+                "half2_mean_net_pct": -0.0642,
+                "quarter_means_pct": [
+                  -0.2036,
+                  0.0856,
+                  -0.0527,
+                  -0.1685
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 17291,
+                "wins": 1931,
+                "losses": 15360,
+                "floor_hits": 15360,
+                "unfinished": 224,
+                "trades": 81159,
+                "trade_wins": 74192,
+                "trade_win_rate": 0.9142,
+                "path_win_rate": 0.1117,
+                "worst_bal": 907.11,
+                "best_days": 0.4646
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 0,
+                "goal_on_hold_end_bar": 2,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 3480,
+                "stop": 463,
+                "time": 333
+              },
+              "memory": {
+                "order_note": "raw pick first, coin memory entry hours veto it after the pick",
+                "memory_source": "racer_coin_timing.json (read only)",
+                "raw_hour_veto": {
+                  "raw_entries": 5320,
+                  "allowed_hours_trades": 4276,
+                  "blocked_hours_trades": 1044,
+                  "blocked_hours_outcomes": {
+                    "trades": 1044,
+                    "wins": 873,
+                    "win_rate": 83.62,
+                    "mean_net_pct": -0.0175,
+                    "half1_trades": 572,
+                    "half1_mean_net_pct": -0.2574,
+                    "half2_trades": 472,
+                    "half2_mean_net_pct": 0.2733
+                  },
+                  "allowed_hours_outcomes": {
+                    "trades": 4276,
+                    "wins": 3488,
+                    "win_rate": 81.57,
+                    "mean_net_pct": -0.0466,
+                    "half1_trades": 2343,
+                    "half1_mean_net_pct": -0.0651,
+                    "half2_trades": 1933,
+                    "half2_mean_net_pct": -0.0242
+                  }
+                },
+                "pick_stream_entries": 5320,
+                "entries_after_memory": 4276
+              },
+              "shuffle": {
+                "seed": 20261221,
+                "mode": "same entry count per coin per UTC day, random minute inside that day, same exits, risk, gate and cost",
+                "trades": 4276,
+                "mean_net_pct": 0.0849,
+                "mean_net_pct_exact": 0.084883,
+                "half1_trades": 2343,
+                "half1_mean_net_pct": 0.0624,
+                "half2_trades": 1933,
+                "half2_mean_net_pct": 0.1122,
+                "gate_pass": true,
+                "contest": {
+                  "starts": 224,
+                  "paths": 19277,
+                  "wins": 2064,
+                  "losses": 17213,
+                  "floor_hits": 17213,
+                  "unfinished": 224,
+                  "trades": 95359,
+                  "trade_wins": 85255,
+                  "trade_win_rate": 0.894,
+                  "path_win_rate": 0.1071,
+                  "worst_bal": 920.61,
+                  "best_days": 0.2354
+                }
+              }
+            },
+            "10k": {
+              "tier": "10k",
+              "trades": 4478,
+              "win_rate": 81.84,
+              "mean_net_pct": -0.033,
+              "mean_net_pct_exact": -0.033037,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 2455,
+                "half2_trades": 2023,
+                "half1_mean_net_pct": -0.0605,
+                "half2_mean_net_pct": 0.0003,
+                "quarter_means_pct": [
+                  -0.1475,
+                  0.1063,
+                  0.0109,
+                  -0.0894
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 1613,
+                    "wins": 1269,
+                    "win_rate": 78.67,
+                    "mean_net_pct": -0.1475
+                  },
+                  "q2": {
+                    "trades": 842,
+                    "wins": 705,
+                    "win_rate": 83.73,
+                    "mean_net_pct": 0.1063
+                  },
+                  "q3": {
+                    "trades": 1808,
+                    "wins": 1517,
+                    "win_rate": 83.9,
+                    "mean_net_pct": 0.0109
+                  },
+                  "q4": {
+                    "trades": 215,
+                    "wins": 174,
+                    "win_rate": 80.93,
+                    "mean_net_pct": -0.0894
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 4478,
+                "mean_net_pct": -0.073,
+                "mean_net_pct_exact": -0.073037,
+                "gate_pass": false,
+                "half1_trades": 2455,
+                "half2_trades": 2023,
+                "half1_mean_net_pct": -0.1005,
+                "half2_mean_net_pct": -0.0397,
+                "quarter_means_pct": [
+                  -0.1875,
+                  0.0663,
+                  -0.0291,
+                  -0.1294
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 11995,
+                "wins": 1646,
+                "losses": 10349,
+                "floor_hits": 10349,
+                "unfinished": 224,
+                "trades": 149457,
+                "trade_wins": 133845,
+                "trade_win_rate": 0.8955,
+                "path_win_rate": 0.1372,
+                "worst_bal": 9418.05,
+                "best_days": 0.6556
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 0,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 3661,
+                "stop": 484,
+                "time": 333
+              },
+              "memory": {
+                "order_note": "raw pick first, coin memory entry hours veto it after the pick",
+                "memory_source": "racer_coin_timing.json (read only)",
+                "raw_hour_veto": {
+                  "raw_entries": 5570,
+                  "allowed_hours_trades": 4478,
+                  "blocked_hours_trades": 1092,
+                  "blocked_hours_outcomes": {
+                    "trades": 1092,
+                    "wins": 913,
+                    "win_rate": 83.61,
+                    "mean_net_pct": -0.0196,
+                    "half1_trades": 595,
+                    "half1_mean_net_pct": -0.2559,
+                    "half2_trades": 497,
+                    "half2_mean_net_pct": 0.2634
+                  },
+                  "allowed_hours_outcomes": {
+                    "trades": 4478,
+                    "wins": 3665,
+                    "win_rate": 81.84,
+                    "mean_net_pct": -0.033,
+                    "half1_trades": 2455,
+                    "half1_mean_net_pct": -0.0605,
+                    "half2_trades": 2023,
+                    "half2_mean_net_pct": 0.0003
+                  }
+                },
+                "pick_stream_entries": 5570,
+                "entries_after_memory": 4478
+              },
+              "shuffle": {
+                "seed": 20261221,
+                "mode": "same entry count per coin per UTC day, random minute inside that day, same exits, risk, gate and cost",
+                "trades": 4478,
+                "mean_net_pct": 0.0258,
+                "mean_net_pct_exact": 0.025802,
+                "half1_trades": 2455,
+                "half1_mean_net_pct": 0.0221,
+                "half2_trades": 2023,
+                "half2_mean_net_pct": 0.0303,
+                "gate_pass": true,
+                "contest": {
+                  "starts": 224,
+                  "paths": 12803,
+                  "wins": 1815,
+                  "losses": 10988,
+                  "floor_hits": 10988,
+                  "unfinished": 224,
+                  "trades": 174988,
+                  "trade_wins": 156307,
+                  "trade_win_rate": 0.8932,
+                  "path_win_rate": 0.1418,
+                  "worst_bal": 9358.57,
+                  "best_days": 0.6681
+                }
+              }
+            },
+            "25k": {
+              "tier": "25k",
+              "trades": 4478,
+              "win_rate": 81.84,
+              "mean_net_pct": -0.033,
+              "mean_net_pct_exact": -0.033037,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 2455,
+                "half2_trades": 2023,
+                "half1_mean_net_pct": -0.0605,
+                "half2_mean_net_pct": 0.0003,
+                "quarter_means_pct": [
+                  -0.1475,
+                  0.1063,
+                  0.0109,
+                  -0.0894
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 1613,
+                    "wins": 1269,
+                    "win_rate": 78.67,
+                    "mean_net_pct": -0.1475
+                  },
+                  "q2": {
+                    "trades": 842,
+                    "wins": 705,
+                    "win_rate": 83.73,
+                    "mean_net_pct": 0.1063
+                  },
+                  "q3": {
+                    "trades": 1808,
+                    "wins": 1517,
+                    "win_rate": 83.9,
+                    "mean_net_pct": 0.0109
+                  },
+                  "q4": {
+                    "trades": 215,
+                    "wins": 174,
+                    "win_rate": 80.93,
+                    "mean_net_pct": -0.0894
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 4478,
+                "mean_net_pct": -0.073,
+                "mean_net_pct_exact": -0.073037,
+                "gate_pass": false,
+                "half1_trades": 2455,
+                "half2_trades": 2023,
+                "half1_mean_net_pct": -0.1005,
+                "half2_mean_net_pct": -0.0397,
+                "quarter_means_pct": [
+                  -0.1875,
+                  0.0663,
+                  -0.0291,
+                  -0.1294
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 4370,
+                "wins": 647,
+                "losses": 3723,
+                "floor_hits": 3723,
+                "unfinished": 224,
+                "trades": 221399,
+                "trade_wins": 193393,
+                "trade_win_rate": 0.8735,
+                "path_win_rate": 0.1481,
+                "worst_bal": 23947.26,
+                "best_days": 0.859
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 0,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 3661,
+                "stop": 484,
+                "time": 333
+              },
+              "memory": {
+                "order_note": "raw pick first, coin memory entry hours veto it after the pick",
+                "memory_source": "racer_coin_timing.json (read only)",
+                "raw_hour_veto": {
+                  "raw_entries": 5570,
+                  "allowed_hours_trades": 4478,
+                  "blocked_hours_trades": 1092,
+                  "blocked_hours_outcomes": {
+                    "trades": 1092,
+                    "wins": 913,
+                    "win_rate": 83.61,
+                    "mean_net_pct": -0.0196,
+                    "half1_trades": 595,
+                    "half1_mean_net_pct": -0.2559,
+                    "half2_trades": 497,
+                    "half2_mean_net_pct": 0.2634
+                  },
+                  "allowed_hours_outcomes": {
+                    "trades": 4478,
+                    "wins": 3665,
+                    "win_rate": 81.84,
+                    "mean_net_pct": -0.033,
+                    "half1_trades": 2455,
+                    "half1_mean_net_pct": -0.0605,
+                    "half2_trades": 2023,
+                    "half2_mean_net_pct": 0.0003
+                  }
+                },
+                "pick_stream_entries": 5570,
+                "entries_after_memory": 4478
+              },
+              "shuffle": {
+                "seed": 20261221,
+                "mode": "same entry count per coin per UTC day, random minute inside that day, same exits, risk, gate and cost",
+                "trades": 4478,
+                "mean_net_pct": 0.0258,
+                "mean_net_pct_exact": 0.025802,
+                "half1_trades": 2455,
+                "half1_mean_net_pct": 0.0221,
+                "half2_trades": 2023,
+                "half2_mean_net_pct": 0.0303,
+                "gate_pass": true,
+                "contest": {
+                  "starts": 224,
+                  "paths": 6323,
+                  "wins": 796,
+                  "losses": 5527,
+                  "floor_hits": 5527,
+                  "unfinished": 224,
+                  "trades": 240471,
+                  "trade_wins": 212456,
+                  "trade_win_rate": 0.8835,
+                  "path_win_rate": 0.1259,
+                  "worst_bal": 23975.64,
+                  "best_days": 2.6007
+                }
+              }
+            },
+            "100k": {
+              "tier": "100k",
+              "trades": 4478,
+              "win_rate": 81.84,
+              "mean_net_pct": -0.033,
+              "mean_net_pct_exact": -0.033037,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 2455,
+                "half2_trades": 2023,
+                "half1_mean_net_pct": -0.0605,
+                "half2_mean_net_pct": 0.0003,
+                "quarter_means_pct": [
+                  -0.1475,
+                  0.1063,
+                  0.0109,
+                  -0.0894
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 1613,
+                    "wins": 1269,
+                    "win_rate": 78.67,
+                    "mean_net_pct": -0.1475
+                  },
+                  "q2": {
+                    "trades": 842,
+                    "wins": 705,
+                    "win_rate": 83.73,
+                    "mean_net_pct": 0.1063
+                  },
+                  "q3": {
+                    "trades": 1808,
+                    "wins": 1517,
+                    "win_rate": 83.9,
+                    "mean_net_pct": 0.0109
+                  },
+                  "q4": {
+                    "trades": 215,
+                    "wins": 174,
+                    "win_rate": 80.93,
+                    "mean_net_pct": -0.0894
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 4478,
+                "mean_net_pct": -0.073,
+                "mean_net_pct_exact": -0.073037,
+                "gate_pass": false,
+                "half1_trades": 2455,
+                "half2_trades": 2023,
+                "half1_mean_net_pct": -0.1005,
+                "half2_mean_net_pct": -0.0397,
+                "quarter_means_pct": [
+                  -0.1875,
+                  0.0663,
+                  -0.0291,
+                  -0.1294
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 642,
+                "wins": 74,
+                "losses": 568,
+                "floor_hits": 568,
+                "unfinished": 224,
+                "trades": 287711,
+                "trade_wins": 243759,
+                "trade_win_rate": 0.8472,
+                "path_win_rate": 0.1153,
+                "worst_bal": 96734.36,
+                "best_days": 80.8958
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 0,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 3661,
+                "stop": 484,
+                "time": 333
+              },
+              "memory": {
+                "order_note": "raw pick first, coin memory entry hours veto it after the pick",
+                "memory_source": "racer_coin_timing.json (read only)",
+                "raw_hour_veto": {
+                  "raw_entries": 5570,
+                  "allowed_hours_trades": 4478,
+                  "blocked_hours_trades": 1092,
+                  "blocked_hours_outcomes": {
+                    "trades": 1092,
+                    "wins": 913,
+                    "win_rate": 83.61,
+                    "mean_net_pct": -0.0196,
+                    "half1_trades": 595,
+                    "half1_mean_net_pct": -0.2559,
+                    "half2_trades": 497,
+                    "half2_mean_net_pct": 0.2634
+                  },
+                  "allowed_hours_outcomes": {
+                    "trades": 4478,
+                    "wins": 3665,
+                    "win_rate": 81.84,
+                    "mean_net_pct": -0.033,
+                    "half1_trades": 2455,
+                    "half1_mean_net_pct": -0.0605,
+                    "half2_trades": 2023,
+                    "half2_mean_net_pct": 0.0003
+                  }
+                },
+                "pick_stream_entries": 5570,
+                "entries_after_memory": 4478
+              },
+              "shuffle": {
+                "seed": 20261221,
+                "mode": "same entry count per coin per UTC day, random minute inside that day, same exits, risk, gate and cost",
+                "trades": 4478,
+                "mean_net_pct": 0.0258,
+                "mean_net_pct_exact": 0.025802,
+                "half1_trades": 2455,
+                "half1_mean_net_pct": 0.0221,
+                "half2_trades": 2023,
+                "half2_mean_net_pct": 0.0303,
+                "gate_pass": true,
+                "contest": {
+                  "starts": 224,
+                  "paths": 969,
+                  "wins": 152,
+                  "losses": 817,
+                  "floor_hits": 817,
+                  "unfinished": 224,
+                  "trades": 249020,
+                  "trade_wins": 214370,
+                  "trade_win_rate": 0.8609,
+                  "path_win_rate": 0.1569,
+                  "worst_bal": 96626.83,
+                  "best_days": 35.6986
+                }
+              }
+            }
+          },
+          "summary": {
+            "primary_tier": "1k",
+            "primary_trades": 4276,
+            "primary_mean_net_pct": -0.0466,
+            "primary_mean_net_pct_exact": -0.046575,
+            "primary_gate_pass": false,
+            "all_tiers_trades": 17710,
+            "weighted_mean_net_pct": -0.036306,
+            "all_tiers_gate_pass": false,
+            "fee_first_bar": {
+              "checks": {
+                "cost_law_funded_0.08pct_rt": true,
+                "all_four_tiers_checked": true,
+                "primary_half1_positive_min10": false,
+                "primary_half2_positive_min10": false,
+                "primary_3of4_quarters_positive": false,
+                "tier_100k_trades": true,
+                "tier_100k_positive": false
+              },
+              "failing_cells": [
+                "1k.half1_mean_net_pct<=0",
+                "1k.half2_mean_net_pct<=0",
+                "1k.quarters_positive<3",
+                "100k.mean_net_pct<=0"
+              ],
+              "fee_first_bar_pass": false,
+              "beats_shuffled_control": false,
+              "live_forward_proof": "not_started",
+              "promotable": false,
+              "still_required": [
+                "1k.half1_mean_net_pct<=0",
+                "1k.half2_mean_net_pct<=0",
+                "1k.quarters_positive<3",
+                "100k.mean_net_pct<=0",
+                "S8 shuffled control",
+                "live forward proof"
+              ]
+            },
+            "shuffle": {
+              "primary": {
+                "real_mean_net_pct_exact": -0.046575,
+                "shuffle_mean_net_pct_exact": 0.084883,
+                "delta_exact": -0.131458,
+                "beats_shuffle": false,
+                "shuffle_seed": 20261221
+              },
+              "by_tier": {
+                "1k": {
+                  "real_mean_net_pct_exact": -0.046575,
+                  "shuffle_mean_net_pct_exact": 0.084883,
+                  "delta_exact": -0.131458,
+                  "beats_shuffle": false,
+                  "shuffle_seed": 20261221
+                },
+                "10k": {
+                  "real_mean_net_pct_exact": -0.033037,
+                  "shuffle_mean_net_pct_exact": 0.025802,
+                  "delta_exact": -0.058839,
+                  "beats_shuffle": false,
+                  "shuffle_seed": 20261221
+                },
+                "25k": {
+                  "real_mean_net_pct_exact": -0.033037,
+                  "shuffle_mean_net_pct_exact": 0.025802,
+                  "delta_exact": -0.058839,
+                  "beats_shuffle": false,
+                  "shuffle_seed": 20261221
+                },
+                "100k": {
+                  "real_mean_net_pct_exact": -0.033037,
+                  "shuffle_mean_net_pct_exact": 0.025802,
+                  "delta_exact": -0.058839,
+                  "beats_shuffle": false,
+                  "shuffle_seed": 20261221
+                }
+              },
+              "beats_shuffle": false,
+              "beats_shuffle_primary_1k": false,
+              "mode": "same entry count per coin per UTC day, random minute inside that day, same exits, risk, gate and cost"
+            },
+            "beats_shuffle": false,
+            "verdict": "FAIL"
+          }
+        },
+        "memory_before_pick": {
+          "tiers": {
+            "1k": {
+              "tier": "1k",
+              "trades": 6332,
+              "win_rate": 81.59,
+              "mean_net_pct": -0.0179,
+              "mean_net_pct_exact": -0.017882,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3477,
+                "half2_trades": 2855,
+                "half1_mean_net_pct": -0.0346,
+                "half2_mean_net_pct": 0.0024,
+                "quarter_means_pct": [
+                  -0.1466,
+                  0.1728,
+                  0.0239,
+                  -0.1205
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2257,
+                    "wins": 1773,
+                    "win_rate": 78.56,
+                    "mean_net_pct": -0.1466
+                  },
+                  "q2": {
+                    "trades": 1220,
+                    "wins": 1037,
+                    "win_rate": 85.0,
+                    "mean_net_pct": 0.1728
+                  },
+                  "q3": {
+                    "trades": 2430,
+                    "wins": 2033,
+                    "win_rate": 83.66,
+                    "mean_net_pct": 0.0239
+                  },
+                  "q4": {
+                    "trades": 425,
+                    "wins": 323,
+                    "win_rate": 76.0,
+                    "mean_net_pct": -0.1205
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6332,
+                "mean_net_pct": -0.0579,
+                "mean_net_pct_exact": -0.057882,
+                "gate_pass": false,
+                "half1_trades": 3477,
+                "half2_trades": 2855,
+                "half1_mean_net_pct": -0.0746,
+                "half2_mean_net_pct": -0.0376,
+                "quarter_means_pct": [
+                  -0.1866,
+                  0.1328,
+                  -0.0161,
+                  -0.1605
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 21877,
+                "wins": 1727,
+                "losses": 20150,
+                "floor_hits": 20150,
+                "unfinished": 224,
+                "trades": 103690,
+                "trade_wins": 89802,
+                "trade_win_rate": 0.8661,
+                "path_win_rate": 0.0789,
+                "worst_bal": 909.23,
+                "best_days": 0.5368
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 3,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5140,
+                "time": 580,
+                "stop": 612
+              },
+              "memory": {
+                "order_note": "coin memory shapes signals, wait and entry hours before the pick",
+                "memory_source": "racer_coin_timing.json (read only)",
+                "raw_hour_veto": {
+                  "raw_entries": 5320,
+                  "allowed_hours_trades": 4276,
+                  "blocked_hours_trades": 1044,
+                  "blocked_hours_outcomes": {
+                    "trades": 1044,
+                    "wins": 873,
+                    "win_rate": 83.62,
+                    "mean_net_pct": -0.0175,
+                    "half1_trades": 572,
+                    "half1_mean_net_pct": -0.2574,
+                    "half2_trades": 472,
+                    "half2_mean_net_pct": 0.2733
+                  },
+                  "allowed_hours_outcomes": {
+                    "trades": 4276,
+                    "wins": 3488,
+                    "win_rate": 81.57,
+                    "mean_net_pct": -0.0466,
+                    "half1_trades": 2343,
+                    "half1_mean_net_pct": -0.0651,
+                    "half2_trades": 1933,
+                    "half2_mean_net_pct": -0.0242
+                  }
+                },
+                "pick_stream_entries": 6332,
+                "entries_after_memory": 6332
+              },
+              "shuffle": {
+                "seed": 20261221,
+                "mode": "same entry count per coin per UTC day, random minute inside that day, same exits, risk, gate and cost",
+                "trades": 6332,
+                "mean_net_pct": -0.0172,
+                "mean_net_pct_exact": -0.017234,
+                "half1_trades": 3477,
+                "half1_mean_net_pct": -0.1025,
+                "half2_trades": 2855,
+                "half2_mean_net_pct": 0.0866,
+                "gate_pass": false,
+                "contest": {
+                  "starts": 224,
+                  "paths": 16261,
+                  "wins": 2645,
+                  "losses": 13616,
+                  "floor_hits": 13616,
+                  "unfinished": 224,
+                  "trades": 120704,
+                  "trade_wins": 106112,
+                  "trade_win_rate": 0.8791,
+                  "path_win_rate": 0.1627,
+                  "worst_bal": 913.82,
+                  "best_days": 0.7236
+                }
+              }
+            },
+            "10k": {
+              "tier": "10k",
+              "trades": 6546,
+              "win_rate": 81.78,
+              "mean_net_pct": -0.0097,
+              "mean_net_pct_exact": -0.009655,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0153,
+                "half2_mean_net_pct": -0.0027,
+                "quarter_means_pct": [
+                  -0.1223,
+                  0.1836,
+                  0.0231,
+                  -0.1463
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1854,
+                    "win_rate": 79.1,
+                    "mean_net_pct": -0.1223
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1074,
+                    "win_rate": 85.17,
+                    "mean_net_pct": 0.1836
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2084,
+                    "win_rate": 83.59,
+                    "mean_net_pct": 0.0231
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 341,
+                    "win_rate": 76.12,
+                    "mean_net_pct": -0.1463
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0497,
+                "mean_net_pct_exact": -0.049655,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0553,
+                "half2_mean_net_pct": -0.0427,
+                "quarter_means_pct": [
+                  -0.1623,
+                  0.1436,
+                  -0.0169,
+                  -0.1863
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 13807,
+                "wins": 1443,
+                "losses": 12364,
+                "floor_hits": 12364,
+                "unfinished": 224,
+                "trades": 173330,
+                "trade_wins": 150630,
+                "trade_win_rate": 0.869,
+                "path_win_rate": 0.1045,
+                "worst_bal": 9291.13,
+                "best_days": 0.7306
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 3,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5329,
+                "time": 597,
+                "stop": 620
+              },
+              "memory": {
+                "order_note": "coin memory shapes signals, wait and entry hours before the pick",
+                "memory_source": "racer_coin_timing.json (read only)",
+                "raw_hour_veto": {
+                  "raw_entries": 5570,
+                  "allowed_hours_trades": 4478,
+                  "blocked_hours_trades": 1092,
+                  "blocked_hours_outcomes": {
+                    "trades": 1092,
+                    "wins": 913,
+                    "win_rate": 83.61,
+                    "mean_net_pct": -0.0196,
+                    "half1_trades": 595,
+                    "half1_mean_net_pct": -0.2559,
+                    "half2_trades": 497,
+                    "half2_mean_net_pct": 0.2634
+                  },
+                  "allowed_hours_outcomes": {
+                    "trades": 4478,
+                    "wins": 3665,
+                    "win_rate": 81.84,
+                    "mean_net_pct": -0.033,
+                    "half1_trades": 2455,
+                    "half1_mean_net_pct": -0.0605,
+                    "half2_trades": 2023,
+                    "half2_mean_net_pct": 0.0003
+                  }
+                },
+                "pick_stream_entries": 6546,
+                "entries_after_memory": 6546
+              },
+              "shuffle": {
+                "seed": 20261221,
+                "mode": "same entry count per coin per UTC day, random minute inside that day, same exits, risk, gate and cost",
+                "trades": 6546,
+                "mean_net_pct": -0.0033,
+                "mean_net_pct_exact": -0.003261,
+                "half1_trades": 3605,
+                "half1_mean_net_pct": -0.0288,
+                "half2_trades": 2941,
+                "half2_mean_net_pct": 0.028,
+                "gate_pass": false,
+                "contest": {
+                  "starts": 224,
+                  "paths": 16170,
+                  "wins": 2006,
+                  "losses": 14164,
+                  "floor_hits": 14164,
+                  "unfinished": 224,
+                  "trades": 206482,
+                  "trade_wins": 181286,
+                  "trade_win_rate": 0.878,
+                  "path_win_rate": 0.1241,
+                  "worst_bal": 9379.76,
+                  "best_days": 0.5236
+                }
+              }
+            },
+            "25k": {
+              "tier": "25k",
+              "trades": 6546,
+              "win_rate": 81.78,
+              "mean_net_pct": -0.0097,
+              "mean_net_pct_exact": -0.009655,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0153,
+                "half2_mean_net_pct": -0.0027,
+                "quarter_means_pct": [
+                  -0.1223,
+                  0.1836,
+                  0.0231,
+                  -0.1463
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1854,
+                    "win_rate": 79.1,
+                    "mean_net_pct": -0.1223
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1074,
+                    "win_rate": 85.17,
+                    "mean_net_pct": 0.1836
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2084,
+                    "win_rate": 83.59,
+                    "mean_net_pct": 0.0231
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 341,
+                    "win_rate": 76.12,
+                    "mean_net_pct": -0.1463
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0497,
+                "mean_net_pct_exact": -0.049655,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0553,
+                "half2_mean_net_pct": -0.0427,
+                "quarter_means_pct": [
+                  -0.1623,
+                  0.1436,
+                  -0.0169,
+                  -0.1863
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 6654,
+                "wins": 703,
+                "losses": 5951,
+                "floor_hits": 5951,
+                "unfinished": 224,
+                "trades": 329224,
+                "trade_wins": 281896,
+                "trade_win_rate": 0.8562,
+                "path_win_rate": 0.1057,
+                "worst_bal": 23964.2,
+                "best_days": 2.1535
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 3,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5329,
+                "time": 597,
+                "stop": 620
+              },
+              "memory": {
+                "order_note": "coin memory shapes signals, wait and entry hours before the pick",
+                "memory_source": "racer_coin_timing.json (read only)",
+                "raw_hour_veto": {
+                  "raw_entries": 5570,
+                  "allowed_hours_trades": 4478,
+                  "blocked_hours_trades": 1092,
+                  "blocked_hours_outcomes": {
+                    "trades": 1092,
+                    "wins": 913,
+                    "win_rate": 83.61,
+                    "mean_net_pct": -0.0196,
+                    "half1_trades": 595,
+                    "half1_mean_net_pct": -0.2559,
+                    "half2_trades": 497,
+                    "half2_mean_net_pct": 0.2634
+                  },
+                  "allowed_hours_outcomes": {
+                    "trades": 4478,
+                    "wins": 3665,
+                    "win_rate": 81.84,
+                    "mean_net_pct": -0.033,
+                    "half1_trades": 2455,
+                    "half1_mean_net_pct": -0.0605,
+                    "half2_trades": 2023,
+                    "half2_mean_net_pct": 0.0003
+                  }
+                },
+                "pick_stream_entries": 6546,
+                "entries_after_memory": 6546
+              },
+              "shuffle": {
+                "seed": 20261221,
+                "mode": "same entry count per coin per UTC day, random minute inside that day, same exits, risk, gate and cost",
+                "trades": 6546,
+                "mean_net_pct": -0.0033,
+                "mean_net_pct_exact": -0.003261,
+                "half1_trades": 3605,
+                "half1_mean_net_pct": -0.0288,
+                "half2_trades": 2941,
+                "half2_mean_net_pct": 0.028,
+                "gate_pass": false,
+                "contest": {
+                  "starts": 224,
+                  "paths": 10118,
+                  "wins": 1266,
+                  "losses": 8852,
+                  "floor_hits": 8852,
+                  "unfinished": 224,
+                  "trades": 368646,
+                  "trade_wins": 325713,
+                  "trade_win_rate": 0.8835,
+                  "path_win_rate": 0.1251,
+                  "worst_bal": 23975.04,
+                  "best_days": 0.8438
+                }
+              }
+            },
+            "100k": {
+              "tier": "100k",
+              "trades": 6546,
+              "win_rate": 81.78,
+              "mean_net_pct": -0.0097,
+              "mean_net_pct_exact": -0.009655,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0153,
+                "half2_mean_net_pct": -0.0027,
+                "quarter_means_pct": [
+                  -0.1223,
+                  0.1836,
+                  0.0231,
+                  -0.1463
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1854,
+                    "win_rate": 79.1,
+                    "mean_net_pct": -0.1223
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1074,
+                    "win_rate": 85.17,
+                    "mean_net_pct": 0.1836
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2084,
+                    "win_rate": 83.59,
+                    "mean_net_pct": 0.0231
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 341,
+                    "win_rate": 76.12,
+                    "mean_net_pct": -0.1463
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0497,
+                "mean_net_pct_exact": -0.049655,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0553,
+                "half2_mean_net_pct": -0.0427,
+                "quarter_means_pct": [
+                  -0.1623,
+                  0.1436,
+                  -0.0169,
+                  -0.1863
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 1435,
+                "wins": 200,
+                "losses": 1235,
+                "floor_hits": 1235,
+                "unfinished": 224,
+                "trades": 422376,
+                "trade_wins": 358322,
+                "trade_win_rate": 0.8483,
+                "path_win_rate": 0.1394,
+                "worst_bal": 96747.39,
+                "best_days": 24.9757
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 3,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5329,
+                "time": 597,
+                "stop": 620
+              },
+              "memory": {
+                "order_note": "coin memory shapes signals, wait and entry hours before the pick",
+                "memory_source": "racer_coin_timing.json (read only)",
+                "raw_hour_veto": {
+                  "raw_entries": 5570,
+                  "allowed_hours_trades": 4478,
+                  "blocked_hours_trades": 1092,
+                  "blocked_hours_outcomes": {
+                    "trades": 1092,
+                    "wins": 913,
+                    "win_rate": 83.61,
+                    "mean_net_pct": -0.0196,
+                    "half1_trades": 595,
+                    "half1_mean_net_pct": -0.2559,
+                    "half2_trades": 497,
+                    "half2_mean_net_pct": 0.2634
+                  },
+                  "allowed_hours_outcomes": {
+                    "trades": 4478,
+                    "wins": 3665,
+                    "win_rate": 81.84,
+                    "mean_net_pct": -0.033,
+                    "half1_trades": 2455,
+                    "half1_mean_net_pct": -0.0605,
+                    "half2_trades": 2023,
+                    "half2_mean_net_pct": 0.0003
+                  }
+                },
+                "pick_stream_entries": 6546,
+                "entries_after_memory": 6546
+              },
+              "shuffle": {
+                "seed": 20261221,
+                "mode": "same entry count per coin per UTC day, random minute inside that day, same exits, risk, gate and cost",
+                "trades": 6546,
+                "mean_net_pct": -0.0033,
+                "mean_net_pct_exact": -0.003261,
+                "half1_trades": 3605,
+                "half1_mean_net_pct": -0.0288,
+                "half2_trades": 2941,
+                "half2_mean_net_pct": 0.028,
+                "gate_pass": false,
+                "contest": {
+                  "starts": 224,
+                  "paths": 2125,
+                  "wins": 403,
+                  "losses": 1722,
+                  "floor_hits": 1722,
+                  "unfinished": 224,
+                  "trades": 566580,
+                  "trade_wins": 493137,
+                  "trade_win_rate": 0.8704,
+                  "path_win_rate": 0.1896,
+                  "worst_bal": 96721.51,
+                  "best_days": 16.6986
+                }
+              }
+            }
+          },
+          "summary": {
+            "primary_tier": "1k",
+            "primary_trades": 6332,
+            "primary_mean_net_pct": -0.0179,
+            "primary_mean_net_pct_exact": -0.017882,
+            "primary_gate_pass": false,
+            "all_tiers_trades": 25970,
+            "weighted_mean_net_pct": -0.011661,
+            "all_tiers_gate_pass": false,
+            "fee_first_bar": {
+              "checks": {
+                "cost_law_funded_0.08pct_rt": true,
+                "all_four_tiers_checked": true,
+                "primary_half1_positive_min10": false,
+                "primary_half2_positive_min10": true,
+                "primary_3of4_quarters_positive": false,
+                "tier_100k_trades": true,
+                "tier_100k_positive": false
+              },
+              "failing_cells": [
+                "1k.half1_mean_net_pct<=0",
+                "1k.quarters_positive<3",
+                "100k.mean_net_pct<=0"
+              ],
+              "fee_first_bar_pass": false,
+              "beats_shuffled_control": false,
+              "live_forward_proof": "not_started",
+              "promotable": false,
+              "still_required": [
+                "1k.half1_mean_net_pct<=0",
+                "1k.quarters_positive<3",
+                "100k.mean_net_pct<=0",
+                "S8 shuffled control",
+                "live forward proof"
+              ]
+            },
+            "shuffle": {
+              "primary": {
+                "real_mean_net_pct_exact": -0.017882,
+                "shuffle_mean_net_pct_exact": -0.017234,
+                "delta_exact": -0.000648,
+                "beats_shuffle": false,
+                "shuffle_seed": 20261221
+              },
+              "by_tier": {
+                "1k": {
+                  "real_mean_net_pct_exact": -0.017882,
+                  "shuffle_mean_net_pct_exact": -0.017234,
+                  "delta_exact": -0.000648,
+                  "beats_shuffle": false,
+                  "shuffle_seed": 20261221
+                },
+                "10k": {
+                  "real_mean_net_pct_exact": -0.009655,
+                  "shuffle_mean_net_pct_exact": -0.003261,
+                  "delta_exact": -0.006394,
+                  "beats_shuffle": false,
+                  "shuffle_seed": 20261221
+                },
+                "25k": {
+                  "real_mean_net_pct_exact": -0.009655,
+                  "shuffle_mean_net_pct_exact": -0.003261,
+                  "delta_exact": -0.006394,
+                  "beats_shuffle": false,
+                  "shuffle_seed": 20261221
+                },
+                "100k": {
+                  "real_mean_net_pct_exact": -0.009655,
+                  "shuffle_mean_net_pct_exact": -0.003261,
+                  "delta_exact": -0.006394,
+                  "beats_shuffle": false,
+                  "shuffle_seed": 20261221
+                }
+              },
+              "beats_shuffle": false,
+              "beats_shuffle_primary_1k": false,
+              "mode": "same entry count per coin per UTC day, random minute inside that day, same exits, risk, gate and cost"
+            },
+            "beats_shuffle": false,
+            "verdict": "FAIL"
+          }
+        }
+      },
+      "comparison": {
+        "memory_after_pick_primary_mean_net_pct": -0.046575,
+        "memory_before_pick_primary_mean_net_pct": -0.017882,
+        "delta_before_minus_after_pct": 0.028693,
+        "answer": "memory before pick minus memory after pick = 0.028693 percentage points at tier 1k. Raw entries blocked by coin memory hours: 1044 trades, win 83.62%, mean net -0.0175% (873 winners). Allowed: 4276 trades, mean net -0.0466%. The block cuts some winners too."
+      }
+    }
+  },
+  "s8_selection": null,
+  "live_files_touched": [],
+  "date": "2026-12-21",
+  "elapsed_s": 78.69
+}

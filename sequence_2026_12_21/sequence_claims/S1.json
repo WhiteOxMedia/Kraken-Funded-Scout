@@ -1,0 +1,19 @@
+{
+ "queue": "phase1_sequence_work_queue_2026_12_21",
+ "test": "S1",
+ "variation": "Gate before pick vs pick before gate",
+ "question": "Same entries? Less work?",
+ "assigned_to": "Rocky",
+ "worker_id": "Rocky",
+ "claimed_where": "Rocky",
+ "claimed_host": "Rocky",
+ "status": "claimed",
+ "claimed_at": "2026-12-21T18:30:32+00:00",
+ "paper_only": true,
+ "live_change": false,
+ "sent": false,
+ "phone_push": false,
+ "command": "python -X utf8 sequence_queue_2026_12_21.py --claim Rocky --where Rocky",
+ "result_path": "sweep_out/sequence_S1_back_result.json",
+ "report_path": "S1_REPORT.md"
+}

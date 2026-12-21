@@ -1,0 +1,1900 @@
+{
+  "format": "scout_sequence_result_v1",
+  "created_at": "2026-12-21T18:49:57.115796+00:00",
+  "job_id": null,
+  "shard": null,
+  "label": "sequence_S8_back",
+  "phase": "Phase 1 \u2014 Scout finds its own mind",
+  "tape": {
+    "file": "race_bars_back.npz",
+    "source": "prints_back.db",
+    "start": "2026-01-01",
+    "end": "2026-08-12",
+    "unseen_days": 224,
+    "loaded_days": 263,
+    "clipped_at_unseen_end": true,
+    "read_days_92_122": false
+  },
+  "fixed_rule": {
+    "source": "racer_config.json active_setting",
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 1.25,
+      "goal": 0.008,
+      "stop": 0.05,
+      "trail": null,
+      "hold": 720,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "percent",
+      "risk_value": 0.05,
+      "gate": "none",
+      "floor_lock": "none",
+      "no_rotate": true
+    },
+    "setting_sha256": "6b3b9e406effd54d702c14255b8e5a558811a78b764ae567b77b5cb684967b3f",
+    "active_setting_sha256": "6b3b9e406effd54d702c14255b8e5a558811a78b764ae567b77b5cb684967b3f",
+    "active_setting_changed": false,
+    "rule_71_locked": false,
+    "timing": "raw entry timing for S1/S3/S4; S2 uses the coin memory file racer_coin_timing.json as the test input",
+    "cost_rt": 0.0008,
+    "stress_rt": 0.0012,
+    "cost_path": "Kraken Funded (Scout) 0.08% round trip",
+    "charged": "once on exit",
+    "min_trades_per_half": 10
+  },
+  "fee_first_bar": {
+    "tiers_checked": [
+      "1k",
+      "10k",
+      "25k",
+      "100k"
+    ],
+    "bar": "halves mean net > 0 with >= 10 trades each and >= 3 of 4 quarters positive on tier 1k; all four tiers checked; tier 100k must trade and be positive; shuffled control checked here; live forward proof still required",
+    "promotion_in_this_run": false,
+    "rule_71_stays_locked": true
+  },
+  "tests": {
+    "S8": {
+      "question": "Is the gain of the best sequence real or luck?",
+      "variants": {
+        "real": {
+          "tiers": {
+            "1k": {
+              "tier": "1k",
+              "trades": 6332,
+              "win_rate": 81.59,
+              "mean_net_pct": -0.0179,
+              "mean_net_pct_exact": -0.017882,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3477,
+                "half2_trades": 2855,
+                "half1_mean_net_pct": -0.0346,
+                "half2_mean_net_pct": 0.0024,
+                "quarter_means_pct": [
+                  -0.1466,
+                  0.1728,
+                  0.0239,
+                  -0.1205
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2257,
+                    "wins": 1773,
+                    "win_rate": 78.56,
+                    "mean_net_pct": -0.1466
+                  },
+                  "q2": {
+                    "trades": 1220,
+                    "wins": 1037,
+                    "win_rate": 85.0,
+                    "mean_net_pct": 0.1728
+                  },
+                  "q3": {
+                    "trades": 2430,
+                    "wins": 2033,
+                    "win_rate": 83.66,
+                    "mean_net_pct": 0.0239
+                  },
+                  "q4": {
+                    "trades": 425,
+                    "wins": 323,
+                    "win_rate": 76.0,
+                    "mean_net_pct": -0.1205
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6332,
+                "mean_net_pct": -0.0579,
+                "mean_net_pct_exact": -0.057882,
+                "gate_pass": false,
+                "half1_trades": 3477,
+                "half2_trades": 2855,
+                "half1_mean_net_pct": -0.0746,
+                "half2_mean_net_pct": -0.0376,
+                "quarter_means_pct": [
+                  -0.1866,
+                  0.1328,
+                  -0.0161,
+                  -0.1605
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 21877,
+                "wins": 1727,
+                "losses": 20150,
+                "floor_hits": 20150,
+                "unfinished": 224,
+                "trades": 103690,
+                "trade_wins": 89802,
+                "trade_win_rate": 0.8661,
+                "path_win_rate": 0.0789,
+                "worst_bal": 909.23,
+                "best_days": 0.5368
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 3,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5140,
+                "time": 580,
+                "stop": 612
+              }
+            },
+            "10k": {
+              "tier": "10k",
+              "trades": 6546,
+              "win_rate": 81.78,
+              "mean_net_pct": -0.0097,
+              "mean_net_pct_exact": -0.009655,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0153,
+                "half2_mean_net_pct": -0.0027,
+                "quarter_means_pct": [
+                  -0.1223,
+                  0.1836,
+                  0.0231,
+                  -0.1463
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1854,
+                    "win_rate": 79.1,
+                    "mean_net_pct": -0.1223
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1074,
+                    "win_rate": 85.17,
+                    "mean_net_pct": 0.1836
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2084,
+                    "win_rate": 83.59,
+                    "mean_net_pct": 0.0231
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 341,
+                    "win_rate": 76.12,
+                    "mean_net_pct": -0.1463
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0497,
+                "mean_net_pct_exact": -0.049655,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0553,
+                "half2_mean_net_pct": -0.0427,
+                "quarter_means_pct": [
+                  -0.1623,
+                  0.1436,
+                  -0.0169,
+                  -0.1863
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 13807,
+                "wins": 1443,
+                "losses": 12364,
+                "floor_hits": 12364,
+                "unfinished": 224,
+                "trades": 173330,
+                "trade_wins": 150630,
+                "trade_win_rate": 0.869,
+                "path_win_rate": 0.1045,
+                "worst_bal": 9291.13,
+                "best_days": 0.7306
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 3,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5329,
+                "time": 597,
+                "stop": 620
+              }
+            },
+            "25k": {
+              "tier": "25k",
+              "trades": 6546,
+              "win_rate": 81.78,
+              "mean_net_pct": -0.0097,
+              "mean_net_pct_exact": -0.009655,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0153,
+                "half2_mean_net_pct": -0.0027,
+                "quarter_means_pct": [
+                  -0.1223,
+                  0.1836,
+                  0.0231,
+                  -0.1463
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1854,
+                    "win_rate": 79.1,
+                    "mean_net_pct": -0.1223
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1074,
+                    "win_rate": 85.17,
+                    "mean_net_pct": 0.1836
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2084,
+                    "win_rate": 83.59,
+                    "mean_net_pct": 0.0231
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 341,
+                    "win_rate": 76.12,
+                    "mean_net_pct": -0.1463
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0497,
+                "mean_net_pct_exact": -0.049655,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0553,
+                "half2_mean_net_pct": -0.0427,
+                "quarter_means_pct": [
+                  -0.1623,
+                  0.1436,
+                  -0.0169,
+                  -0.1863
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 6654,
+                "wins": 703,
+                "losses": 5951,
+                "floor_hits": 5951,
+                "unfinished": 224,
+                "trades": 329224,
+                "trade_wins": 281896,
+                "trade_win_rate": 0.8562,
+                "path_win_rate": 0.1057,
+                "worst_bal": 23964.2,
+                "best_days": 2.1535
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 3,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5329,
+                "time": 597,
+                "stop": 620
+              }
+            },
+            "100k": {
+              "tier": "100k",
+              "trades": 6546,
+              "win_rate": 81.78,
+              "mean_net_pct": -0.0097,
+              "mean_net_pct_exact": -0.009655,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0153,
+                "half2_mean_net_pct": -0.0027,
+                "quarter_means_pct": [
+                  -0.1223,
+                  0.1836,
+                  0.0231,
+                  -0.1463
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1854,
+                    "win_rate": 79.1,
+                    "mean_net_pct": -0.1223
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1074,
+                    "win_rate": 85.17,
+                    "mean_net_pct": 0.1836
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2084,
+                    "win_rate": 83.59,
+                    "mean_net_pct": 0.0231
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 341,
+                    "win_rate": 76.12,
+                    "mean_net_pct": -0.1463
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0497,
+                "mean_net_pct_exact": -0.049655,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0553,
+                "half2_mean_net_pct": -0.0427,
+                "quarter_means_pct": [
+                  -0.1623,
+                  0.1436,
+                  -0.0169,
+                  -0.1863
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 1435,
+                "wins": 200,
+                "losses": 1235,
+                "floor_hits": 1235,
+                "unfinished": 224,
+                "trades": 422376,
+                "trade_wins": 358322,
+                "trade_win_rate": 0.8483,
+                "path_win_rate": 0.1394,
+                "worst_bal": 96747.39,
+                "best_days": 24.9757
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 3,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5329,
+                "time": 597,
+                "stop": 620
+              }
+            }
+          },
+          "summary": {
+            "primary_tier": "1k",
+            "primary_trades": 6332,
+            "primary_mean_net_pct": -0.0179,
+            "primary_mean_net_pct_exact": -0.017882,
+            "primary_gate_pass": false,
+            "all_tiers_trades": 25970,
+            "weighted_mean_net_pct": -0.011661,
+            "all_tiers_gate_pass": false,
+            "fee_first_bar": {
+              "checks": {
+                "cost_law_funded_0.08pct_rt": true,
+                "all_four_tiers_checked": true,
+                "primary_half1_positive_min10": false,
+                "primary_half2_positive_min10": true,
+                "primary_3of4_quarters_positive": false,
+                "tier_100k_trades": true,
+                "tier_100k_positive": false
+              },
+              "failing_cells": [
+                "1k.half1_mean_net_pct<=0",
+                "1k.quarters_positive<3",
+                "100k.mean_net_pct<=0"
+              ],
+              "fee_first_bar_pass": false,
+              "beats_shuffled_control": false,
+              "live_forward_proof": "not_started",
+              "promotable": false,
+              "still_required": [
+                "1k.half1_mean_net_pct<=0",
+                "1k.quarters_positive<3",
+                "100k.mean_net_pct<=0",
+                "S8 shuffled control",
+                "live forward proof"
+              ]
+            },
+            "beats_shuffle": false,
+            "verdict": "FAIL"
+          }
+        },
+        "shuffle_20261221": {
+          "tiers": {
+            "1k": {
+              "tier": "1k",
+              "trades": 6332,
+              "win_rate": 82.69,
+              "mean_net_pct": -0.0172,
+              "mean_net_pct_exact": -0.017234,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3477,
+                "half2_trades": 2855,
+                "half1_mean_net_pct": -0.1025,
+                "half2_mean_net_pct": 0.0866,
+                "quarter_means_pct": [
+                  -0.278,
+                  0.2222,
+                  0.0571,
+                  0.2556
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2257,
+                    "wins": 1750,
+                    "win_rate": 77.54,
+                    "mean_net_pct": -0.278
+                  },
+                  "q2": {
+                    "trades": 1220,
+                    "wins": 1046,
+                    "win_rate": 85.74,
+                    "mean_net_pct": 0.2222
+                  },
+                  "q3": {
+                    "trades": 2430,
+                    "wins": 2076,
+                    "win_rate": 85.43,
+                    "mean_net_pct": 0.0571
+                  },
+                  "q4": {
+                    "trades": 425,
+                    "wins": 364,
+                    "win_rate": 85.65,
+                    "mean_net_pct": 0.2556
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6332,
+                "mean_net_pct": -0.0572,
+                "mean_net_pct_exact": -0.057234,
+                "gate_pass": false,
+                "half1_trades": 3477,
+                "half2_trades": 2855,
+                "half1_mean_net_pct": -0.1425,
+                "half2_mean_net_pct": 0.0466,
+                "quarter_means_pct": [
+                  -0.318,
+                  0.1822,
+                  0.0171,
+                  0.2156
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 16261,
+                "wins": 2645,
+                "losses": 13616,
+                "floor_hits": 13616,
+                "unfinished": 224,
+                "trades": 120704,
+                "trade_wins": 106112,
+                "trade_win_rate": 0.8791,
+                "path_win_rate": 0.1627,
+                "worst_bal": 913.82,
+                "best_days": 0.7236
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 1,
+                "goal_on_hold_end_bar": 0,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5212,
+                "stop": 653,
+                "time": 467
+              }
+            },
+            "10k": {
+              "tier": "10k",
+              "trades": 6546,
+              "win_rate": 83.13,
+              "mean_net_pct": -0.0033,
+              "mean_net_pct_exact": -0.003261,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0288,
+                "half2_mean_net_pct": 0.028,
+                "quarter_means_pct": [
+                  -0.168,
+                  0.2301,
+                  0.0156,
+                  0.0968
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1874,
+                    "win_rate": 79.95,
+                    "mean_net_pct": -0.168
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1081,
+                    "win_rate": 85.73,
+                    "mean_net_pct": 0.2301
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2118,
+                    "win_rate": 84.96,
+                    "mean_net_pct": 0.0156
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 369,
+                    "win_rate": 82.37,
+                    "mean_net_pct": 0.0968
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0433,
+                "mean_net_pct_exact": -0.043261,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0688,
+                "half2_mean_net_pct": -0.012,
+                "quarter_means_pct": [
+                  -0.208,
+                  0.1901,
+                  -0.0244,
+                  0.0568
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 16170,
+                "wins": 2006,
+                "losses": 14164,
+                "floor_hits": 14164,
+                "unfinished": 224,
+                "trades": 206482,
+                "trade_wins": 181286,
+                "trade_win_rate": 0.878,
+                "path_win_rate": 0.1241,
+                "worst_bal": 9379.76,
+                "best_days": 0.5236
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 1,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5419,
+                "stop": 674,
+                "time": 453
+              }
+            },
+            "25k": {
+              "tier": "25k",
+              "trades": 6546,
+              "win_rate": 83.13,
+              "mean_net_pct": -0.0033,
+              "mean_net_pct_exact": -0.003261,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0288,
+                "half2_mean_net_pct": 0.028,
+                "quarter_means_pct": [
+                  -0.168,
+                  0.2301,
+                  0.0156,
+                  0.0968
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1874,
+                    "win_rate": 79.95,
+                    "mean_net_pct": -0.168
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1081,
+                    "win_rate": 85.73,
+                    "mean_net_pct": 0.2301
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2118,
+                    "win_rate": 84.96,
+                    "mean_net_pct": 0.0156
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 369,
+                    "win_rate": 82.37,
+                    "mean_net_pct": 0.0968
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0433,
+                "mean_net_pct_exact": -0.043261,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0688,
+                "half2_mean_net_pct": -0.012,
+                "quarter_means_pct": [
+                  -0.208,
+                  0.1901,
+                  -0.0244,
+                  0.0568
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 10118,
+                "wins": 1266,
+                "losses": 8852,
+                "floor_hits": 8852,
+                "unfinished": 224,
+                "trades": 368646,
+                "trade_wins": 325713,
+                "trade_win_rate": 0.8835,
+                "path_win_rate": 0.1251,
+                "worst_bal": 23975.04,
+                "best_days": 0.8438
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 1,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5419,
+                "stop": 674,
+                "time": 453
+              }
+            },
+            "100k": {
+              "tier": "100k",
+              "trades": 6546,
+              "win_rate": 83.13,
+              "mean_net_pct": -0.0033,
+              "mean_net_pct_exact": -0.003261,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0288,
+                "half2_mean_net_pct": 0.028,
+                "quarter_means_pct": [
+                  -0.168,
+                  0.2301,
+                  0.0156,
+                  0.0968
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1874,
+                    "win_rate": 79.95,
+                    "mean_net_pct": -0.168
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1081,
+                    "win_rate": 85.73,
+                    "mean_net_pct": 0.2301
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2118,
+                    "win_rate": 84.96,
+                    "mean_net_pct": 0.0156
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 369,
+                    "win_rate": 82.37,
+                    "mean_net_pct": 0.0968
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0433,
+                "mean_net_pct_exact": -0.043261,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0688,
+                "half2_mean_net_pct": -0.012,
+                "quarter_means_pct": [
+                  -0.208,
+                  0.1901,
+                  -0.0244,
+                  0.0568
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 2125,
+                "wins": 403,
+                "losses": 1722,
+                "floor_hits": 1722,
+                "unfinished": 224,
+                "trades": 566580,
+                "trade_wins": 493137,
+                "trade_win_rate": 0.8704,
+                "path_win_rate": 0.1896,
+                "worst_bal": 96721.51,
+                "best_days": 16.6986
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 1,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5419,
+                "stop": 674,
+                "time": 453
+              }
+            }
+          },
+          "summary": {
+            "primary_tier": "1k",
+            "primary_trades": 6332,
+            "primary_mean_net_pct": -0.0172,
+            "primary_mean_net_pct_exact": -0.017234,
+            "primary_gate_pass": false,
+            "all_tiers_trades": 25970,
+            "weighted_mean_net_pct": -0.006668,
+            "all_tiers_gate_pass": false,
+            "fee_first_bar": {
+              "checks": {
+                "cost_law_funded_0.08pct_rt": true,
+                "all_four_tiers_checked": true,
+                "primary_half1_positive_min10": false,
+                "primary_half2_positive_min10": true,
+                "primary_3of4_quarters_positive": true,
+                "tier_100k_trades": true,
+                "tier_100k_positive": false
+              },
+              "failing_cells": [
+                "1k.half1_mean_net_pct<=0",
+                "100k.mean_net_pct<=0"
+              ],
+              "fee_first_bar_pass": false,
+              "beats_shuffled_control": "not_run_S8",
+              "live_forward_proof": "not_started",
+              "promotable": false,
+              "still_required": [
+                "1k.half1_mean_net_pct<=0",
+                "100k.mean_net_pct<=0",
+                "S8 shuffled control",
+                "live forward proof"
+              ]
+            }
+          }
+        },
+        "shuffle_20261222": {
+          "tiers": {
+            "1k": {
+              "tier": "1k",
+              "trades": 6332,
+              "win_rate": 82.38,
+              "mean_net_pct": -0.0442,
+              "mean_net_pct_exact": -0.044217,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3477,
+                "half2_trades": 2855,
+                "half1_mean_net_pct": -0.0739,
+                "half2_mean_net_pct": -0.0081,
+                "quarter_means_pct": [
+                  -0.2019,
+                  0.163,
+                  -0.044,
+                  0.1975
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2257,
+                    "wins": 1782,
+                    "win_rate": 78.95,
+                    "mean_net_pct": -0.2019
+                  },
+                  "q2": {
+                    "trades": 1220,
+                    "wins": 1036,
+                    "win_rate": 84.92,
+                    "mean_net_pct": 0.163
+                  },
+                  "q3": {
+                    "trades": 2430,
+                    "wins": 2040,
+                    "win_rate": 83.95,
+                    "mean_net_pct": -0.044
+                  },
+                  "q4": {
+                    "trades": 425,
+                    "wins": 358,
+                    "win_rate": 84.24,
+                    "mean_net_pct": 0.1975
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6332,
+                "mean_net_pct": -0.0842,
+                "mean_net_pct_exact": -0.084217,
+                "gate_pass": false,
+                "half1_trades": 3477,
+                "half2_trades": 2855,
+                "half1_mean_net_pct": -0.1139,
+                "half2_mean_net_pct": -0.0481,
+                "quarter_means_pct": [
+                  -0.2419,
+                  0.123,
+                  -0.084,
+                  0.1575
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 13821,
+                "wins": 2337,
+                "losses": 11484,
+                "floor_hits": 11484,
+                "unfinished": 224,
+                "trades": 118592,
+                "trade_wins": 104271,
+                "trade_win_rate": 0.8792,
+                "path_win_rate": 0.1691,
+                "worst_bal": 913.48,
+                "best_days": 0.5729
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 1,
+                "goal_on_hold_end_bar": 2,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5190,
+                "time": 446,
+                "stop": 696
+              }
+            },
+            "10k": {
+              "tier": "10k",
+              "trades": 6546,
+              "win_rate": 82.72,
+              "mean_net_pct": -0.0121,
+              "mean_net_pct_exact": -0.012096,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0261,
+                "half2_mean_net_pct": 0.0051,
+                "quarter_means_pct": [
+                  -0.1781,
+                  0.2564,
+                  -0.0119,
+                  0.0997
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1859,
+                    "win_rate": 79.31,
+                    "mean_net_pct": -0.1781
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1087,
+                    "win_rate": 86.2,
+                    "mean_net_pct": 0.2564
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2103,
+                    "win_rate": 84.36,
+                    "mean_net_pct": -0.0119
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 366,
+                    "win_rate": 81.7,
+                    "mean_net_pct": 0.0997
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0521,
+                "mean_net_pct_exact": -0.052096,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0661,
+                "half2_mean_net_pct": -0.0349,
+                "quarter_means_pct": [
+                  -0.2181,
+                  0.2164,
+                  -0.0519,
+                  0.0597
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 15734,
+                "wins": 2029,
+                "losses": 13705,
+                "floor_hits": 13705,
+                "unfinished": 224,
+                "trades": 202504,
+                "trade_wins": 178440,
+                "trade_win_rate": 0.8812,
+                "path_win_rate": 0.129,
+                "worst_bal": 9358.96,
+                "best_days": 0.5458
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 3,
+                "goal_on_hold_end_bar": 0,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5388,
+                "time": 503,
+                "stop": 655
+              }
+            },
+            "25k": {
+              "tier": "25k",
+              "trades": 6546,
+              "win_rate": 82.72,
+              "mean_net_pct": -0.0121,
+              "mean_net_pct_exact": -0.012096,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0261,
+                "half2_mean_net_pct": 0.0051,
+                "quarter_means_pct": [
+                  -0.1781,
+                  0.2564,
+                  -0.0119,
+                  0.0997
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1859,
+                    "win_rate": 79.31,
+                    "mean_net_pct": -0.1781
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1087,
+                    "win_rate": 86.2,
+                    "mean_net_pct": 0.2564
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2103,
+                    "win_rate": 84.36,
+                    "mean_net_pct": -0.0119
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 366,
+                    "win_rate": 81.7,
+                    "mean_net_pct": 0.0997
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0521,
+                "mean_net_pct_exact": -0.052096,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0661,
+                "half2_mean_net_pct": -0.0349,
+                "quarter_means_pct": [
+                  -0.2181,
+                  0.2164,
+                  -0.0519,
+                  0.0597
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 9413,
+                "wins": 1285,
+                "losses": 8128,
+                "floor_hits": 8128,
+                "unfinished": 224,
+                "trades": 368899,
+                "trade_wins": 322820,
+                "trade_win_rate": 0.8751,
+                "path_win_rate": 0.1365,
+                "worst_bal": 23949.45,
+                "best_days": 1.541
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 3,
+                "goal_on_hold_end_bar": 0,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5388,
+                "time": 503,
+                "stop": 655
+              }
+            },
+            "100k": {
+              "tier": "100k",
+              "trades": 6546,
+              "win_rate": 82.72,
+              "mean_net_pct": -0.0121,
+              "mean_net_pct_exact": -0.012096,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0261,
+                "half2_mean_net_pct": 0.0051,
+                "quarter_means_pct": [
+                  -0.1781,
+                  0.2564,
+                  -0.0119,
+                  0.0997
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1859,
+                    "win_rate": 79.31,
+                    "mean_net_pct": -0.1781
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1087,
+                    "win_rate": 86.2,
+                    "mean_net_pct": 0.2564
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2103,
+                    "win_rate": 84.36,
+                    "mean_net_pct": -0.0119
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 366,
+                    "win_rate": 81.7,
+                    "mean_net_pct": 0.0997
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0521,
+                "mean_net_pct_exact": -0.052096,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0661,
+                "half2_mean_net_pct": -0.0349,
+                "quarter_means_pct": [
+                  -0.2181,
+                  0.2164,
+                  -0.0519,
+                  0.0597
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 2138,
+                "wins": 256,
+                "losses": 1882,
+                "floor_hits": 1882,
+                "unfinished": 224,
+                "trades": 360971,
+                "trade_wins": 314070,
+                "trade_win_rate": 0.8701,
+                "path_win_rate": 0.1197,
+                "worst_bal": 96708.15,
+                "best_days": 23.0042
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 3,
+                "goal_on_hold_end_bar": 0,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5388,
+                "time": 503,
+                "stop": 655
+              }
+            }
+          },
+          "summary": {
+            "primary_tier": "1k",
+            "primary_trades": 6332,
+            "primary_mean_net_pct": -0.0442,
+            "primary_mean_net_pct_exact": -0.044217,
+            "primary_gate_pass": false,
+            "all_tiers_trades": 25970,
+            "weighted_mean_net_pct": -0.019928,
+            "all_tiers_gate_pass": false,
+            "fee_first_bar": {
+              "checks": {
+                "cost_law_funded_0.08pct_rt": true,
+                "all_four_tiers_checked": true,
+                "primary_half1_positive_min10": false,
+                "primary_half2_positive_min10": false,
+                "primary_3of4_quarters_positive": false,
+                "tier_100k_trades": true,
+                "tier_100k_positive": false
+              },
+              "failing_cells": [
+                "1k.half1_mean_net_pct<=0",
+                "1k.half2_mean_net_pct<=0",
+                "1k.quarters_positive<3",
+                "100k.mean_net_pct<=0"
+              ],
+              "fee_first_bar_pass": false,
+              "beats_shuffled_control": "not_run_S8",
+              "live_forward_proof": "not_started",
+              "promotable": false,
+              "still_required": [
+                "1k.half1_mean_net_pct<=0",
+                "1k.half2_mean_net_pct<=0",
+                "1k.quarters_positive<3",
+                "100k.mean_net_pct<=0",
+                "S8 shuffled control",
+                "live forward proof"
+              ]
+            }
+          }
+        },
+        "shuffle_20261223": {
+          "tiers": {
+            "1k": {
+              "tier": "1k",
+              "trades": 6332,
+              "win_rate": 81.89,
+              "mean_net_pct": -0.0464,
+              "mean_net_pct_exact": -0.04644,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3477,
+                "half2_trades": 2855,
+                "half1_mean_net_pct": -0.1024,
+                "half2_mean_net_pct": 0.0217,
+                "quarter_means_pct": [
+                  -0.2464,
+                  0.164,
+                  0.0133,
+                  0.0698
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2257,
+                    "wins": 1753,
+                    "win_rate": 77.67,
+                    "mean_net_pct": -0.2464
+                  },
+                  "q2": {
+                    "trades": 1220,
+                    "wins": 1024,
+                    "win_rate": 83.93,
+                    "mean_net_pct": 0.164
+                  },
+                  "q3": {
+                    "trades": 2430,
+                    "wins": 2066,
+                    "win_rate": 85.02,
+                    "mean_net_pct": 0.0133
+                  },
+                  "q4": {
+                    "trades": 425,
+                    "wins": 342,
+                    "win_rate": 80.47,
+                    "mean_net_pct": 0.0698
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6332,
+                "mean_net_pct": -0.0864,
+                "mean_net_pct_exact": -0.08644,
+                "gate_pass": false,
+                "half1_trades": 3477,
+                "half2_trades": 2855,
+                "half1_mean_net_pct": -0.1424,
+                "half2_mean_net_pct": -0.0183,
+                "quarter_means_pct": [
+                  -0.2864,
+                  0.124,
+                  -0.0267,
+                  0.0298
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 19467,
+                "wins": 2481,
+                "losses": 16986,
+                "floor_hits": 16986,
+                "unfinished": 224,
+                "trades": 119312,
+                "trade_wins": 104761,
+                "trade_win_rate": 0.878,
+                "path_win_rate": 0.1274,
+                "worst_bal": 917.96,
+                "best_days": 0.5431
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 2,
+                "goal_on_hold_end_bar": 0,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5168,
+                "stop": 661,
+                "time": 503
+              }
+            },
+            "10k": {
+              "tier": "10k",
+              "trades": 6546,
+              "win_rate": 82.69,
+              "mean_net_pct": -0.0268,
+              "mean_net_pct_exact": -0.026832,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0695,
+                "half2_mean_net_pct": 0.0255,
+                "quarter_means_pct": [
+                  -0.2182,
+                  0.2069,
+                  -0.0079,
+                  0.2113
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1839,
+                    "win_rate": 78.46,
+                    "mean_net_pct": -0.2182
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1078,
+                    "win_rate": 85.49,
+                    "mean_net_pct": 0.2069
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2116,
+                    "win_rate": 84.88,
+                    "mean_net_pct": -0.0079
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 380,
+                    "win_rate": 84.82,
+                    "mean_net_pct": 0.2113
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0668,
+                "mean_net_pct_exact": -0.066832,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.1095,
+                "half2_mean_net_pct": -0.0145,
+                "quarter_means_pct": [
+                  -0.2582,
+                  0.1669,
+                  -0.0479,
+                  0.1713
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 10638,
+                "wins": 1833,
+                "losses": 8805,
+                "floor_hits": 8805,
+                "unfinished": 224,
+                "trades": 204710,
+                "trade_wins": 178516,
+                "trade_win_rate": 0.872,
+                "path_win_rate": 0.1723,
+                "worst_bal": 9361.19,
+                "best_days": 0.6729
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 1,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5385,
+                "stop": 693,
+                "time": 468
+              }
+            },
+            "25k": {
+              "tier": "25k",
+              "trades": 6546,
+              "win_rate": 82.69,
+              "mean_net_pct": -0.0268,
+              "mean_net_pct_exact": -0.026832,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0695,
+                "half2_mean_net_pct": 0.0255,
+                "quarter_means_pct": [
+                  -0.2182,
+                  0.2069,
+                  -0.0079,
+                  0.2113
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1839,
+                    "win_rate": 78.46,
+                    "mean_net_pct": -0.2182
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1078,
+                    "win_rate": 85.49,
+                    "mean_net_pct": 0.2069
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2116,
+                    "win_rate": 84.88,
+                    "mean_net_pct": -0.0079
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 380,
+                    "win_rate": 84.82,
+                    "mean_net_pct": 0.2113
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0668,
+                "mean_net_pct_exact": -0.066832,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.1095,
+                "half2_mean_net_pct": -0.0145,
+                "quarter_means_pct": [
+                  -0.2582,
+                  0.1669,
+                  -0.0479,
+                  0.1713
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 8075,
+                "wins": 1067,
+                "losses": 7008,
+                "floor_hits": 7008,
+                "unfinished": 224,
+                "trades": 363936,
+                "trade_wins": 317668,
+                "trade_win_rate": 0.8729,
+                "path_win_rate": 0.1321,
+                "worst_bal": 23967.37,
+                "best_days": 0.7299
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 1,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5385,
+                "stop": 693,
+                "time": 468
+              }
+            },
+            "100k": {
+              "tier": "100k",
+              "trades": 6546,
+              "win_rate": 82.69,
+              "mean_net_pct": -0.0268,
+              "mean_net_pct_exact": -0.026832,
+              "gate_pass": false,
+              "gate_detail": {
+                "min_trades_per_half": 10,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.0695,
+                "half2_mean_net_pct": 0.0255,
+                "quarter_means_pct": [
+                  -0.2182,
+                  0.2069,
+                  -0.0079,
+                  0.2113
+                ],
+                "quarters": {
+                  "q1": {
+                    "trades": 2344,
+                    "wins": 1839,
+                    "win_rate": 78.46,
+                    "mean_net_pct": -0.2182
+                  },
+                  "q2": {
+                    "trades": 1261,
+                    "wins": 1078,
+                    "win_rate": 85.49,
+                    "mean_net_pct": 0.2069
+                  },
+                  "q3": {
+                    "trades": 2493,
+                    "wins": 2116,
+                    "win_rate": 84.88,
+                    "mean_net_pct": -0.0079
+                  },
+                  "q4": {
+                    "trades": 448,
+                    "wins": 380,
+                    "win_rate": 84.82,
+                    "mean_net_pct": 0.2113
+                  }
+                }
+              },
+              "stress": {
+                "cost_rt": 0.0012,
+                "trades": 6546,
+                "mean_net_pct": -0.0668,
+                "mean_net_pct_exact": -0.066832,
+                "gate_pass": false,
+                "half1_trades": 3605,
+                "half2_trades": 2941,
+                "half1_mean_net_pct": -0.1095,
+                "half2_mean_net_pct": -0.0145,
+                "quarter_means_pct": [
+                  -0.2582,
+                  0.1669,
+                  -0.0479,
+                  0.1713
+                ]
+              },
+              "contest": {
+                "starts": 224,
+                "paths": 2282,
+                "wins": 390,
+                "losses": 1892,
+                "floor_hits": 1892,
+                "unfinished": 224,
+                "trades": 565153,
+                "trade_wins": 492096,
+                "trade_win_rate": 0.8707,
+                "path_win_rate": 0.1709,
+                "worst_bal": 96713.73,
+                "best_days": 20.8799
+              },
+              "same_bar_ties": {
+                "stop_and_goal_same_bar": 0,
+                "stop_and_trail_same_bar": 0,
+                "goal_and_trail_same_bar": 0,
+                "stop_on_hold_end_bar": 1,
+                "goal_on_hold_end_bar": 1,
+                "trail_on_hold_end_bar": 0
+              },
+              "exit_reasons": {
+                "goal": 5385,
+                "stop": 693,
+                "time": 468
+              }
+            }
+          },
+          "summary": {
+            "primary_tier": "1k",
+            "primary_trades": 6332,
+            "primary_mean_net_pct": -0.0464,
+            "primary_mean_net_pct_exact": -0.04644,
+            "primary_gate_pass": false,
+            "all_tiers_trades": 25970,
+            "weighted_mean_net_pct": -0.031613,
+            "all_tiers_gate_pass": false,
+            "fee_first_bar": {
+              "checks": {
+                "cost_law_funded_0.08pct_rt": true,
+                "all_four_tiers_checked": true,
+                "primary_half1_positive_min10": false,
+                "primary_half2_positive_min10": true,
+                "primary_3of4_quarters_positive": true,
+                "tier_100k_trades": true,
+                "tier_100k_positive": false
+              },
+              "failing_cells": [
+                "1k.half1_mean_net_pct<=0",
+                "100k.mean_net_pct<=0"
+              ],
+              "fee_first_bar_pass": false,
+              "beats_shuffled_control": "not_run_S8",
+              "live_forward_proof": "not_started",
+              "promotable": false,
+              "still_required": [
+                "1k.half1_mean_net_pct<=0",
+                "100k.mean_net_pct<=0",
+                "S8 shuffled control",
+                "live forward proof"
+              ]
+            }
+          }
+        }
+      },
+      "comparison": {
+        "choice": {
+          "test": "S2",
+          "variant": "memory_before_pick"
+        },
+        "selection": {
+          "best_ranked": {
+            "test": "S2",
+            "variant": "memory_before_pick",
+            "primary_mean_net_pct_exact": -0.017882,
+            "weighted_mean_net_pct": -0.011661,
+            "fee_first_bar_pass": false,
+            "beats_shuffle": false,
+            "source": "sequence_S2_back_result.json"
+          },
+          "chosen": {
+            "test": "S2",
+            "variant": "memory_before_pick",
+            "primary_mean_net_pct_exact": -0.017882,
+            "weighted_mean_net_pct": -0.011661,
+            "fee_first_bar_pass": false,
+            "beats_shuffle": false,
+            "source": "sequence_S2_back_result.json"
+          },
+          "replayable": true,
+          "fallback_reason": null,
+          "candidates": [
+            {
+              "test": "S2",
+              "variant": "memory_before_pick",
+              "primary_mean_net_pct_exact": -0.017882,
+              "weighted_mean_net_pct": -0.011661,
+              "fee_first_bar_pass": false,
+              "beats_shuffle": false,
+              "source": "sequence_S2_back_result.json"
+            },
+            {
+              "test": "S1",
+              "variant": "pick_before_gate",
+              "primary_mean_net_pct_exact": -0.040863,
+              "weighted_mean_net_pct": -0.032924,
+              "fee_first_bar_pass": false,
+              "beats_shuffle": false,
+              "source": "sequence_S1_back_result.json"
+            },
+            {
+              "test": "S1",
+              "variant": "gate_before_pick",
+              "primary_mean_net_pct_exact": -0.040863,
+              "weighted_mean_net_pct": -0.032924,
+              "fee_first_bar_pass": false,
+              "beats_shuffle": false,
+              "source": "sequence_S1_back_result.json"
+            },
+            {
+              "test": "S2",
+              "variant": "memory_after_pick",
+              "primary_mean_net_pct_exact": -0.046575,
+              "weighted_mean_net_pct": -0.036306,
+              "fee_first_bar_pass": false,
+              "beats_shuffle": false,
+              "source": "sequence_S2_back_result.json"
+            }
+          ]
+        },
+        "shuffle_seeds": [
+          20261221,
+          20261222,
+          20261223
+        ],
+        "shuffle_mode": "same entry count per coin per UTC day, random minute inside that day, same exits, risk, gate and cost",
+        "by_tier": {
+          "1k": {
+            "real_mean_net_pct_exact": -0.017882,
+            "real_trades": 6332,
+            "shuffle_mean_net_pct_exact": -0.035964,
+            "shuffle_min_exact": -0.04644,
+            "shuffle_max_exact": -0.017234,
+            "shuffle_means_exact": [
+              -0.017234,
+              -0.044217,
+              -0.04644
+            ],
+            "delta_vs_shuffle_mean_pct": 0.018082,
+            "beats_shuffle_mean": true,
+            "beats_every_shuffle": false
+          },
+          "10k": {
+            "real_mean_net_pct_exact": -0.009655,
+            "real_trades": 6546,
+            "shuffle_mean_net_pct_exact": -0.014063,
+            "shuffle_min_exact": -0.026832,
+            "shuffle_max_exact": -0.003261,
+            "shuffle_means_exact": [
+              -0.003261,
+              -0.012096,
+              -0.026832
+            ],
+            "delta_vs_shuffle_mean_pct": 0.004408,
+            "beats_shuffle_mean": true,
+            "beats_every_shuffle": false
+          },
+          "25k": {
+            "real_mean_net_pct_exact": -0.009655,
+            "real_trades": 6546,
+            "shuffle_mean_net_pct_exact": -0.014063,
+            "shuffle_min_exact": -0.026832,
+            "shuffle_max_exact": -0.003261,
+            "shuffle_means_exact": [
+              -0.003261,
+              -0.012096,
+              -0.026832
+            ],
+            "delta_vs_shuffle_mean_pct": 0.004408,
+            "beats_shuffle_mean": true,
+            "beats_every_shuffle": false
+          },
+          "100k": {
+            "real_mean_net_pct_exact": -0.009655,
+            "real_trades": 6546,
+            "shuffle_mean_net_pct_exact": -0.014063,
+            "shuffle_min_exact": -0.026832,
+            "shuffle_max_exact": -0.003261,
+            "shuffle_means_exact": [
+              -0.003261,
+              -0.012096,
+              -0.026832
+            ],
+            "delta_vs_shuffle_mean_pct": 0.004408,
+            "beats_shuffle_mean": true,
+            "beats_every_shuffle": false
+          }
+        },
+        "primary_tier": "1k",
+        "real_primary_mean_net_pct_exact": -0.017882,
+        "shuffle_primary_mean_net_pct_exact": -0.035964,
+        "beats_shuffle": false,
+        "beats_shuffle_primary_1k": false,
+        "fee_first_bar_pass": false,
+        "verdict": "FAIL",
+        "promotable": false,
+        "still_required": [
+          "1k.half1_mean_net_pct<=0",
+          "1k.quarters_positive<3",
+          "100k.mean_net_pct<=0",
+          "S8 shuffled control",
+          "live forward proof"
+        ]
+      }
+    }
+  },
+  "s8_selection": {
+    "best_ranked": {
+      "test": "S2",
+      "variant": "memory_before_pick",
+      "primary_mean_net_pct_exact": -0.017882,
+      "weighted_mean_net_pct": -0.011661,
+      "fee_first_bar_pass": false,
+      "beats_shuffle": false,
+      "source": "sequence_S2_back_result.json"
+    },
+    "chosen": {
+      "test": "S2",
+      "variant": "memory_before_pick",
+      "primary_mean_net_pct_exact": -0.017882,
+      "weighted_mean_net_pct": -0.011661,
+      "fee_first_bar_pass": false,
+      "beats_shuffle": false,
+      "source": "sequence_S2_back_result.json"
+    },
+    "replayable": true,
+    "fallback_reason": null,
+    "candidates": [
+      {
+        "test": "S2",
+        "variant": "memory_before_pick",
+        "primary_mean_net_pct_exact": -0.017882,
+        "weighted_mean_net_pct": -0.011661,
+        "fee_first_bar_pass": false,
+        "beats_shuffle": false,
+        "source": "sequence_S2_back_result.json"
+      },
+      {
+        "test": "S1",
+        "variant": "pick_before_gate",
+        "primary_mean_net_pct_exact": -0.040863,
+        "weighted_mean_net_pct": -0.032924,
+        "fee_first_bar_pass": false,
+        "beats_shuffle": false,
+        "source": "sequence_S1_back_result.json"
+      },
+      {
+        "test": "S1",
+        "variant": "gate_before_pick",
+        "primary_mean_net_pct_exact": -0.040863,
+        "weighted_mean_net_pct": -0.032924,
+        "fee_first_bar_pass": false,
+        "beats_shuffle": false,
+        "source": "sequence_S1_back_result.json"
+      },
+      {
+        "test": "S2",
+        "variant": "memory_after_pick",
+        "primary_mean_net_pct_exact": -0.046575,
+        "weighted_mean_net_pct": -0.036306,
+        "fee_first_bar_pass": false,
+        "beats_shuffle": false,
+        "source": "sequence_S2_back_result.json"
+      }
+    ]
+  },
+  "live_files_touched": [],
+  "date": "2026-12-21",
+  "elapsed_s": 82.14
+}
