@@ -1,6 +1,6 @@
 # Phase 1 sequence work queue — 6 open tests
 
-As of 2026-12-21T18:57:46+00:00. Paper only. No live change. sent:false, phone_push:false, paper_only:true.
+As of 2026-12-21T19:13:21+00:00. Paper only. No live change. sent:false, phone_push:false, paper_only:true.
 
 Rainforest coordinates and reviews. Rocky and Rambo own all six test builds and runs. Rainforest takes no new simulation share.
 
@@ -78,9 +78,9 @@ All six tasks read the same strict unseen back tape: `race_bars_back.npz` (224 d
 |---:|---|---|---|---|---|---|---|---|---|
 | 1 | S1 | Gate before pick vs pick before gate | Same entries? Less work? | Rocky | claimed | Rocky | Rocky | - | `sweep_out/sequence_S1_back_result.json` |
 | 2 | S2 | Coin memory before pick vs after pick | Avoid bad coins or cut winners? | Rocky | claimed | Rocky | Rocky | - | `sweep_out/sequence_S2_back_result.json` |
-| 3 | S5 | Floor and fee reserve check before pick vs after pick | Fewer broken floors, fewer fee-negative trades? | Rambo | open | - | - | - | `sweep_out/sequence_S5_back_result.json` |
-| 4 | S6 | Overwatch tune cadence: each trade, daily, weekly | Better forward numbers without overfit? | Rambo | open | - | - | - | `sweep_out/sequence_S6_back_result.json` |
-| 5 | S7 | Push chain order: generate, validate, deliver, ledger write, console | No orphan push, no ledger gap? | Rambo | open | - | - | - | `sweep_out/sequence_S7_back_result.json` |
+| 3 | S5 | Floor and fee reserve check before pick vs after pick | Fewer broken floors, fewer fee-negative trades? | Rambo | claimed | Rambo | Rambo | - | `sweep_out/sequence_S5_back_result.json` |
+| 4 | S6 | Overwatch tune cadence: each trade, daily, weekly | Better forward numbers without overfit? | Rambo | claimed | Rambo | Rambo | - | `sweep_out/sequence_S6_back_result.json` |
+| 5 | S7 | Push chain order: generate, validate, deliver, ledger write, console | No orphan push, no ledger gap? | Rambo | claimed | Rambo | Rambo | - | `sweep_out/sequence_S7_back_result.json` |
 | 6 | S8 | Shuffled control for the best sequence | Is the gain real or luck? | Rocky | claimed | Rocky | Rocky | best of S1,S2,S5,S6,S7 | `sweep_out/sequence_S8_back_result.json` |
 
 ## Shared test bar
