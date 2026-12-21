@@ -1,6 +1,6 @@
 {
  "kind": "phase1_sequence_work_queue_2026_12_21",
- "as_of": "2026-12-21T18:42:39+00:00",
+ "as_of": "2026-12-21T18:57:46+00:00",
  "paper_only": true,
  "live_config_changed": false,
  "sent": false,
@@ -9,7 +9,8 @@
  "policy": "Rainforest coordinates and reviews; Rocky and Rambo own all six test builds and runs.",
  "count": 6,
  "status_counts": {
-  "open": 6
+  "claimed": 3,
+  "open": 3
  },
  "owners": {
   "Rocky": [
@@ -45,11 +46,11 @@
    "question": "Same entries? Less work?",
    "assigned_to": "Rocky",
    "depends_on": [],
-   "status": "open",
-   "claimed_by": null,
-   "claimed_where": null,
-   "claimed_host": null,
-   "claimed_at": null,
+   "status": "claimed",
+   "claimed_by": "Rocky",
+   "claimed_where": "Rocky",
+   "claimed_host": "Rocky",
+   "claimed_at": "2026-12-21T18:30:32+00:00",
    "paper_only": true,
    "live_change": false,
    "sent": false,
@@ -73,11 +74,11 @@
    "question": "Avoid bad coins or cut winners?",
    "assigned_to": "Rocky",
    "depends_on": [],
-   "status": "open",
-   "claimed_by": null,
-   "claimed_where": null,
-   "claimed_host": null,
-   "claimed_at": null,
+   "status": "claimed",
+   "claimed_by": "Rocky",
+   "claimed_where": "Rocky",
+   "claimed_host": "Rocky",
+   "claimed_at": "2026-12-21T18:30:32+00:00",
    "paper_only": true,
    "live_change": false,
    "sent": false,
@@ -187,11 +188,11 @@
    "depends_on": [
     "best of S1,S2,S5,S6,S7"
    ],
-   "status": "open",
-   "claimed_by": null,
-   "claimed_where": null,
-   "claimed_host": null,
-   "claimed_at": null,
+   "status": "claimed",
+   "claimed_by": "Rocky",
+   "claimed_where": "Rocky",
+   "claimed_host": "Rocky",
+   "claimed_at": "2026-12-21T18:30:32+00:00",
    "paper_only": true,
    "live_change": false,
    "sent": false,
