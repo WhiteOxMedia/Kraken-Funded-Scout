@@ -37,6 +37,7 @@ import logging
 import os
 import sqlite3
 import subprocess
+import sys
 import threading
 import time
 from datetime import datetime, timedelta
@@ -756,6 +757,10 @@ def _backtest_notes(doc: dict) -> str:
 
 
 def print_report(doc: dict) -> None:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
     print("\n" + "=" * 100)
     print(f"  KRAKEN SCOUT — VOLATILITY ENGINE  |  generated {doc['generated_at'][:19]}  |  "
           f"{doc.get('data_weeks', 0)}w of {WINDOW_WEEKS}w target")
@@ -883,7 +888,10 @@ def run_once(full_pull: bool = False) -> dict | None:
         return None
     write_thresholds(doc)
     logger.info("Wrote %s (%d assets)", os.path.basename(THRESHOLDS_JSON), len(doc["universe"]))
-    print_report(doc)
+    try:
+        print_report(doc)
+    except Exception as exc:
+        logger.warning("Report display failed (thresholds already written): %s", exc)
     _heartbeat()
     return doc
 

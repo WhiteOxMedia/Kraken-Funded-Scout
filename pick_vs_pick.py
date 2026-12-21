@@ -336,6 +336,11 @@ def advance(state: dict, bars_by_pair: dict, ts: int, *, setting: dict,
         rec = _record(state, pick_id)
         if rec is None:
             continue
+        # A catch-up replay can hand us bars older than the pick. Ignore them
+        # so a fresh pick never fills or time-exits on past history.
+        if ts < int(rec.get("pick_ts") or 0):
+            keep_pending.append(pick_id)
+            continue
         if ts > int(rec.get("expires_ts") or 0):
             rec["status"] = "expired"
             continue

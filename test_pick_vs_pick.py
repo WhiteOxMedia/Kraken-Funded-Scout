@@ -104,5 +104,25 @@ check("every pick is paper only, sent false, no phone push",
       [{k: x.get(k) for k in ("sent", "phone_push", "paper_only")}
        for x in rows])
 
+# Fresh pick must ignore catch-up bars older than pick time.
+state2 = pvp.load_state(TP / "state2.json")
+c2 = pvp.arm_champion(state2, {
+    "pair": "ETH/USD", "action": "buy", "source": "MOMENTUM",
+    "confidence": 70.0, "entry_price": 100.0,
+    "ts": "1970-01-01T00:16:40+00:00",
+}, now=1000)
+old_bar = {"ETHUSD": (120, 100.0, 105.0, 99.0, 102.0, 1.0)}
+pvp.advance(state2, old_bar, 120, setting=SETTING, size=SIZE, now=1000)
+check("old catch-up bar does not trigger a fresh pick",
+      c2.get("status") == "pending" and c2.get("entry") is None
+      and c2.get("entry_ts") is None,
+      (c2.get("status"), c2.get("entry"), c2.get("entry_ts")))
+new_bar = {"ETHUSD": (1020, 100.0, 105.0, 99.0, 102.0, 1.0)}
+pvp.advance(state2, new_bar, 1020, setting=SETTING, size=SIZE, now=1020)
+check("current bar triggers the fresh pick at its own bar time",
+      c2.get("status") == "open" and c2.get("entry") == 100.0
+      and c2.get("entry_ts") == 1020,
+      (c2.get("status"), c2.get("entry"), c2.get("entry_ts")))
+
 print(f"\nRESULT: {PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)

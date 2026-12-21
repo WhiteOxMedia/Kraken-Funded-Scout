@@ -39,12 +39,12 @@ _base_ns = {"datetime": datetime, "timedelta": timedelta,
             "Path": Path, "MST": MST}
 
 
-def _build(ns_extra=None, log_text=None):
+def _build(ns_extra=None, log_text=None, log_name="scanner_console.log"):
     td = tempfile.TemporaryDirectory()
     logdir = Path(td.name) / "logs"
     logdir.mkdir()
     if log_text is not None:
-        (logdir / "scanner_console.log").write_text(log_text, encoding="utf-8")
+        (logdir / log_name).write_text(log_text, encoding="utf-8")
     ns = dict(_base_ns)
     ns["__file__"] = str(Path(td.name) / "app.py")
     if ns_extra:
@@ -83,6 +83,11 @@ td.cleanup()
 
 ns, td = _build(log_text=None)
 check("missing log file -> None", ns["_scanned_assets"]() is None)
+td.cleanup()
+
+ns, td = _build(log_text=FRESH, log_name="scanner.log")
+check("scanner.log fallback parses the live scan set",
+      ns["_scanned_assets"]() == {"AAVE", "ALGO", "ZEC", "TRUMP"})
 td.cleanup()
 
 # near-midnight wrap: the stamp says 11:59 PM, it is now 12:01 AM
