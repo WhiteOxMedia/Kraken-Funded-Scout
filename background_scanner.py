@@ -698,9 +698,10 @@ def filter_illiquid(data: dict, min_volume_usd: float) -> tuple[dict, list]:
 
 # ── Parallel OHLCV fetching ─────────────────────────────────────────────
 
-def fetch_ohlcv_parallel(exchange, pairs: list[str], timeframe: str = "1h", limit: int = 200, max_workers: int = 10) -> dict:
+def fetch_ohlcv_parallel(exchange, pairs: list[str], timeframe: str = "1h", limit: int = 200, max_workers: int = 10, progress=None) -> dict:
     """Fetch OHLCV for multiple pairs in parallel. Returns {pair: dataframe}."""
     results = {}
+    _last_beat = [0.0]
 
     def _fetch(pair):
         try:
@@ -722,6 +723,14 @@ def fetch_ohlcv_parallel(exchange, pairs: list[str], timeframe: str = "1h", limi
             pair, df = future.result()
             if df is not None:
                 results[pair] = df
+            if progress is not None:
+                _now_b = time.time()
+                if _now_b - _last_beat[0] >= 5.0:
+                    _last_beat[0] = _now_b
+                    try:
+                        progress()
+                    except Exception:
+                        pass
 
     return results
 
@@ -8192,7 +8201,15 @@ def _pulse_beat(phase: str = "done"):
         except Exception as exc:
             logger.debug("pulse read (first beat or unreadable — start at zero): %s", exc)
         _now = time.time()
-        if phase == "busy":
+        if phase == "alive":
+            # LIVENESS BEAT: refresh mtime while a long scan is in progress,
+            # without advancing the completed-cycle counter or clearing a scan.
+            if _p.get("pid") not in (None, os.getpid()):
+                for _k in ("last_gap_s", "max_gap_s", "max_gap_ts",
+                           "last_pass_ts", "scan_started_ts"):
+                    _p.pop(_k, None)
+                _p["phase"] = "idle"
+        elif phase == "busy":
             if _p.get("phase") != "scan":
                 _p["scan_started_ts"] = _now   # THIS hold starts the clock
             _p["phase"] = "scan"
@@ -8350,6 +8367,7 @@ def _run_light_pass(exchange, cfg, source="loop", episode=None,
     if not _LIGHT_LOCK.acquire(blocking=False):
         return False
     try:
+        _pulse_beat("alive")
         now_ts = time.time()
         late = _light_pass_due(now_ts)
         first = not (_LIGHT_CLOCK.get("at") or 0.0)   # boot: nothing has run yet
@@ -10410,6 +10428,7 @@ def main():
         except ValueError:
             pass  # corrupt lock file — proceed
     lock_file.write_text(str(os.getpid()))
+    _pulse_beat("alive")   # boot beat: stop the watchers killing a fresh scanner
 
     logger.info("=" * 60)
     logger.info("  Kraken Scout — Rotation Scanner (data-driven)")
@@ -10512,7 +10531,7 @@ def main():
     cfg.mtf_enabled = False
     cfg.stability_enabled = False
 
-    exchange = ccxt.kraken({"enableRateLimit": True})
+    exchange = ccxt.kraken({"enableRateLimit": True, "timeout": 15000})
     all_pairs = list(cfg.trading_pairs)
 
     # ── THE LIVE TIDE MEMORY DRIVER (Sep 10): the memory must learn
@@ -13117,6 +13136,7 @@ def main():
 
     while True:
         now = _now_mst()
+        _pulse_beat("alive")
         hour = now.hour
         dow = now.weekday()  # 0=Mon, 6=Sun
         block_name, full_interval, min_conf, auto_trade_threshold, block_desc, no_buy, rot_key = get_time_block(hour, dow)
@@ -13536,7 +13556,10 @@ def main():
                     logger.info("  Movers (>2%%): %s", ", ".join(m.split("/")[0] for m in movers))
 
                     # Deep-scan movers immediately (parallel)
-                    mover_data = fetch_ohlcv_parallel(exchange, movers, max_workers=5)
+                    _pulse_beat("alive")
+                    mover_data = fetch_ohlcv_parallel(
+                        exchange, movers, max_workers=5,
+                        progress=lambda: _pulse_beat("alive"))
                     for pair, df in mover_data.items():
                         # ANTI-SPAM RETIRED (user rule, Sep 10): the 10-min
                         # per-pair skip is OFF — every pass re-evaluates and
@@ -13577,6 +13600,7 @@ def main():
                     if (now.timestamp() - _mover_scanned.get(pair, 0)) < 600:
                         continue
                     _mover_scanned[pair] = now.timestamp()
+                    _pulse_beat("alive")
                     try:
                         ohlcv = exchange.fetch_ohlcv(pair, timeframe="1h", limit=200)
                         if not ohlcv or len(ohlcv) < MOVER_MIN_CANDLES:
