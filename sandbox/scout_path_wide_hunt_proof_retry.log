@@ -1,0 +1,10 @@
+# Wide watch-list hunt proof — 2026-12-21T20:16:00+00:00
+Contest coins: 54; eligible tested: 19; dropped: 35
+Eligible: BTCUSD, ETHUSD, ARBUSD, AVAXUSD, ADAUSD, HBARUSD, NEARUSD, SOLUSD, UNIUSD, XRPUSD, ALGOUSD, SUIUSD, TAOUSD, TRXUSD, FARTCOINUSD, HYPEUSD, PENGUUSD, PUMPUSD, ZECUSD
+Dropped: LINKUSD, BCHUSD, DOGEUSD, AAVEUSD, BNBUSD, CRVUSD, DOTUSD, FILUSD, GRASSUSD, INJUSD, KAITOUSD, LDOUSD, LTCUSD, MOODENGUSD, PNUTUSD, SUSD, TRUMPUSD, WLDUSD, APTUSD, ATOMUSD, ETCUSD, JTOUSD, JUPUSD, ONDOUSD, OPUSD, POLUSD, POPCATUSD, RENDERUSD, STXUSD, TIAUSD, WIFUSD, AIXBTUSD, ASTERUSD, VIRTUALUSD, XPLUSD
+Tasks: 4; shuffles: 20; elapsed_s: 297.0
+
+PENGUUSD|hump survivor=False stage=4_confidence push=1.0 window=120.0 trail=rule conf=30.0 tune=110.49(31) test=-88.2(13) shuffle_max=1.02 gates={"tune_positive": true, "test_positive": false, "beats_shuffle": false, "test_trades_ge_10": true} fail=['test_not_positive', 'does_not_beat_shuffle']
+PENGUUSD|dip survivor=False stage=4_confidence push=0.25 window=60.0 trail=rule conf=30.0 tune=16.74(18) test=-19.45(8) shuffle_max=31.05 gates={"tune_positive": true, "test_positive": false, "beats_shuffle": false, "test_trades_ge_10": false} fail=['test_not_positive', 'does_not_beat_shuffle']
+PUMPUSD|hump survivor=False stage=4_confidence push=0.1 window=60.0 trail=rule conf=30.0 tune=116.92(46) test=46.95(14) shuffle_max=106.34 gates={"tune_positive": true, "test_positive": true, "beats_shuffle": false, "test_trades_ge_10": true} fail=['does_not_beat_shuffle']
+PUMPUSD|dip survivor=True stage=4_confidence push=1.0 window=60.0 trail=none conf=40.0 tune=87.06(13) test=8.47(10) shuffle_max=-2.03 gates={"tune_positive": true, "test_positive": true, "beats_shuffle": true, "test_trades_ge_10": true} fail=[]

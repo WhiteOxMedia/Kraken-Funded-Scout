@@ -27,6 +27,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -54,6 +55,14 @@ PASS_RULE_PATH = HERE / "watch_list_forward_pass_rule_2026_12_21.md"
 STAKE = 1000.0
 RISK_PCT = 0.05                     # same 5% risk sizing as the sweep
 LOOP_S = 15.0
+DENVER = ZoneInfo("America/Denver")
+
+
+def rotation_window_min(ts):
+    """Console rotation window at this timestamp: 4h Denver blocks, 60-180m."""
+    dt = datetime.fromtimestamp(int(ts), DENVER)
+    mins_left = (4 - (dt.hour % 4)) * 60 - dt.minute
+    return float(min(180.0, max(60.0, float(mins_left))))
 MIN_CLOSED_TRADES = 20
 CONSECUTIVE_LOSS_LIMIT = 3
 LOOKBACK_HOURS = 252                # enough for 200h console confidence + rule history
@@ -214,7 +223,7 @@ def ensure_pass_rule_doc():
         "",
         f"Written: {now_iso()}. Paper only; sent:false; phone_push:false; no live config change.",
         "",
-        "## Forward pass rule (same for all three books)",
+        "## Forward pass rule (same for all books)",
         "",
         "A book **passes only if all three are true**:",
         "",
@@ -241,8 +250,10 @@ def ensure_pass_rule_doc():
         rule = forward_pass_rule(cfg)
         trail = "none" if cfg["trail_mode"] == "none" else ("rule " + (f"{cfg['trail']*100:g}%" if cfg["trail"] else "(none)"))
         conf = "off" if cfg["conf_floor"] is None else f"{cfg['conf_floor']:.0f}%"
+        win = ("console rotation" if cfg.get("window_min") is None
+               else f"{cfg['window_min']}m")
         lines.append(
-            f"| `{key}` | {cfg['coin']} | ${cfg['push_usd']:.2f} | {cfg['window_min']}m | "
+            f"| `{key}` | {cfg['coin']} | ${cfg['push_usd']:.2f} | {win} | "
             f"{trail} | {conf} | {'YES' if cfg['thin'] else 'no'} | "
             f"${cfg['backtest']['shuffle_max']:.2f} | {cfg['backtest']['shuffle_test_n']} | "
             f"${rule['shuffle_benchmark_per_trade']:.4f} |")
@@ -257,7 +268,7 @@ def ensure_pass_rule_doc():
         "running books are not touched.",
         "",
         "The console does not read these paper books. Live score is in each "
-        "`paper_forward_<key>_tally.json` and the combined `watch_list_paper_books_tally.json`.",
+        f"`paper_forward_<key>_tally.json` and the combined `{TALLY_ALL_PATH.name}`.",
         "",
     ])
     PASS_RULE_PATH.write_text("\n".join(lines), encoding="utf-8")
@@ -398,8 +409,10 @@ def new_state(book_key, con, latest):
         "last_price": last_price,
         "last_closed_5m_bar_ts": last_5m_ts,
     })
+    win_txt = ("console" if cfg.get("window_min") is None
+               else f"{cfg['window_min']}m")
     log(f"start {book_key} {cfg['coin']} push=${cfg['push_usd']:.2f} "
-        f"window={cfg['window_min']}m trail={cfg['trail_mode']} "
+        f"window={win_txt} trail={cfg['trail_mode']} "
         f"conf={cfg['conf_floor']} balance=${STAKE:.0f}")
     return state
 
@@ -729,15 +742,20 @@ def process_new_5m(book_key, state, bars5, bars1m):
                         stop_px = float(stop_arr[idx])
                         if not np.isfinite(stop_px) or stop_px <= 0:
                             stop_px = entry * 0.95
+                        if cfg.get("window_min") is None:
+                            window_m = rotation_window_min(bar_close)
+                        else:
+                            window_m = float(cfg["window_min"])
                         watch = {
                             "signal_bar_ts": chart_ts,
                             "entry": entry,
                             "add_ts": bar_close,
-                            "expire_ts": bar_close + int(cfg["window_min"]) * 60,
+                            "expire_ts": bar_close + int(round(window_m * 60)),
                             "stop_px": stop_px,
                             "thr_price": push_thr(cfg, entry),
                             "push_usd": cfg["push_usd"],
-                            "window_min": cfg["window_min"],
+                            "window_min": window_m,
+                            "window_cap_min": cfg.get("window_min"),
                             "conf_floor": cfg["conf_floor"],
                             "console_conf": conf,
                             "size_enabled": bool(state.get("size_enabled", True)),
@@ -751,7 +769,6 @@ def process_new_5m(book_key, state, bars5, bars1m):
                             "signal_iso": ts_iso(chart_ts),
                             "watch_entry": round(entry, 10),
                             "stop_px": round(stop_px, 10),
-                            "window_min": cfg["window_min"],
                             "expire_ts": watch["expire_ts"],
                             "expire_iso": ts_iso(watch["expire_ts"]),
                             "push_usd": cfg["push_usd"],
@@ -762,10 +779,12 @@ def process_new_5m(book_key, state, bars5, bars1m):
                             "size_enabled": watch["size_enabled"],
                             "reason": ("rule signal -> green-light confidence gate -> "
                                        "watch row added like console auto-watch"),
+                            "window_min": window_m,
+                            "window_cap_min": cfg.get("window_min"),
                         })
                         log(f"watch {book_key} {cfg['coin']} bar={ts_iso(chart_ts)} "
                             f"entry={entry:.10g} conf={conf if conf is not None else '-'} "
-                            f"push=${cfg['push_usd']:.2f} window={cfg['window_min']}m")
+                            f"push=${cfg['push_usd']:.2f} window={window_m:g}m")
         state["last_5m_bar_ts"] = bar_open
         changed = True
     state["last_live_1m_ts"] = int(bars1m["TS"][-1]) if bars1m is not None else state.get("last_live_1m_ts")
@@ -968,12 +987,39 @@ def write_combined_tally(tallies):
     write_json(TALLY_ALL_PATH, doc)
 
 
+def load_extra_books(path):
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    if isinstance(doc, dict) and isinstance(doc.get("books"), dict):
+        doc = doc["books"]
+    if not isinstance(doc, dict):
+        raise RuntimeError("extra books file must be a key -> config object")
+    return doc
+
+
 def main():
+    global BOOKS, PID_PATH, TALLY_ALL_PATH, LOG_PATH, PASS_RULE_PATH
     ap = argparse.ArgumentParser()
     ap.add_argument("--loop", action="store_true")
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--interval", type=float, default=LOOP_S)
+    ap.add_argument("--extra-books", default="")
+    ap.add_argument("--only-extra", action="store_true")
+    ap.add_argument("--pid-file", default="")
+    ap.add_argument("--tally-file", default="")
+    ap.add_argument("--log-file", default="")
+    ap.add_argument("--pass-rule-file", default="")
     args = ap.parse_args()
+    if args.pid_file:
+        PID_PATH = Path(args.pid_file)
+    if args.tally_file:
+        TALLY_ALL_PATH = Path(args.tally_file)
+    if args.log_file:
+        LOG_PATH = Path(args.log_file)
+    if args.pass_rule_file:
+        PASS_RULE_PATH = Path(args.pass_rule_file)
+    if args.extra_books:
+        extra = load_extra_books(args.extra_books)
+        BOOKS = extra if args.only_extra else {**BOOKS, **extra}
     if args.loop and PID_PATH.exists():
         try:
             old = int(PID_PATH.read_text(encoding="utf-8").strip())
@@ -990,8 +1036,10 @@ def main():
     log(f"watch-list paper books start pid={os.getpid()} books={len(BOOKS)} "
         f"loop={LOOP_S}s")
     for key, cfg in BOOKS.items():
+        win_txt = ("console" if cfg.get("window_min") is None
+                   else f"{cfg['window_min']}m")
         log(f"book {key} {cfg['coin']} push=${cfg['push_usd']:.2f} "
-            f"window={cfg['window_min']}m trail={cfg['trail_mode']} "
+            f"window={win_txt} trail={cfg['trail_mode']} "
             f"conf={cfg['conf_floor']} thin={cfg['thin']}")
     while True:
         tallies = {}

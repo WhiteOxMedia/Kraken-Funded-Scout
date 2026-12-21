@@ -1,0 +1,23 @@
+2026-12-21 20:21:50Z watch-list paper books start pid=20436 books=7 loop=15.0s
+2026-12-21 20:21:50Z book wide_avax_hump_p010_w90_rule_c40 AVAXUSD push=$0.10 window=90m trail=rule conf=40.0 thin=False
+2026-12-21 20:21:50Z book wide_btc_hump_p100_wconsole_rule_cnone BTCUSD push=$1.00 window=console trail=rule conf=None thin=False
+2026-12-21 20:21:50Z book wide_eth_dip_p025_w90_none_cnone ETHUSD push=$0.25 window=90m trail=none conf=None thin=False
+2026-12-21 20:21:50Z book wide_hbar_dip_p050_w90_none_cnone HBARUSD push=$0.50 window=90m trail=none conf=None thin=False
+2026-12-21 20:21:50Z book wide_pump_dip_p100_w60_none_c40 PUMPUSD push=$1.00 window=60m trail=none conf=40.0 thin=False
+2026-12-21 20:21:50Z book wide_sol_dip_p100_w120_rule_cnone SOLUSD push=$1.00 window=120m trail=rule conf=None thin=False
+2026-12-21 20:21:50Z book wide_uni_hump_p100_w180_rule_c30 UNIUSD push=$1.00 window=180m trail=rule conf=30.0 thin=False
+2026-12-21 20:21:52Z start wide_avax_hump_p010_w90_rule_c40 AVAXUSD push=$0.10 window=90m trail=rule conf=40.0 balance=$1000
+2026-12-21 20:21:54Z start wide_btc_hump_p100_wconsole_rule_cnone BTCUSD push=$1.00 window=console trail=rule conf=None balance=$1000
+2026-12-21 20:21:54Z start wide_eth_dip_p025_w90_none_cnone ETHUSD push=$0.25 window=90m trail=none conf=None balance=$1000
+2026-12-21 20:21:55Z start wide_hbar_dip_p050_w90_none_cnone HBARUSD push=$0.50 window=90m trail=none conf=None balance=$1000
+2026-12-21 20:21:56Z start wide_pump_dip_p100_w60_none_c40 PUMPUSD push=$1.00 window=60m trail=none conf=40.0 balance=$1000
+2026-12-21 20:21:57Z start wide_sol_dip_p100_w120_rule_cnone SOLUSD push=$1.00 window=120m trail=rule conf=None balance=$1000
+2026-12-21 20:21:57Z start wide_uni_hump_p100_w180_rule_c30 UNIUSD push=$1.00 window=180m trail=rule conf=30.0 balance=$1000
+2026-12-21 20:22:19Z watch-list paper books start pid=30596 books=7 loop=15.0s
+2026-12-21 20:22:19Z book wide_avax_hump_p010_w90_rule_c40 AVAXUSD push=$0.10 window=90m trail=rule conf=40.0 thin=False
+2026-12-21 20:22:19Z book wide_btc_hump_p100_wconsole_rule_cnone BTCUSD push=$1.00 window=console trail=rule conf=None thin=False
+2026-12-21 20:22:19Z book wide_eth_dip_p025_w90_none_cnone ETHUSD push=$0.25 window=90m trail=none conf=None thin=False
+2026-12-21 20:22:19Z book wide_hbar_dip_p050_w90_none_cnone HBARUSD push=$0.50 window=90m trail=none conf=None thin=False
+2026-12-21 20:22:19Z book wide_pump_dip_p100_w60_none_c40 PUMPUSD push=$1.00 window=60m trail=none conf=40.0 thin=False
+2026-12-21 20:22:19Z book wide_sol_dip_p100_w120_rule_cnone SOLUSD push=$1.00 window=120m trail=rule conf=None thin=False
+2026-12-21 20:22:19Z book wide_uni_hump_p100_w180_rule_c30 UNIUSD push=$1.00 window=180m trail=rule conf=30.0 thin=False
