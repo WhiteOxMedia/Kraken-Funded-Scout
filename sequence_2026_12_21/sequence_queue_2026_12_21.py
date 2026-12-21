@@ -155,6 +155,10 @@ def build_queue() -> dict:
     entries = []
     for i, t in enumerate(TESTS, 1):
         claim = _read_claim(t["id"])
+        claim_status = (str(claim.get("status") or "claimed")
+                        if claim else "open")
+        released = bool(claim and (claim.get("released")
+                                   or claim_status == "done"))
         entries.append({
             "queue_rank": i,
             "test": t["id"],
@@ -162,13 +166,17 @@ def build_queue() -> dict:
             "question": t["question"],
             "assigned_to": t["assigned_to"],
             "depends_on": t["depends_on"],
-            "status": (str(claim.get("status") or "claimed")
-                       if claim else "open"),
-            "claimed_by": (claim.get("worker_id") or claim.get("assigned_to")
-                           if claim else None),
-            "claimed_where": claim.get("claimed_where") if claim else None,
-            "claimed_host": claim.get("claimed_host") if claim else None,
-            "claimed_at": claim.get("claimed_at") if claim else None,
+            "status": claim_status,
+            "released": released,
+            "claimed_by": (None if released or not claim else
+                           (claim.get("worker_id")
+                            or claim.get("assigned_to"))),
+            "claimed_where": (None if released or not claim else
+                              claim.get("claimed_where")),
+            "claimed_host": (None if released or not claim else
+                             claim.get("claimed_host")),
+            "claimed_at": (None if released or not claim else
+                           claim.get("claimed_at")),
             "paper_only": True,
             "live_change": False,
             "sent": False,
@@ -233,8 +241,12 @@ def write_queue() -> dict:
     OUT_JSON.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n",
                         encoding="utf-8")
 
+    done_n = sum(1 for e in entries if e["status"] == "done")
+    open_n = sum(1 for e in entries if e["status"] == "open")
+    head_n = done_n if done_n else open_n
+    head_word = "done" if done_n else "open"
     lines = [
-        "# Phase 1 sequence work queue — 6 open tests",
+        f"# Phase 1 sequence work queue — {head_n} {head_word} tests",
         "",
         f"As of {now}. Paper only. No live change. "
         "sent:false, phone_push:false, paper_only:true.",

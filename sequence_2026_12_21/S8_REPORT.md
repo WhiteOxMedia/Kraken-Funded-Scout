@@ -1,6 +1,6 @@
 # Phase 1 sequence tests S8 (back tape)
 
-- Created: 2026-12-21T18:56:01.744242+00:00
+- Created: 2026-12-21T19:18:04.973610+00:00
 - Spec: `sequence_S8_back.json`
 - Tape: `race_bars_back.npz` strict unseen window 2026-01-01..2026-08-12 (224 days). Exits are clipped at the unseen end; holdout front days 92-122 are never read.
 - Fixed rule: `racer_config.json` active_setting (rule 71 locked=False).

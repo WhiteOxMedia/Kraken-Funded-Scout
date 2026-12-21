@@ -1,6 +1,6 @@
 {
   "format": "scout_sequence_result_v1",
-  "created_at": "2026-12-21T18:56:01.744242+00:00",
+  "created_at": "2026-12-21T19:18:04.973610+00:00",
   "job_id": null,
   "shard": null,
   "label": "sequence_S8_back",
@@ -694,5 +694,5 @@
   },
   "live_files_touched": [],
   "date": "2026-12-21",
-  "elapsed_s": 35.77
+  "elapsed_s": 40.68
 }
