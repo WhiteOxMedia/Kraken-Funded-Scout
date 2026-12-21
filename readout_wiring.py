@@ -6,9 +6,12 @@ The extractors below read ONLY existing on-disk data/ledgers.  The pure
 and/or size multiplier; dial OFF leaves both unchanged.  No field is removed
 from the console.
 
-Two fields are honestly listed as not wired (see UNREACHABLE):
+One field is honestly listed as not wired (see UNREACHABLE):
   * jackpot     - external pool HTTP view, no scanner ledger or trade outcome
-  * cache strip - in-memory console counters, not on disk for the scanner
+
+The cache strip is wired: the console writes plate cache hits / requests /
+misses and a timestamp to plate_cache_state.json once per render cycle, and
+this module reads it for the scanner's entry gate and size decision.
 """
 from __future__ import annotations
 
@@ -33,13 +36,15 @@ BURIED_LEFT_USD_BAR = 1.0     # > $1 theoretical money left by gates
 HER_WORDS_URGENT_BAR = 0.30   # 30%+ recent voice lines are exits
 WATCHER_STALE_S = 180.0       # light panel marks a row SILENT after 180s
 BONES_RESIDUAL_USD_BAR = 1.0  # contest balance vs ledger residual
+CACHE_HIT_RATE_BAR = 0.50     # below half hits = stale plate cache
+CACHE_MIN_REQUESTS = 1        # one request is enough to compute a rate
+CACHE_STRIP_CONF_STEP = 0.5   # entry gate tightens by this many points
+CACHE_STRIP_SIZE_MULT = 0.9   # size steps down
 READOUT_CACHE_S = 10.0
 
 UNREACHABLE = {
     "jackpot": ("external pool view only; needs one scanner-written outcome "
                 "number: jackpot draw -> contest trade ID -> net USD"),
-    "cache_strip": ("in-memory console counters only; needs one persisted "
-                    "scanner number: plate cache hits / requests per cycle"),
 }
 
 _CACHE = {"ts": 0.0, "doc": None}
@@ -389,6 +394,64 @@ def light_panel_input(now=None, path=None):
             "watched": len(doc)}
 
 
+def cache_strip_path(path=None) -> Path:
+    if path is not None:
+        return Path(path)
+    explicit = os.environ.get("SCOUT_PLATE_CACHE_FILE")
+    if explicit:
+        return Path(explicit)
+    return ROOT / "plate_cache_state.json"
+
+
+def write_cache_strip_state(doc: dict, path=None) -> dict:
+    """Persist plate cache hits / requests / misses and a timestamp."""
+    p = cache_strip_path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(p.suffix + f".tmp.{os.getpid()}")
+    tmp.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n",
+                   encoding="utf-8")
+    os.replace(tmp, p)
+    return doc
+
+
+def cache_strip_input(now=None, path=None):
+    """Read persisted plate cache counters; low hit rate = stale cache."""
+    p = cache_strip_path(path)
+    doc = _read_json(p, {})
+    if not doc:
+        return {"available": False, "hits": 0, "requests": 0, "misses": 0,
+                "hit_rate": None, "timestamp": None, "age_s": None,
+                "low_hit_rate": False}
+    try:
+        hits = int(doc.get("hits") or 0)
+        requests = int(doc.get("requests") or 0)
+        misses = doc.get("misses")
+        misses = int(misses) if misses is not None else max(0, requests - hits)
+    except (TypeError, ValueError):
+        return {"available": False, "hits": 0, "requests": 0, "misses": 0,
+                "hit_rate": None, "timestamp": None, "age_s": None,
+                "low_hit_rate": False}
+    rate = _f(doc.get("hit_rate"))
+    if rate is None and requests > 0:
+        rate = hits / float(requests)
+    raw_ts = None
+    for key in ("timestamp", "ts", "updated_ts", "updated_at"):
+        if doc.get(key) not in (None, ""):
+            raw_ts = doc.get(key)
+            break
+    parsed = _parse_ts(raw_ts)
+    age = None
+    if parsed is not None:
+        age = round(max(0.0, _now_aware(now).timestamp() - parsed.timestamp()), 2)
+    available = requests >= CACHE_MIN_REQUESTS and rate is not None
+    low = bool(available and rate < CACHE_HIT_RATE_BAR)
+    return {"available": available, "hits": hits, "requests": requests,
+            "misses": misses, "hit_rate": (round(float(rate), 4)
+                                             if rate is not None else None),
+            "timestamp": raw_ts, "age_s": age, "low_hit_rate": low,
+            "source": str(p)}
+
+
 def bones_input(now=None, ledger=None):
     """Absolute contest balance-vs-ledger residual (integrity gap USD)."""
     if ledger is None:
@@ -422,6 +485,7 @@ def collect_inputs(now=None, use_cache=True):
         "her_words": her_words_input(now),
         "light_panel": light_panel_input(now),
         "bones": bones_input(now),
+        "cache_strip": cache_strip_input(now),
     }
     if now is None:
         _CACHE["ts"] = time.time()
@@ -562,6 +626,23 @@ def apply_readout_tune(conf, size, inputs=None, dials=None, clamp=None):
             notes.append(
                 f"bones residual ${gap:+.2f} > ${BONES_RESIDUAL_USD_BAR:.0f}: "
                 f"entry +{TIGHTEN_CONF_STEP:.1f} pt, size x{TIGHTEN_SIZE_MULT:.2f}")
+
+    # Cache strip: low plate hit rate means stale cache -> pickier/smaller.
+    cs = inputs.get("cache_strip") or {}
+    if dials.get("cache_strip_wired") and cs.get("available"):
+        rate = _f(cs.get("hit_rate"))
+        if rate is None:
+            req = _f(cs.get("requests")) or 0.0
+            hits = _f(cs.get("hits")) or 0.0
+            rate = (hits / req) if req > 0 else None
+        if rate is not None and rate < CACHE_HIT_RATE_BAR:
+            _set_both(conf + CACHE_STRIP_CONF_STEP,
+                      size * CACHE_STRIP_SIZE_MULT)
+            notes.append(
+                f"cache strip hit rate {rate:.2f} < {CACHE_HIT_RATE_BAR:.2f} "
+                f"(hits {cs.get('hits')}/{cs.get('requests')}): entry "
+                f"+{CACHE_STRIP_CONF_STEP:.1f} pt, size "
+                f"x{CACHE_STRIP_SIZE_MULT:.2f}")
 
     return conf, size, notes
 

@@ -24,6 +24,7 @@ Dials:
   her_words_wired        Her words urgent share -> Overwatch entry + size
   light_panel_wired      Light panel silent watch count -> Overwatch entry + size
   bones_wired            Bones balance-ledger residual -> Overwatch entry + size
+  cache_strip_wired      Plate cache hit rate -> Overwatch entry + size
 """
 from __future__ import annotations
 
@@ -51,6 +52,7 @@ DIALS = (
     "her_words_wired",
     "light_panel_wired",
     "bones_wired",
+    "cache_strip_wired",
 )
 
 

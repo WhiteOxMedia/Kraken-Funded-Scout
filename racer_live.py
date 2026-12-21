@@ -500,6 +500,66 @@ def signal_strength(con: sqlite3.Connection, pair: str, ts_b: int,
     }
 
 
+def hump_signal_strength(con: sqlite3.Connection, pair: str, ts_b: int,
+                         threshold: float):
+    """Evaluate a 5-minute hump trigger from live 1m bars ending at ts_b.
+
+    Causal state machine: hunt a low, signal when close rises threshold from
+    the low, then wait for a fall of threshold from the high before the next
+    hump.  Only evaluated when the 1m bar closes a 5m bucket.
+    """
+    ts_b = int(ts_b)
+    lo_ts = ts_b - 1200 * 60
+    rows = con.execute(
+        "SELECT ts, open, high, low, close, volume FROM ohlcv1m "
+        "WHERE pair=? AND ts>? AND ts<=? ORDER BY ts",
+        (pair, lo_ts, ts_b)).fetchall()
+    if len(rows) < 10:
+        return None
+    groups = {}
+    for ts, op, hi, lo, cl, _vol in rows:
+        if cl is None or float(cl) <= 0:
+            continue
+        g = (int(ts) // 300) * 300
+        cl = float(cl)
+        if g not in groups:
+            groups[g] = {"h": float(hi or cl), "l": float(lo or cl),
+                         "c": cl, "last_ts": int(ts)}
+        else:
+            gr = groups[g]
+            gr["h"] = max(gr["h"], float(hi or cl))
+            gr["l"] = min(gr["l"], float(lo or cl))
+            gr["c"] = cl
+            gr["last_ts"] = int(ts)
+    bars = [groups[g] for g in sorted(groups)]
+    if len(bars) < 5 or bars[-1]["last_ts"] != ts_b:
+        return None
+    hunting = True
+    low = float("inf")
+    high = float("-inf")
+    triggered = False
+    for bar in bars:
+        cv = bar["c"]
+        triggered = False
+        if hunting:
+            if cv < low:
+                low = cv
+            if low > 0 and cv >= low * (1.0 + threshold):
+                triggered = True
+                hunting = False
+                high = cv
+        else:
+            if cv > high:
+                high = cv
+            if high > 0 and cv <= high * (1.0 - threshold):
+                hunting = True
+                low = cv
+    if not triggered:
+        return None
+    px = bars[-1]["c"]
+    return {"px": px, "strength": float(px / low - 1.0), "used": "hump_5m"}
+
+
 # ── The plan (from the active setting's clean simulator definitions) ────
 def plan_steps(setting: dict) -> list[dict]:
     """Executable hand plan.
@@ -573,6 +633,9 @@ def _risk_values(setting: dict, tier: dict, balance: float) -> tuple[float, floa
 
 def _entry_rule_text(setting: dict) -> str:
     params = setting.get("params") or {}
+    if str(setting.get("family") or "") == "hump":
+        th = float(params.get("threshold") or 0.02)
+        return (f"Hump — +{_pct(th)} rise from the swing low on any of the 13 coins")
     mins = int(params.get("mins") or 24)
     mv = float(params.get("mv") or 0.025)
     return (f"Thrust — +{_pct(mv)} move over {mins} min on any of the 13 coins")
@@ -674,9 +737,14 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
 def _spread_reason(pair: str, strength: float, setting: dict, notional: float,
                    spreads: dict, min_strength: float | None = None) -> str:
     params = setting.get("params") or {}
+    spct = _spread_pct(spreads, pair)
+    if str(setting.get("family") or "") == "hump":
+        th = float(params.get("threshold") or 0.02)
+        return (f"HUMP — +{_pct(strength)} from the swing low "
+                f"(rule +{_pct(th)}) on any of the 13 coins · "
+                f"spread {spct:.3f}% (about {_usd(notional * spct / 100.0)} on this size)")
     mins = int(params.get("mins") or 24)
     mv = float(params.get("mv") or 0.025)
-    spct = _spread_pct(spreads, pair)
     return (f"THRUST — +{_pct(strength)} move over {mins} min "
             f"(rule +{_pct(mv)}) on any of the 13 coins · "
             f"spread {spct:.3f}% (about {_usd(notional * spct / 100.0)} on this size)")
@@ -1264,8 +1332,9 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
     try:
         cfg = _load_config()
         setting = cfg.get("active_setting") or {}
-        if str(setting.get("family") or "") != "thrust":
-            logger.warning("racer live: active family %r is not thrust — skipped",
+        fam = str(setting.get("family") or "")
+        if fam not in ("thrust", "hump"):
+            logger.warning("racer live: active family %r is not supported — skipped",
                            setting.get("family"))
             return _load_state()
         account = _account_state()
@@ -1300,6 +1369,16 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
             # reason.  It may live outside the racer's 13 coins, so add its DB
             # pair to this scan when it is fresh and buying.
             champ = _load_champion(ts_now)
+            pvp = None
+            pvp_state = None
+            try:
+                import pick_vs_pick as _pvp
+                pvp = _pvp
+                pvp_state = pvp.load_state()
+                if susp is None:
+                    pvp.arm_champion(pvp_state, champ, now=ts_now)
+            except Exception as _pvp_exc:
+                logger.debug("racer live pick_vs_pick init skipped: %s", _pvp_exc)
             champ_db = ""
             scan_pairs = list(COINS)
             if champ:
@@ -1323,15 +1402,26 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 for row in rows:
                     by_ts.setdefault(int(row[0]), {})[pair] = row
             params = setting.get("params") or {}
-            mins = int(params.get("mins") or 24)
-            mv = float(params.get("mv") or 0.025)
-            # ITEM 5: unfavorable current tide raises the entry bar one step
-            tide_unfav = _tide_unfavorable()
-            mv_eff = (mv + TIDE_BAR_STEP) if tide_unfav else mv
+            if fam == "hump":
+                mins = 5
+                mv = float(params.get("threshold") or 0.02)
+                mv_eff = mv
+            else:
+                mins = int(params.get("mins") or 24)
+                mv = float(params.get("mv") or 0.025)
+                # ITEM 5: unfavorable current tide raises the entry bar one step
+                tide_unfav = _tide_unfavorable()
+                mv_eff = (mv + TIDE_BAR_STEP) if tide_unfav else mv
             push_usd = float(setting.get("push_usd") or 0.1)
             slot_usd = float(tier.get("slot_usd") or tier.get("start") or 1000.0)
             push_figure = _tier_push_figure(account)
             frac = push_usd / slot_usd + PUSH_BUFFER
+            try:
+                _pvp_bal = float(account.get("current_balance")
+                                 or tier.get("start") or 0.0)
+                pvp_size = _risk_values(setting, tier, _pvp_bal)[1]
+            except Exception:
+                pvp_size = float(tier.get("slot_usd") or tier.get("start") or 1000.0)
             missed = list(state.get("missed_signals") or [])
             if susp is not None:
                 # Clear stale triggers even when no new bars arrive.
@@ -1342,6 +1432,13 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 # 1) exits first (risk management still runs on missed bars)
                 _advance_open(state, setting, bars_here, ts_bar, ts_now,
                               push_figure=push_figure)
+                if pvp_state is not None:
+                    try:
+                        pvp.advance(pvp_state, bars_here, ts_bar,
+                                    setting=setting, size=pvp_size, now=ts_now)
+                    except Exception as _pvp_exc:
+                        logger.warning("racer live pick_vs_pick advance failed: %s",
+                                       _pvp_exc)
                 # 2) expire old pending signals
                 pend = []
                 for p in state.get("pending_signals") or []:
@@ -1383,17 +1480,22 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                             counters["entered"] += 1
                     else:
                         remaining_pend.append(p)
-                # 4) new thrust signals from this closed bar
+                # 4) new signals from this closed bar (thrust or hump)
                 for pair, bar in bars_here.items():
                     if susp is not None:
                         continue
                     ts_b, op, hi, lo, cl, vol = bar
-                    sig = signal_strength(con, pair, int(ts_b), bar, mins)
+                    if fam == "hump":
+                        if (int(ts_b) + 60) % 300 != 0:
+                            continue
+                        sig = hump_signal_strength(con, pair, int(ts_b), mv)
+                    else:
+                        sig = signal_strength(con, pair, int(ts_b), bar, mins)
                     if sig is None:
                         continue
                     strength = float(sig["strength"])
                     if strength < mv_eff:
-                        if strength >= mv:
+                        if fam == "thrust" and strength >= mv:
                             logger.info(
                                 "racer live TIDE OUT — entry bar raised to +%.2f%% "
                                 "— skip %s +%.2f%%",
@@ -1401,10 +1503,16 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                                 strength * 100.0)
                         continue
                     if past:
-                        msg = (f"MISSED SIGNAL: {_coin_short(pair)} "
-                               f"+{_pct(strength)} over {mins}m at {_utc(int(ts_b))} "
-                               f"— too old to enter (catch-up, "
-                               f"{max(0.0, (ts_now - int(ts_b)) / 60.0):.1f}m old)")
+                        if fam == "hump":
+                            msg = (f"MISSED SIGNAL: {_coin_short(pair)} "
+                                   f"+{_pct(strength)} hump at {_utc(int(ts_b))} "
+                                   f"— too old to enter (catch-up, "
+                                   f"{max(0.0, (ts_now - int(ts_b)) / 60.0):.1f}m old)")
+                        else:
+                            msg = (f"MISSED SIGNAL: {_coin_short(pair)} "
+                                   f"+{_pct(strength)} over {mins}m at {_utc(int(ts_b))} "
+                                   f"— too old to enter (catch-up, "
+                                   f"{max(0.0, (ts_now - int(ts_b)) / 60.0):.1f}m old)")
                         logger.warning("racer live %s", msg)
                         missed.append({
                             "pair": pair, "signal_ts": int(ts_b),
@@ -1413,6 +1521,20 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                             "text": msg,
                         })
                         continue
+                    if pvp_state is not None:
+                        try:
+                            pvp.arm_racer(
+                                pvp_state, pair, signal_ts=int(ts_b),
+                                signal_px=float(sig["px"]),
+                                trigger_px=float(sig["px"]) * (1.0 + frac),
+                                strength=strength,
+                                expires_ts=int(ts_b) + 60 * 60,
+                                now=ts_now,
+                                source=("racer_hump" if fam == "hump"
+                                        else "racer_thrust"))
+                        except Exception as _pvp_exc:
+                            logger.warning("racer live pick_vs_pick arm failed: %s",
+                                           _pvp_exc)
                     _pend = {
                         "pair": pair,
                         "signal_ts": int(ts_b),
@@ -1465,6 +1587,12 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
             for pair, mts in max_ts_by_pair.items():
                 state["coin_cursor"][pair] = mts
             flush_pushes(state, send_fn=send_fn, now=ts_now)
+            if pvp_state is not None:
+                try:
+                    pvp.save_state(pvp_state)
+                except Exception as _pvp_exc:
+                    logger.warning("racer live pick_vs_pick save failed: %s",
+                                   _pvp_exc)
             state["last_scan_at"] = _now_iso(ts_now)
             _save_state(state)
             _save_cursor(state, ts_now)

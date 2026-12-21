@@ -63,16 +63,16 @@ NEW_DIALS = (
     "watchdog_lesson_wired", "setup_eta_wired", "rolling_eta_wired",
     "weekly_projection_wired", "mover_ledger_wired", "popup_history_wired",
     "suppression_strip_wired", "buried_popups_wired", "her_words_wired",
-    "light_panel_wired", "bones_wired",
+    "light_panel_wired", "bones_wired", "cache_strip_wired",
 )
 
 # ── 1. dials exist and live repo files are ON ───────────────────────────
 for _k in list(os.environ):
     if _k.endswith("_WIRED"):
         os.environ.pop(_k, None)
-check("all 11 new readout dials exist in plate_wiring",
+check("all 12 new readout dials exist in plate_wiring",
       all(n in pw.DIALS for n in NEW_DIALS), pw.DIALS)
-check("all 11 new dial files are ON in the repo",
+check("all 12 new dial files are ON in the repo",
       all(pw.dial_on(n) is True for n in NEW_DIALS),
       {n: pw.dial_on(n) for n in NEW_DIALS})
 os.environ["WATCHDOG_LESSON_WIRED"] = "0"
@@ -143,8 +143,18 @@ _proof("bones", "bones",
        {"available": True, "residual_abs": 0.0},
        {"available": True, "residual_abs": 5.0})
 
+# cache strip: healthy hit rate A -> low hit rate B -> dial OFF back to base
+_cache_a = {"available": True, "hits": 90, "requests": 100, "misses": 10,
+            "hit_rate": 0.90, "timestamp": 1800000000.0}
+_cache_b = {"available": True, "hits": 20, "requests": 100, "misses": 80,
+            "hit_rate": 0.20, "timestamp": 1800000000.0}
+_proof("cache strip", "cache_strip", _cache_a, _cache_b)
+check("cache strip low hit rate tightens entry +0.5 pt and size x0.9",
+      _tune("cache_strip", _cache_b) == (0.5, 0.9),
+      _tune("cache_strip", _cache_b))
+
 check("unreachable fields are named with the one number each needs",
-      "jackpot" in rw.UNREACHABLE and "cache_strip" in rw.UNREACHABLE
+      "jackpot" in rw.UNREACHABLE and "cache_strip" not in rw.UNREACHABLE
       and all("needs" in v for v in rw.UNREACHABLE.values()),
       rw.UNREACHABLE)
 
@@ -164,6 +174,20 @@ with tempfile.TemporaryDirectory() as td:
     check("watchdog extractor: repeated count 40, weighted win rate 0.40",
           wd["available"] and wd["repeated_lesson_count"] == 40
           and abs(wd["win_rate"] - 0.40) < 1e-9, wd)
+
+    cs_path = td / "plate_cache_state.json"
+    rw.write_cache_strip_state({
+        "hits": 30, "requests": 100, "misses": 70,
+        "hit_rate": 0.30, "timestamp": 1800000000.0,
+        "updated_at": "2026-12-21T12:00:00+00:00",
+    }, path=cs_path)
+    csi = rw.cache_strip_input(now=1800000000.0, path=cs_path)
+    check("cache strip extractor reads hits/requests/misses/timestamp",
+          csi["available"] and csi["hits"] == 30 and csi["requests"] == 100
+          and csi["misses"] == 70 and csi["hit_rate"] == 0.3
+          and csi["low_hit_rate"] is True
+          and csi["timestamp"] is not None and csi["age_s"] == 0.0,
+          csi)
 
     rep = {"setup": {"family": [
         {"label": "CHAMPION", "n": 10, "mean_net": -0.4},
@@ -326,6 +350,7 @@ check("week fix: optimizer trigger and init both call gl.week_key",
 
 # ── 7. champion head-to-head and racer champion entry reason ────────────
 import background_scanner as bs
+import scanner
 from scanner import ScanResult
 from strategy import Signal
 
@@ -346,6 +371,42 @@ scanner_src = (BASE / "background_scanner.py").read_text(encoding="utf-8")
 check("bounce candidates keep losers already in the main universe",
       "cached_loser_pairs = list(dict.fromkeys(" in scanner_src
       and "if l[\"pair\"] not in all_pairs" not in scanner_src)
+
+# The bounce tournament gets the live ccxt exchange, while scanner._evaluate_single
+# expects the wrapper.  Prove the ccxt shape is adapted and matches run.
+class _CcxtOnlyExchange:
+    def fetch_ohlcv(self, symbol, timeframe="1h", since=None, limit=None, params=None):
+        now_ms = 1800000000000
+        return [[now_ms - (limit - 1 - i) * 3600000, 100.0 + i * 0.05,
+                 100.1 + i * 0.05, 99.9 + i * 0.05, 100.0 + i * 0.05, 10.0]
+                for i in range(limit or 200)]
+    def fetch_ticker(self, symbol):
+        return {"bid": 100.0, "ask": 100.1, "last": 100.05,
+                "quoteVolume": 10_000_000, "high": 101.0, "low": 99.0}
+
+fake_ex = _CcxtOnlyExchange()
+fake_cfg = scanner.TradingConfig()
+fake_cfg.deep_scan_enabled = False
+_old_eval = scanner._evaluate_single
+
+def _fake_eval(api, pair, cfg):
+    bars = api.fetch_ohlcv(pair, 60, 200)
+    return ScanResult(pair=pair, signal=_sig(80 if pair == "ALGO/USD" else 40,
+                                             price=100.0))
+scanner._evaluate_single = _fake_eval
+try:
+    bchamp, bhist = bs.bounce_tournament(
+        fake_ex, fake_cfg, ["ALGO/USD", "ZEC/USD", "ETH/USD"])
+finally:
+    scanner._evaluate_single = _old_eval
+check("bounce tournament adapts ccxt exchange and runs matches",
+      bchamp is not None and bchamp.pair == "ALGO/USD"
+      and len(bhist) >= 2 and bchamp.error is None,
+      (getattr(bchamp, "pair", None), len(bhist)))
+check("bounce tournament winner feeds Champion vs Champion",
+      bchamp is not None
+      and bs.champion_vs_champion(mom, bchamp)[0].pair == "SOL/USD",
+      getattr(bchamp, "pair", None))
 
 fake_sig = SimpleNamespace(
     action="buy", confidence=92.0, price=100.0, entry_price=100.1,

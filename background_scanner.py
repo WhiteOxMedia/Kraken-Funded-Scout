@@ -1031,6 +1031,30 @@ def crown_cycle(exchange, results, all_data, cfg, min_conf, *, fire=None,
     return out
 
 
+class _CcxtKrakenAdapter:
+    """Adapter so scanner's KrakenAPI-shaped evaluator accepts ccxt exchange."""
+
+    def __init__(self, exchange):
+        self.exchange = exchange
+
+    def fetch_ohlcv(self, pair, interval_minutes=60, limit=200):
+        from kraken_api import KrakenAPI
+        return self.exchange.fetch_ohlcv(
+            pair, timeframe=KrakenAPI._minutes_to_timeframe(interval_minutes),
+            limit=limit)
+
+    def fetch_ticker(self, pair):
+        return self.exchange.fetch_ticker(pair)
+
+
+def _bounce_api(exchange):
+    """Return a KrakenAPI-compatible client for the bounce tournament."""
+    from kraken_api import KrakenAPI
+    if isinstance(exchange, KrakenAPI):
+        return exchange
+    return _CcxtKrakenAdapter(exchange)
+
+
 def bounce_tournament(exchange, cfg, loser_pairs: list[str]) -> tuple[Any, list[dict]]:
     """Run a tournament on yesterday's losers to find the best bounce candidate.
 
@@ -1043,6 +1067,7 @@ def bounce_tournament(exchange, cfg, loser_pairs: list[str]) -> tuple[Any, list[
     if len(loser_pairs) < 2:
         return None, []
 
+    api = _bounce_api(exchange)
     import random
     pairs = list(loser_pairs)
     random.shuffle(pairs)
@@ -1063,14 +1088,16 @@ def bounce_tournament(exchange, cfg, loser_pairs: list[str]) -> tuple[Any, list[
 
             if pair_a not in evaluated:
                 try:
-                    evaluated[pair_a] = _evaluate_single(exchange, pair_a, cfg)
-                except Exception:
+                    evaluated[pair_a] = _evaluate_single(api, pair_a, cfg)
+                except Exception as exc:
+                    logger.warning("  Bounce eval failed for %s: %s", pair_a, exc)
                     evaluated[pair_a] = ScanResult(pair=pair_a, signal=Signal(action="hold", confidence=0, price=None, reasons=["Error"]), error="error")
 
             if pair_b not in evaluated:
                 try:
-                    evaluated[pair_b] = _evaluate_single(exchange, pair_b, cfg)
-                except Exception:
+                    evaluated[pair_b] = _evaluate_single(api, pair_b, cfg)
+                except Exception as exc:
+                    logger.warning("  Bounce eval failed for %s: %s", pair_b, exc)
                     evaluated[pair_b] = ScanResult(pair=pair_b, signal=Signal(action="hold", confidence=0, price=None, reasons=["Error"]), error="error")
 
             winner, loser, reason = _compare_signals(evaluated[pair_a], evaluated[pair_b])

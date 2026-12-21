@@ -13,6 +13,7 @@ Modules:
 """
 from __future__ import annotations
 
+import json
 import logging
 import os
 import subprocess
@@ -602,11 +603,87 @@ def _plate_strip_lines() -> list[str]:
     return rows
 
 
+def _plate_cache_snapshot() -> dict:
+    """Aggregate the MASTER plate cache counters (jackpot stays out)."""
+    order = ("scalp-headline", "todays-facts", "past-champions",
+             "tidebar-verdict", "flip-grade")
+    hits = requests = misses = 0
+    by_plate = {}
+    for name in order:
+        rec = _PLATE_CACHE_LOG.get(name) or {}
+        req = int(rec.get("requests") or 0)
+        comp = int(rec.get("computes") or 0)
+        hit = max(0, req - comp)
+        hits += hit
+        requests += req
+        misses += comp
+        by_plate[name] = {"hits": hit, "requests": req, "misses": comp,
+                          "last_render": rec.get("last_render")}
+    ts = time.time()
+    return {
+        "hits": hits,
+        "requests": requests,
+        "misses": misses,
+        "hit_rate": round(hits / requests, 4) if requests else None,
+        "timestamp": ts,
+        "updated_at": datetime.fromtimestamp(ts).astimezone().isoformat(),
+        "by_plate": by_plate,
+    }
+
+
+def _write_plate_cache_state() -> dict:
+    """Write plate cache counters once per console render cycle."""
+    doc = _plate_cache_snapshot()
+    try:
+        import readout_wiring as _rw
+        _rw.write_cache_strip_state(doc)
+    except Exception as _exc:
+        logger.debug("plate cache state write skipped: %s", _exc)
+    return doc
+
+
+def _pick_vs_pick_lines() -> list[str]:
+    """Read the running racer-vs-champion pick score from disk."""
+    p = Path(os.environ.get("SCOUT_PICK_VS_PICK_SCORE") or
+             (Path(__file__).resolve().parent / "pick_vs_pick_score.json"))
+    try:
+        sc = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(sc, dict):
+            sc = {}
+    except Exception:
+        sc = {}
+    if not sc:
+        return ["Wait for the first paper pick pair."]
+    return [
+        f"Racer picks <span class='dim'>......</span> {sc.get('racer_wins', 0)} wins "
+        f"· net ${float(sc.get('racer_net') or 0):+,.2f}",
+        f"Champion picks <span class='dim'>...</span> {sc.get('champion_wins', 0)} wins "
+        f"· net ${float(sc.get('champion_net') or 0):+,.2f}",
+        f"Pairs closed <span class='dim'>.....</span> {sc.get('pairs_closed', 0)}"
+        f" · open {sc.get('pairs_open', 0)} · ties {sc.get('ties', 0)}"
+        f" · leader {sc.get('leader') or 'waiting'}",
+    ]
+
+
+def _render_pick_vs_pick():
+    with st.expander("🥊 PICK AGAINST PICK — racer vs champion (paper, "
+                     "sent:false)", expanded=False):
+        st.markdown(plate("🥊 PICK AGAINST PICK — live",
+                          lcd(_pick_vs_pick_lines())),
+                    unsafe_allow_html=True)
+        st.caption("Paper only. Racer own pick and scanner champion pick enter "
+                   "with the same exits and the same size. No phone push.")
+
+
 def _render_master_diagnostics():
     """The cache-strip expander for MASTER: per-plate HIT vs COMPUTE,
     last render age, compute counts — staleness made visible live —
     plus a force-recompute button that resets the process cache and
     asks the page to rerun (the next pass recomputes every plate)."""
+    try:
+        _write_plate_cache_state()
+    except Exception as _exc:
+        logger.debug("plate cache state write failed: %s", _exc)
     with st.expander("🧪 CACHE STRIP — per-plate hit/recompute (live "
                      "staleness)", expanded=False):
         st.markdown(plate(
@@ -2872,6 +2949,7 @@ def render_master(cfg: TradingConfig, kraken):
     # render age — staleness observable LIVE on the page, not only in
     # diag_cachesweep's offline audit.
     _render_master_diagnostics()
+    _render_pick_vs_pick()
 
 
 def _funnel_plate_rows(rot_key: str, sup_rows: list, fire_rows: list):
