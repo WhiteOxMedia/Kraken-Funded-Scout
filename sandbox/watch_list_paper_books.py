@@ -257,12 +257,22 @@ def ensure_pass_rule_doc():
             f"{trail} | {conf} | {'YES' if cfg['thin'] else 'no'} | "
             f"${cfg['backtest']['shuffle_max']:.2f} | {cfg['backtest']['shuffle_test_n']} | "
             f"${rule['shuffle_benchmark_per_trade']:.4f} |")
+    if any(str(c.get("entry_family") or "") == "champion_mover"
+           for c in BOOKS.values()):
+        start_note = (
+            "Each book gets a fresh $1,000 start balance. Champion mover books use "
+            "0.08% contest round-trip cost; exits and stops are the selected survivor "
+            "setting (racer active exits or fixed goal/stop/hold). Position size is "
+            "5% risk notional capped at $1,000.")
+    else:
+        start_note = (
+            "Each book gets a fresh $1,000 start balance. Trades use the fixed goal exit at 5% risk "
+            "notional (`min($1000, $50 / stop_fraction)`) and the live contest pair spread cost.")
     lines.extend([
         "",
         "## Start",
         "",
-        "Each book gets a fresh $1,000 start balance. Trades use the fixed goal exit at 5% risk "
-        "notional (`min($1000, $50 / stop_fraction)`) and the live contest pair spread cost.",
+        start_note,
         "Runner loop and heartbeat are 15 seconds, the same as the eight running family books. "
         "This runner uses its own PID, state, event, tally, heartbeat, and log files; the eight "
         "running books are not touched.",
@@ -309,6 +319,8 @@ def console_confidence_from_1m(bars1m, signal_close_ts):
 
 
 def rt_frac_for(cfg):
+    if cfg.get("fee_rt_pct") is not None:
+        return float(cfg["fee_rt_pct"]) / 100.0
     return float(st.roundtrip_pct(cfg["pair"])) / 100.0
 
 
@@ -329,7 +341,7 @@ def new_state(book_key, con, latest):
         if b5 is not None and len(b5["TS"]):
             last_5m_ts = int(b5["TS"][-1])
             last_price = float(b5["C"][-1])
-    rt_pct = float(st.roundtrip_pct(cfg["pair"]))
+    rt_pct = rt_frac_for(cfg) * 100.0
     state = {
         "book": book_key,
         "coin": cfg["coin"],
@@ -557,18 +569,52 @@ def check_exit(pos, bar, cfg):
     return None
 
 
+def champion_mover_signal(chart, cfg):
+    """Champion mover signal on closed 5m bars (paper only).
+
+    Direction up: 6h close-to-close move >= t6 and 5m move >= t5.
+    Direction dip: 6h move <= -t6 and 5m move <= -t5.
+    """
+    p = cfg.get("params") or {}
+    direction = str(p.get("direction") or "up").lower()
+    t6 = float(p.get("t6") or 0.02)
+    t5 = float(p.get("t5") or 0.0005)
+    C = chart["C"]
+    OK = chart["OK"]
+    n = len(C)
+    sig = np.zeros(n, dtype=bool)
+    if n <= 72:
+        return sig
+    valid = OK[72:] & OK[71:-1] & OK[:-72]
+    valid &= np.isfinite(C[72:]) & np.isfinite(C[71:-1]) & np.isfinite(C[:-72])
+    valid &= (C[72:] > 0) & (C[71:-1] > 0) & (C[:-72] > 0)
+    r6 = np.zeros(n, dtype=float)
+    r5 = np.zeros(n, dtype=float)
+    r6[72:] = C[72:] / C[:-72] - 1.0
+    r5[72:] = C[72:] / C[71:-1] - 1.0
+    if direction == "dip":
+        sig[72:] = valid & (r6[72:] <= -t6 + 1e-12) & (r5[72:] <= -t5 + 1e-12)
+    else:
+        sig[72:] = valid & (r6[72:] >= t6 - 1e-12) & (r5[72:] >= t5 - 1e-12)
+    return sig
+
+
 def process_new_5m(book_key, state, bars5, bars1m):
     cfg = BOOKS[book_key]
     chart = bars5 if cfg["chart"] == "5m" else gf.bars_for_chart(bars5, "1h")
-    try:
-        sig_cfg = gf.build_cfg(cfg["relative"], cfg["chart"], chart,
-                               dict(cfg["params"]))
-        sig = sig_cfg["sig"] & chart["OK"]
-        stop_arr = sig_cfg["stop_at_sig"]
-    except Exception as exc:
-        log(f"signal config error {book_key}: {type(exc).__name__}: {exc}")
-        sig = np.zeros(len(chart["C"]), dtype=bool)
+    if cfg.get("entry_family") == "champion_mover":
+        sig = champion_mover_signal(chart, cfg)
         stop_arr = np.full(len(chart["C"]), np.nan)
+    else:
+        try:
+            sig_cfg = gf.build_cfg(cfg["relative"], cfg["chart"], chart,
+                                   dict(cfg["params"]))
+            sig = sig_cfg["sig"] & chart["OK"]
+            stop_arr = sig_cfg["stop_at_sig"]
+        except Exception as exc:
+            log(f"signal config error {book_key}: {type(exc).__name__}: {exc}")
+            sig = np.zeros(len(chart["C"]), dtype=bool)
+            stop_arr = np.full(len(chart["C"]), np.nan)
     chart_sec = int(cfg["chart_minutes"]) * 60
     close_to_idx = {int(t) + chart_sec: i for i, t in enumerate(chart["TS"])}
     bar_sec = 300
@@ -623,9 +669,12 @@ def process_new_5m(book_key, state, bars5, bars1m):
                         state["no_push"] = int(state.get("no_push") or 0) + 1
                     else:
                         entry_px = float(push_px)
-                        stop_px = float(w.get("stop_px") or 0.0)
-                        if not np.isfinite(stop_px) or stop_px <= 0:
-                            stop_px = entry_px * 0.95
+                        if cfg.get("stop_pct") is not None:
+                            stop_px = entry_px * (1.0 - float(cfg["stop_pct"]))
+                        else:
+                            stop_px = float(w.get("stop_px") or 0.0)
+                            if not np.isfinite(stop_px) or stop_px <= 0:
+                                stop_px = entry_px * 0.95
                         stop_frac = (entry_px - stop_px) / entry_px if entry_px > 0 else 0.0
                         notional = (min(STAKE, (RISK_PCT * STAKE) / stop_frac)
                                     if stop_frac > 1e-6 else STAKE)
@@ -739,9 +788,12 @@ def process_new_5m(book_key, state, bars5, bars1m):
                             f"conf={conf:.1f} < {cfg['conf_floor']:.1f}")
                     else:
                         entry = float(chart["C"][idx])
-                        stop_px = float(stop_arr[idx])
-                        if not np.isfinite(stop_px) or stop_px <= 0:
-                            stop_px = entry * 0.95
+                        if cfg.get("stop_pct") is not None:
+                            stop_px = entry * (1.0 - float(cfg["stop_pct"]))
+                        else:
+                            stop_px = float(stop_arr[idx])
+                            if not np.isfinite(stop_px) or stop_px <= 0:
+                                stop_px = entry * 0.95
                         if cfg.get("window_min") is None:
                             window_m = rotation_window_min(bar_close)
                         else:
@@ -877,6 +929,8 @@ def update_tally(book_key, state):
             "hold_hours": cfg["hold_hours"],
             "risk_pct": RISK_PCT,
             "chart": cfg["chart"],
+            "entry_family": cfg.get("entry_family", "rule"),
+            "stop_pct": cfg.get("stop_pct"),
         },
         "started_at": state.get("started_at"),
         "started_ts": state.get("started_ts"),
@@ -938,7 +992,18 @@ def cycle_book(book_key, con):
         (cfg["coin"], int(cutoff))).fetchone()
     latest = int(row[0]) if row and row[0] is not None else None
     if latest is None:
-        return None
+        state = load_state(book_key)
+        if state is None:
+            row5 = con.execute(
+                "select max(ts) from ohlcv5m where pair=?",
+                (cfg["coin"],)).fetchone()
+            latest5 = int(row5[0]) if row5 and row5[0] is not None else None
+            if latest5 is None:
+                return None
+            state = new_state(book_key, con, latest5)
+        tally = update_tally(book_key, state)
+        save_state(book_key, state)
+        return tally
     state = load_state(book_key)
     if state is None:
         state = new_state(book_key, con, latest)
