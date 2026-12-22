@@ -37,7 +37,18 @@ tmp_sandbox.mkdir()
 (tmp_root / "_tidebarweekly.json").write_text('{"ok": true}', encoding="utf-8")
 (tmp_bot / "plan_settings.json").write_text(
     json.dumps({"sleeves": {"1000": {"plan_id": "x"}}}), encoding="utf-8")
-for name in d.PAPER_BOOK_EXPECTED:
+(tmp_sandbox / "family_rel_paper_books.py").write_text(
+    'BOOKS = {"family_rel2_ethusd": {}}\n', encoding="utf-8")
+(tmp_sandbox / "watch_list_paper_books.py").write_text(
+    'BOOKS = {"watchpath_ondo_p050_w60_c40": {}}\n', encoding="utf-8")
+(tmp_sandbox / "watch_list_avax_dip_forward.py").write_text(
+    'BOOK_KEY = "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h90"\n',
+    encoding="utf-8")
+(tmp_sandbox / "wide_forward_books.json").write_text(
+    json.dumps({"wide_fake_book": {}}), encoding="utf-8")
+(tmp_sandbox / "champion_mover_forward_books.json").write_text(
+    json.dumps({"champ_fake_book": {}}), encoding="utf-8")
+for name in d.paper_book_expected(tmp_sandbox):
     (tmp_sandbox / name).write_text("{}", encoding="utf-8")
 old_sbx = d.SANDBOX
 d.SANDBOX = tmp_sandbox
@@ -127,10 +138,10 @@ check("2.1 AVAXUSD model exists in the prediction matrix", len(avax) == 1,
 if avax:
     a = avax[0]
     par = a.get("params") or {}
-    check("2.2 AVAX has W15 X2.5% pullback 0.25X goal 5% hold 60m",
+    check("2.2 AVAX has W15 X2.5% pullback 0.25X goal 5% hold 90m",
           par.get("window_min") == 15 and par.get("entry_move_pct") == 2.5
           and par.get("pullback_frac") == 0.25
-          and par.get("goal_pct") == 5.0 and par.get("hold_min") == 60
+          and par.get("goal_pct") == 5.0 and par.get("hold_min") == 90
           and a.get("goal_pct") == 5.0, par)
     check("2.3 AVAX records tune 0.73%, test 1.12% on 19 trades",
           abs((a.get("source_tune") or {}).get("net_pct", 0) - 0.7291) < 1e-6
@@ -187,9 +198,9 @@ check("4.1 health panel reads the result file",
       and any("process:scanner" in ln for ln in health_lines),
       health_lines[:3])
 book_lines = ns["_paper_books_lines"]()
-check("4.2 paper panel reads all 12 paper book tallies",
-      book_lines and "12 paper forward books" in book_lines[0]
-      and sum(1 for x in book_lines if "<b>" in x) == 12,
+check("4.2 paper panel reads all 13 paper book tallies",
+      book_lines and "13 paper forward books" in book_lines[0]
+      and sum(1 for x in book_lines if "<b>" in x) == 13,
       book_lines[0] if book_lines else "")
 check("4.3 paper panel includes key, coin, settings, balance, trades, WR, "
       "open and pass status",
