@@ -14,6 +14,7 @@ CLI:
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import os
 import time
@@ -32,25 +33,29 @@ HEARTBEAT_FILE = ROOT / "logs" / "daily_health_check.hb"
 PID_FILE = ROOT / "daily_health_check.pid"
 DEFAULT_AT = "08:05"
 TIDEBAR_MAX_AGE_DAYS = 8.0
-PAPER_BOOK_KEYS = (
-    # Eight family-relative books.
-    "family_rel2_aixbtusd",
-    "family_rel2_ethusd",
-    "family_rel2_solusd",
-    "family_rel5_ldousd",
-    "family_rel5_suiusd",
-    "family_rel5_uniusd",
-    "family_rel5_wifusd",
-    "family_rel6_ondousd",
-    # Three watch-path books.
-    "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h60",  # kept record, hold 60
-    "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h90",  # active book, hold 90
-    "watchpath_ondo_p050_w60_c40",
-    "watchpath_sol_p100_w120_notrail",
-    "watchpath_uni_p100_w180_c30",
+# The expected paper books are read from the code that writes them, not from a
+# list kept here.  These are the writer source files in the sandbox:
+#   family_rel_paper_books.py         BOOKS dict (family-relative books)
+#   watch_list_paper_books.py         BOOKS dict (watch-path books)
+#   watch_list_avax_dip_forward.py    BOOK_KEY   (AVAX dip watch-path book)
+# The watch-list runner also takes extra books from these config maps:
+#   wide_forward_books.json           wide-hunt books
+#   champion_mover_forward_books.json champion-mover books
+# A key added to any of those is expected here with no edit to this file.
+PAPER_BOOK_WRITER_FILES = (
+    "family_rel_paper_books.py",
+    "watch_list_paper_books.py",
+    "watch_list_avax_dip_forward.py",
 )
-PAPER_BOOK_EXPECTED = tuple(f"paper_forward_{k}_tally.json"
-                           for k in PAPER_BOOK_KEYS)
+PAPER_BOOK_EXTRA_CONFIGS = (
+    "wide_forward_books.json",
+    "champion_mover_forward_books.json",
+)
+# Kept records only.  These books are not run, but their tally is kept on
+# purpose (the AVAX hold-60 book is the record of the book replaced by h90).
+PAPER_BOOK_RETIRED = (
+    "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h60",
+)
 MST = ZoneInfo("America/Denver")
 
 
@@ -85,14 +90,82 @@ def _beat() -> None:
         pass
 
 
-def _paper_tally_files() -> list[Path]:
+def _writer_book_keys(path: Path) -> tuple[list[str], str | None]:
+    """Read BOOKS keys (or BOOK_KEY) from a writer source without importing it."""
     try:
-        family = list(SANDBOX.glob("paper_forward_family_rel*_tally.json"))
-        watch = list(SANDBOX.glob("paper_forward_watchpath_*_tally.json"))
-        return sorted(family + watch)
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [], f"{path.name}: {exc}"
+    keys: list[str] = []
+    bad_key = False
+    saw_books = False
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            names = [t.id for t in node.targets if isinstance(t, ast.Name)]
+            value = node.value
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            names = [node.target.id]
+            value = node.value
+        else:
+            continue
+        if value is None:
+            continue
+        if "BOOKS" in names and isinstance(value, ast.Dict):
+            saw_books = True
+            for k in value.keys:
+                if isinstance(k, ast.Constant) and isinstance(k.value, str):
+                    keys.append(k.value)
+                else:
+                    bad_key = True
+        elif ("BOOK_KEY" in names and isinstance(value, ast.Constant)
+              and isinstance(value.value, str)):
+            saw_books = True
+            keys.append(value.value)
+    if bad_key:
+        return keys, f"{path.name}: BOOKS has a key that is not a plain string"
+    if not saw_books or not keys:
+        return [], f"{path.name}: no BOOKS or BOOK_KEY found"
+    return keys, None
+
+
+def paper_book_keys(sandbox: Path | None = None) -> tuple[list[str], list[str]]:
+    """Return (expected book keys, source errors) read from the writer code."""
+    sandbox = Path(sandbox) if sandbox is not None else SANDBOX
+    keys: list[str] = list(PAPER_BOOK_RETIRED)
+    errors: list[str] = []
+    for name in PAPER_BOOK_WRITER_FILES:
+        found, err = _writer_book_keys(sandbox / name)
+        keys.extend(found)
+        if err:
+            errors.append(err)
+    for name in PAPER_BOOK_EXTRA_CONFIGS:
+        try:
+            doc = json.loads((sandbox / name).read_text(encoding="utf-8"))
+            if not isinstance(doc, dict) or not doc:
+                raise ValueError("not a non-empty book map")
+            keys.extend(doc.keys())
+        except Exception as exc:
+            errors.append(f"{name}: {exc}")
+    seen: set[str] = set()
+    unique: list[str] = []
+    for k in keys:
+        if k not in seen:
+            seen.add(k)
+            unique.append(k)
+    return unique, errors
+
+
+def paper_book_expected(sandbox: Path | None = None) -> list[str]:
+    keys, _ = paper_book_keys(sandbox)
+    return [f"paper_forward_{k}_tally.json" for k in keys]
+
+
+def _paper_tally_files(sandbox: Path | None = None) -> list[Path]:
+    sandbox = Path(sandbox) if sandbox is not None else SANDBOX
+    try:
+        return sorted(sandbox.glob("paper_forward_*_tally.json"))
     except Exception:
         return []
-
 
 def build_parts(report: dict | None = None, root: Path = ROOT,
                 bot_dir: Path = BOT_DIR,
@@ -147,20 +220,25 @@ def build_parts(report: dict | None = None, root: Path = ROOT,
                       "status": "WARN",
                       "detail": f"not readable: {exc}"})
 
-    # The expected paper book tallies must exist on disk, and no unexpected
-    # family or watch-path tally may appear.
+    # The expected paper book tallies come from the writer code.  Every book
+    # the writer code names must have a tally, and no tally for an unknown book
+    # may appear on disk.
     found = {p.name for p in _paper_tally_files()}
-    expected = set(PAPER_BOOK_EXPECTED)
+    keys, source_errors = paper_book_keys()
+    expected = {f"paper_forward_{k}_tally.json" for k in keys}
     missing = sorted(expected - found)
     unexpected = sorted(found - expected)
-    if not missing and not unexpected:
+    if not source_errors and not missing and not unexpected:
         parts.append({"part": "data:paper_books", "group": "data",
                       "status": "PASS",
-                      "detail": f"{len(expected)} tallies found, all "
-                                f"expected books present"})
+                      "detail": f"{len(found)} tallies found, all "
+                                f"expected books present (expected list read "
+                                f"from writer code)"})
     else:
         detail = (f"{len(found)} tallies found (expected "
                   f"{len(expected)})")
+        if source_errors:
+            detail += "; source not readable: " + "; ".join(source_errors)
         if missing:
             detail += "; missing: " + ", ".join(missing)
         if unexpected:
