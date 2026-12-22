@@ -32,7 +32,25 @@ HEARTBEAT_FILE = ROOT / "logs" / "daily_health_check.hb"
 PID_FILE = ROOT / "daily_health_check.pid"
 DEFAULT_AT = "08:05"
 TIDEBAR_MAX_AGE_DAYS = 8.0
-PAPER_BOOK_TARGET = 11
+PAPER_BOOK_KEYS = (
+    # Eight family-relative books.
+    "family_rel2_aixbtusd",
+    "family_rel2_ethusd",
+    "family_rel2_solusd",
+    "family_rel5_ldousd",
+    "family_rel5_suiusd",
+    "family_rel5_uniusd",
+    "family_rel5_wifusd",
+    "family_rel6_ondousd",
+    # Three watch-path books.
+    "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h60",  # kept record, hold 60
+    "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h90",  # active book, hold 90
+    "watchpath_ondo_p050_w60_c40",
+    "watchpath_sol_p100_w120_notrail",
+    "watchpath_uni_p100_w180_c30",
+)
+PAPER_BOOK_EXPECTED = tuple(f"paper_forward_{k}_tally.json"
+                           for k in PAPER_BOOK_KEYS)
 MST = ZoneInfo("America/Denver")
 
 
@@ -67,13 +85,13 @@ def _beat() -> None:
         pass
 
 
-def _paper_tally_count() -> int:
+def _paper_tally_files() -> list[Path]:
     try:
         family = list(SANDBOX.glob("paper_forward_family_rel*_tally.json"))
         watch = list(SANDBOX.glob("paper_forward_watchpath_*_tally.json"))
-        return len(family) + len(watch)
+        return sorted(family + watch)
     except Exception:
-        return 0
+        return []
 
 
 def build_parts(report: dict | None = None, root: Path = ROOT,
@@ -129,17 +147,27 @@ def build_parts(report: dict | None = None, root: Path = ROOT,
                       "status": "WARN",
                       "detail": f"not readable: {exc}"})
 
-    # The 11 paper book tallies should exist on disk.
-    n_books = _paper_tally_count()
-    if n_books == PAPER_BOOK_TARGET:
+    # The expected paper book tallies must exist on disk, and no unexpected
+    # family or watch-path tally may appear.
+    found = {p.name for p in _paper_tally_files()}
+    expected = set(PAPER_BOOK_EXPECTED)
+    missing = sorted(expected - found)
+    unexpected = sorted(found - expected)
+    if not missing and not unexpected:
         parts.append({"part": "data:paper_books", "group": "data",
                       "status": "PASS",
-                      "detail": f"{n_books} tallies found"})
+                      "detail": f"{len(expected)} tallies found, all "
+                                f"expected books present"})
     else:
+        detail = (f"{len(found)} tallies found (expected "
+                  f"{len(expected)})")
+        if missing:
+            detail += "; missing: " + ", ".join(missing)
+        if unexpected:
+            detail += "; unexpected: " + ", ".join(unexpected)
         parts.append({"part": "data:paper_books", "group": "data",
                       "status": "WARN",
-                      "detail": f"{n_books} tallies found (expected "
-                                f"{PAPER_BOOK_TARGET})"})
+                      "detail": detail})
 
     if simulate_fail:
         parts.append({"part": f"simulated:{simulate_fail}", "group": "test",
