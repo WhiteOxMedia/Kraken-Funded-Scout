@@ -1,10 +1,10 @@
 """collect_1m.py — keep Kraken's public 1-minute bars, gap-free (Dec 11).
 
-Kraken's OHLC call returns at most 720 one-minute bars (12 hours) per call.
+Kraken's OHLC call returns at most 721 one-minute bars (12 hours) per call.
 This job asks for the bars after the newest one it already holds for each
-pair, and appends them to ohlcv_cache.db (table ohlcv1m). It now runs every
-minute: the books refuse any setup on a bar more than five minutes behind the
-clock (Dec 11), so a slow feed would block every trade.
+pair, and appends them to ohlcv_cache.db (table ohlcv1m). It runs in a loop:
+the books refuse any setup on a bar more than five minutes behind the clock
+(Dec 11), so a slow feed would block every trade.
 
 Dec 19 fix (one slow coin must not hold the rest):
 * the resume point was in minutes, but Kraken's `since` is in seconds, so
@@ -13,6 +13,18 @@ Dec 19 fix (one slow coin must not hold the rest):
 * pairs are fetched in a small thread pool. A slow coin delays only itself;
   bars are still inserted in this process on one SQLite connection;
 * the loop rests 60 s, not 120 s, and beats while it rests.
+
+Dec 22 change (all USD pairs, not 40):
+* pairs40.json now holds every online USD spot coin (581 pairs, up from 43);
+* calls are paced process-wide (~5.5 per second, under Kraken's public IP
+  limit) so a full pass over all pairs finishes in about 105 s without
+  rate-limit failures; a short rest follows each pass, so every coin gets
+  its new bars about every 2 minutes and gaps are filled by the resume point;
+* a brand-new pair takes just one call: Kraken gives its latest 721 bars,
+  and `since` cannot reach older bars;
+* per-pair lines are printed only for failures; a one-line pass summary is
+  printed each cycle;
+* a rate-limit error backs off longer before the retry.
 
 * idempotent: (pair, ts) is the primary key, so a bar is never stored twice;
 * restart-safe: the newest stored bar is the resume point, so a job that was
@@ -25,6 +37,7 @@ Usage:  python collect_1m.py --once     one pass
 import argparse
 import json
 import sqlite3
+import threading
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -37,7 +50,7 @@ DEFAULT_PAIRS = ["FARTCOINUSD", "PUMPUSD", "FILUSD", "WIFUSD", "SOLUSD",
 
 
 def _pairs():
-    """The 40 liquid pairs when the study has written them (Dec 11)."""
+    """The full live pair list when the study has written it (Dec 22)."""
     try:
         doc = json.loads(open("pairs40.json", encoding="utf-8").read())
         if isinstance(doc, list) and len(doc) >= 30:
@@ -51,11 +64,27 @@ PAIRS = _pairs()
 BASE = "https://api.kraken.com/0/public/OHLC"
 DB = "ohlcv_cache.db"
 WORKERS = 6          # parallel fetches; one slow coin delays only itself
-FETCH_TIMEOUT = 12   # seconds per HTTP call (was 25)
-LOOP_SLEEP_S = 60    # rest between passes (was 120)
+FETCH_TIMEOUT = 15   # seconds per HTTP call
+LOOP_SLEEP_S = 30    # rest between passes (was 60)
+RATE_MIN_S = 0.18    # min seconds between call starts (~5.5 calls/s)
+_PACE_LOCK = threading.Lock()
+_NEXT_CALL = 0.0
+
+
+def _pace():
+    """Reserve the next call slot so calls stay under Kraken's IP limit."""
+    global _NEXT_CALL
+    with _PACE_LOCK:
+        now = time.time()
+        slot = max(now, _NEXT_CALL)
+        _NEXT_CALL = slot + RATE_MIN_S
+    delay = slot - now
+    if delay > 0:
+        time.sleep(delay)
 
 
 def fetch(pair, since=None, timeout=FETCH_TIMEOUT):
+    _pace()
     url = f"{BASE}?pair={pair}&interval=1"
     if since:
         url += f"&since={int(since)}"
@@ -66,12 +95,17 @@ def fetch(pair, since=None, timeout=FETCH_TIMEOUT):
         raise RuntimeError(doc["error"])
     res = doc["result"]
     key = next(k for k in res if k != "last")
-    rows = [(int(x[0]), float(x[1]), float(x[2]), float(x[3]), float(x[4]),
-             float(x[6]) if len(x) > 6 else 0.0) for x in res[key]]
+    rows = []
+    for x in res[key]:
+        ts = int(x[0])
+        if ts <= 0:
+            continue  # placeholder bar for a pair with no trades yet
+        rows.append((ts, float(x[1]), float(x[2]), float(x[3]), float(x[4]),
+                     float(x[6]) if len(x) > 6 else 0.0))
     return rows
 
 
-def _fetch_retry(pair, since=None, tries=2):
+def _fetch_retry(pair, since=None, tries=3):
     """Retry a transient Kraken/network failure before skipping the pair."""
     last = None
     for attempt in range(tries):
@@ -79,17 +113,24 @@ def _fetch_retry(pair, since=None, tries=2):
             return fetch(pair, since)
         except Exception as exc:
             last = exc
+            msg = str(exc).lower()
             if attempt + 1 < tries:
-                time.sleep(1.5 * (attempt + 1))
+                wait = 2.0 * (attempt + 1)
+                if "rate limit" in msg or "429" in msg or "throttl" in msg:
+                    wait += 5.0 * (attempt + 1)
+                time.sleep(wait)
     raise last
 
 
 def _fetch_pair(pair, since):
     """Fetch all new bars for one pair (seconds resume point). No DB work."""
+    if since is None:
+        # Brand-new pair: Kraken returns its latest 721 bars in one call.
+        return [b for b in _fetch_retry(pair, None)]
     out = []
     for _page in range(8):
         bars = _fetch_retry(pair, since)
-        new = [b for b in bars if since is None or b[0] >= since]
+        new = [b for b in bars if b[0] >= since]
         if not new:
             break
         out.extend(new)
@@ -128,7 +169,7 @@ def _heartbeat():
         pass
 
 
-def collect_once(verbose=True):
+def collect_once(verbose=False):
     con = sqlite3.connect(DB, timeout=30)
     try:
         con.execute("PRAGMA busy_timeout=30000")
@@ -140,6 +181,7 @@ def collect_once(verbose=True):
         con.close()
         raise
     added_total = 0
+    ok = failed = empty = 0
     try:
         jobs = []
         for p in PAIRS:
@@ -147,7 +189,8 @@ def collect_once(verbose=True):
             try:
                 row = con.execute("select max(ts) from ohlcv1m where pair=?", (p,)).fetchone()
             except sqlite3.OperationalError as exc:
-                print(f"  {p}: db read failed ({exc})")
+                print(f"  {p}: db read failed ({exc})", flush=True)
+                failed += 1
                 continue
             # Kraken's `since` is in UNIX seconds, not minutes.
             since = (int(row[0]) - 60) if row and row[0] else None
@@ -162,23 +205,29 @@ def collect_once(verbose=True):
                 try:
                     bars = fut.result()
                 except Exception as exc:
-                    print(f"  {p}: fetch failed ({exc})")
+                    print(f"  {p}: fetch failed ({exc})", flush=True)
+                    failed += 1
                     continue
                 if bars:
                     try:
                         mine = _insert_rows(con, p, bars)
                     except Exception as exc:
-                        print(f"  {p}: insert failed ({exc})")
+                        print(f"  {p}: insert failed ({exc})", flush=True)
+                        failed += 1
                         continue
+                else:
+                    empty += 1
+                ok += 1
                 added_total += mine
                 if verbose:
                     try:
                         rng = con.execute("select min(ts), max(ts), count(*) from ohlcv1m "
                                           "where pair=?", (p,)).fetchone()
                         print(f"  {p:<13} +{mine:<5} bars  {time.strftime('%m-%d %H:%M', time.localtime(rng[1]))} "
-                              f"total {rng[2]}")
+                              f"total {rng[2]}", flush=True)
                     except sqlite3.OperationalError as exc:
-                        print(f"  {p:<13} +{mine:<5} bars (range read failed: {exc})")
+                        print(f"  {p:<13} +{mine:<5} bars (range read failed: {exc})", flush=True)
+        print(f"  pass: pairs={len(jobs)} ok={ok} empty={empty} failed={failed} +{added_total} bars", flush=True)
     finally:
         try:
             con.close()
@@ -218,26 +267,27 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--loop", action="store_true")
+    ap.add_argument("--verbose", action="store_true")
     a = ap.parse_args()
     if a.loop:
         while True:
             started = time.time()
             try:
-                n = collect_once()
+                n = collect_once(verbose=a.verbose)
                 print(f"[{datetime.now(MST):%Y-%m-%d %H:%M}] +{n} bars in "
                       f"{time.time() - started:.1f}s", flush=True)
             except Exception as exc:
                 print(f"[{datetime.now(MST):%Y-%m-%d %H:%M}] collector error: {exc}",
                       flush=True)
                 _heartbeat()
-            # Beat while waiting, in 30 s slices. A three-minute heartbeat rule
+            # Beat while waiting, in 15 s slices. A three-minute heartbeat rule
             # must not see a healthy collector that is only resting as stuck.
-            slices = max(1, LOOP_SLEEP_S // 30)
+            slices = max(1, LOOP_SLEEP_S // 15)
             for _ in range(slices):
                 time.sleep(LOOP_SLEEP_S / slices)
                 _heartbeat()
     else:
-        n = collect_once()
+        n = collect_once(verbose=a.verbose)
         print(f"done: +{n} bars")
 
 
