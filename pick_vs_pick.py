@@ -1,11 +1,15 @@
-"""Paper-only live pick against pick: racer own pick vs scanner champion.
+"""Paper-only live pick against pick: racer own pick vs champion mover.
 
 Every pick is a separate paper record with the same exit rules and the same
-notional size for both sides.  Picks enter as they fire, then pair FIFO with
-the opposite side.  The ledger stores pick_time, coin, confidence, entry,
-exit and net.  The score file holds the running pair count and net.
+notional size for both sides. Picks enter as they fire, then pair FIFO with
+the opposite side. The ledger stores pick_time, coin, confidence, entry,
+exit and net. The score file holds the running pair count and net.
 
-No live order, book, push or contest ledger is touched.  Every record carries
+Sides: "racer" (racer own thrust entry) and "champion_mover" (Anthony's
+champion mover entry, up or dip). Old scanner "champion" records stay in
+the ledger as history but are not paired or scored on the new board.
+
+No live order, book, push or contest ledger is touched. Every record carries
 sent:false, phone_push:false and paper_only:true.
 """
 from __future__ import annotations
@@ -96,6 +100,7 @@ def _default_state() -> dict:
         "pending": [],
         "open": [],
         "champion_last": None,
+        "champion_mover_cursor": None,
         "next_pick": 1,
         "next_pair": 1,
         "updated_at": _iso(),
@@ -136,7 +141,15 @@ def _public_record(rec: dict) -> dict:
     return out
 
 
+SIDES = ("racer", "champion_mover")
+LEGACY_CHAMPION_SIDE = "champion"
+OPPOSITE = {"racer": "champion_mover", "champion_mover": "racer"}
+
+
 def _pair_context(state: dict, side: str):
+    opposite = OPPOSITE.get(side)
+    if opposite is None:
+        return None
     for rec in state.get("records") or []:
         # Ignore records whose entry predates the pick (old catch-up bug).
         try:
@@ -145,7 +158,7 @@ def _pair_context(state: dict, side: str):
                 continue
         except (TypeError, ValueError):
             pass
-        if (rec.get("side") != side and rec.get("pair_id") is None
+        if (rec.get("side") == opposite and rec.get("pair_id") is None
                 and rec.get("status") != "expired"):
             return rec
     return None
@@ -156,8 +169,8 @@ def arm_pick(state: dict, side: str, *, pair: str, coin=None, confidence,
              strength=None, source=None, now=None) -> dict:
     """Add one pending paper pick.  Pairs FIFO with an unpaired opposite pick."""
     side = str(side).lower()
-    if side not in ("racer", "champion"):
-        raise ValueError("side must be racer or champion")
+    if side not in SIDES + (LEGACY_CHAMPION_SIDE,):
+        raise ValueError("side must be racer or champion_mover")
     pair_n = _pair_norm(pair)
     p_ts = int(float(pick_ts))
     pick_id = f"{side}:{pair_n}:{p_ts}"
@@ -218,8 +231,42 @@ def arm_racer(state: dict, pair: str, *, signal_ts: float, signal_px: float,
         strength=strength, source=source, now=now)
 
 
+def arm_champion_mover(state: dict, pair: str, *, signal_ts: float,
+                       signal_px: float, trigger_px: float, move_6h: float,
+                       move_5m: float, direction: str, expires_ts: float,
+                       now=None, source=None) -> dict:
+    """Arm one champion mover pick (Anthony's side).
+
+    Up: 6h move >= +2.0%, then 5m move >= +0.05%. Dip mirrors it.
+    Confidence is the 6h move in percent; direction and the two moves stay
+    on the paper record.
+    """
+    pair_n = _pair_norm(pair)
+    if not pair_n:
+        raise ValueError("pair is required")
+    direction = str(direction or "up").lower()
+    if direction not in ("up", "dip"):
+        raise ValueError("direction must be up or dip")
+    confidence = round(abs(float(move_6h)) * 100.0, 2)
+    rec = arm_pick(
+        state, "champion_mover", pair=pair_n, coin=_coin(pair_n),
+        confidence=confidence, pick_ts=signal_ts,
+        trigger_px=trigger_px, expires_ts=expires_ts,
+        strength=float(move_6h),
+        source=source or f"champion_mover_{direction}", now=now)
+    rec["direction"] = direction
+    rec["move_6h_pct"] = round(float(move_6h) * 100.0, 3)
+    rec["move_5m_pct"] = round(float(move_5m) * 100.0, 3)
+    rec["signal_px"] = float(signal_px)
+    return rec
+
+
 def arm_champion(state: dict, champion: dict | None, now=None) -> dict | None:
-    """Arm a fresh scanner champion once per champion episode (1h window)."""
+    """Legacy scanner champion arm (kept for old episode records only).
+
+    Legacy scanner champion records are not paired or scored on the new
+    champion mover against racer board.
+    """
     if not isinstance(champion, dict):
         return None
     if str(champion.get("action") or "buy").lower() != "buy":
@@ -449,58 +496,66 @@ def advance(state: dict, bars_by_pair: dict, ts: int, *, setting: dict,
 
 
 def score_state(state: dict) -> dict:
-    """Running score of racer picks against champion picks over closed pairs."""
+    """Running score of racer picks against champion mover picks."""
     records = state.get("records") or []
     pairs = {}
     for rec in records:
         pid = rec.get("pair_id")
         if pid:
             pairs.setdefault(pid, {})[rec.get("side")] = rec
-    racer_wins = champion_wins = ties = pairs_closed = pairs_open = 0
-    racer_net = champion_net = 0.0
+    racer_wins = cm_wins = ties = pairs_closed = pairs_open = 0
+    racer_net = cm_net = 0.0
+    scored_pairs = 0
     for sides in pairs.values():
         r = sides.get("racer")
-        c = sides.get("champion")
+        c = sides.get("champion_mover")
         if not r or not c:
             continue
+        scored_pairs += 1
         if r.get("status") == "closed" and c.get("status") == "closed":
             pairs_closed += 1
             rn = float(r.get("net") or 0.0)
             cn = float(c.get("net") or 0.0)
             racer_net += rn
-            champion_net += cn
+            cm_net += cn
             if rn > cn:
                 racer_wins += 1
             elif cn > rn:
-                champion_wins += 1
+                cm_wins += 1
             else:
                 ties += 1
         else:
             pairs_open += 1
-    leader = ("racer" if racer_wins > champion_wins
-              else "champion" if champion_wins > racer_wins
+    leader = ("racer" if racer_wins > cm_wins
+              else "champion_mover" if cm_wins > racer_wins
               else "tie" if pairs_closed else None)
+    legacy = [r for r in records if r.get("side") == LEGACY_CHAMPION_SIDE]
     return {
         "updated_at": _iso(),
         "paper_only": True,
         "sent": False,
         "phone_push": False,
-        "pairs_total": len(pairs),
+        "pairs_total": scored_pairs,
         "pairs_open": pairs_open,
         "pairs_closed": pairs_closed,
         "racer_wins": racer_wins,
-        "champion_wins": champion_wins,
+        "champion_mover_wins": cm_wins,
+        "champion_wins": cm_wins,
         "ties": ties,
         "racer_win_rate": (round(racer_wins / pairs_closed, 4)
                            if pairs_closed else None),
         "racer_net": round(racer_net, 2),
-        "champion_net": round(champion_net, 2),
-        "net_diff": round(racer_net - champion_net, 2),
+        "champion_mover_net": round(cm_net, 2),
+        "champion_net": round(cm_net, 2),
+        "net_diff": round(racer_net - cm_net, 2),
         "leader": leader,
         "picks_total": len(records),
         "racer_picks": sum(1 for r in records if r.get("side") == "racer"),
+        "champion_mover_picks": sum(1 for r in records
+                                    if r.get("side") == "champion_mover"),
         "champion_picks": sum(1 for r in records
-                              if r.get("side") == "champion"),
+                              if r.get("side") == "champion_mover"),
+        "legacy_champion_picks": len(legacy),
         "open_picks": len(state.get("open") or []),
         "pending_picks": len(state.get("pending") or []),
     }

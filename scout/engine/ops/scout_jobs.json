@@ -142,6 +142,20 @@
       "stuck_s": 900,
       "enabled": true
     },
+    "rule71_paper_forward": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Users\\birds\\Workspace\\kraken_scout\\.venv\\Scripts\\python.exe",
+      "script": "rule71_paper_forward.py",
+      "args": [
+        "--loop"
+      ],
+      "heartbeat": "paper_forward/rule71/paper_forward.hb",
+      "pid": "paper_forward/rule71/rule71_paper_forward.pid",
+      "log": "paper_forward/rule71/stdout.log",
+      "err": "paper_forward/rule71/stderr.log",
+      "stuck_s": 180,
+      "enabled": true
+    },
     "racer_live": {
       "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
       "python": "C:\\Users\\birds\\Workspace\\kraken_scout\\.venv\\Scripts\\python.exe",

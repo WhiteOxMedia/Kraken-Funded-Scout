@@ -62,13 +62,13 @@ def close(net, key):
 write_state()
 s = ca.new_contest(10000)
 check("new contest stamps the mark at its start",
-      ca.peak_balance(s) == 10000.0 and s["peak_balance"] == 10000.0)
+      ca.contest_high(s) == 10000.0 and s["contest_high"] == 10000.0)
 check("fresh contest not won", not ca.contest_won())
 
 # ── 2. a close above the line records the touch ───────────────────────
 close(+1250.0, "cross")
 check("11,250 crosses: won on the touch", ca.contest_won())
-check("state carries the mark", ca.load_state()["peak_balance"] >= 11250.0)
+check("state carries the mark", ca.load_state()["contest_high"] >= 11250.0)
 
 # ── 3. the fall-back does not erode it ────────────────────────────────
 close(-180.0, "fallback")
@@ -85,14 +85,14 @@ check("standing reports the peak", st.get("peak_balance", 0) >= 11250.0)
 pre = ca.load_state()
 new = ca.reanchor_after_win(pre)
 check("re-anchor accepted a fallen-back balance",
-      float(new["start_balance"]) == round(float(pre["current_balance"]), 10))
+      float(new["contest_size"]) == round(float(pre["current_balance"]), 10))
 check("new window's mark resets to the new start",
-      float(new["peak_balance"]) == float(new["start_balance"]))
+      float(new["contest_high"]) == float(new["contest_size"]))
 check("new window is not won", not ca.contest_won())
 hist = [json.loads(x) for x in
         ca.CONTEST_HISTORY_FILE.read_text(encoding="utf-8").splitlines() if x.strip()]
 check("history records the peak and the touch",
-      bool(hist) and hist[-1].get("peak_balance", 0) >= 11250.0
+      bool(hist) and hist[-1].get("contest_high", hist[-1].get("peak_balance", 0)) >= 11250.0
       and hist[-1].get("won_on_touch") is True)
 
 # ── 5. a legacy state with no mark grades on its spot balance ─────────
@@ -101,21 +101,21 @@ check("legacy state above the line still wins", ca.contest_won())
 check("legacy state has no mark key",
       "peak_balance" not in json.loads(STATE.read_text(encoding="utf-8")))
 check("a markless state reads its balance as the mark",
-      ca.peak_balance() == 11250.0)
-ca.capture_peak()
+      ca.contest_high() == 11250.0)
+ca.capture_contest_high()
 check("an unchanged balance writes nothing (no phantom stamp)",
       "peak_balance" not in json.loads(STATE.read_text(encoding="utf-8")))
 
 # ── 6. a flat cycle writes nothing ────────────────────────────────────
 before = STATE.read_text(encoding="utf-8")
-ca.capture_peak()
+ca.capture_contest_high()
 check("flat cycle leaves the file untouched",
       STATE.read_text(encoding="utf-8") == before)
 
 # ── 7. the console's hand edit cannot rewrite the peak down ───────────
 ca.save_state(10000, 10900.0)
 after = json.loads(STATE.read_text(encoding="utf-8"))
-check("a lower hand-entered balance keeps the peak", after["peak_balance"] == 11250.0)
+check("a lower hand-entered balance keeps the peak", after["contest_high"] == 11250.0)
 check("the pass survives the balance edit", ca.contest_won(after))
 
 print("\n".join(lines))

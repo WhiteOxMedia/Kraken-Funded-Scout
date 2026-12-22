@@ -234,7 +234,7 @@ def test_not_started():
     print(f"  enabled={cfg['enabled']} push_phone={cfg['push_phone']} "
           f"books the runner trades={live}")
     assert cfg["enabled"] is False and cfg["push_phone"] is False
-    assert live == ["A", "B", "C", "D", "E", "F"]
+    assert live == ["A", "B", "C", "D", "E", "F", "H"]
     assert cfg["title"] == "Scout Paper G"
     print("PASS: Book G is built, silent, and not running")
 

@@ -474,10 +474,10 @@ check("the rise is exactly the nudge, bounded, and DIRECTIONAL (up)",
       abs(_gb_w1 - round(min(2.5, _gb_w0 * 1.1), 3)) < 1e-9,
       (_gb_w0, _gb_w1))
 _res_gbd = {"score": 50.0, "realized_pnl": 0.0,
-            "usd_left": {"missed": 0.0, "giveback": 3.0,
+            "usd_left": {"missed": 0.0, "giveback": 0.5,
                          "missed_exit": 0.0, "early_exit": 0.0,
                          "system_burial": 0.0},
-            "total_left": 3.0, "pace_share": 5.0,
+            "total_left": 0.5, "pace_share": 5.0,
             "ts": "2026-10-05T08:00:00"}
 _st_gbd = _gbs()
 _gb_w2 = float(_st_gbd["weights"]["giveback"])
