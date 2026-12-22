@@ -13,6 +13,12 @@ CONFIG = Path(r"C:/Users/birds/Workspace/kraken_scout/config.py")
 PAIRS_JSON = HERE / "pairs40.json"
 TARGET_JSON = HERE / "logs" / "usd_target.json"
 BACKFILL_RESULT = HERE / "logs" / "backfill_new_usd_coins_1m_2026_12_22_result.json"
+SCOUT = Path(r"C:/Users/birds/Workspace/kraken_scout")
+LANE_STATUS = SCOUT / "logs" / "collect_1m_lanes.json"
+LANE_LOG = SCOUT / "logs" / "collect_1m_live.log"
+TRADES_PROGRESS = HERE / "progress_new_coins_2026_12_22.json"
+TRADES_LOG = HERE / "logs" / "backfill_new_coins_2026_12_22.log"
+TRADES_DB = HERE / "sandbox_new_coins_2026_12_22.db"
 OUT = HERE / "expanded_live_1m_pairs_2026_12_22.md"
 
 OLD_43 = {
@@ -53,6 +59,25 @@ def main() -> None:
     con.close()
     now = int(datetime.now(timezone.utc).timestamp())
     new_pairs = sorted(p for p in pairs if p not in OLD_43)
+
+    def load_json(path):
+        try:
+            return json.loads(Path(path).read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+
+    lanes = load_json(LANE_STATUS)
+    trades = load_json(TRADES_PROGRESS)
+    try:
+        lane_log_lines = LANE_LOG.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        lane_log_lines = []
+    lane_log_tail = [ln for ln in lane_log_lines if ln.strip()][-12:]
+    try:
+        trades_log_lines = TRADES_LOG.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        trades_log_lines = []
+    trades_log_tail = [ln for ln in trades_log_lines if ln.strip()][-8:]
 
     def stored(coin: str) -> str:
         return {"BTC": "BTCUSD", "DOGE": "XDGUSD"}.get(coin, coin + "USD")
@@ -99,16 +124,50 @@ def main() -> None:
     a("## Collector change")
     a("")
     a("- `pairs40.json` now lists all target pairs (43 -> 581).")
-    a("- `collect_1m.py` now paces calls at ~5.5 per second (under Kraken's public IP limit), "
+    a("- `collect_1m.py` paces calls at ~5.5 per second (under Kraken's public IP limit), "
       "does one call for a brand-new pair (latest 721 bars), skips placeholder bars with `ts <= 0`, "
-      "and prints one pass summary line instead of one line per pair.")
+      "and writes one summary line per lane instead of one line per pair.")
     try:
         pid = Path(r"C:/Users/birds/Workspace/kraken_scout/collect_1m.pid").read_text().strip()
     except OSError:
         pid = "unknown"
     a(f"- Live collector restarted; PID {pid} running `collect_1m.py --loop` in `kraken_scout`.")
-    a("- First pass: 581 pairs finished, 0 failed, +383,618 bars in 106.4 s; the 12-hour window was stored for every pair. VOOIUSD returned only a zero placeholder and stored no bar.")
+    a("- Live collector log: `kraken_scout/logs/collect_1m_live.log`; lane status: `kraken_scout/logs/collect_1m_lanes.json`.")
     a("")
+    a("## Fast lane and slow lane")
+    a("")
+    a("- Fast lane (14 pairs, fetched first at each minute): XRPUSD, SOLUSD, HYPEUSD, SUIUSD, "
+      "AVAXUSD, UNIUSD, ADAUSD, NEARUSD, TAOUSD, TRXUSD, BTCUSD, ETHUSD, ZECUSD, SUSD.")
+    a("- Slow lane (567 pairs): the rest of the 581 pairs, fetched in time-bounded slices after the fast lane.")
+    a("- Fast lane runs at the start of each minute. Slow lane work stops at the next minute mark, so it cannot delay the fast lane.")
+    a("- Guard: if the fast lane pass takes more than 20 s, or its newest bar is more than 90 s old, "
+      "the slow lane is skipped for that pass and the log gets a clear `slow lane SKIPPED this pass: fast lane behind (...)` line.")
+    if lanes:
+        a(f"- Measured at snapshot {lanes.get('updated', '?')}: fast lane {lanes.get('fast_pairs')} pairs in "
+          f"**{lanes.get('fast_s')} s**, newest fast bar age {lanes.get('fast_newest_age_s')} s, "
+          f"failed {lanes.get('fast_failed')}; slow lane last slice {lanes.get('slow_slice_pairs')} pairs in "
+          f"{lanes.get('slow_slice_s')} s; last full slow pass {lanes.get('last_slow_pass_s')} s active "
+          f"at {lanes.get('last_slow_pass_at')}; slow lane skipped: {lanes.get('slow_skipped')}.")
+    a("")
+    a("Fast lane latest-bar age at this report snapshot (seconds, limit 90 s):")
+    a("")
+    a("| Fast pair | Rows | Last bar (UTC) | Age (s) |")
+    a("|---|---|---|---|")
+    for p in CONTEST_13 + ["SUSD"]:
+        r = db.get(p)
+        if r:
+            a(f"| {p} | {r[1]} | {iso(r[3])} | {now - r[3]} |")
+        else:
+            a(f"| {p} | 0 | - | - |")
+    a("")
+    if lane_log_tail:
+        a("Latest collector log lines:")
+        a("")
+        a("```")
+        for ln in lane_log_tail:
+            a(ln)
+        a("```")
+        a("")
     a("## First new bars check")
     a("")
     a("| Pair | Rows | First bar (UTC) | Last bar (UTC) | Age at check (s) |")
@@ -129,9 +188,11 @@ def main() -> None:
       "(Kraken OHLC returns only a zero placeholder bar).")
     bad = sorted(p for p in pairs if p in db and now - db[p][3] > 300)
     a(f"- Pairs with latest bar older than 300 s (the 5-minute rule) at check: {', '.join(bad) if bad else 'none'}.")
-    a(f"- Oldest latest bar at check: {max((now - db[p][3]) for p in pairs if p in db)} s (a full pass takes about 106 s plus a 30 s rest).")
+    a(f"- Oldest latest bar at check: {max((now - db[p][3]) for p in pairs if p in db)} s "
+      "(the slow lane cycles behind the fast lane; the fast lane runs each minute).")
+    a(f"- VOOIUSD is kept in `pairs40.json` and is marked no data (0 rows stored).")
     a("")
-    a("## 1-minute backfill of the 538 new pairs")
+    a("## 1-minute backfill of the 538 new pairs (OHLC, latest ~12 hours)")
     a("")
     a("Source: Kraken public OHLC API, interval=1, no `since`. Kraken returns at most the latest "
       "720 committed bars plus the current bar (about 12 hours); `since` cannot reach older bars. "
@@ -152,6 +213,42 @@ def main() -> None:
             a(f"| {p} | {r[1]} | {iso(r[2])} | {iso(r[3])} | {added} |")
         else:
             a(f"| {p} | 0 | - | - | 0 |")
+    a("")
+    a("## Deeper 1-minute backfill from Trades (new coins only)")
+    a("")
+    a("Route: `sandbox/backfill_1m.py --new-coins --tag new_coins_2026_12_22`. "
+      "It reads the 538 new pairs (581 minus the 43 old pairs) and rebuilds 1-minute bars from "
+      "Kraken `/0/public/Trades` prints, starting at the earliest tape Kraken serves (2026-08-13 00:00 UTC) and moving forward.")
+    a("")
+    a("- New files only: DB `sandbox/sandbox_new_coins_2026_12_22.db`, log "
+      "`sandbox/logs/backfill_new_coins_2026_12_22.log`, progress `sandbox/progress_new_coins_2026_12_22.json`. "
+      "The live store `kraken_scout/ohlcv_cache.db` and old `sandbox/progress.json` are not modified.")
+    a("- Resumable: per-pair cursor is saved with each page, so a stop continues where it left off. "
+      "Bars are written only to the new DB.")
+    if trades:
+        a(f"- Snapshot at {trades.get('updated', '?')}: calls {trades.get('calls')}, bars {trades.get('bars')}, "
+          f"measured rate **{trades.get('calls_per_second')} calls/s**.")
+        a(f"- Tape start: {trades.get('tape_start_utc')} (earliest Trades history Kraken serves). "
+          f"Coverage so far: {trades.get('pair_days_covered')} of {trades.get('pair_days_total')} pair-days; "
+          f"cursor range {trades.get('oldest_cursor_utc')} to {trades.get('newest_cursor_utc')}; "
+          f"pairs done {trades.get('pairs_done')}/{trades.get('pairs_total')}.")
+        eta_s = trades.get("estimated_seconds_left")
+        if eta_s:
+            eta_at = datetime.now(timezone.utc).timestamp() + eta_s
+            a(f"- Estimated calls left: {trades.get('estimated_calls_left')}; estimated time left: "
+              f"{eta_s} s (~{eta_s / 3600:.1f} h); expected finish around "
+              f"{datetime.fromtimestamp(eta_at, timezone.utc):%Y-%m-%d %H:%M} UTC "
+              "(early estimate, it will change as more low-volume pairs are reached).")
+        else:
+            a("- Estimated finish: not enough coverage yet for the ETA formula; the job is running in the background.")
+    if trades_log_tail:
+        a("")
+        a("Latest Trades backfill log lines:")
+        a("")
+        a("```")
+        for ln in trades_log_tail:
+            a(ln)
+        a("```")
     a("")
     a("## Full target list (581 names)")
     a("")

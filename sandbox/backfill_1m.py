@@ -39,6 +39,9 @@ DB = ROOT / "sandbox.db"
 LOGDIR = ROOT / "logs"
 LOGDIR.mkdir(exist_ok=True)
 HB = LOGDIR / "backfill.hb"       # the down alert reads this age
+LOGFILE = LOGDIR / "backfill.log"
+PROGRESS_FILE = ROOT / "progress.json"
+LOCKFILE = LOGDIR / "backfill.lock"
 
 API = "https://api.kraken.com/0/public/Trades"
 START_NS = int(datetime(2026, 8, 13, tzinfo=timezone.utc).timestamp() * 1_000_000_000)
@@ -59,6 +62,17 @@ EXTRA_WIRE = ["BONKUSD", "PUMPUSD", "PENGUUSD", "ALGOUSD", "XPLUSD", "XLMUSD",
               "ONDOUSD", "WLDUSD", "DOTUSD", "FILUSD", "WIFUSD", "LINKUSD",
               "ICPUSD", "TIAUSD", "RENDERUSD", "LDOUSD", "APTUSD", "LTCUSD",
               "ATOMUSD"]
+
+# The 43 pairs collected before 2026-12-22 (used by --new-coins).
+OLD_43 = {
+    "BONKUSD", "PUMPUSD", "PENGUUSD", "ALGOUSD", "XPLUSD", "XRPUSD",
+    "XLMUSD", "ADAUSD", "ENAUSD", "ARBUSD", "HBARUSD", "TRXUSD", "SUIUSD",
+    "POLUSD", "GRASSUSD", "CRVUSD", "FARTCOINUSD", "SEIUSD", "OPUSD",
+    "PYTHUSD", "NEARUSD", "JUPUSD", "MOODENGUSD", "ONDOUSD", "WLDUSD",
+    "DOTUSD", "FILUSD", "WIFUSD", "LINKUSD", "ICPUSD", "TIAUSD", "SOLUSD",
+    "RENDERUSD", "UNIUSD", "LDOUSD", "APTUSD", "HYPEUSD", "AVAXUSD",
+    "LTCUSD", "ATOMUSD", "TRUMPUSD", "ETCUSD", "SUSD",
+}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS ohlcv1m (
@@ -91,7 +105,7 @@ CREATE TABLE IF NOT EXISTS reject (
 def log(msg: str) -> None:
     line = f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S} {msg}"
     print(line, flush=True)
-    with (LOGDIR / "backfill.log").open("a", encoding="utf-8") as fh:
+    with LOGFILE.open("a", encoding="utf-8") as fh:
         fh.write(line + "\n")
     try:
         HB.write_text(str(time.time()), encoding="utf-8")
@@ -319,29 +333,57 @@ def write_progress(con, pairs, calls, rows_added, t0, rate) -> None:
     """Progress + ETA from the measured calls per day of tape."""
     now_ns = int(time.time() * 1e9)
     total_days = (now_ns - START_NS) / DAY_NS
-    need = 0.0
+    sum_covered = 0.0
+    sum_calls = 0.0
+    done_pairs = 0
     per = {}
+    oldest_cursor = None
+    newest_cursor = None
     for pair, _ in pairs:
-        row = con.execute("SELECT next_since_ns, calls FROM cursor WHERE pair=?",
+        row = con.execute("SELECT next_since_ns, calls, done FROM cursor WHERE pair=?",
                           (pair,)).fetchone()
         if not row:
             continue
         covered = max(0.0, (row[0] - START_NS) / DAY_NS)
+        covered = min(covered, total_days)
         cpd = (row[1] / covered) if covered > 0.5 else None
         per[pair] = {"covered_days": round(covered, 2), "calls": row[1],
+                     "done": row[2],
                      "calls_per_day": round(cpd, 1) if cpd else None}
-        if cpd:
-            need += cpd * max(0.0, total_days - covered)
+        sum_covered += covered
+        sum_calls += row[1]
+        if row[2]:
+            done_pairs += 1
+        if oldest_cursor is None or row[0] < oldest_cursor:
+            oldest_cursor = row[0]
+        if newest_cursor is None or row[0] > newest_cursor:
+            newest_cursor = row[0]
+    pair_days_total = len(pairs) * total_days
+    pair_days_left = max(0.0, pair_days_total - sum_covered)
+    if sum_covered >= 1.0 and sum_calls > 0:
+        calls_per_day = sum_calls / sum_covered
+        need = calls_per_day * pair_days_left
+    else:
+        calls_per_day = None
+        need = 0.0
     doc = {
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "calls": calls, "bars": rows_added,
         "calls_per_second": round(rate, 2),
         "days_of_tape": round(total_days, 1),
+        "tape_start_utc": datetime.fromtimestamp(START_NS / 1e9, timezone.utc).isoformat(),
+        "pair_days_total": round(pair_days_total, 1),
+        "pair_days_covered": round(sum_covered, 1),
+        "pairs_done": done_pairs,
+        "pairs_total": len(pairs),
+        "oldest_cursor_utc": datetime.fromtimestamp(oldest_cursor / 1e9, timezone.utc).isoformat() if oldest_cursor else None,
+        "newest_cursor_utc": datetime.fromtimestamp(newest_cursor / 1e9, timezone.utc).isoformat() if newest_cursor else None,
+        "calls_per_day_measured": round(calls_per_day, 1) if calls_per_day else None,
         "estimated_calls_left": int(need),
         "estimated_seconds_left": int(need / rate) if rate else None,
         "pairs": per,
     }
-    (ROOT / "progress.json").write_text(json.dumps(doc, indent=1))
+    PROGRESS_FILE.write_text(json.dumps(doc, indent=1))
 
 
 def status(pairs: list) -> None:
@@ -373,7 +415,7 @@ def status(pairs: list) -> None:
 def claim_lock(force: bool = False) -> bool:
     """One writer only. Two writers double every page into the bar volume."""
     import os
-    lock = LOGDIR / "backfill.lock"
+    lock = LOCKFILE
     if lock.exists() and not force:
         try:
             pid = int(lock.read_text().strip())
@@ -393,9 +435,25 @@ def main() -> None:
     ap.add_argument("--pairs", nargs="*", default=None)
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--with-extras", action="store_true")
+    ap.add_argument("--new-coins", action="store_true",
+                    help="pairs added on 2026-12-22 only (pairs40.json minus OLD_43)")
+    ap.add_argument("--tag", default=None,
+                    help="use new files with this tag (dB, log, progress, lock, heartbeat)")
     ap.add_argument("--force", action="store_true", help="run even if the lock looks held")
     a = ap.parse_args()
+    global DB, HB, LOGFILE, PROGRESS_FILE, LOCKFILE
+    if a.tag:
+        tag = re.sub(r"[^A-Za-z0-9_.-]", "_", a.tag)
+        DB = ROOT / f"sandbox_{tag}.db"
+        HB = LOGDIR / f"backfill_{tag}.hb"
+        LOGFILE = LOGDIR / f"backfill_{tag}.log"
+        PROGRESS_FILE = ROOT / f"progress_{tag}.json"
+        LOCKFILE = LOGDIR / f"backfill_{tag}.lock"
+        LOGDIR.mkdir(exist_ok=True)
     pairs = list(REQUIRED)
+    if a.new_coins:
+        all_pairs = json.loads((ROOT / "pairs40.json").read_text(encoding="utf-8"))
+        pairs = [(p, p) for p in all_pairs if p not in OLD_43]
     if a.with_extras:
         have = {p for p, _ in pairs}
         pairs += [(w, w) for w in EXTRA_WIRE if w not in have]
@@ -411,7 +469,7 @@ def main() -> None:
         run(pairs, a.calls, a.days)
     finally:
         try:
-            (LOGDIR / "backfill.lock").unlink()
+            LOCKFILE.unlink()
         except OSError:
             pass
 

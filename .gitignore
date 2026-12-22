@@ -111,6 +111,7 @@ _probe_state_dir/
 sandbox/prints.db
 sandbox/prints_back.db
 sandbox/sandbox.db
+sandbox/progress_new_coins_*.json
 sandbox/*.db-shm
 sandbox/*.db-wal
 sandbox/race_bars.npz
