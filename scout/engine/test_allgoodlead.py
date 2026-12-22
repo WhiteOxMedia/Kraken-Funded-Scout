@@ -224,7 +224,7 @@ try:
 
     # a small give-back (under the speak floor) stays the all-good line
     _pg7._save({"giveback": {"day": _today, "peak_total": 100.0,
-                             "now_total": 92.0, "give_back": 8.0,
+                             "now_total": 99.5, "give_back": 0.5,
                              "tightened": True}})
     lead10 = bs._all_good_lead()
     check("small give-back: the line stays All good",

@@ -3,6 +3,7 @@ teeth, the time-box revert, and the evidence bundle's immutability —
 the profit_guard state sandboxed through its own explicit-override
 seam (the Sep-24 pattern), production files never touched."""
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -12,6 +13,10 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 
+# Old rule-math pins: keep the two new plate dials OFF so live data
+# (capture ratio / burial alpha) cannot change the baseline expected values.
+os.environ["BURIAL_ALPHA_WIRED"] = "0"
+os.environ["CAPTURE_RATIO_WIRED"] = "0"
 import auto_adjust as aa
 import profit_guard as pg
 

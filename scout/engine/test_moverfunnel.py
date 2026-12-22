@@ -85,7 +85,7 @@ check("old bounce fast path removed", "Bounce fast path" not in src)
 check("bounce list folded into the funnel (losers join the runners)",
       'cached_loser_pairs' in src and "_mover_cands.append((_bp, -5.0))" in src)
 check("funnel stamps the tide on writes (the funnel's own write + the send_alert stamp it shares)",
-      'tide_state=(_tsw or "UNKNOWN")' in src
+      '"tide_state": (_tsw or "UNKNOWN")' in src
       and 'tide_state=_tide_stamp' in src)
 check("the lockout is retired — the gate call stays for the re-entry display",
       "rotation_gate(asset)" in src and "RETIRED" in src

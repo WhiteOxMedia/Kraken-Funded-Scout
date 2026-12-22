@@ -1,0 +1,66 @@
+OLD-FAILURE RECORD — 2026-12-21 clean full battery — NOT A LIVE RULE
+
+This is an old-failure record only. It is not a live rule, not a new rule, and not a trading instruction.
+One line per old failure (61).
+
+- `diag_coderabbit_backlog` — FAIL step 2 - monero_project: no commit waits more than 24h for review [31 open commit(s), oldest 681.8h: 8fd0252, ba1bbe2, 653473b, 621a43a, b693173] | ACTION: the reviewer service has n...
+- `diag_dialaudit` — toggle's key. The bridge's gate answers to exit_watch alone. | | FINDINGS PRESENT
+- `diag_silentpass` — line 538: bare silent `except: pass` — no name to log, no tuple to narrow | line 554: bare silent `except: pass` — no name to log, no tuple to narrow | RESULT: 2 finding(s)
+- `diag_smoketier` — DONE
+- `diag_stshadow` — PASS secrets_utils.py: every st.<attr> it uses is on the analyzer's watch-list | PASS FLEET CLEAN: 20 production module(s) — no scope binds a local st and calls st widgets (the swallowed-...
+- `diag_testleaks` — L30: UNGUARDED ENV: os.environ['SCOUT_PENDING_BUYS_FILE'] | | TOTAL: 152 finding(s) across the suites above.
+- `test_advisorybrain` — EXIT-CODE-BLIND: prints 1 failed, exits 0
+- `test_apptest` — RESULT: 246 passed, 1 failed | done | 2026-12-21 18:29:03.904 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode. | 2026-12-21 18:29:03.9...
+- `test_bootfacts` — LEDGER LEAK: contest_account.json contest_id moved 2026-12-20T09:25:36 ->
+- `test_boundaryexam` — LEDGER LEAK: contest_account.json contest_id moved -> 2026-12-20T09:25:36
+- `test_charter_signal_push` — FAIL 10.2 the identical repeat was NOT throttled — it emitted again (throttling is for delivered alerts, not for silence) | PASS 8.5 push_client's every FILE write API (text/bytes/replace...
+- `test_climbgoal` — ^^^^^^^^^^^^ | AttributeError: module 'climb_out' has no attribute '_goal_for'
+- `test_climbout` — EXIT-CODE-BLIND: prints 2 failed, exits 0
+- `test_commitgate` — >720s
+- `test_confirmwindow` — RESULT: 17 passed, 1 failed
+- `test_contest_window` — PASS missing dedupe keys stay UNIQUE per call (both trades apply) | | RESULT: 36 passed, 3 failed
+- `test_costdrivers` — >420s
+- `test_dailylock` — RESULT: 25 passed, 3 failed
+- `test_dangerzone` — EXIT-CODE-BLIND: prints 31 failed, exits 0
+- `test_dcagate` — RESULT: 9 passed, 1 failed
+- `test_depth_gate` — PASS: a line must name its window | == 2 and 3. the capacity is the window's share, not one bar == | 60-minute median turnover $0.00 over 0 windows | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | Asser...
+- `test_entrystamp` — PASS 7.6 both fire routes pass it through | | RESULT: 25 passed, 1 failed | DEATH FLOOR WATCH: EQ2 — mark-to-market equity unavailable for EQ/USD; the halt line is $985.00. Entries stay o...
+- `test_exitwatch` — | 25 checks, 2 fail | 23 pass, 2 fail | ⏱ EXIT WATCH TOOK ITS OWN TICK: the loop was 1s past the last light pass (mover scan or tournament holding it) — the exit gates run NOW, not when t...
+- `test_fastfunnel` — EXIT-CODE-BLIND: prints 5 failed, exits 0
+- `test_five_jobs_20261221` — FAIL 5.2 _tidebarweekly.txt exists and is fresh | | 23 pass, 2 fail
+- `test_gatestrips` — PASS broken helper: strips render tagless, never raise | | RESULT: 31 passed, 11 failed | File "<string>", line 35, in _pick_card | NameError: name '_read_goal_pct' is not defined
+- `test_getoutrow` — FAIL D control: journaled flips only with that receipt | | 15 pass, 4 fail
+- `test_goalgame` — RESULT: 21 passed, 4 failed
+- `test_hindsightapi` — >420s
+- `test_holdfunnel` — PASS both sizing rules use it (no raw float comparison left on the bar) [7] | | 37 pass, 2 fail
+- `test_jackpotplate` — PASS 6.1 the live view obeys the whitelist: ['community_contribution', 'next_drawing_at', 'seconds_remaining'] | PASS 6.2 the countdown is a real non-negative int against the live pool: j...
+- `test_journalrelease` — PASS NaN quick fails closed (a broken score closes, never opens) | PASS inf quick fails closed | PASS NaN floor fails closed | end = src.index("from indicators import ema as _ema3", start...
+- `test_liquid_universe` — FAIL 5.6 the running loop filters the universe before the bracket [-1] | FAIL 5.7 and logs what it dropped instead of shrinking silently | RESULT: 16 passed, 7 failed
+- `test_no_runtime_stash` — FAIL snapshot list is empty (no leaked snapshots); ref=False reflog=True; one old entry present; RESULT: 3 passed, 1 failed
+- `test_pas` — FAIL 5b a row that predates PAS renders the dash, never a fake 0 None | FAIL 5c the existing block survives: the grade, the rotation line, the streak, the recent strip and the money lines...
+- `test_paytranche` — PASS the pure rule lives in contest_account with the other sizing rules | | 33 pass, 1 fail
+- `test_phantommirror` — RESULT: 31 passed, 1 failed
+- `test_plandrift` — PASS no fire is skipped, sized or closed by the drift report | | 49 pass, 2 fail
+- `test_planspent` — PASS the gate never touches a stop, a size or a goal | | 46 pass, 1 fail
+- `test_popupbrain` — RESULT: 32 passed, 2 failed
+- `test_positionscale` — RESULT: 33 passed, 3 failed
+- `test_profitguard` — (real guard state restored byte-exact) | PASS 10.9: LIVE: the real guard state survived the probe untouched | 110 passed, 3 failed
+- `test_protected_extension_gate` — FAIL 3.2 the gate study is LF-pure | | RESULT: 21 passed, 1 failed
+- `test_pytestsafe` — FAIL NO test_*.py carries an import-time exit (the collection kill) [('test_audit_20261219.py', [('raise SystemExit', 134)]), ('test_auto_tune_wiring.py', [('sys.exit', 289)]), ('test_boo...
+- `test_referee_gfdelta` — PASS 5.3 the notyet line names the span and the ask | | RESULT: 19 passed, 3 failed
+- `test_releaseprov` — PASS the eased-gate labels are the WIRED journal gates | | RESULT: 19 passed, 2 failed
+- `test_retiredkept` — ~~~~~~^^^^^^^^^^^^^^^^^ | KeyError: 'start_balance'
+- `test_riskcaplabel` — RESULT: 18 passed, 7 failed
+- `test_scout_audit` — PASS read record fields match | PASS rejection recorded | FAIL helper exists | ^^^^^^^^^^^^^^^^^^^^^^^^^^ | AttributeError: module 'background_scanner' has no attribute '_build_evidence_c...
+- `test_scout_docs` — == 2. CONSTANTS: named dials exist AND carry the documented values == | == 3. THE LADDER CHAIN: doc and exit-synthesis contract agree == | == 4. THE EVIDENCE STANCE == | raise TimeoutExpi...
+- `test_sink_hygiene` — FAIL 1.5 the shared bridge's own files ride its __file__ too (DB_PATH and KILL_SWITCH_FILE derive from the module's home — parent.parent hosts the scout sibling, the SAME EXPRESSION works...
+- `test_soldpnl` — RESULT: 12 passed, 2 failed
+- `test_surething` — ^^^^^^^^^^^^^^^^^^^^ | AttributeError: module 'background_scanner' has no attribute '_sure_thing_goal'
+- `test_surethingautorefit` — RESULT: 23 passed, 1 failed
+- `test_surethingdiag` — ^^^^^^^^^^^^^^^^^^^^^^^^^ | AttributeError: module 'background_scanner' has no attribute '_sure_thing_goal_tilt'
+- `test_takeit` — 1 FAILURES
+- `test_tide` — ~~^^^^^^^^^^^^^^^^^^^^ | KeyError: '_sure_thing_scan'
+- `test_tidememory` — RESULT: 51 passed, 1 failed
+- `test_trailk_sweep` — PASS 4.4 at +2% peak the width ratchets to 1.5 and stays there | PASS 4.5 sub-entry highs and dead entries fall back to the base width | RESULT: 19 passed, 1 failed
+- `test_weakpace` — PASS a tighter guard ceiling still binds first (and is not reported as the configured cap) [capped=0.0 the $17 pace bar needs $1,062 at +1.6%, but the -3] | | 40 pass, 1 fail | 08:16 PM [...
+- `test_worthdial` — ~~~~~~^^^^^^^^^^^^^^^^^ | KeyError: 'start_balance'

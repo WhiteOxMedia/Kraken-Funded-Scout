@@ -32,6 +32,8 @@ PULSE = HERE / "scanner_pulse.json"
 MST = ZoneInfo("America/Denver")
 PY314 = Path(r"C:\Python314\python.exe")
 SCANNER_STALE_S = 900
+SCANNER_BOOT_GRACE_S = 180
+SCANNER_LOCK = HERE / "scanner.lock"
 LOOP_S = 20.0
 
 
@@ -121,7 +123,16 @@ def check_once(dry_run: bool = False) -> list[dict]:
         pulse_age = time.time() - PULSE.stat().st_mtime
     except OSError:
         pulse_age = None
-    scanner_down = not scanner or (pulse_age is not None and pulse_age > SCANNER_STALE_S)
+    lock_age = None
+    try:
+        lock_age = time.time() - SCANNER_LOCK.stat().st_mtime
+    except OSError:
+        pass
+    booting = (bool(scanner) and lock_age is not None
+               and lock_age < SCANNER_BOOT_GRACE_S)
+    scanner_down = (not scanner or
+                    (not booting and pulse_age is not None
+                     and pulse_age > SCANNER_STALE_S))
     if scanner_down:
         reason = "process missing" if not scanner else f"pulse {pulse_age / 60:.1f}m old"
         killed = [] if dry_run else _kill("background_scanner.py")

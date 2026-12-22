@@ -269,7 +269,7 @@ check("6.8 the alert route judges every buy at the choke point before any write"
       and _send.index("_bk_gate.evaluate(") < _send.index("write_buy_signal"))
 check("6.9 the mover route is judged BEFORE its bridge write, and only once",
       'route="mover-bridge"' in _src
-      and _src.index('route="mover-bridge"') < _src.index("sid = write_buy_signal(")
+      and _src.index('route="mover-bridge"') < _src.index("sid = _write_confirmed_buy_bridge(")
       and _src.count('route="mover-bridge"') == 1
       and "_m_gate_ok" not in _src)
 check("6.10 the crown's refusal is journalled by the same choke, under its own route",

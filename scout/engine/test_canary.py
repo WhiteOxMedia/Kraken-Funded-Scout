@@ -13,6 +13,9 @@ artifacts/canary/ (the CANARY_RUNS_DIR seam).
 """
 import json
 import os
+# Old canary pins: keep live plate dials OFF so no live OHLCV read changes the baseline.
+os.environ["BURIAL_ALPHA_WIRED"] = "0"
+os.environ["CAPTURE_RATIO_WIRED"] = "0"
 import shutil
 import sys
 import tempfile
