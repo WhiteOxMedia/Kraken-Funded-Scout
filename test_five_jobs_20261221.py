@@ -188,9 +188,9 @@ check("4.1 health panel reads the result file",
       and any("process:scanner" in ln for ln in health_lines),
       health_lines[:3])
 book_lines = ns["_paper_books_lines"]()
-check("4.2 paper panel reads all 11 paper book tallies",
-      book_lines and "11 paper forward books" in book_lines[0]
-      and sum(1 for x in book_lines if "<b>" in x) == 11,
+check("4.2 paper panel reads all 12 paper book tallies",
+      book_lines and "12 paper forward books" in book_lines[0]
+      and sum(1 for x in book_lines if "<b>" in x) == 12,
       book_lines[0] if book_lines else "")
 check("4.3 paper panel includes key, coin, settings, balance, trades, WR, "
       "open and pass status",

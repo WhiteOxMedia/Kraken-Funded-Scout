@@ -110,7 +110,7 @@ st = read_state()
 check("a manual balance save keeps the SAME contest_id",
       st["contest_id"] == here and abs(st["current_balance"] - 1234.0) < 1e-9)
 check("a manual save keeps the same start_balance (the death line stands)",
-      abs(st["start_balance"] - 1000.0) < 1e-9)
+      abs(st["contest_size"] - 1000.0) < 1e-9)
 
 # ── 6. a NEW contest resets balance + stamp + Hail Mary ───────────────
 
@@ -142,7 +142,7 @@ if _repo_watch.exists():
 
 s2 = ca.new_contest(10000)
 check("new_contest(10000) resets to the FULL 10k start",
-      s2["current_balance"] == 10000.0 and s2["start_balance"] == 10000.0)
+      s2["current_balance"] == 10000.0 and s2["contest_size"] == 10000.0)
 check("the new window stamps a FRESH contest_id",
       s2["contest_id"] != here)
 st = read_state()
@@ -262,7 +262,7 @@ def _fn_src(name):
 check("every balance writer runs under the state lock",
       all("with _StateLock() as _lk:" in _fn_src(n) for n in
           ("save_state", "new_contest", "reanchor_after_win",
-           "_apply_pnl", "capture_peak")))
+           "_apply_pnl", "capture_contest_high")))
 
 # BUSY: a fresh LIVE holder's lock survives the retries -> honest skip
 # (the fixture carries OUR pid: a dead writer's lock would be taken over

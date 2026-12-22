@@ -258,6 +258,7 @@ def _account(state: dict) -> dict:
     start = float(state["start_balance"])
     return {
         "tier": int(round(start)),
+        "contest_size": start,
         "start_balance": start,
         "current_balance": float(state["current_balance"]),
         "contest_id": f"{state['contest_start']}T00:00:00-07:00",

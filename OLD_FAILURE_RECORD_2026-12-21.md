@@ -1,0 +1,58 @@
+# Old Scout battery failures — 2026-12-21 full run
+
+Old failures only, one line each. No fixes or new rules are proposed here.
+
+- `diag_coderabbit_backlog` — FAIL step 2 - monero_project: 31 open commits wait more than 24h for review (oldest 679.1h).
+- `diag_silentpass` — bare silent `except: pass` at lines 538 and 554; 2 findings.
+- `diag_smoketier` — prints DONE and exits 1.
+- `diag_testleaks` — 152 findings, including unguarded `SCOUT_PENDING_BUYS_FILE` env at L30.
+- `test_advisorybrain` — prints 1 failed and exits 0 (exit-code-blind).
+- `test_apptest` — 246 passed, 1 failed.
+- `test_bootfacts` — solo rerun: 17 passed, 1 failed; `realistic pace clause` expects `pace 240 a day` but the line says `pace 17 a day`.
+- `test_charter_signal_push` — 5 failed checks; repeat GET OUT throttle and no-topic charter checks fail.
+- `test_climbgoal` — `climb_out` has no attribute `_goal_for`.
+- `test_climbout` — prints 2 failed and exits 0 (exit-code-blind).
+- `test_commitgate` — timeout over 720s.
+- `test_confirmwindow` — 17 passed, 1 failed.
+- `test_contest_window` — schema-key updates are in place; 3 old failures remain (app.py tier-select pins and new_contest lock-source pin).
+- `test_costdrivers` — timeout over 420s.
+- `test_dailylock` — 25 passed, 3 failed.
+- `test_dangerzone` — prints 31 failed and exits 0 (exit-code-blind).
+- `test_dcagate` — 9 passed, 1 failed.
+- `test_depth_gate` — 60-minute median turnover $0.00 over 0 windows; capacity check fails.
+- `test_entrystamp` — 25 passed, 1 failed; EQ2 mark-to-market equity unavailable row.
+- `test_exitwatch` — solo rerun: 24 pass, 1 fail; blocked mover scan starves the watch past the tick bound (gaps ~0.57s vs bound 0.53s).
+- `test_fastfunnel` — prints 5 failed and exits 0 (exit-code-blind).
+- `test_gatestrips` — 31 passed, 11 failed; `_pick_card` hits `NameError: _read_goal_pct`.
+- `test_getoutrow` — 15 pass, 4 fail; D control journaled flips without receipt.
+- `test_goalgame` — 21 passed, 4 failed.
+- `test_hindsightapi` — TimeoutError: timed out.
+- `test_holdfunnel` — 37 pass, 2 fail.
+- `test_jackpotplate` — failure in the plate view checks.
+- `test_journalrelease` — fails in the journal release source checks.
+- `test_liquid_universe` — 16 passed, 7 failed; loop does not filter the universe before the bracket and does not log dropped pairs.
+- `test_no_runtime_stash` — leaked runtime snapshot entry present (old record: ref=False, reflog=True, one entry).
+- `test_pas` — row predating PAS renders a fake 0; existing block checks fail.
+- `test_paytranche` — 33 pass, 1 fail.
+- `test_phantommirror` — 31 passed, 1 failed.
+- `test_plandrift` — 49 pass, 2 fail.
+- `test_planspent` — 46 pass, 1 fail.
+- `test_popupbrain` — 32 passed, 2 failed.
+- `test_positionscale` — 33 passed, 3 failed.
+- `test_profitguard` — 110 passed, 3 failed.
+- `test_protected_extension_gate` — 21 passed, 1 failed; gate study is not LF-pure.
+- `test_pytestsafe` — test files carry import-time exits (`SystemExit` / `sys.exit`).
+- `test_referee_gfdelta` — 19 passed, 3 failed.
+- `test_releaseprov` — 19 passed, 2 failed.
+- `test_retiredkept` — `KeyError: start_balance`.
+- `test_riskcaplabel` — 18 passed, 7 failed.
+- `test_scout_audit` — `background_scanner` has no attribute `_build_...`.
+- `test_scout_docs` — suite-doc sync checks fail (timeout bytes decode and prefs-empty contract).
+- `test_sink_hygiene` — shared bridge file-path check fails (DB_PATH / KILL_SWITCH_FILE derive from parent.parent).
+- `test_soldpnl` — 12 passed, 2 failed.
+- `test_takeit` — prints 1 FAILURES.
+- `test_tide` — `KeyError: _sure_thing_scan`.
+- `test_tidememory` — 51 passed, 1 failed.
+- `test_trailk_sweep` — 19 passed, 1 failed.
+- `test_weakpace` — 40 pass, 1 fail; strict/weak pace checks.
+- `test_worthdial` — `KeyError: start_balance`.

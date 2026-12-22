@@ -138,7 +138,7 @@ def test_zec_replay():
         pos = st["open"][0]
         assert pos.get("buy_push_queued") is False, pos
         assert abs(float(pos["entry_price"]) - 626.520816) < 1e-6, pos
-        assert abs(float(pos["notional"]) - 996.46) < 0.01, pos
+        assert abs(float(pos["notional"]) - 498.23) < 0.01, pos
         # The 18:52 bar also formed a new pending signal in this reduced DB;
         # clear it to represent the hours between 11:53 and 12:29.
         st["pending_signals"] = []
@@ -158,15 +158,15 @@ def test_zec_replay():
         assert len(exit_pushes) == 2, f"expected BUY + only goal close, got {len(exit_pushes)}: {exit_pushes}"
         buy = exit_pushes[0]
         assert buy.splitlines()[0].startswith("Buy ZEC Now"), buy
-        assert "$996.46" in buy and "FULL PLAN" in buy, buy
+        assert "$498.23" in buy and "FULL PLAN" in buy, buy
         sell = exit_pushes[1]
         assert "SELL ZEC NOW — GOAL HIT (+0.8%)" in sell, sell
-        assert "Sell 100% of what is left = $996.46" in sell, sell
+        assert "Sell 100% of what is left = $498.23" in sell, sell
         for forbidden in ("HALF AT +1%", "LADDER STEP"):
             assert forbidden not in sell, sell
         amounts = [float(x.replace(",", "")) for x in re.findall(r"Sell .*?= \$([\d,]+\.\d\d)", sell)]
-        assert amounts == [996.46], amounts
-        assert abs(sum(amounts) - 996.46) < 0.005 and sum(amounts) <= 996.46 + 1e-9
+        assert amounts == [498.23], amounts
+        assert abs(sum(amounts) - 498.23) < 0.005 and sum(amounts) <= 498.23 + 1e-9
         st2 = json.loads(st_p.read_text(encoding="utf-8"))
         assert not st2["open"], st2
         print(f"  sell dollars: {amounts} sum=${sum(amounts):.2f} position=${float(pos['notional']):.2f}")

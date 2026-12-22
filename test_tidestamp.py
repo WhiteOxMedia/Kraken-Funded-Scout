@@ -97,7 +97,7 @@ check("write works on migrated old DB", sid3 is not None, sid3)
 
 # ── 4. scanner passes the tide at the bridge write ────────────────────
 src = open("background_scanner.py", encoding="utf-8").read()
-check("scanner stamps the bridge write", 'tide_state=(_tsw or "UNKNOWN")' in src)
+check("scanner stamps the bridge write", '"tide_state": (_tsw or "UNKNOWN")' in src)
 check("scanner stamps the fleet pct", "tide_pct=_tpw" in src)
 
 # ── 5. the tide guards — BOTH layers (restored Sep 4: the reader's
