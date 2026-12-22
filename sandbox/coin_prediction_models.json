@@ -1317,6 +1317,92 @@
      "live_config_changed": false
     }
    }
+  ],
+  "AVAXUSD": [
+   {
+    "model_id": "avax_dip_w15_x2p5_p025_g5_h90_funded",
+    "coin": "AVAXUSD",
+    "pair": "AVAX/USD",
+    "status": "proven_contest_setup",
+    "family": "hump_and_dip",
+    "pattern": "dip",
+    "shape": "hump and dip",
+    "candle": "1m",
+    "params": {
+     "window_min": 15,
+     "entry_move_pct": 2.5,
+     "pullback_frac": 0.25,
+     "pullback_pct": 0.625,
+     "stop_pct": 2.5,
+     "goal_pct": 5.0,
+     "hold_min": 90
+    },
+    "goal_pct": 5.0,
+    "goal": 0.05,
+    "stop_pct": 2.5,
+    "horizon_bars": 90,
+    "hold_min": 90,
+    "exit": {
+     "goal_pct": 5.0,
+     "stop_pct": 2.5,
+     "hold_min": 90
+    },
+    "rule_label": "AVAXUSD dip W15 X2.5% pullback 0.25 of X (0.625%), goal 5%, hold 90 minutes, stop 2.5%",
+    "entry_rule": "15-minute window; dip 2.5% from the prior high (X=2.5%); pullback 0.25 of X = 0.625%; enter next 1m open; one position at a time; stop 2.5%.",
+    "exit_rule": "Goal +5%; stop 2.5%; hold cap 90 minutes; Funded fee 0.08% round trip.",
+    "source": "Kraken-Funded-Scout/sequence_2026_12_21/SEQUENCE_AVAXDIP_TIERS_RAMBO_REPORT.md; SEQUENCE_AVAXDIP_STARTS_RAMBO_REPORT.md; SEQUENCE_AVAXDIP_CONTEST_RAMBO_REPORT.md",
+    "source_tune": {
+     "net_pct": 0.7291,
+     "n": 29,
+     "trades": 29
+    },
+    "source_test": {
+     "net_pct": 1.1175,
+     "n": 19,
+     "trades": 19,
+     "shuffle_max_pct": 0.8871
+    },
+    "quarters_pay": "4 of 4",
+    "quarters_total": 4,
+    "passes_at_all_four_sizes": true,
+    "passed_sizes": [
+     "1k",
+     "10k",
+     "25k",
+     "100k"
+    ],
+    "tier_results": {
+     "10k": {
+      "tune_net_pct": 0.7291,
+      "test_net_pct": 1.1175,
+      "test_n": 19,
+      "shuffle_max_pct": 0.8871,
+      "result": "PASS"
+     },
+     "25k": {
+      "tune_net_pct": 0.6799,
+      "test_net_pct": 1.0415,
+      "test_n": 19,
+      "shuffle_max_pct": 0.8081,
+      "result": "PASS"
+     },
+     "100k": {
+      "tune_net_pct": 0.6799,
+      "test_net_pct": 1.0415,
+      "test_n": 19,
+      "shuffle_max_pct": 0.8081,
+      "result": "PASS"
+     }
+    },
+    "proven_for": "contest",
+    "proven_at": "2026-12-21",
+    "recorded_at": "2026-12-21T20:46:31+00:00",
+    "source_created_at": "2026-12-21T20:04:26.151445+00:00",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false
+   }
   ]
  },
  "champion_rule": {
@@ -1339,7 +1425,7 @@
   },
   "updated_at": "2026-12-21T14:55:00+00:00"
  },
- "updated_at": "2026-12-21T17:17:36+00:00",
+ "updated_at": "2026-12-21T20:46:31+00:00",
  "family_relatives_paper_books": {
   "updated_at": "2026-12-21T17:17:36+00:00",
   "paper_only": true,

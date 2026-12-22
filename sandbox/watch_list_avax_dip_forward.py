@@ -5,8 +5,8 @@ Rule (AVAXUSD, 1m):
   * Track the lowest 1m close after the drop.  Turn up when a close is at or
     above the low * 1.00625 (0.625% pullback from the low).
   * Push/enter at the open of the next 1m bar (the next open is the push price).
-  * Goal +5%, stop -2%, hold cap 60 minutes (scan bars 1..60 after entry;
-    stop first on a same-minute tie; timeout at the close of the 60th bar).
+  * Goal +5%, stop -2%, hold cap 90 minutes (scan bars 1..90 after entry;
+    stop first on a same-minute tie; timeout at the close of the 90th bar).
   * One position, full $1,000 slot at $1,000 balance, 5% risk with the slot cap:
     order = min($1,000, 0.05 * balance / 0.02).
   * Cost 0.08% round trip, charged once on exit.
@@ -41,7 +41,7 @@ LOG_PATH = HERE / "logs" / "watch_list_avax_dip_forward.log"
 PID_PATH = HERE / "avax_dip_watch_list.pid"
 PASS_RULE_PATH = HERE / "watch_list_avax_dip_forward_pass_rule_2026_12_21.md"
 
-BOOK_KEY = "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h60"
+BOOK_KEY = "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h90"
 COIN = "AVAXUSD"
 PAIR = "AVAX/USD"
 MODEL_ID = BOOK_KEY + "_paper"
@@ -52,7 +52,7 @@ SLOT_USD = 1000.0
 RISK_PCT = 0.05
 STOP_FRAC = 0.02
 GOAL_FRAC = 0.05
-HOLD_MIN = 60
+HOLD_MIN = 90
 W_MIN = 15
 X_FRAC = 0.025
 PF_FRAC = 0.25
@@ -77,7 +77,7 @@ EXPECTED = {
 RULE_TEXT = (
     "AVAXUSD 1m: 15m drop 2.5% (close <= close 15m ago * 0.975), track lowest "
     "1m close, turn up at low * 1.00625, push/entry at next 1m open at the push "
-    "price; goal 5%, stop 2%, hold 60m, one position, full $1,000 slot at "
+    "price; goal 5%, stop 2%, hold 90m, one position, full $1,000 slot at "
     "$1,000 balance, 5% risk with slot cap; 0.08% round trip cost."
 )
 
@@ -164,9 +164,9 @@ def ensure_pass_rule_doc() -> None:
         "- Entry: close <= close 15 minutes ago * 0.975 (2.5% drop). Track the lowest 1m close; "
         "turn up when a close >= low * 1.00625 (0.625% pullback). Push/entry at the open of the "
         "next 1m bar; that next open is the push price.",
-        "- Exit: goal +5% (+ entry * 1.05), stop -2% (entry * 0.98), hold 60 minutes "
-        "(scan bars 1..60 after entry; stop first on a same-minute tie; timeout at the close "
-        "of the 60th bar).",
+        "- Exit: goal +5% (+ entry * 1.05), stop -2% (entry * 0.98), hold 90 minutes "
+        "(scan bars 1..90 after entry; stop first on a same-minute tie; timeout at the close "
+        "of the 90th bar).",
         "- Size: one position, order = min($1,000 slot, 0.05 * balance / 0.02). "
         "At $1,000 balance the order is $1,000.",
         "- Cost: 0.08% round trip, charged once on exit.",
@@ -612,7 +612,7 @@ def step_bar(state: dict, bar: dict, close_15m: float | None) -> None:
                        "signal_bar_ts": sig_ts, "signal_iso": ts_iso(sig_ts),
                        "next_bar_ts": ts})
 
-    # 2. Exit management for an open position (bars 1..60 after entry).
+    # 2. Exit management for an open position (bars 1..90 after entry).
     pos = state.get("open")
     if pos is not None and ts > int(pos["entry_ts"]):
         entry_px = float(pos["entry_px"])
