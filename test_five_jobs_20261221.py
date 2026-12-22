@@ -37,9 +37,8 @@ tmp_sandbox.mkdir()
 (tmp_root / "_tidebarweekly.json").write_text('{"ok": true}', encoding="utf-8")
 (tmp_bot / "plan_settings.json").write_text(
     json.dumps({"sleeves": {"1000": {"plan_id": "x"}}}), encoding="utf-8")
-for i in range(11):
-    (tmp_sandbox / f"paper_forward_family_rel{i}_tally.json").write_text(
-        "{}", encoding="utf-8")
+for name in d.PAPER_BOOK_EXPECTED:
+    (tmp_sandbox / name).write_text("{}", encoding="utf-8")
 old_sbx = d.SANDBOX
 d.SANDBOX = tmp_sandbox
 try:
