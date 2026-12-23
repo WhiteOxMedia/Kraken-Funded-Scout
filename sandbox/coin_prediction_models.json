@@ -1825,6 +1825,66 @@
     "live_config_changed": false,
     "recorded_at": "2026-12-23T01:51:28+00:00"
    }
+  ],
+  "ZECUSD": [
+   {
+    "model_id": "zec_fast_fresh_w48_m3.5_u0.10_g1.5_s1_h120",
+    "coin": "ZECUSD",
+    "pair": "ZEC/USD",
+    "status": "paper_rule_candidate",
+    "candidate_only": true,
+    "family": "own_rule_fast_fresh_tune_test",
+    "pattern": "momentum_move",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ZEC_FAST_FAMILY_TUNE_TEST_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_zec_fast_family_tune_test_2026_12_23.json",
+    "sweep_ref": "sequence_2026_12_21/sequence_zec_fast_family_tune_test_2026_12_23.py",
+    "params": {
+     "move_window_min": 48,
+     "move_pct": 3.5,
+     "push_usd": 0.1,
+     "goal_pct": 1.5,
+     "stop_pct": 1.0,
+     "hold_min": 120,
+     "wait_cap_min": 120
+    },
+    "plain_rule": "Buy ZECUSD when the 1m close is +3.5% above the close 48 minutes before; watch row at the signal close; enter when the row shows +$0.10 profit (wait cap 120 minutes); goal +1.5%, stop -1%, hold 120 minutes.",
+    "tune_half": {
+     "window": "2026-09-21 to 2026-11-15",
+     "days": 56,
+     "starts": 12,
+     "passes": 6,
+     "median_days": 26.1587,
+     "net_usd": 178.52,
+     "trades": 62,
+     "floor_touches": 1
+    },
+    "test_half": {
+     "window": "2026-11-16 to 2026-12-23",
+     "days": 37.0625,
+     "starts": 8,
+     "passes": 7,
+     "median_days": 6.8604,
+     "net_usd": 653.59,
+     "trades": 234,
+     "floor_touches": 1
+    },
+    "current_fast_rule_on_test": {
+     "starts": 8,
+     "passes": 3,
+     "median_days": 2.6021,
+     "net_usd": 598.17,
+     "trades": 276,
+     "floor_touches": 5
+    },
+    "beats_current_on_test": true,
+    "note": "Candidate only. The current fast rule stays the ZEC rule that runs. No live rule or paper book changed.",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T02:38:05+00:00"
+   }
   ]
  },
  "champion_rule": {
