@@ -2034,6 +2034,65 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T02:49:07+00:00"
+   },
+   {
+    "model_id": "fast_zec_solo_w24_x2p5_g1p5_s1_h180_paper",
+    "coin": "ZECUSD",
+    "pair": "ZEC/USD",
+    "status": "paper_forward",
+    "family": "fast_sleeve",
+    "pattern": "momentum",
+    "shape": "fast 24m move + $0.10 push (ZEC alone)",
+    "candle": "1m",
+    "book_key": "watchpath_fast_zec_w24_x2p5_g1p5_s1_h180",
+    "paper_runner": "watch_list_fast_zec_forward.py --loop",
+    "paper_tally": "C:\\Users\\birds\\Workspace\\scout_sandbox\\paper_forward_watchpath_fast_zec_w24_x2p5_g1p5_s1_h180_tally.json",
+    "params": {
+     "window_min": 24,
+     "entry_move_pct": 2.5,
+     "push_usd": 0.1,
+     "wait_cap_min": 180,
+     "goal_pct": 1.5,
+     "stop_pct": 1.0,
+     "hold_min": 180,
+     "slot_usd": 1000.0
+    },
+    "paper_book_goal_pct": 1.5,
+    "paper_book_stop_pct": 1.0,
+    "paper_book_hold_min": 180,
+    "rule_label": "ZECUSD alone fast rule: +2.5% move over 24 minutes, $0.10 push entry, goal 1.5%, stop 1%, hold 180 minutes, full $1,000 slot",
+    "entry_rule": "1m close >= close 24 minutes ago x 1.025; watch row at signal close; wait up to 180m for watch net >= $0.10; enter at push price.",
+    "exit_rule": "Goal +1.50%; stop -1.00%; hold cap 180 minutes; stop first on a same-minute tie; own coin round-trip spread cost.",
+    "slot_rule": "full $1,000 slot; one position; ZECUSD alone",
+    "tie_order": [
+     "ZECUSD"
+    ],
+    "source": "Tests by Rambo on whole year 2026-01-01..2026-12-23",
+    "source_test": {
+     "tape_days": 356,
+     "tape_start": "2026-01-01",
+     "tape_end": "2026-12-23",
+     "basis": "Anthony's real money rule on the corrected $1,000 funded principal",
+     "paychecks": 13,
+     "per_month": 1.111,
+     "net_after_fees_usd": 1008.0,
+     "candidate_entry_3p5_w48": {
+      "paychecks": 11,
+      "per_month": 0.94,
+      "net_after_fees_usd": 896.0,
+      "result": "lost"
+     },
+     "three_coin_comparison": {
+      "paychecks": 10,
+      "per_month": 0.855,
+      "net_after_fees_usd": 500.0
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T02:55:46+00:00"
    }
   ]
  },
@@ -2057,7 +2116,7 @@
   },
   "updated_at": "2026-12-21T14:55:00+00:00"
  },
- "updated_at": "2026-12-23T02:49:07+00:00",
+ "updated_at": "2026-12-23T02:55:46+00:00",
  "family_relatives_paper_books": {
   "updated_at": "2026-12-21T17:17:36+00:00",
   "paper_only": true,
@@ -3230,5 +3289,46 @@
    "quarters_held": "3 of 4",
    "quarter_failed": "Q1 2026"
   }
+ },
+ "fast_zec_paper_book": {
+  "updated_at": "2026-12-23T02:55:46+00:00",
+  "book_key": "watchpath_fast_zec_w24_x2p5_g1p5_s1_h180",
+  "coins": [
+   "ZECUSD"
+  ],
+  "tie_order": [
+   "ZECUSD"
+  ],
+  "rule": "ZECUSD alone fast rule: +2.5% move over 24 minutes, $0.10 push entry, goal 1.5%, stop 1%, hold 180 minutes, full $1,000 slot",
+  "slot_rule": "full $1,000 slot; one position; ZECUSD alone",
+  "paper_only": true,
+  "sent": false,
+  "phone_push": false,
+  "live_config_changed": false,
+  "runner": "watch_list_fast_zec_forward.py --loop",
+  "tally": "C:\\Users\\birds\\Workspace\\scout_sandbox\\paper_forward_watchpath_fast_zec_w24_x2p5_g1p5_s1_h180_tally.json",
+  "state": "C:\\Users\\birds\\Workspace\\scout_sandbox\\paper_forward_watchpath_fast_zec_w24_x2p5_g1p5_s1_h180_state.json",
+  "events": "C:\\Users\\birds\\Workspace\\scout_sandbox\\paper_forward_watchpath_fast_zec_w24_x2p5_g1p5_s1_h180_events.jsonl",
+  "expected": {
+   "tape_days": 356,
+   "tape_start": "2026-01-01",
+   "tape_end": "2026-12-23",
+   "basis": "Anthony's real money rule on the corrected $1,000 funded principal",
+   "paychecks": 13,
+   "per_month": 1.111,
+   "net_after_fees_usd": 1008.0,
+   "candidate_entry_3p5_w48": {
+    "paychecks": 11,
+    "per_month": 0.94,
+    "net_after_fees_usd": 896.0,
+    "result": "lost"
+   },
+   "three_coin_comparison": {
+    "paychecks": 10,
+    "per_month": 0.855,
+    "net_after_fees_usd": 500.0
+   }
+  },
+  "comparison_note": "ZEC alone tested better than the three-coin set on the whole-year 2026-01-01..2026-12-23 test (corrected $1,000 basis): 13 paychecks, 1.111 a month, net $1,008 vs 10 paychecks, 0.855 a month, $500. Keep the entry that runs now: +2.5% over 24 minutes."
  }
 }

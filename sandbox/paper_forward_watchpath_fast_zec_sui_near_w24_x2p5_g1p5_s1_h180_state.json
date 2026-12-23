@@ -19,12 +19,12 @@
  "started_at": "2026-12-23T02:39:45+00:00",
  "started_ts": 1797993585.7370045,
  "start_bar_ts": 1797993480,
- "last_processed_1m_ts": 1797993660,
- "last_check_at": "2026-12-23T02:42:29+00:00",
+ "last_processed_1m_ts": 1797994440,
+ "last_check_at": "2026-12-23T02:55:35+00:00",
  "last_prices": {
-  "ZECUSD": 731.35,
-  "SUIUSD": 0.557,
-  "NEARUSD": 2.1548
+  "ZECUSD": 728.48,
+  "SUIUSD": 0.5596,
+  "NEARUSD": 2.1608
  },
  "spread_rt_pct": {
   "ZECUSD": 0.05985,
