@@ -1,0 +1,742 @@
+{
+ "format": "scout_missing7_own_rule_sweep_result_v1",
+ "kind": "sequence_missing7_own_rule_sweep_contest_depth",
+ "created_at": "2026-12-23T02:10:26+00:00",
+ "worker": "Rocky",
+ "branch": "sandbox-results",
+ "paper_only": true,
+ "sent": false,
+ "phone_push": false,
+ "live_config_changed": false,
+ "live_jobs_touched": false,
+ "coin_order": [
+  "UNIUSD"
+ ],
+ "grid": {
+  "dip_windows_min": [
+   10,
+   15,
+   20,
+   30,
+   45,
+   60
+  ],
+  "dip_sizes_pct": [
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   4.0,
+   5.0,
+   6.0
+  ],
+  "pullbacks_pct": [
+   0.3,
+   0.6,
+   0.8999999999999999,
+   1.2,
+   1.5,
+   2.0
+  ],
+  "push_usd": [
+   0.1,
+   0.25,
+   0.5,
+   1.0,
+   2.5,
+   5.0
+  ],
+  "goals_pct": [
+   3.0,
+   5.0,
+   8.0
+  ],
+  "stops_pct": [
+   1.5,
+   2.0,
+   3.0
+  ],
+  "holds_min": [
+   60,
+   90,
+   120,
+   240,
+   360
+  ],
+  "settings_per_coin": 68040,
+  "note": "Pullback P is an absolute turn-up percent (the 9f7aa64 grid gave it as a share of the dip). Widened past the 9f7aa64 edges: windows 45 and 60 min, dips 4/5/6%, holds 360 min, push $2.50 and $5.00, pullbacks 1.50% and 2.00%. UNIUSD only."
+ },
+ "contest": {
+  "start_bal": 1000.0,
+  "target_bal": 1120.0,
+  "floor_bal": 970.0,
+  "slot_usd": 1000.0,
+  "slot_rule": "full $1,000 slot on every trade",
+  "floor_check": "worst open mark and realised close",
+  "fill": "depth from the coin's own tape volume: entry excess at bar high, exit excess at bar low",
+  "spread": "coin's own round-trip spread from spread_table.json",
+  "main_starts": 45,
+  "unseen_starts": 8,
+  "main_days": 224,
+  "unseen_days": 39,
+  "unseen_start_day": 224
+ },
+ "qualification": {
+  "trades": "main trades >= 10",
+  "net": "main net > $0",
+  "unseen": "unseen net > $0",
+  "thin": "main trades < 10 OR unseen trades < 5; thin rows kept out of the verdict",
+  "working_rule": "best counting setting passes >= 1 of 45 main starts"
+ },
+ "coin_best": {
+  "UNIUSD": {
+   "coin": "UNIUSD",
+   "spread_rt_pct": 0.05475,
+   "working_rule": true,
+   "verdict": "this coin has its own working rule",
+   "tested_settings": 68040,
+   "counting_settings": 30528,
+   "thin_settings": 18375,
+   "max_main_trades": 381,
+   "max_pushed_rows": 824,
+   "max_raw_rows": 857,
+   "gaps_main": {
+    "valid_share": 0.376,
+    "invalid_bars": 201284,
+    "longest_invalid_run_bars": 67,
+    "invalid_runs": 60306
+   },
+   "gaps_unseen": {
+    "valid_share": 0.7239,
+    "invalid_bars": 15503,
+    "longest_invalid_run_bars": 31,
+    "invalid_runs": 7786
+   },
+   "pair_valid_15m_main": 0.1752,
+   "best": {
+    "coin": "UNIUSD",
+    "W": 20,
+    "X_pct": 2.5,
+    "K": 0.8,
+    "pullback_pct": 2.0,
+    "push_usd": 2.5,
+    "goal_pct": 8.0,
+    "stop_pct": 3.0,
+    "hold": 60,
+    "key": "W20_X2.5_K0.8_U2.50_G8_S3_H60",
+    "main": {
+     "trades": 40,
+     "wins": 27,
+     "net_usd": 337.21,
+     "depth_drag_pct_mean": -0.0326,
+     "depth_entry_excess_median": 0.0,
+     "depth_exit_excess_median": 0.5638,
+     "outcomes": {
+      "time": 38,
+      "goal": 1,
+      "stop": 1
+     },
+     "passes": 33,
+     "median_days": 51.7618,
+     "best_days": 2.2979,
+     "worst_days": 125.3222,
+     "floor_touches": 1,
+     "no_target": 11
+    },
+    "unseen": {
+     "trades": 17,
+     "net_usd": 151.31,
+     "unseen_check_thin": false,
+     "outcomes": {
+      "time": 16,
+      "goal": 1
+     },
+     "passes": 2,
+     "median_days": 33.2097,
+     "best_days": 30.7097,
+     "worst_days": 35.7097,
+     "floor_touches": 0,
+     "no_target": 6
+    },
+    "thin": false,
+    "counts": true,
+    "plain_rule": "Buy UNIUSD when the 1m close is 2.5% below the close 20 minutes before and then turns up 2% from the low; enter when the watch row shows +$2.50 profit (up to 60 minutes after the turn up); goal +8%, stop -3%, hold 60 minutes.",
+    "model_id": "uni_dip_w20_x2.5_p2_u2.50_g8_s3_h60"
+   },
+   "top_counting": [
+    {
+     "coin": "UNIUSD",
+     "W": 20,
+     "X_pct": 2.5,
+     "K": 0.8,
+     "pullback_pct": 2.0,
+     "push_usd": 2.5,
+     "goal_pct": 8.0,
+     "stop_pct": 3.0,
+     "hold": 60,
+     "key": "W20_X2.5_K0.8_U2.50_G8_S3_H60",
+     "main": {
+      "trades": 40,
+      "wins": 27,
+      "net_usd": 337.21,
+      "depth_drag_pct_mean": -0.0326,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.5638,
+      "outcomes": {
+       "time": 38,
+       "goal": 1,
+       "stop": 1
+      },
+      "passes": 33,
+      "median_days": 51.7618,
+      "best_days": 2.2979,
+      "worst_days": 125.3222,
+      "floor_touches": 1,
+      "no_target": 11
+     },
+     "unseen": {
+      "trades": 17,
+      "net_usd": 151.31,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 16,
+       "goal": 1
+      },
+      "passes": 2,
+      "median_days": 33.2097,
+      "best_days": 30.7097,
+      "worst_days": 35.7097,
+      "floor_touches": 0,
+      "no_target": 6
+     },
+     "thin": false,
+     "counts": true
+    },
+    {
+     "coin": "UNIUSD",
+     "W": 10,
+     "X_pct": 1.5,
+     "K": 1.333333,
+     "pullback_pct": 2.0,
+     "push_usd": 2.5,
+     "goal_pct": 8.0,
+     "stop_pct": 3.0,
+     "hold": 60,
+     "key": "W10_X1.5_K1.33333_U2.50_G8_S3_H60",
+     "main": {
+      "trades": 75,
+      "wins": 44,
+      "net_usd": 314.73,
+      "depth_drag_pct_mean": -0.036,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.7157,
+      "outcomes": {
+       "time": 68,
+       "stop": 6,
+       "goal": 1
+      },
+      "passes": 33,
+      "median_days": 56.0299,
+      "best_days": 1.9639,
+      "worst_days": 129.1299,
+      "floor_touches": 5,
+      "no_target": 7
+     },
+     "unseen": {
+      "trades": 52,
+      "net_usd": 14.89,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 47,
+       "stop": 4,
+       "goal": 1
+      },
+      "passes": 2,
+      "median_days": 8.2097,
+      "best_days": 5.7097,
+      "worst_days": 10.7097,
+      "floor_touches": 5,
+      "no_target": 1
+     },
+     "thin": false,
+     "counts": true
+    },
+    {
+     "coin": "UNIUSD",
+     "W": 20,
+     "X_pct": 2.5,
+     "K": 0.8,
+     "pullback_pct": 2.0,
+     "push_usd": 2.5,
+     "goal_pct": 5.0,
+     "stop_pct": 3.0,
+     "hold": 60,
+     "key": "W20_X2.5_K0.8_U2.50_G5_S3_H60",
+     "main": {
+      "trades": 40,
+      "wins": 27,
+      "net_usd": 303.64,
+      "depth_drag_pct_mean": -0.0405,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.5638,
+      "outcomes": {
+       "time": 37,
+       "goal": 2,
+       "stop": 1
+      },
+      "passes": 33,
+      "median_days": 81.6813,
+      "best_days": 2.2979,
+      "worst_days": 166.0278,
+      "floor_touches": 1,
+      "no_target": 11
+     },
+     "unseen": {
+      "trades": 18,
+      "net_usd": 125.79,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 16,
+       "goal": 2
+      },
+      "passes": 2,
+      "median_days": 33.2014,
+      "best_days": 30.7014,
+      "worst_days": 35.7014,
+      "floor_touches": 0,
+      "no_target": 6
+     },
+     "thin": false,
+     "counts": true
+    },
+    {
+     "coin": "UNIUSD",
+     "W": 20,
+     "X_pct": 2.5,
+     "K": 0.8,
+     "pullback_pct": 2.0,
+     "push_usd": 2.5,
+     "goal_pct": 8.0,
+     "stop_pct": 1.5,
+     "hold": 60,
+     "key": "W20_X2.5_K0.8_U2.50_G8_S1.5_H60",
+     "main": {
+      "trades": 41,
+      "wins": 26,
+      "net_usd": 297.78,
+      "depth_drag_pct_mean": -0.0478,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.5312,
+      "outcomes": {
+       "time": 34,
+       "stop": 6,
+       "goal": 1
+      },
+      "passes": 33,
+      "median_days": 81.6813,
+      "best_days": 2.2979,
+      "worst_days": 166.0299,
+      "floor_touches": 1,
+      "no_target": 11
+     },
+     "unseen": {
+      "trades": 17,
+      "net_usd": 128.41,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 11,
+       "stop": 5,
+       "goal": 1
+      },
+      "passes": 2,
+      "median_days": 33.2097,
+      "best_days": 30.7097,
+      "worst_days": 35.7097,
+      "floor_touches": 0,
+      "no_target": 6
+     },
+     "thin": false,
+     "counts": true
+    },
+    {
+     "coin": "UNIUSD",
+     "W": 20,
+     "X_pct": 2.5,
+     "K": 0.8,
+     "pullback_pct": 2.0,
+     "push_usd": 2.5,
+     "goal_pct": 8.0,
+     "stop_pct": 2.0,
+     "hold": 60,
+     "key": "W20_X2.5_K0.8_U2.50_G8_S2_H60",
+     "main": {
+      "trades": 41,
+      "wins": 26,
+      "net_usd": 277.42,
+      "depth_drag_pct_mean": -0.0328,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.5312,
+      "outcomes": {
+       "time": 35,
+       "stop": 5,
+       "goal": 1
+      },
+      "passes": 33,
+      "median_days": 81.6813,
+      "best_days": 2.2979,
+      "worst_days": 166.0299,
+      "floor_touches": 1,
+      "no_target": 11
+     },
+     "unseen": {
+      "trades": 17,
+      "net_usd": 155.28,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 15,
+       "goal": 1,
+       "stop": 1
+      },
+      "passes": 2,
+      "median_days": 33.2097,
+      "best_days": 30.7097,
+      "worst_days": 35.7097,
+      "floor_touches": 0,
+      "no_target": 6
+     },
+     "thin": false,
+     "counts": true
+    },
+    {
+     "coin": "UNIUSD",
+     "W": 30,
+     "X_pct": 2.0,
+     "K": 1.0,
+     "pullback_pct": 2.0,
+     "push_usd": 2.5,
+     "goal_pct": 8.0,
+     "stop_pct": 3.0,
+     "hold": 60,
+     "key": "W30_X2_K1_U2.50_G8_S3_H60",
+     "main": {
+      "trades": 72,
+      "wins": 41,
+      "net_usd": 272.6,
+      "depth_drag_pct_mean": -0.0356,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.7501,
+      "outcomes": {
+       "time": 68,
+       "goal": 1,
+       "stop": 3
+      },
+      "passes": 33,
+      "median_days": 56.6812,
+      "best_days": 2.4243,
+      "worst_days": 141.0299,
+      "floor_touches": 5,
+      "no_target": 7
+     },
+     "unseen": {
+      "trades": 48,
+      "net_usd": 88.86,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 45,
+       "goal": 1,
+       "stop": 2
+      },
+      "passes": 4,
+      "median_days": 20.7097,
+      "best_days": 5.7097,
+      "worst_days": 35.7097,
+      "floor_touches": 3,
+      "no_target": 1
+     },
+     "thin": false,
+     "counts": true
+    },
+    {
+     "coin": "UNIUSD",
+     "W": 20,
+     "X_pct": 2.5,
+     "K": 0.8,
+     "pullback_pct": 2.0,
+     "push_usd": 2.5,
+     "goal_pct": 3.0,
+     "stop_pct": 3.0,
+     "hold": 60,
+     "key": "W20_X2.5_K0.8_U2.50_G3_S3_H60",
+     "main": {
+      "trades": 40,
+      "wins": 27,
+      "net_usd": 257.78,
+      "depth_drag_pct_mean": -0.03,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.3856,
+      "outcomes": {
+       "time": 33,
+       "goal": 6,
+       "stop": 1
+      },
+      "passes": 33,
+      "median_days": 81.7514,
+      "best_days": 2.4076,
+      "worst_days": 166.009,
+      "floor_touches": 1,
+      "no_target": 11
+     },
+     "unseen": {
+      "trades": 18,
+      "net_usd": 87.79,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "goal": 3,
+       "time": 15
+      },
+      "passes": 0,
+      "median_days": null,
+      "best_days": null,
+      "worst_days": null,
+      "floor_touches": 0,
+      "no_target": 8
+     },
+     "thin": false,
+     "counts": true
+    },
+    {
+     "coin": "UNIUSD",
+     "W": 30,
+     "X_pct": 2.0,
+     "K": 1.0,
+     "pullback_pct": 2.0,
+     "push_usd": 2.5,
+     "goal_pct": 3.0,
+     "stop_pct": 3.0,
+     "hold": 60,
+     "key": "W30_X2_K1_U2.50_G3_S3_H60",
+     "main": {
+      "trades": 73,
+      "wins": 42,
+      "net_usd": 246.73,
+      "depth_drag_pct_mean": -0.0359,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.5965,
+      "outcomes": {
+       "time": 61,
+       "goal": 9,
+       "stop": 3
+      },
+      "passes": 33,
+      "median_days": 57.0938,
+      "best_days": 2.6799,
+      "worst_days": 141.009,
+      "floor_touches": 5,
+      "no_target": 7
+     },
+     "unseen": {
+      "trades": 49,
+      "net_usd": 18.06,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "goal": 4,
+       "time": 43,
+       "stop": 2
+      },
+      "passes": 0,
+      "median_days": null,
+      "best_days": null,
+      "worst_days": null,
+      "floor_touches": 3,
+      "no_target": 5
+     },
+     "thin": false,
+     "counts": true
+    },
+    {
+     "coin": "UNIUSD",
+     "W": 10,
+     "X_pct": 1.5,
+     "K": 1.0,
+     "pullback_pct": 1.5,
+     "push_usd": 2.5,
+     "goal_pct": 8.0,
+     "stop_pct": 3.0,
+     "hold": 60,
+     "key": "W10_X1.5_K1_U2.50_G8_S3_H60",
+     "main": {
+      "trades": 76,
+      "wins": 49,
+      "net_usd": 528.26,
+      "depth_drag_pct_mean": -0.0337,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.728,
+      "outcomes": {
+       "time": 71,
+       "stop": 4,
+       "goal": 1
+      },
+      "passes": 32,
+      "median_days": 37.5879,
+      "best_days": 2.1028,
+      "worst_days": 104.5521,
+      "floor_touches": 2,
+      "no_target": 11
+     },
+     "unseen": {
+      "trades": 58,
+      "net_usd": 3.11,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 56,
+       "stop": 2
+      },
+      "passes": 0,
+      "median_days": null,
+      "best_days": null,
+      "worst_days": null,
+      "floor_touches": 7,
+      "no_target": 1
+     },
+     "thin": false,
+     "counts": true
+    },
+    {
+     "coin": "UNIUSD",
+     "W": 10,
+     "X_pct": 1.5,
+     "K": 1.0,
+     "pullback_pct": 1.5,
+     "push_usd": 2.5,
+     "goal_pct": 5.0,
+     "stop_pct": 3.0,
+     "hold": 60,
+     "key": "W10_X1.5_K1_U2.50_G5_S3_H60",
+     "main": {
+      "trades": 76,
+      "wins": 49,
+      "net_usd": 484.17,
+      "depth_drag_pct_mean": -0.0378,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.7305,
+      "outcomes": {
+       "time": 69,
+       "stop": 4,
+       "goal": 3
+      },
+      "passes": 32,
+      "median_days": 56.6285,
+      "best_days": 2.0993,
+      "worst_days": 129.5521,
+      "floor_touches": 2,
+      "no_target": 11
+     },
+     "unseen": {
+      "trades": 58,
+      "net_usd": 18.37,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 55,
+       "goal": 1,
+       "stop": 2
+      },
+      "passes": 2,
+      "median_days": 9.1361,
+      "best_days": 6.6361,
+      "worst_days": 11.6361,
+      "floor_touches": 5,
+      "no_target": 1
+     },
+     "thin": false,
+     "counts": true
+    }
+   ]
+  }
+ },
+ "best_coin": "UNIUSD",
+ "working_coins": [
+  "UNIUSD"
+ ],
+ "nothing_coins": [],
+ "wide_grid_check": {
+  "old_rule": {
+   "setting": "W 30m, dip 3%, pullback 0.9%, push $0.25, goal 3%, stop 2%, hold 240m",
+   "W": 30,
+   "dip_pct": 3.0,
+   "pullback_pct": 0.9,
+   "push_usd": 0.25,
+   "goal_pct": 3.0,
+   "stop_pct": 2.0,
+   "hold": 240,
+   "main": {
+    "trades": 44,
+    "wins": 25,
+    "net_usd": 284.83,
+    "depth_drag_pct_mean": -0.0556,
+    "depth_entry_excess_median": 0.0,
+    "depth_exit_excess_median": 0.0,
+    "outcomes": {
+     "goal": 18,
+     "stop": 15,
+     "time": 11
+    },
+    "passes": 32,
+    "median_days": 59.7059,
+    "best_days": 8.5264,
+    "worst_days": 146.6764,
+    "floor_touches": 9,
+    "no_target": 4
+   },
+   "unseen": {
+    "trades": 18,
+    "net_usd": 136.52,
+    "unseen_check_thin": false,
+    "outcomes": {
+     "time": 5,
+     "goal": 7,
+     "stop": 6
+    },
+    "passes": 3,
+    "median_days": 24.6792,
+    "best_days": 17.5736,
+    "worst_days": 25.8569,
+    "floor_touches": 1,
+    "no_target": 4
+   },
+   "previous_record": {
+    "passes": 32,
+    "median_days": 59.7059,
+    "floor_touches": 9,
+    "net_usd": 284.83,
+    "trades": 44,
+    "unseen_net_usd": 136.52,
+    "unseen_trades": 18
+   },
+   "reproduced_in_new_grid": true
+  },
+  "best_off_edge": false,
+  "best_edge_fields": [
+   "pullback_pct at max 2",
+   "goal_pct at max 8",
+   "stop_pct at max 3",
+   "hold at min 60"
+  ],
+  "beats_old": true,
+  "best_rank": [
+   33,
+   337.21,
+   -1,
+   151.31,
+   -40
+  ],
+  "old_rank": [
+   32,
+   284.83,
+   -9,
+   136.52,
+   -44
+  ]
+ },
+ "previous_ref": "9f7aa64 (own-rule sweep 7 coins)",
+ "sandbox_files_changed": false
+}
