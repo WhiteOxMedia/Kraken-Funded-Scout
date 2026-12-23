@@ -1578,7 +1578,7 @@
   ],
   "AVAXUSD": [
    {
-    "model_id": "avax_dip_w15_x2p5_p025_g5_h90_funded",
+    "model_id": "avax_dip_w15_x2p5_p025_g12_h90_cushion_funded",
     "coin": "AVAXUSD",
     "pair": "AVAX/USD",
     "status": "proven_contest_setup",
@@ -1592,22 +1592,22 @@
      "pullback_frac": 0.25,
      "pullback_pct": 0.625,
      "stop_pct": 2.5,
-     "goal_pct": 5.0,
+     "goal_pct": 12.0,
      "hold_min": 90
     },
-    "goal_pct": 5.0,
-    "goal": 0.05,
+    "goal_pct": 12.0,
+    "goal": 0.12,
     "stop_pct": 2.5,
     "horizon_bars": 90,
     "hold_min": 90,
     "exit": {
-     "goal_pct": 5.0,
+     "goal_pct": 12.0,
      "stop_pct": 2.5,
      "hold_min": 90
     },
-    "rule_label": "AVAXUSD dip W15 X2.5% pullback 0.25 of X (0.625%), goal 5%, hold 90 minutes, stop 2.5%",
+    "rule_label": "AVAXUSD dip W15 X2.5% pullback 0.25 of X (0.625%), goal 12%, hold 90 minutes, stop 2.5%, cushion slot",
     "entry_rule": "15-minute window; dip 2.5% from the prior high (X=2.5%); pullback 0.25 of X = 0.625%; enter next 1m open; one position at a time; stop 2.5%.",
-    "exit_rule": "Goal +5%; stop 2.5%; hold cap 90 minutes; Funded fee 0.08% round trip.",
+    "exit_rule": "Goal +12%; stop 2.5%; hold cap 90 minutes; Funded fee 0.08% round trip; cushion slot: full $1,000 while balance > $990, half $500 at $990 or below.",
     "source": "Kraken-Funded-Scout/sequence_2026_12_21/SEQUENCE_AVAXDIP_TIERS_RAMBO_REPORT.md; SEQUENCE_AVAXDIP_STARTS_RAMBO_REPORT.md; SEQUENCE_AVAXDIP_CONTEST_RAMBO_REPORT.md",
     "source_tune": {
      "net_pct": 0.7291,
@@ -1659,7 +1659,14 @@
     "paper_only": true,
     "sent": false,
     "phone_push": false,
-    "live_config_changed": false
+    "live_config_changed": false,
+    "slot_rule": "full $1,000 slot while balance > $990; half $500 slot at $990 or below",
+    "slot_usd": 1000.0,
+    "cushion_line_usd": 990.0,
+    "full_slot_usd": 1000.0,
+    "half_slot_usd": 500.0,
+    "rule_updated_at": "2026-12-23",
+    "rule_update_note": "Goal +5% -> +12% and $990 cushion slot per Anthony instruction after 263-start-day tests: goal 12% 170/263 passes, median 55.75 days, mean net $119.52, 6 floor touches (goal 5%: 170/263, median 75.26 days, mean net $118.00); cushion 171/263 passes, 5 floor touches, net unchanged. Entry, stop and hold unchanged."
    }
   ],
   "XRPUSD": [
@@ -1840,7 +1847,7 @@
   },
   "updated_at": "2026-12-21T14:55:00+00:00"
  },
- "updated_at": "2026-12-21T20:46:31+00:00",
+ "updated_at": "2026-12-23T01:53:48+00:00",
  "family_relatives_paper_books": {
   "updated_at": "2026-12-21T17:17:36+00:00",
   "paper_only": true,

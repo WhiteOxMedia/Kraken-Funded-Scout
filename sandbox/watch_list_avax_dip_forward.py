@@ -5,10 +5,10 @@ Rule (AVAXUSD, 1m):
   * Track the lowest 1m close after the drop.  Turn up when a close is at or
     above the low * 1.00625 (0.625% pullback from the low).
   * Push/enter at the open of the next 1m bar (the next open is the push price).
-  * Goal +5%, stop -2%, hold cap 90 minutes (scan bars 1..90 after entry;
+  * Goal +12%, stop -2%, hold cap 90 minutes (scan bars 1..90 after entry;
     stop first on a same-minute tie; timeout at the close of the 90th bar).
-  * One position, full $1,000 slot at $1,000 balance, 5% risk with the slot cap:
-    order = min($1,000, 0.05 * balance / 0.02).
+  * One position, cushion slot: full $1,000 slot while balance > $990;
+    half $500 slot at $990 or below (floor is $970).
   * Cost 0.08% round trip, charged once on exit.
 
 Paper only: sent:false, phone_push:false, no live config/order change.
@@ -39,19 +39,20 @@ DB_PATH = Path(os.environ.get("PAPER_FORWARD_DB")
                or r"C:/Users/birds/Workspace/kraken_scout/ohlcv_cache.db")
 LOG_PATH = HERE / "logs" / "watch_list_avax_dip_forward.log"
 PID_PATH = HERE / "avax_dip_watch_list.pid"
-PASS_RULE_PATH = HERE / "watch_list_avax_dip_forward_pass_rule_2026_12_21.md"
+PASS_RULE_PATH = HERE / "watch_list_avax_dip_forward_pass_rule_2026_12_23_g12_cushion.md"
 
-BOOK_KEY = "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h90"
+BOOK_KEY = "watchpath_avax_dip_w15_x2p5_p0p625_g12_s2_h90_cushion"
 COIN = "AVAXUSD"
 PAIR = "AVAX/USD"
 MODEL_ID = BOOK_KEY + "_paper"
 LOOP_S = 15.0
 
 STAKE = 1000.0
-SLOT_USD = 1000.0
-RISK_PCT = 0.05
+FULL_SLOT_USD = 1000.0
+HALF_SLOT_USD = 500.0
+CUSHION_LINE_USD = 990.0
 STOP_FRAC = 0.02
-GOAL_FRAC = 0.05
+GOAL_FRAC = 0.12
 HOLD_MIN = 90
 W_MIN = 15
 X_FRAC = 0.025
@@ -65,20 +66,40 @@ DRAWDOWN_LIMIT_USD = 50.0
 WEEK_TRADE_LIMIT = 8
 WEEK_SECONDS = 7 * 86400
 
+SLOT_RULE_TEXT = (
+    "cushion slot: full $1,000 slot while balance > $990; half $500 slot at "
+    "$990 or below"
+)
 EXPECTED = {
     "trades_per_week": 1.03,
     "win_rate_pct": 69.7,
     "avg_win_usd": 16.29,
     "avg_loss_usd": -10.66,
-    "median_days_to_12pct": 70,
+    "median_days_to_12pct": 56.25,
     "start_balance": 1000.0,
-    "source": "SEQUENCE_AVAXDIP_FORECAST_RAMBO_REPORT.md (224-day main tape)",
+    "source": (
+        "Rule tests 2026-12-23 on 263 start days: goal 12% 170/263 passes, "
+        "median 55.75 days, mean net $119.52, 6 floor touches (goal 5%: 170/263, "
+        "median 75.26 days, mean net $118.00); $990 cushion 171/263 passes, "
+        "median 56.25 days, mean net $120.01, 5 floor touches. Trade rate, "
+        "win rate and average win/loss stay from the old forecast sheet."
+    ),
+    "rule_tests_2026_12_23": {
+        "starts": 263,
+        "goal_5_old": {"passes": 170, "median_days": 75.26,
+                       "mean_net_usd": 118.0, "floor_touches": 6},
+        "goal_12_full_slot": {"passes": 170, "median_days": 55.75,
+                              "mean_net_usd": 119.52, "floor_touches": 6},
+        "goal_12_cushion": {"passes": 171, "median_days": 56.25,
+                            "mean_net_usd": 120.01, "floor_touches": 5},
+    },
 }
 RULE_TEXT = (
     "AVAXUSD 1m: 15m drop 2.5% (close <= close 15m ago * 0.975), track lowest "
     "1m close, turn up at low * 1.00625, push/entry at next 1m open at the push "
-    "price; goal 5%, stop 2%, hold 90m, one position, full $1,000 slot at "
-    "$1,000 balance, 5% risk with slot cap; 0.08% round trip cost."
+    "price; goal 12%, stop 2%, hold 90m, one position, cushion slot: full "
+    "$1,000 slot while balance > $990, half $500 slot at $990 or below; 0.08% "
+    "round trip cost."
 )
 
 
@@ -148,9 +169,14 @@ def ensure_pass_rule_doc() -> None:
         # rewrite when missing.
         return
     lines = [
-        "# AVAX dip paper-forward pass rule (watch-list path)",
+        "# AVAX dip paper-forward pass rule (watch-list path, goal 12 + cushion)",
         "",
         f"Written: {now_iso()}. Paper only; sent:false; phone_push:false; no live config change.",
+        "",
+        "## Previous books kept as records (not deleted, not run)",
+        "",
+        "- Book key: `watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h90` (goal 5%, hold 90m, 0 trades).",
+        "- Book key: `watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h60` (goal 5%, hold 60m, 0 trades).",
         "",
         f"- Book key: `{BOOK_KEY}`",
         f"- Tally file: `paper_forward_{BOOK_KEY}_tally.json`",
@@ -164,11 +190,11 @@ def ensure_pass_rule_doc() -> None:
         "- Entry: close <= close 15 minutes ago * 0.975 (2.5% drop). Track the lowest 1m close; "
         "turn up when a close >= low * 1.00625 (0.625% pullback). Push/entry at the open of the "
         "next 1m bar; that next open is the push price.",
-        "- Exit: goal +5% (+ entry * 1.05), stop -2% (entry * 0.98), hold 90 minutes "
+        "- Exit: goal +12% (+ entry * 1.12), stop -2% (entry * 0.98), hold 90 minutes "
         "(scan bars 1..90 after entry; stop first on a same-minute tie; timeout at the close "
         "of the 90th bar).",
-        "- Size: one position, order = min($1,000 slot, 0.05 * balance / 0.02). "
-        "At $1,000 balance the order is $1,000.",
+        "- Size: one position, cushion slot: full $1,000 slot while balance > $990; "
+        "half $500 slot at $990 or below (floor is $970).",
         "- Cost: 0.08% round trip, charged once on exit.",
         "",
         "## Red flags (pause book, write a note, no push)",
@@ -180,12 +206,17 @@ def ensure_pass_rule_doc() -> None:
         "A pause is not auto-cleared.  The open position, if any, keeps its own goal/stop/hold "
         "exit; no new pushes or entries are made while paused.",
         "",
-        "## Expected comparison (forecast sheet, 224-day main tape)",
+        "## Expected comparison (263-start-day tests 2026-12-23)",
         "",
-        f"- About {EXPECTED['trades_per_week']:.2f} trades a week.",
-        f"- {EXPECTED['win_rate_pct']:.1f}% wins.",
-        f"- Average win ${EXPECTED['avg_win_usd']:.2f}; average loss ${abs(EXPECTED['avg_loss_usd']):.2f}.",
-        f"- Median {EXPECTED['median_days_to_12pct']} days to +12% from $1,000.",
+        "- Goal 12% + cushion: 171/263 passes, median 56.25 days, mean net $120.01, "
+        "5 floor touches.",
+        "- Goal 12% full slot: 170/263 passes, median 55.75 days, mean net $119.52, "
+        "6 floor touches.",
+        "- Old goal 5% record: 170/263 passes, median 75.26 days, mean net $118.00, "
+        "6 floor touches.",
+        f"- Old forecast sheet: about {EXPECTED['trades_per_week']:.2f} trades a week, "
+        f"{EXPECTED['win_rate_pct']:.1f}% wins, average win ${EXPECTED['avg_win_usd']:.2f}, "
+        f"average loss ${abs(EXPECTED['avg_loss_usd']):.2f}.",
         "",
     ]
     PASS_RULE_PATH.write_text("\n".join(lines), encoding="utf-8")
@@ -213,8 +244,11 @@ def new_state(latest_ts: int, latest_price: float | None) -> dict:
         "fee_round_trip_pct": FEE_RT_PCT,
         "fee_side_pct": FEE_RT_PCT / 2.0,
         "stake_usd": STAKE,
-        "slot_cap_usd": SLOT_USD,
-        "risk_pct": RISK_PCT * 100.0,
+        "slot_cap_usd": FULL_SLOT_USD,
+        "slot_rule": SLOT_RULE_TEXT,
+        "cushion_line_usd": CUSHION_LINE_USD,
+        "full_slot_usd": FULL_SLOT_USD,
+        "half_slot_usd": HALF_SLOT_USD,
         "start_balance": STAKE,
         "balance": STAKE,
         "peak_balance": STAKE,
@@ -246,8 +280,11 @@ def new_state(latest_ts: int, latest_price: float | None) -> dict:
             "stop_pct": STOP_FRAC * 100.0,
             "hold_min": HOLD_MIN,
             "one_position": True,
-            "slot_usd": SLOT_USD,
-            "risk_pct": RISK_PCT * 100.0,
+            "slot_usd": FULL_SLOT_USD,
+            "slot_rule": SLOT_RULE_TEXT,
+            "cushion_line_usd": CUSHION_LINE_USD,
+            "full_slot_usd": FULL_SLOT_USD,
+            "half_slot_usd": HALF_SLOT_USD,
             "fee_round_trip_pct": FEE_RT_PCT,
             "chart": "1m",
             "entry": "next 1m open at the push price",
@@ -398,7 +435,9 @@ def open_position(state: dict, pending: dict, bar: dict) -> None:
     if entry_px <= 0:
         return
     balance = float(state["balance"])
-    notional = min(SLOT_USD, RISK_PCT * balance / STOP_FRAC)
+    slot = (FULL_SLOT_USD if balance > CUSHION_LINE_USD + 1e-9
+            else HALF_SLOT_USD)
+    notional = slot
     trade_id = int(state.get("closed_trades") or 0) + 1
     pos = {
         "trade_id": trade_id,
@@ -431,7 +470,7 @@ def open_position(state: dict, pending: dict, bar: dict) -> None:
         "close_15m_ago": pending.get("close_15m_ago"),
         "pullback_pct": pending.get("pullback_pct"),
         "notional_usd": round(notional, 2),
-        "risk_pct": RISK_PCT * 100.0,
+        "slot_rule": SLOT_RULE_TEXT,
         "entry_bar_open_ts": entry_ts,
         "entry_ts_ms": entry_ts * 1000,
         "stop_px": round(entry_px * (1.0 - STOP_FRAC), 10),
@@ -512,7 +551,7 @@ def close_trade(state: dict, pos: dict, exit_px: float, exit_ts: int,
         "bars_held": int(pos.get("bars_held") or 0),
         "notional_usd": round(notional, 2),
         "stake_usd": STAKE,
-        "risk_pct": RISK_PCT * 100.0,
+        "slot_rule": SLOT_RULE_TEXT,
         "stop_px": round(float(pos["stop_px"]), 10),
         "goal_px": round(float(pos["goal_px"]), 10),
         "fee_round_trip_pct": FEE_RT_PCT,
@@ -724,8 +763,11 @@ def build_tally(state: dict) -> dict:
         "fee_round_trip_pct": FEE_RT_PCT,
         "fee_side_pct": FEE_RT_PCT / 2.0,
         "stake_usd": STAKE,
-        "slot_cap_usd": SLOT_USD,
-        "risk_pct": RISK_PCT * 100.0,
+        "slot_cap_usd": FULL_SLOT_USD,
+        "slot_rule": SLOT_RULE_TEXT,
+        "cushion_line_usd": CUSHION_LINE_USD,
+        "full_slot_usd": FULL_SLOT_USD,
+        "half_slot_usd": HALF_SLOT_USD,
         "start_balance": float(state.get("start_balance") or STAKE),
         "balance": round(bal, 2),
         "peak_balance": round(peak, 2),

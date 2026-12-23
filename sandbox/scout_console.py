@@ -25,7 +25,7 @@ SEQUENCE_TESTS = [
     ("S8", "Shuffled control for the best sequence"),
 ]
 TIER_LABEL = {"1k": "$1,000", "10k": "$10,000", "25k": "$25,000", "100k": "$100,000"}
-AVAX_DIP_BOOK_KEY = "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h90"
+AVAX_DIP_BOOK_KEY = "watchpath_avax_dip_w15_x2p5_p0p625_g12_s2_h90_cushion"
 AVAX_DIP_TALLY_FILE = f"paper_forward_{AVAX_DIP_BOOK_KEY}_tally.json"
 
 
@@ -780,7 +780,7 @@ def page(st):
     out.append(f"<tr><th>Rule lock</th><td>{'SUSPENDED' if _susp else ('LOCKED' if lk.get('locked') else 'open')} - {esc((_susp or lk).get('by'))} at {esc((_susp or lk).get('at'))}</td></tr>")
     out.append(f"<tr><th>Last write</th><td>{esc((st.get('current_config') or {}).get('last_controller_write'))}</td></tr></table>")
     av = st.get("avax_dip_forward") or {}
-    out.append("<h2>AVAX dip paper-forward book (watch-list path) — hold 90 minutes</h2>")
+    out.append("<h2>AVAX dip paper-forward book (watch-list path) — goal 12%, cushion slot, hold 90 minutes</h2>")
     if av.get("ready"):
         stg = av.get("settings") or {}
         exp = av.get("expected") or {}
@@ -810,11 +810,14 @@ def page(st):
                    + (f" · <b>Pause note:</b> <code>{esc(av.get('pause_note_file'))}</code>"
                       if av.get('pause_note_file') else "") + "</p>")
         out.append("<table>")
+        slot_rule = stg.get("slot_rule") or (
+            "cushion slot: full $1,000 slot while balance > $990; "
+            "half $500 slot at $990 or below")
         out.append(f"<tr><th>Settings</th><td>15m window, {esc(stg.get('drop_pct'))}% drop, "
                    f"{esc(stg.get('pullback_from_low_pct'))}% pullback from low, "
                    f"entry next 1m open at push price; goal {esc(stg.get('goal_pct'))}%, "
                    f"stop {esc(stg.get('stop_pct'))}%, hold {esc(stg.get('hold_min'))} minutes, "
-                   f"one position; slot ${esc(stg.get('slot_usd'))}, risk {esc(stg.get('risk_pct'))}%, "
+                   f"one position; {esc(slot_rule)}; "
                    f"cost {esc(stg.get('fee_round_trip_pct'))}% round trip</td></tr>")
         out.append(f"<tr><th>Balance / start</th><td>{_money(av.get('balance'))} / "
                    f"{_money(av.get('start_balance'))} (peak {_money(av.get('peak_balance'))}, "

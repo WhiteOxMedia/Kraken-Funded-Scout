@@ -1,0 +1,72 @@
+{
+ "pair": "AVAXUSD",
+ "combined_file": "race_bars_combined_2026_01_01_now.npz",
+ "continuous": "YES",
+ "checks": {
+  "minutes_equal_expected": true,
+  "last_bar_is_meta_last": true,
+  "all_13_coins_present": true,
+  "all_values_finite": true,
+  "join_step_60s": true,
+  "join_matches_old_and_gap": true,
+  "overlap_day_matches_old_and_gap": true,
+  "last_bar_not_in_future": true
+ },
+ "minutes": 512730,
+ "expected_minutes": 512730,
+ "coins": 13,
+ "keys": 117,
+ "join": {
+  "old_minutes": 378720,
+  "gap_skip_minutes": 1440,
+  "old_last_utc": "2026-09-20T23:59:00+00:00",
+  "first_gap_bar_utc": "2026-09-21T00:00:00+00:00",
+  "step_seconds": 60
+ },
+ "first_bar": {
+  "ts_utc": "2026-01-01T00:00:00+00:00",
+  "ts": 1767225600,
+  "open": 12.300000190734863,
+  "high": 12.300000190734863,
+  "low": 12.300000190734863,
+  "close": 12.300000190734863,
+  "volume": 3.059580087661743,
+  "trades": 2.0,
+  "real_bar": true
+ },
+ "last_bar": {
+  "ts_utc": "2026-12-23T01:29:00+00:00",
+  "ts": 1797989340,
+  "open": 5.755000114440918,
+  "high": 5.755000114440918,
+  "low": 5.754000186920166,
+  "close": 5.754000186920166,
+  "volume": 0.0,
+  "trades": 0.0,
+  "real_bar": false
+ },
+ "first_real_bar": {
+  "ts_utc": "2026-01-01T00:00:00+00:00",
+  "ts": 1767225600,
+  "open": 12.300000190734863,
+  "high": 12.300000190734863,
+  "low": 12.300000190734863,
+  "close": 12.300000190734863,
+  "volume": 3.059580087661743,
+  "trades": 2.0,
+  "real_bar": true
+ },
+ "last_real_bar": {
+  "ts_utc": "2026-12-23T01:26:00+00:00",
+  "ts": 1797989160,
+  "open": 5.755000114440918,
+  "high": 5.755000114440918,
+  "low": 5.754000186920166,
+  "close": 5.754000186920166,
+  "volume": 58.60832977294922,
+  "trades": 2.0,
+  "real_bar": true
+ },
+ "real_bars": 302115,
+ "filler_bars": 210615
+}
