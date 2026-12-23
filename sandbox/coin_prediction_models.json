@@ -176,6 +176,213 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T04:43:03+00:00"
+   },
+   {
+    "model_id": "btcusd_anthony_row1_combo_edge_note_2026_12_23",
+    "coin": "BTCUSD",
+    "pair": "BTC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "anthony_combo_row1",
+    "pattern": "any_of_keeper_fast_resistance_flip_johnwick_ib_shared_exit",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_ROW1_COIN_RANK_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_row1_coin_rank_2026_12_23.json",
+    "sweep_ref": "Anthony row 1 per-coin ranking and top-3 basket (Rocky) 2026-12-23",
+    "params": {
+     "entries": [
+      "a keeper fast: +2.5% 1m close move over 24m, watch, $0.10 push within 180m, buy push price",
+      "b resistance flip: 15m two-touch level, flip close >0.1% above, retest holds, buy break of retest high",
+      "c John Wick: daily 50-day filter, 5m lower wick >=3x body, buy break of high",
+      "e Initial Balance: 1m IB 9:30-10:30 ET, breakdown, steam-out, back above IB low, retest, buy break of retest high"
+     ],
+     "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread and depth",
+     "sequencing": "one position at a time, no swap; sort by entry minute, setup a,b,c,e, push timestamp, signal number; next entry at or after last exit minute; start needs setup signal minute >= start minute",
+     "contest": "$1,000 start, target +12% ($1,120), floor -3% ($970); floor on worst open mark and realised close; pass = target before any floor touch"
+    },
+    "plain_rule": "Edge-only note for BTCUSD: row 1 takes any of keeper fast, resistance flip 15m, John Wick daily 50-day filter, or Initial Balance 1m; shared exit goal +1.5%, stop -1.0%, hold 180m; one position, own spread and depth. Whole-year ranking on this coin: 21/72 passes, net $90.38, 1044 trades, 50.7% wins, worst balance $882.15, 47 floor touches. Not an active rule.",
+    "record": {
+     "whole_year": {
+      "starts": 72,
+      "trades": 1044,
+      "wins": 529,
+      "losses": 515,
+      "win_rate_pct": 50.67,
+      "avg_win_pct": 0.5307,
+      "avg_loss_pct": -0.5276,
+      "passes": 21,
+      "median_days": 53.2715,
+      "net_usd": 90.38,
+      "worst_balance": 882.15,
+      "floor_touches": 47,
+      "outcomes": {
+       "goal": 86,
+       "time": 781,
+       "stop": 177
+      },
+      "trades_by_setup": {
+       "resistance": 446,
+       "ib": 22,
+       "keeper": 50,
+       "johnwick": 526
+      },
+      "setup_breakdown": {
+       "keeper": {
+        "trades": 50,
+        "wins": 19,
+        "net_usd": -45.18,
+        "win_rate_pct": 38.0
+       },
+       "resistance": {
+        "trades": 446,
+        "wins": 206,
+        "net_usd": -97.97,
+        "win_rate_pct": 46.19
+       },
+       "johnwick": {
+        "trades": 526,
+        "wins": 291,
+        "net_usd": 249.05,
+        "win_rate_pct": 55.32
+       },
+       "ib": {
+        "trades": 22,
+        "wins": 13,
+        "net_usd": -15.52,
+        "win_rate_pct": 59.09
+       }
+      },
+      "passes_by_month": {
+       "2026-01": 0,
+       "2026-02": 1,
+       "2026-03": 5,
+       "2026-04": 3,
+       "2026-05": 0,
+       "2026-06": 2,
+       "2026-07": 6,
+       "2026-08": 2,
+       "2026-09": 2,
+       "2026-10": 0,
+       "2026-11": 0,
+       "2026-12": 0
+      },
+      "monthly": [
+       {
+        "month": "2026-01",
+        "label": "Jan",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-02",
+        "label": "Feb",
+        "starts": 5,
+        "passes": 1,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-03",
+        "label": "Mar",
+        "starts": 6,
+        "passes": 5,
+        "floor_touches": 1
+       },
+       {
+        "month": "2026-04",
+        "label": "Apr",
+        "starts": 6,
+        "passes": 3,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-05",
+        "label": "May",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-06",
+        "label": "Jun",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-07",
+        "label": "Jul",
+        "starts": 6,
+        "passes": 6,
+        "floor_touches": 0
+       },
+       {
+        "month": "2026-08",
+        "label": "Aug",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-09",
+        "label": "Sep",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-10",
+        "label": "Oct",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-11",
+        "label": "Nov",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-12",
+        "label": "Dec",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 2
+       }
+      ]
+     },
+     "rank_in_13_coins": 4,
+     "rank_rule": "passes first, then net; ties fewer floor touches, fewer trades, coin code",
+     "top_three": false,
+     "keeper_benchmark_stated_zec": {
+      "passes": 36,
+      "starts": 72,
+      "median_days": 17.76,
+      "net_usd": 939.22,
+      "trades": 1078,
+      "floor_touches": 36,
+      "source": "Earlier POC/demand/trendline keeper report on ZEC whole year"
+     },
+     "keeper_benchmark_combo_zec": {
+      "passes": 35,
+      "starts": 72,
+      "median_days": 17.59,
+      "net_usd": 1684.86,
+      "trades": 1236,
+      "floor_touches": 37,
+      "source": "Prior combo test keeper on same ZEC tape"
+     },
+     "beats_stated_zec_keeper_on_passes_first": false,
+     "beats_combo_zec_keeper_on_passes_first": false
+    },
+    "verdict": "edge-only note; not an active rule and not a live change",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:25:36+00:00"
    }
   ],
   "ETHUSD": [
@@ -370,6 +577,213 @@
      "phone_push": false,
      "live_config_changed": false
     }
+   },
+   {
+    "model_id": "ethusd_anthony_row1_combo_edge_note_2026_12_23",
+    "coin": "ETHUSD",
+    "pair": "ETH/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "anthony_combo_row1",
+    "pattern": "any_of_keeper_fast_resistance_flip_johnwick_ib_shared_exit",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_ROW1_COIN_RANK_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_row1_coin_rank_2026_12_23.json",
+    "sweep_ref": "Anthony row 1 per-coin ranking and top-3 basket (Rocky) 2026-12-23",
+    "params": {
+     "entries": [
+      "a keeper fast: +2.5% 1m close move over 24m, watch, $0.10 push within 180m, buy push price",
+      "b resistance flip: 15m two-touch level, flip close >0.1% above, retest holds, buy break of retest high",
+      "c John Wick: daily 50-day filter, 5m lower wick >=3x body, buy break of high",
+      "e Initial Balance: 1m IB 9:30-10:30 ET, breakdown, steam-out, back above IB low, retest, buy break of retest high"
+     ],
+     "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread and depth",
+     "sequencing": "one position at a time, no swap; sort by entry minute, setup a,b,c,e, push timestamp, signal number; next entry at or after last exit minute; start needs setup signal minute >= start minute",
+     "contest": "$1,000 start, target +12% ($1,120), floor -3% ($970); floor on worst open mark and realised close; pass = target before any floor touch"
+    },
+    "plain_rule": "Edge-only note for ETHUSD: row 1 takes any of keeper fast, resistance flip 15m, John Wick daily 50-day filter, or Initial Balance 1m; shared exit goal +1.5%, stop -1.0%, hold 180m; one position, own spread and depth. Whole-year ranking on this coin: 19/72 passes, net $508.76, 1178 trades, 48.7% wins, worst balance $925.20, 50 floor touches. Not an active rule.",
+    "record": {
+     "whole_year": {
+      "starts": 72,
+      "trades": 1178,
+      "wins": 574,
+      "losses": 604,
+      "win_rate_pct": 48.73,
+      "avg_win_pct": 0.7496,
+      "avg_loss_pct": -0.6282,
+      "passes": 19,
+      "median_days": 17.3681,
+      "net_usd": 508.76,
+      "worst_balance": 925.2,
+      "floor_touches": 50,
+      "outcomes": {
+       "time": 703,
+       "goal": 184,
+       "stop": 291
+      },
+      "trades_by_setup": {
+       "resistance": 508,
+       "keeper": 119,
+       "ib": 24,
+       "johnwick": 527
+      },
+      "setup_breakdown": {
+       "keeper": {
+        "trades": 119,
+        "wins": 66,
+        "net_usd": 448.91,
+        "win_rate_pct": 55.46
+       },
+       "resistance": {
+        "trades": 508,
+        "wins": 238,
+        "net_usd": 117.03,
+        "win_rate_pct": 46.85
+       },
+       "johnwick": {
+        "trades": 527,
+        "wins": 260,
+        "net_usd": -37.03,
+        "win_rate_pct": 49.34
+       },
+       "ib": {
+        "trades": 24,
+        "wins": 10,
+        "net_usd": -20.15,
+        "win_rate_pct": 41.67
+       }
+      },
+      "passes_by_month": {
+       "2026-01": 0,
+       "2026-02": 3,
+       "2026-03": 1,
+       "2026-04": 2,
+       "2026-05": 0,
+       "2026-06": 0,
+       "2026-07": 3,
+       "2026-08": 4,
+       "2026-09": 0,
+       "2026-10": 1,
+       "2026-11": 4,
+       "2026-12": 1
+      },
+      "monthly": [
+       {
+        "month": "2026-01",
+        "label": "Jan",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-02",
+        "label": "Feb",
+        "starts": 5,
+        "passes": 3,
+        "floor_touches": 2
+       },
+       {
+        "month": "2026-03",
+        "label": "Mar",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-04",
+        "label": "Apr",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-05",
+        "label": "May",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-06",
+        "label": "Jun",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-07",
+        "label": "Jul",
+        "starts": 6,
+        "passes": 3,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-08",
+        "label": "Aug",
+        "starts": 6,
+        "passes": 4,
+        "floor_touches": 2
+       },
+       {
+        "month": "2026-09",
+        "label": "Sep",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-10",
+        "label": "Oct",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-11",
+        "label": "Nov",
+        "starts": 6,
+        "passes": 4,
+        "floor_touches": 2
+       },
+       {
+        "month": "2026-12",
+        "label": "Dec",
+        "starts": 5,
+        "passes": 1,
+        "floor_touches": 1
+       }
+      ]
+     },
+     "rank_in_13_coins": 6,
+     "rank_rule": "passes first, then net; ties fewer floor touches, fewer trades, coin code",
+     "top_three": false,
+     "keeper_benchmark_stated_zec": {
+      "passes": 36,
+      "starts": 72,
+      "median_days": 17.76,
+      "net_usd": 939.22,
+      "trades": 1078,
+      "floor_touches": 36,
+      "source": "Earlier POC/demand/trendline keeper report on ZEC whole year"
+     },
+     "keeper_benchmark_combo_zec": {
+      "passes": 35,
+      "starts": 72,
+      "median_days": 17.59,
+      "net_usd": 1684.86,
+      "trades": 1236,
+      "floor_touches": 37,
+      "source": "Prior combo test keeper on same ZEC tape"
+     },
+     "beats_stated_zec_keeper_on_passes_first": false,
+     "beats_combo_zec_keeper_on_passes_first": false
+    },
+    "verdict": "edge-only note; not an active rule and not a live change",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:25:36+00:00"
    }
   ],
   "SOLUSD": [
@@ -628,6 +1042,213 @@
     "rule_label": "SOLUSD dip W30 X3% pullback 0.3% push $0.10 goal 3% stop 1.5% hold 90m",
     "entry_rule": "30-minute drop of 3%; turn up 0.3% from the low; watch-row push $0.10 within 90m; one position.",
     "exit_rule": "Goal +3%; stop -1.5%; hold cap 90m; own spread and tape depth; stop first on tie."
+   },
+   {
+    "model_id": "solusd_anthony_row1_combo_edge_note_2026_12_23",
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "anthony_combo_row1",
+    "pattern": "any_of_keeper_fast_resistance_flip_johnwick_ib_shared_exit",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_ROW1_COIN_RANK_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_row1_coin_rank_2026_12_23.json",
+    "sweep_ref": "Anthony row 1 per-coin ranking and top-3 basket (Rocky) 2026-12-23",
+    "params": {
+     "entries": [
+      "a keeper fast: +2.5% 1m close move over 24m, watch, $0.10 push within 180m, buy push price",
+      "b resistance flip: 15m two-touch level, flip close >0.1% above, retest holds, buy break of retest high",
+      "c John Wick: daily 50-day filter, 5m lower wick >=3x body, buy break of high",
+      "e Initial Balance: 1m IB 9:30-10:30 ET, breakdown, steam-out, back above IB low, retest, buy break of retest high"
+     ],
+     "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread and depth",
+     "sequencing": "one position at a time, no swap; sort by entry minute, setup a,b,c,e, push timestamp, signal number; next entry at or after last exit minute; start needs setup signal minute >= start minute",
+     "contest": "$1,000 start, target +12% ($1,120), floor -3% ($970); floor on worst open mark and realised close; pass = target before any floor touch"
+    },
+    "plain_rule": "Edge-only note for SOLUSD: row 1 takes any of keeper fast, resistance flip 15m, John Wick daily 50-day filter, or Initial Balance 1m; shared exit goal +1.5%, stop -1.0%, hold 180m; one position, own spread and depth. Whole-year ranking on this coin: 8/72 passes, net -$48.60, 1158 trades, 47.1% wins, worst balance $847.12, 62 floor touches. Not an active rule.",
+    "record": {
+     "whole_year": {
+      "starts": 72,
+      "trades": 1158,
+      "wins": 545,
+      "losses": 613,
+      "win_rate_pct": 47.06,
+      "avg_win_pct": 0.7837,
+      "avg_loss_pct": -0.7047,
+      "passes": 8,
+      "median_days": 14.2139,
+      "net_usd": -48.6,
+      "worst_balance": 847.12,
+      "floor_touches": 62,
+      "outcomes": {
+       "goal": 189,
+       "time": 636,
+       "stop": 333
+      },
+      "trades_by_setup": {
+       "resistance": 562,
+       "keeper": 123,
+       "ib": 30,
+       "johnwick": 443
+      },
+      "setup_breakdown": {
+       "keeper": {
+        "trades": 123,
+        "wins": 48,
+        "net_usd": 3.15,
+        "win_rate_pct": 39.02
+       },
+       "resistance": {
+        "trades": 562,
+        "wins": 267,
+        "net_usd": 135.87,
+        "win_rate_pct": 47.51
+       },
+       "johnwick": {
+        "trades": 443,
+        "wins": 212,
+        "net_usd": -230.65,
+        "win_rate_pct": 47.86
+       },
+       "ib": {
+        "trades": 30,
+        "wins": 18,
+        "net_usd": 43.02,
+        "win_rate_pct": 60.0
+       }
+      },
+      "passes_by_month": {
+       "2026-01": 0,
+       "2026-02": 2,
+       "2026-03": 2,
+       "2026-04": 0,
+       "2026-05": 0,
+       "2026-06": 1,
+       "2026-07": 0,
+       "2026-08": 1,
+       "2026-09": 0,
+       "2026-10": 0,
+       "2026-11": 2,
+       "2026-12": 0
+      },
+      "monthly": [
+       {
+        "month": "2026-01",
+        "label": "Jan",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-02",
+        "label": "Feb",
+        "starts": 5,
+        "passes": 2,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-03",
+        "label": "Mar",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-04",
+        "label": "Apr",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-05",
+        "label": "May",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-06",
+        "label": "Jun",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-07",
+        "label": "Jul",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-08",
+        "label": "Aug",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-09",
+        "label": "Sep",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-10",
+        "label": "Oct",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-11",
+        "label": "Nov",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-12",
+        "label": "Dec",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 3
+       }
+      ]
+     },
+     "rank_in_13_coins": 12,
+     "rank_rule": "passes first, then net; ties fewer floor touches, fewer trades, coin code",
+     "top_three": false,
+     "keeper_benchmark_stated_zec": {
+      "passes": 36,
+      "starts": 72,
+      "median_days": 17.76,
+      "net_usd": 939.22,
+      "trades": 1078,
+      "floor_touches": 36,
+      "source": "Earlier POC/demand/trendline keeper report on ZEC whole year"
+     },
+     "keeper_benchmark_combo_zec": {
+      "passes": 35,
+      "starts": 72,
+      "median_days": 17.59,
+      "net_usd": 1684.86,
+      "trades": 1236,
+      "floor_touches": 37,
+      "source": "Prior combo test keeper on same ZEC tape"
+     },
+     "beats_stated_zec_keeper_on_passes_first": false,
+     "beats_combo_zec_keeper_on_passes_first": false
+    },
+    "verdict": "edge-only note; not an active rule and not a live change",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:25:36+00:00"
    }
   ],
   "UNIUSD": [
@@ -924,6 +1545,213 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T04:34:07+00:00"
+   },
+   {
+    "model_id": "uniusd_anthony_row1_combo_edge_note_2026_12_23",
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "anthony_combo_row1",
+    "pattern": "any_of_keeper_fast_resistance_flip_johnwick_ib_shared_exit",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_ROW1_COIN_RANK_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_row1_coin_rank_2026_12_23.json",
+    "sweep_ref": "Anthony row 1 per-coin ranking and top-3 basket (Rocky) 2026-12-23",
+    "params": {
+     "entries": [
+      "a keeper fast: +2.5% 1m close move over 24m, watch, $0.10 push within 180m, buy push price",
+      "b resistance flip: 15m two-touch level, flip close >0.1% above, retest holds, buy break of retest high",
+      "c John Wick: daily 50-day filter, 5m lower wick >=3x body, buy break of high",
+      "e Initial Balance: 1m IB 9:30-10:30 ET, breakdown, steam-out, back above IB low, retest, buy break of retest high"
+     ],
+     "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread and depth",
+     "sequencing": "one position at a time, no swap; sort by entry minute, setup a,b,c,e, push timestamp, signal number; next entry at or after last exit minute; start needs setup signal minute >= start minute",
+     "contest": "$1,000 start, target +12% ($1,120), floor -3% ($970); floor on worst open mark and realised close; pass = target before any floor touch"
+    },
+    "plain_rule": "Edge-only note for UNIUSD: row 1 takes any of keeper fast, resistance flip 15m, John Wick daily 50-day filter, or Initial Balance 1m; shared exit goal +1.5%, stop -1.0%, hold 180m; one position, own spread and depth. Whole-year ranking on this coin: 20/72 passes, net $167.76, 1350 trades, 45.9% wins, worst balance $565.85, 46 floor touches. Not an active rule.",
+    "record": {
+     "whole_year": {
+      "starts": 72,
+      "trades": 1350,
+      "wins": 620,
+      "losses": 730,
+      "win_rate_pct": 45.93,
+      "avg_win_pct": 1.1474,
+      "avg_loss_pct": -0.9516,
+      "passes": 20,
+      "median_days": 15.1695,
+      "net_usd": 167.76,
+      "worst_balance": 565.85,
+      "floor_touches": 46,
+      "outcomes": {
+       "time": 330,
+       "goal": 443,
+       "stop": 577
+      },
+      "trades_by_setup": {
+       "resistance": 679,
+       "keeper": 337,
+       "ib": 7,
+       "johnwick": 327
+      },
+      "setup_breakdown": {
+       "keeper": {
+        "trades": 337,
+        "wins": 148,
+        "net_usd": 24.42,
+        "win_rate_pct": 43.92
+       },
+       "resistance": {
+        "trades": 679,
+        "wins": 314,
+        "net_usd": 154.96,
+        "win_rate_pct": 46.24
+       },
+       "johnwick": {
+        "trades": 327,
+        "wins": 156,
+        "net_usd": 7.13,
+        "win_rate_pct": 47.71
+       },
+       "ib": {
+        "trades": 7,
+        "wins": 2,
+        "net_usd": -18.75,
+        "win_rate_pct": 28.57
+       }
+      },
+      "passes_by_month": {
+       "2026-01": 0,
+       "2026-02": 0,
+       "2026-03": 2,
+       "2026-04": 3,
+       "2026-05": 2,
+       "2026-06": 2,
+       "2026-07": 3,
+       "2026-08": 2,
+       "2026-09": 2,
+       "2026-10": 3,
+       "2026-11": 1,
+       "2026-12": 0
+      },
+      "monthly": [
+       {
+        "month": "2026-01",
+        "label": "Jan",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-02",
+        "label": "Feb",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-03",
+        "label": "Mar",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-04",
+        "label": "Apr",
+        "starts": 6,
+        "passes": 3,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-05",
+        "label": "May",
+        "starts": 7,
+        "passes": 2,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-06",
+        "label": "Jun",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-07",
+        "label": "Jul",
+        "starts": 6,
+        "passes": 3,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-08",
+        "label": "Aug",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-09",
+        "label": "Sep",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-10",
+        "label": "Oct",
+        "starts": 6,
+        "passes": 3,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-11",
+        "label": "Nov",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-12",
+        "label": "Dec",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 0
+       }
+      ]
+     },
+     "rank_in_13_coins": 5,
+     "rank_rule": "passes first, then net; ties fewer floor touches, fewer trades, coin code",
+     "top_three": false,
+     "keeper_benchmark_stated_zec": {
+      "passes": 36,
+      "starts": 72,
+      "median_days": 17.76,
+      "net_usd": 939.22,
+      "trades": 1078,
+      "floor_touches": 36,
+      "source": "Earlier POC/demand/trendline keeper report on ZEC whole year"
+     },
+     "keeper_benchmark_combo_zec": {
+      "passes": 35,
+      "starts": 72,
+      "median_days": 17.59,
+      "net_usd": 1684.86,
+      "trades": 1236,
+      "floor_touches": 37,
+      "source": "Prior combo test keeper on same ZEC tape"
+     },
+     "beats_stated_zec_keeper_on_passes_first": false,
+     "beats_combo_zec_keeper_on_passes_first": false
+    },
+    "verdict": "edge-only note; not an active rule and not a live change",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:25:36+00:00"
    }
   ],
   "ONDOUSD": [
@@ -1450,6 +2278,213 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:15:45+00:00"
+   },
+   {
+    "model_id": "suiusd_anthony_row1_combo_edge_note_2026_12_23",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "anthony_combo_row1",
+    "pattern": "any_of_keeper_fast_resistance_flip_johnwick_ib_shared_exit",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_ROW1_COIN_RANK_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_row1_coin_rank_2026_12_23.json",
+    "sweep_ref": "Anthony row 1 per-coin ranking and top-3 basket (Rocky) 2026-12-23",
+    "params": {
+     "entries": [
+      "a keeper fast: +2.5% 1m close move over 24m, watch, $0.10 push within 180m, buy push price",
+      "b resistance flip: 15m two-touch level, flip close >0.1% above, retest holds, buy break of retest high",
+      "c John Wick: daily 50-day filter, 5m lower wick >=3x body, buy break of high",
+      "e Initial Balance: 1m IB 9:30-10:30 ET, breakdown, steam-out, back above IB low, retest, buy break of retest high"
+     ],
+     "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread and depth",
+     "sequencing": "one position at a time, no swap; sort by entry minute, setup a,b,c,e, push timestamp, signal number; next entry at or after last exit minute; start needs setup signal minute >= start minute",
+     "contest": "$1,000 start, target +12% ($1,120), floor -3% ($970); floor on worst open mark and realised close; pass = target before any floor touch"
+    },
+    "plain_rule": "Edge-only note for SUIUSD: row 1 takes any of keeper fast, resistance flip 15m, John Wick daily 50-day filter, or Initial Balance 1m; shared exit goal +1.5%, stop -1.0%, hold 180m; one position, own spread and depth. Whole-year ranking on this coin: 24/72 passes, net $245.42, 1317 trades, 45.3% wins, worst balance $828.21, 47 floor touches. Not an active rule.",
+    "record": {
+     "whole_year": {
+      "starts": 72,
+      "trades": 1317,
+      "wins": 597,
+      "losses": 720,
+      "win_rate_pct": 45.33,
+      "avg_win_pct": 1.0989,
+      "avg_loss_pct": -0.877,
+      "passes": 24,
+      "median_days": 15.3045,
+      "net_usd": 245.42,
+      "worst_balance": 828.21,
+      "floor_touches": 47,
+      "outcomes": {
+       "stop": 546,
+       "time": 399,
+       "goal": 372
+      },
+      "trades_by_setup": {
+       "resistance": 636,
+       "keeper": 282,
+       "johnwick": 384,
+       "ib": 15
+      },
+      "setup_breakdown": {
+       "keeper": {
+        "trades": 282,
+        "wins": 139,
+        "net_usd": 542.7,
+        "win_rate_pct": 49.29
+       },
+       "resistance": {
+        "trades": 636,
+        "wins": 280,
+        "net_usd": -227.25,
+        "win_rate_pct": 44.03
+       },
+       "johnwick": {
+        "trades": 384,
+        "wins": 174,
+        "net_usd": -12.3,
+        "win_rate_pct": 45.31
+       },
+       "ib": {
+        "trades": 15,
+        "wins": 4,
+        "net_usd": -57.72,
+        "win_rate_pct": 26.67
+       }
+      },
+      "passes_by_month": {
+       "2026-01": 0,
+       "2026-02": 3,
+       "2026-03": 3,
+       "2026-04": 3,
+       "2026-05": 2,
+       "2026-06": 0,
+       "2026-07": 3,
+       "2026-08": 3,
+       "2026-09": 2,
+       "2026-10": 1,
+       "2026-11": 4,
+       "2026-12": 0
+      },
+      "monthly": [
+       {
+        "month": "2026-01",
+        "label": "Jan",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-02",
+        "label": "Feb",
+        "starts": 5,
+        "passes": 3,
+        "floor_touches": 2
+       },
+       {
+        "month": "2026-03",
+        "label": "Mar",
+        "starts": 6,
+        "passes": 3,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-04",
+        "label": "Apr",
+        "starts": 6,
+        "passes": 3,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-05",
+        "label": "May",
+        "starts": 7,
+        "passes": 2,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-06",
+        "label": "Jun",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-07",
+        "label": "Jul",
+        "starts": 6,
+        "passes": 3,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-08",
+        "label": "Aug",
+        "starts": 6,
+        "passes": 3,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-09",
+        "label": "Sep",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-10",
+        "label": "Oct",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-11",
+        "label": "Nov",
+        "starts": 6,
+        "passes": 4,
+        "floor_touches": 2
+       },
+       {
+        "month": "2026-12",
+        "label": "Dec",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 4
+       }
+      ]
+     },
+     "rank_in_13_coins": 1,
+     "rank_rule": "passes first, then net; ties fewer floor touches, fewer trades, coin code",
+     "top_three": true,
+     "keeper_benchmark_stated_zec": {
+      "passes": 36,
+      "starts": 72,
+      "median_days": 17.76,
+      "net_usd": 939.22,
+      "trades": 1078,
+      "floor_touches": 36,
+      "source": "Earlier POC/demand/trendline keeper report on ZEC whole year"
+     },
+     "keeper_benchmark_combo_zec": {
+      "passes": 35,
+      "starts": 72,
+      "median_days": 17.59,
+      "net_usd": 1684.86,
+      "trades": 1236,
+      "floor_touches": 37,
+      "source": "Prior combo test keeper on same ZEC tape"
+     },
+     "beats_stated_zec_keeper_on_passes_first": false,
+     "beats_combo_zec_keeper_on_passes_first": false
+    },
+    "verdict": "edge-only note; not an active rule and not a live change",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:25:36+00:00"
    }
   ],
   "LDOUSD": [
@@ -1876,6 +2911,213 @@
     "half_slot_usd": 500.0,
     "rule_updated_at": "2026-12-23",
     "rule_update_note": "Goal +5% -> +12% and $990 cushion slot per Anthony instruction after 263-start-day tests: goal 12% 170/263 passes, median 55.75 days, mean net $119.52, 6 floor touches (goal 5%: 170/263, median 75.26 days, mean net $118.00); cushion 171/263 passes, 5 floor touches, net unchanged. Entry, stop and hold unchanged."
+   },
+   {
+    "model_id": "avaxusd_anthony_row1_combo_edge_note_2026_12_23",
+    "coin": "AVAXUSD",
+    "pair": "AVAX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "anthony_combo_row1",
+    "pattern": "any_of_keeper_fast_resistance_flip_johnwick_ib_shared_exit",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_ROW1_COIN_RANK_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_row1_coin_rank_2026_12_23.json",
+    "sweep_ref": "Anthony row 1 per-coin ranking and top-3 basket (Rocky) 2026-12-23",
+    "params": {
+     "entries": [
+      "a keeper fast: +2.5% 1m close move over 24m, watch, $0.10 push within 180m, buy push price",
+      "b resistance flip: 15m two-touch level, flip close >0.1% above, retest holds, buy break of retest high",
+      "c John Wick: daily 50-day filter, 5m lower wick >=3x body, buy break of high",
+      "e Initial Balance: 1m IB 9:30-10:30 ET, breakdown, steam-out, back above IB low, retest, buy break of retest high"
+     ],
+     "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread and depth",
+     "sequencing": "one position at a time, no swap; sort by entry minute, setup a,b,c,e, push timestamp, signal number; next entry at or after last exit minute; start needs setup signal minute >= start minute",
+     "contest": "$1,000 start, target +12% ($1,120), floor -3% ($970); floor on worst open mark and realised close; pass = target before any floor touch"
+    },
+    "plain_rule": "Edge-only note for AVAXUSD: row 1 takes any of keeper fast, resistance flip 15m, John Wick daily 50-day filter, or Initial Balance 1m; shared exit goal +1.5%, stop -1.0%, hold 180m; one position, own spread and depth. Whole-year ranking on this coin: 9/72 passes, net $55.31, 994 trades, 45.6% wins, worst balance $748.49, 59 floor touches. Not an active rule.",
+    "record": {
+     "whole_year": {
+      "starts": 72,
+      "trades": 994,
+      "wins": 453,
+      "losses": 541,
+      "win_rate_pct": 45.57,
+      "avg_win_pct": 0.9444,
+      "avg_loss_pct": -0.7805,
+      "passes": 9,
+      "median_days": 16.5771,
+      "net_usd": 55.31,
+      "worst_balance": 748.49,
+      "floor_touches": 59,
+      "outcomes": {
+       "time": 430,
+       "stop": 330,
+       "goal": 234
+      },
+      "trades_by_setup": {
+       "keeper": 127,
+       "resistance": 559,
+       "johnwick": 305,
+       "ib": 3
+      },
+      "setup_breakdown": {
+       "keeper": {
+        "trades": 127,
+        "wins": 66,
+        "net_usd": 318.87,
+        "win_rate_pct": 51.97
+       },
+       "resistance": {
+        "trades": 559,
+        "wins": 244,
+        "net_usd": -263.0,
+        "win_rate_pct": 43.65
+       },
+       "johnwick": {
+        "trades": 305,
+        "wins": 140,
+        "net_usd": -29.97,
+        "win_rate_pct": 45.9
+       },
+       "ib": {
+        "trades": 3,
+        "wins": 3,
+        "net_usd": 29.41,
+        "win_rate_pct": 100.0
+       }
+      },
+      "passes_by_month": {
+       "2026-01": 0,
+       "2026-02": 4,
+       "2026-03": 1,
+       "2026-04": 0,
+       "2026-05": 0,
+       "2026-06": 0,
+       "2026-07": 0,
+       "2026-08": 0,
+       "2026-09": 3,
+       "2026-10": 1,
+       "2026-11": 0,
+       "2026-12": 0
+      },
+      "monthly": [
+       {
+        "month": "2026-01",
+        "label": "Jan",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-02",
+        "label": "Feb",
+        "starts": 5,
+        "passes": 4,
+        "floor_touches": 1
+       },
+       {
+        "month": "2026-03",
+        "label": "Mar",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-04",
+        "label": "Apr",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-05",
+        "label": "May",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-06",
+        "label": "Jun",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-07",
+        "label": "Jul",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-08",
+        "label": "Aug",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-09",
+        "label": "Sep",
+        "starts": 6,
+        "passes": 3,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-10",
+        "label": "Oct",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-11",
+        "label": "Nov",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-12",
+        "label": "Dec",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 2
+       }
+      ]
+     },
+     "rank_in_13_coins": 11,
+     "rank_rule": "passes first, then net; ties fewer floor touches, fewer trades, coin code",
+     "top_three": false,
+     "keeper_benchmark_stated_zec": {
+      "passes": 36,
+      "starts": 72,
+      "median_days": 17.76,
+      "net_usd": 939.22,
+      "trades": 1078,
+      "floor_touches": 36,
+      "source": "Earlier POC/demand/trendline keeper report on ZEC whole year"
+     },
+     "keeper_benchmark_combo_zec": {
+      "passes": 35,
+      "starts": 72,
+      "median_days": 17.59,
+      "net_usd": 1684.86,
+      "trades": 1236,
+      "floor_touches": 37,
+      "source": "Prior combo test keeper on same ZEC tape"
+     },
+     "beats_stated_zec_keeper_on_passes_first": false,
+     "beats_combo_zec_keeper_on_passes_first": false
+    },
+    "verdict": "edge-only note; not an active rule and not a live change",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:25:36+00:00"
    }
   ],
   "XRPUSD": [
@@ -1984,6 +3226,213 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:15:45+00:00"
+   },
+   {
+    "model_id": "xrpusd_anthony_row1_combo_edge_note_2026_12_23",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "anthony_combo_row1",
+    "pattern": "any_of_keeper_fast_resistance_flip_johnwick_ib_shared_exit",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_ROW1_COIN_RANK_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_row1_coin_rank_2026_12_23.json",
+    "sweep_ref": "Anthony row 1 per-coin ranking and top-3 basket (Rocky) 2026-12-23",
+    "params": {
+     "entries": [
+      "a keeper fast: +2.5% 1m close move over 24m, watch, $0.10 push within 180m, buy push price",
+      "b resistance flip: 15m two-touch level, flip close >0.1% above, retest holds, buy break of retest high",
+      "c John Wick: daily 50-day filter, 5m lower wick >=3x body, buy break of high",
+      "e Initial Balance: 1m IB 9:30-10:30 ET, breakdown, steam-out, back above IB low, retest, buy break of retest high"
+     ],
+     "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread and depth",
+     "sequencing": "one position at a time, no swap; sort by entry minute, setup a,b,c,e, push timestamp, signal number; next entry at or after last exit minute; start needs setup signal minute >= start minute",
+     "contest": "$1,000 start, target +12% ($1,120), floor -3% ($970); floor on worst open mark and realised close; pass = target before any floor touch"
+    },
+    "plain_rule": "Edge-only note for XRPUSD: row 1 takes any of keeper fast, resistance flip 15m, John Wick daily 50-day filter, or Initial Balance 1m; shared exit goal +1.5%, stop -1.0%, hold 180m; one position, own spread and depth. Whole-year ranking on this coin: 13/72 passes, net -$487.72, 1068 trades, 43.4% wins, worst balance $477.08, 58 floor touches. Not an active rule.",
+    "record": {
+     "whole_year": {
+      "starts": 72,
+      "trades": 1068,
+      "wins": 463,
+      "losses": 605,
+      "win_rate_pct": 43.35,
+      "avg_win_pct": 0.8313,
+      "avg_loss_pct": -0.7168,
+      "passes": 13,
+      "median_days": 42.3424,
+      "net_usd": -487.72,
+      "worst_balance": 477.08,
+      "floor_touches": 58,
+      "outcomes": {
+       "time": 540,
+       "goal": 182,
+       "stop": 346
+      },
+      "trades_by_setup": {
+       "resistance": 568,
+       "keeper": 153,
+       "ib": 33,
+       "johnwick": 314
+      },
+      "setup_breakdown": {
+       "keeper": {
+        "trades": 153,
+        "wins": 57,
+        "net_usd": -105.66,
+        "win_rate_pct": 37.25
+       },
+       "resistance": {
+        "trades": 568,
+        "wins": 251,
+        "net_usd": -188.0,
+        "win_rate_pct": 44.19
+       },
+       "johnwick": {
+        "trades": 314,
+        "wins": 141,
+        "net_usd": -187.24,
+        "win_rate_pct": 44.9
+       },
+       "ib": {
+        "trades": 33,
+        "wins": 14,
+        "net_usd": -6.81,
+        "win_rate_pct": 42.42
+       }
+      },
+      "passes_by_month": {
+       "2026-01": 0,
+       "2026-02": 0,
+       "2026-03": 2,
+       "2026-04": 4,
+       "2026-05": 5,
+       "2026-06": 0,
+       "2026-07": 0,
+       "2026-08": 2,
+       "2026-09": 0,
+       "2026-10": 0,
+       "2026-11": 0,
+       "2026-12": 0
+      },
+      "monthly": [
+       {
+        "month": "2026-01",
+        "label": "Jan",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-02",
+        "label": "Feb",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-03",
+        "label": "Mar",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-04",
+        "label": "Apr",
+        "starts": 6,
+        "passes": 4,
+        "floor_touches": 2
+       },
+       {
+        "month": "2026-05",
+        "label": "May",
+        "starts": 7,
+        "passes": 5,
+        "floor_touches": 2
+       },
+       {
+        "month": "2026-06",
+        "label": "Jun",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-07",
+        "label": "Jul",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-08",
+        "label": "Aug",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-09",
+        "label": "Sep",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-10",
+        "label": "Oct",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-11",
+        "label": "Nov",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-12",
+        "label": "Dec",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 4
+       }
+      ]
+     },
+     "rank_in_13_coins": 7,
+     "rank_rule": "passes first, then net; ties fewer floor touches, fewer trades, coin code",
+     "top_three": false,
+     "keeper_benchmark_stated_zec": {
+      "passes": 36,
+      "starts": 72,
+      "median_days": 17.76,
+      "net_usd": 939.22,
+      "trades": 1078,
+      "floor_touches": 36,
+      "source": "Earlier POC/demand/trendline keeper report on ZEC whole year"
+     },
+     "keeper_benchmark_combo_zec": {
+      "passes": 35,
+      "starts": 72,
+      "median_days": 17.59,
+      "net_usd": 1684.86,
+      "trades": 1236,
+      "floor_touches": 37,
+      "source": "Prior combo test keeper on same ZEC tape"
+     },
+     "beats_stated_zec_keeper_on_passes_first": false,
+     "beats_combo_zec_keeper_on_passes_first": false
+    },
+    "verdict": "edge-only note; not an active rule and not a live change",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:25:36+00:00"
    }
   ],
   "NEARUSD": [
@@ -2101,6 +3550,213 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T02:49:07+00:00"
+   },
+   {
+    "model_id": "nearusd_anthony_row1_combo_edge_note_2026_12_23",
+    "coin": "NEARUSD",
+    "pair": "NEAR/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "anthony_combo_row1",
+    "pattern": "any_of_keeper_fast_resistance_flip_johnwick_ib_shared_exit",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_ROW1_COIN_RANK_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_row1_coin_rank_2026_12_23.json",
+    "sweep_ref": "Anthony row 1 per-coin ranking and top-3 basket (Rocky) 2026-12-23",
+    "params": {
+     "entries": [
+      "a keeper fast: +2.5% 1m close move over 24m, watch, $0.10 push within 180m, buy push price",
+      "b resistance flip: 15m two-touch level, flip close >0.1% above, retest holds, buy break of retest high",
+      "c John Wick: daily 50-day filter, 5m lower wick >=3x body, buy break of high",
+      "e Initial Balance: 1m IB 9:30-10:30 ET, breakdown, steam-out, back above IB low, retest, buy break of retest high"
+     ],
+     "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread and depth",
+     "sequencing": "one position at a time, no swap; sort by entry minute, setup a,b,c,e, push timestamp, signal number; next entry at or after last exit minute; start needs setup signal minute >= start minute",
+     "contest": "$1,000 start, target +12% ($1,120), floor -3% ($970); floor on worst open mark and realised close; pass = target before any floor touch"
+    },
+    "plain_rule": "Edge-only note for NEARUSD: row 1 takes any of keeper fast, resistance flip 15m, John Wick daily 50-day filter, or Initial Balance 1m; shared exit goal +1.5%, stop -1.0%, hold 180m; one position, own spread and depth. Whole-year ranking on this coin: 12/72 passes, net -$74.98, 1934 trades, 43.2% wins, worst balance $630.62, 59 floor touches. Not an active rule.",
+    "record": {
+     "whole_year": {
+      "starts": 72,
+      "trades": 1934,
+      "wins": 836,
+      "losses": 1098,
+      "win_rate_pct": 43.23,
+      "avg_win_pct": 1.2968,
+      "avg_loss_pct": -0.9942,
+      "passes": 12,
+      "median_days": 8.2562,
+      "net_usd": -74.98,
+      "worst_balance": 630.62,
+      "floor_touches": 59,
+      "outcomes": {
+       "stop": 991,
+       "goal": 695,
+       "time": 248
+      },
+      "trades_by_setup": {
+       "resistance": 646,
+       "keeper": 643,
+       "johnwick": 633,
+       "ib": 12
+      },
+      "setup_breakdown": {
+       "keeper": {
+        "trades": 643,
+        "wins": 281,
+        "net_usd": 272.28,
+        "win_rate_pct": 43.7
+       },
+       "resistance": {
+        "trades": 646,
+        "wins": 277,
+        "net_usd": -174.56,
+        "win_rate_pct": 42.88
+       },
+       "johnwick": {
+        "trades": 633,
+        "wins": 272,
+        "net_usd": -196.8,
+        "win_rate_pct": 42.97
+       },
+       "ib": {
+        "trades": 12,
+        "wins": 6,
+        "net_usd": 24.11,
+        "win_rate_pct": 50.0
+       }
+      },
+      "passes_by_month": {
+       "2026-01": 0,
+       "2026-02": 0,
+       "2026-03": 0,
+       "2026-04": 0,
+       "2026-05": 3,
+       "2026-06": 1,
+       "2026-07": 2,
+       "2026-08": 4,
+       "2026-09": 1,
+       "2026-10": 0,
+       "2026-11": 0,
+       "2026-12": 1
+      },
+      "monthly": [
+       {
+        "month": "2026-01",
+        "label": "Jan",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-02",
+        "label": "Feb",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-03",
+        "label": "Mar",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-04",
+        "label": "Apr",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-05",
+        "label": "May",
+        "starts": 7,
+        "passes": 3,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-06",
+        "label": "Jun",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-07",
+        "label": "Jul",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-08",
+        "label": "Aug",
+        "starts": 6,
+        "passes": 4,
+        "floor_touches": 2
+       },
+       {
+        "month": "2026-09",
+        "label": "Sep",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-10",
+        "label": "Oct",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-11",
+        "label": "Nov",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-12",
+        "label": "Dec",
+        "starts": 5,
+        "passes": 1,
+        "floor_touches": 3
+       }
+      ]
+     },
+     "rank_in_13_coins": 8,
+     "rank_rule": "passes first, then net; ties fewer floor touches, fewer trades, coin code",
+     "top_three": false,
+     "keeper_benchmark_stated_zec": {
+      "passes": 36,
+      "starts": 72,
+      "median_days": 17.76,
+      "net_usd": 939.22,
+      "trades": 1078,
+      "floor_touches": 36,
+      "source": "Earlier POC/demand/trendline keeper report on ZEC whole year"
+     },
+     "keeper_benchmark_combo_zec": {
+      "passes": 35,
+      "starts": 72,
+      "median_days": 17.59,
+      "net_usd": 1684.86,
+      "trades": 1236,
+      "floor_touches": 37,
+      "source": "Prior combo test keeper on same ZEC tape"
+     },
+     "beats_stated_zec_keeper_on_passes_first": false,
+     "beats_combo_zec_keeper_on_passes_first": false
+    },
+    "verdict": "edge-only note; not an active rule and not a live change",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:25:36+00:00"
    }
   ],
   "TRXUSD": [
@@ -2258,6 +3914,213 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:15:45+00:00"
+   },
+   {
+    "model_id": "trxusd_anthony_row1_combo_edge_note_2026_12_23",
+    "coin": "TRXUSD",
+    "pair": "TRX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "anthony_combo_row1",
+    "pattern": "any_of_keeper_fast_resistance_flip_johnwick_ib_shared_exit",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_ROW1_COIN_RANK_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_row1_coin_rank_2026_12_23.json",
+    "sweep_ref": "Anthony row 1 per-coin ranking and top-3 basket (Rocky) 2026-12-23",
+    "params": {
+     "entries": [
+      "a keeper fast: +2.5% 1m close move over 24m, watch, $0.10 push within 180m, buy push price",
+      "b resistance flip: 15m two-touch level, flip close >0.1% above, retest holds, buy break of retest high",
+      "c John Wick: daily 50-day filter, 5m lower wick >=3x body, buy break of high",
+      "e Initial Balance: 1m IB 9:30-10:30 ET, breakdown, steam-out, back above IB low, retest, buy break of retest high"
+     ],
+     "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread and depth",
+     "sequencing": "one position at a time, no swap; sort by entry minute, setup a,b,c,e, push timestamp, signal number; next entry at or after last exit minute; start needs setup signal minute >= start minute",
+     "contest": "$1,000 start, target +12% ($1,120), floor -3% ($970); floor on worst open mark and realised close; pass = target before any floor touch"
+    },
+    "plain_rule": "Edge-only note for TRXUSD: row 1 takes any of keeper fast, resistance flip 15m, John Wick daily 50-day filter, or Initial Balance 1m; shared exit goal +1.5%, stop -1.0%, hold 180m; one position, own spread and depth. Whole-year ranking on this coin: 3/72 passes, net -$151.78, 682 trades, 47.2% wins, worst balance $840.63, 58 floor touches. Not an active rule.",
+    "record": {
+     "whole_year": {
+      "starts": 72,
+      "trades": 682,
+      "wins": 322,
+      "losses": 360,
+      "win_rate_pct": 47.21,
+      "avg_win_pct": 0.3264,
+      "avg_loss_pct": -0.3341,
+      "passes": 3,
+      "median_days": 128.4132,
+      "net_usd": -151.78,
+      "worst_balance": 840.63,
+      "floor_touches": 58,
+      "outcomes": {
+       "time": 614,
+       "stop": 49,
+       "goal": 19
+      },
+      "trades_by_setup": {
+       "resistance": 205,
+       "ib": 12,
+       "johnwick": 430,
+       "keeper": 35
+      },
+      "setup_breakdown": {
+       "keeper": {
+        "trades": 35,
+        "wins": 12,
+        "net_usd": -44.89,
+        "win_rate_pct": 34.29
+       },
+       "resistance": {
+        "trades": 205,
+        "wins": 108,
+        "net_usd": 47.88,
+        "win_rate_pct": 52.68
+       },
+       "johnwick": {
+        "trades": 430,
+        "wins": 193,
+        "net_usd": -169.67,
+        "win_rate_pct": 44.88
+       },
+       "ib": {
+        "trades": 12,
+        "wins": 9,
+        "net_usd": 14.89,
+        "win_rate_pct": 75.0
+       }
+      },
+      "passes_by_month": {
+       "2026-01": 3,
+       "2026-02": 0,
+       "2026-03": 0,
+       "2026-04": 0,
+       "2026-05": 0,
+       "2026-06": 0,
+       "2026-07": 0,
+       "2026-08": 0,
+       "2026-09": 0,
+       "2026-10": 0,
+       "2026-11": 0,
+       "2026-12": 0
+      },
+      "monthly": [
+       {
+        "month": "2026-01",
+        "label": "Jan",
+        "starts": 7,
+        "passes": 3,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-02",
+        "label": "Feb",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-03",
+        "label": "Mar",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-04",
+        "label": "Apr",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-05",
+        "label": "May",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-06",
+        "label": "Jun",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-07",
+        "label": "Jul",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-08",
+        "label": "Aug",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-09",
+        "label": "Sep",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-10",
+        "label": "Oct",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-11",
+        "label": "Nov",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 0
+       },
+       {
+        "month": "2026-12",
+        "label": "Dec",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 0
+       }
+      ]
+     },
+     "rank_in_13_coins": 13,
+     "rank_rule": "passes first, then net; ties fewer floor touches, fewer trades, coin code",
+     "top_three": false,
+     "keeper_benchmark_stated_zec": {
+      "passes": 36,
+      "starts": 72,
+      "median_days": 17.76,
+      "net_usd": 939.22,
+      "trades": 1078,
+      "floor_touches": 36,
+      "source": "Earlier POC/demand/trendline keeper report on ZEC whole year"
+     },
+     "keeper_benchmark_combo_zec": {
+      "passes": 35,
+      "starts": 72,
+      "median_days": 17.59,
+      "net_usd": 1684.86,
+      "trades": 1236,
+      "floor_touches": 37,
+      "source": "Prior combo test keeper on same ZEC tape"
+     },
+     "beats_stated_zec_keeper_on_passes_first": false,
+     "beats_combo_zec_keeper_on_passes_first": false
+    },
+    "verdict": "edge-only note; not an active rule and not a live change",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:25:36+00:00"
    }
   ],
   "ZECUSD": [
@@ -2427,6 +4290,213 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T02:55:46+00:00"
+   },
+   {
+    "model_id": "zecusd_anthony_row1_combo_edge_note_2026_12_23",
+    "coin": "ZECUSD",
+    "pair": "ZEC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "anthony_combo_row1",
+    "pattern": "any_of_keeper_fast_resistance_flip_johnwick_ib_shared_exit",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_ROW1_COIN_RANK_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_row1_coin_rank_2026_12_23.json",
+    "sweep_ref": "Anthony row 1 per-coin ranking and top-3 basket (Rocky) 2026-12-23",
+    "params": {
+     "entries": [
+      "a keeper fast: +2.5% 1m close move over 24m, watch, $0.10 push within 180m, buy push price",
+      "b resistance flip: 15m two-touch level, flip close >0.1% above, retest holds, buy break of retest high",
+      "c John Wick: daily 50-day filter, 5m lower wick >=3x body, buy break of high",
+      "e Initial Balance: 1m IB 9:30-10:30 ET, breakdown, steam-out, back above IB low, retest, buy break of retest high"
+     ],
+     "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread and depth",
+     "sequencing": "one position at a time, no swap; sort by entry minute, setup a,b,c,e, push timestamp, signal number; next entry at or after last exit minute; start needs setup signal minute >= start minute",
+     "contest": "$1,000 start, target +12% ($1,120), floor -3% ($970); floor on worst open mark and realised close; pass = target before any floor touch"
+    },
+    "plain_rule": "Edge-only note for ZECUSD: row 1 takes any of keeper fast, resistance flip 15m, John Wick daily 50-day filter, or Initial Balance 1m; shared exit goal +1.5%, stop -1.0%, hold 180m; one position, own spread and depth. Whole-year ranking on this coin: 21/72 passes, net $2,065.03, 2512 trades, 47.0% wins, worst balance $640.38, 51 floor touches. Not an active rule.",
+    "record": {
+     "whole_year": {
+      "starts": 72,
+      "trades": 2512,
+      "wins": 1180,
+      "losses": 1332,
+      "win_rate_pct": 46.97,
+      "avg_win_pct": 1.3217,
+      "avg_loss_pct": -1.0158,
+      "passes": 21,
+      "median_days": 5.1007,
+      "net_usd": 2065.03,
+      "worst_balance": 640.38,
+      "floor_touches": 51,
+      "outcomes": {
+       "time": 235,
+       "stop": 1236,
+       "goal": 1041
+      },
+      "trades_by_setup": {
+       "resistance": 616,
+       "keeper": 1216,
+       "johnwick": 666,
+       "ib": 14
+      },
+      "setup_breakdown": {
+       "keeper": {
+        "trades": 1216,
+        "wins": 584,
+        "net_usd": 1703.52,
+        "win_rate_pct": 48.03
+       },
+       "resistance": {
+        "trades": 616,
+        "wins": 280,
+        "net_usd": 268.93,
+        "win_rate_pct": 45.45
+       },
+       "johnwick": {
+        "trades": 666,
+        "wins": 307,
+        "net_usd": 27.74,
+        "win_rate_pct": 46.1
+       },
+       "ib": {
+        "trades": 14,
+        "wins": 9,
+        "net_usd": 64.85,
+        "win_rate_pct": 64.29
+       }
+      },
+      "passes_by_month": {
+       "2026-01": 1,
+       "2026-02": 0,
+       "2026-03": 2,
+       "2026-04": 2,
+       "2026-05": 2,
+       "2026-06": 1,
+       "2026-07": 1,
+       "2026-08": 2,
+       "2026-09": 3,
+       "2026-10": 2,
+       "2026-11": 2,
+       "2026-12": 3
+      },
+      "monthly": [
+       {
+        "month": "2026-01",
+        "label": "Jan",
+        "starts": 7,
+        "passes": 1,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-02",
+        "label": "Feb",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-03",
+        "label": "Mar",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-04",
+        "label": "Apr",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-05",
+        "label": "May",
+        "starts": 7,
+        "passes": 2,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-06",
+        "label": "Jun",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-07",
+        "label": "Jul",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-08",
+        "label": "Aug",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-09",
+        "label": "Sep",
+        "starts": 6,
+        "passes": 3,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-10",
+        "label": "Oct",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-11",
+        "label": "Nov",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-12",
+        "label": "Dec",
+        "starts": 5,
+        "passes": 3,
+        "floor_touches": 2
+       }
+      ]
+     },
+     "rank_in_13_coins": 3,
+     "rank_rule": "passes first, then net; ties fewer floor touches, fewer trades, coin code",
+     "top_three": true,
+     "keeper_benchmark_stated_zec": {
+      "passes": 36,
+      "starts": 72,
+      "median_days": 17.76,
+      "net_usd": 939.22,
+      "trades": 1078,
+      "floor_touches": 36,
+      "source": "Earlier POC/demand/trendline keeper report on ZEC whole year"
+     },
+     "keeper_benchmark_combo_zec": {
+      "passes": 35,
+      "starts": 72,
+      "median_days": 17.59,
+      "net_usd": 1684.86,
+      "trades": 1236,
+      "floor_touches": 37,
+      "source": "Prior combo test keeper on same ZEC tape"
+     },
+     "beats_stated_zec_keeper_on_passes_first": false,
+     "beats_combo_zec_keeper_on_passes_first": false
+    },
+    "verdict": "edge-only note; not an active rule and not a live change",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:25:36+00:00"
    }
   ],
   "TAOUSD": [
@@ -2474,6 +4544,631 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T04:34:07+00:00"
+   },
+   {
+    "model_id": "taousd_anthony_row1_combo_edge_note_2026_12_23",
+    "coin": "TAOUSD",
+    "pair": "TAO/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "anthony_combo_row1",
+    "pattern": "any_of_keeper_fast_resistance_flip_johnwick_ib_shared_exit",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_ROW1_COIN_RANK_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_row1_coin_rank_2026_12_23.json",
+    "sweep_ref": "Anthony row 1 per-coin ranking and top-3 basket (Rocky) 2026-12-23",
+    "params": {
+     "entries": [
+      "a keeper fast: +2.5% 1m close move over 24m, watch, $0.10 push within 180m, buy push price",
+      "b resistance flip: 15m two-touch level, flip close >0.1% above, retest holds, buy break of retest high",
+      "c John Wick: daily 50-day filter, 5m lower wick >=3x body, buy break of high",
+      "e Initial Balance: 1m IB 9:30-10:30 ET, breakdown, steam-out, back above IB low, retest, buy break of retest high"
+     ],
+     "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread and depth",
+     "sequencing": "one position at a time, no swap; sort by entry minute, setup a,b,c,e, push timestamp, signal number; next entry at or after last exit minute; start needs setup signal minute >= start minute",
+     "contest": "$1,000 start, target +12% ($1,120), floor -3% ($970); floor on worst open mark and realised close; pass = target before any floor touch"
+    },
+    "plain_rule": "Edge-only note for TAOUSD: row 1 takes any of keeper fast, resistance flip 15m, John Wick daily 50-day filter, or Initial Balance 1m; shared exit goal +1.5%, stop -1.0%, hold 180m; one position, own spread and depth. Whole-year ranking on this coin: 11/72 passes, net -$437.70, 1513 trades, 43.7% wins, worst balance $498.24, 59 floor touches. Not an active rule.",
+    "record": {
+     "whole_year": {
+      "starts": 72,
+      "trades": 1513,
+      "wins": 661,
+      "losses": 852,
+      "win_rate_pct": 43.69,
+      "avg_win_pct": 1.1734,
+      "avg_loss_pct": -0.9617,
+      "passes": 11,
+      "median_days": 7.6257,
+      "net_usd": -437.7,
+      "worst_balance": 498.24,
+      "floor_touches": 59,
+      "outcomes": {
+       "time": 323,
+       "stop": 710,
+       "goal": 480
+      },
+      "trades_by_setup": {
+       "resistance": 697,
+       "keeper": 327,
+       "ib": 11,
+       "johnwick": 478
+      },
+      "setup_breakdown": {
+       "keeper": {
+        "trades": 327,
+        "wins": 139,
+        "net_usd": -38.31,
+        "win_rate_pct": 42.51
+       },
+       "resistance": {
+        "trades": 697,
+        "wins": 306,
+        "net_usd": -330.85,
+        "win_rate_pct": 43.9
+       },
+       "johnwick": {
+        "trades": 478,
+        "wins": 208,
+        "net_usd": -130.42,
+        "win_rate_pct": 43.51
+       },
+       "ib": {
+        "trades": 11,
+        "wins": 8,
+        "net_usd": 61.89,
+        "win_rate_pct": 72.73
+       }
+      },
+      "passes_by_month": {
+       "2026-01": 1,
+       "2026-02": 1,
+       "2026-03": 1,
+       "2026-04": 4,
+       "2026-05": 1,
+       "2026-06": 0,
+       "2026-07": 0,
+       "2026-08": 1,
+       "2026-09": 0,
+       "2026-10": 0,
+       "2026-11": 2,
+       "2026-12": 0
+      },
+      "monthly": [
+       {
+        "month": "2026-01",
+        "label": "Jan",
+        "starts": 7,
+        "passes": 1,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-02",
+        "label": "Feb",
+        "starts": 5,
+        "passes": 1,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-03",
+        "label": "Mar",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-04",
+        "label": "Apr",
+        "starts": 6,
+        "passes": 4,
+        "floor_touches": 2
+       },
+       {
+        "month": "2026-05",
+        "label": "May",
+        "starts": 7,
+        "passes": 1,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-06",
+        "label": "Jun",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-07",
+        "label": "Jul",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-08",
+        "label": "Aug",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-09",
+        "label": "Sep",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-10",
+        "label": "Oct",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-11",
+        "label": "Nov",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-12",
+        "label": "Dec",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 4
+       }
+      ]
+     },
+     "rank_in_13_coins": 10,
+     "rank_rule": "passes first, then net; ties fewer floor touches, fewer trades, coin code",
+     "top_three": false,
+     "keeper_benchmark_stated_zec": {
+      "passes": 36,
+      "starts": 72,
+      "median_days": 17.76,
+      "net_usd": 939.22,
+      "trades": 1078,
+      "floor_touches": 36,
+      "source": "Earlier POC/demand/trendline keeper report on ZEC whole year"
+     },
+     "keeper_benchmark_combo_zec": {
+      "passes": 35,
+      "starts": 72,
+      "median_days": 17.59,
+      "net_usd": 1684.86,
+      "trades": 1236,
+      "floor_touches": 37,
+      "source": "Prior combo test keeper on same ZEC tape"
+     },
+     "beats_stated_zec_keeper_on_passes_first": false,
+     "beats_combo_zec_keeper_on_passes_first": false
+    },
+    "verdict": "edge-only note; not an active rule and not a live change",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:25:36+00:00"
+   }
+  ],
+  "HYPEUSD": [
+   {
+    "model_id": "hypeusd_anthony_row1_combo_edge_note_2026_12_23",
+    "coin": "HYPEUSD",
+    "pair": "HYPE/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "anthony_combo_row1",
+    "pattern": "any_of_keeper_fast_resistance_flip_johnwick_ib_shared_exit",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_ROW1_COIN_RANK_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_row1_coin_rank_2026_12_23.json",
+    "sweep_ref": "Anthony row 1 per-coin ranking and top-3 basket (Rocky) 2026-12-23",
+    "params": {
+     "entries": [
+      "a keeper fast: +2.5% 1m close move over 24m, watch, $0.10 push within 180m, buy push price",
+      "b resistance flip: 15m two-touch level, flip close >0.1% above, retest holds, buy break of retest high",
+      "c John Wick: daily 50-day filter, 5m lower wick >=3x body, buy break of high",
+      "e Initial Balance: 1m IB 9:30-10:30 ET, breakdown, steam-out, back above IB low, retest, buy break of retest high"
+     ],
+     "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread and depth",
+     "sequencing": "one position at a time, no swap; sort by entry minute, setup a,b,c,e, push timestamp, signal number; next entry at or after last exit minute; start needs setup signal minute >= start minute",
+     "contest": "$1,000 start, target +12% ($1,120), floor -3% ($970); floor on worst open mark and realised close; pass = target before any floor touch"
+    },
+    "plain_rule": "Edge-only note for HYPEUSD: row 1 takes any of keeper fast, resistance flip 15m, John Wick daily 50-day filter, or Initial Balance 1m; shared exit goal +1.5%, stop -1.0%, hold 180m; one position, own spread and depth. Whole-year ranking on this coin: 22/72 passes, net $780.21, 1510 trades, 46.6% wins, worst balance $945.98, 46 floor touches. Not an active rule.",
+    "record": {
+     "whole_year": {
+      "starts": 72,
+      "trades": 1510,
+      "wins": 704,
+      "losses": 806,
+      "win_rate_pct": 46.62,
+      "avg_win_pct": 1.1423,
+      "avg_loss_pct": -0.9009,
+      "passes": 22,
+      "median_days": 12.385,
+      "net_usd": 780.21,
+      "worst_balance": 945.98,
+      "floor_touches": 46,
+      "outcomes": {
+       "stop": 644,
+       "goal": 470,
+       "time": 396
+      },
+      "trades_by_setup": {
+       "keeper": 334,
+       "resistance": 548,
+       "ib": 13,
+       "johnwick": 615
+      },
+      "setup_breakdown": {
+       "keeper": {
+        "trades": 334,
+        "wins": 149,
+        "net_usd": 285.13,
+        "win_rate_pct": 44.61
+       },
+       "resistance": {
+        "trades": 548,
+        "wins": 257,
+        "net_usd": 301.32,
+        "win_rate_pct": 46.9
+       },
+       "johnwick": {
+        "trades": 615,
+        "wins": 295,
+        "net_usd": 270.48,
+        "win_rate_pct": 47.97
+       },
+       "ib": {
+        "trades": 13,
+        "wins": 3,
+        "net_usd": -76.72,
+        "win_rate_pct": 23.08
+       }
+      },
+      "passes_by_month": {
+       "2026-01": 6,
+       "2026-02": 0,
+       "2026-03": 0,
+       "2026-04": 0,
+       "2026-05": 1,
+       "2026-06": 1,
+       "2026-07": 2,
+       "2026-08": 2,
+       "2026-09": 3,
+       "2026-10": 4,
+       "2026-11": 3,
+       "2026-12": 0
+      },
+      "monthly": [
+       {
+        "month": "2026-01",
+        "label": "Jan",
+        "starts": 7,
+        "passes": 6,
+        "floor_touches": 1
+       },
+       {
+        "month": "2026-02",
+        "label": "Feb",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-03",
+        "label": "Mar",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-04",
+        "label": "Apr",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-05",
+        "label": "May",
+        "starts": 7,
+        "passes": 1,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-06",
+        "label": "Jun",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-07",
+        "label": "Jul",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-08",
+        "label": "Aug",
+        "starts": 6,
+        "passes": 2,
+        "floor_touches": 4
+       },
+       {
+        "month": "2026-09",
+        "label": "Sep",
+        "starts": 6,
+        "passes": 3,
+        "floor_touches": 3
+       },
+       {
+        "month": "2026-10",
+        "label": "Oct",
+        "starts": 6,
+        "passes": 4,
+        "floor_touches": 2
+       },
+       {
+        "month": "2026-11",
+        "label": "Nov",
+        "starts": 6,
+        "passes": 3,
+        "floor_touches": 2
+       },
+       {
+        "month": "2026-12",
+        "label": "Dec",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 2
+       }
+      ]
+     },
+     "rank_in_13_coins": 2,
+     "rank_rule": "passes first, then net; ties fewer floor touches, fewer trades, coin code",
+     "top_three": true,
+     "keeper_benchmark_stated_zec": {
+      "passes": 36,
+      "starts": 72,
+      "median_days": 17.76,
+      "net_usd": 939.22,
+      "trades": 1078,
+      "floor_touches": 36,
+      "source": "Earlier POC/demand/trendline keeper report on ZEC whole year"
+     },
+     "keeper_benchmark_combo_zec": {
+      "passes": 35,
+      "starts": 72,
+      "median_days": 17.59,
+      "net_usd": 1684.86,
+      "trades": 1236,
+      "floor_touches": 37,
+      "source": "Prior combo test keeper on same ZEC tape"
+     },
+     "beats_stated_zec_keeper_on_passes_first": false,
+     "beats_combo_zec_keeper_on_passes_first": false
+    },
+    "verdict": "edge-only note; not an active rule and not a live change",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:25:36+00:00"
+   }
+  ],
+  "ADAUSD": [
+   {
+    "model_id": "adausd_anthony_row1_combo_edge_note_2026_12_23",
+    "coin": "ADAUSD",
+    "pair": "ADA/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "anthony_combo_row1",
+    "pattern": "any_of_keeper_fast_resistance_flip_johnwick_ib_shared_exit",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_ROW1_COIN_RANK_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_row1_coin_rank_2026_12_23.json",
+    "sweep_ref": "Anthony row 1 per-coin ranking and top-3 basket (Rocky) 2026-12-23",
+    "params": {
+     "entries": [
+      "a keeper fast: +2.5% 1m close move over 24m, watch, $0.10 push within 180m, buy push price",
+      "b resistance flip: 15m two-touch level, flip close >0.1% above, retest holds, buy break of retest high",
+      "c John Wick: daily 50-day filter, 5m lower wick >=3x body, buy break of high",
+      "e Initial Balance: 1m IB 9:30-10:30 ET, breakdown, steam-out, back above IB low, retest, buy break of retest high"
+     ],
+     "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread and depth",
+     "sequencing": "one position at a time, no swap; sort by entry minute, setup a,b,c,e, push timestamp, signal number; next entry at or after last exit minute; start needs setup signal minute >= start minute",
+     "contest": "$1,000 start, target +12% ($1,120), floor -3% ($970); floor on worst open mark and realised close; pass = target before any floor touch"
+    },
+    "plain_rule": "Edge-only note for ADAUSD: row 1 takes any of keeper fast, resistance flip 15m, John Wick daily 50-day filter, or Initial Balance 1m; shared exit goal +1.5%, stop -1.0%, hold 180m; one position, own spread and depth. Whole-year ranking on this coin: 11/72 passes, net $63.51, 1145 trades, 45.2% wins, worst balance $858.37, 58 floor touches. Not an active rule.",
+    "record": {
+     "whole_year": {
+      "starts": 72,
+      "trades": 1145,
+      "wins": 518,
+      "losses": 627,
+      "win_rate_pct": 45.24,
+      "avg_win_pct": 1.0326,
+      "avg_loss_pct": -0.8429,
+      "passes": 11,
+      "median_days": 20.6507,
+      "net_usd": 63.51,
+      "worst_balance": 858.37,
+      "floor_touches": 58,
+      "outcomes": {
+       "time": 418,
+       "goal": 308,
+       "stop": 419
+      },
+      "trades_by_setup": {
+       "resistance": 625,
+       "keeper": 161,
+       "ib": 21,
+       "johnwick": 338
+      },
+      "setup_breakdown": {
+       "keeper": {
+        "trades": 161,
+        "wins": 72,
+        "net_usd": 42.4,
+        "win_rate_pct": 44.72
+       },
+       "resistance": {
+        "trades": 625,
+        "wins": 283,
+        "net_usd": 11.01,
+        "win_rate_pct": 45.28
+       },
+       "johnwick": {
+        "trades": 338,
+        "wins": 155,
+        "net_usd": 34.53,
+        "win_rate_pct": 45.86
+       },
+       "ib": {
+        "trades": 21,
+        "wins": 8,
+        "net_usd": -24.43,
+        "win_rate_pct": 38.1
+       }
+      },
+      "passes_by_month": {
+       "2026-01": 0,
+       "2026-02": 3,
+       "2026-03": 4,
+       "2026-04": 1,
+       "2026-05": 1,
+       "2026-06": 1,
+       "2026-07": 0,
+       "2026-08": 0,
+       "2026-09": 1,
+       "2026-10": 0,
+       "2026-11": 0,
+       "2026-12": 0
+      },
+      "monthly": [
+       {
+        "month": "2026-01",
+        "label": "Jan",
+        "starts": 7,
+        "passes": 0,
+        "floor_touches": 7
+       },
+       {
+        "month": "2026-02",
+        "label": "Feb",
+        "starts": 5,
+        "passes": 3,
+        "floor_touches": 2
+       },
+       {
+        "month": "2026-03",
+        "label": "Mar",
+        "starts": 6,
+        "passes": 4,
+        "floor_touches": 2
+       },
+       {
+        "month": "2026-04",
+        "label": "Apr",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-05",
+        "label": "May",
+        "starts": 7,
+        "passes": 1,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-06",
+        "label": "Jun",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-07",
+        "label": "Jul",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-08",
+        "label": "Aug",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-09",
+        "label": "Sep",
+        "starts": 6,
+        "passes": 1,
+        "floor_touches": 5
+       },
+       {
+        "month": "2026-10",
+        "label": "Oct",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-11",
+        "label": "Nov",
+        "starts": 6,
+        "passes": 0,
+        "floor_touches": 6
+       },
+       {
+        "month": "2026-12",
+        "label": "Dec",
+        "starts": 5,
+        "passes": 0,
+        "floor_touches": 2
+       }
+      ]
+     },
+     "rank_in_13_coins": 9,
+     "rank_rule": "passes first, then net; ties fewer floor touches, fewer trades, coin code",
+     "top_three": false,
+     "keeper_benchmark_stated_zec": {
+      "passes": 36,
+      "starts": 72,
+      "median_days": 17.76,
+      "net_usd": 939.22,
+      "trades": 1078,
+      "floor_touches": 36,
+      "source": "Earlier POC/demand/trendline keeper report on ZEC whole year"
+     },
+     "keeper_benchmark_combo_zec": {
+      "passes": 35,
+      "starts": 72,
+      "median_days": 17.59,
+      "net_usd": 1684.86,
+      "trades": 1236,
+      "floor_touches": 37,
+      "source": "Prior combo test keeper on same ZEC tape"
+     },
+     "beats_stated_zec_keeper_on_passes_first": false,
+     "beats_combo_zec_keeper_on_passes_first": false
+    },
+    "verdict": "edge-only note; not an active rule and not a live change",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:25:36+00:00"
    }
   ]
  },
