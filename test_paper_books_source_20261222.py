@@ -76,6 +76,7 @@ keys, errors = d.paper_book_keys(sb)
 check("1.1 writer sources parse with no errors", not errors, errors)
 check("1.2 expected keys come from all writers and config maps",
       {"family_rel2_ethusd", "watchpath_ondo_p050_w60_c40",
+       "watchpath_avax_dip_w15_x2p5_p0p625_g12_s2_h90_cushion",
        "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h90",
        "wide_avax_hump_p010_w90_rule_c40",
        "champ_xrp_up_3pct_0p5pct_racer_exits",

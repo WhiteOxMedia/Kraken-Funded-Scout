@@ -52,9 +52,11 @@ PAPER_BOOK_EXTRA_CONFIGS = (
     "champion_mover_forward_books.json",
 )
 # Kept records only.  These books are not run, but their tally is kept on
-# purpose (the AVAX hold-60 book is the record of the book replaced by h90).
+# purpose (the AVAX hold-60 book and the goal-5 hold-90 book are the records
+# of the books replaced by the goal-12 + cushion hold-90 book).
 PAPER_BOOK_RETIRED = (
     "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h60",
+    "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h90",
 )
 MST = ZoneInfo("America/Denver")
 
