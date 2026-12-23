@@ -9,7 +9,7 @@
 - Base keeper entries: **4446** entries; signal bar before entry bar violations: **0**; push timestamp outside entry bar: **0**; entry price outside entry bar open/high range: **0**. The keeper signal uses the 1m close at bar i; the push scan starts at bar i+1 and buys at the push price inside the entry bar.
 - Base trade exits rebuilt: **4446** trades; exit before entry bar + 1: **0**; exit beyond the 180-bar hold: **0**. Exit uses only bars after the entry bar through the exit bar; stop first on same-bar tie; timeout at the last valid bar close.
 - Re-arm: signal is checked at the **exit bar close** only; entry is at the **next 1m bar open O[exit_bar+1]**, never at the exit bar close. Re-arm trades created: **22390**; rearm look-ahead violations: **0**.
-- **Original engine issue found:** the original row 4 engine used each trade's full-life future worst low (`worst_usd`) at entry checks and did not mark open equity every bar between entries. That is both look-ahead in the floor check and a missing same-bar loss-line check. This audit replaces it with strict bar-by-bar marks and no future worst value.
+- **Original engine issue found:** the original row 4 engine used each trade's full-life future worst low (`worst_usd`) at entry checks and did not mark open equity every bar between entries. That is both look-ahead in the floor check and a missing same-bar loss-line check. **No earlier number from the old engine is to be trusted again.** This audit replaces it with strict bar-by-bar marks and no future worst value.
 
 ## 2. Fee count
 
