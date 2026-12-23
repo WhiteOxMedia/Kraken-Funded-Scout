@@ -31,6 +31,10 @@ Scout was cleared. Old scripts and results stay as record only.
 - **Hot-coin filter versions (2026-12-15)**: 23 move/top-k/spike/win-record
   filters tested on the 224 unseen back-tape days. None beat the all-coin
   baseline in tier 1 and the other tiers. See the hot-coin section below.
+- **80% clean-fill trust gate (dropped for good, 2026-12-23)**: the old
+  TESTABLE rule (>=80% clean entry bars, >=80% clean exit bars, mean depth
+  drag >= -0.05% per trade) is dropped. Report fill drag in dollars per trade
+  and in total; do not use clean-bar share as a pass mark or veto.
 
 - **Payer-ratio window and per-gate would-be-payer plates (2026-12-16)**:
   r did not predict the next window (mean next r 0.257 after a low-r
@@ -298,3 +302,10 @@ Too few to judge (B < 30): deep-veto 5/21 23.8%; blowoff-yesterday 8/18 44.4%; t
 - Part B entry (zone touch, %K under 20, %K cross above %D, buy break of cross candle high, stop 0.3% under swing low, target 2R) also failed: tune 0/12 -$156.22, test 1/8 -$145.70, whole 6/72 -$482.77 against keeper 36/72 +$939.22.
 - Verdict: stochastic exit check does not go live. Keep row 3 as a **"retest with more live data" near-miss**, because it beat the keeper on test and came close on tune and whole-year net. Do not run it live yet.
 - Report: `sequence_2026_12_21/SEQUENCE_TRENDLINE_STOCH_RAMBO_REPORT.md`.
+
+## Ring-fence climb rows — failed test (2026-12-23)
+
+- Rule: combo row 1 (keeper fast, resistance flip 15m, John Wick daily 50-day filter, Initial Balance 1m; shared exit +1.5%/-1.0%/180m) on ZEC/BTC/UNI whole year, 72 starts, same tier money model. Each row ring-fenced the $1,000 $100,000 challenge fee instead of letting restarts eat it. Row 1 ring-fence at $10,000 and climb directly to $100,000; row 2 ring-fence at $25,000 then climb to $100,000; row 3 row 2 with $2,000 fenced for one $1,000 retry at $100,000; row 4 row 1 with a rolling 4/20 $10,000 contest-pass gate before starting $100,000. Baseline row 5 stayed at $10,000 (prior baseline).
+- Result: **no ring-fence row got a $100,000 paycheck (0/72 starts each).** Starts reaching the $100,000 challenge: row 1 42/72, row 2 36/72, row 3 36/72, row 4 22/72; every $100,000 contest failed, and row 3's retries failed too. Net cash and fees: row 1 -$37,950 on $112,590 fees (-0.3371 per fee $); row 2 -$165,160 on $393,400 (-0.4198); row 3 -$201,160 on $429,400 (-0.4685); row 4 +$13,940 on $94,300 (0.1478). Best ring-fence row was row 4. Stay-at-$10,000 baseline made $130,380 net ($123,720 at the $10,000 rung and $6,660 at $1,000) on $137,460 fees (0.9485 per fee $). No ring-fence row beat staying at $10,000.
+- Report: `sequence_2026_12_21/SEQUENCE_TIER_LADDER_RINGFENCE_RAMBO_REPORT.md`.
+
