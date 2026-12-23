@@ -138,9 +138,13 @@ check("1.10 daily_health_check is in the Scout job list and enabled",
 # 2. AVAX matrix entry carries the exact discovery numbers.
 matrix_path = BASE.parent / "scout_sandbox" / "coin_prediction_models.json"
 matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
-avax = (matrix.get("models") or {}).get("AVAXUSD") or []
-check("2.1 AVAXUSD model exists in the prediction matrix", len(avax) == 1,
-      len(avax))
+avax_all = (matrix.get("models") or {}).get("AVAXUSD") or []
+if isinstance(avax_all, dict):
+    avax_all = [avax_all]
+avax = [m for m in avax_all
+        if m.get("status") == "proven_contest_setup"]
+check("2.1 AVAXUSD proven model exists in the prediction matrix",
+      len(avax) == 1, len(avax_all))
 if avax:
     a = avax[0]
     par = a.get("params") or {}
@@ -175,10 +179,10 @@ bs._matrix_goal_cache.update(key=None, goals={})
 g_avax = bs._operative_goal_pct(None, "AVAX/USD")
 g_eth = bs._operative_goal_pct(None, "ETH/USD")
 g_btc = bs._operative_goal_pct(None, "BTC/USD")
-check("3.1 goal watch reads AVAX goal 12.0 from matrix",
-      abs(g_avax - 12.0) < 1e-9, g_avax)
-check("3.2 goal watch reads each coin (ETH 2.0, BTC 12.0)",
-      abs(g_eth - 2.0) < 1e-9 and abs(g_btc - 12.0) < 1e-9,
+check("3.1 goal watch reads AVAX best tested setup goal 1.5",
+      abs(g_avax - 1.5) < 1e-9, g_avax)
+check("3.2 goal watch reads each coin's best tested setup (ETH 1.5, BTC 1.5)",
+      abs(g_eth - 1.5) < 1e-9 and abs(g_btc - 1.5) < 1e-9,
       (g_eth, g_btc))
 check("3.3 matrix goal path is rotation-aware and matrix-backed",
       "_prediction_matrix_goal_pct" in
@@ -189,6 +193,18 @@ check("3.4 open/unknown coin keeps the rotation engine fallback",
       bs._window_goal_pct("NOSUCH/USD") is not None
       and 1.0 <= bs._window_goal_pct("NOSUCH/USD") <= 3.0,
       bs._window_goal_pct("NOSUCH/USD"))
+check("3.5 goal watch reads ZEC, SUI, HYPE, TRX best setup goals",
+      abs(bs._operative_goal_pct(None, "ZEC/USD") - 1.5) < 1e-9
+      and abs(bs._operative_goal_pct(None, "SUI/USD") - 1.5) < 1e-9
+      and abs(bs._operative_goal_pct(None, "HYPE/USD") - 1.5) < 1e-9
+      and abs(bs._operative_goal_pct(None, "TRX/USD") - 3.0) < 1e-9,
+      (bs._operative_goal_pct(None, "ZEC/USD"),
+       bs._operative_goal_pct(None, "SUI/USD"),
+       bs._operative_goal_pct(None, "HYPE/USD"),
+       bs._operative_goal_pct(None, "TRX/USD")))
+check("3.6 coin with no tested setup keeps the keeper active model goal",
+      abs(bs._operative_goal_pct(None, "ONDO/USD") - 3.0) < 1e-9,
+      bs._operative_goal_pct(None, "ONDO/USD"))
 
 # 4. Console panel helpers read the result file and all 16 tallies.
 src = (BASE / "app.py").read_text(encoding="utf-8")
