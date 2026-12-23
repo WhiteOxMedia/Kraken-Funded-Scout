@@ -216,7 +216,7 @@ def new_acc(start_day, start_min):
         "challenges_paid": 0, "challenges_passed": 0, "challenge_fails": 0,
         "funded_accounts": 0, "funded_losses": 0, "floor_touches": 0,
         "paychecks": 0, "paycheck_usd": 0.0, "fees_usd": 0.0,
-        "first_paycheck_min": None, "paycheck_times": [],
+        "first_paycheck_min": None, "paycheck_times": [], "fee_times": [],
         "executed_trades": 0, "drag_usd_total": 0.0,
         "outcomes": collections.Counter(),
         "funded_max_bals": [], "funded_days": [], "challenge_days": [],
@@ -384,6 +384,7 @@ def simulate_start_strict(cands, entry_mins, start_day, m, arr, rearm_cache):
     while prev < WHOLE_MINUTES:
         acc["challenges_paid"] += 1
         acc["fees_usd"] += FEE
+        acc["fee_times"].append(int(prev))
         ch = run_phase_strict("challenge", cands, entry_mins, prev, acc, m, arr,
                               rearm=False, rearm_cache=rearm_cache)
         if ch["outcome"] == "TAPE_END":
