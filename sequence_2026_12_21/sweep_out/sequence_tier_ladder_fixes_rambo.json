@@ -1,0 +1,1332 @@
+{
+ "created": "2026-12-23T05:39:27+00:00",
+ "paper_only": true,
+ "sent": false,
+ "phone_push": false,
+ "live_config_changed": false,
+ "format": "scout_tier_ladder_fixes_v1",
+ "rule": "combo row 1 exactly as tested; shared exit +1.5%/-1.0%/180m; one portfolio",
+ "tape": {
+  "from_utc": "2026-01-01 00:00",
+  "to_utc": "2026-12-23 01:30",
+  "days": 356.0625,
+  "starts": 72
+ },
+ "coins_four": {
+  "ZECUSD": {
+   "passes": 21,
+   "net_usd": 2065.03,
+   "trades": 2512,
+   "floor_touches": 51
+  },
+  "ADAUSD": {
+   "passes": 11,
+   "net_usd": 63.51,
+   "trades": 1145,
+   "floor_touches": 58
+  },
+  "BTCUSD": {
+   "passes": 21,
+   "net_usd": 90.38,
+   "trades": 1044,
+   "floor_touches": 47
+  },
+  "UNIUSD": {
+   "passes": 20,
+   "net_usd": 167.76,
+   "trades": 1350,
+   "floor_touches": 46
+  }
+ },
+ "coins_selected": [
+  "ZECUSD",
+  "BTCUSD",
+  "UNIUSD"
+ ],
+ "coins_fourth": "ADAUSD",
+ "tiers": [
+  {
+   "key": "1k",
+   "label": "$1,000",
+   "stake": 1000.0,
+   "fee": 20.0,
+   "paycheck": 120.0
+  },
+  {
+   "key": "10k",
+   "label": "$10,000",
+   "stake": 10000.0,
+   "fee": 90.0,
+   "paycheck": 1200.0
+  },
+  {
+   "key": "25k",
+   "label": "$25,000",
+   "stake": 25000.0,
+   "fee": 250.0,
+   "paycheck": 3000.0
+  },
+  {
+   "key": "100k",
+   "label": "$100,000",
+   "stake": 100000.0,
+   "fee": 1000.0,
+   "paycheck": 12000.0
+  }
+ ],
+ "prior_10k_net_usd": 24180.0,
+ "original_check": {
+  "rule": "original ladder settings",
+  "climb_mult": 1,
+  "max_tier": 3,
+  "slots25": 1,
+  "cooldown_days": 0.0,
+  "starts": 72,
+  "per_tier": {
+   "1k": {
+    "label": "$1,000",
+    "stake_usd": 1000.0,
+    "fee_usd": 20.0,
+    "paycheck_usd": 120.0,
+    "slots": 1,
+    "starts_reached": 72,
+    "starts_with_contest_pass": 72,
+    "starts_with_paycheck": 68,
+    "contest_attempts": 879,
+    "contest_passes": 241,
+    "contest_fails": 638,
+    "funded_accounts": 241,
+    "funded_losses": 169,
+    "total_paychecks": 202,
+    "total_paycheck_usd": 24240.0,
+    "fees_paid_usd": 17580.0,
+    "net_cash_usd": 6660.0,
+    "executed_trades": 54217,
+    "mean_drag_pct": -0.0113,
+    "days_tier_start_to_pass": {
+     "median": 10.9042,
+     "worst": 51.7333,
+     "n": 72
+    },
+    "days_tier_start_to_first_paycheck": {
+     "median": 52.6521,
+     "worst": 118.634,
+     "n": 68
+    },
+    "days_day1_to_first_paycheck": {
+     "median": 52.6521,
+     "worst": 118.634,
+     "n": 68
+    }
+   },
+   "10k": {
+    "label": "$10,000",
+    "stake_usd": 10000.0,
+    "fee_usd": 90.0,
+    "paycheck_usd": 1200.0,
+    "slots": 1,
+    "starts_reached": 48,
+    "starts_with_contest_pass": 47,
+    "starts_with_paycheck": 42,
+    "contest_attempts": 798,
+    "contest_passes": 208,
+    "contest_fails": 585,
+    "funded_accounts": 208,
+    "funded_losses": 165,
+    "total_paychecks": 80,
+    "total_paycheck_usd": 96000.0,
+    "fees_paid_usd": 71820.0,
+    "net_cash_usd": 24180.0,
+    "executed_trades": 30531,
+    "mean_drag_pct": -0.0398,
+    "days_tier_start_to_pass": {
+     "median": 7.809,
+     "worst": 40.8868,
+     "n": 47
+    },
+    "days_tier_start_to_first_paycheck": {
+     "median": 31.0056,
+     "worst": 94.6479,
+     "n": 42
+    },
+    "days_day1_to_first_paycheck": {
+     "median": 108.1899,
+     "worst": 260.1562,
+     "n": 42
+    }
+   },
+   "25k": {
+    "label": "$25,000",
+    "stake_usd": 25000.0,
+    "fee_usd": 250.0,
+    "paycheck_usd": 3000.0,
+    "slots": 1,
+    "starts_reached": 40,
+    "starts_with_contest_pass": 37,
+    "starts_with_paycheck": 36,
+    "contest_attempts": 1072,
+    "contest_passes": 173,
+    "contest_fails": 895,
+    "funded_accounts": 173,
+    "funded_losses": 137,
+    "total_paychecks": 72,
+    "total_paycheck_usd": 216000.0,
+    "fees_paid_usd": 268000.0,
+    "net_cash_usd": -52000.0,
+    "executed_trades": 33008,
+    "mean_drag_pct": -0.0594,
+    "days_tier_start_to_pass": {
+     "median": 6.2896,
+     "worst": 33.475,
+     "n": 37
+    },
+    "days_tier_start_to_first_paycheck": {
+     "median": 79.8438,
+     "worst": 86.1333,
+     "n": 36
+    },
+    "days_day1_to_first_paycheck": {
+     "median": 249.1444,
+     "worst": 336.6444,
+     "n": 36
+    }
+   },
+   "100k": {
+    "label": "$100,000",
+    "stake_usd": 100000.0,
+    "fee_usd": 1000.0,
+    "paycheck_usd": 12000.0,
+    "slots": 1,
+    "starts_reached": 0,
+    "starts_with_contest_pass": 0,
+    "starts_with_paycheck": 0,
+    "contest_attempts": 0,
+    "contest_passes": 0,
+    "contest_fails": 0,
+    "funded_accounts": 0,
+    "funded_losses": 0,
+    "total_paychecks": 0,
+    "total_paycheck_usd": 0.0,
+    "fees_paid_usd": 0.0,
+    "net_cash_usd": 0.0,
+    "executed_trades": 0,
+    "mean_drag_pct": null,
+    "days_tier_start_to_pass": {
+     "median": null,
+     "worst": null,
+     "n": 0
+    },
+    "days_tier_start_to_first_paycheck": {
+     "median": null,
+     "worst": null,
+     "n": 0
+    },
+    "days_day1_to_first_paycheck": {
+     "median": null,
+     "worst": null,
+     "n": 0
+    }
+   }
+  },
+  "starts_reached_25k": 40,
+  "starts_first_paycheck_25k": 36,
+  "starts_reached_100k": 0,
+  "starts_first_paycheck_100k": 0,
+  "total_paychecks": 354,
+  "total_paycheck_usd": 336240.0,
+  "fees_paid_usd": 357400.0,
+  "net_cash_usd": -21160.0,
+  "net_cash_per_fee_dollar": -0.0592,
+  "executed_trades": 117756,
+  "depth_drag_mean_pct": -0.0322,
+  "day0": {
+   "total_paychecks": 10,
+   "total_paycheck_usd": 8040.0,
+   "fees_paid_usd": 7990.0,
+   "net_cash_usd": 50.0
+  }
+ },
+ "depth_stats": {
+  "1k": {
+   "order_usd": 1000.0,
+   "trades": 11028,
+   "entry_clean_pct": 82.93,
+   "exit_clean_pct": 86.5,
+   "mean_drag_pct": -0.0107,
+   "median_drag_pct": 0.0,
+   "worst_drag_pct": -0.7996
+  },
+  "10k": {
+   "order_usd": 10000.0,
+   "trades": 11028,
+   "entry_clean_pct": 59.84,
+   "exit_clean_pct": 65.74,
+   "mean_drag_pct": -0.0438,
+   "median_drag_pct": -0.0,
+   "worst_drag_pct": -1.6879
+  },
+  "25k_25k": {
+   "order_usd": 25000.0,
+   "trades": 11028,
+   "entry_clean_pct": 44.68,
+   "exit_clean_pct": 51.41,
+   "mean_drag_pct": -0.0776,
+   "median_drag_pct": -0.0175,
+   "worst_drag_pct": -1.7469
+  },
+  "25k_5k": {
+   "order_usd": 5000.0,
+   "trades": 11028,
+   "entry_clean_pct": 68.9,
+   "exit_clean_pct": 73.86,
+   "mean_drag_pct": -0.0291,
+   "median_drag_pct": 0.0,
+   "worst_drag_pct": -1.5895
+  },
+  "100k": {
+   "order_usd": 100000.0,
+   "trades": 11028,
+   "entry_clean_pct": 21.45,
+   "exit_clean_pct": 28.82,
+   "mean_drag_pct": -0.1746,
+   "median_drag_pct": -0.0946,
+   "worst_drag_pct": -2.4527
+  }
+ },
+ "rows": {
+  "r1": {
+   "rule": "1) Stay at $10,000, never climb (baseline)",
+   "climb_mult": 1,
+   "max_tier": 1,
+   "slots25": 1,
+   "cooldown_days": 0.0,
+   "starts": 72,
+   "per_tier": {
+    "1k": {
+     "label": "$1,000",
+     "stake_usd": 1000.0,
+     "fee_usd": 20.0,
+     "paycheck_usd": 120.0,
+     "slots": 1,
+     "starts_reached": 72,
+     "starts_with_contest_pass": 72,
+     "starts_with_paycheck": 68,
+     "contest_attempts": 879,
+     "contest_passes": 241,
+     "contest_fails": 638,
+     "funded_accounts": 241,
+     "funded_losses": 169,
+     "total_paychecks": 202,
+     "total_paycheck_usd": 24240.0,
+     "fees_paid_usd": 17580.0,
+     "net_cash_usd": 6660.0,
+     "executed_trades": 54217,
+     "mean_drag_pct": -0.0113,
+     "days_tier_start_to_pass": {
+      "median": 10.9042,
+      "worst": 51.7333,
+      "n": 72
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 52.6521,
+      "worst": 118.634,
+      "n": 68
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 52.6521,
+      "worst": 118.634,
+      "n": 68
+     }
+    },
+    "10k": {
+     "label": "$10,000",
+     "stake_usd": 10000.0,
+     "fee_usd": 90.0,
+     "paycheck_usd": 1200.0,
+     "slots": 1,
+     "starts_reached": 48,
+     "starts_with_contest_pass": 47,
+     "starts_with_paycheck": 42,
+     "contest_attempts": 1332,
+     "contest_passes": 342,
+     "contest_fails": 985,
+     "funded_accounts": 342,
+     "funded_losses": 299,
+     "total_paychecks": 203,
+     "total_paycheck_usd": 243600.0,
+     "fees_paid_usd": 119880.0,
+     "net_cash_usd": 123720.0,
+     "executed_trades": 64037,
+     "mean_drag_pct": -0.037,
+     "days_tier_start_to_pass": {
+      "median": 7.809,
+      "worst": 40.8868,
+      "n": 47
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 31.0056,
+      "worst": 94.6479,
+      "n": 42
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 108.1899,
+      "worst": 260.1562,
+      "n": 42
+     }
+    },
+    "25k": {
+     "label": "$25,000",
+     "stake_usd": 25000.0,
+     "fee_usd": 250.0,
+     "paycheck_usd": 3000.0,
+     "slots": 0,
+     "starts_reached": 0,
+     "starts_with_contest_pass": 0,
+     "starts_with_paycheck": 0,
+     "contest_attempts": 0,
+     "contest_passes": 0,
+     "contest_fails": 0,
+     "funded_accounts": 0,
+     "funded_losses": 0,
+     "total_paychecks": 0,
+     "total_paycheck_usd": 0.0,
+     "fees_paid_usd": 0.0,
+     "net_cash_usd": 0.0,
+     "executed_trades": 0,
+     "mean_drag_pct": null,
+     "days_tier_start_to_pass": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_day1_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     }
+    },
+    "100k": {
+     "label": "$100,000",
+     "stake_usd": 100000.0,
+     "fee_usd": 1000.0,
+     "paycheck_usd": 12000.0,
+     "slots": 0,
+     "starts_reached": 0,
+     "starts_with_contest_pass": 0,
+     "starts_with_paycheck": 0,
+     "contest_attempts": 0,
+     "contest_passes": 0,
+     "contest_fails": 0,
+     "funded_accounts": 0,
+     "funded_losses": 0,
+     "total_paychecks": 0,
+     "total_paycheck_usd": 0.0,
+     "fees_paid_usd": 0.0,
+     "net_cash_usd": 0.0,
+     "executed_trades": 0,
+     "mean_drag_pct": null,
+     "days_tier_start_to_pass": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_day1_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     }
+    }
+   },
+   "starts_reached_25k": 0,
+   "starts_first_paycheck_25k": 0,
+   "starts_reached_100k": 0,
+   "starts_first_paycheck_100k": 0,
+   "total_paychecks": 405,
+   "total_paycheck_usd": 267840.0,
+   "fees_paid_usd": 137460.0,
+   "net_cash_usd": 130380.0,
+   "net_cash_per_fee_dollar": 0.9485,
+   "executed_trades": 118254,
+   "depth_drag_mean_pct": -0.0252,
+   "day0": {
+    "total_paychecks": 12,
+    "total_paycheck_usd": 6840.0,
+    "fees_paid_usd": 1530.0,
+    "net_cash_usd": 5310.0
+   }
+  },
+  "r2": {
+   "rule": "2) Climb only when cash covers next fee 3x",
+   "climb_mult": 3,
+   "max_tier": 3,
+   "slots25": 1,
+   "cooldown_days": 0.0,
+   "starts": 72,
+   "per_tier": {
+    "1k": {
+     "label": "$1,000",
+     "stake_usd": 1000.0,
+     "fee_usd": 20.0,
+     "paycheck_usd": 120.0,
+     "slots": 1,
+     "starts_reached": 72,
+     "starts_with_contest_pass": 72,
+     "starts_with_paycheck": 68,
+     "contest_attempts": 942,
+     "contest_passes": 264,
+     "contest_fails": 678,
+     "funded_accounts": 264,
+     "funded_losses": 192,
+     "total_paychecks": 275,
+     "total_paycheck_usd": 33000.0,
+     "fees_paid_usd": 18840.0,
+     "net_cash_usd": 14160.0,
+     "executed_trades": 66774,
+     "mean_drag_pct": -0.0113,
+     "days_tier_start_to_pass": {
+      "median": 10.9042,
+      "worst": 51.7333,
+      "n": 72
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 52.6521,
+      "worst": 118.634,
+      "n": 68
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 52.6521,
+      "worst": 118.634,
+      "n": 68
+     }
+    },
+    "10k": {
+     "label": "$10,000",
+     "stake_usd": 10000.0,
+     "fee_usd": 90.0,
+     "paycheck_usd": 1200.0,
+     "slots": 1,
+     "starts_reached": 43,
+     "starts_with_contest_pass": 43,
+     "starts_with_paycheck": 40,
+     "contest_attempts": 948,
+     "contest_passes": 251,
+     "contest_fails": 695,
+     "funded_accounts": 251,
+     "funded_losses": 210,
+     "total_paychecks": 83,
+     "total_paycheck_usd": 99600.0,
+     "fees_paid_usd": 85320.0,
+     "net_cash_usd": 14280.0,
+     "executed_trades": 34374,
+     "mean_drag_pct": -0.0371,
+     "days_tier_start_to_pass": {
+      "median": 6.4375,
+      "worst": 40.8868,
+      "n": 43
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 85.0292,
+      "worst": 96.3361,
+      "n": 40
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 180.0594,
+      "worst": 339.6076,
+      "n": 40
+     }
+    },
+    "25k": {
+     "label": "$25,000",
+     "stake_usd": 25000.0,
+     "fee_usd": 250.0,
+     "paycheck_usd": 3000.0,
+     "slots": 1,
+     "starts_reached": 19,
+     "starts_with_contest_pass": 19,
+     "starts_with_paycheck": 19,
+     "contest_attempts": 556,
+     "contest_passes": 85,
+     "contest_fails": 471,
+     "funded_accounts": 85,
+     "funded_losses": 66,
+     "total_paychecks": 38,
+     "total_paycheck_usd": 114000.0,
+     "fees_paid_usd": 139000.0,
+     "net_cash_usd": -25000.0,
+     "executed_trades": 16885,
+     "mean_drag_pct": -0.0595,
+     "days_tier_start_to_pass": {
+      "median": 30.2444,
+      "worst": 33.475,
+      "n": 19
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 76.4882,
+      "worst": 79.8438,
+      "n": 19
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 256.6444,
+      "worst": 301.6444,
+      "n": 19
+     }
+    },
+    "100k": {
+     "label": "$100,000",
+     "stake_usd": 100000.0,
+     "fee_usd": 1000.0,
+     "paycheck_usd": 12000.0,
+     "slots": 1,
+     "starts_reached": 0,
+     "starts_with_contest_pass": 0,
+     "starts_with_paycheck": 0,
+     "contest_attempts": 0,
+     "contest_passes": 0,
+     "contest_fails": 0,
+     "funded_accounts": 0,
+     "funded_losses": 0,
+     "total_paychecks": 0,
+     "total_paycheck_usd": 0.0,
+     "fees_paid_usd": 0.0,
+     "net_cash_usd": 0.0,
+     "executed_trades": 0,
+     "mean_drag_pct": null,
+     "days_tier_start_to_pass": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_day1_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     }
+    }
+   },
+   "starts_reached_25k": 19,
+   "starts_first_paycheck_25k": 19,
+   "starts_reached_100k": 0,
+   "starts_first_paycheck_100k": 0,
+   "total_paychecks": 396,
+   "total_paycheck_usd": 246600.0,
+   "fees_paid_usd": 243160.0,
+   "net_cash_usd": 3440.0,
+   "net_cash_per_fee_dollar": 0.0141,
+   "executed_trades": 118033,
+   "depth_drag_mean_pct": -0.0257,
+   "day0": {
+    "total_paychecks": 11,
+    "total_paycheck_usd": 3480.0,
+    "fees_paid_usd": 3330.0,
+    "net_cash_usd": 150.0
+   }
+  },
+  "r3": {
+   "rule": "3) Climb only when cash covers next fee 5x",
+   "climb_mult": 5,
+   "max_tier": 3,
+   "slots25": 1,
+   "cooldown_days": 0.0,
+   "starts": 72,
+   "per_tier": {
+    "1k": {
+     "label": "$1,000",
+     "stake_usd": 1000.0,
+     "fee_usd": 20.0,
+     "paycheck_usd": 120.0,
+     "slots": 1,
+     "starts_reached": 72,
+     "starts_with_contest_pass": 72,
+     "starts_with_paycheck": 68,
+     "contest_attempts": 987,
+     "contest_passes": 278,
+     "contest_fails": 709,
+     "funded_accounts": 278,
+     "funded_losses": 206,
+     "total_paychecks": 343,
+     "total_paycheck_usd": 41160.0,
+     "fees_paid_usd": 19740.0,
+     "net_cash_usd": 21420.0,
+     "executed_trades": 77427,
+     "mean_drag_pct": -0.0113,
+     "days_tier_start_to_pass": {
+      "median": 10.9042,
+      "worst": 51.7333,
+      "n": 72
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 52.6521,
+      "worst": 118.634,
+      "n": 68
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 52.6521,
+      "worst": 118.634,
+      "n": 68
+     }
+    },
+    "10k": {
+     "label": "$10,000",
+     "stake_usd": 10000.0,
+     "fee_usd": 90.0,
+     "paycheck_usd": 1200.0,
+     "slots": 1,
+     "starts_reached": 38,
+     "starts_with_contest_pass": 38,
+     "starts_with_paycheck": 38,
+     "contest_attempts": 869,
+     "contest_passes": 220,
+     "contest_fails": 649,
+     "funded_accounts": 220,
+     "funded_losses": 182,
+     "total_paychecks": 73,
+     "total_paycheck_usd": 87600.0,
+     "fees_paid_usd": 78210.0,
+     "net_cash_usd": 9390.0,
+     "executed_trades": 30804,
+     "mean_drag_pct": -0.0354,
+     "days_tier_start_to_pass": {
+      "median": 5.6826,
+      "worst": 40.8868,
+      "n": 38
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 83.1201,
+      "worst": 96.3361,
+      "n": 38
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 204.8819,
+      "worst": 339.6076,
+      "n": 38
+     }
+    },
+    "25k": {
+     "label": "$25,000",
+     "stake_usd": 25000.0,
+     "fee_usd": 250.0,
+     "paycheck_usd": 3000.0,
+     "slots": 1,
+     "starts_reached": 13,
+     "starts_with_contest_pass": 11,
+     "starts_with_paycheck": 11,
+     "contest_attempts": 326,
+     "contest_passes": 52,
+     "contest_fails": 272,
+     "funded_accounts": 52,
+     "funded_losses": 41,
+     "total_paychecks": 22,
+     "total_paycheck_usd": 66000.0,
+     "fees_paid_usd": 81500.0,
+     "net_cash_usd": -15500.0,
+     "executed_trades": 10055,
+     "mean_drag_pct": -0.059,
+     "days_tier_start_to_pass": {
+      "median": 3.3556,
+      "worst": 33.475,
+      "n": 11
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 79.8438,
+      "worst": 79.8438,
+      "n": 11
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 266.6444,
+      "worst": 291.6444,
+      "n": 11
+     }
+    },
+    "100k": {
+     "label": "$100,000",
+     "stake_usd": 100000.0,
+     "fee_usd": 1000.0,
+     "paycheck_usd": 12000.0,
+     "slots": 1,
+     "starts_reached": 0,
+     "starts_with_contest_pass": 0,
+     "starts_with_paycheck": 0,
+     "contest_attempts": 0,
+     "contest_passes": 0,
+     "contest_fails": 0,
+     "funded_accounts": 0,
+     "funded_losses": 0,
+     "total_paychecks": 0,
+     "total_paycheck_usd": 0.0,
+     "fees_paid_usd": 0.0,
+     "net_cash_usd": 0.0,
+     "executed_trades": 0,
+     "mean_drag_pct": null,
+     "days_tier_start_to_pass": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_day1_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     }
+    }
+   },
+   "starts_reached_25k": 13,
+   "starts_first_paycheck_25k": 11,
+   "starts_reached_100k": 0,
+   "starts_first_paycheck_100k": 0,
+   "total_paychecks": 438,
+   "total_paycheck_usd": 194760.0,
+   "fees_paid_usd": 179450.0,
+   "net_cash_usd": 15310.0,
+   "net_cash_per_fee_dollar": 0.0853,
+   "executed_trades": 118286,
+   "depth_drag_mean_pct": -0.0217,
+   "day0": {
+    "total_paychecks": 12,
+    "total_paycheck_usd": 3600.0,
+    "fees_paid_usd": 3240.0,
+    "net_cash_usd": 360.0
+   }
+  },
+  "r4": {
+   "rule": "4) $25,000: 5 slots of $5,000 + 3x climb",
+   "climb_mult": 3,
+   "max_tier": 3,
+   "slots25": 5,
+   "cooldown_days": 0.0,
+   "starts": 72,
+   "per_tier": {
+    "1k": {
+     "label": "$1,000",
+     "stake_usd": 1000.0,
+     "fee_usd": 20.0,
+     "paycheck_usd": 120.0,
+     "slots": 1,
+     "starts_reached": 72,
+     "starts_with_contest_pass": 72,
+     "starts_with_paycheck": 68,
+     "contest_attempts": 942,
+     "contest_passes": 264,
+     "contest_fails": 678,
+     "funded_accounts": 264,
+     "funded_losses": 192,
+     "total_paychecks": 275,
+     "total_paycheck_usd": 33000.0,
+     "fees_paid_usd": 18840.0,
+     "net_cash_usd": 14160.0,
+     "executed_trades": 66774,
+     "mean_drag_pct": -0.0113,
+     "days_tier_start_to_pass": {
+      "median": 10.9042,
+      "worst": 51.7333,
+      "n": 72
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 52.6521,
+      "worst": 118.634,
+      "n": 68
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 52.6521,
+      "worst": 118.634,
+      "n": 68
+     }
+    },
+    "10k": {
+     "label": "$10,000",
+     "stake_usd": 10000.0,
+     "fee_usd": 90.0,
+     "paycheck_usd": 1200.0,
+     "slots": 1,
+     "starts_reached": 43,
+     "starts_with_contest_pass": 43,
+     "starts_with_paycheck": 40,
+     "contest_attempts": 948,
+     "contest_passes": 251,
+     "contest_fails": 695,
+     "funded_accounts": 251,
+     "funded_losses": 210,
+     "total_paychecks": 83,
+     "total_paycheck_usd": 99600.0,
+     "fees_paid_usd": 85320.0,
+     "net_cash_usd": 14280.0,
+     "executed_trades": 34374,
+     "mean_drag_pct": -0.0371,
+     "days_tier_start_to_pass": {
+      "median": 6.4375,
+      "worst": 40.8868,
+      "n": 43
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 85.0292,
+      "worst": 96.3361,
+      "n": 40
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 180.0594,
+      "worst": 339.6076,
+      "n": 40
+     }
+    },
+    "25k": {
+     "label": "$25,000",
+     "stake_usd": 25000.0,
+     "fee_usd": 250.0,
+     "paycheck_usd": 3000.0,
+     "slots": 5,
+     "starts_reached": 19,
+     "starts_with_contest_pass": 19,
+     "starts_with_paycheck": 0,
+     "contest_attempts": 94,
+     "contest_passes": 28,
+     "contest_fails": 66,
+     "funded_accounts": 28,
+     "funded_losses": 9,
+     "total_paychecks": 0,
+     "total_paycheck_usd": 0.0,
+     "fees_paid_usd": 23500.0,
+     "net_cash_usd": -23500.0,
+     "executed_trades": 48742,
+     "mean_drag_pct": -0.0238,
+     "days_tier_start_to_pass": {
+      "median": 73.184,
+      "worst": 76.4146,
+      "n": 19
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_day1_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     }
+    },
+    "100k": {
+     "label": "$100,000",
+     "stake_usd": 100000.0,
+     "fee_usd": 1000.0,
+     "paycheck_usd": 12000.0,
+     "slots": 1,
+     "starts_reached": 0,
+     "starts_with_contest_pass": 0,
+     "starts_with_paycheck": 0,
+     "contest_attempts": 0,
+     "contest_passes": 0,
+     "contest_fails": 0,
+     "funded_accounts": 0,
+     "funded_losses": 0,
+     "total_paychecks": 0,
+     "total_paycheck_usd": 0.0,
+     "fees_paid_usd": 0.0,
+     "net_cash_usd": 0.0,
+     "executed_trades": 0,
+     "mean_drag_pct": null,
+     "days_tier_start_to_pass": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_day1_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     }
+    }
+   },
+   "starts_reached_25k": 19,
+   "starts_first_paycheck_25k": 0,
+   "starts_reached_100k": 0,
+   "starts_first_paycheck_100k": 0,
+   "total_paychecks": 358,
+   "total_paycheck_usd": 132600.0,
+   "fees_paid_usd": 127660.0,
+   "net_cash_usd": 4940.0,
+   "net_cash_per_fee_dollar": 0.0387,
+   "executed_trades": 149890,
+   "depth_drag_mean_pct": -0.0213,
+   "day0": {
+    "total_paychecks": 11,
+    "total_paycheck_usd": 3480.0,
+    "fees_paid_usd": 3330.0,
+    "net_cash_usd": 150.0
+   }
+  },
+  "r5": {
+   "rule": "5) $25,000: 3 slots of $5,000 + 3x climb",
+   "climb_mult": 3,
+   "max_tier": 3,
+   "slots25": 3,
+   "cooldown_days": 0.0,
+   "starts": 72,
+   "per_tier": {
+    "1k": {
+     "label": "$1,000",
+     "stake_usd": 1000.0,
+     "fee_usd": 20.0,
+     "paycheck_usd": 120.0,
+     "slots": 1,
+     "starts_reached": 72,
+     "starts_with_contest_pass": 72,
+     "starts_with_paycheck": 68,
+     "contest_attempts": 942,
+     "contest_passes": 264,
+     "contest_fails": 678,
+     "funded_accounts": 264,
+     "funded_losses": 192,
+     "total_paychecks": 275,
+     "total_paycheck_usd": 33000.0,
+     "fees_paid_usd": 18840.0,
+     "net_cash_usd": 14160.0,
+     "executed_trades": 66774,
+     "mean_drag_pct": -0.0113,
+     "days_tier_start_to_pass": {
+      "median": 10.9042,
+      "worst": 51.7333,
+      "n": 72
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 52.6521,
+      "worst": 118.634,
+      "n": 68
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 52.6521,
+      "worst": 118.634,
+      "n": 68
+     }
+    },
+    "10k": {
+     "label": "$10,000",
+     "stake_usd": 10000.0,
+     "fee_usd": 90.0,
+     "paycheck_usd": 1200.0,
+     "slots": 1,
+     "starts_reached": 43,
+     "starts_with_contest_pass": 43,
+     "starts_with_paycheck": 40,
+     "contest_attempts": 948,
+     "contest_passes": 251,
+     "contest_fails": 695,
+     "funded_accounts": 251,
+     "funded_losses": 210,
+     "total_paychecks": 83,
+     "total_paycheck_usd": 99600.0,
+     "fees_paid_usd": 85320.0,
+     "net_cash_usd": 14280.0,
+     "executed_trades": 34374,
+     "mean_drag_pct": -0.0371,
+     "days_tier_start_to_pass": {
+      "median": 6.4375,
+      "worst": 40.8868,
+      "n": 43
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 85.0292,
+      "worst": 96.3361,
+      "n": 40
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 180.0594,
+      "worst": 339.6076,
+      "n": 40
+     }
+    },
+    "25k": {
+     "label": "$25,000",
+     "stake_usd": 25000.0,
+     "fee_usd": 250.0,
+     "paycheck_usd": 3000.0,
+     "slots": 3,
+     "starts_reached": 19,
+     "starts_with_contest_pass": 19,
+     "starts_with_paycheck": 0,
+     "contest_attempts": 44,
+     "contest_passes": 19,
+     "contest_fails": 25,
+     "funded_accounts": 19,
+     "funded_losses": 0,
+     "total_paychecks": 0,
+     "total_paycheck_usd": 0.0,
+     "fees_paid_usd": 11000.0,
+     "net_cash_usd": -11000.0,
+     "executed_trades": 38121,
+     "mean_drag_pct": -0.0241,
+     "days_tier_start_to_pass": {
+      "median": 76.4347,
+      "worst": 79.8035,
+      "n": 19
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_day1_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     }
+    },
+    "100k": {
+     "label": "$100,000",
+     "stake_usd": 100000.0,
+     "fee_usd": 1000.0,
+     "paycheck_usd": 12000.0,
+     "slots": 1,
+     "starts_reached": 0,
+     "starts_with_contest_pass": 0,
+     "starts_with_paycheck": 0,
+     "contest_attempts": 0,
+     "contest_passes": 0,
+     "contest_fails": 0,
+     "funded_accounts": 0,
+     "funded_losses": 0,
+     "total_paychecks": 0,
+     "total_paycheck_usd": 0.0,
+     "fees_paid_usd": 0.0,
+     "net_cash_usd": 0.0,
+     "executed_trades": 0,
+     "mean_drag_pct": null,
+     "days_tier_start_to_pass": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_day1_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     }
+    }
+   },
+   "starts_reached_25k": 19,
+   "starts_first_paycheck_25k": 0,
+   "starts_reached_100k": 0,
+   "starts_first_paycheck_100k": 0,
+   "total_paychecks": 358,
+   "total_paycheck_usd": 132600.0,
+   "fees_paid_usd": 115160.0,
+   "net_cash_usd": 17440.0,
+   "net_cash_per_fee_dollar": 0.1514,
+   "executed_trades": 139269,
+   "depth_drag_mean_pct": -0.0212,
+   "day0": {
+    "total_paychecks": 11,
+    "total_paycheck_usd": 3480.0,
+    "fees_paid_usd": 3330.0,
+    "net_cash_usd": 150.0
+   }
+  },
+  "r6": {
+   "rule": "6) Row 4 + 7-day skip after failed contest",
+   "climb_mult": 3,
+   "max_tier": 3,
+   "slots25": 5,
+   "cooldown_days": 7.0,
+   "starts": 72,
+   "per_tier": {
+    "1k": {
+     "label": "$1,000",
+     "stake_usd": 1000.0,
+     "fee_usd": 20.0,
+     "paycheck_usd": 120.0,
+     "slots": 1,
+     "starts_reached": 72,
+     "starts_with_contest_pass": 71,
+     "starts_with_paycheck": 56,
+     "contest_attempts": 677,
+     "contest_passes": 290,
+     "contest_fails": 372,
+     "funded_accounts": 290,
+     "funded_losses": 234,
+     "total_paychecks": 215,
+     "total_paycheck_usd": 25800.0,
+     "fees_paid_usd": 13540.0,
+     "net_cash_usd": 12260.0,
+     "executed_trades": 58236,
+     "mean_drag_pct": -0.0093,
+     "days_tier_start_to_pass": {
+      "median": 20.8618,
+      "worst": 96.9,
+      "n": 71
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 82.3274,
+      "worst": 141.6076,
+      "n": 56
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 82.3274,
+      "worst": 141.6076,
+      "n": 56
+     }
+    },
+    "10k": {
+     "label": "$10,000",
+     "stake_usd": 10000.0,
+     "fee_usd": 90.0,
+     "paycheck_usd": 1200.0,
+     "slots": 1,
+     "starts_reached": 41,
+     "starts_with_contest_pass": 36,
+     "starts_with_paycheck": 2,
+     "contest_attempts": 457,
+     "contest_passes": 89,
+     "contest_fails": 356,
+     "funded_accounts": 89,
+     "funded_losses": 85,
+     "total_paychecks": 2,
+     "total_paycheck_usd": 2400.0,
+     "fees_paid_usd": 41130.0,
+     "net_cash_usd": -38730.0,
+     "executed_trades": 10574,
+     "mean_drag_pct": -0.0398,
+     "days_tier_start_to_pass": {
+      "median": 9.6,
+      "worst": 48.8597,
+      "n": 36
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 23.7208,
+      "worst": 23.7208,
+      "n": 2
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 80.8389,
+      "worst": 85.8389,
+      "n": 2
+     }
+    },
+    "25k": {
+     "label": "$25,000",
+     "stake_usd": 25000.0,
+     "fee_usd": 250.0,
+     "paycheck_usd": 3000.0,
+     "slots": 5,
+     "starts_reached": 2,
+     "starts_with_contest_pass": 2,
+     "starts_with_paycheck": 2,
+     "contest_attempts": 6,
+     "contest_passes": 4,
+     "contest_fails": 2,
+     "funded_accounts": 4,
+     "funded_losses": 2,
+     "total_paychecks": 2,
+     "total_paycheck_usd": 6000.0,
+     "fees_paid_usd": 1500.0,
+     "net_cash_usd": 4500.0,
+     "executed_trades": 9428,
+     "mean_drag_pct": -0.0271,
+     "days_tier_start_to_pass": {
+      "median": 9.6285,
+      "worst": 9.6285,
+      "n": 2
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": 180.9549,
+      "worst": 180.9549,
+      "n": 2
+     },
+     "days_day1_to_first_paycheck": {
+      "median": 261.7937,
+      "worst": 266.7937,
+      "n": 2
+     }
+    },
+    "100k": {
+     "label": "$100,000",
+     "stake_usd": 100000.0,
+     "fee_usd": 1000.0,
+     "paycheck_usd": 12000.0,
+     "slots": 1,
+     "starts_reached": 2,
+     "starts_with_contest_pass": 0,
+     "starts_with_paycheck": 0,
+     "contest_attempts": 6,
+     "contest_passes": 0,
+     "contest_fails": 6,
+     "funded_accounts": 0,
+     "funded_losses": 0,
+     "total_paychecks": 0,
+     "total_paycheck_usd": 0.0,
+     "fees_paid_usd": 6000.0,
+     "net_cash_usd": -6000.0,
+     "executed_trades": 12,
+     "mean_drag_pct": -0.0988,
+     "days_tier_start_to_pass": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_tier_start_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     },
+     "days_day1_to_first_paycheck": {
+      "median": null,
+      "worst": null,
+      "n": 0
+     }
+    }
+   },
+   "starts_reached_25k": 2,
+   "starts_first_paycheck_25k": 2,
+   "starts_reached_100k": 2,
+   "starts_first_paycheck_100k": 0,
+   "total_paychecks": 219,
+   "total_paycheck_usd": 34200.0,
+   "fees_paid_usd": 62170.0,
+   "net_cash_usd": -27970.0,
+   "net_cash_per_fee_dollar": -0.4499,
+   "executed_trades": 78250,
+   "depth_drag_mean_pct": -0.0156,
+   "day0": {
+    "total_paychecks": 6,
+    "total_paycheck_usd": 720.0,
+    "fees_paid_usd": 1070.0,
+    "net_cash_usd": -350.0
+   }
+  }
+ },
+ "best_row": "r1",
+ "any_100k_paycheck": false,
+ "compare_to_banking_10k": {
+  "prior_10k_net_usd": 24180.0,
+  "row1_baseline_net_usd": 130380.0,
+  "best_net_usd": 130380.0,
+  "best_minus_prior_10k": 106200.0
+ }
+}
