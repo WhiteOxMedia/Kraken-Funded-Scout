@@ -40,6 +40,69 @@
     "sent": false,
     "phone_push": false,
     "started_at": "2026-12-21T00:00:00+00:00"
+   },
+   {
+    "model_id": "btc_dip_w15_x1.5_p0.3_u0.10_g3_s2_h90",
+    "coin": "BTCUSD",
+    "pair": "BTC/USD",
+    "status": "paper_rule_candidate",
+    "family": "own_rule_dip_contest",
+    "pattern": "dip",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "params": {
+     "window_min": 15,
+     "dip_pct": 1.5,
+     "pullback_share_of_dip": 0.2,
+     "pullback_pct": 0.3,
+     "push_usd": 0.1,
+     "goal_pct": 3.0,
+     "stop_pct": 2.0,
+     "hold_min": 90
+    },
+    "plain_rule": "Buy BTCUSD when the 1m close is 1.5% below the close 15 minutes before and then turns up 0.3% from the low; enter when the watch row shows +$0.10 profit (up to 90 minutes after the turn up); goal +3%, stop -2%, hold 90 minutes.",
+    "record": {
+     "main": {
+      "trades": 55,
+      "wins": 28,
+      "passes": 18,
+      "median_days": 93.1063,
+      "floor_touches": 8,
+      "net_usd": 156.59,
+      "outcomes": {
+       "time": 44,
+       "stop": 6,
+       "goal": 5
+      },
+      "depth_drag_pct_mean": 0.0,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.0
+     },
+     "unseen": {
+      "trades": 5,
+      "net_usd": 6.25,
+      "passes": 0,
+      "floor_touches": 0,
+      "unseen_check_thin": true,
+      "outcomes": {
+       "time": 5
+      }
+     }
+    },
+    "verdict": "this coin has its own working rule",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T01:51:28+00:00",
+    "goal_pct": 3.0,
+    "stop_pct": 2.0,
+    "hold_min": 90,
+    "rule_label": "BTCUSD dip W15 X1.5% pullback 0.3% push $0.10 goal 3% stop 2% hold 90m",
+    "entry_rule": "15-minute drop of 1.5%; turn up 0.3% from the low; watch-row push $0.10 within 90m; one position.",
+    "exit_rule": "Goal +3%; stop -2%; hold cap 90m; own spread and tape depth; stop first on tie."
    }
   ],
   "ETHUSD": [
@@ -427,6 +490,71 @@
      "phone_push": false,
      "live_config_changed": false
     }
+   },
+   {
+    "model_id": "sol_dip_w30_x3_p0.3_u0.10_g3_s1.5_h90",
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "status": "paper_rule_candidate",
+    "family": "own_rule_dip_contest",
+    "pattern": "dip",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "params": {
+     "window_min": 30,
+     "dip_pct": 3.0,
+     "pullback_share_of_dip": 0.1,
+     "pullback_pct": 0.3,
+     "push_usd": 0.1,
+     "goal_pct": 3.0,
+     "stop_pct": 1.5,
+     "hold_min": 90
+    },
+    "plain_rule": "Buy SOLUSD when the 1m close is 3% below the close 30 minutes before and then turns up 0.3% from the low; enter when the watch row shows +$0.10 profit (up to 90 minutes after the turn up); goal +3%, stop -1.5%, hold 90 minutes.",
+    "record": {
+     "main": {
+      "trades": 41,
+      "wins": 23,
+      "passes": 22,
+      "median_days": 75.9282,
+      "floor_touches": 9,
+      "net_usd": 216.86,
+      "outcomes": {
+       "time": 13,
+       "stop": 15,
+       "goal": 13
+      },
+      "depth_drag_pct_mean": -0.0018,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.0
+     },
+     "unseen": {
+      "trades": 5,
+      "net_usd": 31.12,
+      "passes": 0,
+      "floor_touches": 0,
+      "unseen_check_thin": true,
+      "outcomes": {
+       "goal": 1,
+       "stop": 1,
+       "time": 3
+      }
+     }
+    },
+    "verdict": "this coin has its own working rule",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T01:51:28+00:00",
+    "goal_pct": 3.0,
+    "stop_pct": 1.5,
+    "hold_min": 90,
+    "rule_label": "SOLUSD dip W30 X3% pullback 0.3% push $0.10 goal 3% stop 1.5% hold 90m",
+    "entry_rule": "30-minute drop of 3%; turn up 0.3% from the low; watch-row push $0.10 within 90m; one position.",
+    "exit_rule": "Goal +3%; stop -1.5%; hold cap 90m; own spread and tape depth; stop first on tie."
    }
   ],
   "UNIUSD": [
@@ -613,6 +741,71 @@
      "phone_push": false,
      "live_config_changed": false
     }
+   },
+   {
+    "model_id": "uni_dip_w30_x3_p0.9_u0.25_g3_s2_h240",
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "status": "paper_rule_candidate",
+    "family": "own_rule_dip_contest",
+    "pattern": "dip",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "params": {
+     "window_min": 30,
+     "dip_pct": 3.0,
+     "pullback_share_of_dip": 0.3,
+     "pullback_pct": 0.9,
+     "push_usd": 0.25,
+     "goal_pct": 3.0,
+     "stop_pct": 2.0,
+     "hold_min": 240
+    },
+    "plain_rule": "Buy UNIUSD when the 1m close is 3% below the close 30 minutes before and then turns up 0.9% from the low; enter when the watch row shows +$0.25 profit (up to 240 minutes after the turn up); goal +3%, stop -2%, hold 240 minutes.",
+    "record": {
+     "main": {
+      "trades": 44,
+      "wins": 25,
+      "passes": 32,
+      "median_days": 59.7059,
+      "floor_touches": 9,
+      "net_usd": 284.83,
+      "outcomes": {
+       "goal": 18,
+       "stop": 15,
+       "time": 11
+      },
+      "depth_drag_pct_mean": -0.0556,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.0
+     },
+     "unseen": {
+      "trades": 18,
+      "net_usd": 136.52,
+      "passes": 3,
+      "floor_touches": 1,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 5,
+       "goal": 7,
+       "stop": 6
+      }
+     }
+    },
+    "verdict": "this coin has its own working rule",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T01:51:28+00:00",
+    "goal_pct": 3.0,
+    "stop_pct": 2.0,
+    "hold_min": 240,
+    "rule_label": "UNIUSD dip W30 X3% pullback 0.9% push $0.25 goal 3% stop 2% hold 240m",
+    "entry_rule": "30-minute drop of 3%; turn up 0.9% from the low; watch-row push $0.25 within 240m; one position.",
+    "exit_rule": "Goal +3%; stop -2%; hold cap 240m; own spread and tape depth; stop first on tie."
    }
   ],
   "ONDOUSD": [
@@ -983,6 +1176,71 @@
      "phone_push": false,
      "live_config_changed": false
     }
+   },
+   {
+    "model_id": "sui_dip_w30_x3_p0.6_u0.10_g3_s3_h240",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "paper_rule_candidate",
+    "family": "own_rule_dip_contest",
+    "pattern": "dip",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "params": {
+     "window_min": 30,
+     "dip_pct": 3.0,
+     "pullback_share_of_dip": 0.2,
+     "pullback_pct": 0.6,
+     "push_usd": 0.1,
+     "goal_pct": 3.0,
+     "stop_pct": 3.0,
+     "hold_min": 240
+    },
+    "plain_rule": "Buy SUIUSD when the 1m close is 3% below the close 30 minutes before and then turns up 0.6% from the low; enter when the watch row shows +$0.10 profit (up to 240 minutes after the turn up); goal +3%, stop -3%, hold 240 minutes.",
+    "record": {
+     "main": {
+      "trades": 54,
+      "wins": 35,
+      "passes": 26,
+      "median_days": 58.75,
+      "floor_touches": 9,
+      "net_usd": 262.78,
+      "outcomes": {
+       "time": 22,
+       "goal": 19,
+       "stop": 13
+      },
+      "depth_drag_pct_mean": -0.0069,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.0
+     },
+     "unseen": {
+      "trades": 16,
+      "net_usd": 100.03,
+      "passes": 2,
+      "floor_touches": 3,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 9,
+       "goal": 5,
+       "stop": 2
+      }
+     }
+    },
+    "verdict": "this coin has its own working rule",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T01:51:28+00:00",
+    "goal_pct": 3.0,
+    "stop_pct": 3.0,
+    "hold_min": 240,
+    "rule_label": "SUIUSD dip W30 X3% pullback 0.6% push $0.10 goal 3% stop 3% hold 240m",
+    "entry_rule": "30-minute drop of 3%; turn up 0.6% from the low; watch-row push $0.10 within 240m; one position.",
+    "exit_rule": "Goal +3%; stop -3%; hold cap 240m; own spread and tape depth; stop first on tie."
    }
   ],
   "LDOUSD": [
@@ -1403,6 +1661,163 @@
     "phone_push": false,
     "live_config_changed": false
    }
+  ],
+  "XRPUSD": [
+   {
+    "model_id": "xrp_dip_w30_x2.5_p0.75_u0.50_g5_s3_h240",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "paper_rule_candidate",
+    "family": "own_rule_dip_contest",
+    "pattern": "dip",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "params": {
+     "window_min": 30,
+     "dip_pct": 2.5,
+     "pullback_share_of_dip": 0.3,
+     "pullback_pct": 0.75,
+     "push_usd": 0.5,
+     "goal_pct": 5.0,
+     "stop_pct": 3.0,
+     "hold_min": 240
+    },
+    "plain_rule": "Buy XRPUSD when the 1m close is 2.5% below the close 30 minutes before and then turns up 0.75% from the low; enter when the watch row shows +$0.50 profit (up to 240 minutes after the turn up); goal +5%, stop -3%, hold 240 minutes.",
+    "record": {
+     "main": {
+      "trades": 37,
+      "wins": 17,
+      "passes": 19,
+      "median_days": 70.7507,
+      "floor_touches": 12,
+      "net_usd": 53.61,
+      "outcomes": {
+       "stop": 10,
+       "time": 23,
+       "goal": 4
+      },
+      "depth_drag_pct_mean": -0.0029,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.0
+     },
+     "unseen": {
+      "trades": 20,
+      "net_usd": 40.12,
+      "passes": 0,
+      "floor_touches": 7,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 10,
+       "stop": 6,
+       "goal": 4
+      }
+     }
+    },
+    "verdict": "this coin has its own working rule",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T01:51:28+00:00",
+    "goal_pct": 5.0,
+    "stop_pct": 3.0,
+    "hold_min": 240,
+    "rule_label": "XRPUSD dip W30 X2.5% pullback 0.75% push $0.50 goal 5% stop 3% hold 240m",
+    "entry_rule": "30-minute drop of 2.5%; turn up 0.75% from the low; watch-row push $0.50 within 240m; one position.",
+    "exit_rule": "Goal +5%; stop -3%; hold cap 240m; own spread and tape depth; stop first on tie."
+   }
+  ],
+  "NEARUSD": [
+   {
+    "model_id": "nea_dip_w15_x3_p1.2_u1.00_g3_s1.5_h90",
+    "coin": "NEARUSD",
+    "pair": "NEAR/USD",
+    "status": "paper_rule_candidate",
+    "family": "own_rule_dip_contest",
+    "pattern": "dip",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "params": {
+     "window_min": 15,
+     "dip_pct": 3.0,
+     "pullback_share_of_dip": 0.4,
+     "pullback_pct": 1.2,
+     "push_usd": 1.0,
+     "goal_pct": 3.0,
+     "stop_pct": 1.5,
+     "hold_min": 90
+    },
+    "plain_rule": "Buy NEARUSD when the 1m close is 3% below the close 15 minutes before and then turns up 1.2% from the low; enter when the watch row shows +$1.00 profit (up to 90 minutes after the turn up); goal +3%, stop -1.5%, hold 90 minutes.",
+    "record": {
+     "main": {
+      "trades": 47,
+      "wins": 25,
+      "passes": 30,
+      "median_days": 75.3667,
+      "floor_touches": 1,
+      "net_usd": 273.35,
+      "outcomes": {
+       "time": 11,
+       "stop": 19,
+       "goal": 17
+      },
+      "depth_drag_pct_mean": -0.0423,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.0
+     },
+     "unseen": {
+      "trades": 18,
+      "net_usd": 61.65,
+      "passes": 0,
+      "floor_touches": 5,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 7,
+       "goal": 5,
+       "stop": 6
+      }
+     }
+    },
+    "verdict": "this coin has its own working rule",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T01:51:28+00:00",
+    "goal_pct": 3.0,
+    "stop_pct": 1.5,
+    "hold_min": 90,
+    "rule_label": "NEARUSD dip W15 X3% pullback 1.2% push $1.00 goal 3% stop 1.5% hold 90m",
+    "entry_rule": "15-minute drop of 3%; turn up 1.2% from the low; watch-row push $1.00 within 90m; one position.",
+    "exit_rule": "Goal +3%; stop -1.5%; hold cap 90m; own spread and tape depth; stop first on tie."
+   }
+  ],
+  "TRXUSD": [
+   {
+    "model_id": "trx_dip_own_rule_sweep_2026_12_23_none",
+    "coin": "TRXUSD",
+    "pair": "TRX/USD",
+    "status": "no_working_rule",
+    "family": "own_rule_dip_contest",
+    "pattern": "dip",
+    "candle": "1m",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "params": null,
+    "plain_rule": null,
+    "record": null,
+    "verdict": "nothing works",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T01:51:28+00:00"
+   }
   ]
  },
  "champion_rule": {
@@ -1705,7 +2120,72 @@
      "winners_usd": 0.15,
      "losers_usd": 0.27,
      "min_usd": 0.15
-    }
+    },
+    "own_rule": {
+     "has_own_rule": true,
+     "working": true,
+     "model_id": "xrp_dip_w30_x2.5_p0.75_u0.50_g5_s3_h240",
+     "name": "xrp_dip_w30_x2.5_p0.75_u0.50_g5_s3_h240",
+     "status": "paper_rule_candidate",
+     "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+     "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+     "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+     "params": {
+      "window_min": 30,
+      "dip_pct": 2.5,
+      "pullback_share_of_dip": 0.3,
+      "pullback_pct": 0.75,
+      "push_usd": 0.5,
+      "goal_pct": 5.0,
+      "stop_pct": 3.0,
+      "hold_min": 240
+     },
+     "plain_rule": "Buy XRPUSD when the 1m close is 2.5% below the close 30 minutes before and then turns up 0.75% from the low; enter when the watch row shows +$0.50 profit (up to 240 minutes after the turn up); goal +5%, stop -3%, hold 240 minutes.",
+     "cost": {
+      "spread_rt_pct": 0.0073,
+      "depth": "tape volume; entry excess at bar high, exit excess at bar low"
+     },
+     "unseen_check_thin": false,
+     "record": {
+      "main": {
+       "trades": 37,
+       "wins": 17,
+       "passes": 19,
+       "median_days": 70.7507,
+       "floor_touches": 12,
+       "net_usd": 53.61,
+       "outcomes": {
+        "stop": 10,
+        "time": 23,
+        "goal": 4
+       },
+       "depth_drag_pct_mean": -0.0029,
+       "depth_entry_excess_median": 0.0,
+       "depth_exit_excess_median": 0.0
+      },
+      "unseen": {
+       "trades": 20,
+       "net_usd": 40.12,
+       "passes": 0,
+       "floor_touches": 7,
+       "unseen_check_thin": false,
+       "outcomes": {
+        "time": 10,
+        "stop": 6,
+        "goal": 4
+       }
+      }
+     },
+     "tested_settings": 9216,
+     "counting_settings": 1660,
+     "thin_settings": 240,
+     "recorded_at": "2026-12-23T01:51:28+00:00",
+     "paper_only": true,
+     "sent": false,
+     "phone_push": false,
+     "live_config_changed": false
+    },
+    "has_own_rule": true
    },
    "SOLUSD": {
     "settings": {
@@ -1741,7 +2221,72 @@
      "winners_usd": -0.05,
      "losers_usd": 0.35,
      "min_usd": -0.05
-    }
+    },
+    "own_rule": {
+     "has_own_rule": true,
+     "working": true,
+     "model_id": "sol_dip_w30_x3_p0.3_u0.10_g3_s1.5_h90",
+     "name": "sol_dip_w30_x3_p0.3_u0.10_g3_s1.5_h90",
+     "status": "paper_rule_candidate",
+     "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+     "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+     "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+     "params": {
+      "window_min": 30,
+      "dip_pct": 3.0,
+      "pullback_share_of_dip": 0.1,
+      "pullback_pct": 0.3,
+      "push_usd": 0.1,
+      "goal_pct": 3.0,
+      "stop_pct": 1.5,
+      "hold_min": 90
+     },
+     "plain_rule": "Buy SOLUSD when the 1m close is 3% below the close 30 minutes before and then turns up 0.3% from the low; enter when the watch row shows +$0.10 profit (up to 90 minutes after the turn up); goal +3%, stop -1.5%, hold 90 minutes.",
+     "cost": {
+      "spread_rt_pct": 0.014,
+      "depth": "tape volume; entry excess at bar high, exit excess at bar low"
+     },
+     "unseen_check_thin": true,
+     "record": {
+      "main": {
+       "trades": 41,
+       "wins": 23,
+       "passes": 22,
+       "median_days": 75.9282,
+       "floor_touches": 9,
+       "net_usd": 216.86,
+       "outcomes": {
+        "time": 13,
+        "stop": 15,
+        "goal": 13
+       },
+       "depth_drag_pct_mean": -0.0018,
+       "depth_entry_excess_median": 0.0,
+       "depth_exit_excess_median": 0.0
+      },
+      "unseen": {
+       "trades": 5,
+       "net_usd": 31.12,
+       "passes": 0,
+       "floor_touches": 0,
+       "unseen_check_thin": true,
+       "outcomes": {
+        "goal": 1,
+        "stop": 1,
+        "time": 3
+       }
+      }
+     },
+     "tested_settings": 9216,
+     "counting_settings": 2924,
+     "thin_settings": 3908,
+     "recorded_at": "2026-12-23T01:51:28+00:00",
+     "paper_only": true,
+     "sent": false,
+     "phone_push": false,
+     "live_config_changed": false
+    },
+    "has_own_rule": true
    },
    "ETHUSD": {
     "settings": {
@@ -1808,7 +2353,70 @@
      "losers 2 < 5"
     ],
     "shift_mark": "thin",
-    "best_shift": null
+    "best_shift": null,
+    "own_rule": {
+     "has_own_rule": true,
+     "working": true,
+     "model_id": "btc_dip_w15_x1.5_p0.3_u0.10_g3_s2_h90",
+     "name": "btc_dip_w15_x1.5_p0.3_u0.10_g3_s2_h90",
+     "status": "paper_rule_candidate",
+     "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+     "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+     "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+     "params": {
+      "window_min": 15,
+      "dip_pct": 1.5,
+      "pullback_share_of_dip": 0.2,
+      "pullback_pct": 0.3,
+      "push_usd": 0.1,
+      "goal_pct": 3.0,
+      "stop_pct": 2.0,
+      "hold_min": 90
+     },
+     "plain_rule": "Buy BTCUSD when the 1m close is 1.5% below the close 15 minutes before and then turns up 0.3% from the low; enter when the watch row shows +$0.10 profit (up to 90 minutes after the turn up); goal +3%, stop -2%, hold 90 minutes.",
+     "cost": {
+      "spread_rt_pct": 0.0002,
+      "depth": "tape volume; entry excess at bar high, exit excess at bar low"
+     },
+     "unseen_check_thin": true,
+     "record": {
+      "main": {
+       "trades": 55,
+       "wins": 28,
+       "passes": 18,
+       "median_days": 93.1063,
+       "floor_touches": 8,
+       "net_usd": 156.59,
+       "outcomes": {
+        "time": 44,
+        "stop": 6,
+        "goal": 5
+       },
+       "depth_drag_pct_mean": 0.0,
+       "depth_entry_excess_median": 0.0,
+       "depth_exit_excess_median": 0.0
+      },
+      "unseen": {
+       "trades": 5,
+       "net_usd": 6.25,
+       "passes": 0,
+       "floor_touches": 0,
+       "unseen_check_thin": true,
+       "outcomes": {
+        "time": 5
+       }
+      }
+     },
+     "tested_settings": 9216,
+     "counting_settings": 564,
+     "thin_settings": 7056,
+     "recorded_at": "2026-12-23T01:51:28+00:00",
+     "paper_only": true,
+     "sent": false,
+     "phone_push": false,
+     "live_config_changed": false
+    },
+    "has_own_rule": true
    },
    "ADAUSD": {
     "settings": {
@@ -1916,7 +2524,72 @@
      "winners_usd": -0.05,
      "losers_usd": 0.33,
      "min_usd": -0.05
-    }
+    },
+    "own_rule": {
+     "has_own_rule": true,
+     "working": true,
+     "model_id": "sui_dip_w30_x3_p0.6_u0.10_g3_s3_h240",
+     "name": "sui_dip_w30_x3_p0.6_u0.10_g3_s3_h240",
+     "status": "paper_rule_candidate",
+     "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+     "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+     "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+     "params": {
+      "window_min": 30,
+      "dip_pct": 3.0,
+      "pullback_share_of_dip": 0.2,
+      "pullback_pct": 0.6,
+      "push_usd": 0.1,
+      "goal_pct": 3.0,
+      "stop_pct": 3.0,
+      "hold_min": 240
+     },
+     "plain_rule": "Buy SUIUSD when the 1m close is 3% below the close 30 minutes before and then turns up 0.6% from the low; enter when the watch row shows +$0.10 profit (up to 240 minutes after the turn up); goal +3%, stop -3%, hold 240 minutes.",
+     "cost": {
+      "spread_rt_pct": 0.0208,
+      "depth": "tape volume; entry excess at bar high, exit excess at bar low"
+     },
+     "unseen_check_thin": false,
+     "record": {
+      "main": {
+       "trades": 54,
+       "wins": 35,
+       "passes": 26,
+       "median_days": 58.75,
+       "floor_touches": 9,
+       "net_usd": 262.78,
+       "outcomes": {
+        "time": 22,
+        "goal": 19,
+        "stop": 13
+       },
+       "depth_drag_pct_mean": -0.0069,
+       "depth_entry_excess_median": 0.0,
+       "depth_exit_excess_median": 0.0
+      },
+      "unseen": {
+       "trades": 16,
+       "net_usd": 100.03,
+       "passes": 2,
+       "floor_touches": 3,
+       "unseen_check_thin": false,
+       "outcomes": {
+        "time": 9,
+        "goal": 5,
+        "stop": 2
+       }
+      }
+     },
+     "tested_settings": 9216,
+     "counting_settings": 6485,
+     "thin_settings": 0,
+     "recorded_at": "2026-12-23T01:51:28+00:00",
+     "paper_only": true,
+     "sent": false,
+     "phone_push": false,
+     "live_config_changed": false
+    },
+    "has_own_rule": true
    },
    "AVAXUSD": {
     "settings": {
@@ -1988,7 +2661,72 @@
      "winners_usd": -0.07,
      "losers_usd": 0.67,
      "min_usd": -0.07
-    }
+    },
+    "own_rule": {
+     "has_own_rule": true,
+     "working": true,
+     "model_id": "uni_dip_w30_x3_p0.9_u0.25_g3_s2_h240",
+     "name": "uni_dip_w30_x3_p0.9_u0.25_g3_s2_h240",
+     "status": "paper_rule_candidate",
+     "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+     "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+     "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+     "params": {
+      "window_min": 30,
+      "dip_pct": 3.0,
+      "pullback_share_of_dip": 0.3,
+      "pullback_pct": 0.9,
+      "push_usd": 0.25,
+      "goal_pct": 3.0,
+      "stop_pct": 2.0,
+      "hold_min": 240
+     },
+     "plain_rule": "Buy UNIUSD when the 1m close is 3% below the close 30 minutes before and then turns up 0.9% from the low; enter when the watch row shows +$0.25 profit (up to 240 minutes after the turn up); goal +3%, stop -2%, hold 240 minutes.",
+     "cost": {
+      "spread_rt_pct": 0.05475,
+      "depth": "tape volume; entry excess at bar high, exit excess at bar low"
+     },
+     "unseen_check_thin": false,
+     "record": {
+      "main": {
+       "trades": 44,
+       "wins": 25,
+       "passes": 32,
+       "median_days": 59.7059,
+       "floor_touches": 9,
+       "net_usd": 284.83,
+       "outcomes": {
+        "goal": 18,
+        "stop": 15,
+        "time": 11
+       },
+       "depth_drag_pct_mean": -0.0556,
+       "depth_entry_excess_median": 0.0,
+       "depth_exit_excess_median": 0.0
+      },
+      "unseen": {
+       "trades": 18,
+       "net_usd": 136.52,
+       "passes": 3,
+       "floor_touches": 1,
+       "unseen_check_thin": false,
+       "outcomes": {
+        "time": 5,
+        "goal": 7,
+        "stop": 6
+       }
+      }
+     },
+     "tested_settings": 9216,
+     "counting_settings": 5556,
+     "thin_settings": 0,
+     "recorded_at": "2026-12-23T01:51:28+00:00",
+     "paper_only": true,
+     "sent": false,
+     "phone_push": false,
+     "live_config_changed": false
+    },
+    "has_own_rule": true
    },
    "NEARUSD": {
     "settings": {
@@ -2024,7 +2762,72 @@
      "winners_usd": 0.09,
      "losers_usd": 0.04,
      "min_usd": 0.04
-    }
+    },
+    "own_rule": {
+     "has_own_rule": true,
+     "working": true,
+     "model_id": "nea_dip_w15_x3_p1.2_u1.00_g3_s1.5_h90",
+     "name": "nea_dip_w15_x3_p1.2_u1.00_g3_s1.5_h90",
+     "status": "paper_rule_candidate",
+     "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+     "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+     "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+     "params": {
+      "window_min": 15,
+      "dip_pct": 3.0,
+      "pullback_share_of_dip": 0.4,
+      "pullback_pct": 1.2,
+      "push_usd": 1.0,
+      "goal_pct": 3.0,
+      "stop_pct": 1.5,
+      "hold_min": 90
+     },
+     "plain_rule": "Buy NEARUSD when the 1m close is 3% below the close 15 minutes before and then turns up 1.2% from the low; enter when the watch row shows +$1.00 profit (up to 90 minutes after the turn up); goal +3%, stop -1.5%, hold 90 minutes.",
+     "cost": {
+      "spread_rt_pct": 0.03825,
+      "depth": "tape volume; entry excess at bar high, exit excess at bar low"
+     },
+     "unseen_check_thin": false,
+     "record": {
+      "main": {
+       "trades": 47,
+       "wins": 25,
+       "passes": 30,
+       "median_days": 75.3667,
+       "floor_touches": 1,
+       "net_usd": 273.35,
+       "outcomes": {
+        "time": 11,
+        "stop": 19,
+        "goal": 17
+       },
+       "depth_drag_pct_mean": -0.0423,
+       "depth_entry_excess_median": 0.0,
+       "depth_exit_excess_median": 0.0
+      },
+      "unseen": {
+       "trades": 18,
+       "net_usd": 61.65,
+       "passes": 0,
+       "floor_touches": 5,
+       "unseen_check_thin": false,
+       "outcomes": {
+        "time": 7,
+        "goal": 5,
+        "stop": 6
+       }
+      }
+     },
+     "tested_settings": 9216,
+     "counting_settings": 7749,
+     "thin_settings": 0,
+     "recorded_at": "2026-12-23T01:51:28+00:00",
+     "paper_only": true,
+     "sent": false,
+     "phone_push": false,
+     "live_config_changed": false
+    },
+    "has_own_rule": true
    },
    "TAOUSD": {
     "settings": {
@@ -2092,7 +2895,40 @@
      "losers 1 < 5"
     ],
     "shift_mark": "thin",
-    "best_shift": null
+    "best_shift": null,
+    "own_rule": {
+     "has_own_rule": false,
+     "working": false,
+     "status": "no_working_rule",
+     "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+     "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+     "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+     "verdict": "nothing works",
+     "max_main_trades": 7,
+     "max_pushed_rows": 9,
+     "max_raw_rows": 9,
+     "gaps_main": {
+      "valid_share": 0.7169,
+      "invalid_bars": 91320,
+      "longest_invalid_run_bars": 21,
+      "invalid_runs": 60500
+     },
+     "gaps_unseen": {
+      "valid_share": 0.7807,
+      "invalid_bars": 12315,
+      "longest_invalid_run_bars": 13,
+      "invalid_runs": 8886
+     },
+     "tested_settings": 9216,
+     "counting_settings": 0,
+     "thin_settings": 9216,
+     "recorded_at": "2026-12-23T01:51:28+00:00",
+     "paper_only": true,
+     "sent": false,
+     "phone_push": false,
+     "live_config_changed": false
+    },
+    "has_own_rule": false
    },
    "ZECUSD": {
     "settings": {
@@ -2131,5 +2967,20 @@
     }
    }
   }
+ },
+ "timing_tally_own_rule_sweep": {
+  "report": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+  "created_at": "2026-12-23T01:51:28+00:00",
+  "coins_with_rule": [
+   "XRPUSD",
+   "SOLUSD",
+   "BTCUSD",
+   "SUIUSD",
+   "UNIUSD",
+   "NEARUSD"
+  ],
+  "coins_with_nothing": [
+   "TRXUSD"
+  ]
  }
 }
