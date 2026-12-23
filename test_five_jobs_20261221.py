@@ -179,10 +179,10 @@ bs._matrix_goal_cache.update(key=None, goals={})
 g_avax = bs._operative_goal_pct(None, "AVAX/USD")
 g_eth = bs._operative_goal_pct(None, "ETH/USD")
 g_btc = bs._operative_goal_pct(None, "BTC/USD")
-check("3.1 goal watch reads AVAX best tested setup goal 1.5",
-      abs(g_avax - 1.5) < 1e-9, g_avax)
-check("3.2 goal watch reads each coin's best tested setup (ETH 1.5, BTC 1.5)",
-      abs(g_eth - 1.5) < 1e-9 and abs(g_btc - 1.5) < 1e-9,
+check("3.1 active proven goal outranks edge note: AVAX 12.0",
+      abs(g_avax - 12.0) < 1e-9, g_avax)
+check("3.2 active goal outranks edge note: ETH 2.0, BTC 12.0",
+      abs(g_eth - 2.0) < 1e-9 and abs(g_btc - 12.0) < 1e-9,
       (g_eth, g_btc))
 check("3.3 matrix goal path is rotation-aware and matrix-backed",
       "_prediction_matrix_goal_pct" in
@@ -193,9 +193,9 @@ check("3.4 open/unknown coin keeps the rotation engine fallback",
       bs._window_goal_pct("NOSUCH/USD") is not None
       and 1.0 <= bs._window_goal_pct("NOSUCH/USD") <= 3.0,
       bs._window_goal_pct("NOSUCH/USD"))
-check("3.5 goal watch reads ZEC, SUI, HYPE, TRX best setup goals",
+check("3.5 edge-note fallback goals: ZEC 1.5, HYPE 1.5, TRX 3.0; SUI active 3.0",
       abs(bs._operative_goal_pct(None, "ZEC/USD") - 1.5) < 1e-9
-      and abs(bs._operative_goal_pct(None, "SUI/USD") - 1.5) < 1e-9
+      and abs(bs._operative_goal_pct(None, "SUI/USD") - 3.0) < 1e-9
       and abs(bs._operative_goal_pct(None, "HYPE/USD") - 1.5) < 1e-9
       and abs(bs._operative_goal_pct(None, "TRX/USD") - 3.0) < 1e-9,
       (bs._operative_goal_pct(None, "ZEC/USD"),

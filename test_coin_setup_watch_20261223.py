@@ -98,11 +98,16 @@ g_trx = bs._operative_goal_pct(None, "TRX/USD")
 g_uni = bs._operative_goal_pct(None, "UNI/USD")
 g_ondo = bs._operative_goal_pct(None, "ONDO/USD")
 g_non = bs._window_goal_pct("NOSUCH/USD")
-check("1.7 Goal watch uses each coin's best exit goal (ZEC/SUI/HYPE 1.5, TRX 3.0)",
-      abs(g_zec - 1.5) < 1e-9 and abs(g_sui - 1.5) < 1e-9
+g_avax = bs._operative_goal_pct(None, "AVAX/USD")
+g_btc = bs._operative_goal_pct(None, "BTC/USD")
+check("1.7 active/proven goal outranks edge note: AVAX 12.0, BTC 12.0",
+      abs(g_avax - 12.0) < 1e-9 and abs(g_btc - 12.0) < 1e-9,
+      (g_avax, g_btc))
+check("1.7b edge-note fallback goals: ZEC 1.5, HYPE 1.5, TRX 3.0; SUI active 3.0",
+      abs(g_zec - 1.5) < 1e-9 and abs(g_sui - 3.0) < 1e-9
       and abs(g_hype - 1.5) < 1e-9 and abs(g_trx - 3.0) < 1e-9,
       (g_zec, g_sui, g_hype, g_trx))
-check("1.8 Goal fallback: UNI best exit has no numeric goal -> keeper 2.0",
+check("1.8 Goal fallback: UNI active/keeper goal 2.0",
       abs(g_uni - 2.0) < 1e-9, g_uni)
 check("1.9 Goal fallback: no tested setup keeps keeper active/engine goal",
       abs(g_ondo - 3.0) < 1e-9 and 1.0 <= g_non <= 3.0,
@@ -305,6 +310,20 @@ check("2.14 no tested setup -> keeper active model goal, no setup in trend",
       cs.best_setup("FALL/USD") is None
       and abs(bs._operative_goal_pct(None, "FALL/USD") - 2.4) < 1e-9
       and "setup" not in tw.trend_read("FALL/USD", NOW))
+
+# proven/active model goal outranks the edge note for the Goal watch
+prv_active = {"model_id": "prv_active_keep",
+              "status": "proven_contest_setup", "goal_pct": 12.0}
+prv_edge = _entry_a()
+prv_edge["model_id"] = "prv_edge_note"
+prv_edge["coin"] = "PRVUSD"
+_write_models({"PRVUSD": [prv_active, prv_edge]})
+check("2.15 proven active 12.0 beats edge note 1.5 for goal; edge stays in matrix",
+      abs(bs._operative_goal_pct(None, "PRV/USD") - 12.0) < 1e-9
+      and cs.best_setup("PRV/USD") is not None
+      and cs.best_setup("PRV/USD")["best_exit"]["goal_pct"] == 1.5,
+      (bs._operative_goal_pct(None, "PRV/USD"),
+       (cs.best_setup("PRV/USD") or {}).get("best_exit")))
 
 print(f"\n{PASS} pass, {FAIL} fail")
 sys.exit(1 if FAIL else 0)

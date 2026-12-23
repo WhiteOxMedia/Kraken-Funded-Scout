@@ -3193,21 +3193,15 @@ def _model_goal_pct(model: dict):
 def _prediction_matrix_goal_pct(pair: str, now=None):
     """Per-coin goal from the prediction matrix, re-read for this rotation.
 
-    First reads the coin's own best tested setup (edge_only_note entries
-    included): its best exit goal drives the Goal watch.  When the coin has
-    no tested setup (or that setup names no numeric goal) the active-model
-    matrix read below stays the keeper fallback."""
+    A proven/active model goal outranks an edge-only note.  When the coin has
+    no active model goal, its own best tested setup (edge_only_note entries
+    included) supplies its best exit goal; otherwise the active-model read
+    stays the keeper fallback."""
     try:
         _rotation_window(now or _now_mst())
     except Exception:
         pass
-    try:
-        import coin_setup as _cs
-        _bsg = _cs.best_goal_pct(pair, models_file=PREDICTION_MODELS_FILE)
-        if _bsg is not None and _bsg > 0:
-            return float(_bsg)
-    except Exception as exc:
-        logger.debug("best setup goal unavailable for %s: %s", pair, exc)
+    active_goal = None
     try:
         p = Path(PREDICTION_MODELS_FILE)
         st = p.stat()
@@ -3233,17 +3227,26 @@ def _prediction_matrix_goal_pct(pair: str, now=None):
                     goals[_coin_key(coin)] = float(best)
             _matrix_goal_cache["key"] = key
             _matrix_goal_cache["goals"] = goals
-        return _matrix_goal_cache["goals"].get(_coin_key(pair))
+        active_goal = _matrix_goal_cache["goals"].get(_coin_key(pair))
     except Exception as exc:
         logger.debug("prediction matrix goal unavailable for %s: %s",
                      pair, exc)
-        return None
+    if active_goal is not None and active_goal > 0:
+        return float(active_goal)
+    try:
+        import coin_setup as _cs
+        _bsg = _cs.best_goal_pct(pair, models_file=PREDICTION_MODELS_FILE)
+        if _bsg is not None and _bsg > 0:
+            return float(_bsg)
+    except Exception as exc:
+        logger.debug("best setup goal unavailable for %s: %s", pair, exc)
+    return None
 
 
 def _window_goal_pct(pair: str) -> float:
-    """The trade's % goal: the best tested setup's exit goal from the
-    prediction matrix when the coin has one; else the active model's goal;
-    else the Volatility Engine's expected move
+    """The trade's % goal: the active model's goal from the prediction matrix
+    when the coin has one; else its best tested setup's exit goal; else the
+    Volatility Engine's expected move
     (standard threshold) for this coin at this rotation/day.  The matrix path
     is re-read for the current rotation and is not clamped to the 1-3% band;
     the fallback stays clamped to the band.  A stamped watch row keeps its
