@@ -806,6 +806,51 @@
     "rule_label": "UNIUSD dip W30 X3% pullback 0.9% push $0.25 goal 3% stop 2% hold 240m",
     "entry_rule": "30-minute drop of 3%; turn up 0.9% from the low; watch-row push $0.25 within 240m; one position.",
     "exit_rule": "Goal +3%; stop -2%; hold cap 240m; own spread and tape depth; stop first on tie."
+   },
+   {
+    "model_id": "uni_topdown_jw3_ibmid_daily50_edge_note_2026_12_23",
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "own_rule_topdown_johnwick",
+    "pattern": "john_wick_ib_mid",
+    "candle": "5m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_TOPDOWN_VARIANTS_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_topdown_variants_2026_12_23.json",
+    "sweep_ref": "Anthony top-down John Wick filter/entry variant round (Rocky) 2026-12-23",
+    "params": {
+     "filter": "daily 50-day simple average",
+     "wick_mult": 3,
+     "target": "IB mid 9:30-10:30 ET",
+     "stop_under_jw_low_pct": 0.1,
+     "atr_skip": true
+    },
+    "plain_rule": "Edge-only note: 5m John Wick 3x wick, buy break of JW high, stop 0.1% under JW low, IB mid target, daily 50-day filter, ATR(14) skip; whole-year contest on this coin gave 44/72 passes, net +$132.55, 145 trades, win rate 33.1%, 10 floor touches, worst balance $980.25, against its coin keeper row 3/72, +$61.93. Not an active rule; the method still loses to the keeper on ZECUSD.",
+    "record": {
+     "whole": {
+      "passes": 44,
+      "net_usd": 132.55,
+      "trades": 145,
+      "floor_touches": 10,
+      "worst_balance": 980.25,
+      "win_rate_pct": 33.1,
+      "keeper_passes": 3,
+      "keeper_net_usd": 61.93,
+      "coin": "UNIUSD"
+     },
+     "keeper_whole": {
+      "passes": 3,
+      "starts": 72,
+      "net_usd": 61.93
+     }
+    },
+    "verdict": "edge-only note for this coin; not an active rule",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T04:34:07+00:00"
    }
   ],
   "ONDOUSD": [
@@ -1972,6 +2017,51 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T04:21:00+00:00"
+   },
+   {
+    "model_id": "trx_topdown_jw3_ibmid_daily50_edge_note_2026_12_23",
+    "coin": "TRXUSD",
+    "pair": "TRX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "own_rule_topdown_johnwick",
+    "pattern": "john_wick_ib_mid",
+    "candle": "5m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_TOPDOWN_VARIANTS_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_topdown_variants_2026_12_23.json",
+    "sweep_ref": "Anthony top-down John Wick filter/entry variant round (Rocky) 2026-12-23",
+    "params": {
+     "filter": "daily 50-day simple average",
+     "wick_mult": 3,
+     "target": "IB mid 9:30-10:30 ET",
+     "stop_under_jw_low_pct": 0.1,
+     "atr_skip": true
+    },
+    "plain_rule": "Edge-only note: 5m John Wick 3x wick, buy break of JW high, stop 0.1% under JW low, IB mid target, daily 50-day filter, ATR(14) skip; whole-year contest on this coin gave 0/72 passes, net -$11.74, 149 trades, win rate 44.3%, 24 floor touches, worst balance $985.66, against its coin keeper row 0/72, -$44.89. Not an active rule; the method still loses to the keeper on ZECUSD.",
+    "record": {
+     "whole": {
+      "passes": 0,
+      "net_usd": -11.74,
+      "trades": 149,
+      "floor_touches": 24,
+      "worst_balance": 985.66,
+      "win_rate_pct": 44.3,
+      "keeper_passes": 0,
+      "keeper_net_usd": -44.89,
+      "coin": "TRXUSD"
+     },
+     "keeper_whole": {
+      "passes": 0,
+      "starts": 72,
+      "net_usd": -44.89
+     }
+    },
+    "verdict": "edge-only note for this coin; not an active rule",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T04:34:07+00:00"
    }
   ],
   "ZECUSD": [
@@ -2142,6 +2232,53 @@
     "live_config_changed": false,
     "recorded_at": "2026-12-23T02:55:46+00:00"
    }
+  ],
+  "TAOUSD": [
+   {
+    "model_id": "tao_topdown_jw3_ibmid_daily50_edge_note_2026_12_23",
+    "coin": "TAOUSD",
+    "pair": "TAO/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "own_rule_topdown_johnwick",
+    "pattern": "john_wick_ib_mid",
+    "candle": "5m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_TOPDOWN_VARIANTS_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_topdown_variants_2026_12_23.json",
+    "sweep_ref": "Anthony top-down John Wick filter/entry variant round (Rocky) 2026-12-23",
+    "params": {
+     "filter": "daily 50-day simple average",
+     "wick_mult": 3,
+     "target": "IB mid 9:30-10:30 ET",
+     "stop_under_jw_low_pct": 0.1,
+     "atr_skip": true
+    },
+    "plain_rule": "Edge-only note: 5m John Wick 3x wick, buy break of JW high, stop 0.1% under JW low, IB mid target, daily 50-day filter, ATR(14) skip; whole-year contest on this coin gave 17/72 passes, net -$0.52, 189 trades, win rate 31.75%, 38 floor touches, worst balance $906.00, against its coin keeper row 9/72, -$23.75. Not an active rule; the method still loses to the keeper on ZECUSD.",
+    "record": {
+     "whole": {
+      "passes": 17,
+      "net_usd": -0.52,
+      "trades": 189,
+      "floor_touches": 38,
+      "worst_balance": 906.0,
+      "win_rate_pct": 31.75,
+      "keeper_passes": 9,
+      "keeper_net_usd": -23.75,
+      "coin": "TAOUSD"
+     },
+     "keeper_whole": {
+      "passes": 9,
+      "starts": 72,
+      "net_usd": -23.75
+     }
+    },
+    "verdict": "edge-only note for this coin; not an active rule",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T04:34:07+00:00"
+   }
   ]
  },
  "champion_rule": {
@@ -2164,7 +2301,7 @@
   },
   "updated_at": "2026-12-21T14:55:00+00:00"
  },
- "updated_at": "2026-12-23T04:21:00+00:00",
+ "updated_at": "2026-12-23T04:34:07+00:00",
  "family_relatives_paper_books": {
   "updated_at": "2026-12-21T17:17:36+00:00",
   "paper_only": true,
