@@ -43,7 +43,7 @@
 | Fills twice cost (2x) | 74,241 | 113 | 0 | -$68,130.00 | $68,130.00 | -1.0000 | $9,652.36 | 685 | - | -$2.76 | -$204,736.46 | -$67,950.00 |
 
 - Depth-excess entry and exit fills are scaled by 0.5x, 1.0x and 2.0x; the spread is unchanged and the whole 72-start simulation is rerun for each case. Fill drag is already inside net cash.
-- Note: the best-net row (Two $5,000 slots, first 6 signals a day) has **89 contest passes and 39 paychecks**; it is only the least negative row because it takes far fewer trades and pays fewer fees. Half-cost fills let more challenges pass, which adds more fee-paying attempts and makes net slightly worse.
+- Note: the best-net row (Two $5,000 slots, first 6 signals a day) has **89 contest passes and 39 paychecks**; it is near breakeven (**-$180.00**) because fewer trades cut fee bleed. Half-cost fills give **$7,980.00** (38 paychecks); twice-cost fills give **-$68,130.00** (0 paychecks).
 
 ### Recommended two-slot row cost cases (context)
 
