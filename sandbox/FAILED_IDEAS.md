@@ -235,3 +235,10 @@ Too few to judge (B < 30): deep-veto 5/21 23.8%; blowoff-yesterday 8/18 44.4%; t
 - Trades logged: 16, all closed; wins 5 (31.2%), losses 11.
 - Mean per-trade return: -0.138% (-1.38 $ on $1,000). Total: -22.08 $
 - Verdict: the registered `loss_wait_2h` row fails on live unseen data. Mean is negative and the sample is below 100 trades. Shadow was left running so the count grows; do not judge it before 100 trades and a positive mean.
+
+## Anthony's 4/8/16 wick rule — failed test (2026-12-23)
+
+- Rule: 4-over-8-over-16 crossover warning, pullback to the 8, bullish close at the 8, buy the break of that candle's high, stop at the 16, exit on a close below the 16; tested on 15m SMA on ZECUSD fresh split and 13 coins whole year.
+- Result: best ZEC setting 15m SMA lost to the keeper on the test half (0/8 passes, -$153.21 on 65 trades vs keeper 3/8, +$598.17 on 276 trades). One stop-variant round: stop at the 8 was best, whole year 36/72 passes and +$1,518.43 vs keeper 35/72 and +$1,684.86, but test half 0/8, -$122.85.
+- Verdict: failure record. Stop choice does not fix the entry; the entry fails (25% win rate, 0/8 test half for every stop choice). Do not rebuild this rule without a new entry.
+- Reports: `sequence_2026_12_21/SEQUENCE_ANTHONY_WICK_RULE_2026_12_23.md`, `sequence_2026_12_21/SEQUENCE_ANTHONY_WICK_STOPS_2026_12_23.md`.
