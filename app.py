@@ -729,7 +729,8 @@ def _sandbox_dir() -> Path:
 
 def _paper_books_lines(sandbox=None) -> list[str]:
     """Read each paper book tally (family-relative and watch-path books,
-    including the AVAX dip book and the fast ZEC/SUI/NEAR book)."""
+    including the AVAX dip book, the fast ZEC/SUI/NEAR book and the fast
+    ZEC-alone book)."""
     root = Path(sandbox) if sandbox else _sandbox_dir()
     files = sorted(list(root.glob("paper_forward_family_rel*_tally.json"))
                    + list(root.glob("paper_forward_watchpath_*_tally.json")))
@@ -809,8 +810,9 @@ def _render_paper_books():
                           lcd(_paper_books_lines())),
                     unsafe_allow_html=True)
         st.caption("Reads the family-relative and watch-path tallies on every "
-                   "refresh (including the AVAX dip book and the ZEC/SUI/NEAR "
-                   "fast book). Paper only; no phone push.")
+                   "refresh (including the AVAX dip book, the ZEC/SUI/NEAR "
+                   "fast book and the ZEC-alone fast book). Paper only; no "
+                   "phone push.")
 
 
 def _render_master_diagnostics():
