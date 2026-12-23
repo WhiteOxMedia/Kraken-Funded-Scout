@@ -191,8 +191,9 @@ def make_trade_rec(p, net, worst, pnl, bal_before, bal_after, dinfo,
     return rec
 
 
-def chain_multislot(cands, arr, cost_rt, tier, n_slots, tape_minutes, dt_start):
-    """Chain tier accounts with up to n_slots concurrent $5,000 positions."""
+def chain_multislot(cands, arr, cost_rt, tier, n_slots, tape_minutes, dt_start,
+                    slot_usd=None):
+    """Chain tier accounts with up to n_slots concurrent slot positions."""
     stake = float(tier["stake"])
     fee_usd = float(tier["fee_usd"])
     ch_target = stake * (1.0 + CHALLENGE_TARGET_FRAC)
@@ -201,7 +202,7 @@ def chain_multislot(cands, arr, cost_rt, tier, n_slots, tape_minutes, dt_start):
     funded_floor = stake * (1.0 - FUNDED_LOSS_FRAC)
     payout_target = stake * (1.0 + PAYOUT_TARGET_FRAC)
     paycheck = stake * PAYCHECK_FRAC
-    order = SLOT_SIZE
+    order = float(slot_usd) if slot_usd is not None else SLOT_SIZE
 
     pos = 0
     n_c = len(cands)
