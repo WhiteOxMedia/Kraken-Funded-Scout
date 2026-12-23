@@ -1,0 +1,1118 @@
+{
+ "format": "scout_anthony_row1_sets_guard_v1",
+ "kind": "anthony_row1_coin_sets_and_daily_floor_guard",
+ "created_at": "2026-12-23T05:17:23+00:00",
+ "worker": "Rocky",
+ "branch": "sandbox-results",
+ "paper_only": true,
+ "sent": false,
+ "phone_push": false,
+ "live_config_changed": false,
+ "live_jobs_touched": false,
+ "choices_before_run": {
+  "row1": "Entries a keeper fast, b resistance flip, c John Wick, e Initial Balance exactly as tested; shared exit goal +1.5%, stop -1.0%, hold 180 one-minute bars; exits scan next 180 1m bars after entry bar; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread/depth; one position, no swap.",
+  "coin_set_book": "A coin set is one shared book across all coins in the set (one $1,000 slot shared; not separate per-coin books). Sort by entry minute, set coin order, setup priority a,b,c,e, push timestamp, signal number, signal minute; next entry at or after last exit minute (same-bar re-entry allowed as keeper path). Keeper on the same set uses the same shared-book sequencing and coin order.",
+  "sets": {
+   "1": {
+    "label": "Set 1: ADAUSD + BTCUSD + UNIUSD",
+    "coins": [
+     "ADAUSD",
+     "BTCUSD",
+     "UNIUSD"
+    ]
+   },
+   "2": {
+    "label": "Set 2: ADAUSD + BTCUSD + UNIUSD + ZECUSD",
+    "coins": [
+     "ADAUSD",
+     "BTCUSD",
+     "UNIUSD",
+     "ZECUSD"
+    ]
+   },
+   "3": {
+    "label": "Set 3: all 13 coins",
+    "coins": [
+     "ADAUSD",
+     "AVAXUSD",
+     "BTCUSD",
+     "ETHUSD",
+     "HYPEUSD",
+     "NEARUSD",
+     "SOLUSD",
+     "SUIUSD",
+     "TAOUSD",
+     "TRXUSD",
+     "UNIUSD",
+     "XRPUSD",
+     "ZECUSD"
+    ]
+   }
+  },
+  "segments": "Tune 2026-09-21 00:00 -> 2026-11-16 00:00 UTC (56d, 12 starts 0..55); test 2026-11-16 00:00 -> 2026-12-23 01:30 UTC (37.0625d, 8 starts 0..35); whole year 2026-01-01 00:00 -> 2026-12-23 01:30 UTC (356.0625d, 72 starts 0..355). Starts every 5th day. Daily 50-day bias and 20-day IB range for tune/test from whole tape; signals/trades on slice.",
+  "best_set_pick": "Best set picked on the tune half by passes, net, fewer floor touches, fewer trades (tie -> lower set number).",
+  "floor_guard": "On best set row 1 only: UTC calendar days. At each UTC day start, day-start balance = realised balance at 00:00 UTC before that day's exits. Track lowest day equity from realised closes and open worst marks (same check as floor). Once day equity <= day_start x 0.985 (1.5% under day start), stop opening new trades for the rest of that UTC day. An open trade runs to its shared exit. Guard resets next UTC day. Keeper unguarded.",
+  "simultaneous_beat": "Strictly more passes AND strictly fewer floor touches than keeper on the same set and segment.",
+  "contest": "$1,000 start, +12% target ($1,120), -3% floor ($970); floor on worst open mark and realised close; pass = target before any floor touch; full $1,000 slot; open at tape end not counted."
+ },
+ "sets": [
+  {
+   "id": "1",
+   "label": "Set 1: ADAUSD + BTCUSD + UNIUSD",
+   "coins": [
+    "ADAUSD",
+    "BTCUSD",
+    "UNIUSD"
+   ]
+  },
+  {
+   "id": "2",
+   "label": "Set 2: ADAUSD + BTCUSD + UNIUSD + ZECUSD",
+   "coins": [
+    "ADAUSD",
+    "BTCUSD",
+    "UNIUSD",
+    "ZECUSD"
+   ]
+  },
+  {
+   "id": "3",
+   "label": "Set 3: all 13 coins",
+   "coins": [
+    "ADAUSD",
+    "AVAXUSD",
+    "BTCUSD",
+    "ETHUSD",
+    "HYPEUSD",
+    "NEARUSD",
+    "SOLUSD",
+    "SUIUSD",
+    "TAOUSD",
+    "TRXUSD",
+    "UNIUSD",
+    "XRPUSD",
+    "ZECUSD"
+   ]
+  }
+ ],
+ "results": {
+  "tune": {
+   "1": {
+    "label": "Set 1: ADAUSD + BTCUSD + UNIUSD",
+    "coins": [
+     "ADAUSD",
+     "BTCUSD",
+     "UNIUSD"
+    ],
+    "row1": {
+     "trades": 396,
+     "wins": 179,
+     "losses": 217,
+     "win_rate_pct": 45.2,
+     "avg_win_pct": 0.9012,
+     "avg_loss_pct": -0.8547,
+     "best_trade_pct": 1.7645,
+     "worst_trade_pct": -1.2606,
+     "net_usd": -241.53,
+     "worst_balance": 680.77,
+     "outcomes": {
+      "stop": 154,
+      "goal": 89,
+      "time": 153
+     },
+     "trades_by_setup": {
+      "johnwick": 183,
+      "keeper": 53,
+      "resistance": 155,
+      "ib": 5
+     },
+     "trades_by_coin": {
+      "BTCUSD": 104,
+      "ADAUSD": 134,
+      "UNIUSD": 158
+     },
+     "avg_hold_min": 108.86,
+     "starts": 12,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 8,
+     "no_target": 4,
+     "no_trades": 0,
+     "guard": null
+    },
+    "keeper": {
+     "trades": 88,
+     "wins": 37,
+     "losses": 51,
+     "win_rate_pct": 42.05,
+     "avg_win_pct": 1.423,
+     "avg_loss_pct": -1.0636,
+     "best_trade_pct": 1.4452,
+     "worst_trade_pct": -1.2472,
+     "net_usd": -15.94,
+     "worst_balance": 946.05,
+     "outcomes": {
+      "goal": 37,
+      "stop": 51
+     },
+     "trades_by_setup": {
+      "keeper": 88
+     },
+     "trades_by_coin": {
+      "UNIUSD": 70,
+      "ADAUSD": 18
+     },
+     "avg_hold_min": 19.39,
+     "starts": 12,
+     "passes": 1,
+     "median_days": 1.9535,
+     "best_days": 1.9535,
+     "worst_days": 1.9535,
+     "floor_touches": 10,
+     "no_target": 1,
+     "no_trades": 0,
+     "guard": null
+    }
+   },
+   "2": {
+    "label": "Set 2: ADAUSD + BTCUSD + UNIUSD + ZECUSD",
+    "coins": [
+     "ADAUSD",
+     "BTCUSD",
+     "UNIUSD",
+     "ZECUSD"
+    ],
+    "row1": {
+     "trades": 500,
+     "wins": 237,
+     "losses": 263,
+     "win_rate_pct": 47.4,
+     "avg_win_pct": 0.9852,
+     "avg_loss_pct": -0.9013,
+     "best_trade_pct": 1.7645,
+     "worst_trade_pct": -1.2394,
+     "net_usd": -35.42,
+     "worst_balance": 890.74,
+     "outcomes": {
+      "stop": 204,
+      "goal": 134,
+      "time": 162
+     },
+     "trades_by_setup": {
+      "johnwick": 217,
+      "keeper": 98,
+      "resistance": 177,
+      "ib": 8
+     },
+     "trades_by_coin": {
+      "BTCUSD": 94,
+      "ADAUSD": 124,
+      "UNIUSD": 131,
+      "ZECUSD": 151
+     },
+     "avg_hold_min": 96.37,
+     "starts": 12,
+     "passes": 1,
+     "median_days": 9.3042,
+     "best_days": 9.3042,
+     "worst_days": 9.3042,
+     "floor_touches": 10,
+     "no_target": 1,
+     "no_trades": 0,
+     "guard": null
+    },
+    "keeper": {
+     "trades": 161,
+     "wins": 72,
+     "losses": 89,
+     "win_rate_pct": 44.72,
+     "avg_win_pct": 1.4385,
+     "avg_loss_pct": -1.0605,
+     "best_trade_pct": 1.4998,
+     "worst_trade_pct": -1.1672,
+     "net_usd": 91.9,
+     "worst_balance": 946.19,
+     "outcomes": {
+      "goal": 71,
+      "stop": 89,
+      "time": 1
+     },
+     "trades_by_setup": {
+      "keeper": 161
+     },
+     "trades_by_coin": {
+      "UNIUSD": 64,
+      "ZECUSD": 81,
+      "ADAUSD": 15,
+      "BTCUSD": 1
+     },
+     "avg_hold_min": 22.91,
+     "starts": 12,
+     "passes": 2,
+     "median_days": 15.6031,
+     "best_days": 9.5882,
+     "worst_days": 21.6181,
+     "floor_touches": 9,
+     "no_target": 1,
+     "no_trades": 0,
+     "guard": null
+    },
+    "guard": {
+     "trades": 309,
+     "wins": 151,
+     "losses": 158,
+     "win_rate_pct": 48.87,
+     "avg_win_pct": 0.9413,
+     "avg_loss_pct": -0.8919,
+     "best_trade_pct": 1.7645,
+     "worst_trade_pct": -1.2041,
+     "net_usd": 12.19,
+     "worst_balance": 943.83,
+     "outcomes": {
+      "stop": 120,
+      "goal": 78,
+      "time": 111
+     },
+     "trades_by_setup": {
+      "johnwick": 126,
+      "keeper": 57,
+      "resistance": 120,
+      "ib": 6
+     },
+     "trades_by_coin": {
+      "BTCUSD": 65,
+      "ADAUSD": 79,
+      "UNIUSD": 72,
+      "ZECUSD": 93
+     },
+     "avg_hold_min": 102.85,
+     "starts": 12,
+     "passes": 2,
+     "median_days": 37.1226,
+     "best_days": 34.6285,
+     "worst_days": 39.6167,
+     "floor_touches": 7,
+     "no_target": 3,
+     "no_trades": 0,
+     "guard": {
+      "day_loss_pct": 1.5,
+      "blocked_days": 33,
+      "skipped_candidates": 907,
+      "first_blocked_days": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10,
+       14
+      ]
+     }
+    }
+   },
+   "3": {
+    "label": "Set 3: all 13 coins",
+    "coins": [
+     "ADAUSD",
+     "AVAXUSD",
+     "BTCUSD",
+     "ETHUSD",
+     "HYPEUSD",
+     "NEARUSD",
+     "SOLUSD",
+     "SUIUSD",
+     "TAOUSD",
+     "TRXUSD",
+     "UNIUSD",
+     "XRPUSD",
+     "ZECUSD"
+    ],
+    "row1": {
+     "trades": 680,
+     "wins": 302,
+     "losses": 378,
+     "win_rate_pct": 44.41,
+     "avg_win_pct": 1.0647,
+     "avg_loss_pct": -0.8699,
+     "best_trade_pct": 1.4998,
+     "worst_trade_pct": -1.2472,
+     "net_usd": -72.82,
+     "worst_balance": 795.4,
+     "outcomes": {
+      "stop": 286,
+      "time": 206,
+      "goal": 188
+     },
+     "trades_by_setup": {
+      "keeper": 166,
+      "johnwick": 283,
+      "resistance": 213,
+      "ib": 18
+     },
+     "trades_by_coin": {
+      "AVAXUSD": 61,
+      "SUIUSD": 50,
+      "BTCUSD": 50,
+      "NEARUSD": 118,
+      "SOLUSD": 39,
+      "TAOUSD": 48,
+      "ZECUSD": 71,
+      "ADAUSD": 64,
+      "ETHUSD": 26,
+      "UNIUSD": 62,
+      "TRXUSD": 39,
+      "XRPUSD": 14,
+      "HYPEUSD": 38
+     },
+     "avg_hold_min": 91.14,
+     "starts": 12,
+     "passes": 1,
+     "median_days": 8.0938,
+     "best_days": 8.0938,
+     "worst_days": 8.0938,
+     "floor_touches": 10,
+     "no_target": 1,
+     "no_trades": 0,
+     "guard": null
+    },
+    "keeper": {
+     "trades": 345,
+     "wins": 151,
+     "losses": 194,
+     "win_rate_pct": 43.77,
+     "avg_win_pct": 1.449,
+     "avg_loss_pct": -1.0446,
+     "best_trade_pct": 1.4998,
+     "worst_trade_pct": -1.2472,
+     "net_usd": 161.43,
+     "worst_balance": 732.61,
+     "outcomes": {
+      "stop": 194,
+      "goal": 149,
+      "time": 2
+     },
+     "trades_by_setup": {
+      "keeper": 345
+     },
+     "trades_by_coin": {
+      "AVAXUSD": 11,
+      "SUIUSD": 29,
+      "TAOUSD": 22,
+      "NEARUSD": 120,
+      "SOLUSD": 1,
+      "ZECUSD": 64,
+      "UNIUSD": 40,
+      "HYPEUSD": 14,
+      "ADAUSD": 12,
+      "XRPUSD": 2,
+      "TRXUSD": 29,
+      "BTCUSD": 1
+     },
+     "avg_hold_min": 22.35,
+     "starts": 12,
+     "passes": 5,
+     "median_days": 7.0986,
+     "best_days": 2.0986,
+     "worst_days": 13.4472,
+     "floor_touches": 6,
+     "no_target": 1,
+     "no_trades": 0,
+     "guard": null
+    }
+   }
+  },
+  "test": {
+   "1": {
+    "label": "Set 1: ADAUSD + BTCUSD + UNIUSD",
+    "coins": [
+     "ADAUSD",
+     "BTCUSD",
+     "UNIUSD"
+    ],
+    "row1": {
+     "trades": 193,
+     "wins": 86,
+     "losses": 107,
+     "win_rate_pct": 44.56,
+     "avg_win_pct": 1.0827,
+     "avg_loss_pct": -0.8919,
+     "best_trade_pct": 1.4998,
+     "worst_trade_pct": -1.2671,
+     "net_usd": -23.2,
+     "worst_balance": 874.9,
+     "outcomes": {
+      "time": 56,
+      "stop": 81,
+      "goal": 56
+     },
+     "trades_by_setup": {
+      "resistance": 135,
+      "ib": 4,
+      "keeper": 54
+     },
+     "trades_by_coin": {
+      "BTCUSD": 70,
+      "UNIUSD": 69,
+      "ADAUSD": 54
+     },
+     "avg_hold_min": 94.3,
+     "starts": 8,
+     "passes": 3,
+     "median_days": 10.5278,
+     "best_days": 8.5264,
+     "worst_days": 14.5938,
+     "floor_touches": 4,
+     "no_target": 1,
+     "no_trades": 0,
+     "guard": null
+    },
+    "keeper": {
+     "trades": 58,
+     "wins": 26,
+     "losses": 32,
+     "win_rate_pct": 44.83,
+     "avg_win_pct": 1.3522,
+     "avg_loss_pct": -1.0137,
+     "best_trade_pct": 1.4998,
+     "worst_trade_pct": -1.1192,
+     "net_usd": 27.17,
+     "worst_balance": 983.3,
+     "outcomes": {
+      "stop": 31,
+      "time": 3,
+      "goal": 24
+     },
+     "trades_by_setup": {
+      "keeper": 58
+     },
+     "trades_by_coin": {
+      "UNIUSD": 26,
+      "ADAUSD": 15,
+      "BTCUSD": 17
+     },
+     "avg_hold_min": 35.72,
+     "starts": 8,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 4,
+     "no_target": 4,
+     "no_trades": 0,
+     "guard": null
+    }
+   },
+   "2": {
+    "label": "Set 2: ADAUSD + BTCUSD + UNIUSD + ZECUSD",
+    "coins": [
+     "ADAUSD",
+     "BTCUSD",
+     "UNIUSD",
+     "ZECUSD"
+    ],
+    "row1": {
+     "trades": 397,
+     "wins": 187,
+     "losses": 210,
+     "win_rate_pct": 47.1,
+     "avg_win_pct": 1.2664,
+     "avg_loss_pct": -0.9787,
+     "best_trade_pct": 1.5449,
+     "worst_trade_pct": -1.2671,
+     "net_usd": 312.98,
+     "worst_balance": 778.08,
+     "outcomes": {
+      "stop": 185,
+      "goal": 157,
+      "time": 55
+     },
+     "trades_by_setup": {
+      "keeper": 225,
+      "resistance": 164,
+      "ib": 8
+     },
+     "trades_by_coin": {
+      "ZECUSD": 222,
+      "BTCUSD": 60,
+      "UNIUSD": 65,
+      "ADAUSD": 50
+     },
+     "avg_hold_min": 51.51,
+     "starts": 8,
+     "passes": 3,
+     "median_days": 2.591,
+     "best_days": 1.8826,
+     "worst_days": 7.584,
+     "floor_touches": 5,
+     "no_target": 0,
+     "no_trades": 0,
+     "guard": null
+    },
+    "keeper": {
+     "trades": 249,
+     "wins": 117,
+     "losses": 132,
+     "win_rate_pct": 46.99,
+     "avg_win_pct": 1.4312,
+     "avg_loss_pct": -1.0509,
+     "best_trade_pct": 1.4998,
+     "worst_trade_pct": -1.2212,
+     "net_usd": 287.32,
+     "worst_balance": 892.53,
+     "outcomes": {
+      "stop": 131,
+      "goal": 116,
+      "time": 2
+     },
+     "trades_by_setup": {
+      "keeper": 249
+     },
+     "trades_by_coin": {
+      "ZECUSD": 200,
+      "UNIUSD": 22,
+      "ADAUSD": 14,
+      "BTCUSD": 13
+     },
+     "avg_hold_min": 16.25,
+     "starts": 8,
+     "passes": 3,
+     "median_days": 7.5854,
+     "best_days": 2.591,
+     "worst_days": 12.5771,
+     "floor_touches": 5,
+     "no_target": 0,
+     "no_trades": 0,
+     "guard": null
+    },
+    "guard": {
+     "trades": 152,
+     "wins": 62,
+     "losses": 90,
+     "win_rate_pct": 40.79,
+     "avg_win_pct": 1.0148,
+     "avg_loss_pct": -0.9205,
+     "best_trade_pct": 1.5449,
+     "worst_trade_pct": -1.1687,
+     "net_usd": -199.31,
+     "worst_balance": 792.13,
+     "outcomes": {
+      "stop": 72,
+      "goal": 38,
+      "time": 42
+     },
+     "trades_by_setup": {
+      "keeper": 43,
+      "resistance": 105,
+      "ib": 4
+     },
+     "trades_by_coin": {
+      "ZECUSD": 54,
+      "UNIUSD": 35,
+      "BTCUSD": 39,
+      "ADAUSD": 24
+     },
+     "avg_hold_min": 88.82,
+     "starts": 8,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 7,
+     "no_target": 1,
+     "no_trades": 0,
+     "guard": {
+      "day_loss_pct": 1.5,
+      "blocked_days": 24,
+      "skipped_candidates": 1199,
+      "first_blocked_days": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     }
+    }
+   },
+   "3": {
+    "label": "Set 3: all 13 coins",
+    "coins": [
+     "ADAUSD",
+     "AVAXUSD",
+     "BTCUSD",
+     "ETHUSD",
+     "HYPEUSD",
+     "NEARUSD",
+     "SOLUSD",
+     "SUIUSD",
+     "TAOUSD",
+     "TRXUSD",
+     "UNIUSD",
+     "XRPUSD",
+     "ZECUSD"
+    ],
+    "row1": {
+     "trades": 467,
+     "wins": 195,
+     "losses": 272,
+     "win_rate_pct": 41.76,
+     "avg_win_pct": 1.22,
+     "avg_loss_pct": -0.942,
+     "best_trade_pct": 1.5449,
+     "worst_trade_pct": -1.2671,
+     "net_usd": -183.14,
+     "worst_balance": 687.55,
+     "outcomes": {
+      "stop": 229,
+      "goal": 149,
+      "time": 89
+     },
+     "trades_by_setup": {
+      "resistance": 255,
+      "keeper": 189,
+      "ib": 22,
+      "johnwick": 1
+     },
+     "trades_by_coin": {
+      "HYPEUSD": 52,
+      "ZECUSD": 119,
+      "ETHUSD": 32,
+      "TAOUSD": 29,
+      "SOLUSD": 23,
+      "SUIUSD": 13,
+      "NEARUSD": 47,
+      "AVAXUSD": 20,
+      "XRPUSD": 29,
+      "UNIUSD": 33,
+      "TRXUSD": 9,
+      "ADAUSD": 31,
+      "BTCUSD": 30
+     },
+     "avg_hold_min": 71.91,
+     "starts": 8,
+     "passes": 1,
+     "median_days": 2.8917,
+     "best_days": 2.8917,
+     "worst_days": 2.8917,
+     "floor_touches": 7,
+     "no_target": 0,
+     "no_trades": 0,
+     "guard": null
+    },
+    "keeper": {
+     "trades": 252,
+     "wins": 105,
+     "losses": 147,
+     "win_rate_pct": 41.67,
+     "avg_win_pct": 1.43,
+     "avg_loss_pct": -1.0436,
+     "best_trade_pct": 1.4998,
+     "worst_trade_pct": -1.2212,
+     "net_usd": -32.58,
+     "worst_balance": 839.19,
+     "outcomes": {
+      "stop": 146,
+      "goal": 103,
+      "time": 3
+     },
+     "trades_by_setup": {
+      "keeper": 252
+     },
+     "trades_by_coin": {
+      "HYPEUSD": 34,
+      "ZECUSD": 124,
+      "NEARUSD": 40,
+      "ADAUSD": 12,
+      "UNIUSD": 14,
+      "SOLUSD": 3,
+      "BTCUSD": 8,
+      "ETHUSD": 8,
+      "AVAXUSD": 3,
+      "XRPUSD": 1,
+      "TAOUSD": 4,
+      "SUIUSD": 1
+     },
+     "avg_hold_min": 21.1,
+     "starts": 8,
+     "passes": 4,
+     "median_days": 6.901,
+     "best_days": 2.5882,
+     "worst_days": 11.8701,
+     "floor_touches": 4,
+     "no_target": 0,
+     "no_trades": 0,
+     "guard": null
+    }
+   }
+  },
+  "whole": {
+   "1": {
+    "label": "Set 1: ADAUSD + BTCUSD + UNIUSD",
+    "coins": [
+     "ADAUSD",
+     "BTCUSD",
+     "UNIUSD"
+    ],
+    "row1": {
+     "trades": 2138,
+     "wins": 998,
+     "losses": 1140,
+     "win_rate_pct": 46.68,
+     "avg_win_pct": 0.9115,
+     "avg_loss_pct": -0.7879,
+     "best_trade_pct": 1.7645,
+     "worst_trade_pct": -1.6641,
+     "net_usd": 115.06,
+     "worst_balance": 680.64,
+     "outcomes": {
+      "time": 939,
+      "goal": 498,
+      "stop": 701
+     },
+     "trades_by_setup": {
+      "resistance": 1060,
+      "keeper": 324,
+      "ib": 29,
+      "johnwick": 725
+     },
+     "trades_by_coin": {
+      "ADAUSD": 711,
+      "UNIUSD": 734,
+      "BTCUSD": 693
+     },
+     "avg_hold_min": 114.47,
+     "starts": 72,
+     "passes": 16,
+     "median_days": 10.0403,
+     "best_days": 3.3937,
+     "worst_days": 40.0097,
+     "floor_touches": 54,
+     "no_target": 2,
+     "no_trades": 0,
+     "guard": null
+    },
+    "keeper": {
+     "trades": 443,
+     "wins": 191,
+     "losses": 252,
+     "win_rate_pct": 43.12,
+     "avg_win_pct": 1.4029,
+     "avg_loss_pct": -1.068,
+     "best_trade_pct": 1.4998,
+     "worst_trade_pct": -1.6018,
+     "net_usd": -11.74,
+     "worst_balance": 809.74,
+     "outcomes": {
+      "goal": 185,
+      "stop": 251,
+      "time": 7
+     },
+     "trades_by_setup": {
+      "keeper": 443
+     },
+     "trades_by_coin": {
+      "ADAUSD": 145,
+      "UNIUSD": 273,
+      "BTCUSD": 25
+     },
+     "avg_hold_min": 26.77,
+     "starts": 72,
+     "passes": 3,
+     "median_days": 10.1556,
+     "best_days": 4.5396,
+     "worst_days": 22.5097,
+     "floor_touches": 65,
+     "no_target": 4,
+     "no_trades": 0,
+     "guard": null
+    }
+   },
+   "2": {
+    "label": "Set 2: ADAUSD + BTCUSD + UNIUSD + ZECUSD",
+    "coins": [
+     "ADAUSD",
+     "BTCUSD",
+     "UNIUSD",
+     "ZECUSD"
+    ],
+    "row1": {
+     "trades": 3196,
+     "wins": 1484,
+     "losses": 1712,
+     "win_rate_pct": 46.43,
+     "avg_win_pct": 1.0952,
+     "avg_loss_pct": -0.8842,
+     "best_trade_pct": 1.7645,
+     "worst_trade_pct": -1.6641,
+     "net_usd": 1115.07,
+     "worst_balance": 636.46,
+     "outcomes": {
+      "time": 931,
+      "goal": 984,
+      "stop": 1281
+     },
+     "trades_by_setup": {
+      "resistance": 1266,
+      "keeper": 944,
+      "ib": 38,
+      "johnwick": 948
+     },
+     "trades_by_coin": {
+      "ADAUSD": 627,
+      "ZECUSD": 1340,
+      "UNIUSD": 648,
+      "BTCUSD": 581
+     },
+     "avg_hold_min": 86.18,
+     "starts": 72,
+     "passes": 18,
+     "median_days": 4.9916,
+     "best_days": 0.4722,
+     "worst_days": 26.4431,
+     "floor_touches": 54,
+     "no_target": 0,
+     "no_trades": 0,
+     "guard": null
+    },
+    "keeper": {
+     "trades": 1366,
+     "wins": 626,
+     "losses": 740,
+     "win_rate_pct": 45.83,
+     "avg_win_pct": 1.4302,
+     "avg_loss_pct": -1.0625,
+     "best_trade_pct": 1.4998,
+     "worst_trade_pct": -1.6018,
+     "net_usd": 1090.66,
+     "worst_balance": 753.82,
+     "outcomes": {
+      "goal": 620,
+      "stop": 737,
+      "time": 9
+     },
+     "trades_by_setup": {
+      "keeper": 1366
+     },
+     "trades_by_coin": {
+      "ADAUSD": 125,
+      "ZECUSD": 968,
+      "UNIUSD": 254,
+      "BTCUSD": 19
+     },
+     "avg_hold_min": 18.7,
+     "starts": 72,
+     "passes": 21,
+     "median_days": 9.8632,
+     "best_days": 0.4819,
+     "worst_days": 46.6965,
+     "floor_touches": 51,
+     "no_target": 0,
+     "no_trades": 0,
+     "guard": null
+    },
+    "guard": {
+     "trades": 2259,
+     "wins": 1067,
+     "losses": 1192,
+     "win_rate_pct": 47.23,
+     "avg_win_pct": 1.0575,
+     "avg_loss_pct": -0.8685,
+     "best_trade_pct": 1.7645,
+     "worst_trade_pct": -1.6641,
+     "net_usd": 931.56,
+     "worst_balance": 649.87,
+     "outcomes": {
+      "time": 733,
+      "goal": 665,
+      "stop": 861
+     },
+     "trades_by_setup": {
+      "resistance": 989,
+      "keeper": 547,
+      "ib": 22,
+      "johnwick": 701
+     },
+     "trades_by_coin": {
+      "ADAUSD": 466,
+      "ZECUSD": 854,
+      "UNIUSD": 504,
+      "BTCUSD": 435
+     },
+     "avg_hold_min": 94.42,
+     "starts": 72,
+     "passes": 13,
+     "median_days": 5.4618,
+     "best_days": 0.4722,
+     "worst_days": 34.016,
+     "floor_touches": 57,
+     "no_target": 2,
+     "no_trades": 0,
+     "guard": {
+      "day_loss_pct": 1.5,
+      "blocked_days": 169,
+      "skipped_candidates": 3943,
+      "first_blocked_days": [
+       4,
+       7,
+       8,
+       10,
+       11,
+       21,
+       23,
+       25,
+       26,
+       27
+      ]
+     }
+    }
+   },
+   "3": {
+    "label": "Set 3: all 13 coins",
+    "coins": [
+     "ADAUSD",
+     "AVAXUSD",
+     "BTCUSD",
+     "ETHUSD",
+     "HYPEUSD",
+     "NEARUSD",
+     "SOLUSD",
+     "SUIUSD",
+     "TAOUSD",
+     "TRXUSD",
+     "UNIUSD",
+     "XRPUSD",
+     "ZECUSD"
+    ],
+    "row1": {
+     "trades": 4099,
+     "wins": 1881,
+     "losses": 2218,
+     "win_rate_pct": 45.89,
+     "avg_win_pct": 1.0448,
+     "avg_loss_pct": -0.8423,
+     "best_trade_pct": 1.735,
+     "worst_trade_pct": -1.6018,
+     "net_usd": 970.05,
+     "worst_balance": 893.26,
+     "outcomes": {
+      "time": 1379,
+      "goal": 1137,
+      "stop": 1583
+     },
+     "trades_by_setup": {
+      "resistance": 1660,
+      "keeper": 1008,
+      "ib": 80,
+      "johnwick": 1351
+     },
+     "trades_by_coin": {
+      "TAOUSD": 328,
+      "XRPUSD": 183,
+      "AVAXUSD": 231,
+      "ETHUSD": 306,
+      "ZECUSD": 626,
+      "NEARUSD": 525,
+      "BTCUSD": 261,
+      "ADAUSD": 290,
+      "SOLUSD": 233,
+      "SUIUSD": 216,
+      "UNIUSD": 259,
+      "TRXUSD": 219,
+      "HYPEUSD": 422
+     },
+     "avg_hold_min": 94.48,
+     "starts": 72,
+     "passes": 16,
+     "median_days": 5.4688,
+     "best_days": 0.4722,
+     "worst_days": 40.6431,
+     "floor_touches": 56,
+     "no_target": 0,
+     "no_trades": 0,
+     "guard": null
+    },
+    "keeper": {
+     "trades": 2142,
+     "wins": 955,
+     "losses": 1187,
+     "win_rate_pct": 44.58,
+     "avg_win_pct": 1.4413,
+     "avg_loss_pct": -1.0452,
+     "best_trade_pct": 1.7281,
+     "worst_trade_pct": -1.6018,
+     "net_usd": 1358.1,
+     "worst_balance": 906.83,
+     "outcomes": {
+      "time": 25,
+      "stop": 1173,
+      "goal": 944
+     },
+     "trades_by_setup": {
+      "keeper": 2142
+     },
+     "trades_by_coin": {
+      "AVAXUSD": 64,
+      "TAOUSD": 189,
+      "ADAUSD": 96,
+      "ZECUSD": 735,
+      "SUIUSD": 110,
+      "UNIUSD": 204,
+      "ETHUSD": 32,
+      "NEARUSD": 440,
+      "XRPUSD": 35,
+      "HYPEUSD": 179,
+      "SOLUSD": 18,
+      "BTCUSD": 10,
+      "TRXUSD": 30
+     },
+     "avg_hold_min": 21.32,
+     "starts": 72,
+     "passes": 21,
+     "median_days": 7.8819,
+     "best_days": 0.4757,
+     "worst_days": 50.6437,
+     "floor_touches": 51,
+     "no_target": 0,
+     "no_trades": 0,
+     "guard": null
+    }
+   }
+  }
+ },
+ "best_set": "2",
+ "best_set_label": "Set 2: ADAUSD + BTCUSD + UNIUSD + ZECUSD",
+ "verdict": {
+  "best_set": "2",
+  "best_set_label": "Set 2: ADAUSD + BTCUSD + UNIUSD + ZECUSD",
+  "simultaneous_unguarded_by_segment": {
+   "tune": [],
+   "test": [],
+   "whole": [
+    "1"
+   ]
+  },
+  "guard_simultaneous_by_segment": {
+   "tune": false,
+   "test": false,
+   "whole": false
+  },
+  "guard_floor_touches_less_than_keeper_by_segment": {
+   "tune": true,
+   "test": false,
+   "whole": false
+  },
+  "any_guard_simultaneous": false,
+  "rank_key": "passes, net, fewer floor touches, fewer trades"
+ },
+ "models_changed": false
+}
