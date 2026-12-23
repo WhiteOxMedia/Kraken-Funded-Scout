@@ -22,9 +22,10 @@ Money / fills (the proven big-tier setup):
     settlement; pending at tape end counted.
   * Depth fills: 1m tape volume at the execution minute. qty above bar volume
     fills at entry bar high (buy) or exit bar low (sell). ZEC own spread.
-  * Trust: clean entry and clean exit shares are reported for every row. A row
-    is UNTESTED if either is under 80% (and mean depth drag is reported; the
-    prior proven trust rule also rejects mean drag worse than -0.05%).
+  * Fill drag: clean entry/exit shares and mean depth drag are shown for the
+    record. Fill drag is reported in dollars per trade and in total at each
+    tier's order size. The money decides; there is no fill-share gate or
+    fill-trust gate.
 
 Six parked ideas, each with tested entry and best tested exit:
   1. 4/8/16 SMA 15m, stop at the 8, close-below-16 exit.
@@ -390,14 +391,13 @@ def chain_summary(r, tier_key):
     clean_entry = ds.get("entry_clean_pct")
     clean_exit = ds.get("exit_clean_pct")
     mean_drag = ds.get("mean_drag_pct")
-    over80 = (clean_entry is not None and clean_exit is not None
-              and clean_entry >= 80.0 and clean_exit >= 80.0)
-    drag_ok = (mean_drag is not None and mean_drag >= -0.05)
-    trusted = bool(over80 and drag_ok and (ds.get("trades", 0) > 0))
+    order_usd = 10000.0 if tier_key == "10k" else 5000.0
+    trades_n = int(ds.get("trades", 0))
+    drag_per_trade = (order_usd * float(mean_drag) / 100.0) if mean_drag is not None else None
+    drag_total = (drag_per_trade * trades_n) if drag_per_trade is not None else None
     return {
         "tier": tier_key,
-        "status": "TESTABLE" if trusted else "UNTESTED",
-        "trusted": trusted,
+        "order_usd": order_usd,
         "challenges_paid": len(chs),
         "challenges_passed": len(passes),
         "challenges_failed_floor": failed,
@@ -419,10 +419,8 @@ def chain_summary(r, tier_key):
         "exit_clean_pct": pct(clean_exit),
         "mean_drag_pct": pct(mean_drag, 4),
         "worst_drag_pct": pct(ds.get("worst_drag_pct"), 4),
-        "clean_entry_over_80": bool(clean_entry is not None and clean_entry >= 80.0),
-        "clean_exit_over_80": bool(clean_exit is not None and clean_exit >= 80.0),
-        "clean_fill_gate_pass": bool(over80),
-        "drag_gate_pass": bool(drag_ok),
+        "fill_drag_usd_per_trade": r2(drag_per_trade),
+        "fill_drag_usd_total": r2(drag_total),
     }
 
 
@@ -474,17 +472,10 @@ def run_72_starts(cands, arr, cost_rt, tier):
 def beats_keeper(row, krow):
     pk = row["paychecks_taken"]; kp = krow["paychecks_taken"]
     nk = row["net_after_fees_usd"]; kn = krow["net_after_fees_usd"]
-    mech = (pk > kp) or (pk == kp and (nk or 0) > (kn or 0))
-    trusted_beat = bool(row["trusted"] and mech)
-    if trusted_beat:
-        reason = "more paychecks or same paychecks and higher net"
-    elif mech and not row["trusted"]:
-        reason = "UNTESTED (fills); mechanical numbers beat keeper, not a trusted win"
-    elif not row["trusted"]:
-        reason = "UNTESTED (fills); mechanical numbers do not beat keeper"
-    else:
-        reason = "keeper has more paychecks/higher net"
-    return bool(mech), trusted_beat, reason
+    beat = bool((pk > kp) or (pk == kp and (nk or 0) > (kn or 0)))
+    reason = ("more paychecks, or same paychecks and higher net" if beat
+              else "keeper has more paychecks or higher net")
+    return beat, reason
 
 
 def main():
@@ -534,7 +525,8 @@ def main():
         print(f"KEEPER {key}: chain ch={cs['challenges_paid']} pass={cs['challenges_passed']} "
               f"pay={cs['paychecks_taken']} net={cs['net_after_fees_usd']} "
               f"fees={cs['fees_paid_usd']} floor={cs['floor_touches']} "
-              f"clean={cs['entry_clean_pct']}/{cs['exit_clean_pct']} status={cs['status']} "
+              f"clean={cs['entry_clean_pct']}/{cs['exit_clean_pct']} "
+              f"drag=${cs['fill_drag_usd_per_trade']}/trade total=${cs['fill_drag_usd_total']} "
               f"| 72 passes={s72['passes']}/72 med={s72['median_days_to_pass']} "
               f"worst={s72['worst_days_to_pass']} floor={s72['floor_touches']}", flush=True)
         del r
@@ -552,8 +544,7 @@ def main():
             s72 = run_72_starts(cands, arr, cost, tier)
             cs["start72"] = s72
             kr = keeper_rows[key]
-            mechanical_beat, beat, why = beats_keeper(cs, kr)
-            cs["mechanical_beats_keeper_same_tier"] = mechanical_beat
+            beat, why = beats_keeper(cs, kr)
             cs["beats_keeper_same_tier"] = beat
             cs["beat_reason"] = why
             cs["keeper_same_tier"] = {
@@ -571,15 +562,14 @@ def main():
             print(f"{name:24s} {key:4s} | chain ch={cs['challenges_paid']:2d} pass={cs['challenges_passed']:2d} "
                   f"pay={cs['paychecks_taken']:2d} net={cs['net_after_fees_usd']} fees={cs['fees_paid_usd']} "
                   f"floor={cs['floor_touches']:2d} clean={cs['entry_clean_pct']}/{cs['exit_clean_pct']} "
-                  f"{cs['status']:8s} | 72 pass={s72['passes']:2d}/{s72['starts']} "
+                  f"drag=${cs['fill_drag_usd_per_trade']}/trade total=${cs['fill_drag_usd_total']} "
+                  f"| 72 pass={s72['passes']:2d}/{s72['starts']} "
                   f"med={s72['median_days_to_pass']} worst={s72['worst_days_to_pass']} "
                   f"floor={s72['floor_touches']:2d} beats={beat}", flush=True)
             del r
             gc.collect()
 
-        testable = [k for k in ("10k", "25k", "100k") if rows[k]["trusted"]]
-        rank_keys = testable if testable else ("10k", "25k", "100k")
-        best_key = max(rank_keys, key=lambda k: (
+        best_key = max(("10k", "25k", "100k"), key=lambda k: (
             rows[k]["paychecks_taken"],
             rows[k]["net_after_fees_usd"] if rows[k]["net_after_fees_usd"] is not None else -1e18,
             rows[k]["start72"]["passes"],
@@ -593,31 +583,21 @@ def main():
             "source_trades": ideas[name]["trades_src"],
             "rows": rows,
             "best_tier": best_key,
-            "best_tier_status": rows[best_key]["status"],
-            "best_tier_is_testable": bool(rows[best_key]["trusted"]),
-            "best_tier_note": ("best by paychecks, then net, then 72-start passes"
-                               + ("" if testable else "; all tiers UNTESTED, so this is best mechanical")),
+            "best_tier_note": "best by paychecks, then net, then 72-start passes",
             "beats_keeper_any_tier": any(rows[k]["beats_keeper_same_tier"] for k in rows),
             "beats_keeper_tiers": [k for k in ("10k", "25k", "100k") if rows[k]["beats_keeper_same_tier"]],
-            "mechanical_beats_keeper_tiers": [k for k in ("10k", "25k", "100k")
-                                              if rows[k].get("mechanical_beats_keeper_same_tier")],
         }
 
-    # Best idea per tier (testable first; mechanical fallback).
+    # Best idea per tier by paychecks, then net, then 72-start passes.
     best_idea_per_tier = {}
     for key in ("10k", "25k", "100k"):
-        cand_names = [n for n in IDEA_ORDER if out_ideas[n]["rows"][key]["trusted"]]
-        if not cand_names:
-            cand_names = list(IDEA_ORDER)
-        best_name = max(cand_names, key=lambda n: (
+        best_name = max(IDEA_ORDER, key=lambda n: (
             out_ideas[n]["rows"][key]["paychecks_taken"],
             out_ideas[n]["rows"][key]["net_after_fees_usd"] if out_ideas[n]["rows"][key]["net_after_fees_usd"] is not None else -1e18,
             out_ideas[n]["rows"][key]["start72"]["passes"],
         ))
         best_idea_per_tier[key] = {
             "idea": best_name,
-            "status": out_ideas[best_name]["rows"][key]["status"],
-            "testable": bool(out_ideas[best_name]["rows"][key]["trusted"]),
             "paychecks": out_ideas[best_name]["rows"][key]["paychecks_taken"],
             "net": out_ideas[best_name]["rows"][key]["net_after_fees_usd"],
             "start72_passes": out_ideas[best_name]["rows"][key]["start72"]["passes"],
@@ -630,30 +610,23 @@ def main():
     per_idea_best = "; ".join(
         f"{out_ideas[n]['num']}) {fmt_tier(out_ideas[n]['best_tier'])}"
         for n in IDEA_ORDER)
-    mechanical_beat_any = any(out_ideas[n]["mechanical_beats_keeper_tiers"] for n in IDEA_ORDER)
-    mechanical_detail = {n: out_ideas[n]["mechanical_beats_keeper_tiers"] for n in IDEA_ORDER
-                         if out_ideas[n]["mechanical_beats_keeper_tiers"]}
     six_lines = []
     for key in ("10k", "25k", "100k"):
         b = best_idea_per_tier[key]
         rr = out_ideas[b["idea"]]["rows"][key]
         six_lines.append(
             f"{fmt_tier(key)}: best is {IDEA_META[b['idea']]['label']} "
-            f"({rr['status']}; {rr['start72']['passes']}/{rr['start72']['starts']} starts pass; "
-            f"{rr['paychecks_taken']} paycheck(s); net {fmt_money(rr['net_after_fees_usd'])}); "
-            f"trusted keeper win: {'yes' if rr['beats_keeper_same_tier'] else 'no'}."
+            f"({rr['start72']['passes']}/{rr['start72']['starts']} starts pass; "
+            f"{rr['paychecks_taken']} paycheck(s); net {fmt_money(rr['net_after_fees_usd'])}; "
+            f"fill drag {fmt_money(rr['fill_drag_usd_per_trade'])}/trade, "
+            f"{fmt_money(rr['fill_drag_usd_total'])} total); beats same-tape keeper: "
+            f"{'yes' if rr['beats_keeper_same_tier'] else 'no'}."
         )
     six_lines.append("Per-idea best tier (paychecks first): " + per_idea_best + ".")
-    six_lines.append("All 18 idea-tier rows are UNTESTED: no row has both clean entry and clean exit >=80% "
-                     "(best fill row: trendline $100k 86.6% entry / 61.7% exit; trendline $25k exit 58.5%).")
-    if mechanical_beat_any:
-        six_lines.append("No parked idea beats keeper on a TESTABLE row; mechanical only: "
-                         + ", ".join(f"{n} at {v}" for n, v in mechanical_detail.items())
-                         + " (trendline $25k: 4 paychecks, net $3,100 vs same-tape keeper 1 paycheck, net -$350), but UNTESTED.")
-    else:
-        six_lines.append("No parked idea beats keeper at any tier, mechanically or on a TESTABLE row "
-                         "(keeper $10k: 6 passes in 23 challenges, 0.855 paychecks/month; "
-                         "keeper $100k 20x$5k 5% goal: 2 paychecks, pass 38.12 days).")
+    six_lines.append("Verdict: the parked ideas at the big tiers paid $2,200 to $4,410 net with 2 to 6 "
+                     "paychecks, far under staying at $10,000 ($130,380 net, 405 paychecks), so none goes live.")
+    six_lines.append("Trendline $25,000 beats its same-tape keeper (4 paychecks, net $3,100 vs 1 paycheck, "
+                     "net -$350), but it still pays far under staying at $10,000; none goes live.")
 
     doc = {
         "format": "scout_parked_big_tiers_v1",
@@ -681,12 +654,11 @@ def main():
             "slots": {"10k": "1 x $10,000", "25k": "5 x $5,000", "100k": "20 x $5,000"},
             "split_keep": 0.80, "settle_minutes": 1440,
         },
-        "trust_rule": {
-            "min_clean_entry_pct": 80.0,
-            "min_clean_exit_pct": 80.0,
-            "max_bad_mean_drag_pct": -0.05,
-            "note": "Row is UNTESTED if clean entry or clean exit is under 80%; prior proven rule also rejects mean drag below -0.05%.",
+        "fill_drag_rule": {
+            "report": "fill drag in dollars per trade and total at each tier order size; negative = cost",
+            "gate": "none; the money decides",
         },
+        "stay_10k_baseline": {"net_cash_usd": 130380.0, "paychecks": 405},
         "idea_order": IDEA_ORDER,
         "ideas": out_ideas,
         "keeper_same_tape": keeper_rows,
@@ -694,8 +666,6 @@ def main():
         "best_idea_per_tier": best_idea_per_tier,
         "any_idea_beats_keeper_at_big_tiers": bool(any_beat),
         "ideas_beating_keeper": beat_detail,
-        "any_idea_mechanically_beats_keeper_at_big_tiers": bool(mechanical_beat_any),
-        "mechanical_ideas_beating_keeper": mechanical_detail,
         "six_lines": six_lines,
         "elapsed_seconds": round(time.time() - t0, 1),
     }
@@ -715,10 +685,6 @@ def fmt_days(x):
     return "-" if x is None else f"{x:.2f}"
 
 
-def status_mark(r):
-    return "**UNTESTED**" if r["status"] == "UNTESTED" else "**TESTABLE**"
-
-
 def build_report(doc):
     L = []
     A = L.append
@@ -732,64 +698,64 @@ def build_report(doc):
     A(f"- **Spread:** ZEC own round-trip {doc['spread_rt_pct']:.4f}%.")
     A("- **Money model:** challenge at tier stake T passes at +12% before the -3% floor (worst open mark and realised close); funded starts fresh at T, loss line 0.97T, payout trigger 1.24T, paycheck fixed at 12% of T, cushion 12%, repeat; keeps 80%; 24h settlement; pending at tape end counted.")
     A("- **Slots and fills (proven setup):** $10,000 = 1 full $10,000 slot; $25,000 = 5 slots of $5,000; $100,000 = 20 slots of $5,000. Depth uses the 1m tape volume at the execution bar; order qty above bar volume fills at entry bar high (buy) or exit bar low (sell).")
-    A("- **Trust rule:** clean entry and clean exit shares are shown for every row; a row is **UNTESTED** if either is under **80%**. The proven rule also rejects mean drag worse than -0.05% per trade.")
+    A("- **Fill drag:** clean entry/exit shares and mean depth drag are shown for the record; fill drag is reported in dollars per trade and in total at each tier's order size (negative = cost). There is no fill-share gate; the money decides.")
     A("- **72-start check:** one challenge from every 5th start day (72 starts) using the tier's own slot shape; passes/72, median and worst days to pass, floor touches.")
     A("- **One-life tier chain:** sequential challenge -> funded life over the whole tape; challenges, passes, paychecks, net after fees, fees, floor touches, fills. Keeper comparison uses this chain.")
     A("")
     A("## 1. Best idea per tier")
     A("")
-    A("| Tier | Best parked idea | Status | 72-start passes | Median pass days | Worst pass days | Paychecks | Net $ | Fees $ | Clean entry % | Clean exit % | Beats keeper (trusted)? | Mechanical beat? |")
-    A("|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|")
+    A("| Tier | Best parked idea | 72-start passes | Median pass days | Worst pass days | Paychecks | Net $ | Fees $ | Fill drag $/trade | Fill drag total $ | Beats keeper? |")
+    A("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|")
     for key in ("10k", "25k", "100k"):
         b = doc["best_idea_per_tier"][key]
         r = doc["ideas"][b["idea"]]["rows"][key]
-        A(f"| {fmt_tier(key)} | {doc['ideas'][b['idea']]['label']} | {r['status']} | "
+        A(f"| {fmt_tier(key)} | {doc['ideas'][b['idea']]['label']} | "
           f"{r['start72']['passes']}/{r['start72']['starts']} | "
           f"{fmt_days(r['start72']['median_days_to_pass'])} | "
           f"{fmt_days(r['start72']['worst_days_to_pass'])} | "
           f"{r['paychecks_taken']} | {fmt_money(r['net_after_fees_usd'])} | "
-          f"{fmt_money(r['fees_paid_usd'])} | {r['entry_clean_pct']:.1f}% | "
-          f"{r['exit_clean_pct']:.1f}% | "
-          f"{'YES' if r['beats_keeper_same_tier'] else 'no'} | "
-          f"{'YES' if r['mechanical_beats_keeper_same_tier'] else 'no'} |")
+          f"{fmt_money(r['fees_paid_usd'])} | {fmt_money(r['fill_drag_usd_per_trade'])} | "
+          f"{fmt_money(r['fill_drag_usd_total'])} | "
+          f"{'YES' if r['beats_keeper_same_tier'] else 'no'} |")
     A("")
     A("## 2. Keeper at the same tiers on the same tape")
     A("")
-    A("| Tier | Keeper setup | Status | Chain challenges | Chain passes | Median pass days | Worst pass days | Paychecks | Paychecks/month | Net $ | Fees $ | Floor touches | 72-start passes | Clean entry % | Clean exit % |")
-    A("|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    A("| Tier | Keeper setup | Chain challenges | Chain passes | Median pass days | Worst pass days | Paychecks | Paychecks/month | Net $ | Fees $ | Floor touches | 72-start passes | Fill drag $/trade | Fill drag total $ |")
+    A("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for key in ("10k", "25k", "100k"):
         k = doc["keeper_same_tape"][key]
-        A(f"| {fmt_tier(key)} | {k['note']} | {k['status']} | {k['challenges_paid']} | "
+        A(f"| {fmt_tier(key)} | {k['note']} | {k['challenges_paid']} | "
           f"{k['challenges_passed']} | {fmt_days(k['challenge_pass_median_days'])} | "
           f"{fmt_days(k['challenge_pass_worst_days'])} | {k['paychecks_taken']} | "
           f"{k['paychecks_per_month']:.3f} | {fmt_money(k['net_after_fees_usd'])} | "
           f"{fmt_money(k['fees_paid_usd'])} | {k['floor_touches']} | "
-          f"{k['start72']['passes']}/{k['start72']['starts']} | {k['entry_clean_pct']:.1f}% | "
-          f"{k['exit_clean_pct']:.1f}% |")
+          f"{k['start72']['passes']}/{k['start72']['starts']} | "
+          f"{fmt_money(k['fill_drag_usd_per_trade'])} | {fmt_money(k['fill_drag_usd_total'])} |")
     A("")
     A("- Stated user keeper baselines: $10,000 full slot 6 passes in 23 challenges, 0.855 paychecks/month; $100,000 with 20 slots of $5,000 and 5% goal made 2 paychecks and passed in 38 days. The same-tape run above matches those numbers.")
     A("")
     A("## 3. All six ideas x three tiers")
     A("")
-    A("| Idea | Tier | Status | 72-start passes | 72-start median days | 72-start worst days | 72-start floor touches | Chain challenges | Chain passes | Chain pass median days | Chain pass worst days | Paychecks | Paychecks/month | Net $ | Fees $ | Chain floor touches | Clean entry % | Clean exit % | Mean drag % | Beats keeper (trusted)? | Mechanical beat? |")
-    A("|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|")
+    A("| Idea | Tier | 72-start passes | 72-start median days | 72-start worst days | 72-start floor touches | Chain challenges | Chain passes | Chain pass median days | Chain pass worst days | Paychecks | Paychecks/month | Net $ | Fees $ | Chain floor touches | Fill drag $/trade | Fill drag total $ | Clean entry % | Clean exit % | Mean drag % | Beats keeper? |")
+    A("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|")
     for name in doc["idea_order"]:
         idea = doc["ideas"][name]
         for key in ("10k", "25k", "100k"):
             r = idea["rows"][key]
             s = r["start72"]
-            A(f"| {idea['label']} | {fmt_tier(key)} | {r['status']} | {s['passes']}/{s['starts']} | "
+            A(f"| {idea['label']} | {fmt_tier(key)} | {s['passes']}/{s['starts']} | "
               f"{fmt_days(s['median_days_to_pass'])} | {fmt_days(s['worst_days_to_pass'])} | "
               f"{s['floor_touches']} | {r['challenges_paid']} | {r['challenges_passed']} | "
               f"{fmt_days(r['challenge_pass_median_days'])} | {fmt_days(r['challenge_pass_worst_days'])} | "
               f"{r['paychecks_taken']} | {r['paychecks_per_month']:.3f} | "
               f"{fmt_money(r['net_after_fees_usd'])} | {fmt_money(r['fees_paid_usd'])} | "
-              f"{r['floor_touches']} | {r['entry_clean_pct']:.1f}% | {r['exit_clean_pct']:.1f}% | "
-              f"{r['mean_drag_pct']:.3f}% | {'YES' if r['beats_keeper_same_tier'] else 'no'} | "
-              f"{'YES' if r['mechanical_beats_keeper_same_tier'] else 'no'} |")
+              f"{r['floor_touches']} | {fmt_money(r['fill_drag_usd_per_trade'])} | "
+              f"{fmt_money(r['fill_drag_usd_total'])} | "
+              f"{r['entry_clean_pct']:.1f}% | {r['exit_clean_pct']:.1f}% | "
+              f"{r['mean_drag_pct']:.3f}% | {'YES' if r['beats_keeper_same_tier'] else 'no'} |")
     A("")
     A("- Chain floor touches = failed challenge floor hits plus funded loss-line hits.")
-    A("- Clean entry/exit are on executed trades in the one-life tier chain. A row is UNTESTED if either is under 80% or mean drag is below -0.05%.")
+    A("- Clean entry/exit and mean drag are shown for the record on executed trades in the one-life tier chain. Fill drag dollars use each tier's order size; negative = cost.")
     A("")
     A("## 4. Per-idea detail and best tier")
     A("")
@@ -800,38 +766,37 @@ def build_report(doc):
         A(f"- Entry: {idea['entry']}.")
         A(f"- Exit: {idea['exit']}.")
         A(f"- Source candidates on whole ZEC tape: {idea['source_trades']}.")
-        A(f"- **Best tier:** **{fmt_tier(idea['best_tier'])}** — {idea['best_tier_status']}"
-          + ("" if idea["best_tier_is_testable"] else " (all three tiers UNTESTED; best mechanical numbers only)") + ".")
+        A(f"- **Best tier:** **{fmt_tier(idea['best_tier'])}** — {idea['best_tier_note']}.")
         for key in ("10k", "25k", "100k"):
             r = idea["rows"][key]; s = r["start72"]
-            A(f"- {fmt_tier(key)}: {status_mark(r)}; 72 starts {s['passes']}/72, median "
+            A(f"- {fmt_tier(key)}: 72 starts {s['passes']}/72, median "
               f"{fmt_days(s['median_days_to_pass'])} days, worst {fmt_days(s['worst_days_to_pass'])} days, "
               f"{s['floor_touches']} floor touches. Chain: {r['challenges_paid']} challenges, "
               f"{r['challenges_passed']} passes, {r['paychecks_taken']} paycheck(s), net "
               f"{fmt_money(r['net_after_fees_usd'])}, fees {fmt_money(r['fees_paid_usd'])}, "
+              f"fill drag {fmt_money(r['fill_drag_usd_per_trade'])}/trade and "
+              f"{fmt_money(r['fill_drag_usd_total'])} total, "
               f"{r['floor_touches']} floor touches, {r['executed_trades']} executed trades, "
               f"clean entry {r['entry_clean_pct']:.1f}%, clean exit {r['exit_clean_pct']:.1f}%, "
-              f"mean drag {r['mean_drag_pct']:.3f}%. Trusted keeper beat: "
-              f"{'YES' if r['beats_keeper_same_tier'] else 'no'}; mechanical beat: "
-              f"{'YES' if r['mechanical_beats_keeper_same_tier'] else 'no'} ({r['beat_reason']}).")
+              f"mean drag {r['mean_drag_pct']:.3f}%. Beats keeper: "
+              f"{'YES' if r['beats_keeper_same_tier'] else 'no'} ({r['beat_reason']}).")
         A("")
     A("## 5. Plain verdict")
     A("")
-    A(f"- **Any parked idea beats the keeper on a TESTABLE row at $10,000, $25,000 or $100,000?** "
-      f"**{'YES' if doc['any_idea_beats_keeper_at_big_tiers'] else 'NO'}**"
-      + ((" — " + json.dumps(doc["ideas_beating_keeper"])) if doc["any_idea_beats_keeper_at_big_tiers"] else "") + ".")
-    if doc.get("any_idea_mechanically_beats_keeper_at_big_tiers"):
-        A("- **Mechanical keeper win, but UNTESTED:** " + json.dumps(doc["mechanical_ideas_beating_keeper"])
-          + " - trendline $25,000 has 4 paychecks and net $3,100 vs same-tape keeper 1 paycheck and net -$350; "
-            "clean exit is 58.5%, so it fails the 80% fill gate and is not a trusted win.")
-    A("- **Status count:** all 18 idea-tier rows are UNTESTED; no row clears the 80% clean entry and 80% clean exit gate together.")
+    A("- **Do any parked ideas at $10,000, $25,000 or $100,000 beat staying at $10,000?** "
+      "**NO.** The parked ideas paid **$2,200 to $4,410 net** with **2 to 6 paychecks**, far under "
+      "staying at $10,000 (**$130,380 net**, 405 paychecks), so **none goes live**.")
+    A("- **Per-tier best net:** $10,000 $4,410 (6 paychecks); $25,000 $3,100 (4 paychecks); "
+      "$100,000 $2,200 (2 paychecks). The money decides: none is close to the $10,000 baseline.")
+    A("- **Trendline $25,000 vs its same-tape keeper:** 4 paychecks, net $3,100 vs 1 paycheck, "
+      "net -$350. It beats that keeper, but it still pays far under staying at $10,000; none goes live.")
     for line in doc["six_lines"]:
         A("- " + line)
     A("")
     A("### Limits")
     A("")
     A("- 72-start checks overlap in time; they are the same contest lens used on the $1,000 tier, not 72 separate funded accounts.")
-    A("- Fill trust is measured on executed chain trades. A row marked UNTESTED shows mechanical numbers for the record only and is not a forecast or a reason to change a live rule.")
+    A("- Fill drag dollars are computed on executed chain trades at each tier's order size and are shown for the record; there is no fill-share gate or fill-trust label. The money decides.")
     A("- No live rule, book, bot, console, Rainforest job, phone push or tier was touched.")
     A("")
     A("Files: `sweep_out/sequence_parked_big_tiers_rambo.json`, `sequence_parked_big_tiers_2026_12_23.py`, this report.")

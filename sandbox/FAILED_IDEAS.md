@@ -309,3 +309,10 @@ Too few to judge (B < 30): deep-veto 5/21 23.8%; blowoff-yesterday 8/18 44.4%; t
 - Result: **no ring-fence row got a $100,000 paycheck (0/72 starts each).** Starts reaching the $100,000 challenge: row 1 42/72, row 2 36/72, row 3 36/72, row 4 22/72; every $100,000 contest failed, and row 3's retries failed too. Net cash and fees: row 1 -$37,950 on $112,590 fees (-0.3371 per fee $); row 2 -$165,160 on $393,400 (-0.4198); row 3 -$201,160 on $429,400 (-0.4685); row 4 +$13,940 on $94,300 (0.1478). Best ring-fence row was row 4. Stay-at-$10,000 baseline made $130,380 net ($123,720 at the $10,000 rung and $6,660 at $1,000) on $137,460 fees (0.9485 per fee $). No ring-fence row beat staying at $10,000.
 - Report: `sequence_2026_12_21/SEQUENCE_TIER_LADDER_RINGFENCE_RAMBO_REPORT.md`.
 
+## Six parked ideas at the big tiers — failed test (2026-12-23)
+
+- Rule: six parked $1,000-tier ideas run at $10,000, $25,000 and $100,000 on the whole-year ZEC tape (old tape joined to the fresh 2026-09-21 slice; 356.0625 days): 4/8/16 SMA 15m stop at the 8; resistance flip 15m +3.0% target; John Wick daily 50-day + IB mid; Initial Balance 1m 1:2 target; demand zone 5m 2R; trendline exit row 3 on keeper entries.
+- Money: challenge +12% before -3% floor, funded loss line 0.97T, payout trigger 1.24T, 12% paycheck, repeat; slots $10,000 x 1, $25,000 x 5 of $5,000, $100,000 x 20 of $5,000; real spread and 1m depth at each order size.
+- Result: best parked idea per tier paid **$2,200 to $4,410 net with 2 to 6 paychecks** over the 72 starts ($10,000 4/8/16: $4,410, 6 paychecks; $25,000 trendline exit row 3: $3,100, 4 paychecks; $100,000 trendline exit row 3: $2,200, 2 paychecks), far under staying at $10,000 (**$130,380 net**, 405 paychecks). Fill drag is reported in dollars per trade and total; the money decides, with no fill-share gate. Trendline $25,000 beats its same-tape keeper ($3,100, 4 paychecks vs -$350, 1 paycheck) but still pays far under staying at $10,000.
+- Verdict: parked ideas fail at the big tiers. None goes live.
+- Report: `sequence_2026_12_21/SEQUENCE_PARKED_BIG_TIERS_RAMBO_REPORT.md`.
