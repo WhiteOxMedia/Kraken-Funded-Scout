@@ -1924,6 +1924,54 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T01:51:28+00:00"
+   },
+   {
+    "model_id": "trx_resistance_flip_edge_note_2026_12_23",
+    "coin": "TRXUSD",
+    "pair": "TRX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "own_rule_resistance_flip",
+    "pattern": "resistance_flip",
+    "candle": "15m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_RESISTANCE_EXITS_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_resistance_exits_2026_12_23.json",
+    "sweep_ref": "Anthony resistance flip exit round (Rocky) 2026-12-23",
+    "params": {
+     "tf": 15,
+     "target_pct": 3.0,
+     "stop_under_level_pct": 0.3
+    },
+    "plain_rule": "Edge-only note: the parked 15m resistance flip with target +3.0% beat its TRXUSD keeper row on the whole year (26/72 passes, +56.47, 13 floor touches, 146 trades, worst 95.89) against the keeper row 0/72, -4.89. Not an active rule; the resistance flip is a failure record on ZECUSD.",
+    "record": {
+     "whole": {
+      "coin": "TRXUSD",
+      "trades": 146,
+      "wins": 25,
+      "win_rate_pct": 17.1,
+      "passes": 26,
+      "starts": 72,
+      "median_days": 63.44,
+      "floor_touches": 13,
+      "net_usd": 356.47,
+      "worst_balance": 995.89,
+      "avg_win_pct": 2.99,
+      "avg_loss_pct": -0.32
+     },
+     "keeper_whole": {
+      "passes": 0,
+      "starts": 72,
+      "net_usd": -44.89,
+      "trades": 35,
+      "floor_touches": 61
+     }
+    },
+    "verdict": "edge-only note for TRXUSD; not an active rule; resistance flip parked as a failure record",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T04:21:00+00:00"
    }
   ],
   "ZECUSD": [
@@ -2116,7 +2164,7 @@
   },
   "updated_at": "2026-12-21T14:55:00+00:00"
  },
- "updated_at": "2026-12-23T02:55:46+00:00",
+ "updated_at": "2026-12-23T04:21:00+00:00",
  "family_relatives_paper_books": {
   "updated_at": "2026-12-21T17:17:36+00:00",
   "paper_only": true,

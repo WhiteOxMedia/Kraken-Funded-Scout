@@ -242,3 +242,11 @@ Too few to judge (B < 30): deep-veto 5/21 23.8%; blowoff-yesterday 8/18 44.4%; t
 - Result: best ZEC setting 15m SMA lost to the keeper on the test half (0/8 passes, -$153.21 on 65 trades vs keeper 3/8, +$598.17 on 276 trades). One stop-variant round: stop at the 8 was best, whole year 36/72 passes and +$1,518.43 vs keeper 35/72 and +$1,684.86, but test half 0/8, -$122.85.
 - Verdict: failure record. Stop choice does not fix the entry; the entry fails (25% win rate, 0/8 test half for every stop choice). Do not rebuild this rule without a new entry.
 - Reports: `sequence_2026_12_21/SEQUENCE_ANTHONY_WICK_RULE_2026_12_23.md`, `sequence_2026_12_21/SEQUENCE_ANTHONY_WICK_STOPS_2026_12_23.md`.
+
+## Anthony's resistance-flip rule — failed test (2026-12-23)
+
+- Rule: 15m resistance flip on ZECUSD (level = swing high touched twice within 0.2% in the last 200 candles; flip = close 0.1% above; retest from above holds; buy the break of the retest candle's high; stop 0.3% under the level). Tested exit was a close back below the level; exit-variant round tested target +1.5%, target +3.0%, a 1.0% rising trail from +1.0% up, and half at +1.5% plus trail.
+- Result: tested exit lost at every time frame; best time frame 15m whole year 0/72, -$1,365.61 vs keeper 35/72, +$1,684.86. Best exit was target +3.0%: tune 3/12 +$17.09, test 1/8 +$84.67, whole year 15/72, +$241.98, 53 floor touches, worst $791.97 on 596 trades (keeper 35/72, +$1,684.86). No exit beat the keeper on tune, test or whole year. Target +1.5%: whole 11/72 +$223.81; trail 6/72 -$322.34; split 8/72 -$286.87.
+- Edge-only note: target +3.0% beat its coin keeper row on 5 of 13 coins; TRXUSD best at 26/72, +$356.47, 13 floor touches, 146 trades vs its keeper row 0/72, -$44.89. Recorded under TRXUSD in `sandbox/coin_prediction_models.json` as `edge_only_note`, not an active rule.
+- Verdict: failure record. Do not run as an active rule.
+- Reports: `sequence_2026_12_21/SEQUENCE_ANTHONY_RESISTANCE_FLIP_2026_12_23.md`, `sequence_2026_12_21/SEQUENCE_ANTHONY_RESISTANCE_EXITS_2026_12_23.md`.
