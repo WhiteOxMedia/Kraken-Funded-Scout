@@ -27,6 +27,8 @@ SEQUENCE_TESTS = [
 TIER_LABEL = {"1k": "$1,000", "10k": "$10,000", "25k": "$25,000", "100k": "$100,000"}
 AVAX_DIP_BOOK_KEY = "watchpath_avax_dip_w15_x2p5_p0p625_g12_s2_h90_cushion"
 AVAX_DIP_TALLY_FILE = f"paper_forward_{AVAX_DIP_BOOK_KEY}_tally.json"
+FAST_BOOK_KEY = "watchpath_fast_zec_sui_near_w24_x2p5_g1p5_s1_h180"
+FAST_TALLY_FILE = f"paper_forward_{FAST_BOOK_KEY}_tally.json"
 
 
 def _read_json(name, default=None):
@@ -629,6 +631,42 @@ def _avax_dip_forward():
     return out
 
 
+def _fast_forward():
+    """Fast ZEC/SUI/NEAR paper-forward book on the watch-list path (read-only)."""
+    p = ROOT / FAST_TALLY_FILE
+    doc = _read_json(FAST_TALLY_FILE, {})
+    if not isinstance(doc, dict) or not doc:
+        st = _read_json(f"paper_forward_{FAST_BOOK_KEY}_state.json", {})
+        if isinstance(st, dict) and st:
+            doc = {
+                "book": st.get("book") or FAST_BOOK_KEY,
+                "coins": st.get("coins"), "pairs": st.get("pairs"),
+                "status": st.get("status"), "paper_only": True,
+                "sent": False, "phone_push": False,
+                "started_at": st.get("started_at"),
+                "last_check_at": st.get("last_check_at"),
+                "balance": st.get("balance"),
+                "closed_trades": st.get("closed_trades"),
+                "trades": st.get("trades") or [],
+                "open_position": st.get("open"),
+                "watch_rows": st.get("watch") or {},
+                "rule_text": st.get("rule_text"),
+                "settings": st.get("settings"),
+                "expected": st.get("expected"),
+            }
+        else:
+            return {"ready": False, "book": FAST_BOOK_KEY,
+                    "tally_file": FAST_TALLY_FILE,
+                    "reason": f"{FAST_TALLY_FILE} missing"}
+    out = dict(doc)
+    out["ready"] = True
+    out["book"] = out.get("book") or FAST_BOOK_KEY
+    out["tally_file"] = out.get("tally_file") or FAST_TALLY_FILE
+    out["tally_path"] = str(p)
+    out["trades"] = out.get("trades") or out.get("recent_trades") or []
+    return out
+
+
 def state():
     ow = _read_state()
     cfg = _read_json("racer_config.json", {})
@@ -672,6 +710,7 @@ def state():
     st["dream_report"] = _dream_report(st)
     st["hump"] = _hump_console()
     st["avax_dip_forward"] = _avax_dip_forward()
+    st["fast_forward"] = _fast_forward()
     return st
 
 
@@ -872,6 +911,82 @@ def page(st):
             out.append("<p><small>No closed trades yet. The book records each push, entry, exit, reason, net and balance after in its tally file.</small></p>")
     else:
         out.append(f"<p><small>{esc(av.get('reason') or 'AVAX dip forward book not ready')}</small></p>")
+    ff = st.get("fast_forward") or {}
+    out.append("<h2>Fast paper-forward book (watch-list path) — ZEC, SUI, NEAR; +2.5%/24m; goal 1.5%, stop 1%, hold 180 minutes</h2>")
+    if ff.get("ready"):
+        stg = ff.get("settings") or {}
+        exp = ff.get("expected") or {}
+        status = ff.get("status")
+        pill = "reached" if status == "paper_forward" else "working"
+        coins_l = ff.get("coins") or stg.get("coins") or ["ZECUSD", "SUIUSD", "NEARUSD"]
+
+        def _signed_f(v):
+            return f"${float(v):+.2f}" if isinstance(v, (int, float)) else "n/a"
+
+        out.append(f"<p><b>Book key:</b> <code>{esc(ff.get('book'))}</code> · "
+                   f"<b>Coins:</b> {esc(', '.join(str(c) for c in coins_l))} · "
+                   f"<b>Status:</b> <span class='pill {esc(pill)}'>{esc(status)}</span> · "
+                   f"<b>Paper only:</b> sent:{esc(ff.get('sent'))} · "
+                   f"phone_push:{esc(ff.get('phone_push'))}</p>")
+        out.append(f"<p><b>Rule:</b> {esc(ff.get('rule_text'))}</p>")
+        out.append(f"<p><b>Started:</b> {esc(ff.get('started_at'))} · "
+                   f"<b>Last closed 1m bar:</b> {esc(ff.get('last_processed_1m_iso'))} · "
+                   f"<b>Last check:</b> {esc(ff.get('last_check_at'))}</p>")
+        out.append(f"<p><b>Tally file:</b> <code>{esc(ff.get('tally_file'))}</code> · "
+                   f"<b>State:</b> <code>{esc(ff.get('state_file'))}</code> · "
+                   f"<b>Events:</b> <code>{esc(ff.get('events_file'))}</code></p>")
+        out.append("<table>")
+        out.append(f"<tr><th>Settings</th><td>Coins {esc(', '.join(str(c) for c in coins_l))}; "
+                   f"+{esc(stg.get('move_pct'))}% move over {esc(stg.get('window_min'))} minutes; "
+                   f"watch row at signal close, wait up to {esc(stg.get('wait_cap_min'))} minutes "
+                   f"for ${esc(stg.get('push_usd'))} push, enter at push price; "
+                   f"goal {esc(stg.get('goal_pct'))}%, stop {esc(stg.get('stop_pct'))}%, "
+                   f"hold {esc(stg.get('hold_min'))} minutes; "
+                   f"{esc(stg.get('slot_rule'))}; cost own coin round-trip spread</td></tr>")
+        out.append(f"<tr><th>Expected (Rambo 356d)</th><td>{esc(exp.get('paychecks'))} paychecks, "
+                   f"net ${esc(exp.get('net_after_fees_usd'))} after fees, "
+                   f"held {esc(exp.get('quarters_held'))} quarters "
+                   f"({esc(exp.get('quarter_failed'))} failed)</td></tr>")
+        out.append(f"<tr><th>Balance / start</th><td>{_money(ff.get('balance'))} / "
+                   f"{_money(ff.get('start_balance'))} (peak {_money(ff.get('peak_balance'))}, "
+                   f"worst {_money(ff.get('worst_balance'))}, realised {_signed_f(ff.get('realized_pnl'))})</td></tr>")
+        out.append(f"<tr><th>Closed trades</th><td>{esc(ff.get('closed_trades'))} "
+                   f"({esc(ff.get('wins'))} wins / {esc(ff.get('losses'))} losses)</td></tr>")
+        out.append("</table>")
+        op = ff.get("open_position") or {}
+        if op:
+            out.append("<p><b>Open position:</b> "
+                       f"{esc(op.get('coin'))} push {esc(op.get('push_iso'))} @ {esc(op.get('push_price'))} · "
+                       f"entry {esc(op.get('entry_iso'))} @ {esc(op.get('entry_px'))} · "
+                       f"stop {esc(op.get('stop_px'))} · goal {esc(op.get('goal_px'))} · "
+                       f"timeout {esc(op.get('timeout_iso'))} · "
+                       f"notional {_money(op.get('notional_usd'))} · bars {esc(op.get('bars_held'))}</p>")
+        wr = ff.get("watch_rows") or {}
+        live_wr = [(c, w) for c, w in wr.items() if w]
+        if live_wr:
+            out.append("<p><b>Watch rows:</b> " + esc("; ".join(
+                f"{c} signal {w.get('signal_iso')} @ {w.get('watch_price')} "
+                f"push {w.get('push_threshold_px')} expires {w.get('expire_iso')}"
+                for c, w in live_wr)) + "</p>")
+        if ff.get("trades"):
+            out.append("<p><b>Recorded trades (coin, push, entry, exit, reason, net, balance after)</b></p>")
+            out.append("<table><tr><th>#</th><th>Coin</th><th>Push time (UTC)</th>"
+                       "<th>Push price</th><th>Entry time (UTC)</th><th>Entry price</th>"
+                       "<th>Exit time (UTC)</th><th>Exit price</th><th>Reason</th>"
+                       "<th>Net $</th><th>Balance after</th></tr>")
+            for t in reversed(ff.get("trades") or []):
+                out.append(f"<tr><td>{esc(t.get('trade_id'))}</td><td>{esc(t.get('coin'))}</td>"
+                           f"<td>{esc(t.get('push_iso'))}</td><td>{esc(t.get('push_price'))}</td>"
+                           f"<td>{esc(t.get('entry_iso'))}</td><td>{esc(t.get('entry_px'))}</td>"
+                           f"<td>{esc(t.get('exit_iso'))}</td><td>{esc(t.get('exit_px'))}</td>"
+                           f"<td>{esc(t.get('reason'))}</td>"
+                           f"<td>{_signed_f(t.get('net_result_usd'))}</td>"
+                           f"<td>{_money(t.get('balance_after'))}</td></tr>")
+            out.append("</table>")
+        else:
+            out.append("<p><small>No closed trades yet. The book records each watch row, push, entry, exit, reason, net and balance after in its tally file.</small></p>")
+    else:
+        out.append(f"<p><small>{esc(ff.get('reason') or 'Fast forward book not ready')}</small></p>")
     hp = st.get("hump") or {}
     out.append("<h2>Hump theory and coin champions</h2>")
     if hp.get("available"):
