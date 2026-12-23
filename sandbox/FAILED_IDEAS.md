@@ -259,3 +259,10 @@ Too few to judge (B < 30): deep-veto 5/21 23.8%; blowoff-yesterday 8/18 44.4%; t
 - Edge-only notes kept: UNIUSD 44/72 +$132.55, TAOUSD 17/72 -$0.52, TRXUSD 0/72 -$11.74 vs their coin keeper rows; recorded in `sandbox/coin_prediction_models.json` as `edge_only_note`, not active rules.
 - Verdict: failure record. Do not run as an active rule and do not test the 200 average further.
 - Reports: `sequence_2026_12_21/SEQUENCE_ANTHONY_TOPDOWN_JOHNWICK_2026_12_23.md`, `sequence_2026_12_21/SEQUENCE_ANTHONY_TOPDOWN_VARIANTS_2026_12_23.md`.
+
+## Anthony's volume POC pullback — failed test (2026-12-23)
+
+- Rule: 5m bars; higher low then higher high at least 0.5% above the previous swing high; 40-bin volume profile from higher-low low to higher-high high with volume at each bar close; POC = heaviest bin; buy on first 5m close above the POC bin after a touch; stop 0.3% under POC bin low; target recent high; exit on close under POC bin low; no fixed time target. Tune 2026-09-21..2026-11-15; test 2026-11-16..2026-12-23; whole year 2026-01-01..2026-12-23.
+- Result: ZEC tune 0/12 passes, -$340.73 on 163 trades, 27.6% wins, 11 floor touches; test 0/8, -$130.72 on 123 trades, 37.4% wins, 7 floor touches; whole year 0/72, -$1,472.18, 33.2% wins, average win $4.88 vs average loss $4.68, 70 floor touches, worst start-day balance $944.21 (full walk -$473.94). Keeper on same whole tape: 36/72 passes, median 17.76 days, +$939.22 on 1,078 trades, 45.8% wins, 36 floor touches. 13-coin one-position basket: 0/72, -$6,470.80, 5,697 trades, 31.8% wins, 72 floor touches; best single coin TRXUSD +$9.22 but 0/72 passes.
+- Verdict: failure record. Dropped per Anthony. Do not rebuild without a new entry and exit design.
+- Report: `sequence_2026_12_21/SEQUENCE_POC_DEMAND_RAMBO_REPORT.md` (POC idea) and `sequence_2026_12_21/SEQUENCE_DEMAND_VARIANTS_RAMBO_REPORT.md` (demand-zone exit variants).
