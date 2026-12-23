@@ -103,6 +103,79 @@
     "rule_label": "BTCUSD dip W15 X1.5% pullback 0.3% push $0.10 goal 3% stop 2% hold 90m",
     "entry_rule": "15-minute drop of 1.5%; turn up 0.3% from the low; watch-row push $0.10 within 90m; one position.",
     "exit_rule": "Goal +3%; stop -2%; hold cap 90m; own spread and tape depth; stop first on tie."
+   },
+   {
+    "model_id": "btc_initial_balance_5m_r2_edge_note_2026_12_23",
+    "coin": "BTCUSD",
+    "pair": "BTC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "own_rule_initial_balance",
+    "pattern": "initial_balance_breakdown_retest_r2",
+    "candle": "5m",
+    "source": "sequence_2026_12_21/SEQUENCE_ANTHONY_INITIAL_BALANCE_2026_12_23.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_anthony_initial_balance_2026_12_23.json",
+    "sweep_ref": "Anthony Initial Balance rule test (Rocky) 2026-12-23",
+    "params": {
+     "ib_window": "9:30-10:30 New York time",
+     "breakdown": "close below IB low after 10:30 ET",
+     "steam_out": "two candles no new low below leg low; one lower wick >= 0.5 body",
+     "back_to_value": "later close above IB low",
+     "retest": "low within 0.1% of IB low and close above IB low",
+     "entry": "buy break of retest high",
+     "stop": "lowest low of breakdown leg x 0.999",
+     "target": "1:2 reward = entry + 2 x (entry - stop)",
+     "day_skip": "IB width > 20-day average daily range",
+     "exit_rule": "Stop 0.1% under leg low; 1:2 reward target; no time cap; own spread and tape depth; stop first on tie."
+    },
+    "plain_rule": "Edge-only note: 5m Initial Balance, 9:30-10:30 ET; breakdown below IB low, steam-out, back above IB low, retest within 0.1%, buy break of retest high; stop 0.1% under breakdown-leg low; target 1:2 reward; skip day if IB wider than 20-day average daily range. Whole-year contest on this coin gave 8/72 passes, net +$101.44, 59 setup days, 42 trades, 40.5% wins, 8 floor touches, worst balance $998.93, against its coin keeper row 0/72, -$30.18, 51 trades, 27 floor touches, worst $932.09. Not an active rule; the method fails overall and loses to the keeper on ZECUSD and ETHUSD. Do not loosen the steam filter yet.",
+    "record": {
+     "whole": {
+      "passes": 8,
+      "starts": 72,
+      "net_usd": 101.44,
+      "setup_days": 59,
+      "trades": 42,
+      "win_rate_pct": 40.5,
+      "floor_touches": 8,
+      "worst_balance": 998.93,
+      "keeper_passes": 0,
+      "keeper_net_usd": -30.18,
+      "keeper_trades": 51,
+      "keeper_floor_touches": 27,
+      "keeper_worst_balance": 932.09,
+      "coin": "BTCUSD"
+     },
+     "fresh": {
+      "passes": 0,
+      "starts": 19,
+      "net_usd": 28.88,
+      "setup_days": 20,
+      "trades": 11,
+      "win_rate_pct": 36.36,
+      "floor_touches": 0,
+      "worst_balance": 985.71,
+      "keeper_passes": 0,
+      "keeper_net_usd": 14.94,
+      "keeper_trades": 31,
+      "keeper_floor_touches": 1,
+      "keeper_worst_balance": 997.77,
+      "coin": "BTCUSD"
+     },
+     "keeper_whole": {
+      "passes": 0,
+      "starts": 72,
+      "net_usd": -30.18,
+      "trades": 51,
+      "floor_touches": 27
+     }
+    },
+    "verdict": "edge-only note for BTCUSD; not an active rule; do not loosen the steam filter yet",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T04:43:03+00:00"
    }
   ],
   "ETHUSD": [
