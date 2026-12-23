@@ -1409,6 +1409,47 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T02:49:07+00:00"
+   },
+   {
+    "model_id": "sui_demand_zone_row6_edge_note_2026_12_23",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "own_rule_demand_zone",
+    "pattern": "demand_zone_row6",
+    "candle": "5m",
+    "source": "sequence_2026_12_21/SEQUENCE_DEMAND_VARIANTS_RAMBO_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_demand_variants_rambo.json",
+    "sweep_ref": "Demand zone exit variants round (Rambo) 2026-12-23",
+    "params": {
+     "entry": "demand zone as tested",
+     "exit": "row 6: row 3 partial at 1R plus 1% trail, skip stop distance > 0.6%, daily 50-day filter"
+    },
+    "plain_rule": "Edge-only note: demand-zone entry with exit row 6 on SUIUSD gave 0/72 passes, net $3.17, 50 trades, 52.0% wins, 28 floor touches, worst balance $963.29. The demand-zone entry is dropped on ZECUSD (best exit 2R: 11/72, -$1,040.86, payoff 1.92, vs keeper 36/72, +$939.22). Not an active rule; kept only as an edge-only model note for this coin.",
+    "record": {
+     "whole": {
+      "trades": 50,
+      "wins": 26,
+      "win_rate_pct": 52.0,
+      "avg_win_usd": 5.35,
+      "avg_loss_usd": -5.67,
+      "payoff": 0.94,
+      "passes": 0,
+      "starts": 72,
+      "median_days": null,
+      "floor_touches": 28,
+      "net_usd": 3.17,
+      "worst_balance": 963.29,
+      "coin": "SUIUSD"
+     }
+    },
+    "verdict": "edge-only note for this coin; not an active rule; demand-zone entry dropped on ZECUSD",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:15:45+00:00"
    }
   ],
   "LDOUSD": [
@@ -1902,6 +1943,47 @@
     "rule_label": "XRPUSD dip W30 X2.5% pullback 0.75% push $0.50 goal 5% stop 3% hold 240m",
     "entry_rule": "30-minute drop of 2.5%; turn up 0.75% from the low; watch-row push $0.50 within 240m; one position.",
     "exit_rule": "Goal +5%; stop -3%; hold cap 240m; own spread and tape depth; stop first on tie."
+   },
+   {
+    "model_id": "xrp_demand_zone_row6_edge_note_2026_12_23",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "own_rule_demand_zone",
+    "pattern": "demand_zone_row6",
+    "candle": "5m",
+    "source": "sequence_2026_12_21/SEQUENCE_DEMAND_VARIANTS_RAMBO_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_demand_variants_rambo.json",
+    "sweep_ref": "Demand zone exit variants round (Rambo) 2026-12-23",
+    "params": {
+     "entry": "demand zone as tested",
+     "exit": "row 6: row 3 partial at 1R plus 1% trail, skip stop distance > 0.6%, daily 50-day filter"
+    },
+    "plain_rule": "Edge-only note: demand-zone entry with exit row 6 on XRPUSD gave 0/72 passes, net $16.18, 69 trades, 56.5% wins, 7 floor touches, worst balance $961.22. The demand-zone entry is dropped on ZECUSD (best exit 2R: 11/72, -$1,040.86, payoff 1.92, vs keeper 36/72, +$939.22). Not an active rule; kept only as an edge-only model note for this coin.",
+    "record": {
+     "whole": {
+      "trades": 69,
+      "wins": 39,
+      "win_rate_pct": 56.5,
+      "avg_win_usd": 4.56,
+      "avg_loss_usd": -5.39,
+      "payoff": 0.85,
+      "passes": 0,
+      "starts": 72,
+      "median_days": null,
+      "floor_touches": 7,
+      "net_usd": 16.18,
+      "worst_balance": 961.22,
+      "coin": "XRPUSD"
+     }
+    },
+    "verdict": "edge-only note for this coin; not an active rule; demand-zone entry dropped on ZECUSD",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:15:45+00:00"
    }
   ],
   "NEARUSD": [
@@ -2135,6 +2217,47 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T04:34:07+00:00"
+   },
+   {
+    "model_id": "trx_demand_zone_row6_edge_note_2026_12_23",
+    "coin": "TRXUSD",
+    "pair": "TRX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "own_rule_demand_zone",
+    "pattern": "demand_zone_row6",
+    "candle": "5m",
+    "source": "sequence_2026_12_21/SEQUENCE_DEMAND_VARIANTS_RAMBO_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_demand_variants_rambo.json",
+    "sweep_ref": "Demand zone exit variants round (Rambo) 2026-12-23",
+    "params": {
+     "entry": "demand zone as tested",
+     "exit": "row 6: row 3 partial at 1R plus 1% trail, skip stop distance > 0.6%, daily 50-day filter"
+    },
+    "plain_rule": "Edge-only note: demand-zone entry with exit row 6 on TRXUSD gave 0/72 passes, net $85.85, 67 trades, 56.7% wins, 16 floor touches, worst balance $939.14. The demand-zone entry is dropped on ZECUSD (best exit 2R: 11/72, -$1,040.86, payoff 1.92, vs keeper 36/72, +$939.22). Not an active rule; kept only as an edge-only model note for this coin.",
+    "record": {
+     "whole": {
+      "trades": 67,
+      "wins": 38,
+      "win_rate_pct": 56.7,
+      "avg_win_usd": 5.93,
+      "avg_loss_usd": -4.8,
+      "payoff": 1.24,
+      "passes": 0,
+      "starts": 72,
+      "median_days": null,
+      "floor_touches": 16,
+      "net_usd": 85.85,
+      "worst_balance": 939.14,
+      "coin": "TRXUSD"
+     }
+    },
+    "verdict": "edge-only note for this coin; not an active rule; demand-zone entry dropped on ZECUSD",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-23T05:15:45+00:00"
    }
   ],
   "ZECUSD": [
@@ -2374,7 +2497,7 @@
   },
   "updated_at": "2026-12-21T14:55:00+00:00"
  },
- "updated_at": "2026-12-23T04:34:07+00:00",
+ "updated_at": "2026-12-23T05:15:45+00:00",
  "family_relatives_paper_books": {
   "updated_at": "2026-12-21T17:17:36+00:00",
   "paper_only": true,
