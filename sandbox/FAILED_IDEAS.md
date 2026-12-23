@@ -250,3 +250,12 @@ Too few to judge (B < 30): deep-veto 5/21 23.8%; blowoff-yesterday 8/18 44.4%; t
 - Edge-only note: target +3.0% beat its coin keeper row on 5 of 13 coins; TRXUSD best at 26/72, +$356.47, 13 floor touches, 146 trades vs its keeper row 0/72, -$44.89. Recorded under TRXUSD in `sandbox/coin_prediction_models.json` as `edge_only_note`, not an active rule.
 - Verdict: failure record. Do not run as an active rule.
 - Reports: `sequence_2026_12_21/SEQUENCE_ANTHONY_RESISTANCE_FLIP_2026_12_23.md`, `sequence_2026_12_21/SEQUENCE_ANTHONY_RESISTANCE_EXITS_2026_12_23.md`.
+
+## Anthony's top-down daily-bias John Wick rule — failed test (2026-12-23)
+
+- Rule: 5m John Wick 3x lower wick (body <= 35% of range, lower wick >= 3x body, low of a falling 5-candle stretch, close above that low); buy break of the John Wick high; stop 0.1% under its low; target IB mid (9:30-10:30 ET high/low midpoint); daily 50-day average bias; skip when target distance > daily ATR(14). Filter/entry variant round tested daily 50-day, daily 20-day, 5m 200-candle average, no filter; then break volume > 1.5x last-20 average, John Wick within 0.3% of a 2-touch level, and break within 3 candles.
+- Result: no row beat the keeper on tune, test or whole year. Best row stayed daily 50-day + John Wick 3x + IB mid: tune 0/12, +$85.22 (keeper 5/12, +$89.63); test 0/8 with 0 trades because ZEC stayed below its 50-day average all test half (keeper 3/8, +$598.17); whole year 5/72, -$59.83, 50 floor touches, worst $798.80 on 222 trades (keeper 35/72, +$1,684.86).
+- Filter round: daily 20-day whole 11/72, -$116.61 (closest on whole passes, 24 short; test 10 trades, -$44.23); 5m 200-candle average was the only row over 31.5% wins (43.5% on 85 trades) but was under its own 47.3% break-even, 0/72, -$35.30, test 13 trades -$30.65; no filter whole 9/72, -$222.72, test 65 trades -$197.78. Extra rows on daily50 all scored 0/72 and lowered tune net. Do not test the 200 average further.
+- Edge-only notes kept: UNIUSD 44/72 +$132.55, TAOUSD 17/72 -$0.52, TRXUSD 0/72 -$11.74 vs their coin keeper rows; recorded in `sandbox/coin_prediction_models.json` as `edge_only_note`, not active rules.
+- Verdict: failure record. Do not run as an active rule and do not test the 200 average further.
+- Reports: `sequence_2026_12_21/SEQUENCE_ANTHONY_TOPDOWN_JOHNWICK_2026_12_23.md`, `sequence_2026_12_21/SEQUENCE_ANTHONY_TOPDOWN_VARIANTS_2026_12_23.md`.
