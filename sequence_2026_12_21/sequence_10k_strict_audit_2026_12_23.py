@@ -367,6 +367,7 @@ def new_acc(start_day, start_min):
         "contests_paid": 0, "contests_passed": 0, "contest_fails": 0,
         "funded_accounts": 0, "funded_losses": 0, "floor_touches": 0,
         "executed_trades": 0, "tenk_executed_trades": 0,
+        "hold_min_sum": 0.0,
         "drag_usd_total": 0.0, "tenk_drag_usd_total": 0.0,
         "first_paycheck_min": None,
         "min_funded_mark": None, "min_funded_realized": None,
@@ -561,6 +562,7 @@ def run_phase(tier, slots, tlist, entry_mins, start_time, acc, funded,
                 for tr in picked:
                     active.append(tr)
                     acc["cap_used"] += 1
+                    acc["hold_min_sum"] += int(tr["exit_min"]) - int(tr["entry_min"])
                     acc["executed_trades"] += 1
                     acc["drag_usd_total"] += float(tr["drag_usd_m"])
                     ta = acc["tiers"][key]
@@ -646,6 +648,7 @@ def summarize(accs, row, m, label=None):
     funded_losses = sum(int(a["funded_losses"]) for a in accs)
     floor_touches = sum(int(a["floor_touches"]) for a in accs)
     trades = sum(int(a["executed_trades"]) for a in accs)
+    hold_min_sum = sum(float(a["hold_min_sum"]) for a in accs)
     tenk_trades = sum(int(a["tenk_executed_trades"]) for a in accs)
     drag_total = sum(float(a["drag_usd_total"]) for a in accs)
     tenk_drag_total = sum(float(a["tenk_drag_usd_total"]) for a in accs)
@@ -723,6 +726,7 @@ def summarize(accs, row, m, label=None):
         "tape_days": round(TAPE_DAYS, 4),
         "start_days_sum": round(run_days, 4),
         "trades": int(trades),
+        "avg_hold_minutes": round(hold_min_sum / trades, 2) if trades else None,
         "tenk_trades": int(tenk_trades),
         "trades_per_start_day": round(trades / run_days, 4) if run_days else None,
         "contests_paid": int(contests_paid),
