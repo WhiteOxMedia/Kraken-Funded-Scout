@@ -21,8 +21,11 @@ Model audited (direct $10,000 rung from day one, as requested):
          strongest signals on different coins when both slots are free;
          strongest new signal when one slot is open, same coin allowed);
       2. one $10,000 slot (row 1 baseline);
-      3. row 1 but only the first 3 signals per UTC day at the $10,000 rung;
-      4. row 1 but only the first 6 signals per UTC day at the $10,000 rung.
+      3. row 1 but at most the first 3 executed entries per UTC day per
+         start account (skipped signals while both slots are busy do not
+         use a tap);
+      4. row 1 but at most the first 6 executed entries per UTC day per
+         start account (same tap rule).
     The path is direct $10,000 from day one in all rows.
 
 Strict engine:
@@ -340,8 +343,7 @@ def filter_daily_cap(trades, cap):
 
 def row_trade_lists(row, m):
     t1 = get_order_trades(ORDER_KEYS["1k"], m)
-    t10_base = get_order_trades(row["order_usd"], m)
-    t10 = filter_daily_cap(t10_base, row["cap_10k"])
+    t10 = get_order_trades(row["order_usd"], m)
     return t1, t10
 
 
@@ -360,7 +362,7 @@ def new_tier_acc():
 def new_acc(start_day, start_min):
     return {
         "start_day": int(start_day), "start_min": int(start_min),
-        "cash": 0.0,
+        "cash": 0.0, "cap_day": None, "cap_used": 0,
         "fees_usd": 0.0, "paychecks": 0, "paycheck_usd": 0.0,
         "contests_paid": 0, "contests_passed": 0, "contest_fails": 0,
         "funded_accounts": 0, "funded_losses": 0, "floor_touches": 0,
@@ -405,7 +407,7 @@ def next_trade_exists(entry_mins, time_min):
 
 
 def run_phase(tier, slots, tlist, entry_mins, start_time, acc, funded,
-              climb_allowed, next_fee, tenk_entry_mins):
+              climb_allowed, next_fee, tenk_entry_mins, daily_cap=None):
     """Strict bar-by-bar contest or funded phase.
 
     Returns dict: outcome in PASS / FAIL_FLOOR / LOSS_LINE / CLIMB / TAPE_END,
@@ -536,7 +538,13 @@ def run_phase(tier, slots, tlist, entry_mins, start_time, acc, funded,
                 batch_end += 1
             batch = tlist[ptr:batch_end]
             ptr = batch_end
+            day = nxt // 1440
+            if acc["cap_day"] != day:
+                acc["cap_day"] = day
+                acc["cap_used"] = 0
             free = int(slots) - n_active_start
+            if daily_cap is not None:
+                free = min(free, max(0, int(daily_cap) - int(acc["cap_used"])))
             if free > 0 and batch:
                 if int(slots) >= 2 and free >= 2:
                     picked = []
@@ -552,6 +560,7 @@ def run_phase(tier, slots, tlist, entry_mins, start_time, acc, funded,
                     picked = [batch[0]]
                 for tr in picked:
                     active.append(tr)
+                    acc["cap_used"] += 1
                     acc["executed_trades"] += 1
                     acc["drag_usd_total"] += float(tr["drag_usd_m"])
                     ta = acc["tiers"][key]
@@ -587,7 +596,7 @@ def simulate_start(row, day, t1, t10, m):
         acc["cash"] -= float(tier["fee"])
         ch = run_phase(tier, slots, list10, entry10, current_time, acc,
                        funded=False, climb_allowed=False, next_fee=None,
-                       tenk_entry_mins=entry10)
+                       tenk_entry_mins=entry10, daily_cap=row["cap_10k"])
         current_time = int(ch["end_time"])
         if ch["outcome"] == "TAPE_END":
             break
@@ -607,7 +616,7 @@ def simulate_start(row, day, t1, t10, m):
             fa = run_phase(
                 tier, slots, list10, entry10, current_time, acc,
                 funded=True, climb_allowed=False, next_fee=None,
-                tenk_entry_mins=entry10)
+                tenk_entry_mins=entry10, daily_cap=row["cap_10k"])
             current_time = int(fa["end_time"])
             if fa["outcome"] == "TAPE_END":
                 done = True
@@ -885,7 +894,7 @@ def main():
             "exits": "realised closes checked against floor; paycheck only at realised close at/above payout target; losses first on same-bar closes",
             "entry_gap_fill": "raw entry_px below the entry bar low (gap-up open) is filled at the bar open and the exit path is rebuilt; no entry price outside the entry bar remains",
             "cost_cases": "depth-excess entry and exit fills scaled 0.5x/1.0x/2.0x; spread unchanged; whole simulation rerun",
-            "daily_cap": "first N combo signals per UTC day by signal minute (tie by strength order) at the $10,000 rung",
+            "daily_cap": "per start account, count executed entries (trades opened) per UTC day; first N executed entries of that UTC day are taken; signals skipped while both slots are busy do not use a tap; after N no new entry until the next UTC day",
             "trades_per_start_day": "executed trades divided by sum over 72 starts of (tape end - start day) in days",
         },
         "base_timing_checks": base_checks,
@@ -919,7 +928,7 @@ def main():
     A.append("- **Warning from the $100k audit:** the old engine used a trade's full-life future worst low at entry and did not mark open equity bar by bar. **No earlier number from the old engine is to be trusted again.** This report uses the strict engine.")
     A.append("- **Rule:** combo row 1 (keeper fast, resistance flip 15m, John Wick 5m daily 50-day filter, Initial Balance 1m), shared exit goal +1.5%, stop -1.0%, hold 180m; own spread and own 1m depth. Coins: ZECUSD, BTCUSD, UNIUSD (same top-three portfolio and tie order as prior report).")
     A.append("- **Money model:** direct $10,000 rung from day one, no $1,000 climb. Every challenge start pays the $90 fee. Challenge passes at +12% ($11,200) before the -$300 floor ($9,700); a passed contest rolls into funded with no extra fee. Funded starts fresh at $10,000, loss line $9,700 ($300 under start), compounds to +24% ($12,400), takes the 12% paycheck ($1,200), keeps 12% cushion ($11,200), repeats. A failed challenge or funded loss line pays the $90 fee for the next challenge. Full gross paycheck counted as cash; no 80/20 split.")
-    A.append("- **Rows:** (1) two $5,000 slots on the $10,000 rung, top two strongest signals on different coins when both free and strongest new signal when one is open (same coin allowed), no daily cap; (2) one $10,000 slot, same everything; (3) row 1 with only the first 3 combo signals per UTC day; (4) row 1 with only the first 6 combo signals per UTC day.")
+    A.append("- **Rows:** (1) two $5,000 slots on the $10,000 rung, top two strongest signals on different coins when both free and strongest new signal when one is open (same coin allowed), no daily cap; (2) one $10,000 slot, same everything; (3) row 1 with at most the first 3 executed entries per UTC day per start account (skipped signals while both slots are busy do not use a tap); (4) row 1 with at most the first 6 executed entries per UTC day per start account (same tap rule).")
     A.append("- **Tape:** whole year 2026-01-01 00:00..2026-12-23 01:30 UTC (356.0625 days), 72 starts every 5th day; each start runs to tape end.")
     A.append("- **Strict engine:** every open slot is marked at the bar low on every bar after its entry bar through its exit bar; only negative low marks reduce marked equity (same conservative rule as the audited $100k row); if marked equity is at or under the floor, the account dies on that bar before exits or entries on that bar. Entries at bar t use only slots free at the start of bar t; a slot freed by an exit on bar t is not reused on bar t. Exits are processed after the bar-low mark; realised closes are checked against the floor; paychecks only at a realised close at or above target; on same-bar closes losses are processed first.")
     A.append(f"- **Trade timing checks:** raw trades **{base_checks['raw_trades']:,}**; entry not after signal violations **{base_checks['entry_not_after_signal_violations']}**; exit before entry+1 violations **{base_checks['exit_before_entry_plus_one_violations']}**; exit past 180m violations **{base_checks['exit_past_hold_violations']}**; entry price outside entry bar violations **{base_checks['entry_px_outside_entry_bar_violations']}**; stop/goal touch violations **{base_checks['stop_exit_not_touched_violations']}/{base_checks['goal_exit_not_touched_violations']}**; time exit not at bar close violations **{base_checks['time_exit_not_bar_close_violations']}**.")
@@ -979,7 +988,7 @@ def main():
             f"{usd(c['net_cash_usd'] - c_used['net_cash_usd'])} |")
     A.append("")
     A.append("- Depth-excess entry and exit fills are scaled by 0.5x, 1.0x and 2.0x; the spread is unchanged and the whole 72-start simulation is rerun for each case. Fill drag is already inside net cash.")
-    A.append(f"- Note: the best-net row ({best_row['label']}) has **{r_best['contests_passed']} contest passes and {r_best['paychecks']} paychecks**; it is only the least negative row because it takes far fewer trades and pays fewer fees. Half-cost fills let more challenges pass, which adds more fee-paying attempts and makes net slightly worse.")
+    A.append(f"- Note: the best-net row ({best_row['label']}) has **{r_best['contests_passed']} contest passes and {r_best['paychecks']} paychecks**; it is near breakeven (**{usd(r_best['net_cash_usd'])}**) because fewer trades cut fee bleed. Half-cost fills give **{usd(c_half['net_cash_usd'])}** ({c_half['paychecks']} paychecks); twice-cost fills give **{usd(c_double['net_cash_usd'])}** ({c_double['paychecks']} paychecks).")
     A.append("")
     A.append("### Recommended two-slot row cost cases (context)")
     A.append("")
@@ -1044,7 +1053,7 @@ def main():
     A.append("## Limits")
     A.append("")
     A.append("- The $10,000 rung is run direct from day one as requested: every start pays the $90 challenge fee from day one and there is no $1,000 climb. Prior old-engine ladder numbers are not trusted and are not directly comparable.")
-    A.append("- Daily-cap rows keep only the first N combo signals per UTC day by signal minute; ties use setup priority a>b>c>e, push time, signal number, entry minute, coin rank.")
+    A.append("- Daily-cap rows count executed entries (trades opened) per start account per UTC day, matching the prior daily-cap report: take the first N executed entries of that UTC day; signals skipped while both slots are busy do not use a tap; after N no new trade opens until the next UTC day.")
     A.append("- Entry bar low is not used in open marks; marks start on the bar after entry, matching the tested exit scan rule. Open-mark equity counts only negative low marks, not gains at the low. A slot freed by an exit on a bar cannot take a new entry on that same bar.")
     A.append("- 72 starts overlap in time. Whole-year starts share days; no live rule, book, bot, console, Rainforest job, phone push or tier was touched.")
     A.append("")
