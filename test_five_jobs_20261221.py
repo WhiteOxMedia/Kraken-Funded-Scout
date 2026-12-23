@@ -50,6 +50,9 @@ tmp_sandbox.mkdir()
 (tmp_sandbox / "watch_list_fast_zec_forward.py").write_text(
     'BOOK_KEY = "watchpath_fast_zec_w24_x2p5_g1p5_s1_h180"\n',
     encoding="utf-8")
+(tmp_sandbox / "watch_list_funded100k_forward.py").write_text(
+    'BOOK_KEY = "watchpath_funded100k_10slot_13coin_w24_x2p5_g5_s1_h180"\n',
+    encoding="utf-8")
 (tmp_sandbox / "wide_forward_books.json").write_text(
     json.dumps({"wide_fake_book": {}}), encoding="utf-8")
 (tmp_sandbox / "champion_mover_forward_books.json").write_text(
@@ -206,7 +209,7 @@ check("3.6 coin with no tested setup keeps the keeper active model goal",
       abs(bs._operative_goal_pct(None, "ONDO/USD") - 3.0) < 1e-9,
       bs._operative_goal_pct(None, "ONDO/USD"))
 
-# 4. Console panel helpers read the result file and all 16 tallies.
+# 4. Console panel helpers read the result file and all 17 tallies.
 src = (BASE / "app.py").read_text(encoding="utf-8")
 tree = ast.parse(src)
 wanted = {"_daily_health_result_path", "_daily_health_check_lines",
@@ -223,9 +226,9 @@ check("4.1 health panel reads the result file",
       and any("process:scanner" in ln for ln in health_lines),
       health_lines[:3])
 book_lines = ns["_paper_books_lines"]()
-check("4.2 paper panel reads all 16 paper book tallies",
-      book_lines and "16 paper forward books" in book_lines[0]
-      and sum(1 for x in book_lines if "<b>" in x) == 16,
+check("4.2 paper panel reads all 17 paper book tallies",
+      book_lines and "17 paper forward books" in book_lines[0]
+      and sum(1 for x in book_lines if "<b>" in x) == 17,
       book_lines[0] if book_lines else "")
 check("4.3 paper panel includes key, coin, settings, balance, trades, WR, "
       "open and pass status",
@@ -248,6 +251,10 @@ check("4.6 fast ZEC-alone book is in the paper panel with ZECUSD",
           and "ZECUSD" in x for x in book_lines),
       [x for x in book_lines
        if "watchpath_fast_zec_w" in x][:1])
+check("4.7 funded $100k 10-slot book is in the paper panel with its coins",
+      any("watchpath_funded100k_10slot_13coin_w24_x2p5_g5_s1_h180" in x
+          and "ZECUSD" in x for x in book_lines),
+      [x for x in book_lines if "funded100k" in x][:1])
 
 # 5. Tide bar files are fresh.
 import time

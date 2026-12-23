@@ -40,6 +40,7 @@ TIDEBAR_MAX_AGE_DAYS = 8.0
 #   watch_list_avax_dip_forward.py    BOOK_KEY   (AVAX dip watch-path book)
 #   watch_list_fast_zec_sui_near_forward.py BOOK_KEY (fast ZEC/SUI/NEAR book)
 #   watch_list_fast_zec_forward.py    BOOK_KEY   (fast ZECUSD-alone book)
+#   watch_list_funded100k_forward.py  BOOK_KEY   (Funded $100k 10-slot book)
 # The watch-list runner also takes extra books from these config maps:
 #   wide_forward_books.json           wide-hunt books
 #   champion_mover_forward_books.json champion-mover books
@@ -50,6 +51,7 @@ PAPER_BOOK_WRITER_FILES = (
     "watch_list_avax_dip_forward.py",
     "watch_list_fast_zec_sui_near_forward.py",
     "watch_list_fast_zec_forward.py",
+    "watch_list_funded100k_forward.py",
 )
 PAPER_BOOK_EXTRA_CONFIGS = (
     "wide_forward_books.json",
