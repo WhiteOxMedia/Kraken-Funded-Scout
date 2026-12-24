@@ -711,6 +711,252 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_btc",
+    "coin": "BTCUSD",
+    "pair": "BTC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 2,
+     "net_usd": -55.54,
+     "mean_net_pct": -2.777,
+     "win_rate_pct": 0.0,
+     "share_of_total_net_pct": -4.32
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_btc",
+    "coin": "BTCUSD",
+    "pair": "BTC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 2,
+     "net_usd": -54.26,
+     "mean_net_pct": -2.713,
+     "win_rate_pct": 0.0,
+     "share_of_total_net_pct": -5.27
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_btc",
+    "coin": "BTCUSD",
+    "pair": "BTC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 4,
+     "net_usd": 28.8,
+     "mean_net_pct": 0.72,
+     "win_rate_pct": 50.0,
+     "share_of_total_net_pct": 3.2
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "ETHUSD": [
@@ -1505,6 +1751,416 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_eth",
+    "coin": "ETHUSD",
+    "pair": "ETH/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 6,
+     "net_usd": 45.23,
+     "mean_net_pct": 0.7539,
+     "win_rate_pct": 66.67,
+     "share_of_total_net_pct": 2.85
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_eth",
+    "coin": "ETHUSD",
+    "pair": "ETH/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 7,
+     "net_usd": 29.62,
+     "mean_net_pct": 0.42321,
+     "win_rate_pct": 57.14,
+     "share_of_total_net_pct": 2.3
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_eth",
+    "coin": "ETHUSD",
+    "pair": "ETH/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 7,
+     "net_usd": 75.53,
+     "mean_net_pct": 1.07905,
+     "win_rate_pct": 71.43,
+     "share_of_total_net_pct": 7.19
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_eth",
+    "coin": "ETHUSD",
+    "pair": "ETH/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 5,
+     "net_usd": -4.73,
+     "mean_net_pct": -0.09467,
+     "win_rate_pct": 40.0,
+     "share_of_total_net_pct": -0.46
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_eth",
+    "coin": "ETHUSD",
+    "pair": "ETH/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 6,
+     "net_usd": -108.09,
+     "mean_net_pct": -1.80157,
+     "win_rate_pct": 16.67,
+     "share_of_total_net_pct": -12.01
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "SOLUSD": [
@@ -2363,6 +3019,416 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_sol",
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 4,
+     "net_usd": 3.82,
+     "mean_net_pct": 0.0955,
+     "win_rate_pct": 50.0,
+     "share_of_total_net_pct": 0.24
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_sol",
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 5,
+     "net_usd": -17.71,
+     "mean_net_pct": -0.3542,
+     "win_rate_pct": 40.0,
+     "share_of_total_net_pct": -1.38
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_sol",
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 1,
+     "net_usd": 1.54,
+     "mean_net_pct": 0.15422,
+     "win_rate_pct": 100.0,
+     "share_of_total_net_pct": 0.15
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_sol",
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 2,
+     "net_usd": 45.06,
+     "mean_net_pct": 2.25295,
+     "win_rate_pct": 100.0,
+     "share_of_total_net_pct": 4.38
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_sol",
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 3,
+     "net_usd": 88.35,
+     "mean_net_pct": 2.94495,
+     "win_rate_pct": 100.0,
+     "share_of_total_net_pct": 9.82
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "UNIUSD": [
@@ -3194,6 +4260,416 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_uni",
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 43,
+     "net_usd": 69.94,
+     "mean_net_pct": 0.16266,
+     "win_rate_pct": 51.16,
+     "share_of_total_net_pct": 4.4
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_uni",
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 49,
+     "net_usd": 94.28,
+     "mean_net_pct": 0.19241,
+     "win_rate_pct": 48.98,
+     "share_of_total_net_pct": 7.33
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_uni",
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 41,
+     "net_usd": 61.78,
+     "mean_net_pct": 0.15069,
+     "win_rate_pct": 34.15,
+     "share_of_total_net_pct": 5.88
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_uni",
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 41,
+     "net_usd": 122.3,
+     "mean_net_pct": 0.2983,
+     "win_rate_pct": 56.1,
+     "share_of_total_net_pct": 11.89
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_uni",
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 34,
+     "net_usd": -73.22,
+     "mean_net_pct": -0.21536,
+     "win_rate_pct": 35.29,
+     "share_of_total_net_pct": -8.14
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "ONDOUSD": [
@@ -4320,6 +5796,416 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_sui",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 21,
+     "net_usd": -180.53,
+     "mean_net_pct": -0.85966,
+     "win_rate_pct": 33.33,
+     "share_of_total_net_pct": -11.37
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_sui",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 21,
+     "net_usd": -319.29,
+     "mean_net_pct": -1.52041,
+     "win_rate_pct": 19.05,
+     "share_of_total_net_pct": -24.83
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_sui",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 15,
+     "net_usd": -59.75,
+     "mean_net_pct": -0.39833,
+     "win_rate_pct": 26.67,
+     "share_of_total_net_pct": -5.69
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_sui",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 22,
+     "net_usd": -255.36,
+     "mean_net_pct": -1.16071,
+     "win_rate_pct": 27.27,
+     "share_of_total_net_pct": -24.82
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_sui",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 22,
+     "net_usd": 219.89,
+     "mean_net_pct": 0.99951,
+     "win_rate_pct": 54.55,
+     "share_of_total_net_pct": 24.44
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "LDOUSD": [
@@ -4718,6 +6604,416 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_aixbt",
+    "coin": "AIXBTUSD",
+    "pair": "AIXBT/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 6,
+     "net_usd": 49.93,
+     "mean_net_pct": 0.83214,
+     "win_rate_pct": 66.67,
+     "share_of_total_net_pct": 3.14
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_aixbt",
+    "coin": "AIXBTUSD",
+    "pair": "AIXBT/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 5,
+     "net_usd": 132.33,
+     "mean_net_pct": 2.6466,
+     "win_rate_pct": 80.0,
+     "share_of_total_net_pct": 10.29
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_aixbt",
+    "coin": "AIXBTUSD",
+    "pair": "AIXBT/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 5,
+     "net_usd": 150.78,
+     "mean_net_pct": 3.01558,
+     "win_rate_pct": 80.0,
+     "share_of_total_net_pct": 14.35
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_aixbt",
+    "coin": "AIXBTUSD",
+    "pair": "AIXBT/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 5,
+     "net_usd": 91.36,
+     "mean_net_pct": 1.82719,
+     "win_rate_pct": 80.0,
+     "share_of_total_net_pct": 8.88
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_aixbt",
+    "coin": "AIXBTUSD",
+    "pair": "AIXBT/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 2,
+     "net_usd": 102.21,
+     "mean_net_pct": 5.1105,
+     "win_rate_pct": 100.0,
+     "share_of_total_net_pct": 11.36
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "AVAXUSD": [
@@ -5346,6 +7642,416 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_avax",
+    "coin": "AVAXUSD",
+    "pair": "AVAX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 10,
+     "net_usd": 47.1,
+     "mean_net_pct": 0.47102,
+     "win_rate_pct": 60.0,
+     "share_of_total_net_pct": 2.97
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_avax",
+    "coin": "AVAXUSD",
+    "pair": "AVAX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 13,
+     "net_usd": 95.05,
+     "mean_net_pct": 0.73112,
+     "win_rate_pct": 61.54,
+     "share_of_total_net_pct": 7.39
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_avax",
+    "coin": "AVAXUSD",
+    "pair": "AVAX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 10,
+     "net_usd": 38.59,
+     "mean_net_pct": 0.38591,
+     "win_rate_pct": 40.0,
+     "share_of_total_net_pct": 3.67
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_avax",
+    "coin": "AVAXUSD",
+    "pair": "AVAX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 9,
+     "net_usd": -12.42,
+     "mean_net_pct": -0.138,
+     "win_rate_pct": 44.44,
+     "share_of_total_net_pct": -1.21
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_avax",
+    "coin": "AVAXUSD",
+    "pair": "AVAX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 13,
+     "net_usd": 235.39,
+     "mean_net_pct": 1.81072,
+     "win_rate_pct": 69.23,
+     "share_of_total_net_pct": 26.16
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "XRPUSD": [
@@ -6054,6 +8760,416 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_xrp",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 5,
+     "net_usd": 54.13,
+     "mean_net_pct": 1.08267,
+     "win_rate_pct": 60.0,
+     "share_of_total_net_pct": 3.41
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_xrp",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 8,
+     "net_usd": 20.12,
+     "mean_net_pct": 0.2515,
+     "win_rate_pct": 50.0,
+     "share_of_total_net_pct": 1.56
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_xrp",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 6,
+     "net_usd": 28.65,
+     "mean_net_pct": 0.47744,
+     "win_rate_pct": 33.33,
+     "share_of_total_net_pct": 2.73
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_xrp",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 8,
+     "net_usd": -28.68,
+     "mean_net_pct": -0.3585,
+     "win_rate_pct": 37.5,
+     "share_of_total_net_pct": -2.79
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_xrp",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 13,
+     "net_usd": -73.66,
+     "mean_net_pct": -0.56659,
+     "win_rate_pct": 30.77,
+     "share_of_total_net_pct": -8.19
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "NEARUSD": [
@@ -6706,6 +9822,416 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_near",
+    "coin": "NEARUSD",
+    "pair": "NEAR/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 123,
+     "net_usd": 475.64,
+     "mean_net_pct": 0.3867,
+     "win_rate_pct": 56.1,
+     "share_of_total_net_pct": 29.95
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_near",
+    "coin": "NEARUSD",
+    "pair": "NEAR/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 119,
+     "net_usd": 276.12,
+     "mean_net_pct": 0.23204,
+     "win_rate_pct": 49.58,
+     "share_of_total_net_pct": 21.47
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_near",
+    "coin": "NEARUSD",
+    "pair": "NEAR/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 103,
+     "net_usd": 224.96,
+     "mean_net_pct": 0.21841,
+     "win_rate_pct": 33.98,
+     "share_of_total_net_pct": 21.4
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_near",
+    "coin": "NEARUSD",
+    "pair": "NEAR/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 107,
+     "net_usd": 274.31,
+     "mean_net_pct": 0.25637,
+     "win_rate_pct": 53.27,
+     "share_of_total_net_pct": 26.66
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_near",
+    "coin": "NEARUSD",
+    "pair": "NEAR/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 112,
+     "net_usd": 201.49,
+     "mean_net_pct": 0.1799,
+     "win_rate_pct": 41.07,
+     "share_of_total_net_pct": 22.39
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "TRXUSD": [
@@ -7200,6 +10726,334 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_trx",
+    "coin": "TRXUSD",
+    "pair": "TRX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 4,
+     "net_usd": 117.68,
+     "mean_net_pct": 2.942,
+     "win_rate_pct": 100.0,
+     "share_of_total_net_pct": 7.41
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_trx",
+    "coin": "TRXUSD",
+    "pair": "TRX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 2,
+     "net_usd": 65.6,
+     "mean_net_pct": 3.28,
+     "win_rate_pct": 100.0,
+     "share_of_total_net_pct": 5.1
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_trx",
+    "coin": "TRXUSD",
+    "pair": "TRX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 2,
+     "net_usd": 107.48,
+     "mean_net_pct": 5.374,
+     "win_rate_pct": 100.0,
+     "share_of_total_net_pct": 10.23
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_trx",
+    "coin": "TRXUSD",
+    "pair": "TRX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 2,
+     "net_usd": 59.82,
+     "mean_net_pct": 2.991,
+     "win_rate_pct": 100.0,
+     "share_of_total_net_pct": 5.81
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "ZECUSD": [
@@ -7904,6 +11758,416 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_zec",
+    "coin": "ZECUSD",
+    "pair": "ZEC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 184,
+     "net_usd": 358.14,
+     "mean_net_pct": 0.19464,
+     "win_rate_pct": 51.09,
+     "share_of_total_net_pct": 22.55
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_zec",
+    "coin": "ZECUSD",
+    "pair": "ZEC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 190,
+     "net_usd": 421.89,
+     "mean_net_pct": 0.22204,
+     "win_rate_pct": 50.0,
+     "share_of_total_net_pct": 32.8
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_zec",
+    "coin": "ZECUSD",
+    "pair": "ZEC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 165,
+     "net_usd": 343.76,
+     "mean_net_pct": 0.20834,
+     "win_rate_pct": 33.33,
+     "share_of_total_net_pct": 32.71
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_zec",
+    "coin": "ZECUSD",
+    "pair": "ZEC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 159,
+     "net_usd": 202.36,
+     "mean_net_pct": 0.12727,
+     "win_rate_pct": 49.69,
+     "share_of_total_net_pct": 19.67
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_zec",
+    "coin": "ZECUSD",
+    "pair": "ZEC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 168,
+     "net_usd": 312.09,
+     "mean_net_pct": 0.18577,
+     "win_rate_pct": 44.05,
+     "share_of_total_net_pct": 34.69
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "TAOUSD": [
@@ -8486,6 +12750,416 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_tao",
+    "coin": "TAOUSD",
+    "pair": "TAO/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 37,
+     "net_usd": 118.64,
+     "mean_net_pct": 0.32066,
+     "win_rate_pct": 54.05,
+     "share_of_total_net_pct": 7.47
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_tao",
+    "coin": "TAOUSD",
+    "pair": "TAO/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 33,
+     "net_usd": 113.28,
+     "mean_net_pct": 0.34327,
+     "win_rate_pct": 51.52,
+     "share_of_total_net_pct": 8.81
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_tao",
+    "coin": "TAOUSD",
+    "pair": "TAO/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 32,
+     "net_usd": -29.96,
+     "mean_net_pct": -0.09362,
+     "win_rate_pct": 31.25,
+     "share_of_total_net_pct": -2.85
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_tao",
+    "coin": "TAOUSD",
+    "pair": "TAO/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 34,
+     "net_usd": 296.09,
+     "mean_net_pct": 0.87086,
+     "win_rate_pct": 64.71,
+     "share_of_total_net_pct": 28.78
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_tao",
+    "coin": "TAOUSD",
+    "pair": "TAO/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 34,
+     "net_usd": -314.62,
+     "mean_net_pct": -0.92535,
+     "win_rate_pct": 26.47,
+     "share_of_total_net_pct": -34.97
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "HYPEUSD": [
@@ -9088,6 +13762,416 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_hype",
+    "coin": "HYPEUSD",
+    "pair": "HYPE/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 49,
+     "net_usd": 436.46,
+     "mean_net_pct": 0.89074,
+     "win_rate_pct": 63.27,
+     "share_of_total_net_pct": 27.48
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_hype",
+    "coin": "HYPEUSD",
+    "pair": "HYPE/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 51,
+     "net_usd": 429.68,
+     "mean_net_pct": 0.8425,
+     "win_rate_pct": 58.82,
+     "share_of_total_net_pct": 33.41
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_hype",
+    "coin": "HYPEUSD",
+    "pair": "HYPE/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 46,
+     "net_usd": 47.3,
+     "mean_net_pct": 0.10282,
+     "win_rate_pct": 32.61,
+     "share_of_total_net_pct": 4.5
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_hype",
+    "coin": "HYPEUSD",
+    "pair": "HYPE/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 39,
+     "net_usd": 294.72,
+     "mean_net_pct": 0.75571,
+     "win_rate_pct": 61.54,
+     "share_of_total_net_pct": 28.64
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_hype",
+    "coin": "HYPEUSD",
+    "pair": "HYPE/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 62,
+     "net_usd": 215.29,
+     "mean_net_pct": 0.34724,
+     "win_rate_pct": 45.16,
+     "share_of_total_net_pct": 23.93
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "ADAUSD": [
@@ -9625,6 +14709,416 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_ada",
+    "coin": "ADAUSD",
+    "pair": "ADA/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 15,
+     "net_usd": -58.68,
+     "mean_net_pct": -0.39117,
+     "win_rate_pct": 40.0,
+     "share_of_total_net_pct": -3.69
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_ada",
+    "coin": "ADAUSD",
+    "pair": "ADA/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 12,
+     "net_usd": -31.14,
+     "mean_net_pct": -0.25948,
+     "win_rate_pct": 41.67,
+     "share_of_total_net_pct": -2.42
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_ada",
+    "coin": "ADAUSD",
+    "pair": "ADA/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 14,
+     "net_usd": -35.46,
+     "mean_net_pct": -0.25329,
+     "win_rate_pct": 28.57,
+     "share_of_total_net_pct": -3.37
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_ada",
+    "coin": "ADAUSD",
+    "pair": "ADA/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 11,
+     "net_usd": -3.04,
+     "mean_net_pct": -0.02764,
+     "win_rate_pct": 45.45,
+     "share_of_total_net_pct": -0.3
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_ada",
+    "coin": "ADAUSD",
+    "pair": "ADA/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 12,
+     "net_usd": -146.05,
+     "mean_net_pct": -1.21707,
+     "win_rate_pct": 16.67,
+     "share_of_total_net_pct": -16.23
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ],
   "SUSD": [
@@ -9824,6 +15318,416 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r01_s",
+    "coin": "SUSD",
+    "pair": "S/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 5703,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.601% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 14m; goal +3.022%, stop -2.671%, hold 1127m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02601
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14
+     },
+     "exit": {
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "hold_min": 1127
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 21,
+     "net_usd": 50.57,
+     "mean_net_pct": 0.24082,
+     "win_rate_pct": 52.38,
+     "share_of_total_net_pct": 3.18
+    },
+    "setting_total": {
+     "trades": 528,
+     "mean_net_pct": 0.30078,
+     "net_usd": 1588.095259430913,
+     "worst_run": 6,
+     "coin_count": 14,
+     "coin_positive_count": 12,
+     "max_coin_share_pct": 29.95
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 201,
+      "B_H2": 66
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 29,
+      "t10k": 25,
+      "t25k": 33,
+      "t100k": 23
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r02_s",
+    "coin": "SUSD",
+    "pair": "S/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 3810,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.481% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 56m; goal +3.360%, stop -2.697%, hold 1301m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02481
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 56
+     },
+     "exit": {
+      "goal": 0.0336,
+      "stop": 0.02697,
+      "hold_min": 1301
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 14,
+     "net_usd": 31.83,
+     "mean_net_pct": 0.22739,
+     "win_rate_pct": 50.0,
+     "share_of_total_net_pct": 2.47
+    },
+    "setting_total": {
+     "trades": 531,
+     "mean_net_pct": 0.24221,
+     "net_usd": 1286.126590678597,
+     "worst_run": 10,
+     "coin_count": 15,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 33.41
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 209,
+      "B_H2": 64
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 20,
+      "t25k": 20,
+      "t100k": 10
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r03_s",
+    "coin": "SUSD",
+    "pair": "S/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 2357,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.607% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 37m; goal +5.454%, stop -2.180%, hold 1010m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02607
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 37
+     },
+     "exit": {
+      "goal": 0.05454,
+      "stop": 0.0218,
+      "hold_min": 1010
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 13,
+     "net_usd": 95.77,
+     "mean_net_pct": 0.73666,
+     "win_rate_pct": 38.46,
+     "share_of_total_net_pct": 9.11
+    },
+    "setting_total": {
+     "trades": 460,
+     "mean_net_pct": 0.22847,
+     "net_usd": 1050.9739610395322,
+     "worst_run": 15,
+     "coin_count": 14,
+     "coin_positive_count": 11,
+     "max_coin_share_pct": 32.71
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 181,
+      "B_H2": 52
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 24,
+      "t10k": 21,
+      "t25k": 27,
+      "t100k": 20
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r04_s",
+    "coin": "SUSD",
+    "pair": "S/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 5697,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.706% over 24m; price above 1h avg, 5m trend down, all hours UTC, spread <= 2.50%, cooldown 42m; goal +3.071%, stop -2.633%, hold 754m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02706
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 0,
+      "hour_len": 24,
+      "hour_key": "all",
+      "hour_label": "all hours UTC",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 42
+     },
+     "exit": {
+      "goal": 0.03071,
+      "stop": 0.02633,
+      "hold_min": 754
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 15,
+     "net_usd": 1.35,
+     "mean_net_pct": 0.00899,
+     "win_rate_pct": 46.67,
+     "share_of_total_net_pct": 0.13
+    },
+    "setting_total": {
+     "trades": 461,
+     "mean_net_pct": 0.22318,
+     "net_usd": 1028.8850993233223,
+     "worst_run": 7,
+     "coin_count": 15,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 28.78
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 182,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 23,
+      "t10k": 23,
+      "t25k": 23,
+      "t100k": 3
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
+   },
+   {
+    "model_id": "neighborhood_2026_12_24_r05_s",
+    "coin": "SUSD",
+    "pair": "S/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "neighborhood_contest_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 2638,
+    "source": "contest_winner_neighborhood_search_2026_12_24.json",
+    "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.017% over 24m; price above 1h avg, 5m trend down, 09-21 UTC (12h), spread <= 2.50%, cooldown 24m; goal +4.280%, stop -2.680%, hold 806m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02017
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "hour_key": "09-21",
+      "hour_label": "09-21 UTC (12h)",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 24
+     },
+     "exit": {
+      "goal": 0.0428,
+      "stop": 0.0268,
+      "hold_min": 806
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 18,
+     "net_usd": 211.88,
+     "mean_net_pct": 1.17714,
+     "win_rate_pct": 55.56,
+     "share_of_total_net_pct": 23.55
+    },
+    "setting_total": {
+     "trades": 503,
+     "mean_net_pct": 0.17888,
+     "net_usd": 899.7564149029122,
+     "worst_run": 12,
+     "coin_count": 14,
+     "coin_positive_count": 9,
+     "max_coin_share_pct": 34.69
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 200,
+      "B_H2": 57
+     },
+     "no_coin_above_35pct": true,
+     "all_tiers_have_pass": true,
+     "tier_passes": {
+      "t1k": 26,
+      "t10k": 34,
+      "t25k": 34,
+      "t100k": 14
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T22:22:44+00:00"
    }
   ]
  },
@@ -9847,7 +15751,7 @@
   },
   "updated_at": "2026-12-21T14:55:00+00:00"
  },
- "updated_at": "2026-12-24T21:27:47+00:00",
+ "updated_at": "2026-12-24T22:22:44+00:00",
  "family_relatives_paper_books": {
   "updated_at": "2026-12-21T17:17:36+00:00",
   "paper_only": true,
@@ -11067,6 +16971,17 @@
   "source": "contest_edge_random_search_2026_12_24.json",
   "winners_saved": 6,
   "note": "single-coin per-winner results recorded as edge_only_note; no active rules",
+  "paper_only": true,
+  "sent": false,
+  "phone_push": false,
+  "live_config_changed": false
+ },
+ "neighborhood_search_2026_12_24": {
+  "updated_at": "2026-12-24T22:22:44+00:00",
+  "source": "contest_winner_neighborhood_search_2026_12_24.json",
+  "source_report": "CONTEST_WINNER_NEIGHBORHOOD_SEARCH_2026_12_24.md",
+  "kept_settings_saved": 5,
+  "note": "per-coin rows for every kept neighborhood setting recorded as edge_only_note; no active rules",
   "paper_only": true,
   "sent": false,
   "phone_push": false,
