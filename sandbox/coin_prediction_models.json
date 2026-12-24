@@ -383,6 +383,334 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:25:36+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r02_btc",
+    "coin": "BTCUSD",
+    "pair": "BTC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 6772,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.85% over 12m, pullback >= 0.30%, turn up; price above 4h avg, 5m trend up, 15m trend up, hours 13-21 UTC (8h), spread <= 0.50%, cooldown 60m; goal +1.52%, stop -3.32%, hold 180m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 12,
+      "spike_pct": 0.01849,
+      "pullback_pct": 0.00298
+     },
+     "filters": {
+      "avg_1h": "any",
+      "avg_4h": "above",
+      "trend_5m": "up",
+      "trend_15m": "up",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.5,
+      "cooldown_min": 60
+     },
+     "exit": {
+      "goal": 0.01519,
+      "stop": 0.03321,
+      "hold_min": 180
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 9,
+     "net_usd": 88.18
+    },
+    "setting_total": {
+     "trades": 517,
+     "mean_net_pct": 0.16392,
+     "net_usd": 847.44
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 204,
+      "B_H2": 60
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r03_btc",
+    "coin": "BTCUSD",
+    "pair": "BTC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 3367,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 1.88% over 60m; price above 1h avg, 5m trend down, 15m trend down, hours 16-04 UTC (12h), spread <= 0.03%, cooldown 30m; goal +6.32%, stop -2.78%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 60,
+      "threshold": 0.0188
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "down",
+      "hour_start": 16,
+      "hour_len": 12,
+      "spread_cap_pct": 0.03,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.06316,
+      "stop": 0.02777,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 6,
+     "net_usd": -45.15
+    },
+    "setting_total": {
+     "trades": 315,
+     "mean_net_pct": 0.16311,
+     "net_usd": 513.8
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 109,
+      "B_H2": 42
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r04_btc",
+    "coin": "BTCUSD",
+    "pair": "BTC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 868,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 5.08% over 120m, pullback >= 0.53%, turn up; price above 1h avg, price above 4h avg, 15m trend down, hours 07-19 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.22%, stop -0.51%, hold 45m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 120,
+      "spike_pct": 0.05079,
+      "pullback_pct": 0.00528
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "down",
+      "hour_start": 7,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0422,
+      "stop": 0.00509,
+      "hold_min": 45
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 4,
+     "net_usd": -23.56
+    },
+    "setting_total": {
+     "trades": 495,
+     "mean_net_pct": 0.0569,
+     "net_usd": 281.64
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 214,
+      "B_H2": 41
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r05_btc",
+    "coin": "BTCUSD",
+    "pair": "BTC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 1930,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.39% over 24m, pullback >= 1.06%, turn up; price above 1h avg, price above 4h avg, hours 13-21 UTC (8h), spread <= 0.20%, cooldown 30m; goal +2.02%, stop -0.47%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 24,
+      "spike_pct": 0.01393,
+      "pullback_pct": 0.01065
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "any",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.2,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.02016,
+      "stop": 0.00468,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 11,
+     "net_usd": -28.9
+    },
+    "setting_total": {
+     "trades": 812,
+     "mean_net_pct": 0.05313,
+     "net_usd": 431.38
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 345,
+      "B_H2": 82
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r06_btc",
+    "coin": "BTCUSD",
+    "pair": "BTC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 6,
+    "search_setting_id": 4854,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 0.84% over 12m; price above 1h avg, 5m trend down, 15m trend up, hours 18-06 UTC (12h), spread <= 0.06%, cooldown 120m; goal +3.56%, stop -0.77%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 12,
+      "threshold": 0.00843
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "up",
+      "hour_start": 18,
+      "hour_len": 12,
+      "spread_cap_pct": 0.06,
+      "cooldown_min": 120
+     },
+     "exit": {
+      "goal": 0.03563,
+      "stop": 0.00768,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 13,
+     "net_usd": -23.62
+    },
+    "setting_total": {
+     "trades": 1156,
+     "mean_net_pct": 0.01105,
+     "net_usd": 127.75
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 462,
+      "B_H2": 107
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ],
   "ETHUSD": [
@@ -784,6 +1112,399 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:25:36+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r01_eth",
+    "coin": "ETHUSD",
+    "pair": "ETH/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 1334,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.42% over 24m; price above 1h avg, 5m trend down, hours 09-21 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.53%, stop -3.10%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02422
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0453,
+      "stop": 0.03098,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 3,
+     "net_usd": -95.34
+    },
+    "setting_total": {
+     "trades": 336,
+     "mean_net_pct": 0.42385,
+     "net_usd": 1424.13
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 128,
+      "B_H2": 44
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r02_eth",
+    "coin": "ETHUSD",
+    "pair": "ETH/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 6772,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.85% over 12m, pullback >= 0.30%, turn up; price above 4h avg, 5m trend up, 15m trend up, hours 13-21 UTC (8h), spread <= 0.50%, cooldown 60m; goal +1.52%, stop -3.32%, hold 180m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 12,
+      "spike_pct": 0.01849,
+      "pullback_pct": 0.00298
+     },
+     "filters": {
+      "avg_1h": "any",
+      "avg_4h": "above",
+      "trend_5m": "up",
+      "trend_15m": "up",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.5,
+      "cooldown_min": 60
+     },
+     "exit": {
+      "goal": 0.01519,
+      "stop": 0.03321,
+      "hold_min": 180
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 25,
+     "net_usd": -28.43
+    },
+    "setting_total": {
+     "trades": 517,
+     "mean_net_pct": 0.16392,
+     "net_usd": 847.44
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 204,
+      "B_H2": 60
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r03_eth",
+    "coin": "ETHUSD",
+    "pair": "ETH/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 3367,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 1.88% over 60m; price above 1h avg, 5m trend down, 15m trend down, hours 16-04 UTC (12h), spread <= 0.03%, cooldown 30m; goal +6.32%, stop -2.78%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 60,
+      "threshold": 0.0188
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "down",
+      "hour_start": 16,
+      "hour_len": 12,
+      "spread_cap_pct": 0.03,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.06316,
+      "stop": 0.02777,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 23,
+     "net_usd": 24.46
+    },
+    "setting_total": {
+     "trades": 315,
+     "mean_net_pct": 0.16311,
+     "net_usd": 513.8
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 109,
+      "B_H2": 42
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r04_eth",
+    "coin": "ETHUSD",
+    "pair": "ETH/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 868,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 5.08% over 120m, pullback >= 0.53%, turn up; price above 1h avg, price above 4h avg, 15m trend down, hours 07-19 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.22%, stop -0.51%, hold 45m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 120,
+      "spike_pct": 0.05079,
+      "pullback_pct": 0.00528
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "down",
+      "hour_start": 7,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0422,
+      "stop": 0.00509,
+      "hold_min": 45
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 8,
+     "net_usd": -39.42
+    },
+    "setting_total": {
+     "trades": 495,
+     "mean_net_pct": 0.0569,
+     "net_usd": 281.64
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 214,
+      "B_H2": 41
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r05_eth",
+    "coin": "ETHUSD",
+    "pair": "ETH/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 1930,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.39% over 24m, pullback >= 1.06%, turn up; price above 1h avg, price above 4h avg, hours 13-21 UTC (8h), spread <= 0.20%, cooldown 30m; goal +2.02%, stop -0.47%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 24,
+      "spike_pct": 0.01393,
+      "pullback_pct": 0.01065
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "any",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.2,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.02016,
+      "stop": 0.00468,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 22,
+     "net_usd": 28.76
+    },
+    "setting_total": {
+     "trades": 812,
+     "mean_net_pct": 0.05313,
+     "net_usd": 431.38
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 345,
+      "B_H2": 82
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r06_eth",
+    "coin": "ETHUSD",
+    "pair": "ETH/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 6,
+    "search_setting_id": 4854,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 0.84% over 12m; price above 1h avg, 5m trend down, 15m trend up, hours 18-06 UTC (12h), spread <= 0.06%, cooldown 120m; goal +3.56%, stop -0.77%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 12,
+      "threshold": 0.00843
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "up",
+      "hour_start": 18,
+      "hour_len": 12,
+      "spread_cap_pct": 0.06,
+      "cooldown_min": 120
+     },
+     "exit": {
+      "goal": 0.03563,
+      "stop": 0.00768,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 24,
+     "net_usd": 13.03
+    },
+    "setting_total": {
+     "trades": 1156,
+     "mean_net_pct": 0.01105,
+     "net_usd": 127.75
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 462,
+      "B_H2": 107
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ],
   "SOLUSD": [
@@ -1249,6 +1970,399 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:25:36+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r01_sol",
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 1334,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.42% over 24m; price above 1h avg, 5m trend down, hours 09-21 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.53%, stop -3.10%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02422
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0453,
+      "stop": 0.03098,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 2,
+     "net_usd": -63.56
+    },
+    "setting_total": {
+     "trades": 336,
+     "mean_net_pct": 0.42385,
+     "net_usd": 1424.13
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 128,
+      "B_H2": 44
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r02_sol",
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 6772,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.85% over 12m, pullback >= 0.30%, turn up; price above 4h avg, 5m trend up, 15m trend up, hours 13-21 UTC (8h), spread <= 0.50%, cooldown 60m; goal +1.52%, stop -3.32%, hold 180m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 12,
+      "spike_pct": 0.01849,
+      "pullback_pct": 0.00298
+     },
+     "filters": {
+      "avg_1h": "any",
+      "avg_4h": "above",
+      "trend_5m": "up",
+      "trend_15m": "up",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.5,
+      "cooldown_min": 60
+     },
+     "exit": {
+      "goal": 0.01519,
+      "stop": 0.03321,
+      "hold_min": 180
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 7,
+     "net_usd": 45.39
+    },
+    "setting_total": {
+     "trades": 517,
+     "mean_net_pct": 0.16392,
+     "net_usd": 847.44
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 204,
+      "B_H2": 60
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r03_sol",
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 3367,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 1.88% over 60m; price above 1h avg, 5m trend down, 15m trend down, hours 16-04 UTC (12h), spread <= 0.03%, cooldown 30m; goal +6.32%, stop -2.78%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 60,
+      "threshold": 0.0188
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "down",
+      "hour_start": 16,
+      "hour_len": 12,
+      "spread_cap_pct": 0.03,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.06316,
+      "stop": 0.02777,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 28,
+     "net_usd": 58.65
+    },
+    "setting_total": {
+     "trades": 315,
+     "mean_net_pct": 0.16311,
+     "net_usd": 513.8
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 109,
+      "B_H2": 42
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r04_sol",
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 868,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 5.08% over 120m, pullback >= 0.53%, turn up; price above 1h avg, price above 4h avg, 15m trend down, hours 07-19 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.22%, stop -0.51%, hold 45m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 120,
+      "spike_pct": 0.05079,
+      "pullback_pct": 0.00528
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "down",
+      "hour_start": 7,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0422,
+      "stop": 0.00509,
+      "hold_min": 45
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 6,
+     "net_usd": 35.66
+    },
+    "setting_total": {
+     "trades": 495,
+     "mean_net_pct": 0.0569,
+     "net_usd": 281.64
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 214,
+      "B_H2": 41
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r05_sol",
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 1930,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.39% over 24m, pullback >= 1.06%, turn up; price above 1h avg, price above 4h avg, hours 13-21 UTC (8h), spread <= 0.20%, cooldown 30m; goal +2.02%, stop -0.47%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 24,
+      "spike_pct": 0.01393,
+      "pullback_pct": 0.01065
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "any",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.2,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.02016,
+      "stop": 0.00468,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 21,
+     "net_usd": 12.37
+    },
+    "setting_total": {
+     "trades": 812,
+     "mean_net_pct": 0.05313,
+     "net_usd": 431.38
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 345,
+      "B_H2": 82
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r06_sol",
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 6,
+    "search_setting_id": 4854,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 0.84% over 12m; price above 1h avg, 5m trend down, 15m trend up, hours 18-06 UTC (12h), spread <= 0.06%, cooldown 120m; goal +3.56%, stop -0.77%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 12,
+      "threshold": 0.00843
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "up",
+      "hour_start": 18,
+      "hour_len": 12,
+      "spread_cap_pct": 0.06,
+      "cooldown_min": 120
+     },
+     "exit": {
+      "goal": 0.03563,
+      "stop": 0.00768,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 30,
+     "net_usd": 92.08
+    },
+    "setting_total": {
+     "trades": 1156,
+     "mean_net_pct": 0.01105,
+     "net_usd": 127.75
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 462,
+      "B_H2": 107
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ],
   "UNIUSD": [
@@ -1752,6 +2866,334 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:25:36+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r01_uni",
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 1334,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.42% over 24m; price above 1h avg, 5m trend down, hours 09-21 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.53%, stop -3.10%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02422
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0453,
+      "stop": 0.03098,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 25,
+     "net_usd": -90.33
+    },
+    "setting_total": {
+     "trades": 336,
+     "mean_net_pct": 0.42385,
+     "net_usd": 1424.13
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 128,
+      "B_H2": 44
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r02_uni",
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 6772,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.85% over 12m, pullback >= 0.30%, turn up; price above 4h avg, 5m trend up, 15m trend up, hours 13-21 UTC (8h), spread <= 0.50%, cooldown 60m; goal +1.52%, stop -3.32%, hold 180m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 12,
+      "spike_pct": 0.01849,
+      "pullback_pct": 0.00298
+     },
+     "filters": {
+      "avg_1h": "any",
+      "avg_4h": "above",
+      "trend_5m": "up",
+      "trend_15m": "up",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.5,
+      "cooldown_min": 60
+     },
+     "exit": {
+      "goal": 0.01519,
+      "stop": 0.03321,
+      "hold_min": 180
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 29,
+     "net_usd": 7.22
+    },
+    "setting_total": {
+     "trades": 517,
+     "mean_net_pct": 0.16392,
+     "net_usd": 847.44
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 204,
+      "B_H2": 60
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r04_uni",
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 868,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 5.08% over 120m, pullback >= 0.53%, turn up; price above 1h avg, price above 4h avg, 15m trend down, hours 07-19 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.22%, stop -0.51%, hold 45m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 120,
+      "spike_pct": 0.05079,
+      "pullback_pct": 0.00528
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "down",
+      "hour_start": 7,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0422,
+      "stop": 0.00509,
+      "hold_min": 45
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 49,
+     "net_usd": -95.75
+    },
+    "setting_total": {
+     "trades": 495,
+     "mean_net_pct": 0.0569,
+     "net_usd": 281.64
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 214,
+      "B_H2": 41
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r05_uni",
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 1930,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.39% over 24m, pullback >= 1.06%, turn up; price above 1h avg, price above 4h avg, hours 13-21 UTC (8h), spread <= 0.20%, cooldown 30m; goal +2.02%, stop -0.47%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 24,
+      "spike_pct": 0.01393,
+      "pullback_pct": 0.01065
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "any",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.2,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.02016,
+      "stop": 0.00468,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 45,
+     "net_usd": -81.28
+    },
+    "setting_total": {
+     "trades": 812,
+     "mean_net_pct": 0.05313,
+     "net_usd": 431.38
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 345,
+      "B_H2": 82
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r06_uni",
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 6,
+    "search_setting_id": 4854,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 0.84% over 12m; price above 1h avg, 5m trend down, 15m trend up, hours 18-06 UTC (12h), spread <= 0.06%, cooldown 120m; goal +3.56%, stop -0.77%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 12,
+      "threshold": 0.00843
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "up",
+      "hour_start": 18,
+      "hour_len": 12,
+      "spread_cap_pct": 0.06,
+      "cooldown_min": 120
+     },
+     "exit": {
+      "goal": 0.03563,
+      "stop": 0.00768,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 84,
+     "net_usd": 183.45
+    },
+    "setting_total": {
+     "trades": 1156,
+     "mean_net_pct": 0.01105,
+     "net_usd": 127.75
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 462,
+      "B_H2": 107
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ],
   "ONDOUSD": [
@@ -2485,6 +3927,399 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:25:36+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r01_sui",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 1334,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.42% over 24m; price above 1h avg, 5m trend down, hours 09-21 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.53%, stop -3.10%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02422
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0453,
+      "stop": 0.03098,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 12,
+     "net_usd": 42.52
+    },
+    "setting_total": {
+     "trades": 336,
+     "mean_net_pct": 0.42385,
+     "net_usd": 1424.13
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 128,
+      "B_H2": 44
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r02_sui",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 6772,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.85% over 12m, pullback >= 0.30%, turn up; price above 4h avg, 5m trend up, 15m trend up, hours 13-21 UTC (8h), spread <= 0.50%, cooldown 60m; goal +1.52%, stop -3.32%, hold 180m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 12,
+      "spike_pct": 0.01849,
+      "pullback_pct": 0.00298
+     },
+     "filters": {
+      "avg_1h": "any",
+      "avg_4h": "above",
+      "trend_5m": "up",
+      "trend_15m": "up",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.5,
+      "cooldown_min": 60
+     },
+     "exit": {
+      "goal": 0.01519,
+      "stop": 0.03321,
+      "hold_min": 180
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 31,
+     "net_usd": 91.68
+    },
+    "setting_total": {
+     "trades": 517,
+     "mean_net_pct": 0.16392,
+     "net_usd": 847.44
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 204,
+      "B_H2": 60
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r03_sui",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 3367,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 1.88% over 60m; price above 1h avg, 5m trend down, 15m trend down, hours 16-04 UTC (12h), spread <= 0.03%, cooldown 30m; goal +6.32%, stop -2.78%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 60,
+      "threshold": 0.0188
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "down",
+      "hour_start": 16,
+      "hour_len": 12,
+      "spread_cap_pct": 0.03,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.06316,
+      "stop": 0.02777,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 85,
+     "net_usd": 91.0
+    },
+    "setting_total": {
+     "trades": 315,
+     "mean_net_pct": 0.16311,
+     "net_usd": 513.8
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 109,
+      "B_H2": 42
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r04_sui",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 868,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 5.08% over 120m, pullback >= 0.53%, turn up; price above 1h avg, price above 4h avg, 15m trend down, hours 07-19 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.22%, stop -0.51%, hold 45m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 120,
+      "spike_pct": 0.05079,
+      "pullback_pct": 0.00528
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "down",
+      "hour_start": 7,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0422,
+      "stop": 0.00509,
+      "hold_min": 45
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 25,
+     "net_usd": -67.86
+    },
+    "setting_total": {
+     "trades": 495,
+     "mean_net_pct": 0.0569,
+     "net_usd": 281.64
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 214,
+      "B_H2": 41
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r05_sui",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 1930,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.39% over 24m, pullback >= 1.06%, turn up; price above 1h avg, price above 4h avg, hours 13-21 UTC (8h), spread <= 0.20%, cooldown 30m; goal +2.02%, stop -0.47%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 24,
+      "spike_pct": 0.01393,
+      "pullback_pct": 0.01065
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "any",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.2,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.02016,
+      "stop": 0.00468,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 42,
+     "net_usd": 36.33
+    },
+    "setting_total": {
+     "trades": 812,
+     "mean_net_pct": 0.05313,
+     "net_usd": 431.38
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 345,
+      "B_H2": 82
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r06_sui",
+    "coin": "SUIUSD",
+    "pair": "SUI/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 6,
+    "search_setting_id": 4854,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 0.84% over 12m; price above 1h avg, 5m trend down, 15m trend up, hours 18-06 UTC (12h), spread <= 0.06%, cooldown 120m; goal +3.56%, stop -0.77%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 12,
+      "threshold": 0.00843
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "up",
+      "hour_start": 18,
+      "hour_len": 12,
+      "spread_cap_pct": 0.06,
+      "cooldown_min": 120
+     },
+     "exit": {
+      "goal": 0.03563,
+      "stop": 0.00768,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 51,
+     "net_usd": -177.22
+    },
+    "setting_total": {
+     "trades": 1156,
+     "mean_net_pct": 0.01105,
+     "net_usd": 127.75
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 462,
+      "B_H2": 107
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ],
   "LDOUSD": [
@@ -2818,6 +4653,71 @@
      "phone_push": false,
      "live_config_changed": false
     }
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r01_aixbt",
+    "coin": "AIXBTUSD",
+    "pair": "AIXBT/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 1334,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.42% over 24m; price above 1h avg, 5m trend down, hours 09-21 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.53%, stop -3.10%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02422
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0453,
+      "stop": 0.03098,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 2,
+     "net_usd": -5.02
+    },
+    "setting_total": {
+     "trades": 336,
+     "mean_net_pct": 0.42385,
+     "net_usd": 1424.13
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 128,
+      "B_H2": 44
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ],
   "AVAXUSD": [
@@ -3118,6 +5018,334 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:25:36+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r01_avax",
+    "coin": "AVAXUSD",
+    "pair": "AVAX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 1334,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.42% over 24m; price above 1h avg, 5m trend down, hours 09-21 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.53%, stop -3.10%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02422
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0453,
+      "stop": 0.03098,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 5,
+     "net_usd": 186.73
+    },
+    "setting_total": {
+     "trades": 336,
+     "mean_net_pct": 0.42385,
+     "net_usd": 1424.13
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 128,
+      "B_H2": 44
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r02_avax",
+    "coin": "AVAXUSD",
+    "pair": "AVAX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 6772,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.85% over 12m, pullback >= 0.30%, turn up; price above 4h avg, 5m trend up, 15m trend up, hours 13-21 UTC (8h), spread <= 0.50%, cooldown 60m; goal +1.52%, stop -3.32%, hold 180m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 12,
+      "spike_pct": 0.01849,
+      "pullback_pct": 0.00298
+     },
+     "filters": {
+      "avg_1h": "any",
+      "avg_4h": "above",
+      "trend_5m": "up",
+      "trend_15m": "up",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.5,
+      "cooldown_min": 60
+     },
+     "exit": {
+      "goal": 0.01519,
+      "stop": 0.03321,
+      "hold_min": 180
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 17,
+     "net_usd": 61.29
+    },
+    "setting_total": {
+     "trades": 517,
+     "mean_net_pct": 0.16392,
+     "net_usd": 847.44
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 204,
+      "B_H2": 60
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r04_avax",
+    "coin": "AVAXUSD",
+    "pair": "AVAX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 868,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 5.08% over 120m, pullback >= 0.53%, turn up; price above 1h avg, price above 4h avg, 15m trend down, hours 07-19 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.22%, stop -0.51%, hold 45m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 120,
+      "spike_pct": 0.05079,
+      "pullback_pct": 0.00528
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "down",
+      "hour_start": 7,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0422,
+      "stop": 0.00509,
+      "hold_min": 45
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 20,
+     "net_usd": 147.37
+    },
+    "setting_total": {
+     "trades": 495,
+     "mean_net_pct": 0.0569,
+     "net_usd": 281.64
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 214,
+      "B_H2": 41
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r05_avax",
+    "coin": "AVAXUSD",
+    "pair": "AVAX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 1930,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.39% over 24m, pullback >= 1.06%, turn up; price above 1h avg, price above 4h avg, hours 13-21 UTC (8h), spread <= 0.20%, cooldown 30m; goal +2.02%, stop -0.47%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 24,
+      "spike_pct": 0.01393,
+      "pullback_pct": 0.01065
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "any",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.2,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.02016,
+      "stop": 0.00468,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 31,
+     "net_usd": -23.42
+    },
+    "setting_total": {
+     "trades": 812,
+     "mean_net_pct": 0.05313,
+     "net_usd": 431.38
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 345,
+      "B_H2": 82
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r06_avax",
+    "coin": "AVAXUSD",
+    "pair": "AVAX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 6,
+    "search_setting_id": 4854,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 0.84% over 12m; price above 1h avg, 5m trend down, 15m trend up, hours 18-06 UTC (12h), spread <= 0.06%, cooldown 120m; goal +3.56%, stop -0.77%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 12,
+      "threshold": 0.00843
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "up",
+      "hour_start": 18,
+      "hour_len": 12,
+      "spread_cap_pct": 0.06,
+      "cooldown_min": 120
+     },
+     "exit": {
+      "goal": 0.03563,
+      "stop": 0.00768,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 33,
+     "net_usd": 21.84
+    },
+    "setting_total": {
+     "trades": 1156,
+     "mean_net_pct": 0.01105,
+     "net_usd": 127.75
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 462,
+      "B_H2": 107
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ],
   "XRPUSD": [
@@ -3433,6 +5661,399 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:25:36+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r01_xrp",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 1334,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.42% over 24m; price above 1h avg, 5m trend down, hours 09-21 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.53%, stop -3.10%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02422
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0453,
+      "stop": 0.03098,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 8,
+     "net_usd": 50.88
+    },
+    "setting_total": {
+     "trades": 336,
+     "mean_net_pct": 0.42385,
+     "net_usd": 1424.13
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 128,
+      "B_H2": 44
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r02_xrp",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 6772,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.85% over 12m, pullback >= 0.30%, turn up; price above 4h avg, 5m trend up, 15m trend up, hours 13-21 UTC (8h), spread <= 0.50%, cooldown 60m; goal +1.52%, stop -3.32%, hold 180m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 12,
+      "spike_pct": 0.01849,
+      "pullback_pct": 0.00298
+     },
+     "filters": {
+      "avg_1h": "any",
+      "avg_4h": "above",
+      "trend_5m": "up",
+      "trend_15m": "up",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.5,
+      "cooldown_min": 60
+     },
+     "exit": {
+      "goal": 0.01519,
+      "stop": 0.03321,
+      "hold_min": 180
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 13,
+     "net_usd": -25.49
+    },
+    "setting_total": {
+     "trades": 517,
+     "mean_net_pct": 0.16392,
+     "net_usd": 847.44
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 204,
+      "B_H2": 60
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r03_xrp",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 3367,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 1.88% over 60m; price above 1h avg, 5m trend down, 15m trend down, hours 16-04 UTC (12h), spread <= 0.03%, cooldown 30m; goal +6.32%, stop -2.78%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 60,
+      "threshold": 0.0188
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "down",
+      "hour_start": 16,
+      "hour_len": 12,
+      "spread_cap_pct": 0.03,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.06316,
+      "stop": 0.02777,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 36,
+     "net_usd": 53.85
+    },
+    "setting_total": {
+     "trades": 315,
+     "mean_net_pct": 0.16311,
+     "net_usd": 513.8
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 109,
+      "B_H2": 42
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r04_xrp",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 868,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 5.08% over 120m, pullback >= 0.53%, turn up; price above 1h avg, price above 4h avg, 15m trend down, hours 07-19 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.22%, stop -0.51%, hold 45m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 120,
+      "spike_pct": 0.05079,
+      "pullback_pct": 0.00528
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "down",
+      "hour_start": 7,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0422,
+      "stop": 0.00509,
+      "hold_min": 45
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 18,
+     "net_usd": -12.23
+    },
+    "setting_total": {
+     "trades": 495,
+     "mean_net_pct": 0.0569,
+     "net_usd": 281.64
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 214,
+      "B_H2": 41
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r05_xrp",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 1930,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.39% over 24m, pullback >= 1.06%, turn up; price above 1h avg, price above 4h avg, hours 13-21 UTC (8h), spread <= 0.20%, cooldown 30m; goal +2.02%, stop -0.47%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 24,
+      "spike_pct": 0.01393,
+      "pullback_pct": 0.01065
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "any",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.2,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.02016,
+      "stop": 0.00468,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 19,
+     "net_usd": 33.93
+    },
+    "setting_total": {
+     "trades": 812,
+     "mean_net_pct": 0.05313,
+     "net_usd": 431.38
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 345,
+      "B_H2": 82
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r06_xrp",
+    "coin": "XRPUSD",
+    "pair": "XRP/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 6,
+    "search_setting_id": 4854,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 0.84% over 12m; price above 1h avg, 5m trend down, 15m trend up, hours 18-06 UTC (12h), spread <= 0.06%, cooldown 120m; goal +3.56%, stop -0.77%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 12,
+      "threshold": 0.00843
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "up",
+      "hour_start": 18,
+      "hour_len": 12,
+      "spread_cap_pct": 0.06,
+      "cooldown_min": 120
+     },
+     "exit": {
+      "goal": 0.03563,
+      "stop": 0.00768,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 16,
+     "net_usd": -5.75
+    },
+    "setting_total": {
+     "trades": 1156,
+     "mean_net_pct": 0.01105,
+     "net_usd": 127.75
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 462,
+      "B_H2": 107
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ],
   "NEARUSD": [
@@ -3757,6 +6378,334 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:25:36+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r01_near",
+    "coin": "NEARUSD",
+    "pair": "NEAR/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 1334,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.42% over 24m; price above 1h avg, 5m trend down, hours 09-21 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.53%, stop -3.10%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02422
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0453,
+      "stop": 0.03098,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 68,
+     "net_usd": 170.36
+    },
+    "setting_total": {
+     "trades": 336,
+     "mean_net_pct": 0.42385,
+     "net_usd": 1424.13
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 128,
+      "B_H2": 44
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r02_near",
+    "coin": "NEARUSD",
+    "pair": "NEAR/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 6772,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.85% over 12m, pullback >= 0.30%, turn up; price above 4h avg, 5m trend up, 15m trend up, hours 13-21 UTC (8h), spread <= 0.50%, cooldown 60m; goal +1.52%, stop -3.32%, hold 180m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 12,
+      "spike_pct": 0.01849,
+      "pullback_pct": 0.00298
+     },
+     "filters": {
+      "avg_1h": "any",
+      "avg_4h": "above",
+      "trend_5m": "up",
+      "trend_15m": "up",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.5,
+      "cooldown_min": 60
+     },
+     "exit": {
+      "goal": 0.01519,
+      "stop": 0.03321,
+      "hold_min": 180
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 72,
+     "net_usd": -187.84
+    },
+    "setting_total": {
+     "trades": 517,
+     "mean_net_pct": 0.16392,
+     "net_usd": 847.44
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 204,
+      "B_H2": 60
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r04_near",
+    "coin": "NEARUSD",
+    "pair": "NEAR/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 868,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 5.08% over 120m, pullback >= 0.53%, turn up; price above 1h avg, price above 4h avg, 15m trend down, hours 07-19 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.22%, stop -0.51%, hold 45m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 120,
+      "spike_pct": 0.05079,
+      "pullback_pct": 0.00528
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "down",
+      "hour_start": 7,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0422,
+      "stop": 0.00509,
+      "hold_min": 45
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 103,
+     "net_usd": 219.16
+    },
+    "setting_total": {
+     "trades": 495,
+     "mean_net_pct": 0.0569,
+     "net_usd": 281.64
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 214,
+      "B_H2": 41
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r05_near",
+    "coin": "NEARUSD",
+    "pair": "NEAR/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 1930,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.39% over 24m, pullback >= 1.06%, turn up; price above 1h avg, price above 4h avg, hours 13-21 UTC (8h), spread <= 0.20%, cooldown 30m; goal +2.02%, stop -0.47%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 24,
+      "spike_pct": 0.01393,
+      "pullback_pct": 0.01065
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "any",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.2,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.02016,
+      "stop": 0.00468,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 157,
+     "net_usd": 16.76
+    },
+    "setting_total": {
+     "trades": 812,
+     "mean_net_pct": 0.05313,
+     "net_usd": 431.38
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 345,
+      "B_H2": 82
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r06_near",
+    "coin": "NEARUSD",
+    "pair": "NEAR/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 6,
+    "search_setting_id": 4854,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 0.84% over 12m; price above 1h avg, 5m trend down, 15m trend up, hours 18-06 UTC (12h), spread <= 0.06%, cooldown 120m; goal +3.56%, stop -0.77%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 12,
+      "threshold": 0.00843
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "up",
+      "hour_start": 18,
+      "hour_len": 12,
+      "spread_cap_pct": 0.06,
+      "cooldown_min": 120
+     },
+     "exit": {
+      "goal": 0.03563,
+      "stop": 0.00768,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 230,
+     "net_usd": 153.05
+    },
+    "setting_total": {
+     "trades": 1156,
+     "mean_net_pct": 0.01105,
+     "net_usd": 127.75
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 462,
+      "B_H2": 107
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ],
   "TRXUSD": [
@@ -4121,6 +7070,136 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:25:36+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r03_trx",
+    "coin": "TRXUSD",
+    "pair": "TRX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 3367,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 1.88% over 60m; price above 1h avg, 5m trend down, 15m trend down, hours 16-04 UTC (12h), spread <= 0.03%, cooldown 30m; goal +6.32%, stop -2.78%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 60,
+      "threshold": 0.0188
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "down",
+      "hour_start": 16,
+      "hour_len": 12,
+      "spread_cap_pct": 0.03,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.06316,
+      "stop": 0.02777,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 6,
+     "net_usd": 192.3
+    },
+    "setting_total": {
+     "trades": 315,
+     "mean_net_pct": 0.16311,
+     "net_usd": 513.8
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 109,
+      "B_H2": 42
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r06_trx",
+    "coin": "TRXUSD",
+    "pair": "TRX/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 6,
+    "search_setting_id": 4854,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 0.84% over 12m; price above 1h avg, 5m trend down, 15m trend up, hours 18-06 UTC (12h), spread <= 0.06%, cooldown 120m; goal +3.56%, stop -0.77%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 12,
+      "threshold": 0.00843
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "up",
+      "hour_start": 18,
+      "hour_len": 12,
+      "spread_cap_pct": 0.06,
+      "cooldown_min": 120
+     },
+     "exit": {
+      "goal": 0.03563,
+      "stop": 0.00768,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 4,
+     "net_usd": 52.7
+    },
+    "setting_total": {
+     "trades": 1156,
+     "mean_net_pct": 0.01105,
+     "net_usd": 127.75
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 462,
+      "B_H2": 107
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ],
   "ZECUSD": [
@@ -4497,6 +7576,334 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:25:36+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r01_zec",
+    "coin": "ZECUSD",
+    "pair": "ZEC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 1334,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.42% over 24m; price above 1h avg, 5m trend down, hours 09-21 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.53%, stop -3.10%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02422
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0453,
+      "stop": 0.03098,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 136,
+     "net_usd": 842.36
+    },
+    "setting_total": {
+     "trades": 336,
+     "mean_net_pct": 0.42385,
+     "net_usd": 1424.13
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 128,
+      "B_H2": 44
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r02_zec",
+    "coin": "ZECUSD",
+    "pair": "ZEC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 6772,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.85% over 12m, pullback >= 0.30%, turn up; price above 4h avg, 5m trend up, 15m trend up, hours 13-21 UTC (8h), spread <= 0.50%, cooldown 60m; goal +1.52%, stop -3.32%, hold 180m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 12,
+      "spike_pct": 0.01849,
+      "pullback_pct": 0.00298
+     },
+     "filters": {
+      "avg_1h": "any",
+      "avg_4h": "above",
+      "trend_5m": "up",
+      "trend_15m": "up",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.5,
+      "cooldown_min": 60
+     },
+     "exit": {
+      "goal": 0.01519,
+      "stop": 0.03321,
+      "hold_min": 180
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 188,
+     "net_usd": 293.78
+    },
+    "setting_total": {
+     "trades": 517,
+     "mean_net_pct": 0.16392,
+     "net_usd": 847.44
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 204,
+      "B_H2": 60
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r04_zec",
+    "coin": "ZECUSD",
+    "pair": "ZEC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 868,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 5.08% over 120m, pullback >= 0.53%, turn up; price above 1h avg, price above 4h avg, 15m trend down, hours 07-19 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.22%, stop -0.51%, hold 45m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 120,
+      "spike_pct": 0.05079,
+      "pullback_pct": 0.00528
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "down",
+      "hour_start": 7,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0422,
+      "stop": 0.00509,
+      "hold_min": 45
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 151,
+     "net_usd": -68.52
+    },
+    "setting_total": {
+     "trades": 495,
+     "mean_net_pct": 0.0569,
+     "net_usd": 281.64
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 214,
+      "B_H2": 41
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r05_zec",
+    "coin": "ZECUSD",
+    "pair": "ZEC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 1930,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.39% over 24m, pullback >= 1.06%, turn up; price above 1h avg, price above 4h avg, hours 13-21 UTC (8h), spread <= 0.20%, cooldown 30m; goal +2.02%, stop -0.47%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 24,
+      "spike_pct": 0.01393,
+      "pullback_pct": 0.01065
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "any",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.2,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.02016,
+      "stop": 0.00468,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 291,
+     "net_usd": 293.26
+    },
+    "setting_total": {
+     "trades": 812,
+     "mean_net_pct": 0.05313,
+     "net_usd": 431.38
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 345,
+      "B_H2": 82
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r06_zec",
+    "coin": "ZECUSD",
+    "pair": "ZEC/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 6,
+    "search_setting_id": 4854,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 0.84% over 12m; price above 1h avg, 5m trend down, 15m trend up, hours 18-06 UTC (12h), spread <= 0.06%, cooldown 120m; goal +3.56%, stop -0.77%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 12,
+      "threshold": 0.00843
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "up",
+      "hour_start": 18,
+      "hour_len": 12,
+      "spread_cap_pct": 0.06,
+      "cooldown_min": 120
+     },
+     "exit": {
+      "goal": 0.03563,
+      "stop": 0.00768,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 358,
+     "net_usd": 385.79
+    },
+    "setting_total": {
+     "trades": 1156,
+     "mean_net_pct": 0.01105,
+     "net_usd": 127.75
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 462,
+      "B_H2": 107
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ],
   "TAOUSD": [
@@ -4751,6 +8158,334 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:25:36+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r01_tao",
+    "coin": "TAOUSD",
+    "pair": "TAO/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 1334,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.42% over 24m; price above 1h avg, 5m trend down, hours 09-21 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.53%, stop -3.10%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02422
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0453,
+      "stop": 0.03098,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 19,
+     "net_usd": -30.47
+    },
+    "setting_total": {
+     "trades": 336,
+     "mean_net_pct": 0.42385,
+     "net_usd": 1424.13
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 128,
+      "B_H2": 44
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r02_tao",
+    "coin": "TAOUSD",
+    "pair": "TAO/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 6772,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.85% over 12m, pullback >= 0.30%, turn up; price above 4h avg, 5m trend up, 15m trend up, hours 13-21 UTC (8h), spread <= 0.50%, cooldown 60m; goal +1.52%, stop -3.32%, hold 180m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 12,
+      "spike_pct": 0.01849,
+      "pullback_pct": 0.00298
+     },
+     "filters": {
+      "avg_1h": "any",
+      "avg_4h": "above",
+      "trend_5m": "up",
+      "trend_15m": "up",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.5,
+      "cooldown_min": 60
+     },
+     "exit": {
+      "goal": 0.01519,
+      "stop": 0.03321,
+      "hold_min": 180
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 45,
+     "net_usd": 148.01
+    },
+    "setting_total": {
+     "trades": 517,
+     "mean_net_pct": 0.16392,
+     "net_usd": 847.44
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 204,
+      "B_H2": 60
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r04_tao",
+    "coin": "TAOUSD",
+    "pair": "TAO/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 868,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 5.08% over 120m, pullback >= 0.53%, turn up; price above 1h avg, price above 4h avg, 15m trend down, hours 07-19 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.22%, stop -0.51%, hold 45m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 120,
+      "spike_pct": 0.05079,
+      "pullback_pct": 0.00528
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "down",
+      "hour_start": 7,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0422,
+      "stop": 0.00509,
+      "hold_min": 45
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 41,
+     "net_usd": -63.83
+    },
+    "setting_total": {
+     "trades": 495,
+     "mean_net_pct": 0.0569,
+     "net_usd": 281.64
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 214,
+      "B_H2": 41
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r05_tao",
+    "coin": "TAOUSD",
+    "pair": "TAO/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 1930,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.39% over 24m, pullback >= 1.06%, turn up; price above 1h avg, price above 4h avg, hours 13-21 UTC (8h), spread <= 0.20%, cooldown 30m; goal +2.02%, stop -0.47%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 24,
+      "spike_pct": 0.01393,
+      "pullback_pct": 0.01065
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "any",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.2,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.02016,
+      "stop": 0.00468,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 64,
+     "net_usd": 26.75
+    },
+    "setting_total": {
+     "trades": 812,
+     "mean_net_pct": 0.05313,
+     "net_usd": 431.38
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 345,
+      "B_H2": 82
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r06_tao",
+    "coin": "TAOUSD",
+    "pair": "TAO/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 6,
+    "search_setting_id": 4854,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 0.84% over 12m; price above 1h avg, 5m trend down, 15m trend up, hours 18-06 UTC (12h), spread <= 0.06%, cooldown 120m; goal +3.56%, stop -0.77%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 12,
+      "threshold": 0.00843
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "up",
+      "hour_start": 18,
+      "hour_len": 12,
+      "spread_cap_pct": 0.06,
+      "cooldown_min": 120
+     },
+     "exit": {
+      "goal": 0.03563,
+      "stop": 0.00768,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 136,
+     "net_usd": 1.48
+    },
+    "setting_total": {
+     "trades": 1156,
+     "mean_net_pct": 0.01105,
+     "net_usd": 127.75
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 462,
+      "B_H2": 107
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ],
   "HYPEUSD": [
@@ -4960,6 +8695,399 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:25:36+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r01_hype",
+    "coin": "HYPEUSD",
+    "pair": "HYPE/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 1334,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.42% over 24m; price above 1h avg, 5m trend down, hours 09-21 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.53%, stop -3.10%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02422
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0453,
+      "stop": 0.03098,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 35,
+     "net_usd": 212.6
+    },
+    "setting_total": {
+     "trades": 336,
+     "mean_net_pct": 0.42385,
+     "net_usd": 1424.13
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 128,
+      "B_H2": 44
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r02_hype",
+    "coin": "HYPEUSD",
+    "pair": "HYPE/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 6772,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.85% over 12m, pullback >= 0.30%, turn up; price above 4h avg, 5m trend up, 15m trend up, hours 13-21 UTC (8h), spread <= 0.50%, cooldown 60m; goal +1.52%, stop -3.32%, hold 180m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 12,
+      "spike_pct": 0.01849,
+      "pullback_pct": 0.00298
+     },
+     "filters": {
+      "avg_1h": "any",
+      "avg_4h": "above",
+      "trend_5m": "up",
+      "trend_15m": "up",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.5,
+      "cooldown_min": 60
+     },
+     "exit": {
+      "goal": 0.01519,
+      "stop": 0.03321,
+      "hold_min": 180
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 50,
+     "net_usd": 365.92
+    },
+    "setting_total": {
+     "trades": 517,
+     "mean_net_pct": 0.16392,
+     "net_usd": 847.44
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 204,
+      "B_H2": 60
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r03_hype",
+    "coin": "HYPEUSD",
+    "pair": "HYPE/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 3,
+    "search_setting_id": 3367,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 1.88% over 60m; price above 1h avg, 5m trend down, 15m trend down, hours 16-04 UTC (12h), spread <= 0.03%, cooldown 30m; goal +6.32%, stop -2.78%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 60,
+      "threshold": 0.0188
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "down",
+      "hour_start": 16,
+      "hour_len": 12,
+      "spread_cap_pct": 0.03,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.06316,
+      "stop": 0.02777,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 131,
+     "net_usd": 138.69
+    },
+    "setting_total": {
+     "trades": 315,
+     "mean_net_pct": 0.16311,
+     "net_usd": 513.8
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 109,
+      "B_H2": 42
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r04_hype",
+    "coin": "HYPEUSD",
+    "pair": "HYPE/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 868,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 5.08% over 120m, pullback >= 0.53%, turn up; price above 1h avg, price above 4h avg, 15m trend down, hours 07-19 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.22%, stop -0.51%, hold 45m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 120,
+      "spike_pct": 0.05079,
+      "pullback_pct": 0.00528
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "down",
+      "hour_start": 7,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0422,
+      "stop": 0.00509,
+      "hold_min": 45
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 46,
+     "net_usd": 215.62
+    },
+    "setting_total": {
+     "trades": 495,
+     "mean_net_pct": 0.0569,
+     "net_usd": 281.64
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 214,
+      "B_H2": 41
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r05_hype",
+    "coin": "HYPEUSD",
+    "pair": "HYPE/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 1930,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.39% over 24m, pullback >= 1.06%, turn up; price above 1h avg, price above 4h avg, hours 13-21 UTC (8h), spread <= 0.20%, cooldown 30m; goal +2.02%, stop -0.47%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 24,
+      "spike_pct": 0.01393,
+      "pullback_pct": 0.01065
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "any",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.2,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.02016,
+      "stop": 0.00468,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 73,
+     "net_usd": 61.1
+    },
+    "setting_total": {
+     "trades": 812,
+     "mean_net_pct": 0.05313,
+     "net_usd": 431.38
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 345,
+      "B_H2": 82
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r06_hype",
+    "coin": "HYPEUSD",
+    "pair": "HYPE/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 6,
+    "search_setting_id": 4854,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 0.84% over 12m; price above 1h avg, 5m trend down, 15m trend up, hours 18-06 UTC (12h), spread <= 0.06%, cooldown 120m; goal +3.56%, stop -0.77%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 12,
+      "threshold": 0.00843
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "up",
+      "hour_start": 18,
+      "hour_len": 12,
+      "spread_cap_pct": 0.06,
+      "cooldown_min": 120
+     },
+     "exit": {
+      "goal": 0.03563,
+      "stop": 0.00768,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 124,
+     "net_usd": -416.6
+    },
+    "setting_total": {
+     "trades": 1156,
+     "mean_net_pct": 0.01105,
+     "net_usd": 127.75
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 462,
+      "B_H2": 107
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ],
   "ADAUSD": [
@@ -5169,6 +9297,533 @@
     "phone_push": false,
     "live_config_changed": false,
     "recorded_at": "2026-12-23T05:25:36+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r01_ada",
+    "coin": "ADAUSD",
+    "pair": "ADA/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 1334,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.42% over 24m; price above 1h avg, 5m trend down, hours 09-21 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.53%, stop -3.10%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02422
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0453,
+      "stop": 0.03098,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 7,
+     "net_usd": -49.95
+    },
+    "setting_total": {
+     "trades": 336,
+     "mean_net_pct": 0.42385,
+     "net_usd": 1424.13
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 128,
+      "B_H2": 44
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r02_ada",
+    "coin": "ADAUSD",
+    "pair": "ADA/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 6772,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.85% over 12m, pullback >= 0.30%, turn up; price above 4h avg, 5m trend up, 15m trend up, hours 13-21 UTC (8h), spread <= 0.50%, cooldown 60m; goal +1.52%, stop -3.32%, hold 180m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 12,
+      "spike_pct": 0.01849,
+      "pullback_pct": 0.00298
+     },
+     "filters": {
+      "avg_1h": "any",
+      "avg_4h": "above",
+      "trend_5m": "up",
+      "trend_15m": "up",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.5,
+      "cooldown_min": 60
+     },
+     "exit": {
+      "goal": 0.01519,
+      "stop": 0.03321,
+      "hold_min": 180
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 22,
+     "net_usd": -60.02
+    },
+    "setting_total": {
+     "trades": 517,
+     "mean_net_pct": 0.16392,
+     "net_usd": 847.44
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 204,
+      "B_H2": 60
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r04_ada",
+    "coin": "ADAUSD",
+    "pair": "ADA/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 868,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 5.08% over 120m, pullback >= 0.53%, turn up; price above 1h avg, price above 4h avg, 15m trend down, hours 07-19 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.22%, stop -0.51%, hold 45m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 120,
+      "spike_pct": 0.05079,
+      "pullback_pct": 0.00528
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "down",
+      "hour_start": 7,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0422,
+      "stop": 0.00509,
+      "hold_min": 45
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 16,
+     "net_usd": 37.33
+    },
+    "setting_total": {
+     "trades": 495,
+     "mean_net_pct": 0.0569,
+     "net_usd": 281.64
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 214,
+      "B_H2": 41
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r05_ada",
+    "coin": "ADAUSD",
+    "pair": "ADA/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 5,
+    "search_setting_id": 1930,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.39% over 24m, pullback >= 1.06%, turn up; price above 1h avg, price above 4h avg, hours 13-21 UTC (8h), spread <= 0.20%, cooldown 30m; goal +2.02%, stop -0.47%, hold 90m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 24,
+      "spike_pct": 0.01393,
+      "pullback_pct": 0.01065
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "any",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.2,
+      "cooldown_min": 30
+     },
+     "exit": {
+      "goal": 0.02016,
+      "stop": 0.00468,
+      "hold_min": 90
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 36,
+     "net_usd": 55.71
+    },
+    "setting_total": {
+     "trades": 812,
+     "mean_net_pct": 0.05313,
+     "net_usd": 431.38
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 345,
+      "B_H2": 82
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r06_ada",
+    "coin": "ADAUSD",
+    "pair": "ADA/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 6,
+    "search_setting_id": 4854,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 0.84% over 12m; price above 1h avg, 5m trend down, 15m trend up, hours 18-06 UTC (12h), spread <= 0.06%, cooldown 120m; goal +3.56%, stop -0.77%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 12,
+      "threshold": 0.00843
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "up",
+      "hour_start": 18,
+      "hour_len": 12,
+      "spread_cap_pct": 0.06,
+      "cooldown_min": 120
+     },
+     "exit": {
+      "goal": 0.03563,
+      "stop": 0.00768,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 53,
+     "net_usd": -152.49
+    },
+    "setting_total": {
+     "trades": 1156,
+     "mean_net_pct": 0.01105,
+     "net_usd": 127.75
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 462,
+      "B_H2": 107
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   }
+  ],
+  "SUSD": [
+   {
+    "model_id": "random_edge_2026_12_24_r01_s",
+    "coin": "SUSD",
+    "pair": "S/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "momentum",
+    "candle": "1m",
+    "search_rank": 1,
+    "search_setting_id": 1334,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "momentum >= 2.42% over 24m; price above 1h avg, 5m trend down, hours 09-21 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.53%, stop -3.10%, hold 1440m",
+    "params": {
+     "entry": {
+      "type": "momentum",
+      "window": 24,
+      "threshold": 0.02422
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "any",
+      "trend_5m": "down",
+      "trend_15m": "any",
+      "hour_start": 9,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0453,
+      "stop": 0.03098,
+      "hold_min": 1440
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 14,
+     "net_usd": 253.35
+    },
+    "setting_total": {
+     "trades": 336,
+     "mean_net_pct": 0.42385,
+     "net_usd": 1424.13
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 128,
+      "B_H2": 44
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r02_s",
+    "coin": "SUSD",
+    "pair": "S/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 2,
+    "search_setting_id": 6772,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 1.85% over 12m, pullback >= 0.30%, turn up; price above 4h avg, 5m trend up, 15m trend up, hours 13-21 UTC (8h), spread <= 0.50%, cooldown 60m; goal +1.52%, stop -3.32%, hold 180m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 12,
+      "spike_pct": 0.01849,
+      "pullback_pct": 0.00298
+     },
+     "filters": {
+      "avg_1h": "any",
+      "avg_4h": "above",
+      "trend_5m": "up",
+      "trend_15m": "up",
+      "hour_start": 13,
+      "hour_len": 8,
+      "spread_cap_pct": 0.5,
+      "cooldown_min": 60
+     },
+     "exit": {
+      "goal": 0.01519,
+      "stop": 0.03321,
+      "hold_min": 180
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 9,
+     "net_usd": 47.78
+    },
+    "setting_total": {
+     "trades": 517,
+     "mean_net_pct": 0.16392,
+     "net_usd": 847.44
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 204,
+      "B_H2": 60
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
+   },
+   {
+    "model_id": "random_edge_2026_12_24_r04_s",
+    "coin": "SUSD",
+    "pair": "S/USD",
+    "status": "edge_only_note",
+    "active_rule": false,
+    "family": "randomized_contest_edge_search_2026_12_24",
+    "pattern": "spike_dip",
+    "candle": "1m",
+    "search_rank": 4,
+    "search_setting_id": 868,
+    "source": "contest_edge_random_search_2026_12_24.json",
+    "source_report": "CONTEST_EDGE_RANDOM_SEARCH_2026_12_24.md",
+    "rule_label": "spike dip: peak >= 5.08% over 120m, pullback >= 0.53%, turn up; price above 1h avg, price above 4h avg, 15m trend down, hours 07-19 UTC (12h), spread <= 2.50%, cooldown 15m; goal +4.22%, stop -0.51%, hold 45m",
+    "params": {
+     "entry": {
+      "type": "spike_dip",
+      "window": 120,
+      "spike_pct": 0.05079,
+      "pullback_pct": 0.00528
+     },
+     "filters": {
+      "avg_1h": "above",
+      "avg_4h": "above",
+      "trend_5m": "any",
+      "trend_15m": "down",
+      "hour_start": 7,
+      "hour_len": 12,
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 15
+     },
+     "exit": {
+      "goal": 0.0422,
+      "stop": 0.00509,
+      "hold_min": 45
+     },
+     "cost_rt": 0.0008,
+     "ticket_usd": 1000.0
+    },
+    "per_coin_result": {
+     "trades": 8,
+     "net_usd": -2.31
+    },
+    "setting_total": {
+     "trades": 495,
+     "mean_net_pct": 0.0569,
+     "net_usd": 281.64
+    },
+    "search_qualification": {
+     "positive_halves": [
+      "A_H1",
+      "A_H2",
+      "B_H1",
+      "B_H2"
+     ],
+     "unseen_half_trades": {
+      "A_H2": 214,
+      "B_H2": 41
+     }
+    },
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false,
+    "recorded_at": "2026-12-24T21:27:47+00:00"
    }
   ]
  },
@@ -5192,7 +9847,7 @@
   },
   "updated_at": "2026-12-21T14:55:00+00:00"
  },
- "updated_at": "2026-12-23T05:15:45+00:00",
+ "updated_at": "2026-12-24T21:27:47+00:00",
  "family_relatives_paper_books": {
   "updated_at": "2026-12-21T17:17:36+00:00",
   "paper_only": true,
@@ -6406,5 +11061,15 @@
    }
   },
   "comparison_note": "ZEC alone tested better than the three-coin set on the whole-year 2026-01-01..2026-12-23 test (corrected $1,000 basis): 13 paychecks, 1.111 a month, net $1,008 vs 10 paychecks, 0.855 a month, $500. Keep the entry that runs now: +2.5% over 24 minutes."
+ },
+ "random_edge_search_2026_12_24": {
+  "updated_at": "2026-12-24T21:27:47+00:00",
+  "source": "contest_edge_random_search_2026_12_24.json",
+  "winners_saved": 6,
+  "note": "single-coin per-winner results recorded as edge_only_note; no active rules",
+  "paper_only": true,
+  "sent": false,
+  "phone_push": false,
+  "live_config_changed": false
  }
 }
