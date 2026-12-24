@@ -38,12 +38,18 @@ def test_config_matches_approved_rank1():
     assert s["partial"] == "none"
     assert s["ladder"] == "none"
     assert live["live_rule_lock"]["setting_sha256"] == rl._setting_hash(s)
-    # 54 contest pairs from config.py, last pair included.
+    # 54 contest pairs from config.py, with Kraken's XDGUSD symbol for DOGE.
     assert len(rl.COINS) == 54
     assert len(rl.COINS) == len(config.TradingConfig().trading_pairs)
     assert all("/" not in c for c in rl.COINS)
-    assert set(rl.COINS) == {
-        p.replace("/", "").upper() for p in config.TradingConfig().trading_pairs}
+    expected = {p.replace("/", "").upper() for p in config.TradingConfig().trading_pairs}
+    expected = {"XDGUSD" if x == "DOGEUSD" else x for x in expected}
+    assert set(rl.COINS) == expected
+    assert "XDGUSD" in rl.COINS and "DOGEUSD" not in rl.COINS
+    assert rl._pair_db("DOGE/USD") == "XDGUSD"
+    assert rl._coin_short("XDGUSD") == "DOGE"
+    assert rl._pair_display("XDGUSD") == "DOGE/USD"
+    assert rl._spread_pct({"DOGE": {"avg_pct": 0.25}}, "XDGUSD") == 0.25
 
 
 def test_open_trade_keeps_old_setting():
@@ -225,6 +231,11 @@ def test_filtered_rule_enters_at_signal_close():
         bs.racer_watch_open = orig_w_open
     assert ok
     assert called["entry"] == (102.8, 3.022, 0.03022)
+    # One position at a time even in a multi-slot tier.
+    assert not rl._open_position(
+        state, pending, (1_800_000_060, 102.8, 103.0, 102.0, 102.9, 100.0),
+        {}, s, "25k", dict(tier, slots=5), account,
+        {"AKE": {"avg_pct": 0.5}}, 1_800_000_120)
     assert called["watch_open"][1] == 0.03022 * 100.0
     assert called["watch_open"][2] == 1127
     assert state["coin_last_entry"]["AKEUSD"] == 1_800_000_000

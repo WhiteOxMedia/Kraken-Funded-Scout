@@ -29,12 +29,20 @@ DB_PATH = ROOT / "ohlcv_cache.db"
 SPREAD_PATH = ROOT / "spread_table.json"
 MST = ZoneInfo("America/Denver")
 
+# Kraken's database symbol for Dogecoin is XDGUSD, while the contest list and
+# display pair use DOGE/USD.  Map both directions so the 54-pair list actually
+# scans and labels Dogecoin as DOGE.
+_DB_ALIASES = {"DOGEUSD": "XDGUSD"}
+_DISPLAY_PAIRS = {"XDGUSD": "DOGE/USD"}
+
+
 def _contest_db_coins() -> list[str]:
     """The 54 Kraken Funded contest pairs from config.py, as DB symbols."""
     from config import TradingConfig
     out: list[str] = []
     for pair in TradingConfig().trading_pairs:
         sym = str(pair).strip().upper().replace("/", "")
+        sym = _DB_ALIASES.get(sym, sym)
         if sym and sym not in out:
             out.append(sym)
     return out
@@ -281,7 +289,17 @@ def _pct(x: float) -> str:
 
 
 def _coin_short(pair: str) -> str:
-    return str(pair).replace("/", "").replace("USD", "").upper()
+    c = str(pair).replace("/", "").replace("USD", "").upper()
+    return "DOGE" if c == "XDG" else c
+
+
+def _pair_display(pair: str | None) -> str:
+    """Display/contest pair form; Dogecoin DB XDGUSD -> DOGE/USD."""
+    raw = str(pair or "").strip()
+    p = raw.upper().replace("/", "")
+    if p in _DISPLAY_PAIRS:
+        return _DISPLAY_PAIRS[p]
+    return raw
 
 
 def _tier_key(cfg: dict, account: dict | None) -> str:
@@ -1246,7 +1264,8 @@ DATA_GAP_LOG_EVERY_S = 300.0
 
 
 def _pair_db(pair: str | None) -> str:
-    return str(pair or "").strip().upper().replace("/", "")
+    p = str(pair or "").strip().upper().replace("/", "")
+    return _DB_ALIASES.get(p, p)
 
 
 def _note_data_gap(state: dict, pos: dict, ts_bar: int, now: float,
@@ -1432,7 +1451,10 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
                    setting: dict, tier_key: str, tier: dict,
                    account: dict, spreads: dict, now: float) -> bool:
     pair = pending["pair"]
+    display_pair = _pair_display(pair)
     slots = int(tier.get("slots") or tier.get("n_slots") or 1)
+    if _entry_filters(setting) and len(state.get("open") or []) >= 1:
+        return False  # rank 1 rule: one position at a time
     if len(state.get("open") or []) >= slots:
         return False  # no_rotate: skip new signal while all slots are full
     ts_bar, op, hi, lo, cl, _vol = bar
@@ -1466,7 +1488,7 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         return False
     steps = plan_steps(setting)
     pos = {
-        "pair": pair,
+        "pair": display_pair,
         "coin": _coin_short(pair),
         "entry_ts": int(ts_bar),
         "entry_price": float(entry),
@@ -1487,7 +1509,7 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         "tide_state": ("OUT" if tide_mult < 1.0 else None),
     }
     full_plan = not bool(state.get("plan_announced"))
-    reasons = _spread_reason(pair, pos["strength"], setting, notional, spreads)
+    reasons = _spread_reason(display_pair, pos["strength"], setting, notional, spreads)
     if champ:
         champ_txt = (f"CHAMPION ({str(champ.get('source') or 'MOMENTUM')}) "
                      f"{champ.get('pair') or pair} "
@@ -1515,10 +1537,10 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         raise
     try:
         import background_scanner as bs
-        bs.racer_trade_open(pair, pos["trade_id"], entry, ts=float(ts_bar))
+        bs.racer_trade_open(display_pair, pos["trade_id"], entry, ts=float(ts_bar))
         goal = setting.get("goal")
         bs.racer_watch_open(
-            pair, entry, notional,
+            display_pair, entry, notional,
             (float(goal) * 100.0 if goal is not None else 0.0),
             int(setting.get("hold") or 720),
             pos["trade_id"],
