@@ -1092,6 +1092,46 @@ def _queue_buy_push(state: dict, pos: dict, setting: dict, now: float,
                 pos.get("trade_id"), _usd(net_usd), _usd(figure))
 
 
+DATA_GAP_KEEP = 200
+DATA_GAP_LOG_EVERY_S = 300.0
+
+
+def _pair_db(pair: str | None) -> str:
+    return str(pair or "").strip().upper().replace("/", "")
+
+
+def _note_data_gap(state: dict, pos: dict, ts_bar: int, now: float,
+                   reason: str) -> None:
+    """Record and log a missing bar for a held coin; the trade stays open."""
+    pair = _pair_db(pos.get("pair"))
+    if not pair:
+        return
+    ts_val = int(ts_bar or 0)
+    last_bar = int(pos.get("last_bar_ts") or 0)
+    gaps = state.setdefault("data_gaps", [])
+    if not any(g.get("pair") == pair and int(g.get("ts") or 0) == ts_val
+               for g in gaps[-DATA_GAP_KEEP:]):
+        gaps.append({
+            "pair": pair, "trade_id": pos.get("trade_id"), "ts": ts_val,
+            "last_bar_ts": last_bar, "reason": str(reason),
+            "logged_at": _now_iso(now),
+        })
+        if len(gaps) > DATA_GAP_KEEP:
+            del gaps[:-DATA_GAP_KEEP]
+    last_log = state.setdefault("data_gap_last_log", {})
+    try:
+        prev = float((last_log.get(pair) or {}).get("now") or 0.0)
+    except (TypeError, ValueError):
+        prev = 0.0
+    if pair not in last_log or float(now) - prev >= DATA_GAP_LOG_EVERY_S:
+        logger.warning(
+            "racer live DATA GAP %s held trade %s — no bar at %s (%s; "
+            "last bar %s) — staying open and retrying",
+            pair, pos.get("trade_id") or "?", _utc(ts_val),
+            reason, _utc(last_bar))
+        last_log[pair] = {"ts": ts_val, "now": float(now)}
+
+
 def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                   now: float, push_figure: float | None = None):
     """Check one minute's bar for every open position; queue sell pushes.
@@ -1113,6 +1153,9 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
         pair = pos.get("pair")
         bar = bars_by_pair.get(pair)
         if bar is None:
+            bar = bars_by_pair.get(_pair_db(pair))
+        if bar is None:
+            _note_data_gap(state, pos, ts, now, "no bar at scan timestamp")
             keep_open.append(pos)
             continue
         ts_bar, op, hi, lo, cl, _vol = [float(x) if i else int(x) for i, x in enumerate(bar)]
@@ -1398,10 +1441,27 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 logger.debug("racer live pick_vs_pick init skipped: %s", _pvp_exc)
             champ_db = ""
             scan_pairs = list(COINS)
+            entry_pairs = set(COINS)
+            # Exits get bars for every held coin, even one outside the 13.
+            # Entry signals stay on the normal watch list (plus champion).
+            for pos in state.get("open") or []:
+                opair = _pair_db(pos.get("pair"))
+                if not opair:
+                    continue
+                if opair not in scan_pairs:
+                    scan_pairs.append(opair)
+                if opair not in (state.get("coin_cursor") or {}):
+                    start = int(pos.get("last_bar_ts") or pos.get("entry_ts") or 0)
+                    if start <= 0:
+                        latest = _latest_closed_ts(con, opair, cutoff)
+                        start = max(0, latest - CATCHUP_MAX_MIN * 60)
+                    state.setdefault("coin_cursor", {})[opair] = max(0, start)
             if champ:
                 champ_db = str(champ.get("pair") or "").replace("/", "")
                 if champ_db and champ_db not in scan_pairs:
                     scan_pairs.append(champ_db)
+                if champ_db:
+                    entry_pairs.add(champ_db)
                 if champ_db and champ_db not in (state.get("coin_cursor") or {}):
                     latest = _latest_closed_ts(con, champ_db, cutoff)
                     state.setdefault("coin_cursor", {})[champ_db] = max(
@@ -1414,6 +1474,14 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 new_by_pair[pair] = rows
                 if rows:
                     max_ts_by_pair[pair] = int(rows[-1][0])
+            for pos in state.get("open") or []:
+                opair = _pair_db(pos.get("pair"))
+                if not opair or new_by_pair.get(opair):
+                    continue
+                anchor = int(pos.get("last_bar_ts") or pos.get("entry_ts") or 0)
+                if cutoff >= anchor + 60:
+                    _note_data_gap(state, pos, cutoff, ts_now,
+                                   "no bar returned for held coin")
             by_ts: dict[int, dict[str, tuple]] = {}
             for pair, rows in new_by_pair.items():
                 for row in rows:
@@ -1462,8 +1530,11 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                               push_figure=push_figure)
                 if pvp_state is not None:
                     try:
-                        pvp.advance(pvp_state, bars_here, ts_bar,
-                                    setting=setting, size=pvp_size, now=ts_now)
+                        pvp_bars = {p: b for p, b in bars_here.items()
+                                    if p in entry_pairs}
+                        if pvp_bars:
+                            pvp.advance(pvp_state, pvp_bars, ts_bar,
+                                        setting=setting, size=pvp_size, now=ts_now)
                     except Exception as _pvp_exc:
                         logger.warning("racer live pick_vs_pick advance failed: %s",
                                        _pvp_exc)
@@ -1510,6 +1581,8 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                         remaining_pend.append(p)
                 # 4) new signals from this closed bar (thrust or hump)
                 for pair, bar in bars_here.items():
+                    if pair not in entry_pairs:
+                        continue
                     if susp is not None:
                         continue
                     ts_b, op, hi, lo, cl, vol = bar
