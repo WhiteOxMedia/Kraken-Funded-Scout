@@ -209,18 +209,22 @@ def test_remaining_frac_before_close():
     ok("remaining_frac is updated before close push: 50% left sells $500.00, not $1,000.00")
 
 
-def test_rule_change_blocked():
-    """Item 2: open position is kept and rule change is refused."""
+def test_rule_change_keeps_open_setting():
+    """A rule change applies to new pushes only: the open push keeps its own
+    goal, stop and hold; the new rule takes over for new entries."""
     setting_b = dict(ZEC_SETTING)
     setting_b["push_usd"] = 0.2
     setting_b["stop"] = 0.04
+    setting_b["goal"] = 0.02
+    setting_b["hold"] = 180
     hash_a = rl._setting_hash(ZEC_SETTING)
     hash_b = rl._setting_hash(setting_b)
     open_pos = {
         "pair": "ZECUSD", "coin": "ZEC", "entry_ts": ts_utc(18, 52),
         "entry_price": 626.520816, "notional": 996.46, "remaining_frac": 1.0,
         "steps_done": [], "exit_legs": [], "trade_id": "BUY:ZEC-1797447120",
-        "plan": rl.plan_steps(setting_b), "opened_at": "2026-12-16T18:53:04+00:00",
+        "plan": rl.plan_steps(ZEC_SETTING), "setting": dict(ZEC_SETTING),
+        "opened_at": "2026-12-16T18:53:04+00:00",
     }
     state = {
         "version": 1, "rule_hash": hash_a, "plan_announced": True,
@@ -231,13 +235,18 @@ def test_rule_change_blocked():
     con.execute("CREATE TABLE ohlcv1m (pair text, ts integer, open real, high real, "
                 "low real, close real, volume real)")
     try:
-        rl._ensure_state(state, con, ts_utc(18, 52), hash_b, time.time())
-        raise AssertionError("rule change was not refused with an open position")
-    except rl.RuleChangeBlocked as exc:
-        msg = str(exc)
-        assert "RULE CHANGE REFUSED" in msg and "ZECUSD" in msg, msg
-    assert len(state["open"]) == 1 and state["rule_hash"] == hash_a, state
-    con.close()
+        state = rl._ensure_state(state, con, ts_utc(18, 52), hash_b, time.time())
+    finally:
+        con.close()
+    assert state["rule_hash"] == hash_b, state.get("rule_hash")
+    assert len(state["open"]) == 1 and state["open"][0]["pair"] == "ZECUSD", state["open"]
+    kept = state["open"][0]["setting"]
+    assert kept["goal"] == 0.008 and kept["stop"] == 0.05 and kept["hold"] == 720, kept
+
+    # The open ZEC push still uses its own entry-setting for exits, not the
+    # new rule (+2.0% goal, -4% stop, 180 min hold).
+    pset = rl._pos_setting(state["open"][0], setting_b)
+    assert pset["goal"] == 0.008 and pset["stop"] == 0.05 and pset["hold"] == 720, pset
 
     with tempfile.TemporaryDirectory(prefix="rule_block_") as td:
         td = Path(td)
@@ -253,18 +262,22 @@ def test_rule_change_blocked():
         cfg["tiers"]["1k"] = {"start": 1000, "slot_usd": 1000, "slots": 1}
         cfg_p.write_text(json.dumps(cfg), encoding="utf-8")
         st_p = td / "state.json"
-        st_p.write_text(json.dumps(state), encoding="utf-8")
-        before = st_p.read_text(encoding="utf-8")
+        now = time.time()
+        state2 = dict(state)
+        state2["open"] = [open_pos]
+        state2["push_queue"] = []
+        state2["rule_hash"] = hash_a
+        st_p.write_text(json.dumps(state2), encoding="utf-8")
         sent = []
         reset_contest()
         out = rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db,
-                           now=ts_utc(18, 53) + 4,
+                           now=now + 1,
                            send_fn=lambda *a, **k: sent.append(a) or True)
         assert not sent, sent
-        assert st_p.read_text(encoding="utf-8") == before, "state file changed on blocked rule change"
         assert out.get("open") and out["open"][0]["pair"] == "ZECUSD", out
-        assert out["rule_hash"] == hash_a, out
-    ok("rule change with open position refused; position and state kept unchanged")
+        assert out["rule_hash"] == hash_b, out
+        assert out["open"][0]["setting"]["goal"] == 0.008, out["open"][0].get("setting")
+    ok("rule change keeps the open push's own goal/stop/hold; new rule applies to new pushes")
 
 
 def test_contest_entry_exit_writer():
@@ -449,7 +462,7 @@ def test_static_and_cleanup_checks():
 def main():
     test_zec_replay()
     test_remaining_frac_before_close()
-    test_rule_change_blocked()
+    test_rule_change_keeps_open_setting()
     test_contest_entry_exit_writer()
     test_full_push_text()
     test_dynamic_sell_labels()

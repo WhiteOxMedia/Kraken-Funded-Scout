@@ -371,6 +371,18 @@ def _setting_hash(setting: dict) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+def _pos_setting(pos: dict, fallback: dict | None = None) -> dict:
+    """Exit setting for one open position: the setting it was opened with.
+
+    A live rule change applies to new pushes only, so an open push keeps its
+    own goal, stop and hold.  Legacy positions without a snapshot use fallback.
+    """
+    snap = pos.get("setting") if isinstance(pos, dict) else None
+    if isinstance(snap, dict) and snap:
+        return snap
+    return fallback or {}
+
+
 def _load_config() -> dict:
     return json.loads(_config_path().read_text(encoding="utf-8"))
 
@@ -875,17 +887,20 @@ def flush_pushes(state: dict, send_fn=None, now: float | None = None) -> int:
 
 def _ensure_state(state: dict, con: sqlite3.Connection, cutoff: int,
                   rule_hash: str, now: float) -> dict:
+    kept_open: list = []
     if (isinstance(state, dict) and state.get("open")
             and state.get("rule_hash")
             and state.get("rule_hash") != rule_hash):
-        pairs = sorted({str(p.get("pair") or "?")
-                        for p in (state.get("open") or [])})
-        raise RuleChangeBlocked(
-            "RULE CHANGE REFUSED — open position(s) " + ", ".join(pairs)
-            + f"; active rule hash {str(state.get('rule_hash'))[:12]} -> "
-            + f"{rule_hash[:12]} while a position is open. State and position "
-            + "kept unchanged; close the position before changing the live rule."
-        )
+        # A rule change applies to new pushes only: open positions keep their
+        # own exit levels (each position stores its entry-time setting) and
+        # are carried into the new rule's state unchanged.
+        kept_open = list(state.get("open") or [])
+        logger.warning(
+            "racer live RULE CHANGE — open position(s) %s keep their own "
+            "goal, stop and hold; new entries use the new rule (hash %s -> %s)",
+            ", ".join(sorted({str(p.get("pair") or "?")
+                               for p in kept_open})),
+            str(state.get("rule_hash"))[:12], str(rule_hash)[:12])
     fresh = (not state or int(state.get("version") or 0) != STATE_VERSION
              or state.get("rule_hash") != rule_hash)
     if fresh:
@@ -901,7 +916,7 @@ def _ensure_state(state: dict, con: sqlite3.Connection, cutoff: int,
             "plan_announced": False,
             "coin_cursor": {},
             "pending_signals": [],
-            "open": [],
+            "open": kept_open,
             "push_queue": old_q if isinstance(old_q, list) else [],
             "missed_signals": [],
         }
@@ -1087,12 +1102,14 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
     is sent (never half + ladder + goal together). remaining_frac is updated
     before every close push so the dollar amount is never the original size.
     """
-    stop = float(setting.get("stop") or 0.05)
-    hold_min = int(setting.get("hold") or 720)
-    goal = setting.get("goal")
-    goal = None if goal is None else float(goal)
     keep_open = []
     for pos in state.get("open") or []:
+        # Each open push keeps the goal, stop and hold it was opened with.
+        pset = _pos_setting(pos, setting)
+        stop = float(pset.get("stop") or 0.05)
+        hold_min = int(pset.get("hold") or 720)
+        goal = pset.get("goal")
+        goal = None if goal is None else float(goal)
         pair = pos.get("pair")
         bar = bars_by_pair.get(pair)
         if bar is None:
@@ -1110,9 +1127,9 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
             net_hi = _net_pnl_at(entry, max(float(hi), entry),
                                  float(pos.get("notional") or 0.0), pair)
             if net_hi >= fig:
-                _queue_buy_push(state, pos, setting, now, net_hi, fig)
+                _queue_buy_push(state, pos, pset, now, net_hi, fig)
         done = set(pos.get("steps_done") or [])
-        steps = pos.get("plan") or plan_steps(setting)
+        steps = pos.get("plan") or plan_steps(pset)
         rem = float(pos.get("remaining_frac") if pos.get("remaining_frac") is not None else 1.0)
         rem = max(0.0, min(1.0, rem))
         stop_px = float(pos.get("stop_px") or (entry * (1.0 - stop)))
@@ -1147,7 +1164,7 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                 eff_stop = (stop_px / entry - 1.0) if pos.get("stop_px") else stop
             _record_exit_leg(pos, rem, stop_px, "stop", now)
             _queue_sell_close(state, pos, "stop", cl, now, "stop",
-                              setting=setting, stop_override=eff_stop)
+                              setting=pset, stop_override=eff_stop)
             rem = 0.0
             closed = True
             close_kind = "stop"
@@ -1155,14 +1172,14 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
             pos["remaining_frac"] = rem
             _record_exit_leg(pos, rem, goal_px, "goal", now)
             _queue_sell_close(state, pos, "goal", cl, now, "goal",
-                              goal=goal, setting=setting)
+                              goal=goal, setting=pset)
             rem = 0.0
             closed = True
             close_kind = "goal"
         elif rem > 1e-9 and time_hit:
             pos["remaining_frac"] = rem
             _record_exit_leg(pos, rem, cl, "time", now)
-            _queue_sell_close(state, pos, "time", cl, now, "time", setting=setting)
+            _queue_sell_close(state, pos, "time", cl, now, "time", setting=pset)
             rem = 0.0
             closed = True
             close_kind = "time"
@@ -1199,7 +1216,7 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
             pos["closed_at"] = _now_iso(now)
             pos["close_kind"] = close_kind
             try:
-                _record_contest_close(pos, setting, now, close_kind or "close")
+                _record_contest_close(pos, pset, now, close_kind or "close")
             except Exception as exc:
                 logger.error("racer live CONTEST LEDGER EXIT WRITE FAILED %s: %s",
                              pair, exc)
@@ -1270,6 +1287,7 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         "exit_legs": [],
         "trade_id": f"BUY:{_coin_short(pair)}-{int(ts_bar)}",
         "plan": steps,
+        "setting": json.loads(json.dumps(setting)),
         "opened_at": _now_iso(now),
         "tide_size_mult": float(tide_mult),
         "tide_state": ("OUT" if tide_mult < 1.0 else None),
