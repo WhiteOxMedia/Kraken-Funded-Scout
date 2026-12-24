@@ -5595,7 +5595,8 @@ SCOUT_PRO_TITLE = "Scout Pro"
 
 
 def _is_contest_push_coin(coin: str | None) -> bool:
-    """True only for the 13 contest coins (Dec 19 phone push rule)."""
+    """True for the 54 Kraken Funded contest coins (Dec 24: the push gate
+    and every contest-coin check use scout_push's list built from config)."""
     if not coin:
         return False
     try:
@@ -6387,6 +6388,8 @@ def _trade_open_merge(disk: dict, local: dict) -> dict:
             rec = dict(cur)
             if v.get("pushed"):
                 rec["pushed"] = True
+                if v.get("pushed_id"):
+                    rec["pushed_id"] = v["pushed_id"]
                 if v.get("pushed_at"):
                     rec["pushed_at"] = v["pushed_at"]
             if v.get("entry") and not cur.get("entry"):
@@ -6468,7 +6471,8 @@ def _trade_key_for(pk: str | None, is_sell: bool, now: float,
         # before the id is asked for, and pushed must survive the same write.
         rec = dict(_TRADE_OPEN.get(pk) or {})
         tid = rec.get("id")
-        if not tid or now - float(rec.get("ts") or 0.0) > 6 * 3600:
+        if (not tid or rec.get("buy_dropped")
+                or now - float(rec.get("ts") or 0.0) > 6 * 3600):
             tid = f"{pk}-{int(now)}"
             rec = {"id": tid, "ts": now, "pushed": False}
         rec.setdefault("pushed", False)
@@ -6484,42 +6488,55 @@ def _trade_key_for(pk: str | None, is_sell: bool, now: float,
 
 def _mark_trade_pushed(pk: str | None, trade_id: str | None = None) -> None:
     """THE BUY PUSH LANDED (Dec 12): the trade's buy push went out, so its
-    exit may buzz the phone. Set only after the send was accepted."""
+    exit may buzz the phone. Set only after the send was accepted.
+
+    Dec 24: the stamp names the exact trade id it belongs to (pushed_id),
+    so a later trade on the same coin cannot reuse it."""
     if not pk:
         return
     _trade_open_load()
     rec = dict(_TRADE_OPEN.get(pk) or {})
     if trade_id and rec.get("id") and rec.get("id") != trade_id:
         return
+    if not rec.get("id"):
+        if not trade_id:
+            return
+        rec["id"] = str(trade_id)
     rec["pushed"] = True
+    rec["pushed_id"] = str(rec.get("id"))
     rec["pushed_at"] = _now_mst().isoformat()
     _TRADE_OPEN[pk] = rec
     _trade_open_save()
 
 
-def _exit_push_gate(pk: str | None) -> str | None:
+def _exit_push_gate(pk: str | None, trade_key: str | None = None) -> str | None:
     """ANTHONY'S RULE (Dec 12): no buy push, no exit push.
 
-    Returns "no_buy_push" when this trade never sent its buy push — the exit
-    then goes to the record only. A trade that opened before this rule carries
-    no flag and is judged as it always was; an unreadable alert (no coin) is
-    never silenced.
+    Dec 24: the gate now needs a matching SENT buy push for THIS exact trade.
+    A trade with no record, no buy-push flag, or a flag from another trade
+    gets "no_buy_push"; the exit is logged and recorded only. A trade record
+    that was marked sent before the pushed_id field existed is accepted only
+    when it carries pushed_at (written only after a confirmed send) and its
+    id equals the exit's trade id. An alert with no coin is never silenced.
     """
     if not pk:
         return None
     _trade_open_load()
     _key = _buy_rec_key(pk) or ""
     rec = _TRADE_OPEN.get(_key) or {}
-    if "pushed" not in rec:
-        # a trade armed before this rule has no flag. If its buy is still held
-        # (the hold survives a restart), the buy never reached the bar: the
-        # exit is held back. A genuinely old row is judged as it always was.
-        _coin = _key.split(":", 1)[1] if ":" in _key else ""
-        if _coin and any(str(p).split("/")[0].upper() == _coin
-                         for p in _PENDING_BUY_POPUPS):
+    _buy_tid = str(rec.get("id") or "")
+    if not _buy_tid:
+        return "no_buy_push"
+    if trade_key:
+        _exit_tid = str(trade_key).split("|", 1)[0]
+        if _exit_tid != _buy_tid:
             return "no_buy_push"
-        return None
-    return None if rec.get("pushed") is True else "no_buy_push"
+    if rec.get("pushed") is not True:
+        return "no_buy_push"
+    _pushed_id = str(rec.get("pushed_id") or "")
+    if _pushed_id:
+        return None if _pushed_id == _buy_tid else "no_buy_push"
+    return None if rec.get("pushed_at") else "no_buy_push"
 
 
 def _record_push_result(kind: str, ok: bool, http_code, error,
@@ -7123,7 +7140,7 @@ def _push_to_phone(text: str, wav_path: str | None = None,
     # ANTHONY'S RULE (Dec 12): no buy push, no exit push. The exit is still
     # written to the push record, with the reason, and ntfy is never called.
     _skip = (forced_skip if forced_skip else
-             (_exit_push_gate(_pk) if is_sell else None))
+             (_exit_push_gate(_pk, _tkey) if is_sell else None))
     if _skip:
         logger.info("📵 EXIT PUSH HELD BACK (%s): %s — this trade sent no "
                     "buy push; the exit is recorded only",
