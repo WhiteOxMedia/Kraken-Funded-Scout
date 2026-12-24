@@ -1,0 +1,7894 @@
+{
+ "created_at": "2026-12-24T23:36:24+00:00",
+ "paper_only": true,
+ "read_only_live": true,
+ "live_rule_changed": false,
+ "config": {
+  "accounts": 10000,
+  "cap_trades": 20000,
+  "seed": 20261224,
+  "slices": [
+   0.5,
+   1.0
+  ],
+  "principal_base_usd": 1000.0,
+  "target_mult": 1.24,
+  "floor_mult": 0.97,
+  "paycheck_frac_principal": 0.12,
+  "player_share": 0.8,
+  "depth_vol_frac": 0.2,
+  "common_random_numbers_across_tiers": true
+ },
+ "rule": {
+  "threshold": 0.02601,
+  "window_min": 24,
+  "avg_1h": "above",
+  "trend_5m": "down",
+  "hours": "all",
+  "spread_cap_pct": 2.5,
+  "cooldown_min": 14,
+  "goal": 0.03022,
+  "stop": 0.02671,
+  "hold_min": 1127,
+  "cost_round_trip_pct": 0.08
+ },
+ "data": {
+  "t_end_utc": "2026-12-24 22:16",
+  "t_end": 1798150560
+ },
+ "validation": {
+  "A_H1": {
+   "trades": 218,
+   "mean_net_pct": 0.145
+  },
+  "A_H2": {
+   "trades": 201,
+   "mean_net_pct": 0.36021
+  },
+  "B_H1": {
+   "trades": 43,
+   "mean_net_pct": 0.3472
+  },
+  "B_H2": {
+   "trades": 66,
+   "mean_net_pct": 0.60406
+  }
+ },
+ "tier_source": {
+  "t1k": {
+   "label": "$1,000",
+   "contests_run": 88,
+   "contests_passed": 29,
+   "pass_rate_pct": 32.95,
+   "median_days_to_pass": 6.9542
+  },
+  "t10k": {
+   "label": "$10,000",
+   "contests_run": 88,
+   "contests_passed": 25,
+   "pass_rate_pct": 28.41,
+   "median_days_to_pass": 7.5847
+  },
+  "t25k": {
+   "label": "$25,000",
+   "contests_run": 88,
+   "contests_passed": 33,
+   "pass_rate_pct": 37.5,
+   "median_days_to_pass": 10.6757
+  },
+  "t100k": {
+   "label": "$100,000",
+   "contests_run": 88,
+   "contests_passed": 23,
+   "pass_rate_pct": 26.14,
+   "median_days_to_pass": 65.3361
+  }
+ },
+ "pool": {
+  "50%": {
+   "slice": 0.5,
+   "trade_count": 528,
+   "net_move_mean_pct": 0.15039,
+   "net_move_median_pct": 1.471,
+   "net_move_win_rate_pct": 53.6,
+   "net_move_worst_pct": -2.91356,
+   "net_move_best_pct": 2.6627,
+   "worst_open_mean_pct": -0.99126,
+   "worst_open_min_pct": -2.91356,
+   "trades_by_half": {
+    "A_H1": 218,
+    "A_H2": 201,
+    "B_H1": 43,
+    "B_H2": 66
+   },
+   "outcomes": [
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.79296
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43213
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.02924
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.41861
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.38134
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.417
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43423
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.48666
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.548
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.89898
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.09907
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.3807
+    },
+    {
+     "coin": "ETHUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 0.84945,
+     "worst_open_pct_after_cost": -0.54608
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.44979
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.45848
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.14652
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -0.75579,
+     "worst_open_pct_after_cost": -0.82188
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.41481
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.61127
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.38885
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.02366
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.51546
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.11692
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42156
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.48007
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.76099
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.35153
+    },
+    {
+     "coin": "SOLUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.27115
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.23963
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.39457,
+     "worst_open_pct_after_cost": -1.61785
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.15338
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.37941
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.07831
+    },
+    {
+     "coin": "ETHUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.47258
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.23153
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.06186
+    },
+    {
+     "coin": "SOLUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43868
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.50144
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -2.40417
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.03846
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.50483
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": 0.0
+    },
+    {
+     "coin": "SOLUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40519
+    },
+    {
+     "coin": "XRPUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.92611
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.38176
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.51275
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.51751
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.4269,
+     "worst_open_pct_after_cost": -1.77618
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40778
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.55789
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.13543
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.22284
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.74683
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.46375
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.29235
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.09094
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40469
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.47079
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.42332
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.38771
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.52375
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.63499
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.44499
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.46831
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.40666
+    },
+    {
+     "coin": "ETHUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.72628
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.89127
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.46844
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.21481
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.26163
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.3964
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.52709
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.19823
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.6979
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43589
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": 0.0
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.44591,
+     "worst_open_pct_after_cost": -1.44591
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43744
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.38209
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.39651
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.39066,
+     "worst_open_pct_after_cost": -1.39066
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40945
+    },
+    {
+     "coin": "SOLUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.85419
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.02924
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.58173
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.40066
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.73039
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.76432
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.39682,
+     "worst_open_pct_after_cost": -1.42062
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.48533
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.55829
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.46125
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.27259
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39205
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.49602,
+     "worst_open_pct_after_cost": -0.56966
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40082
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.87992
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40229
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.48045,
+     "worst_open_pct_after_cost": -0.44811
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.19651
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.69764
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.53951
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.53277
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.35226
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.43079
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.40109
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43791
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.37923
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42569
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.38466,
+     "worst_open_pct_after_cost": -1.42079
+    },
+    {
+     "coin": "ETHUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.18327
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.55428
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.45925
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.24213
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.20072
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.96993
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.15746
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.25619
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.86746
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43535
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43759
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.97789
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.03588
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.3917
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.12026
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.41591
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.37647
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.64241
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.32004
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -2.23527
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.09532
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.55343
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.48537
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40597
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.48074
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42336
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.53905
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40183
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.37999
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.38828
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.57484
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42307
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43923
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": 0.0
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.44234
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.88567
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.47279
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.83807
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43149
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.49339
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39011
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.08631
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.12855
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.24645
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.57814
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.55005
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40339
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43947
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.698
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.02021
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.38727
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.2883
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.27939
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.22236
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43822
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.6905
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39801
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.59715
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.75715
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40899
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.50675
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.52812
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.0339
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39372
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.69961
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.70221
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.38034
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40824
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42721
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.51989,
+     "worst_open_pct_after_cost": -0.04418
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.83907
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": 0.0
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.88171
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.47998,
+     "worst_open_pct_after_cost": -0.48006
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40312
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.46336
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.11383
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.50103
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.21612
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.50904,
+     "worst_open_pct_after_cost": -1.26067
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.81913
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.79749
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.37645
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39322
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.17011
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.37967
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.40817,
+     "worst_open_pct_after_cost": -1.47682
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.4701
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.39179
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.71526
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.642
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.95332
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.63626
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.06669
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.90333
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.41571
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.97779
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.37482
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.462
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.83805
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.98085
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.5028
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.52501
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.57815
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 0.24263,
+     "worst_open_pct_after_cost": -1.37236
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.57942
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.37609
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -0.35387,
+     "worst_open_pct_after_cost": -0.46373
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.28017
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.04965
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.0614
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.53494
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.46392
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.33121
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.387
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.42426
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.91106
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40783
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.14106,
+     "worst_open_pct_after_cost": -1.31607
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.60284
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.49215
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.37915
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -0.3435,
+     "worst_open_pct_after_cost": -0.99012
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.1814
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.62577
+    },
+    {
+     "coin": "ETHUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.22125,
+     "worst_open_pct_after_cost": -1.0939
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.3871
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.98414
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.08576
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.37075
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.48004
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.41265
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40206
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.89065
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40352
+    },
+    {
+     "coin": "XRPUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.14957
+    },
+    {
+     "coin": "XRPUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -2.03223
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.044
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.21043
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.28352
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40537
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.45264
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -0.73564,
+     "worst_open_pct_after_cost": -1.17797
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.38793
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.47512
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -0.17903,
+     "worst_open_pct_after_cost": -0.82763
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.59275
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.00315
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.3317
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3766,
+     "worst_open_pct_after_cost": -1.40381
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.65025
+    },
+    {
+     "coin": "XRPUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -0.33083,
+     "worst_open_pct_after_cost": -0.85864
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.18501
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.55809
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.4558
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.1692
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.85039
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.54224
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.1861
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.60104
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.4727
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.53869
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.23963
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3848,
+     "worst_open_pct_after_cost": -1.4076
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.6412
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.38291
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.53436
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42608
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.8059
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42455
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.16815
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.12851
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.2705
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40235
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.08598
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.236
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.60274
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.41026
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39816
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.49245
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.47987
+    },
+    {
+     "coin": "XRPUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.22792
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.41666
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.47745
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.82087
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.19446
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.60783
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.24988
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.26064
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42049
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.54206
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.36427
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.73969
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.59169
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.00454
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40227
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39159
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.0634
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.88802
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.51683
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.38583
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.45801
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.47076
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.42196
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.68835
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.59249
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43052
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.85428
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42708
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40992
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.56855
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.06803
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.47491
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.07831
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.71048
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.02755
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39064
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40031
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.35483
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.97289
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39355
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.38732,
+     "worst_open_pct_after_cost": -1.44508
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.19267
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42395
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42713
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.13713
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.24202
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 0.05457,
+     "worst_open_pct_after_cost": -1.34438
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.28741
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.51001
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.10662
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.62418
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.60497
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.45045
+    },
+    {
+     "coin": "TRXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.11518
+    },
+    {
+     "coin": "TRXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.03504
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.53291
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.41607
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.87449
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.45435
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.69164
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.85125
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.77532
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42832
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.20141
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.36332
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40763
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42822
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42061
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.88451
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.20015,
+     "worst_open_pct_after_cost": -0.59598
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.50699
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.46878
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42811
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.38656
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.38977,
+     "worst_open_pct_after_cost": -1.38977
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.3931
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.78638
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.40111,
+     "worst_open_pct_after_cost": -1.56778
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40034
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.04848
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.84406
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.36644
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.09299
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.38606
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.63102
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.19948
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.21252
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.62133
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.84853
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.40521
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.34705
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.2872
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.65912
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.64668
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.69378
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.46655
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.11699
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.47237
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.67658
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.09726
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.5317
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.92268
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43319
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.21665
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.5385
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.61873
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.42763,
+     "worst_open_pct_after_cost": -1.59224
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.10915
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.67336
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39633
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.75172
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39074
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.79835
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.22926
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.51787
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39502
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.3909
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.27528
+    },
+    {
+     "coin": "ETHUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42523
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.47167,
+     "worst_open_pct_after_cost": -0.52677
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.6351
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.00888
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.82249
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.88574
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.09197
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.38559
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.78367
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 1.78219,
+     "worst_open_pct_after_cost": -1.05145
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.19267
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.40055,
+     "worst_open_pct_after_cost": -1.40055
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.22845
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.59934,
+     "worst_open_pct_after_cost": -0.04
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.35056
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.01305
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.45958
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.55515
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42395
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42713
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.57985
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.13713
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.24202
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.39364,
+     "worst_open_pct_after_cost": -1.47824
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 0.05457,
+     "worst_open_pct_after_cost": -1.34438
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.45844,
+     "worst_open_pct_after_cost": -1.45844
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.28741
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.47706
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.40055,
+     "worst_open_pct_after_cost": -1.40055
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.51001
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.10662
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.62418
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.60497
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.45045
+    },
+    {
+     "coin": "TRXUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.11518
+    },
+    {
+     "coin": "TRXUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.03504
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.53291
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42889
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.41607
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.87449
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.45435
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.69164
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.85125
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.77532
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42832
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.20141
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.36332
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.40763
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42822
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42061
+    },
+    {
+     "coin": "AIXBTUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.47636,
+     "worst_open_pct_after_cost": -0.79818
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.20015,
+     "worst_open_pct_after_cost": -0.59598
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.50699
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.46878
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.42811
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.38656
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.38977,
+     "worst_open_pct_after_cost": -1.38977
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.3931
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.51172,
+     "worst_open_pct_after_cost": 0.0
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.40111,
+     "worst_open_pct_after_cost": -1.56778
+    },
+    {
+     "coin": "AIXBTUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.78979,
+     "worst_open_pct_after_cost": -0.63574
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.04848
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.84406
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.36644
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.09299
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.38606
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.63102
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.19948
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.21252
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.62133
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.84853
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.40521
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.34705
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.2872
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.65912
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.64668
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.69378
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.46655
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.11699
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.47237
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.67658
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.09726
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.5317
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.92268
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.43319
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.21665
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.5385
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.61873
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.42763,
+     "worst_open_pct_after_cost": -1.59224
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.10915
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.67336
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39633
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.75172
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39074
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.79835
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -1.22926
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.51787
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.39502
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.21064,
+     "worst_open_pct_after_cost": -1.23048
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.44285,
+     "worst_open_pct_after_cost": -1.44285
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.2558
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.2473
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.0805
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.52619
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.38827,
+     "worst_open_pct_after_cost": -1.38827
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.27528
+    },
+    {
+     "coin": "AIXBTUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.04
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.47167,
+     "worst_open_pct_after_cost": -0.52677
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.6351
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.00888
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.82249
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.88574
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.09197
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.471,
+     "worst_open_pct_after_cost": -0.38559
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.3755,
+     "worst_open_pct_after_cost": -1.78367
+    },
+    {
+     "coin": "AIXBTUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -1.98986,
+     "worst_open_pct_after_cost": -1.98986
+    },
+    {
+     "coin": "AIXBTUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.6627,
+     "worst_open_pct_after_cost": -0.04
+    },
+    {
+     "coin": "AIXBTUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.91356,
+     "worst_open_pct_after_cost": -2.91356
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 1.78219,
+     "worst_open_pct_after_cost": -1.05145
+    }
+   ]
+  },
+  "100%": {
+   "slice": 1.0,
+   "trade_count": 528,
+   "net_move_mean_pct": 0.30078,
+   "net_move_median_pct": 2.942,
+   "net_move_win_rate_pct": 53.6,
+   "net_move_worst_pct": -5.82712,
+   "net_move_best_pct": 5.3254,
+   "worst_open_mean_pct": -1.98253,
+   "worst_open_min_pct": -5.82712,
+   "trades_by_half": {
+    "A_H1": 218,
+    "A_H2": 201,
+    "B_H1": 43,
+    "B_H2": 66
+   },
+   "outcomes": [
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.58593
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.86426
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.05847
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.83721
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.76267
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.834
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.86846
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.97331
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.096
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.79796
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.19814
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.76139
+    },
+    {
+     "coin": "ETHUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 1.6989,
+     "worst_open_pct_after_cost": -1.09216
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.89957
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.91696
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.29304
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -1.51158,
+     "worst_open_pct_after_cost": -1.64377
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.82961
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.22254
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.7777
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.04732
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.03091
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.23384
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.84312
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.96015
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.52199
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.70306
+    },
+    {
+     "coin": "SOLUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.54231
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.47926
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.78914,
+     "worst_open_pct_after_cost": -3.23571
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.30675
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.75881
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.15663
+    },
+    {
+     "coin": "ETHUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.94516
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.46306
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.12372
+    },
+    {
+     "coin": "SOLUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.87736
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.00287
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -4.80835
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.07693
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.00965
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": 0.0
+    },
+    {
+     "coin": "SOLUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.81038
+    },
+    {
+     "coin": "XRPUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.85223
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.76352
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.0255
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.03501
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.8538,
+     "worst_open_pct_after_cost": -3.55236
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.81557
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.11579
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.27085
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.44568
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.49367
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.92751
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.5847
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.18188
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.80939
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.94159
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.84665
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.77542
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.0475
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.26999
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.88998
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.93662
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.81332
+    },
+    {
+     "coin": "ETHUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.45257
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.78255
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.93688
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.42962
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.52326
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.7928
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.05418
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.39646
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.3958
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.87177
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": 0.0
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.89182,
+     "worst_open_pct_after_cost": -2.89182
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.87489
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.76418
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.79302
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.78132,
+     "worst_open_pct_after_cost": -2.78132
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.81889
+    },
+    {
+     "coin": "SOLUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.70838
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.05847
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.16347
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.80132
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.46078
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.52864
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.79364,
+     "worst_open_pct_after_cost": -2.84125
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.97065
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.11657
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.9225
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.54517
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.7841
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.99203,
+     "worst_open_pct_after_cost": -1.13932
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.80164
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.75984
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.80457
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.96089,
+     "worst_open_pct_after_cost": -0.89622
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.39301
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.39529
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.07903
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.06554
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.70452
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.86158
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.80219
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.87581
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.75845
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85138
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.76933,
+     "worst_open_pct_after_cost": -2.84158
+    },
+    {
+     "coin": "ETHUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.36654
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.10855
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.9185
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.48426
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.40144
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.93986
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.31493
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.51237
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.73491
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.87071
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.87517
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.95579
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.07176
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.7834
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.24053
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.83183
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.75294
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.28482
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.64007
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -4.47055
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.19063
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.10685
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.97074
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.81195
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.96148
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.84672
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.07811
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.80367
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.75997
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.77657
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.14969
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.84614
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.87846
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": 0.0
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.88467
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.77133
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.94558
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.67615
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.86298
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.98678
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.78023
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.17262
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.2571
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.49291
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.15629
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.1001
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.80678
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.87893
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.39601
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.04041
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.77454
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.5766
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.55879
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.44472
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.87645
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.38101
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.79602
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.19429
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.51429
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.81799
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.0135
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.05625
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.06779
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.78744
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.39922
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.40442
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.76067
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.81648
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85442
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 3.03977,
+     "worst_open_pct_after_cost": -0.08837
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.67814
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": 0.0
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.76341
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.95996,
+     "worst_open_pct_after_cost": -0.96012
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.80624
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.92671
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.22766
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.00206
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.43224
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 3.01808,
+     "worst_open_pct_after_cost": -2.52135
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.63825
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.59498
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.7529
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.78644
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.34022
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.75934
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.81635,
+     "worst_open_pct_after_cost": -2.95364
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.9402
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.78358
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.43051
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.284
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.90664
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.27252
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.13339
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.80665
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.83143
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.95558
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.74965
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.92401
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.6761
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.9617
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.00561
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.05002
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.15631
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 0.48525,
+     "worst_open_pct_after_cost": -2.74473
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.15884
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.75218
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H1",
+     "net_move_pct_after_cost": -0.70775,
+     "worst_open_pct_after_cost": -0.92746
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.56034
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.0993
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.12279
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.06987
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.92784
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.66242
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.774
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.84851
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.82213
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.81566
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.28213,
+     "worst_open_pct_after_cost": -2.63213
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.20567
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.98429
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.7583
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -0.687,
+     "worst_open_pct_after_cost": -1.98025
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.36279
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.25153
+    },
+    {
+     "coin": "ETHUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.4425,
+     "worst_open_pct_after_cost": -2.1878
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.7742
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.96829
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.17152
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.7415
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.96008
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.8253
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.80411
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.78129
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.80703
+    },
+    {
+     "coin": "XRPUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.29914
+    },
+    {
+     "coin": "XRPUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -4.06447
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.08801
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.42086
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.56705
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.81074
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.90527
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -1.47128,
+     "worst_open_pct_after_cost": -2.35594
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.77587
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.95024
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -0.35806,
+     "worst_open_pct_after_cost": -1.65526
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.1855
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.0063
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.6634
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.75319,
+     "worst_open_pct_after_cost": -2.80761
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.3005
+    },
+    {
+     "coin": "XRPUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -0.66166,
+     "worst_open_pct_after_cost": -1.71729
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.37003
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.11617
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.9116
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.3384
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.70078
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.08447
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.3722
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.20207
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.9454
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.07738
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.47927
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.7696,
+     "worst_open_pct_after_cost": -2.81519
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.28239
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.76581
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.06873
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85216
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.6118
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.8491
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.33629
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.25702
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.541
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.8047
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.17197
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.47201
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.20547
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.82053
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.79632
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.98491
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.95974
+    },
+    {
+     "coin": "XRPUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.45584
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.83333
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.9549
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.64174
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.38893
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.21565
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.49975
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.52129
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.84098
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.08411
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.72853
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.47939
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.18339
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.00908
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.80454
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.78318
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.12679
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.77604
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.03366
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.77165
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.91602
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.94152
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.84392
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.3767
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.18499
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.86105
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.70855
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85415
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.81985
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.13709
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.13605
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.94981
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.15661
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.42096
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.0551
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.78127
+    },
+    {
+     "coin": "ADAUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.80062
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.70966
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.94578
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.78711
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.77464,
+     "worst_open_pct_after_cost": -2.89016
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.38533
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.8479
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85425
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.27427
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.48404
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 0.10915,
+     "worst_open_pct_after_cost": -2.68876
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.57482
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.02002
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.21324
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.24836
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.20994
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.9009
+    },
+    {
+     "coin": "TRXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.23036
+    },
+    {
+     "coin": "TRXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.07008
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.06581
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.83214
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.74899
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.9087
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.38328
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.70251
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.55064
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85664
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.40282
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.72664
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.81526
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85644
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.84122
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.76903
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.40029,
+     "worst_open_pct_after_cost": -1.19196
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.01399
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.93756
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85622
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.77311
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.77953,
+     "worst_open_pct_after_cost": -2.77953
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.7862
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.57275
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.80223,
+     "worst_open_pct_after_cost": -3.13556
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.80067
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.09697
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.68812
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.73288
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.18597
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.77212
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.26204
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.39896
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.42504
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.24266
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.69706
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.81042
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.69411
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.57439
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.31824
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.29336
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.38756
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.93309
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.23398
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.94475
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.35317
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.19453
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.0634
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.84536
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.86638
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.43329
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.07701
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.23746
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.85526,
+     "worst_open_pct_after_cost": -3.18448
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.21831
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.34672
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.79265
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.50344
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.78148
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.5967
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.45853
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.03575
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.79004
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.7818
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.55056
+    },
+    {
+     "coin": "ETHUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85047
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.94334,
+     "worst_open_pct_after_cost": -1.05354
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.27019
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.01777
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.64498
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.77147
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.18394
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.77117
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.56734
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "A_H2",
+     "net_move_pct_after_cost": 3.56438,
+     "worst_open_pct_after_cost": -2.1029
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.38533
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.80109,
+     "worst_open_pct_after_cost": -2.80109
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.45691
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 3.19869,
+     "worst_open_pct_after_cost": -0.08
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.70112
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.02611
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.91916
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.1103
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.8479
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85425
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.15971
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.27427
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.48404
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.78727,
+     "worst_open_pct_after_cost": -2.95648
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 0.10915,
+     "worst_open_pct_after_cost": -2.68876
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.91688,
+     "worst_open_pct_after_cost": -2.91688
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.57482
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.95413
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.80109,
+     "worst_open_pct_after_cost": -2.80109
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.02002
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.21324
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.24836
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.20994
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.9009
+    },
+    {
+     "coin": "TRXUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.23036
+    },
+    {
+     "coin": "TRXUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.07008
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.06581
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85778
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.83214
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.74899
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.9087
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.38328
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.70251
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.55064
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85664
+    },
+    {
+     "coin": "AVAXUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.40282
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.72664
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.81526
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85644
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.84122
+    },
+    {
+     "coin": "AIXBTUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.95272,
+     "worst_open_pct_after_cost": -1.59636
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.40029,
+     "worst_open_pct_after_cost": -1.19196
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H1",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.01399
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.93756
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.85622
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.77311
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.77953,
+     "worst_open_pct_after_cost": -2.77953
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.7862
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 3.02345,
+     "worst_open_pct_after_cost": 0.0
+    },
+    {
+     "coin": "SUIUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.80223,
+     "worst_open_pct_after_cost": -3.13556
+    },
+    {
+     "coin": "AIXBTUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 3.57957,
+     "worst_open_pct_after_cost": -1.27148
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.09697
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.68812
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.73288
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.18597
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.77212
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.26204
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.39896
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.42504
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.24266
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.69706
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.81042
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.69411
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.57439
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.31824
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.29336
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.38756
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.93309
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.23398
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.94475
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.35317
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.19453
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.0634
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.84536
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.86638
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.43329
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.07701
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.23746
+    },
+    {
+     "coin": "TAOUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.85526,
+     "worst_open_pct_after_cost": -3.18448
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.21831
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.34672
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.79265
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.50344
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.78148
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.5967
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -2.45853
+    },
+    {
+     "coin": "HYPEUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.03575
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -2.79004
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.42127,
+     "worst_open_pct_after_cost": -2.46096
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.88569,
+     "worst_open_pct_after_cost": -2.88569
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.51159
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.49459
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.16101
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.05239
+    },
+    {
+     "coin": "SUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.77654,
+     "worst_open_pct_after_cost": -2.77654
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.55056
+    },
+    {
+     "coin": "AIXBTUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.08
+    },
+    {
+     "coin": "UNIUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.94334,
+     "worst_open_pct_after_cost": -1.05354
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.27019
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.01777
+    },
+    {
+     "coin": "NEARUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.64498
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -1.77147
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.18394
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 2.942,
+     "worst_open_pct_after_cost": -0.77117
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -2.751,
+     "worst_open_pct_after_cost": -3.56734
+    },
+    {
+     "coin": "AIXBTUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -3.97972,
+     "worst_open_pct_after_cost": -3.97972
+    },
+    {
+     "coin": "AIXBTUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 5.3254,
+     "worst_open_pct_after_cost": -0.08
+    },
+    {
+     "coin": "AIXBTUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": -5.82712,
+     "worst_open_pct_after_cost": -5.82712
+    },
+    {
+     "coin": "ZECUSD",
+     "half": "B_H2",
+     "net_move_pct_after_cost": 3.56438,
+     "worst_open_pct_after_cost": -2.1029
+    }
+   ]
+  }
+ },
+ "mc_results": [
+  {
+   "tier": "t1k",
+   "principal_usd": 1000.0,
+   "fee_usd": 20.0,
+   "slice": 0.5,
+   "accounts": 10000,
+   "line_accounts": 10000,
+   "alive_accounts": 0,
+   "share_line_pct": 100.0,
+   "share_alive_pct": 0.0,
+   "mean_paychecks": 3.5254,
+   "median_paychecks": 0.0,
+   "best_paychecks": 71,
+   "paid_ge1": 3456,
+   "paid_ge2": 3111,
+   "paid_ge3": 2822,
+   "paid_ge5": 2296,
+   "paychecks_total": 35254,
+   "distribution": [
+    {
+     "bucket": "0",
+     "accounts": 6544,
+     "share_pct": 65.44
+    },
+    {
+     "bucket": "1",
+     "accounts": 345,
+     "share_pct": 3.45
+    },
+    {
+     "bucket": "2",
+     "accounts": 289,
+     "share_pct": 2.89
+    },
+    {
+     "bucket": "3",
+     "accounts": 290,
+     "share_pct": 2.9
+    },
+    {
+     "bucket": "4",
+     "accounts": 236,
+     "share_pct": 2.36
+    },
+    {
+     "bucket": "5",
+     "accounts": 229,
+     "share_pct": 2.29
+    },
+    {
+     "bucket": "6-10",
+     "accounts": 838,
+     "share_pct": 8.38
+    },
+    {
+     "bucket": "11-20",
+     "accounts": 775,
+     "share_pct": 7.75
+    },
+    {
+     "bucket": "21-50",
+     "accounts": 434,
+     "share_pct": 4.34
+    },
+    {
+     "bucket": "51+",
+     "accounts": 20,
+     "share_pct": 0.2
+    }
+   ],
+   "median_trades_to_line": 19.0,
+   "worst_trades_to_line": 3790,
+   "mean_trades_to_line": 234.87,
+   "gross_paycheck_each_usd": 120.0,
+   "net_paycheck_each_usd": 96.0,
+   "expected_net_paycheck_per_funded_account_usd": 338.44,
+   "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+   "distribution_exact": {
+    "0": 6544,
+    "1": 345,
+    "2": 289,
+    "3": 290,
+    "4": 236,
+    "5": 229,
+    "6": 219,
+    "7": 183,
+    "8": 150,
+    "9": 153,
+    "10": 133,
+    "11": 140,
+    "12": 118,
+    "13": 80,
+    "14": 72,
+    "15": 74,
+    "16": 67,
+    "17": 62,
+    "18": 64,
+    "19": 52,
+    "20": 46,
+    "21": 40,
+    "22": 31,
+    "23": 42,
+    "24": 38,
+    "25": 39,
+    "26": 19,
+    "27": 27,
+    "28": 20,
+    "29": 24,
+    "30": 17,
+    "31": 22,
+    "32": 12,
+    "33": 9,
+    "34": 14,
+    "35": 10,
+    "36": 12,
+    "37": 7,
+    "38": 6,
+    "39": 7,
+    "40": 5,
+    "41": 5,
+    "42": 8,
+    "43": 3,
+    "44": 6,
+    "45": 3,
+    "46": 1,
+    "47": 1,
+    "48": 4,
+    "49": 2,
+    "51": 2,
+    "52": 3,
+    "53": 2,
+    "54": 1,
+    "55": 1,
+    "56": 1,
+    "61": 2,
+    "62": 1,
+    "63": 3,
+    "65": 2,
+    "70": 1,
+    "71": 1
+   }
+  },
+  {
+   "tier": "t1k",
+   "principal_usd": 1000.0,
+   "fee_usd": 20.0,
+   "slice": 1.0,
+   "accounts": 10000,
+   "line_accounts": 10000,
+   "alive_accounts": 0,
+   "share_line_pct": 100.0,
+   "share_alive_pct": 0.0,
+   "mean_paychecks": 0.9944,
+   "median_paychecks": 0.0,
+   "best_paychecks": 38,
+   "paid_ge1": 2123,
+   "paid_ge2": 1682,
+   "paid_ge3": 1317,
+   "paid_ge5": 818,
+   "paychecks_total": 9944,
+   "distribution": [
+    {
+     "bucket": "0",
+     "accounts": 7877,
+     "share_pct": 78.77
+    },
+    {
+     "bucket": "1",
+     "accounts": 441,
+     "share_pct": 4.41
+    },
+    {
+     "bucket": "2",
+     "accounts": 365,
+     "share_pct": 3.65
+    },
+    {
+     "bucket": "3",
+     "accounts": 299,
+     "share_pct": 2.99
+    },
+    {
+     "bucket": "4",
+     "accounts": 200,
+     "share_pct": 2.0
+    },
+    {
+     "bucket": "5",
+     "accounts": 181,
+     "share_pct": 1.81
+    },
+    {
+     "bucket": "6-10",
+     "accounts": 441,
+     "share_pct": 4.41
+    },
+    {
+     "bucket": "11-20",
+     "accounts": 178,
+     "share_pct": 1.78
+    },
+    {
+     "bucket": "21-50",
+     "accounts": 18,
+     "share_pct": 0.18
+    },
+    {
+     "bucket": "51+",
+     "accounts": 0,
+     "share_pct": 0.0
+    }
+   ],
+   "median_trades_to_line": 4.0,
+   "worst_trades_to_line": 785,
+   "mean_trades_to_line": 28.02,
+   "gross_paycheck_each_usd": 120.0,
+   "net_paycheck_each_usd": 96.0,
+   "expected_net_paycheck_per_funded_account_usd": 95.46,
+   "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+   "distribution_exact": {
+    "0": 7877,
+    "1": 441,
+    "2": 365,
+    "3": 299,
+    "4": 200,
+    "5": 181,
+    "6": 150,
+    "7": 96,
+    "8": 74,
+    "9": 71,
+    "10": 50,
+    "11": 48,
+    "12": 33,
+    "13": 20,
+    "14": 18,
+    "15": 19,
+    "16": 17,
+    "17": 6,
+    "18": 9,
+    "19": 3,
+    "20": 5,
+    "21": 5,
+    "22": 3,
+    "24": 2,
+    "25": 2,
+    "26": 1,
+    "27": 1,
+    "29": 1,
+    "31": 1,
+    "34": 1,
+    "38": 1
+   }
+  },
+  {
+   "tier": "t10k",
+   "principal_usd": 10000.0,
+   "fee_usd": 90.0,
+   "slice": 0.5,
+   "accounts": 10000,
+   "line_accounts": 10000,
+   "alive_accounts": 0,
+   "share_line_pct": 100.0,
+   "share_alive_pct": 0.0,
+   "mean_paychecks": 3.5254,
+   "median_paychecks": 0.0,
+   "best_paychecks": 71,
+   "paid_ge1": 3456,
+   "paid_ge2": 3111,
+   "paid_ge3": 2822,
+   "paid_ge5": 2296,
+   "paychecks_total": 35254,
+   "distribution": [
+    {
+     "bucket": "0",
+     "accounts": 6544,
+     "share_pct": 65.44
+    },
+    {
+     "bucket": "1",
+     "accounts": 345,
+     "share_pct": 3.45
+    },
+    {
+     "bucket": "2",
+     "accounts": 289,
+     "share_pct": 2.89
+    },
+    {
+     "bucket": "3",
+     "accounts": 290,
+     "share_pct": 2.9
+    },
+    {
+     "bucket": "4",
+     "accounts": 236,
+     "share_pct": 2.36
+    },
+    {
+     "bucket": "5",
+     "accounts": 229,
+     "share_pct": 2.29
+    },
+    {
+     "bucket": "6-10",
+     "accounts": 838,
+     "share_pct": 8.38
+    },
+    {
+     "bucket": "11-20",
+     "accounts": 775,
+     "share_pct": 7.75
+    },
+    {
+     "bucket": "21-50",
+     "accounts": 434,
+     "share_pct": 4.34
+    },
+    {
+     "bucket": "51+",
+     "accounts": 20,
+     "share_pct": 0.2
+    }
+   ],
+   "median_trades_to_line": 19.0,
+   "worst_trades_to_line": 3790,
+   "mean_trades_to_line": 234.87,
+   "gross_paycheck_each_usd": 1200.0,
+   "net_paycheck_each_usd": 960.0,
+   "expected_net_paycheck_per_funded_account_usd": 3384.38,
+   "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+   "distribution_exact": {
+    "0": 6544,
+    "1": 345,
+    "2": 289,
+    "3": 290,
+    "4": 236,
+    "5": 229,
+    "6": 219,
+    "7": 183,
+    "8": 150,
+    "9": 153,
+    "10": 133,
+    "11": 140,
+    "12": 118,
+    "13": 80,
+    "14": 72,
+    "15": 74,
+    "16": 67,
+    "17": 62,
+    "18": 64,
+    "19": 52,
+    "20": 46,
+    "21": 40,
+    "22": 31,
+    "23": 42,
+    "24": 38,
+    "25": 39,
+    "26": 19,
+    "27": 27,
+    "28": 20,
+    "29": 24,
+    "30": 17,
+    "31": 22,
+    "32": 12,
+    "33": 9,
+    "34": 14,
+    "35": 10,
+    "36": 12,
+    "37": 7,
+    "38": 6,
+    "39": 7,
+    "40": 5,
+    "41": 5,
+    "42": 8,
+    "43": 3,
+    "44": 6,
+    "45": 3,
+    "46": 1,
+    "47": 1,
+    "48": 4,
+    "49": 2,
+    "51": 2,
+    "52": 3,
+    "53": 2,
+    "54": 1,
+    "55": 1,
+    "56": 1,
+    "61": 2,
+    "62": 1,
+    "63": 3,
+    "65": 2,
+    "70": 1,
+    "71": 1
+   }
+  },
+  {
+   "tier": "t10k",
+   "principal_usd": 10000.0,
+   "fee_usd": 90.0,
+   "slice": 1.0,
+   "accounts": 10000,
+   "line_accounts": 10000,
+   "alive_accounts": 0,
+   "share_line_pct": 100.0,
+   "share_alive_pct": 0.0,
+   "mean_paychecks": 0.9944,
+   "median_paychecks": 0.0,
+   "best_paychecks": 38,
+   "paid_ge1": 2123,
+   "paid_ge2": 1682,
+   "paid_ge3": 1317,
+   "paid_ge5": 818,
+   "paychecks_total": 9944,
+   "distribution": [
+    {
+     "bucket": "0",
+     "accounts": 7877,
+     "share_pct": 78.77
+    },
+    {
+     "bucket": "1",
+     "accounts": 441,
+     "share_pct": 4.41
+    },
+    {
+     "bucket": "2",
+     "accounts": 365,
+     "share_pct": 3.65
+    },
+    {
+     "bucket": "3",
+     "accounts": 299,
+     "share_pct": 2.99
+    },
+    {
+     "bucket": "4",
+     "accounts": 200,
+     "share_pct": 2.0
+    },
+    {
+     "bucket": "5",
+     "accounts": 181,
+     "share_pct": 1.81
+    },
+    {
+     "bucket": "6-10",
+     "accounts": 441,
+     "share_pct": 4.41
+    },
+    {
+     "bucket": "11-20",
+     "accounts": 178,
+     "share_pct": 1.78
+    },
+    {
+     "bucket": "21-50",
+     "accounts": 18,
+     "share_pct": 0.18
+    },
+    {
+     "bucket": "51+",
+     "accounts": 0,
+     "share_pct": 0.0
+    }
+   ],
+   "median_trades_to_line": 4.0,
+   "worst_trades_to_line": 785,
+   "mean_trades_to_line": 28.02,
+   "gross_paycheck_each_usd": 1200.0,
+   "net_paycheck_each_usd": 960.0,
+   "expected_net_paycheck_per_funded_account_usd": 954.62,
+   "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+   "distribution_exact": {
+    "0": 7877,
+    "1": 441,
+    "2": 365,
+    "3": 299,
+    "4": 200,
+    "5": 181,
+    "6": 150,
+    "7": 96,
+    "8": 74,
+    "9": 71,
+    "10": 50,
+    "11": 48,
+    "12": 33,
+    "13": 20,
+    "14": 18,
+    "15": 19,
+    "16": 17,
+    "17": 6,
+    "18": 9,
+    "19": 3,
+    "20": 5,
+    "21": 5,
+    "22": 3,
+    "24": 2,
+    "25": 2,
+    "26": 1,
+    "27": 1,
+    "29": 1,
+    "31": 1,
+    "34": 1,
+    "38": 1
+   }
+  },
+  {
+   "tier": "t25k",
+   "principal_usd": 25000.0,
+   "fee_usd": 250.0,
+   "slice": 0.5,
+   "accounts": 10000,
+   "line_accounts": 10000,
+   "alive_accounts": 0,
+   "share_line_pct": 100.0,
+   "share_alive_pct": 0.0,
+   "mean_paychecks": 3.5254,
+   "median_paychecks": 0.0,
+   "best_paychecks": 71,
+   "paid_ge1": 3456,
+   "paid_ge2": 3111,
+   "paid_ge3": 2822,
+   "paid_ge5": 2296,
+   "paychecks_total": 35254,
+   "distribution": [
+    {
+     "bucket": "0",
+     "accounts": 6544,
+     "share_pct": 65.44
+    },
+    {
+     "bucket": "1",
+     "accounts": 345,
+     "share_pct": 3.45
+    },
+    {
+     "bucket": "2",
+     "accounts": 289,
+     "share_pct": 2.89
+    },
+    {
+     "bucket": "3",
+     "accounts": 290,
+     "share_pct": 2.9
+    },
+    {
+     "bucket": "4",
+     "accounts": 236,
+     "share_pct": 2.36
+    },
+    {
+     "bucket": "5",
+     "accounts": 229,
+     "share_pct": 2.29
+    },
+    {
+     "bucket": "6-10",
+     "accounts": 838,
+     "share_pct": 8.38
+    },
+    {
+     "bucket": "11-20",
+     "accounts": 775,
+     "share_pct": 7.75
+    },
+    {
+     "bucket": "21-50",
+     "accounts": 434,
+     "share_pct": 4.34
+    },
+    {
+     "bucket": "51+",
+     "accounts": 20,
+     "share_pct": 0.2
+    }
+   ],
+   "median_trades_to_line": 19.0,
+   "worst_trades_to_line": 3790,
+   "mean_trades_to_line": 234.87,
+   "gross_paycheck_each_usd": 3000.0,
+   "net_paycheck_each_usd": 2400.0,
+   "expected_net_paycheck_per_funded_account_usd": 8460.96,
+   "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+   "distribution_exact": {
+    "0": 6544,
+    "1": 345,
+    "2": 289,
+    "3": 290,
+    "4": 236,
+    "5": 229,
+    "6": 219,
+    "7": 183,
+    "8": 150,
+    "9": 153,
+    "10": 133,
+    "11": 140,
+    "12": 118,
+    "13": 80,
+    "14": 72,
+    "15": 74,
+    "16": 67,
+    "17": 62,
+    "18": 64,
+    "19": 52,
+    "20": 46,
+    "21": 40,
+    "22": 31,
+    "23": 42,
+    "24": 38,
+    "25": 39,
+    "26": 19,
+    "27": 27,
+    "28": 20,
+    "29": 24,
+    "30": 17,
+    "31": 22,
+    "32": 12,
+    "33": 9,
+    "34": 14,
+    "35": 10,
+    "36": 12,
+    "37": 7,
+    "38": 6,
+    "39": 7,
+    "40": 5,
+    "41": 5,
+    "42": 8,
+    "43": 3,
+    "44": 6,
+    "45": 3,
+    "46": 1,
+    "47": 1,
+    "48": 4,
+    "49": 2,
+    "51": 2,
+    "52": 3,
+    "53": 2,
+    "54": 1,
+    "55": 1,
+    "56": 1,
+    "61": 2,
+    "62": 1,
+    "63": 3,
+    "65": 2,
+    "70": 1,
+    "71": 1
+   }
+  },
+  {
+   "tier": "t25k",
+   "principal_usd": 25000.0,
+   "fee_usd": 250.0,
+   "slice": 1.0,
+   "accounts": 10000,
+   "line_accounts": 10000,
+   "alive_accounts": 0,
+   "share_line_pct": 100.0,
+   "share_alive_pct": 0.0,
+   "mean_paychecks": 0.9944,
+   "median_paychecks": 0.0,
+   "best_paychecks": 38,
+   "paid_ge1": 2123,
+   "paid_ge2": 1682,
+   "paid_ge3": 1317,
+   "paid_ge5": 818,
+   "paychecks_total": 9944,
+   "distribution": [
+    {
+     "bucket": "0",
+     "accounts": 7877,
+     "share_pct": 78.77
+    },
+    {
+     "bucket": "1",
+     "accounts": 441,
+     "share_pct": 4.41
+    },
+    {
+     "bucket": "2",
+     "accounts": 365,
+     "share_pct": 3.65
+    },
+    {
+     "bucket": "3",
+     "accounts": 299,
+     "share_pct": 2.99
+    },
+    {
+     "bucket": "4",
+     "accounts": 200,
+     "share_pct": 2.0
+    },
+    {
+     "bucket": "5",
+     "accounts": 181,
+     "share_pct": 1.81
+    },
+    {
+     "bucket": "6-10",
+     "accounts": 441,
+     "share_pct": 4.41
+    },
+    {
+     "bucket": "11-20",
+     "accounts": 178,
+     "share_pct": 1.78
+    },
+    {
+     "bucket": "21-50",
+     "accounts": 18,
+     "share_pct": 0.18
+    },
+    {
+     "bucket": "51+",
+     "accounts": 0,
+     "share_pct": 0.0
+    }
+   ],
+   "median_trades_to_line": 4.0,
+   "worst_trades_to_line": 785,
+   "mean_trades_to_line": 28.02,
+   "gross_paycheck_each_usd": 3000.0,
+   "net_paycheck_each_usd": 2400.0,
+   "expected_net_paycheck_per_funded_account_usd": 2386.56,
+   "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+   "distribution_exact": {
+    "0": 7877,
+    "1": 441,
+    "2": 365,
+    "3": 299,
+    "4": 200,
+    "5": 181,
+    "6": 150,
+    "7": 96,
+    "8": 74,
+    "9": 71,
+    "10": 50,
+    "11": 48,
+    "12": 33,
+    "13": 20,
+    "14": 18,
+    "15": 19,
+    "16": 17,
+    "17": 6,
+    "18": 9,
+    "19": 3,
+    "20": 5,
+    "21": 5,
+    "22": 3,
+    "24": 2,
+    "25": 2,
+    "26": 1,
+    "27": 1,
+    "29": 1,
+    "31": 1,
+    "34": 1,
+    "38": 1
+   }
+  },
+  {
+   "tier": "t100k",
+   "principal_usd": 100000.0,
+   "fee_usd": 1000.0,
+   "slice": 0.5,
+   "accounts": 10000,
+   "line_accounts": 10000,
+   "alive_accounts": 0,
+   "share_line_pct": 100.0,
+   "share_alive_pct": 0.0,
+   "mean_paychecks": 3.5254,
+   "median_paychecks": 0.0,
+   "best_paychecks": 71,
+   "paid_ge1": 3456,
+   "paid_ge2": 3111,
+   "paid_ge3": 2822,
+   "paid_ge5": 2296,
+   "paychecks_total": 35254,
+   "distribution": [
+    {
+     "bucket": "0",
+     "accounts": 6544,
+     "share_pct": 65.44
+    },
+    {
+     "bucket": "1",
+     "accounts": 345,
+     "share_pct": 3.45
+    },
+    {
+     "bucket": "2",
+     "accounts": 289,
+     "share_pct": 2.89
+    },
+    {
+     "bucket": "3",
+     "accounts": 290,
+     "share_pct": 2.9
+    },
+    {
+     "bucket": "4",
+     "accounts": 236,
+     "share_pct": 2.36
+    },
+    {
+     "bucket": "5",
+     "accounts": 229,
+     "share_pct": 2.29
+    },
+    {
+     "bucket": "6-10",
+     "accounts": 838,
+     "share_pct": 8.38
+    },
+    {
+     "bucket": "11-20",
+     "accounts": 775,
+     "share_pct": 7.75
+    },
+    {
+     "bucket": "21-50",
+     "accounts": 434,
+     "share_pct": 4.34
+    },
+    {
+     "bucket": "51+",
+     "accounts": 20,
+     "share_pct": 0.2
+    }
+   ],
+   "median_trades_to_line": 19.0,
+   "worst_trades_to_line": 3790,
+   "mean_trades_to_line": 234.87,
+   "gross_paycheck_each_usd": 12000.0,
+   "net_paycheck_each_usd": 9600.0,
+   "expected_net_paycheck_per_funded_account_usd": 33843.84,
+   "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+   "distribution_exact": {
+    "0": 6544,
+    "1": 345,
+    "2": 289,
+    "3": 290,
+    "4": 236,
+    "5": 229,
+    "6": 219,
+    "7": 183,
+    "8": 150,
+    "9": 153,
+    "10": 133,
+    "11": 140,
+    "12": 118,
+    "13": 80,
+    "14": 72,
+    "15": 74,
+    "16": 67,
+    "17": 62,
+    "18": 64,
+    "19": 52,
+    "20": 46,
+    "21": 40,
+    "22": 31,
+    "23": 42,
+    "24": 38,
+    "25": 39,
+    "26": 19,
+    "27": 27,
+    "28": 20,
+    "29": 24,
+    "30": 17,
+    "31": 22,
+    "32": 12,
+    "33": 9,
+    "34": 14,
+    "35": 10,
+    "36": 12,
+    "37": 7,
+    "38": 6,
+    "39": 7,
+    "40": 5,
+    "41": 5,
+    "42": 8,
+    "43": 3,
+    "44": 6,
+    "45": 3,
+    "46": 1,
+    "47": 1,
+    "48": 4,
+    "49": 2,
+    "51": 2,
+    "52": 3,
+    "53": 2,
+    "54": 1,
+    "55": 1,
+    "56": 1,
+    "61": 2,
+    "62": 1,
+    "63": 3,
+    "65": 2,
+    "70": 1,
+    "71": 1
+   }
+  },
+  {
+   "tier": "t100k",
+   "principal_usd": 100000.0,
+   "fee_usd": 1000.0,
+   "slice": 1.0,
+   "accounts": 10000,
+   "line_accounts": 10000,
+   "alive_accounts": 0,
+   "share_line_pct": 100.0,
+   "share_alive_pct": 0.0,
+   "mean_paychecks": 0.9944,
+   "median_paychecks": 0.0,
+   "best_paychecks": 38,
+   "paid_ge1": 2123,
+   "paid_ge2": 1682,
+   "paid_ge3": 1317,
+   "paid_ge5": 818,
+   "paychecks_total": 9944,
+   "distribution": [
+    {
+     "bucket": "0",
+     "accounts": 7877,
+     "share_pct": 78.77
+    },
+    {
+     "bucket": "1",
+     "accounts": 441,
+     "share_pct": 4.41
+    },
+    {
+     "bucket": "2",
+     "accounts": 365,
+     "share_pct": 3.65
+    },
+    {
+     "bucket": "3",
+     "accounts": 299,
+     "share_pct": 2.99
+    },
+    {
+     "bucket": "4",
+     "accounts": 200,
+     "share_pct": 2.0
+    },
+    {
+     "bucket": "5",
+     "accounts": 181,
+     "share_pct": 1.81
+    },
+    {
+     "bucket": "6-10",
+     "accounts": 441,
+     "share_pct": 4.41
+    },
+    {
+     "bucket": "11-20",
+     "accounts": 178,
+     "share_pct": 1.78
+    },
+    {
+     "bucket": "21-50",
+     "accounts": 18,
+     "share_pct": 0.18
+    },
+    {
+     "bucket": "51+",
+     "accounts": 0,
+     "share_pct": 0.0
+    }
+   ],
+   "median_trades_to_line": 4.0,
+   "worst_trades_to_line": 785,
+   "mean_trades_to_line": 28.02,
+   "gross_paycheck_each_usd": 12000.0,
+   "net_paycheck_each_usd": 9600.0,
+   "expected_net_paycheck_per_funded_account_usd": 9546.24,
+   "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+   "distribution_exact": {
+    "0": 7877,
+    "1": 441,
+    "2": 365,
+    "3": 299,
+    "4": 200,
+    "5": 181,
+    "6": 150,
+    "7": 96,
+    "8": 74,
+    "9": 71,
+    "10": 50,
+    "11": 48,
+    "12": 33,
+    "13": 20,
+    "14": 18,
+    "15": 19,
+    "16": 17,
+    "17": 6,
+    "18": 9,
+    "19": 3,
+    "20": 5,
+    "21": 5,
+    "22": 3,
+    "24": 2,
+    "25": 2,
+    "26": 1,
+    "27": 1,
+    "29": 1,
+    "31": 1,
+    "34": 1,
+    "38": 1
+   }
+  }
+ ],
+ "money_rows_by_key": [
+  {
+   "principal_usd": 1000.0,
+   "pass_rate_pct": 32.95
+  },
+  {
+   "principal_usd": 10000.0,
+   "pass_rate_pct": 28.41
+  },
+  {
+   "principal_usd": 25000.0,
+   "pass_rate_pct": 37.5
+  },
+  {
+   "principal_usd": 100000.0,
+   "pass_rate_pct": 26.14
+  }
+ ],
+ "money_results": [
+  {
+   "tier": "t1k",
+   "slice": 0.5,
+   "principal_usd": 1000.0,
+   "fee_usd": 20.0,
+   "pass_rate": 0.32954545454545453,
+   "pass_rate_pct": 32.95,
+   "expected_net_per_funded_account_usd": 338.44,
+   "fee_per_attempt_usd": 20.0,
+   "expected_fee_per_attempt_lost_only_usd": 13.41,
+   "expected_net_per_attempt_fee_every_attempt_usd": 91.53,
+   "expected_net_per_attempt_fee_lost_only_usd": 98.12,
+   "above_water_fee_every_attempt": true,
+   "above_water_fee_lost_only": true
+  },
+  {
+   "tier": "t1k",
+   "slice": 1.0,
+   "principal_usd": 1000.0,
+   "fee_usd": 20.0,
+   "pass_rate": 0.32954545454545453,
+   "pass_rate_pct": 32.95,
+   "expected_net_per_funded_account_usd": 95.46,
+   "fee_per_attempt_usd": 20.0,
+   "expected_fee_per_attempt_lost_only_usd": 13.41,
+   "expected_net_per_attempt_fee_every_attempt_usd": 11.46,
+   "expected_net_per_attempt_fee_lost_only_usd": 18.05,
+   "above_water_fee_every_attempt": true,
+   "above_water_fee_lost_only": true
+  },
+  {
+   "tier": "t10k",
+   "slice": 0.5,
+   "principal_usd": 10000.0,
+   "fee_usd": 90.0,
+   "pass_rate": 0.2840909090909091,
+   "pass_rate_pct": 28.41,
+   "expected_net_per_funded_account_usd": 3384.38,
+   "fee_per_attempt_usd": 90.0,
+   "expected_fee_per_attempt_lost_only_usd": 64.43,
+   "expected_net_per_attempt_fee_every_attempt_usd": 871.47,
+   "expected_net_per_attempt_fee_lost_only_usd": 897.04,
+   "above_water_fee_every_attempt": true,
+   "above_water_fee_lost_only": true
+  },
+  {
+   "tier": "t10k",
+   "slice": 1.0,
+   "principal_usd": 10000.0,
+   "fee_usd": 90.0,
+   "pass_rate": 0.2840909090909091,
+   "pass_rate_pct": 28.41,
+   "expected_net_per_funded_account_usd": 954.62,
+   "fee_per_attempt_usd": 90.0,
+   "expected_fee_per_attempt_lost_only_usd": 64.43,
+   "expected_net_per_attempt_fee_every_attempt_usd": 181.2,
+   "expected_net_per_attempt_fee_lost_only_usd": 206.77,
+   "above_water_fee_every_attempt": true,
+   "above_water_fee_lost_only": true
+  },
+  {
+   "tier": "t25k",
+   "slice": 0.5,
+   "principal_usd": 25000.0,
+   "fee_usd": 250.0,
+   "pass_rate": 0.375,
+   "pass_rate_pct": 37.5,
+   "expected_net_per_funded_account_usd": 8460.96,
+   "fee_per_attempt_usd": 250.0,
+   "expected_fee_per_attempt_lost_only_usd": 156.25,
+   "expected_net_per_attempt_fee_every_attempt_usd": 2922.86,
+   "expected_net_per_attempt_fee_lost_only_usd": 3016.61,
+   "above_water_fee_every_attempt": true,
+   "above_water_fee_lost_only": true
+  },
+  {
+   "tier": "t25k",
+   "slice": 1.0,
+   "principal_usd": 25000.0,
+   "fee_usd": 250.0,
+   "pass_rate": 0.375,
+   "pass_rate_pct": 37.5,
+   "expected_net_per_funded_account_usd": 2386.56,
+   "fee_per_attempt_usd": 250.0,
+   "expected_fee_per_attempt_lost_only_usd": 156.25,
+   "expected_net_per_attempt_fee_every_attempt_usd": 644.96,
+   "expected_net_per_attempt_fee_lost_only_usd": 738.71,
+   "above_water_fee_every_attempt": true,
+   "above_water_fee_lost_only": true
+  },
+  {
+   "tier": "t100k",
+   "slice": 0.5,
+   "principal_usd": 100000.0,
+   "fee_usd": 1000.0,
+   "pass_rate": 0.26136363636363635,
+   "pass_rate_pct": 26.14,
+   "expected_net_per_funded_account_usd": 33843.84,
+   "fee_per_attempt_usd": 1000.0,
+   "expected_fee_per_attempt_lost_only_usd": 738.64,
+   "expected_net_per_attempt_fee_every_attempt_usd": 7845.55,
+   "expected_net_per_attempt_fee_lost_only_usd": 8106.91,
+   "above_water_fee_every_attempt": true,
+   "above_water_fee_lost_only": true
+  },
+  {
+   "tier": "t100k",
+   "slice": 1.0,
+   "principal_usd": 100000.0,
+   "fee_usd": 1000.0,
+   "pass_rate": 0.26136363636363635,
+   "pass_rate_pct": 26.14,
+   "expected_net_per_funded_account_usd": 9546.24,
+   "fee_per_attempt_usd": 1000.0,
+   "expected_fee_per_attempt_lost_only_usd": 738.64,
+   "expected_net_per_attempt_fee_every_attempt_usd": 1495.04,
+   "expected_net_per_attempt_fee_lost_only_usd": 1756.4,
+   "above_water_fee_every_attempt": true,
+   "above_water_fee_lost_only": true
+  }
+ ],
+ "best_case": {
+  "tier": "t100k",
+  "principal_usd": 100000.0,
+  "fee_usd": 1000.0,
+  "slice": 0.5,
+  "pass_rate": 0.26136363636363635,
+  "pass_rate_pct": 26.14,
+  "uncapped": {
+   "principal_usd": 100000.0,
+   "fee_usd": 1000.0,
+   "slice": 0.5,
+   "accounts": 10000,
+   "line_accounts": 10000,
+   "alive_accounts": 0,
+   "share_line_pct": 100.0,
+   "share_alive_pct": 0.0,
+   "mean_paychecks": 3.5254,
+   "median_paychecks": 0.0,
+   "best_paychecks": 71,
+   "paid_ge1": 3456,
+   "paid_ge2": 3111,
+   "paid_ge3": 2822,
+   "paid_ge5": 2296,
+   "paychecks_total": 35254,
+   "distribution": [
+    {
+     "bucket": "0",
+     "accounts": 6544,
+     "share_pct": 65.44
+    },
+    {
+     "bucket": "1",
+     "accounts": 345,
+     "share_pct": 3.45
+    },
+    {
+     "bucket": "2",
+     "accounts": 289,
+     "share_pct": 2.89
+    },
+    {
+     "bucket": "3",
+     "accounts": 290,
+     "share_pct": 2.9
+    },
+    {
+     "bucket": "4",
+     "accounts": 236,
+     "share_pct": 2.36
+    },
+    {
+     "bucket": "5",
+     "accounts": 229,
+     "share_pct": 2.29
+    },
+    {
+     "bucket": "6-10",
+     "accounts": 838,
+     "share_pct": 8.38
+    },
+    {
+     "bucket": "11-20",
+     "accounts": 775,
+     "share_pct": 7.75
+    },
+    {
+     "bucket": "21-50",
+     "accounts": 434,
+     "share_pct": 4.34
+    },
+    {
+     "bucket": "51+",
+     "accounts": 20,
+     "share_pct": 0.2
+    }
+   ],
+   "median_trades_to_line": 19.0,
+   "worst_trades_to_line": 3790,
+   "mean_trades_to_line": 234.87,
+   "gross_paycheck_each_usd": 12000.0,
+   "net_paycheck_each_usd": 9600.0,
+   "expected_net_paycheck_per_funded_account_usd": 33843.84,
+   "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+   "distribution_exact": {
+    "0": 6544,
+    "1": 345,
+    "2": 289,
+    "3": 290,
+    "4": 236,
+    "5": 229,
+    "6": 219,
+    "7": 183,
+    "8": 150,
+    "9": 153,
+    "10": 133,
+    "11": 140,
+    "12": 118,
+    "13": 80,
+    "14": 72,
+    "15": 74,
+    "16": 67,
+    "17": 62,
+    "18": 64,
+    "19": 52,
+    "20": 46,
+    "21": 40,
+    "22": 31,
+    "23": 42,
+    "24": 38,
+    "25": 39,
+    "26": 19,
+    "27": 27,
+    "28": 20,
+    "29": 24,
+    "30": 17,
+    "31": 22,
+    "32": 12,
+    "33": 9,
+    "34": 14,
+    "35": 10,
+    "36": 12,
+    "37": 7,
+    "38": 6,
+    "39": 7,
+    "40": 5,
+    "41": 5,
+    "42": 8,
+    "43": 3,
+    "44": 6,
+    "45": 3,
+    "46": 1,
+    "47": 1,
+    "48": 4,
+    "49": 2,
+    "51": 2,
+    "52": 3,
+    "53": 2,
+    "54": 1,
+    "55": 1,
+    "56": 1,
+    "61": 2,
+    "62": 1,
+    "63": 3,
+    "65": 2,
+    "70": 1,
+    "71": 1
+   },
+   "expected_net_per_funded_account_usd": 33843.84,
+   "expected_net_per_attempt_fee_every_attempt_usd": 7845.55,
+   "expected_net_per_attempt_fee_lost_only_usd": 8106.91
+  },
+  "capped": {
+   "accounts": 10000,
+   "line_accounts": 0,
+   "alive_accounts": 10000,
+   "share_line_pct": 0.0,
+   "share_alive_pct": 100.0,
+   "mean_paychecks": 3.3804,
+   "median_paychecks": 3.0,
+   "best_paychecks": 5,
+   "paid_ge1": 10000,
+   "paid_ge2": 10000,
+   "paid_ge3": 9877,
+   "paid_ge5": 26,
+   "paychecks_total": 33804,
+   "distribution": [
+    {
+     "bucket": "0",
+     "accounts": 0,
+     "share_pct": 0.0
+    },
+    {
+     "bucket": "1",
+     "accounts": 0,
+     "share_pct": 0.0
+    },
+    {
+     "bucket": "2",
+     "accounts": 123,
+     "share_pct": 1.23
+    },
+    {
+     "bucket": "3",
+     "accounts": 5976,
+     "share_pct": 59.76
+    },
+    {
+     "bucket": "4",
+     "accounts": 3875,
+     "share_pct": 38.75
+    },
+    {
+     "bucket": "5",
+     "accounts": 26,
+     "share_pct": 0.26
+    },
+    {
+     "bucket": "6-10",
+     "accounts": 0,
+     "share_pct": 0.0
+    },
+    {
+     "bucket": "11-20",
+     "accounts": 0,
+     "share_pct": 0.0
+    },
+    {
+     "bucket": "21-50",
+     "accounts": 0,
+     "share_pct": 0.0
+    },
+    {
+     "bucket": "51+",
+     "accounts": 0,
+     "share_pct": 0.0
+    }
+   ],
+   "median_trades_to_line": null,
+   "worst_trades_to_line": null,
+   "mean_trades_to_line": null,
+   "gross_paycheck_each_usd": 12000.0,
+   "net_paycheck_each_usd": 9600.0,
+   "expected_net_paycheck_per_funded_account_usd": 32451.84,
+   "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+   "capped_trades": 200000000,
+   "total_trades": 200000000,
+   "share_trades_depth_capped_pct": 100.0,
+   "distribution_exact": {
+    "2": 123,
+    "3": 5976,
+    "4": 3875,
+    "5": 26
+   },
+   "expected_net_per_funded_account_usd": 32451.84,
+   "expected_net_per_attempt_fee_every_attempt_usd": 7481.73,
+   "expected_net_per_attempt_fee_lost_only_usd": 7743.09
+  },
+  "cap_by_coin_usd": {
+   "ADAUSD": 268.5,
+   "AIXBTUSD": 0.36,
+   "AVAXUSD": 156.3,
+   "ETHUSD": 3991.58,
+   "HYPEUSD": 639.62,
+   "NEARUSD": 841.52,
+   "SOLUSD": 1668.91,
+   "SUIUSD": 421.85,
+   "SUSD": 3.91,
+   "TAOUSD": 320.9,
+   "TRXUSD": 83.55,
+   "UNIUSD": 162.13,
+   "XRPUSD": 1866.08,
+   "ZECUSD": 1678.17
+  },
+  "cap_coin_formula": "median_hourly_usd * 0.20 / 60",
+  "capped_money_line": {
+   "tier": "t100k",
+   "principal_usd": 100000.0,
+   "fee_usd": 1000.0,
+   "pass_rate": 0.26136363636363635,
+   "pass_rate_pct": 26.14,
+   "expected_net_per_funded_account_usd": 32451.84,
+   "fee_per_attempt_usd": 1000.0,
+   "expected_fee_per_attempt_lost_only_usd": 738.64,
+   "expected_net_per_attempt_fee_every_attempt_usd": 7481.73,
+   "expected_net_per_attempt_fee_lost_only_usd": 7743.09,
+   "above_water_fee_every_attempt": true,
+   "above_water_fee_lost_only": true
+  },
+  "cap_changes_answer": false,
+  "cap_note": "The depth cap does not flip the money-line sign for the best case, but it lowers the edge: expected net per funded account $33,843.84 becomes $32,451.84; net per attempt (fee lost only) goes from $8,106.91 to $7,743.09; 100.00% of capped accounts remain alive at the cap."
+ },
+ "verdict_lines": [
+  "Without depth cap, best expected net per contest attempt is $8,106.91 at $100,000.00 / 50% slice (fee lost only), and $7,845.55 with fee on every attempt.",
+  "With the depth cap, the same best case still gives $7,743.09 (fee lost only) and $7,481.73 (fee every attempt). The cap does not flip the verdict, but it changes the result: 100.00% of capped accounts are still alive at the 20,000-trade cap and 100.00% of active trades were capped.",
+  "Uncapped above water, fee lost only: $1,000.00 50% ($98.12), $1,000.00 100% ($18.05), $10,000.00 50% ($897.04), $10,000.00 100% ($206.77), $25,000.00 50% ($3,016.61), $25,000.00 100% ($738.71), $100,000.00 50% ($8,106.91), $100,000.00 100% ($1,756.40). Uncapped above water, fee every attempt: $1,000.00 50% ($91.53), $1,000.00 100% ($11.46), $10,000.00 50% ($871.47), $10,000.00 100% ($181.20), $25,000.00 50% ($2,922.86), $25,000.00 100% ($644.96), $100,000.00 50% ($7,845.55), $100,000.00 100% ($1,495.04).",
+  "After the depth cap on the best case: above water with fee every attempt and above water with fee lost only."
+ ]
+}
