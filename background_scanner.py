@@ -80,14 +80,24 @@ def _hard_stop_breached(w: dict, live: float) -> tuple[bool, str]:
             return False, ""
         import contest_account as _ca_hs
         _acct = _ca_hs.load_state()
-        _stop = float(w.get("hard_stop_usd") or 0.0)
-        if _stop <= 0.0:
-            _stop = _hard_stop_usd(entry, size, _ca_hs.buffer(_acct))
         _usd = (float(live) / entry - 1.0) * size
-        if _usd <= -_stop:
+        try:
+            _sp = float(w.get("stop_pct") or 0.0)
+        except (TypeError, ValueError):
+            _sp = 0.0
+        if _sp > 0.0:
+            # A live push row carries the stop the phone push named. This is
+            # the trade's own stop, so it fires before the platform buffer.
+            _stop = size * _sp / 100.0
+            _stop_note = f"the push's own -{_sp:g}% stop"
+        else:
+            _stop = float(w.get("hard_stop_usd") or 0.0)
+            if _stop <= 0.0:
+                _stop = _hard_stop_usd(entry, size, _ca_hs.buffer(_acct))
             _stop_note = ("the row's GO BIG hard dollar stop"
                           if w.get("go_big") else
                           "half the platform death-line buffer")
+        if _stop > 0 and _usd <= -_stop:
             return True, (
                 f"STOPPED OUT — down ${abs(_usd):.0f} (the stop is "
                 f"-${_stop:.0f} — {_stop_note}). "
@@ -6009,7 +6019,8 @@ def _push_to_phone_sided(text: str, signal_side: str | None = None, **kwargs):
 
 def _speak_server(text: str, rate: int = 2, push_text: str | None = None,
                   voice: str = "", push_title: str | None = None,
-                  signal_side: str | None = None):
+                  signal_side: str | None = None,
+                  trade_key: str | None = None):
     """Zira out loud from the SCANNER process — runs whether or not any
     browser is open. Same amplified speak script the console uses.
     Every line ALSO goes to the phone as a push notification (ntfy).
@@ -6084,7 +6095,7 @@ def _speak_server(text: str, rate: int = 2, push_text: str | None = None,
     _push_to_phone_sided(push_text if push_text else text,
                          signal_side=signal_side,
                          wav_path=_wav_path if _render_fresh else None,
-                         title=push_title)
+                         title=push_title, trade_key=trade_key)
 
 
 def _push_dry_run() -> bool:
@@ -6509,6 +6520,32 @@ def _mark_trade_pushed(pk: str | None, trade_id: str | None = None) -> None:
     _trade_open_save()
 
 
+def _ledger_buy_push_sent(trade_id: str | None) -> bool:
+    """True when the ledger holds a SENT buy push for this exact trade id.
+
+    The ledger is the append-only record of the Scout's own pushes, written
+    only after a confirmed send. A live push watched from the ledger can lose
+    its in-memory trade record to a later coin popup or restart, so the gate
+    accepts the ledger row whose delivery is sent as proof for that same
+    trade id — never for a different trade.
+    """
+    tid = str(trade_id or "").strip()
+    if not tid:
+        return False
+    try:
+        import scout_trade_ledger as _ld
+        rows = _ld.read_rows()
+    except Exception:
+        return False
+    for r in rows:
+        if (r.get("side") == "buy" and not r.get("dry_run")
+                and str(r.get("delivery") or "") == "sent"
+                and str(r.get("trade_id") or r.get("trade_key") or ""
+                        ).split("|", 1)[0] == tid):
+            return True
+    return False
+
+
 def _exit_push_gate(pk: str | None, trade_key: str | None = None) -> str | None:
     """ANTHONY'S RULE (Dec 12): no buy push, no exit push.
 
@@ -6518,6 +6555,8 @@ def _exit_push_gate(pk: str | None, trade_key: str | None = None) -> str | None:
     that was marked sent before the pushed_id field existed is accepted only
     when it carries pushed_at (written only after a confirmed send) and its
     id equals the exit's trade id. An alert with no coin is never silenced.
+    The Scout ledger's SENT buy row for the exact same trade id is also proof
+    (a live push adopted by the exit watch keeps its own trade id there).
     """
     if not pk:
         return None
@@ -6525,18 +6564,23 @@ def _exit_push_gate(pk: str | None, trade_key: str | None = None) -> str | None:
     _key = _buy_rec_key(pk) or ""
     rec = _TRADE_OPEN.get(_key) or {}
     _buy_tid = str(rec.get("id") or "")
-    if not _buy_tid:
+    _exit_tid = (str(trade_key).split("|", 1)[0] if trade_key
+                 else _buy_tid)
+    if _buy_tid and _exit_tid == _buy_tid:
+        # The trade record names this exact trade id: it is the authority.
+        if rec.get("pushed") is True:
+            _pushed_id = str(rec.get("pushed_id") or "")
+            if _pushed_id:
+                if _pushed_id == _buy_tid:
+                    return None
+            elif rec.get("pushed_at"):
+                return None
         return "no_buy_push"
-    if trade_key:
-        _exit_tid = str(trade_key).split("|", 1)[0]
-        if _exit_tid != _buy_tid:
-            return "no_buy_push"
-    if rec.get("pushed") is not True:
-        return "no_buy_push"
-    _pushed_id = str(rec.get("pushed_id") or "")
-    if _pushed_id:
-        return None if _pushed_id == _buy_tid else "no_buy_push"
-    return None if rec.get("pushed_at") else "no_buy_push"
+    # No trade record for this id (or it belongs to another trade): the
+    # ledger's SENT buy row for this exact trade id is the proof.
+    if _ledger_buy_push_sent(_exit_tid):
+        return None
+    return "no_buy_push"
 
 
 def _record_push_result(kind: str, ok: bool, http_code, error,
@@ -6948,7 +6992,17 @@ def _scout_instruction(text: str, is_sell: bool, kind: str) -> str:
             _trade_open_save()
             return out
         rec = _TRADE_OPEN.get(_buy_rec_key(pk)) or {}
-        entry = float(rec.get("entry") or last)
+        entry = float(rec.get("entry") or 0.0)
+        if entry <= 0:
+            _m_ent = re.search(r"entered\s+([0-9][0-9,]*(?:\.[0-9]+)?)",
+                               str(text))
+            if _m_ent:
+                try:
+                    entry = float(_m_ent.group(1).replace(",", ""))
+                except ValueError:
+                    entry = 0.0
+        if entry <= 0:
+            entry = last
         net = (last / entry - 1.0) * bal - bal * 0.0008
         cause = kind.replace("exit-", "") if kind.startswith("exit-") else "stop"
         cause = {"breakout": "target", "time": "clock", "trend": "stop"}.get(cause, cause)
@@ -7646,6 +7700,248 @@ def racer_watch_close(pair: str, trade_id: str | None = None) -> bool:
     except Exception as exc:
         logger.warning("RACER WATCH close failed for %s: %s", pair, exc)
         return False
+
+
+LIVE_PUSH_WATCH_SOURCE = "live_push"
+
+
+def _open_live_push_rows(rows=None) -> list[dict]:
+    """Every open live buy push in the Scout ledger, oldest first."""
+    try:
+        import scout_trade_ledger as _ld
+        _rows = rows if rows is not None else _ld.read_rows()
+    except Exception as exc:
+        logger.warning("LIVE PUSH WATCH: ledger read failed: %s", exc)
+        return []
+    closed = {str(r.get("trade_id") or r.get("trade_key") or ""
+                    ).split("|", 1)[0]
+              for r in _rows
+              if r.get("side") == "exit" and not r.get("orphan")}
+    out = []
+    for r in _rows:
+        if r.get("side") != "buy" or r.get("dry_run"):
+            continue
+        tid = str(r.get("trade_id") or r.get("trade_key") or ""
+                  ).split("|", 1)[0]
+        if not tid or tid in closed:
+            continue
+        out.append(r)
+    out.sort(key=lambda r: float(r.get("ts") or 0.0))
+    return out
+
+
+def _live_push_hold_minutes(row: dict, entry_iso: str | None = None):
+    """Hold length for an open live push row.
+
+    Reads the push's own text ("get out by HH:MM") first, then its stored
+    hold minutes (row hold/window or setting active hold). Returns
+    (minutes, source) or (0.0, None) when neither is present.
+    """
+    texts = []
+    for k in ("rule_detail", "rule", "text", "push_text", "why"):
+        v = row.get(k)
+        if v:
+            texts.append(str(v))
+    blob = "\n".join(texts)
+    m = re.search(r"get\s+out\s+by\s+(\d{1,2}):(\d{2})"
+                  r"(?:\s*(?:MST|MDT))?(?:\s*\((\d+)\s*min\))?",
+                  blob, re.I)
+    if m:
+        if m.group(3):
+            try:
+                mins = float(m.group(3))
+                if mins > 0:
+                    return mins, "text"
+            except (TypeError, ValueError):
+                pass
+        t0 = None
+        try:
+            if entry_iso:
+                t0 = datetime.fromisoformat(str(entry_iso).replace("Z", "+00:00"))
+        except Exception:
+            t0 = None
+        if t0 is not None:
+            try:
+                _loc = t0.astimezone(MST) if t0.tzinfo else t0.replace(tzinfo=MST)
+                _out = _loc.replace(hour=int(m.group(1)),
+                                    minute=int(m.group(2)),
+                                    second=0, microsecond=0)
+                if _out <= _loc:
+                    _out += timedelta(days=1)
+                mins = (_out - _loc).total_seconds() / 60.0
+                if mins > 0:
+                    # The phone text shows HH:MM (seconds dropped), so round
+                    # up to the minute the push was written for.
+                    import math as _math
+                    return float(_math.ceil(mins - 1e-9)), "text"
+            except Exception:
+                pass
+    setting = row.get("setting") if isinstance(row.get("setting"), dict) else {}
+    active = (setting.get("active_setting")
+              if isinstance(setting.get("active_setting"), dict) else {})
+    for cand in (row.get("hold_min"), row.get("hold_minutes"),
+                 row.get("hold"), row.get("window_min"),
+                 active.get("hold"), active.get("hold_min")):
+        if cand is None:
+            continue
+        try:
+            mins = float(cand)
+        except (TypeError, ValueError):
+            continue
+        if mins > 0:
+            return mins, "stored"
+    return 0.0, None
+
+
+def _live_push_watch_row(r: dict) -> dict | None:
+    """Build the exit-watch row for one open live push ledger row."""
+    pair = _racer_watch_pair(r.get("pair") or r.get("coin"))
+    if not pair:
+        return None
+    try:
+        entry = float(r.get("entry_price") or r.get("price") or 0.0)
+        size = float(r.get("size_usd") or r.get("position_usd")
+                     or r.get("balance_before") or 0.0)
+    except (TypeError, ValueError):
+        entry, size = 0.0, 0.0
+    if entry <= 0 or size <= 0:
+        logger.warning("LIVE PUSH WATCH: %s has no entry/size — cannot track it",
+                       r.get("trade_id") or pair)
+        return None
+    setting = r.get("setting") if isinstance(r.get("setting"), dict) else {}
+    active = (setting.get("active_setting")
+              if isinstance(setting.get("active_setting"), dict) else {})
+    try:
+        goal_frac = float(active.get("goal") or 0.0)
+    except (TypeError, ValueError):
+        goal_frac = 0.0
+    try:
+        stop_frac = float(active.get("stop") or 0.0)
+    except (TypeError, ValueError):
+        stop_frac = 0.0
+    added = r.get("entry_time") or r.get("time")
+    hold_min, hold_src = _live_push_hold_minutes(r, added)
+    tid = str(r.get("trade_id") or r.get("trade_key") or ""
+              ).split("|", 1)[0]
+    row = {
+        "entry": entry,
+        "high": entry,
+        "added": added,
+        "opened_ts": added,
+        # The row enters the watch now. Without this stamp a push older than
+        # LOST_ROW_MIN would be closed as WATCH LOST on its first cycle, before
+        # its hold end, stop or goal could speak.
+        "checked_ts": time.time(),
+        "contest_id": r.get("contest_id") or "",
+        "size": size,
+        "goal_pct": goal_frac * 100.0 if goal_frac > 0 else 0.0,
+        "goal_usd": 0.0,
+        "window_min": float(hold_min or 0.0),
+        "plan_basis": "live push ledger",
+        "pace_pct_per_hour": None,
+        "why": [str(r.get("rule") or "live push")],
+        "source": LIVE_PUSH_WATCH_SOURCE,
+        "trade_id": tid,
+        "entry_push_id": r.get("push_id"),
+        "hold_source": hold_src,
+    }
+    if stop_frac > 0:
+        row["stop_pct"] = stop_frac * 100.0
+    if not hold_src:
+        logger.warning(
+            "LIVE PUSH WATCH: %s %s has no hold length in its text or "
+            "stored hold minutes — tracking it anyway with no hold end",
+            pair, tid or "?")
+    return row
+
+
+def _live_push_closed_in_watch(r: dict) -> bool:
+    """True when the exit watch already closed this live push trade.
+
+    A held-back or pair-deduped exit push writes no ledger exit row, so the
+    close row in contest_trades.jsonl is the receipt that stops the same
+    open ledger buy from being adopted again every cycle.
+    """
+    try:
+        import json as _json
+        p = CONTEST_TRADES_FILE
+        if not os.path.exists(p):
+            return False
+        pair = _racer_watch_pair(r.get("pair") or r.get("coin"))
+        entry_iso = str(r.get("entry_time") or r.get("time") or "")
+        with open(p, "r", encoding="utf-8", errors="ignore") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    tr = _json.loads(line)
+                except Exception:
+                    continue
+                if not isinstance(tr, dict):
+                    continue
+                if _racer_watch_pair(tr.get("pair")) != pair:
+                    continue
+                if str(tr.get("closed_by") or "") != "getout":
+                    continue
+                _sig = str(tr.get("signal_ts") or "")
+                if not _sig or not entry_iso:
+                    continue
+                if _sig == entry_iso:
+                    return True
+                try:
+                    _sdt = datetime.fromisoformat(_sig.replace("Z", "+00:00"))
+                    _edt = datetime.fromisoformat(entry_iso.replace("Z", "+00:00"))
+                    if abs((_sdt - _edt).total_seconds()) < 1.0:
+                        return True
+                except Exception:
+                    pass
+    except Exception:
+        return False
+    return False
+
+
+def _sync_live_push_watch(watch: dict) -> dict:
+    """Adopt every open live push into the exit watch, whatever its coin.
+
+    The watch book only holds rows for coins on the watch list, so a live
+    push on a coin that is absent (or tombstoned) was never watched and its
+    hold end, stop and goal did nothing. This adds one row per unpriced open
+    live push from the Scout ledger. Existing rows are never replaced; two
+    open pushes on the same coin are adopted oldest-first on later cycles.
+    """
+    if not isinstance(watch, dict):
+        watch = {}
+    open_rows = _open_live_push_rows()
+    if not open_rows:
+        return {}
+    added = {}
+    for r in open_rows:
+        pair = _racer_watch_pair(r.get("pair") or r.get("coin"))
+        if not pair or pair in added:
+            continue
+        if _live_push_closed_in_watch(r):
+            continue
+        if watch.get(pair) is not None:
+            continue
+        row = _live_push_watch_row(r)
+        if row is None:
+            continue
+        watch[pair] = row
+        added[pair] = row
+        logger.info(
+            "LIVE PUSH WATCH: %s tracking open push %s (entry %.8g, size $%.2f, "
+            "goal +%.2f%%, stop %s, hold %s)",
+            pair, row.get("trade_id") or "?", row["entry"], row["size"],
+            row.get("goal_pct") or 0.0,
+            (f"-{row['stop_pct']:g}%" if row.get("stop_pct") else "none"),
+            (f"{row['window_min']:g} min ({row.get('hold_source')})"
+             if row.get("window_min") else "none"))
+    if added:
+        if not _save_contest_watch(added, fresh_keys=list(added)):
+            logger.warning("LIVE PUSH WATCH: watch save failed for %s",
+                           ", ".join(sorted(added)))
+    return added
 
 
 def _popup_already_watched(pair: str) -> bool:
@@ -9205,6 +9501,16 @@ def contest_light(exchange, cfg):
         logger.warning("auto-adjust canary hook failed (%s) — the "
                        "rotation boundary proceeds without it", _aa_exc)
     watch = _load_contest_watch()
+    # ── EVERY OPEN LIVE PUSH IS WATCHED (Dec 24): the live push ledger is the
+    # source of truth for live entries; a coin absent from the watch list (or
+    # tombstoned) is still adopted here so its hold end, stop and goal fire.
+    try:
+        _lp_added = _sync_live_push_watch(watch)
+        if _lp_added:
+            logger.info("LIVE PUSH WATCH: adopted %d open live push row(s): %s",
+                        len(_lp_added), ", ".join(sorted(_lp_added)))
+    except Exception as _lp_exc:
+        logger.warning("LIVE PUSH WATCH sync failed: %s", _lp_exc)
     # Timing feedback: keep the losing-trade tally current as trades close.
     try:
         _tf.auto_refresh()
@@ -9592,28 +9898,38 @@ def contest_light(exchange, cfg):
         if not should_exit and entry > 0 and live > 0:
             _usd_now = (live / entry - 1.0) * size
             try:
-                import contest_account as _ca_l
-                _acct_l = _ca_l.load_state()
-                _stop_usd = float(w.get("hard_stop_usd") or 0.0)
-                if _stop_usd <= 0.0:
-                    _stop_usd = _hard_stop_usd(entry, size, _ca_l.buffer(_acct_l))
-                if w.get("hm_mode") == "opportunistic":
-                    # THE OPPORTUNISTIC HARD STOP (user ask, Oct 1): the
-                    # exit watch IS the authority and judges this position
-                    # against a 2% fixed stop — tighter than the half-buffer
-                    # rule (the strict risk control the opportunistic mode's
-                    # lower bar pays for). Only ever TIGHTENS: the classic
-                    # stop stands when the buffer is the smaller number.
-                    _hm_stop = max(float(entry) * float(_ca_l.HAIL_MARY_OPP_HARD_STOP_PCT) / 100.0, 5.0)
-                    if _hm_stop < _stop_usd:
-                        _stop_usd = _hm_stop
-            except Exception:
-                _stop_usd = max((float(cfg.challenge_balance) * 0.03) * 0.5, 5.0)
-            if _usd_now <= -_stop_usd:
+                _sp_w = float(w.get("stop_pct") or 0.0)
+            except (TypeError, ValueError):
+                _sp_w = 0.0
+            if _sp_w > 0.0:
+                # A live push row stops at the price the push named.
+                _stop_usd = size * _sp_w / 100.0
+                _hm_stop_why = f"the push's own -{_sp_w:g}% stop"
+            else:
+                try:
+                    import contest_account as _ca_l
+                    _acct_l = _ca_l.load_state()
+                    _stop_usd = float(w.get("hard_stop_usd") or 0.0)
+                    if _stop_usd <= 0.0:
+                        _stop_usd = _hard_stop_usd(entry, size, _ca_l.buffer(_acct_l))
+                    if w.get("hm_mode") == "opportunistic":
+                        # THE OPPORTUNISTIC HARD STOP (user ask, Oct 1): the
+                        # exit watch IS the authority and judges this position
+                        # against a 2% fixed stop — tighter than the half-buffer
+                        # rule (the strict risk control the opportunistic mode's
+                        # lower bar pays for). Only ever TIGHTENS: the classic
+                        # stop stands when the buffer is the smaller number.
+                        _hm_stop = max(float(entry) * float(_ca_l.HAIL_MARY_OPP_HARD_STOP_PCT) / 100.0, 5.0)
+                        if _hm_stop < _stop_usd:
+                            _stop_usd = _hm_stop
+                    _hm_stop_why = ("the opportunistic hard stop"
+                                    if w.get("hm_mode") == "opportunistic"
+                                    else "half the platform death-line buffer")
+                except Exception:
+                    _stop_usd = max((float(cfg.challenge_balance) * 0.03) * 0.5, 5.0)
+                    _hm_stop_why = "half the platform death-line buffer"
+            if _stop_usd > 0 and _usd_now <= -_stop_usd:
                 should_exit = True
-                _hm_stop_why = ("the opportunistic hard stop"
-                                if w.get("hm_mode") == "opportunistic"
-                                else "half the platform death-line buffer")
                 reason = (f"STOPPED OUT — down ${abs(_usd_now):.0f} (the stop is "
                           f"-${_stop_usd:.0f} — {_hm_stop_why}). "
                           f"The trade failed — get out, wait for the next one.")
@@ -10042,10 +10358,23 @@ def contest_light(exchange, cfg):
                 # everything): GET OUT stays Mira's voice, the urgency
                 # rides the rate and the exclamation marks — "Get out
                 # now!" — nothing more.
+                _exit_tkey = None
+                _wtid = w.get("trade_id") or w.get("ledger_trade_id")
+                if _wtid:
+                    _rl = str(reason).lower()
+                    if "breakout reached" in _rl:
+                        _ek = "exit-breakout"
+                    elif "time expired" in _rl:
+                        _ek = "exit-time"
+                    elif "trend broke" in _rl:
+                        _ek = "exit-trend"
+                    else:
+                        _ek = "exit"
+                    _exit_tkey = f"{_wtid}|{_ek}"
                 _speak_server(f"Get out now! Sell {asset}! {_why}"
                               f"I'll base-call the next one the moment it sets up — no clock-waiting!", rate=1,
                               push_text=_push_txt, push_title=SCOUT_PRO_TITLE,
-                              signal_side="exit")
+                              signal_side="exit", trade_key=_exit_tkey)
             # ── AUTO-CLOSE AT FIRE TIME (Sep 21, user rule: "after the
             # 'Get out Now' fires a popup, it closes the virtual trade and
             # counts the PnL so the brain can learn from the results every
