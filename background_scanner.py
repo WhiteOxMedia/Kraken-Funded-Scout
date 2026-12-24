@@ -6592,7 +6592,8 @@ def _record_push_result(kind: str, ok: bool, http_code, error,
                         book: str | None = None,
                         trade_id: str | None = None,
                         pnl_usd=None,
-                        record_file: str | None = None) -> dict:
+                        record_file: str | None = None,
+                        buy_push_age_min: float | None = None) -> dict:
     """Append one push result and write the same line to the log.
 
     Never raises: a record that cannot be written must not stop a push.
@@ -6620,6 +6621,8 @@ def _record_push_result(kind: str, ok: bool, http_code, error,
         "pnl_usd": (round(float(pnl_usd), 2)
                     if pnl_usd is not None else None),
         "phone_skipped": (str(skipped) if skipped else None),
+        "buy_push_age_min": (round(float(buy_push_age_min), 2)
+                             if buy_push_age_min is not None else None),
     }
     _path = record_file or PUSH_RESULTS_FILE
     try:
@@ -7730,6 +7733,20 @@ def _open_live_push_rows(rows=None) -> list[dict]:
     return out
 
 
+def _age_minutes_from_iso(iso_value, now_ts: float | None = None):
+    """Age in minutes of an ISO timestamp at now (None when unparseable)."""
+    if not iso_value:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(iso_value).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=MST)
+        return max(0.0, (float(now_ts if now_ts is not None else time.time())
+                         - dt.timestamp()) / 60.0)
+    except Exception:
+        return None
+
+
 def _live_push_hold_minutes(row: dict, entry_iso: str | None = None):
     """Hold length for an open live push row.
 
@@ -7821,6 +7838,7 @@ def _live_push_watch_row(r: dict) -> dict | None:
         stop_frac = 0.0
     added = r.get("entry_time") or r.get("time")
     hold_min, hold_src = _live_push_hold_minutes(r, added)
+    age_min = _age_minutes_from_iso(added)
     tid = str(r.get("trade_id") or r.get("trade_key") or ""
               ).split("|", 1)[0]
     row = {
@@ -7844,6 +7862,7 @@ def _live_push_watch_row(r: dict) -> dict | None:
         "trade_id": tid,
         "entry_push_id": r.get("push_id"),
         "hold_source": hold_src,
+        "buy_push_age_min": (round(age_min, 2) if age_min is not None else None),
     }
     if stop_frac > 0:
         row["stop_pct"] = stop_frac * 100.0
@@ -7852,6 +7871,16 @@ def _live_push_watch_row(r: dict) -> dict | None:
             "LIVE PUSH WATCH: %s %s has no hold length in its text or "
             "stored hold minutes — tracking it anyway with no hold end",
             pair, tid or "?")
+    # STALE ADOPTION (Dec 24): a push adopted after its own hold end, or
+    # older than 24 hours, is closed in the record only. The phone must not
+    # buzz for a sell the user can no longer act on.
+    stale_hold = bool(age_min is not None and hold_min > 0 and age_min > hold_min)
+    stale_24h = bool(age_min is not None and age_min > 24 * 60.0)
+    if stale_hold or stale_24h:
+        row["record_only"] = True
+        row["phone_skipped"] = "stale_adopt"
+        row["stale_hold_expired"] = stale_hold
+        row["stale_over_24h"] = stale_24h
     return row
 
 
@@ -7901,6 +7930,56 @@ def _live_push_closed_in_watch(r: dict) -> bool:
     return False
 
 
+def _record_stale_adopt_exit(pair: str, w: dict, reason: str,
+                             live: float, push_text: str) -> dict:
+    """Write the exit row and its cause for a stale adopted push, no phone.
+
+    The row is closed in the record only: push_results carries
+    phone_skipped="stale_adopt", and the push ledger gets a closed exit row
+    with delivery="record_only" plus the buy-push age in minutes.
+    """
+    tid = str(w.get("trade_id") or "").split("|", 1)[0]
+    _rl = str(reason).lower()
+    if "breakout reached" in _rl:
+        _ek = "exit-breakout"
+    elif "time expired" in _rl:
+        _ek = "exit-time"
+    elif "trend broke" in _rl:
+        _ek = "exit-trend"
+    else:
+        _ek = "exit"
+    _tkey = f"{tid}|{_ek}" if tid else _ek
+    _age = _age_minutes_from_iso(w.get("added") or w.get("opened_ts"))
+    if _age is None:
+        try:
+            _age = float(w.get("buy_push_age_min"))
+        except (TypeError, ValueError):
+            _age = None
+    try:
+        _record_push_result(
+            _ek, False, None, "record only: stale_adopt", "not sent",
+            SCOUT_PRO_TITLE, trade_key=_tkey, skipped="stale_adopt",
+            text=push_text, mode="live", trade_id=tid or None,
+            buy_push_age_min=_age)
+    except Exception as _pr_exc:
+        logger.warning("stale adopt push-result write failed for %s: %s",
+                       pair, _pr_exc)
+    try:
+        import scout_trade_ledger as _ld
+        _ld.record_push(
+            side="exit", pair=pair, ts=time.time(),
+            price=float(live), price_source="stale_adopt_record_only",
+            rule=reason, rule_detail=push_text, kind=_ek,
+            trade_id=tid or None, trade_key=_tkey,
+            context=_ld.live_context(), delivery="record_only",
+            dry_run=False, phone_skipped="stale_adopt")
+    except Exception as _ld_exc:
+        logger.warning("stale adopt ledger exit write failed (%s, %s): %s",
+                       _ek, pair, _ld_exc)
+    return {"kind": _ek, "trade_key": _tkey,
+            "buy_push_age_min": (_age if _age is not None else None)}
+
+
 def _sync_live_push_watch(watch: dict) -> dict:
     """Adopt every open live push into the exit watch, whatever its coin.
 
@@ -7937,6 +8016,13 @@ def _sync_live_push_watch(watch: dict) -> dict:
             (f"-{row['stop_pct']:g}%" if row.get("stop_pct") else "none"),
             (f"{row['window_min']:g} min ({row.get('hold_source')})"
              if row.get("window_min") else "none"))
+        if row.get("phone_skipped") == "stale_adopt":
+            logger.info(
+                "LIVE PUSH WATCH: %s %s is a STALE ADOPT (age %.0f min, hold %s) "
+                "— closing in the record only, phone_skipped=stale_adopt",
+                pair, row.get("trade_id") or "?",
+                float(row.get("buy_push_age_min") or 0.0),
+                (f"{row['window_min']:g} min" if row.get("window_min") else "none"))
     if added:
         if not _save_contest_watch(added, fresh_keys=list(added)):
             logger.warning("LIVE PUSH WATCH: watch save failed for %s",
@@ -9651,6 +9737,12 @@ def contest_light(exchange, cfg):
                                pair, _lost_m)
             continue
 
+        # A stale adopted live push closes in the record only and never
+        # touches the phone, not even the Scout Pro buy-qualification hook.
+        _stale_record_only = bool(
+            w.get("record_only")
+            and str(w.get("phone_skipped") or "") == "stale_adopt")
+
         # ── LIVENESS STAMP (Sep 22, user: "a silent watcher is noticeable
         # instead of invisible"): the console reads this per-pair stamp
         # and shows the check's age — a watcher gone silent (dead ticker,
@@ -9676,23 +9768,24 @@ def contest_light(exchange, cfg):
         # this row's REAL net PnL reaches +$1.00 is the entry time the
         # console and the balance tracker use, and it is when the BUY popup
         # held at signal time finally fires. Priced off this cycle's `live`.
-        try:
-            _spro = _scout_pro_profit_stamp(w, pair, live)
-            if _spro:
-                dirty = True
-                try:
-                    notify_push_qualification(pair, w, _spro, live)
-                except Exception as _pq_exc:
-                    logger.debug("push qualification notice skipped for %s: %s",
-                                 pair, _pq_exc)
-                if str(w.get("source") or "") == RACER_WATCH_SOURCE:
-                    # The racer owns its exits and its own push timing; the
-                    # watch only prices the paper row and stamps the crossing.
-                    continue
-                _fire_pending_buy(pair, w, _spro, live)
-        except Exception as _spro_exc:
-            logger.warning("Scout Pro +$1.00 stamp failed for %s: %s",
-                           pair, _spro_exc)
+        if not _stale_record_only:
+            try:
+                _spro = _scout_pro_profit_stamp(w, pair, live)
+                if _spro:
+                    dirty = True
+                    try:
+                        notify_push_qualification(pair, w, _spro, live)
+                    except Exception as _pq_exc:
+                        logger.debug("push qualification notice skipped for %s: %s",
+                                     pair, _pq_exc)
+                    if str(w.get("source") or "") == RACER_WATCH_SOURCE:
+                        # The racer owns its exits and its own push timing; the
+                        # watch only prices the paper row and stamps the crossing.
+                        continue
+                    _fire_pending_buy(pair, w, _spro, live)
+            except Exception as _spro_exc:
+                logger.warning("Scout Pro +$1.00 stamp failed for %s: %s",
+                               pair, _spro_exc)
 
         # THE RACER OWNS ITS EXITS (Dec 20): racer_live records its own close
         # through record_racer_exit. The scanner watch row is for pricing and
@@ -9710,6 +9803,32 @@ def contest_light(exchange, cfg):
         # the committed fixed rules)
         should_exit = False
         reason = ""
+        if _stale_record_only:
+            _stale_age = _age_minutes_from_iso(w.get("added") or w.get("opened_ts"))
+            if _stale_age is None:
+                try:
+                    _stale_age = float(w.get("buy_push_age_min") or 0.0)
+                except (TypeError, ValueError):
+                    _stale_age = 0.0
+            _stale_hold = float(w.get("window_min") or 0.0)
+            if _stale_hold > 0 and _stale_age > _stale_hold:
+                _stale_pct = (float(live) / float(entry) - 1.0) * 100.0
+                _stale_goal = float(w.get("goal_pct") or 0.0)
+                reason = (
+                    f"TIME EXPIRED — NO BREAKOUT: {_stale_age:.0f} min of a "
+                    f"{_stale_hold:g}-minute plan; price {_stale_pct:+.1f}% vs "
+                    f"the +{_stale_goal:.1f}% breakout goal. Stale push adopted "
+                    f"past its hold end — closed in the record only.")
+            else:
+                reason = (
+                    f"STALE ADOPT — open push is {_stale_age / 60.0:.1f} hours "
+                    f"old (over 24 hours); closed in the record only.")
+            should_exit = True
+            logger.info(
+                "LIVE PUSH STALE ADOPT: %s closing in the record only (age %.0f min, "
+                "hold %s) — phone_skipped=stale_adopt",
+                pair, _stale_age,
+                (f"{_stale_hold:g} min" if _stale_hold > 0 else "none"))
         _edge_row = str(w.get("source") or "") == "bounce_live"
         _floor = {}
         try:
@@ -10181,7 +10300,7 @@ def contest_light(exchange, cfg):
                       f"(cap {LOST_ROW_MIN:.0f}); the trail ran on a stale "
                       f"peak, so this is the watch recovering the row, "
                       f"not a signal")
-        if should_exit:
+        if should_exit and not _stale_record_only:
             try:
                 _hs_tf, _hs_tf_reason = _hard_stop_breached(w, live)
                 if _hs_tf:
@@ -10199,7 +10318,7 @@ def contest_light(exchange, cfg):
                     reason = ""
             except Exception as _tf_exc:
                 logger.warning("timing feedback exit check failed for %s: %s — fail-open", pair, _tf_exc)
-        else:
+        elif not should_exit:
             try:
                 if _tf.clear_exit_pending(w):
                     dirty = True
@@ -10217,7 +10336,7 @@ def contest_light(exchange, cfg):
             # is bypassed outright (the account-killer outranks every
             # window and every arm gate).
             _hs_breach, _hs_reason = _hard_stop_breached(w, live)
-            if _hs_breach:
+            if _hs_breach and not _stale_record_only:
                 reason = _hs_reason   # the reason IS the hard stop
             # ── THE PROTECTED-EXTENSION SEAM (Sep 27, exit_extension.py):
             # the machinery always ASKS before it closes — the module
@@ -10230,7 +10349,9 @@ def contest_light(exchange, cfg):
             # BYPASS (the 09:52 major): a breached death line never asks.
             _had_stamp = isinstance(w.get("exit_extension"), dict)
             _floor_exit = bool(_floor.get("exit_warning"))
-            if _hs_breach or _floor_exit:
+            if _stale_record_only:
+                v_ext, why_ext = "exit", "stale adoption — record only"
+            elif _hs_breach or _floor_exit:
                 v_ext, why_ext = "exit", (
                     "death-floor bypass — the GET OUT warning outranks every "
                     "hold window" if _floor_exit else
@@ -10371,10 +10492,16 @@ def contest_light(exchange, cfg):
                     else:
                         _ek = "exit"
                     _exit_tkey = f"{_wtid}|{_ek}"
-                _speak_server(f"Get out now! Sell {asset}! {_why}"
-                              f"I'll base-call the next one the moment it sets up — no clock-waiting!", rate=1,
-                              push_text=_push_txt, push_title=SCOUT_PRO_TITLE,
-                              signal_side="exit", trade_key=_exit_tkey)
+                if _stale_record_only:
+                    logger.info(
+                        "GET OUT RECORD ONLY (stale_adopt): %s — %s; no phone call",
+                        pair, reason)
+                    _record_stale_adopt_exit(pair, w, reason, live, _push_txt)
+                else:
+                    _speak_server(f"Get out now! Sell {asset}! {_why}"
+                                  f"I'll base-call the next one the moment it sets up — no clock-waiting!", rate=1,
+                                  push_text=_push_txt, push_title=SCOUT_PRO_TITLE,
+                                  signal_side="exit", trade_key=_exit_tkey)
             # ── AUTO-CLOSE AT FIRE TIME (Sep 21, user rule: "after the
             # 'Get out Now' fires a popup, it closes the virtual trade and
             # counts the PnL so the brain can learn from the results every
@@ -10432,6 +10559,7 @@ def contest_light(exchange, cfg):
                         except Exception as _sgx_e:
                             logger.debug("survival guard record failed: %s", _sgx_e)
                     _held_min = ""
+                    _buy_age_tr = _age_minutes_from_iso(w.get("added") or w.get("opened_ts"))
                     try:
                         _added = w.get("added")
                         if _added:
@@ -10451,6 +10579,9 @@ def contest_light(exchange, cfg):
                             "note": ("" if _applied else _note),
                             "goal_pct": _goal_x,
                             "held_min": _held_min,
+                            "buy_push_age_min": (round(_buy_age_tr, 2)
+                                                 if _buy_age_tr is not None else None),
+                            "phone_skipped": ("stale_adopt" if _stale_record_only else None),
                             "closed_by": "getout",
                             "exit_reason": reason[:200],
                             "push_ts": w.get("push_ts"),

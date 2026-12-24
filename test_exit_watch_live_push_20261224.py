@@ -275,6 +275,17 @@ def raw_watch():
     return json.loads(WATCH_FILE.read_text(encoding="utf-8"))
 
 
+def age_watch_row(pair: str, minutes_old: float):
+    """Move an already-adopted watch row's entry time back in the test."""
+    doc = raw_watch()
+    row = doc.get(pair)
+    assert isinstance(row, dict), doc.get(pair)
+    added = (datetime.now(MST) - timedelta(minutes=minutes_old)).isoformat()
+    row["added"] = added
+    row["opened_ts"] = added
+    WATCH_FILE.write_text(json.dumps(doc, indent=1), encoding="utf-8")
+
+
 def run_light(prices):
     b.contest_light(FakeEx(prices), CFG)
 
@@ -282,9 +293,12 @@ def run_light(prices):
 def test_hold_end_not_on_watch():
     print("== 1. coin not on watch list, hold end passed -> TIME EXPIRED exit + push ==")
     reset({"ADA/USD": None, "SOL/USD": None})
-    added = datetime.now(MST) - timedelta(hours=13)
+    # Adopt fresh (1 hour old, hold 720m), then let the hold end pass.
+    added = datetime.now(MST) - timedelta(hours=1)
     buy = add_buy("ADA", 100.0, 500.0, added)
-    run_light({"ADA/USD": 100.20})   # inside goal +0.8% and stop -5%
+    run_light({"ADA/USD": 100.20})   # adopt fresh, inside levels -> no exit yet
+    age_watch_row("ADA/USD", 13 * 60)
+    run_light({"ADA/USD": 100.20})   # inside goal +0.8% and stop -5%, hold now due
     rows = ledger_rows()
     ex = [r for r in rows if r.get("side") == "exit"
           and r.get("trade_id") == buy["trade_id"]]
@@ -373,12 +387,14 @@ def test_hold_from_text_or_stored_or_missing():
     # 5a. text-only hold ("get out by HH:MM"), no stored hold field.
     reset({"LTC/USD": None})
     now = datetime.now(MST)
-    added = now - timedelta(hours=13)
+    added = now - timedelta(hours=1)
     out_clock = (added + timedelta(minutes=720)).strftime("%H:%M")
     add_buy("LTC", 100.0, 500.0, added, include_hold=False,
             rule_detail=f"Buy LTC Now\nout 100.80 · stop 95.00\n"
                         f"get out by {out_clock}")
-    run_light({"LTC/USD": 100.10})
+    run_light({"LTC/USD": 100.10})   # adopt fresh at 60m of the 720m plan
+    age_watch_row("LTC/USD", 13 * 60)
+    run_light({"LTC/USD": 100.10})   # hold end now due
     ex = [r for r in ledger_rows() if r.get("side") == "exit"]
     check("5.1 text 'get out by HH:MM' gives the hold length and TIME EXPIRED fires",
           len(ex) == 1 and ex[0].get("kind") == "exit-time"
@@ -387,9 +403,11 @@ def test_hold_from_text_or_stored_or_missing():
 
     # 5b. stored hold minutes with no text clock (covered in case 1; assert here).
     reset({"ADA/USD": None})
-    added = now - timedelta(hours=13)
+    added = now - timedelta(hours=1)
     add_buy("ADA", 100.0, 500.0, added, include_hold=True, hold=720,
             rule_detail="Buy ADA Now\nwhy: TEST stored hold")
+    run_light({"ADA/USD": 100.10})   # adopt fresh
+    age_watch_row("ADA/USD", 13 * 60)
     run_light({"ADA/USD": 100.10})
     ex = [r for r in ledger_rows() if r.get("side") == "exit"]
     check("5.2 stored hold minutes gives 720 min and TIME EXPIRED fires",
@@ -425,9 +443,11 @@ def test_exit_push_only_after_its_own_buy_sent():
     add_buy("ETC", 100.0, 500.0, added_a, trade_id=tid_a, delivery="sent")
     add_closed_exit("ETC", tid_a, 100.0, 101.0, added_a)
     # The open trade's buy push did NOT send.
-    added_b = now - timedelta(hours=13)
+    added_b = now - timedelta(hours=1)
     buy_b = add_buy("ETC", 100.0, 500.0, added_b, delivery="failed")
-    run_light({"ETC/USD": 100.10})
+    run_light({"ETC/USD": 100.10})   # adopt fresh (not stale_adopt)
+    age_watch_row("ETC/USD", 13 * 60)
+    run_light({"ETC/USD": 100.10})   # hold end now due
     # The watch still closes the trade and records the exit text.
     tr = [r for r in trade_rows() if r.get("pair") == "ETC/USD"]
     check("6.1 watch still closes the trade (exit row in contest trades)",
@@ -455,6 +475,88 @@ def test_exit_push_only_after_its_own_buy_sent():
           (len(tr2), len(PUSHES), len(CALLS)))
 
 
+def test_stale_adoption_record_only():
+    print("== 7. stale adopted push (30 hours old, past hold) -> record only, 0 phone calls ==")
+    reset({"ADA/USD": None, "SOL/USD": None})
+    now = datetime.now(MST)
+    added = now - timedelta(hours=30)
+    buy = add_buy("ADA", 100.0, 500.0, added, hold=720)
+    run_light({"ADA/USD": 100.10})
+    ex = [r for r in ledger_rows() if r.get("side") == "exit"
+          and r.get("trade_id") == buy["trade_id"]]
+    check("7.1 exit row written in the ledger (record only)",
+          len(ex) == 1 and ex[0].get("delivery") == "record_only", ex)
+    check("7.2 exit row cause is TIME EXPIRED (kind exit-time)",
+          bool(ex) and ex[0].get("kind") == "exit-time"
+          and "TIME EXPIRED" in str(ex[0].get("rule_detail") or ""), ex)
+    check("7.3 exit row records phone_skipped stale_adopt",
+          bool(ex) and ex[0].get("phone_skipped") == "stale_adopt", ex)
+    age = float(ex[0].get("buy_push_age_min")) if ex and ex[0].get("buy_push_age_min") is not None else -1
+    check("7.4 exit row records buy-push age in minutes (~1800)",
+          1799.0 <= age <= 1801.0, ex[0].get("buy_push_age_min") if ex else None)
+    res = [r for r in result_rows() if r.get("phone_skipped") == "stale_adopt"]
+    check("7.5 push result records phone_skipped stale_adopt and not sent",
+          len(res) == 1 and res[0].get("sent") is False,
+          result_rows()[-2:])
+    check("7.6 0 phone calls made", len(CALLS) == 0, len(CALLS))
+    tr = [r for r in trade_rows() if r.get("pair") == "ADA/USD"]
+    check("7.7 auto-close row records cause, age and stale_adopt",
+          len(tr) == 1 and "TIME EXPIRED" in str(tr[0].get("exit_reason") or "")
+          and tr[0].get("phone_skipped") == "stale_adopt"
+          and tr[0].get("buy_push_age_min") is not None, tr)
+    run_light({"ADA/USD": 100.10})
+    ex2 = [r for r in ledger_rows() if r.get("side") == "exit"]
+    check("7.8 stale close is not repeated on the next cycle",
+          len(ex2) == 1 and len(trade_rows()) == 1 and len(CALLS) == 0,
+          (len(ex2), len(trade_rows()), len(CALLS)))
+
+    print("== 8. fresh trade (2 hours old), hold end passes -> still pushes its exit ==")
+    reset({"XRP/USD": None})
+    added = now - timedelta(hours=2)
+    buy = add_buy("XRP", 100.0, 500.0, added, hold=180)
+    run_light({"XRP/USD": 100.10})   # adopt fresh (120m < 180m hold)
+    wrow = raw_watch().get("XRP/USD")
+    check("8.1 fresh 2-hour-old push is tracked, not marked stale",
+          isinstance(wrow, dict) and wrow.get("source") == "live_push"
+          and not wrow.get("record_only") and not wrow.get("phone_skipped"), wrow)
+    check("8.2 fresh adoption makes no exit row yet",
+          not [r for r in ledger_rows() if r.get("side") == "exit"])
+    age_watch_row("XRP/USD", 4 * 60)
+    run_light({"XRP/USD": 100.10})   # hold end now passes
+    ex = [r for r in ledger_rows() if r.get("side") == "exit"
+          and r.get("trade_id") == buy["trade_id"]]
+    check("8.3 fresh trade hold end still pushes its exit",
+          len(ex) == 1 and ex[0].get("delivery") == "sent"
+          and ex[0].get("kind") == "exit-time", ex)
+    check("8.4 fresh exit sent to phone and not marked stale_adopt",
+          len(CALLS) == 1 and len(PUSHES) == 1
+          and all(r.get("phone_skipped") != "stale_adopt" for r in result_rows()),
+          (len(CALLS), result_rows()[-2:]))
+    age = float(ex[0].get("buy_push_age_min")) if ex and ex[0].get("buy_push_age_min") is not None else -1
+    check("8.5 fresh exit row records buy-push age in minutes (~120)",
+          119.0 <= age <= 123.0, ex[0].get("buy_push_age_min") if ex else None)
+
+    print("== 9. stale trade with no hold field -> stays off the phone ==")
+    reset({"AVAX/USD": None})
+    added = now - timedelta(hours=30)
+    buy = add_buy("AVAX", 100.0, 500.0, added, include_hold=False,
+                  rule_detail="Buy AVAX Now\nwhy: TEST stale no hold")
+    run_light({"AVAX/USD": 100.10})
+    ex = [r for r in ledger_rows() if r.get("side") == "exit"
+          and r.get("trade_id") == buy["trade_id"]]
+    check("9.1 stale no-hold exit row written record only",
+          len(ex) == 1 and ex[0].get("delivery") == "record_only"
+          and "STALE ADOPT" in str(ex[0].get("rule_detail") or ""), ex)
+    check("9.2 stale no-hold exit row records stale_adopt and age",
+          bool(ex) and ex[0].get("phone_skipped") == "stale_adopt"
+          and ex[0].get("buy_push_age_min") is not None, ex)
+    check("9.3 stale no-hold trade makes 0 phone calls",
+          len(CALLS) == 0, len(CALLS))
+    check("9.4 stale no-hold trade auto-closed in the record",
+          len([r for r in trade_rows() if r.get("pair") == "AVAX/USD"]) == 1,
+          trade_rows())
+
+
 def main():
     check("0.1 scanner _speak_server carries trade_key to the push path",
           "trade_key" in inspect.signature(b._speak_server).parameters
@@ -466,6 +568,7 @@ def main():
     test_inside_levels_no_exit()
     test_hold_from_text_or_stored_or_missing()
     test_exit_push_only_after_its_own_buy_sent()
+    test_stale_adoption_record_only()
     print(f"\nRESULT: {'ALL PASS' if not FAILS else str(len(FAILS)) + ' FAILED: ' + str(FAILS)}")
     raise SystemExit(1 if FAILS else 0)
 
