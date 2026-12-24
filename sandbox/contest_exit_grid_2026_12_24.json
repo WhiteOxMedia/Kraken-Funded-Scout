@@ -1,0 +1,2106 @@
+{
+ "created_at": "2026-12-24T16:55:56+00:00",
+ "paper_only": true,
+ "entry": {
+  "threshold_pct": 2.5,
+  "lookback_min": 24
+ },
+ "tape": {
+  "file": "C:\\Users\\birds\\Workspace\\scout_sandbox\\race_bars_combined_2026_01_01_now.npz",
+  "minutes": 512730,
+  "start_utc": "2026-01-01T00:00:00+00:00",
+  "end_exclusive_utc": "2026-12-23T01:30:00+00:00"
+ },
+ "contest": {
+  "start_bal": 1000.0,
+  "target_bal": 1120.0,
+  "floor_bal": 970.0,
+  "order_usd": 1000.0,
+  "starts": "every 5th day, days 0..355 (72 starts)",
+  "stake_note": "fixed $1,000 per trade, no compounding: a pass needs +$120 net, a floor touch -$30 net; a tighter stop shrinks each loss in dollars and a tighter goal shrinks each win in dollars",
+  "coins_tested": [
+   "BTCUSD",
+   "ETHUSD",
+   "AVAXUSD",
+   "ADAUSD",
+   "NEARUSD",
+   "SOLUSD",
+   "UNIUSD",
+   "XRPUSD",
+   "SUIUSD",
+   "TAOUSD",
+   "TRXUSD",
+   "HYPEUSD",
+   "ZECUSD"
+  ],
+  "coins_left_out": [
+   "LINKUSD",
+   "BCHUSD",
+   "DOGEUSD",
+   "ARBUSD",
+   "AAVEUSD",
+   "BNBUSD",
+   "CRVUSD",
+   "DOTUSD",
+   "FILUSD",
+   "GRASSUSD",
+   "HBARUSD",
+   "INJUSD",
+   "KAITOUSD",
+   "LDOUSD",
+   "LTCUSD",
+   "MOODENGUSD",
+   "PNUTUSD",
+   "SUSD",
+   "TRUMPUSD",
+   "WLDUSD",
+   "ALGOUSD",
+   "APTUSD",
+   "ATOMUSD",
+   "ETCUSD",
+   "JTOUSD",
+   "JUPUSD",
+   "ONDOUSD",
+   "OPUSD",
+   "POLUSD",
+   "POPCATUSD",
+   "RENDERUSD",
+   "STXUSD",
+   "TIAUSD",
+   "WIFUSD",
+   "AIXBTUSD",
+   "ASTERUSD",
+   "FARTCOINUSD",
+   "PENGUUSD",
+   "PUMPUSD",
+   "VIRTUALUSD",
+   "XPLUSD"
+  ],
+  "inventory": {
+   "BTCUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "ETHUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "LINKUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (54137 bars, partial)"
+   },
+   "BCHUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-22 partial from Trades backfill (3726 bars); live cache 2026-12-21..2026-12-24 (4392 bars, partial)"
+   },
+   "DOGEUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume)"
+   },
+   "ARBUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume); live cache 2026-09-03..2026-12-24 (53490 bars, partial)"
+   },
+   "AAVEUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-21 partial from Trades backfill (3754 bars); live cache 2026-12-21..2026-12-24 (4392 bars, partial)"
+   },
+   "AVAXUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "BNBUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-20 partial from Trades backfill (5473 bars); live cache 2026-12-21..2026-12-24 (4392 bars, partial)"
+   },
+   "CRVUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (42947 bars, partial)"
+   },
+   "DOTUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (56449 bars, partial)"
+   },
+   "FILUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (39932 bars, partial)"
+   },
+   "GRASSUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (27505 bars, partial)"
+   },
+   "ADAUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "HBARUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume); live cache 2026-09-03..2026-12-24 (49844 bars, partial)"
+   },
+   "INJUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-11-07 partial from Trades backfill (78431 bars); live cache 2026-12-21..2026-12-24 (4390 bars, partial)"
+   },
+   "KAITOUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-12-24 partial from Trades backfill (18779 bars); live cache 2026-12-21..2026-12-24 (4390 bars, partial)"
+   },
+   "LDOUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (32888 bars, partial)"
+   },
+   "LTCUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (58906 bars, partial)"
+   },
+   "MOODENGUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (31453 bars, partial)"
+   },
+   "NEARUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "PNUTUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-29 partial from Trades backfill (2977 bars); live cache 2026-12-21..2026-12-24 (4374 bars, partial)"
+   },
+   "SOLUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "SUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-10-13..2026-12-24 (104695 bars, partial)"
+   },
+   "TRUMPUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-12-21..2026-12-24 (4731 bars, partial)"
+   },
+   "UNIUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "WLDUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (46663 bars, partial)"
+   },
+   "XRPUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "ALGOUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume); live cache 2026-09-03..2026-12-24 (47967 bars, partial)"
+   },
+   "APTUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (42777 bars, partial)"
+   },
+   "ATOMUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (43077 bars, partial)"
+   },
+   "ETCUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-12-21..2026-12-24 (4732 bars, partial)"
+   },
+   "JTOUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-11-14 partial from Trades backfill (51033 bars); live cache 2026-12-21..2026-12-24 (4390 bars, partial)"
+   },
+   "JUPUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (42338 bars, partial)"
+   },
+   "ONDOUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (52348 bars, partial)"
+   },
+   "OPUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (39673 bars, partial)"
+   },
+   "POLUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (40932 bars, partial)"
+   },
+   "POPCATUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-22 partial from Trades backfill (1997 bars); live cache 2026-12-21..2026-12-24 (4390 bars, partial)"
+   },
+   "RENDERUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (44534 bars, partial)"
+   },
+   "STXUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-25 partial from Trades backfill (3684 bars); live cache 2026-12-21..2026-12-24 (4390 bars, partial)"
+   },
+   "SUIUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "TAOUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "TIAUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (47770 bars, partial)"
+   },
+   "TRXUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "WIFUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (42960 bars, partial)"
+   },
+   "AIXBTUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-12-01 partial from Trades backfill (3842 bars); live cache 2026-10-13..2026-12-24 (104695 bars, partial)"
+   },
+   "ASTERUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-25 partial from Trades backfill (3355 bars); live cache 2026-12-21..2026-12-24 (4392 bars, partial)"
+   },
+   "FARTCOINUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume); live cache 2026-09-03..2026-12-24 (44158 bars, partial)"
+   },
+   "HYPEUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "PENGUUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume); live cache 2026-09-03..2026-12-24 (49446 bars, partial)"
+   },
+   "PUMPUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume); live cache 2026-09-03..2026-12-24 (48220 bars, partial)"
+   },
+   "VIRTUALUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-21 partial from Trades backfill (1770 bars); live cache 2026-12-21..2026-12-24 (4389 bars, partial)"
+   },
+   "XPLUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (42772 bars, partial)"
+   },
+   "ZECUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   }
+  },
+  "fill_drag_rule": "qty=$1000/entry; excess over entry 5m bar volume fills at that bar's high; excess over exit 5m bar volume fills at that bar's low; own coin round-trip spread"
+ },
+ "grid": {
+  "goals_pct": [
+   0.75,
+   1.0,
+   1.5,
+   2.0
+  ],
+  "stops_pct": [
+   -0.4,
+   -0.6,
+   -0.8,
+   -1.0
+  ],
+  "holds_min": [
+   60,
+   180
+  ]
+ },
+ "rows": [
+  {
+   "goal_pct": 0.75,
+   "stop_pct": -0.4,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 4337,
+    "trades_per_day": 12.18,
+    "win_rate": 0.3417,
+    "wins": 1482,
+    "net_usd": -2785.24,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 6.88,
+    "starts": 72,
+    "passes": 0,
+    "pass_pct": 0.0,
+    "median_days_to_pass": null,
+    "best_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "floor_touches": 71,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 941.84,
+    "outcomes": {
+     "stop": 2854,
+     "goal": 1481,
+     "time": 2
+    }
+   },
+   "with_fill_drag": {
+    "trades": 4337,
+    "trades_per_day": 12.18,
+    "win_rate": 0.3417,
+    "wins": 1482,
+    "net_usd": -2792.13,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 6.88,
+    "starts": 72,
+    "passes": 0,
+    "pass_pct": 0.0,
+    "median_days_to_pass": null,
+    "best_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "floor_touches": 71,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 941.84,
+    "outcomes": {
+     "stop": 2854,
+     "goal": 1481,
+     "time": 2
+    }
+   },
+   "outcomes": {
+    "stop": 2854,
+    "goal": 1481,
+    "time": 2
+   }
+  },
+  {
+   "goal_pct": 0.75,
+   "stop_pct": -0.4,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 4337,
+    "trades_per_day": 12.18,
+    "win_rate": 0.3417,
+    "wins": 1482,
+    "net_usd": -2788.66,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 6.96,
+    "starts": 72,
+    "passes": 0,
+    "pass_pct": 0.0,
+    "median_days_to_pass": null,
+    "best_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "floor_touches": 71,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 941.84,
+    "outcomes": {
+     "stop": 2855,
+     "goal": 1481,
+     "time": 1
+    }
+   },
+   "with_fill_drag": {
+    "trades": 4337,
+    "trades_per_day": 12.18,
+    "win_rate": 0.3417,
+    "wins": 1482,
+    "net_usd": -2795.62,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 6.96,
+    "starts": 72,
+    "passes": 0,
+    "pass_pct": 0.0,
+    "median_days_to_pass": null,
+    "best_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "floor_touches": 71,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 941.84,
+    "outcomes": {
+     "stop": 2855,
+     "goal": 1481,
+     "time": 1
+    }
+   },
+   "outcomes": {
+    "stop": 2855,
+    "goal": 1481,
+    "time": 1
+   }
+  },
+  {
+   "goal_pct": 0.75,
+   "stop_pct": -0.6,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 3602,
+    "trades_per_day": 10.116,
+    "win_rate": 0.4287,
+    "wins": 1544,
+    "net_usd": -2728.59,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 2.47,
+    "starts": 72,
+    "passes": 1,
+    "pass_pct": 1.39,
+    "median_days_to_pass": 6.7889,
+    "best_days_to_pass": 6.7889,
+    "worst_days_to_pass": 6.7889,
+    "floor_touches": 69,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 945.33,
+    "outcomes": {
+     "stop": 2052,
+     "goal": 1540,
+     "time": 10
+    }
+   },
+   "with_fill_drag": {
+    "trades": 3602,
+    "trades_per_day": 10.116,
+    "win_rate": 0.4287,
+    "wins": 1544,
+    "net_usd": -2731.06,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 2.47,
+    "starts": 72,
+    "passes": 1,
+    "pass_pct": 1.39,
+    "median_days_to_pass": 6.7889,
+    "best_days_to_pass": 6.7889,
+    "worst_days_to_pass": 6.7889,
+    "floor_touches": 69,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 945.33,
+    "outcomes": {
+     "stop": 2052,
+     "goal": 1540,
+     "time": 10
+    }
+   },
+   "outcomes": {
+    "stop": 2052,
+    "goal": 1540,
+    "time": 10
+   }
+  },
+  {
+   "goal_pct": 0.75,
+   "stop_pct": -0.6,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 3602,
+    "trades_per_day": 10.116,
+    "win_rate": 0.4289,
+    "wins": 1545,
+    "net_usd": -2719.74,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 2.47,
+    "starts": 72,
+    "passes": 1,
+    "pass_pct": 1.39,
+    "median_days_to_pass": 6.7889,
+    "best_days_to_pass": 6.7889,
+    "worst_days_to_pass": 6.7889,
+    "floor_touches": 69,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 945.33,
+    "outcomes": {
+     "stop": 2057,
+     "goal": 1545
+    }
+   },
+   "with_fill_drag": {
+    "trades": 3602,
+    "trades_per_day": 10.116,
+    "win_rate": 0.4289,
+    "wins": 1545,
+    "net_usd": -2722.2,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 2.47,
+    "starts": 72,
+    "passes": 1,
+    "pass_pct": 1.39,
+    "median_days_to_pass": 6.7889,
+    "best_days_to_pass": 6.7889,
+    "worst_days_to_pass": 6.7889,
+    "floor_touches": 69,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 945.33,
+    "outcomes": {
+     "stop": 2057,
+     "goal": 1545
+    }
+   },
+   "outcomes": {
+    "stop": 2057,
+    "goal": 1545
+   }
+  },
+  {
+   "goal_pct": 0.75,
+   "stop_pct": -0.8,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 3119,
+    "trades_per_day": 8.76,
+    "win_rate": 0.4947,
+    "wins": 1543,
+    "net_usd": -2601.41,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 3.26,
+    "starts": 72,
+    "passes": 2,
+    "pass_pct": 2.78,
+    "median_days_to_pass": 7.4028,
+    "best_days_to_pass": 6.6063,
+    "worst_days_to_pass": 8.1993,
+    "floor_touches": 70,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 942.64,
+    "outcomes": {
+     "stop": 1555,
+     "goal": 1534,
+     "time": 30
+    }
+   },
+   "with_fill_drag": {
+    "trades": 3119,
+    "trades_per_day": 8.76,
+    "win_rate": 0.4947,
+    "wins": 1543,
+    "net_usd": -2604.67,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 3.26,
+    "starts": 72,
+    "passes": 2,
+    "pass_pct": 2.78,
+    "median_days_to_pass": 7.4028,
+    "best_days_to_pass": 6.6063,
+    "worst_days_to_pass": 8.1993,
+    "floor_touches": 70,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 942.64,
+    "outcomes": {
+     "stop": 1555,
+     "goal": 1534,
+     "time": 30
+    }
+   },
+   "outcomes": {
+    "stop": 1555,
+    "goal": 1534,
+    "time": 30
+   }
+  },
+  {
+   "goal_pct": 0.75,
+   "stop_pct": -0.8,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 3116,
+    "trades_per_day": 8.751,
+    "win_rate": 0.4971,
+    "wins": 1549,
+    "net_usd": -2560.19,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 7.05,
+    "starts": 72,
+    "passes": 2,
+    "pass_pct": 2.78,
+    "median_days_to_pass": 4.9028,
+    "best_days_to_pass": 3.1993,
+    "worst_days_to_pass": 6.6063,
+    "floor_touches": 70,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 942.64,
+    "outcomes": {
+     "stop": 1566,
+     "goal": 1549,
+     "time": 1
+    }
+   },
+   "with_fill_drag": {
+    "trades": 3116,
+    "trades_per_day": 8.751,
+    "win_rate": 0.4971,
+    "wins": 1549,
+    "net_usd": -2567.24,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 7.05,
+    "starts": 72,
+    "passes": 2,
+    "pass_pct": 2.78,
+    "median_days_to_pass": 4.9028,
+    "best_days_to_pass": 3.1993,
+    "worst_days_to_pass": 6.6063,
+    "floor_touches": 70,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 942.64,
+    "outcomes": {
+     "stop": 1566,
+     "goal": 1549,
+     "time": 1
+    }
+   },
+   "outcomes": {
+    "stop": 1566,
+    "goal": 1549,
+    "time": 1
+   }
+  },
+  {
+   "goal_pct": 0.75,
+   "stop_pct": -1.0,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 2813,
+    "trades_per_day": 7.9,
+    "win_rate": 0.5464,
+    "wins": 1537,
+    "net_usd": -2473.06,
+    "avg_drag_usd": 0.004,
+    "total_drag_usd": 11.6,
+    "starts": 72,
+    "passes": 4,
+    "pass_pct": 5.56,
+    "median_days_to_pass": 9.9083,
+    "best_days_to_pass": 2.4083,
+    "worst_days_to_pass": 17.3972,
+    "floor_touches": 68,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 952.61,
+    "outcomes": {
+     "stop": 1237,
+     "goal": 1524,
+     "time": 52
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2813,
+    "trades_per_day": 7.9,
+    "win_rate": 0.5464,
+    "wins": 1537,
+    "net_usd": -2484.66,
+    "avg_drag_usd": 0.004,
+    "total_drag_usd": 11.6,
+    "starts": 72,
+    "passes": 4,
+    "pass_pct": 5.56,
+    "median_days_to_pass": 9.9083,
+    "best_days_to_pass": 2.4083,
+    "worst_days_to_pass": 17.3972,
+    "floor_touches": 68,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 952.61,
+    "outcomes": {
+     "stop": 1237,
+     "goal": 1524,
+     "time": 52
+    }
+   },
+   "outcomes": {
+    "stop": 1237,
+    "goal": 1524,
+    "time": 52
+   }
+  },
+  {
+   "goal_pct": 0.75,
+   "stop_pct": -1.0,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 2800,
+    "trades_per_day": 7.864,
+    "win_rate": 0.5507,
+    "wins": 1542,
+    "net_usd": -2428.4,
+    "avg_drag_usd": 0.006,
+    "total_drag_usd": 15.87,
+    "starts": 72,
+    "passes": 4,
+    "pass_pct": 5.56,
+    "median_days_to_pass": 9.909,
+    "best_days_to_pass": 2.4083,
+    "worst_days_to_pass": 17.4083,
+    "floor_touches": 68,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 949.05,
+    "outcomes": {
+     "stop": 1255,
+     "goal": 1542,
+     "time": 3
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2800,
+    "trades_per_day": 7.864,
+    "win_rate": 0.5507,
+    "wins": 1542,
+    "net_usd": -2444.27,
+    "avg_drag_usd": 0.006,
+    "total_drag_usd": 15.87,
+    "starts": 72,
+    "passes": 4,
+    "pass_pct": 5.56,
+    "median_days_to_pass": 9.909,
+    "best_days_to_pass": 2.4083,
+    "worst_days_to_pass": 17.4083,
+    "floor_touches": 68,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 949.05,
+    "outcomes": {
+     "stop": 1255,
+     "goal": 1542,
+     "time": 3
+    }
+   },
+   "outcomes": {
+    "stop": 1255,
+    "goal": 1542,
+    "time": 3
+   }
+  },
+  {
+   "goal_pct": 1.0,
+   "stop_pct": -0.4,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 3779,
+    "trades_per_day": 10.613,
+    "win_rate": 0.2913,
+    "wins": 1101,
+    "net_usd": -1946.28,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 5.78,
+    "starts": 72,
+    "passes": 1,
+    "pass_pct": 1.39,
+    "median_days_to_pass": 6.6063,
+    "best_days_to_pass": 6.6063,
+    "worst_days_to_pass": 6.6063,
+    "floor_touches": 70,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 947.98,
+    "outcomes": {
+     "stop": 2676,
+     "goal": 1098,
+     "time": 5
+    }
+   },
+   "with_fill_drag": {
+    "trades": 3779,
+    "trades_per_day": 10.613,
+    "win_rate": 0.2913,
+    "wins": 1101,
+    "net_usd": -1952.06,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 5.78,
+    "starts": 72,
+    "passes": 1,
+    "pass_pct": 1.39,
+    "median_days_to_pass": 6.6063,
+    "best_days_to_pass": 6.6063,
+    "worst_days_to_pass": 6.6063,
+    "floor_touches": 70,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 947.98,
+    "outcomes": {
+     "stop": 2676,
+     "goal": 1098,
+     "time": 5
+    }
+   },
+   "outcomes": {
+    "stop": 2676,
+    "goal": 1098,
+    "time": 5
+   }
+  },
+  {
+   "goal_pct": 1.0,
+   "stop_pct": -0.4,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 3778,
+    "trades_per_day": 10.61,
+    "win_rate": 0.2909,
+    "wins": 1099,
+    "net_usd": -1954.56,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 5.85,
+    "starts": 72,
+    "passes": 1,
+    "pass_pct": 1.39,
+    "median_days_to_pass": 6.6063,
+    "best_days_to_pass": 6.6063,
+    "worst_days_to_pass": 6.6063,
+    "floor_touches": 70,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 947.98,
+    "outcomes": {
+     "stop": 2679,
+     "goal": 1099
+    }
+   },
+   "with_fill_drag": {
+    "trades": 3778,
+    "trades_per_day": 10.61,
+    "win_rate": 0.2909,
+    "wins": 1099,
+    "net_usd": -1960.42,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 5.85,
+    "starts": 72,
+    "passes": 1,
+    "pass_pct": 1.39,
+    "median_days_to_pass": 6.6063,
+    "best_days_to_pass": 6.6063,
+    "worst_days_to_pass": 6.6063,
+    "floor_touches": 70,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 947.98,
+    "outcomes": {
+     "stop": 2679,
+     "goal": 1099
+    }
+   },
+   "outcomes": {
+    "stop": 2679,
+    "goal": 1099
+   }
+  },
+  {
+   "goal_pct": 1.0,
+   "stop_pct": -0.6,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 3118,
+    "trades_per_day": 8.757,
+    "win_rate": 0.3724,
+    "wins": 1161,
+    "net_usd": -1948.89,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 3.1,
+    "starts": 72,
+    "passes": 3,
+    "pass_pct": 4.17,
+    "median_days_to_pass": 6.6063,
+    "best_days_to_pass": 1.7889,
+    "worst_days_to_pass": 8.1854,
+    "floor_touches": 68,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 943.88,
+    "outcomes": {
+     "stop": 1947,
+     "goal": 1149,
+     "time": 22
+    }
+   },
+   "with_fill_drag": {
+    "trades": 3118,
+    "trades_per_day": 8.757,
+    "win_rate": 0.3724,
+    "wins": 1161,
+    "net_usd": -1951.99,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 3.1,
+    "starts": 72,
+    "passes": 3,
+    "pass_pct": 4.17,
+    "median_days_to_pass": 6.6063,
+    "best_days_to_pass": 1.7889,
+    "worst_days_to_pass": 8.1854,
+    "floor_touches": 68,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 943.88,
+    "outcomes": {
+     "stop": 1947,
+     "goal": 1149,
+     "time": 22
+    }
+   },
+   "outcomes": {
+    "stop": 1947,
+    "goal": 1149,
+    "time": 22
+   }
+  },
+  {
+   "goal_pct": 1.0,
+   "stop_pct": -0.6,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 3115,
+    "trades_per_day": 8.748,
+    "win_rate": 0.3717,
+    "wins": 1158,
+    "net_usd": -1953.44,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 3.1,
+    "starts": 72,
+    "passes": 4,
+    "pass_pct": 5.56,
+    "median_days_to_pass": 7.4007,
+    "best_days_to_pass": 1.7889,
+    "worst_days_to_pass": 16.7757,
+    "floor_touches": 67,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 943.88,
+    "outcomes": {
+     "stop": 1957,
+     "goal": 1156,
+     "time": 2
+    }
+   },
+   "with_fill_drag": {
+    "trades": 3115,
+    "trades_per_day": 8.748,
+    "win_rate": 0.3717,
+    "wins": 1158,
+    "net_usd": -1956.54,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 3.1,
+    "starts": 72,
+    "passes": 4,
+    "pass_pct": 5.56,
+    "median_days_to_pass": 7.4007,
+    "best_days_to_pass": 1.7889,
+    "worst_days_to_pass": 16.7757,
+    "floor_touches": 67,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 943.88,
+    "outcomes": {
+     "stop": 1957,
+     "goal": 1156,
+     "time": 2
+    }
+   },
+   "outcomes": {
+    "stop": 1957,
+    "goal": 1156,
+    "time": 2
+   }
+  },
+  {
+   "goal_pct": 1.0,
+   "stop_pct": -0.8,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 2677,
+    "trades_per_day": 7.518,
+    "win_rate": 0.4341,
+    "wins": 1162,
+    "net_usd": -1955.85,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 4.4,
+    "starts": 72,
+    "passes": 6,
+    "pass_pct": 8.33,
+    "median_days_to_pass": 7.399,
+    "best_days_to_pass": 1.7799,
+    "worst_days_to_pass": 13.1958,
+    "floor_touches": 65,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 950.86,
+    "outcomes": {
+     "stop": 1487,
+     "goal": 1143,
+     "time": 47
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2677,
+    "trades_per_day": 7.518,
+    "win_rate": 0.4341,
+    "wins": 1162,
+    "net_usd": -1960.25,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 4.4,
+    "starts": 72,
+    "passes": 6,
+    "pass_pct": 8.33,
+    "median_days_to_pass": 7.399,
+    "best_days_to_pass": 1.7799,
+    "worst_days_to_pass": 13.1958,
+    "floor_touches": 65,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 950.86,
+    "outcomes": {
+     "stop": 1487,
+     "goal": 1143,
+     "time": 47
+    }
+   },
+   "outcomes": {
+    "stop": 1487,
+    "goal": 1143,
+    "time": 47
+   }
+  },
+  {
+   "goal_pct": 1.0,
+   "stop_pct": -0.8,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 2674,
+    "trades_per_day": 7.51,
+    "win_rate": 0.4357,
+    "wins": 1165,
+    "net_usd": -1893.39,
+    "avg_drag_usd": 0.004,
+    "total_drag_usd": 9.46,
+    "starts": 72,
+    "passes": 5,
+    "pass_pct": 6.94,
+    "median_days_to_pass": 6.6049,
+    "best_days_to_pass": 1.7799,
+    "worst_days_to_pass": 13.1972,
+    "floor_touches": 66,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 950.86,
+    "outcomes": {
+     "stop": 1506,
+     "goal": 1164,
+     "time": 4
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2674,
+    "trades_per_day": 7.51,
+    "win_rate": 0.4357,
+    "wins": 1165,
+    "net_usd": -1902.86,
+    "avg_drag_usd": 0.004,
+    "total_drag_usd": 9.46,
+    "starts": 72,
+    "passes": 5,
+    "pass_pct": 6.94,
+    "median_days_to_pass": 6.6049,
+    "best_days_to_pass": 1.7799,
+    "worst_days_to_pass": 13.1972,
+    "floor_touches": 66,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 950.86,
+    "outcomes": {
+     "stop": 1506,
+     "goal": 1164,
+     "time": 4
+    }
+   },
+   "outcomes": {
+    "stop": 1506,
+    "goal": 1164,
+    "time": 4
+   }
+  },
+  {
+   "goal_pct": 1.0,
+   "stop_pct": -1.0,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 2433,
+    "trades_per_day": 6.833,
+    "win_rate": 0.4854,
+    "wins": 1181,
+    "net_usd": -1790.56,
+    "avg_drag_usd": 0.003,
+    "total_drag_usd": 8.1,
+    "starts": 72,
+    "passes": 6,
+    "pass_pct": 8.33,
+    "median_days_to_pass": 7.7069,
+    "best_days_to_pass": 2.4007,
+    "worst_days_to_pass": 17.3694,
+    "floor_touches": 65,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 946.3,
+    "outcomes": {
+     "stop": 1198,
+     "goal": 1159,
+     "time": 76
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2433,
+    "trades_per_day": 6.833,
+    "win_rate": 0.4854,
+    "wins": 1181,
+    "net_usd": -1798.65,
+    "avg_drag_usd": 0.003,
+    "total_drag_usd": 8.1,
+    "starts": 72,
+    "passes": 6,
+    "pass_pct": 8.33,
+    "median_days_to_pass": 7.7069,
+    "best_days_to_pass": 2.4007,
+    "worst_days_to_pass": 17.3694,
+    "floor_touches": 65,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 946.3,
+    "outcomes": {
+     "stop": 1198,
+     "goal": 1159,
+     "time": 76
+    }
+   },
+   "outcomes": {
+    "stop": 1198,
+    "goal": 1159,
+    "time": 76
+   }
+  },
+  {
+   "goal_pct": 1.0,
+   "stop_pct": -1.0,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 2420,
+    "trades_per_day": 6.797,
+    "win_rate": 0.4905,
+    "wins": 1187,
+    "net_usd": -1724.04,
+    "avg_drag_usd": 0.006,
+    "total_drag_usd": 13.54,
+    "starts": 72,
+    "passes": 10,
+    "pass_pct": 13.89,
+    "median_days_to_pass": 10.6388,
+    "best_days_to_pass": 2.3208,
+    "worst_days_to_pass": 17.4007,
+    "floor_touches": 61,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 957.29,
+    "outcomes": {
+     "stop": 1227,
+     "goal": 1186,
+     "time": 7
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2420,
+    "trades_per_day": 6.797,
+    "win_rate": 0.4905,
+    "wins": 1187,
+    "net_usd": -1737.58,
+    "avg_drag_usd": 0.006,
+    "total_drag_usd": 13.54,
+    "starts": 72,
+    "passes": 10,
+    "pass_pct": 13.89,
+    "median_days_to_pass": 10.6388,
+    "best_days_to_pass": 2.3208,
+    "worst_days_to_pass": 17.4007,
+    "floor_touches": 61,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 957.29,
+    "outcomes": {
+     "stop": 1227,
+     "goal": 1186,
+     "time": 7
+    }
+   },
+   "outcomes": {
+    "stop": 1227,
+    "goal": 1186,
+    "time": 7
+   }
+  },
+  {
+   "goal_pct": 1.5,
+   "stop_pct": -0.4,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 3070,
+    "trades_per_day": 8.622,
+    "win_rate": 0.2277,
+    "wins": 699,
+    "net_usd": -1054.84,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 7.42,
+    "starts": 72,
+    "passes": 8,
+    "pass_pct": 11.11,
+    "median_days_to_pass": 8.9889,
+    "best_days_to_pass": 0.8965,
+    "worst_days_to_pass": 23.8785,
+    "floor_touches": 64,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 950.91,
+    "outcomes": {
+     "stop": 2363,
+     "time": 30,
+     "goal": 677
+    }
+   },
+   "with_fill_drag": {
+    "trades": 3070,
+    "trades_per_day": 8.622,
+    "win_rate": 0.2277,
+    "wins": 699,
+    "net_usd": -1062.26,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 7.42,
+    "starts": 72,
+    "passes": 8,
+    "pass_pct": 11.11,
+    "median_days_to_pass": 8.9889,
+    "best_days_to_pass": 0.8965,
+    "worst_days_to_pass": 23.8785,
+    "floor_touches": 64,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 950.91,
+    "outcomes": {
+     "stop": 2363,
+     "time": 30,
+     "goal": 677
+    }
+   },
+   "outcomes": {
+    "stop": 2363,
+    "time": 30,
+    "goal": 677
+   }
+  },
+  {
+   "goal_pct": 1.5,
+   "stop_pct": -0.4,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 3061,
+    "trades_per_day": 8.597,
+    "win_rate": 0.2248,
+    "wins": 688,
+    "net_usd": -1074.06,
+    "avg_drag_usd": 0.005,
+    "total_drag_usd": 14.57,
+    "starts": 72,
+    "passes": 6,
+    "pass_pct": 8.33,
+    "median_days_to_pass": 6.4305,
+    "best_days_to_pass": 0.8965,
+    "worst_days_to_pass": 23.8785,
+    "floor_touches": 66,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 954.96,
+    "outcomes": {
+     "stop": 2373,
+     "goal": 686,
+     "time": 2
+    }
+   },
+   "with_fill_drag": {
+    "trades": 3061,
+    "trades_per_day": 8.597,
+    "win_rate": 0.2248,
+    "wins": 688,
+    "net_usd": -1088.63,
+    "avg_drag_usd": 0.005,
+    "total_drag_usd": 14.57,
+    "starts": 72,
+    "passes": 5,
+    "pass_pct": 6.94,
+    "median_days_to_pass": 3.0826,
+    "best_days_to_pass": 0.8965,
+    "worst_days_to_pass": 14.7785,
+    "floor_touches": 67,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 954.96,
+    "outcomes": {
+     "stop": 2373,
+     "goal": 686,
+     "time": 2
+    }
+   },
+   "outcomes": {
+    "stop": 2373,
+    "goal": 686,
+    "time": 2
+   }
+  },
+  {
+   "goal_pct": 1.5,
+   "stop_pct": -0.6,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 2518,
+    "trades_per_day": 7.072,
+    "win_rate": 0.2983,
+    "wins": 751,
+    "net_usd": -1129.77,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 1.55,
+    "starts": 72,
+    "passes": 11,
+    "pass_pct": 15.28,
+    "median_days_to_pass": 7.6757,
+    "best_days_to_pass": 0.9292,
+    "worst_days_to_pass": 16.8917,
+    "floor_touches": 61,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 939.95,
+    "outcomes": {
+     "stop": 1748,
+     "time": 61,
+     "goal": 709
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2518,
+    "trades_per_day": 7.072,
+    "win_rate": 0.2983,
+    "wins": 751,
+    "net_usd": -1131.32,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 1.55,
+    "starts": 72,
+    "passes": 11,
+    "pass_pct": 15.28,
+    "median_days_to_pass": 7.6757,
+    "best_days_to_pass": 0.9292,
+    "worst_days_to_pass": 16.8917,
+    "floor_touches": 61,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 939.95,
+    "outcomes": {
+     "stop": 1748,
+     "time": 61,
+     "goal": 709
+    }
+   },
+   "outcomes": {
+    "stop": 1748,
+    "time": 61,
+    "goal": 709
+   }
+  },
+  {
+   "goal_pct": 1.5,
+   "stop_pct": -0.6,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 2502,
+    "trades_per_day": 7.027,
+    "win_rate": 0.2906,
+    "wins": 727,
+    "net_usd": -1263.25,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 6.11,
+    "starts": 72,
+    "passes": 8,
+    "pass_pct": 11.11,
+    "median_days_to_pass": 5.6924,
+    "best_days_to_pass": 0.9292,
+    "worst_days_to_pass": 14.6701,
+    "floor_touches": 64,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 938.04,
+    "outcomes": {
+     "stop": 1773,
+     "goal": 724,
+     "time": 5
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2502,
+    "trades_per_day": 7.027,
+    "win_rate": 0.2906,
+    "wins": 727,
+    "net_usd": -1269.37,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 6.11,
+    "starts": 72,
+    "passes": 8,
+    "pass_pct": 11.11,
+    "median_days_to_pass": 5.6924,
+    "best_days_to_pass": 0.9292,
+    "worst_days_to_pass": 14.6701,
+    "floor_touches": 64,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 938.04,
+    "outcomes": {
+     "stop": 1773,
+     "goal": 724,
+     "time": 5
+    }
+   },
+   "outcomes": {
+    "stop": 1773,
+    "goal": 724,
+    "time": 5
+   }
+  },
+  {
+   "goal_pct": 1.5,
+   "stop_pct": -0.8,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 2212,
+    "trades_per_day": 6.212,
+    "win_rate": 0.3567,
+    "wins": 789,
+    "net_usd": -1112.76,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 2.94,
+    "starts": 72,
+    "passes": 12,
+    "pass_pct": 16.67,
+    "median_days_to_pass": 7.5163,
+    "best_days_to_pass": 1.7937,
+    "worst_days_to_pass": 19.6618,
+    "floor_touches": 60,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 945.84,
+    "outcomes": {
+     "stop": 1383,
+     "time": 99,
+     "goal": 730
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2212,
+    "trades_per_day": 6.212,
+    "win_rate": 0.3567,
+    "wins": 789,
+    "net_usd": -1115.7,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 2.94,
+    "starts": 72,
+    "passes": 12,
+    "pass_pct": 16.67,
+    "median_days_to_pass": 7.5163,
+    "best_days_to_pass": 1.7937,
+    "worst_days_to_pass": 19.6618,
+    "floor_touches": 60,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 945.84,
+    "outcomes": {
+     "stop": 1383,
+     "time": 99,
+     "goal": 730
+    }
+   },
+   "outcomes": {
+    "stop": 1383,
+    "time": 99,
+    "goal": 730
+   }
+  },
+  {
+   "goal_pct": 1.5,
+   "stop_pct": -0.8,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 2194,
+    "trades_per_day": 6.162,
+    "win_rate": 0.3519,
+    "wins": 772,
+    "net_usd": -1097.07,
+    "avg_drag_usd": 0.003,
+    "total_drag_usd": 6.77,
+    "starts": 72,
+    "passes": 12,
+    "pass_pct": 16.67,
+    "median_days_to_pass": 7.8569,
+    "best_days_to_pass": 1.7937,
+    "worst_days_to_pass": 15.3882,
+    "floor_touches": 60,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 953.05,
+    "outcomes": {
+     "stop": 1418,
+     "time": 12,
+     "goal": 764
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2194,
+    "trades_per_day": 6.162,
+    "win_rate": 0.3519,
+    "wins": 772,
+    "net_usd": -1103.84,
+    "avg_drag_usd": 0.003,
+    "total_drag_usd": 6.77,
+    "starts": 72,
+    "passes": 12,
+    "pass_pct": 16.67,
+    "median_days_to_pass": 7.8569,
+    "best_days_to_pass": 1.7937,
+    "worst_days_to_pass": 15.3882,
+    "floor_touches": 60,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 953.05,
+    "outcomes": {
+     "stop": 1418,
+     "time": 12,
+     "goal": 764
+    }
+   },
+   "outcomes": {
+    "stop": 1418,
+    "time": 12,
+    "goal": 764
+   }
+  },
+  {
+   "goal_pct": 1.5,
+   "stop_pct": -1.0,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 2008,
+    "trades_per_day": 5.639,
+    "win_rate": 0.3979,
+    "wins": 799,
+    "net_usd": -1300.52,
+    "avg_drag_usd": 0.006,
+    "total_drag_usd": 11.49,
+    "starts": 72,
+    "passes": 7,
+    "pass_pct": 9.72,
+    "median_days_to_pass": 8.0799,
+    "best_days_to_pass": 3.0799,
+    "worst_days_to_pass": 17.8465,
+    "floor_touches": 65,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 958.87,
+    "outcomes": {
+     "stop": 1132,
+     "time": 142,
+     "goal": 734
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2008,
+    "trades_per_day": 5.639,
+    "win_rate": 0.3979,
+    "wins": 799,
+    "net_usd": -1312.01,
+    "avg_drag_usd": 0.006,
+    "total_drag_usd": 11.49,
+    "starts": 72,
+    "passes": 7,
+    "pass_pct": 9.72,
+    "median_days_to_pass": 8.0799,
+    "best_days_to_pass": 3.0799,
+    "worst_days_to_pass": 17.8465,
+    "floor_touches": 65,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 958.87,
+    "outcomes": {
+     "stop": 1132,
+     "time": 142,
+     "goal": 734
+    }
+   },
+   "outcomes": {
+    "stop": 1132,
+    "time": 142,
+    "goal": 734
+   }
+  },
+  {
+   "goal_pct": 1.5,
+   "stop_pct": -1.0,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 1983,
+    "trades_per_day": 5.569,
+    "win_rate": 0.3969,
+    "wins": 787,
+    "net_usd": -1289.06,
+    "avg_drag_usd": 0.008,
+    "total_drag_usd": 15.8,
+    "starts": 72,
+    "passes": 7,
+    "pass_pct": 9.72,
+    "median_days_to_pass": 8.0826,
+    "best_days_to_pass": 3.0799,
+    "worst_days_to_pass": 18.0785,
+    "floor_touches": 65,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 958.87,
+    "outcomes": {
+     "stop": 1186,
+     "time": 21,
+     "goal": 776
+    }
+   },
+   "with_fill_drag": {
+    "trades": 1983,
+    "trades_per_day": 5.569,
+    "win_rate": 0.3969,
+    "wins": 787,
+    "net_usd": -1304.86,
+    "avg_drag_usd": 0.008,
+    "total_drag_usd": 15.8,
+    "starts": 72,
+    "passes": 7,
+    "pass_pct": 9.72,
+    "median_days_to_pass": 8.0826,
+    "best_days_to_pass": 3.0799,
+    "worst_days_to_pass": 18.0785,
+    "floor_touches": 65,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 958.87,
+    "outcomes": {
+     "stop": 1186,
+     "time": 21,
+     "goal": 776
+    }
+   },
+   "outcomes": {
+    "stop": 1186,
+    "time": 21,
+    "goal": 776
+   }
+  },
+  {
+   "goal_pct": 2.0,
+   "stop_pct": -0.4,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 2678,
+    "trades_per_day": 7.521,
+    "win_rate": 0.1886,
+    "wins": 505,
+    "net_usd": -933.22,
+    "avg_drag_usd": 0.003,
+    "total_drag_usd": 7.66,
+    "starts": 72,
+    "passes": 8,
+    "pass_pct": 11.11,
+    "median_days_to_pass": 8.1326,
+    "best_days_to_pass": 0.8826,
+    "worst_days_to_pass": 23.8139,
+    "floor_touches": 64,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 931.27,
+    "outcomes": {
+     "stop": 2165,
+     "time": 65,
+     "goal": 448
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2678,
+    "trades_per_day": 7.521,
+    "win_rate": 0.1886,
+    "wins": 505,
+    "net_usd": -940.88,
+    "avg_drag_usd": 0.003,
+    "total_drag_usd": 7.66,
+    "starts": 72,
+    "passes": 8,
+    "pass_pct": 11.11,
+    "median_days_to_pass": 8.1326,
+    "best_days_to_pass": 0.8826,
+    "worst_days_to_pass": 23.8139,
+    "floor_touches": 64,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 931.27,
+    "outcomes": {
+     "stop": 2165,
+     "time": 65,
+     "goal": 448
+    }
+   },
+   "outcomes": {
+    "stop": 2165,
+    "time": 65,
+    "goal": 448
+   }
+  },
+  {
+   "goal_pct": 2.0,
+   "stop_pct": -0.4,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 2671,
+    "trades_per_day": 7.501,
+    "win_rate": 0.1808,
+    "wins": 483,
+    "net_usd": -867.45,
+    "avg_drag_usd": 0.004,
+    "total_drag_usd": 11.43,
+    "starts": 72,
+    "passes": 10,
+    "pass_pct": 13.89,
+    "median_days_to_pass": 6.5188,
+    "best_days_to_pass": 0.8826,
+    "worst_days_to_pass": 23.8139,
+    "floor_touches": 62,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 931.27,
+    "outcomes": {
+     "stop": 2187,
+     "goal": 478,
+     "time": 6
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2671,
+    "trades_per_day": 7.501,
+    "win_rate": 0.1808,
+    "wins": 483,
+    "net_usd": -878.88,
+    "avg_drag_usd": 0.004,
+    "total_drag_usd": 11.43,
+    "starts": 72,
+    "passes": 10,
+    "pass_pct": 13.89,
+    "median_days_to_pass": 6.5188,
+    "best_days_to_pass": 0.8826,
+    "worst_days_to_pass": 23.8139,
+    "floor_touches": 62,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 931.27,
+    "outcomes": {
+     "stop": 2187,
+     "goal": 478,
+     "time": 6
+    }
+   },
+   "outcomes": {
+    "stop": 2187,
+    "goal": 478,
+    "time": 6
+   }
+  },
+  {
+   "goal_pct": 2.0,
+   "stop_pct": -0.6,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 2191,
+    "trades_per_day": 6.153,
+    "win_rate": 0.2515,
+    "wins": 551,
+    "net_usd": -1091.65,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 3.04,
+    "starts": 72,
+    "passes": 12,
+    "pass_pct": 16.67,
+    "median_days_to_pass": 7.8791,
+    "best_days_to_pass": 1.6861,
+    "worst_days_to_pass": 23.8549,
+    "floor_touches": 59,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 939.95,
+    "outcomes": {
+     "stop": 1614,
+     "time": 111,
+     "goal": 466
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2191,
+    "trades_per_day": 6.153,
+    "win_rate": 0.2515,
+    "wins": 551,
+    "net_usd": -1094.7,
+    "avg_drag_usd": 0.001,
+    "total_drag_usd": 3.04,
+    "starts": 72,
+    "passes": 12,
+    "pass_pct": 16.67,
+    "median_days_to_pass": 7.8791,
+    "best_days_to_pass": 1.6861,
+    "worst_days_to_pass": 23.8549,
+    "floor_touches": 59,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 939.95,
+    "outcomes": {
+     "stop": 1614,
+     "time": 111,
+     "goal": 466
+    }
+   },
+   "outcomes": {
+    "stop": 1614,
+    "time": 111,
+    "goal": 466
+   }
+  },
+  {
+   "goal_pct": 2.0,
+   "stop_pct": -0.6,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 2163,
+    "trades_per_day": 6.075,
+    "win_rate": 0.2372,
+    "wins": 513,
+    "net_usd": -1136.46,
+    "avg_drag_usd": 0.004,
+    "total_drag_usd": 8.5,
+    "starts": 72,
+    "passes": 13,
+    "pass_pct": 18.06,
+    "median_days_to_pass": 9.2403,
+    "best_days_to_pass": 1.7757,
+    "worst_days_to_pass": 23.8549,
+    "floor_touches": 58,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 939.95,
+    "outcomes": {
+     "stop": 1647,
+     "goal": 500,
+     "time": 16
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2163,
+    "trades_per_day": 6.075,
+    "win_rate": 0.2372,
+    "wins": 513,
+    "net_usd": -1144.96,
+    "avg_drag_usd": 0.004,
+    "total_drag_usd": 8.5,
+    "starts": 72,
+    "passes": 12,
+    "pass_pct": 16.67,
+    "median_days_to_pass": 8.6614,
+    "best_days_to_pass": 1.7757,
+    "worst_days_to_pass": 23.8549,
+    "floor_touches": 59,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 939.95,
+    "outcomes": {
+     "stop": 1647,
+     "goal": 500,
+     "time": 16
+    }
+   },
+   "outcomes": {
+    "stop": 1647,
+    "goal": 500,
+    "time": 16
+   }
+  },
+  {
+   "goal_pct": 2.0,
+   "stop_pct": -0.8,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 1927,
+    "trades_per_day": 5.412,
+    "win_rate": 0.3083,
+    "wins": 594,
+    "net_usd": -990.08,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 4.54,
+    "starts": 72,
+    "passes": 13,
+    "pass_pct": 18.06,
+    "median_days_to_pass": 7.7201,
+    "best_days_to_pass": 1.6861,
+    "worst_days_to_pass": 23.8729,
+    "floor_touches": 59,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 945.28,
+    "outcomes": {
+     "stop": 1281,
+     "time": 162,
+     "goal": 484
+    }
+   },
+   "with_fill_drag": {
+    "trades": 1927,
+    "trades_per_day": 5.412,
+    "win_rate": 0.3083,
+    "wins": 594,
+    "net_usd": -994.62,
+    "avg_drag_usd": 0.002,
+    "total_drag_usd": 4.54,
+    "starts": 72,
+    "passes": 13,
+    "pass_pct": 18.06,
+    "median_days_to_pass": 7.7201,
+    "best_days_to_pass": 1.6861,
+    "worst_days_to_pass": 23.8729,
+    "floor_touches": 59,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 945.28,
+    "outcomes": {
+     "stop": 1281,
+     "time": 162,
+     "goal": 484
+    }
+   },
+   "outcomes": {
+    "stop": 1281,
+    "time": 162,
+    "goal": 484
+   }
+  },
+  {
+   "goal_pct": 2.0,
+   "stop_pct": -0.8,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 1885,
+    "trades_per_day": 5.294,
+    "win_rate": 0.2939,
+    "wins": 554,
+    "net_usd": -869.46,
+    "avg_drag_usd": 0.005,
+    "total_drag_usd": 9.6,
+    "starts": 72,
+    "passes": 14,
+    "pass_pct": 19.44,
+    "median_days_to_pass": 9.5799,
+    "best_days_to_pass": 1.7757,
+    "worst_days_to_pass": 28.0826,
+    "floor_touches": 58,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 945.28,
+    "outcomes": {
+     "stop": 1324,
+     "time": 25,
+     "goal": 536
+    }
+   },
+   "with_fill_drag": {
+    "trades": 1885,
+    "trades_per_day": 5.294,
+    "win_rate": 0.2939,
+    "wins": 554,
+    "net_usd": -879.06,
+    "avg_drag_usd": 0.005,
+    "total_drag_usd": 9.6,
+    "starts": 72,
+    "passes": 14,
+    "pass_pct": 19.44,
+    "median_days_to_pass": 9.5799,
+    "best_days_to_pass": 1.7757,
+    "worst_days_to_pass": 28.0826,
+    "floor_touches": 58,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 945.28,
+    "outcomes": {
+     "stop": 1324,
+     "time": 25,
+     "goal": 536
+    }
+   },
+   "outcomes": {
+    "stop": 1324,
+    "time": 25,
+    "goal": 536
+   }
+  },
+  {
+   "goal_pct": 2.0,
+   "stop_pct": -1.0,
+   "hold_min": 60,
+   "spread_only": {
+    "trades": 1752,
+    "trades_per_day": 4.92,
+    "win_rate": 0.3487,
+    "wins": 611,
+    "net_usd": -1233.02,
+    "avg_drag_usd": 0.004,
+    "total_drag_usd": 7.05,
+    "starts": 72,
+    "passes": 11,
+    "pass_pct": 15.28,
+    "median_days_to_pass": 8.1972,
+    "best_days_to_pass": 3.2097,
+    "worst_days_to_pass": 15.8042,
+    "floor_touches": 61,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 957.15,
+    "outcomes": {
+     "stop": 1055,
+     "time": 215,
+     "goal": 482
+    }
+   },
+   "with_fill_drag": {
+    "trades": 1752,
+    "trades_per_day": 4.92,
+    "win_rate": 0.3487,
+    "wins": 611,
+    "net_usd": -1240.07,
+    "avg_drag_usd": 0.004,
+    "total_drag_usd": 7.05,
+    "starts": 72,
+    "passes": 11,
+    "pass_pct": 15.28,
+    "median_days_to_pass": 8.1972,
+    "best_days_to_pass": 3.2097,
+    "worst_days_to_pass": 15.8042,
+    "floor_touches": 61,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 959.31,
+    "outcomes": {
+     "stop": 1055,
+     "time": 215,
+     "goal": 482
+    }
+   },
+   "outcomes": {
+    "stop": 1055,
+    "time": 215,
+    "goal": 482
+   }
+  },
+  {
+   "goal_pct": 2.0,
+   "stop_pct": -1.0,
+   "hold_min": 180,
+   "spread_only": {
+    "trades": 1713,
+    "trades_per_day": 4.811,
+    "win_rate": 0.3392,
+    "wins": 581,
+    "net_usd": -839.67,
+    "avg_drag_usd": 0.007,
+    "total_drag_usd": 12.52,
+    "starts": 72,
+    "passes": 17,
+    "pass_pct": 23.61,
+    "median_days_to_pass": 8.5778,
+    "best_days_to_pass": 1.7889,
+    "worst_days_to_pass": 15.8042,
+    "floor_touches": 55,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 954.71,
+    "outcomes": {
+     "stop": 1120,
+     "time": 32,
+     "goal": 561
+    }
+   },
+   "with_fill_drag": {
+    "trades": 1713,
+    "trades_per_day": 4.811,
+    "win_rate": 0.3392,
+    "wins": 581,
+    "net_usd": -852.19,
+    "avg_drag_usd": 0.007,
+    "total_drag_usd": 12.52,
+    "starts": 72,
+    "passes": 17,
+    "pass_pct": 23.61,
+    "median_days_to_pass": 8.5778,
+    "best_days_to_pass": 1.7889,
+    "worst_days_to_pass": 15.8042,
+    "floor_touches": 55,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 954.71,
+    "outcomes": {
+     "stop": 1120,
+     "time": 32,
+     "goal": 561
+    }
+   },
+   "outcomes": {
+    "stop": 1120,
+    "time": 32,
+    "goal": 561
+   }
+  }
+ ],
+ "answer": "Best row: goal +2.00%, stop -1.00%, hold 180m passes 17/72. Yes: 4 rows pass more than 12 of 72, the top is 17/72."
+}
