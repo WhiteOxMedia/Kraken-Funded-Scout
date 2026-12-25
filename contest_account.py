@@ -107,8 +107,48 @@ FUNDED_FLOOR_FRAC = 0.97
 FUNDED_WIN_PCT = 24.0
 PAYCHECK_GROSS_FRAC = 0.12
 PAYCHECK_NET_FRAC = 0.096
-PAYOUT_POLICY_DEFAULT = "B"
+# Recorded engine default after the 2026-12-25 funded-tuned Policy A vs B
+# replay (67 and 134 chronological starts, funded-stage tuned exits).
+# Policy A leads on the chronological score at all four tiers today:
+# lifetime net paychecks, 2+ consecutive wins, floor survival. Policy B stays
+# in the engine and is re-tested as exits change; it becomes the default for
+# a tier only on a tier where it beats Policy A on that score.
+PAYOUT_POLICY_DEFAULT_BY_TIER = {1000: "A", 10000: "A", 25000: "A", 100000: "A"}
+PAYOUT_POLICY_DEFAULT = "A"
+FUNDED_PAYOUT_POLICY_CONFIG = {
+    "recorded_at": "2026-12-25",
+    "default_by_tier": {"1k": "A", "10k": "A", "25k": "A", "100k": "A"},
+    "policy_b_retained": True,
+    "policy_b_skips_first_paycheck": True,
+    "choice_order": ["lifetime_net_paychecks_after_fees",
+                     "accounts_streak_ge2",
+                     "floor_survival_rate"],
+    "basis": ("Funded-stage tuned Policy A vs B replay (67 and 134 chronological "
+              "starts): Policy A ahead on net paychecks at all 4 tiers; Policy B "
+              "kept and re-tested as exits change"),
+    "report": "sandbox/CONTEST_FUNDED_TUNED_POLICY_AB_2026_12_25.md",
+    "tier_sample_status": {"1k": "OK", "10k": "OK", "25k": "OK",
+                           "100k": "INSUFFICIENT_SAMPLE"},
+    "note": ("$100k is INSUFFICIENT_SAMPLE: paper/shadow calibration only; "
+             "live auto-promotion is blocked until enough resolved chronological "
+             "starts are available"),
+}
 FUNDED_MIN_BUFFER_FRAC = 0.12   # above the fixed floor after any payout
+
+
+def default_payout_policy(tier: int | float | str | None = None) -> str:
+    """Recorded default payout policy for a tier (A today on all tiers)."""
+    if tier is None:
+        return PAYOUT_POLICY_DEFAULT
+    if isinstance(tier, str):
+        key = tier.strip().lower().lstrip("t")
+        if key in ("1k", "10k", "25k", "100k"):
+            tier = {"1k": 1000, "10k": 10000,
+                    "25k": 25000, "100k": 100000}[key]
+    try:
+        return PAYOUT_POLICY_DEFAULT_BY_TIER.get(int(tier), PAYOUT_POLICY_DEFAULT)
+    except (TypeError, ValueError):
+        return PAYOUT_POLICY_DEFAULT
 
 
 def account_phase(state: dict | None = None) -> str:
@@ -166,17 +206,20 @@ def funded_min_post_payout_balance(state: dict | None = None) -> float:
 
 def funded_payout_plan(principal: float, balance: float,
                        wins_completed: int = 0,
-                       policy: str | None = None) -> dict:
+                       policy: str | None = None,
+                       tier: int | float | str | None = None) -> dict:
     """Policy A/B paycheck math on a funded win.
 
-    Policy B (default) skips the 1st paycheck: gross = net = $0 and the
-    balance stays at ~1.24 * P (27% cushion above the 0.97 * P floor).
-    Later wins pay 12% gross / 9.6% net of P, capped so the post-payout
-    balance never falls below floor + 12% of P.
+    The default is the recorded per-tier choice (Policy A today on all four
+    tiers). Policy B remains available and skips the 1st paycheck: gross =
+    net = $0 and the balance stays at ~1.24 * P (27% cushion above the
+    0.97 * P floor). Later wins pay 12% gross / 9.6% net of P, capped so the
+    post-payout balance never falls below floor + 12% of P.
     """
     p = float(principal)
     bal = float(balance)
-    pol = str(policy or PAYOUT_POLICY_DEFAULT).upper()
+    default_tier = tier if tier is not None else p
+    pol = str(policy or default_payout_policy(default_tier)).upper()
     floor = round(p * FUNDED_FLOOR_FRAC, 2)
     min_post = round(p * (FUNDED_FLOOR_FRAC + FUNDED_MIN_BUFFER_FRAC), 2)
     target_gross = round(p * PAYCHECK_GROSS_FRAC, 2)
@@ -1241,7 +1284,8 @@ def _funded_standing(s: dict) -> dict:
         "funded_floor": dead,
         "funded_cycle_start": round(funded_cycle_start(s), 2),
         "funded_wins": int(s.get("funded_wins") or 0),
-        "payout_policy": str(s.get("payout_policy") or PAYOUT_POLICY_DEFAULT),
+        "payout_policy": str(s.get("payout_policy")
+                             or default_payout_policy(s.get("tier"))),
         "target_pct": FUNDED_WIN_PCT,
         "progress_pct": round(100.0 * (now / p - 1.0), 2) if p > 0 else 0.0,
         "percent_to_win": (round(100.0 * (now - p) / (p * FUNDED_WIN_PCT / 100.0), 1)
@@ -1290,7 +1334,7 @@ def promote_to_funded(tier: int | None = None,
         "funded_floor": round(p * FUNDED_FLOOR_FRAC, 2),
         "funded_cycle_start": p,
         "funded_wins": 0,
-        "payout_policy": str(policy or PAYOUT_POLICY_DEFAULT).upper(),
+        "payout_policy": str(policy or default_payout_policy(tier)).upper(),
         "funded_from_contest": str(s.get("contest_id") or ""),
         "contest_id": contest_id or now_iso,
         "updated_at": now_iso,
@@ -1320,10 +1364,11 @@ def settle_funded_win(state: dict | None = None,
         raise ValueError(
             f"funded win not reached: high {_contest_high_of(s):,.2f} < "
             f"target {funded_win_line(s):,.2f}")
-    pol = policy or s.get("payout_policy") or PAYOUT_POLICY_DEFAULT
+    pol = policy or s.get("payout_policy") or default_payout_policy(s.get("tier"))
     plan = funded_payout_plan(funded_principal(s),
                               float(s.get("current_balance") or 0.0),
-                              int(s.get("funded_wins") or 0), pol)
+                              int(s.get("funded_wins") or 0), pol,
+                              tier=s.get("tier"))
     now_iso = datetime.now(MST).isoformat()
     record = {
         "payout_id": now_iso,

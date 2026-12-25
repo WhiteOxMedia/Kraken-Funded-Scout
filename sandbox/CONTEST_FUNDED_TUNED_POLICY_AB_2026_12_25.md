@@ -33,7 +33,10 @@ Replay uses the funded-stage tuned exits and slices from `contest_funded_stage_t
 ## Plain read
 
 - Funded-order winner (67 starts): t1k A, t10k A, t25k A, t100k A.
+- **Recorded default by tier (chronological score: lifetime net paychecks, 2+ consecutive wins, floor survival):** t1k Policy A, t10k Policy A, t25k Policy A, t100k Policy A. Policy B is default only on a tier where it beats Policy A; it does not beat A on any tier today. Policy B stays in the engine and is re-tested as exits change. The engine config records this default.
+- **$100k tier: INSUFFICIENT_SAMPLE.** Paper and shadow calibration only. Live auto-promotion is blocked for $100k until it has enough resolved chronological starts to trust; $1k, $10k and $25k keep auto-promotion on.
 - Policy B keeps a larger minimum post-payout buffer (27% of P after the skipped first win vs 15% for Policy A) and pays fewer/same total paychecks because the first +24% win is retained inside the account.
-- Policy B's skipped first paycheck is the intended trade: lower early net cash, higher floor survival / buffer. The exact per-tier net difference is in the tables above.
+- The 134-start grid agrees with the 67-start default choice at every tier.
+- **Auto-promotion is paper-state only and does not overwrite live exit rules.** Live rule stays locked.
 - Entry fees are included once per contest start in lifetime net paychecks.
 

@@ -859,5 +859,30 @@
     "at": "2026-12-16T16:52:11.522335+00:00",
     "reason": "owner approved candidate ID 71 live with raw live entry timing: thrust 24m +2.5%, fixed +0.8% goal, stop 5%, hold 720 min, half1 + 3step, risk percent 5%, no gate, no_rotate, all 13 coins. Do not change active_setting again without asking him.",
     "setting_sha256": "4c2b72b10c5c88b64685f0323fd85f56cb3f86178a6d5dcb610350eca9106ded"
+  },
+  "funded_payout_policy": {
+    "recorded_at": "2026-12-25",
+    "default_by_tier": {
+      "1k": "A",
+      "10k": "A",
+      "25k": "A",
+      "100k": "A"
+    },
+    "policy_b_retained": true,
+    "policy_b_skips_first_paycheck": true,
+    "choice_order": [
+      "lifetime_net_paychecks_after_fees",
+      "accounts_streak_ge2",
+      "floor_survival_rate"
+    ],
+    "basis": "Funded-stage tuned Policy A vs B replay (67 and 134 chronological starts): Policy A ahead on net paychecks at all 4 tiers; Policy B kept and re-tested as exits change",
+    "report": "sandbox/CONTEST_FUNDED_TUNED_POLICY_AB_2026_12_25.md",
+    "tier_sample_status": {
+      "1k": "OK",
+      "10k": "OK",
+      "25k": "OK",
+      "100k": "INSUFFICIENT_SAMPLE"
+    },
+    "note": "$100k is INSUFFICIENT_SAMPLE: paper/shadow calibration only; live auto-promotion blocked until enough resolved chronological starts"
   }
 }

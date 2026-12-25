@@ -5,13 +5,23 @@
 > −3% floor) is a required step, not the goal. Priorities, in order:
 > 1. consecutive funded wins (2+);
 > 2. floor survival (contest −3%; funded floor fixed at 0.97 × principal);
-> 3. keeping the initial drawdown buffer by skipping the 1st funded paycheck
->    (Policy B, account holds ~1.24 × P after the first win).
+> 3. keeping the initial drawdown buffer (Policy B skips the 1st funded
+>    paycheck and holds ~1.24 × P after the first win).
 >
 > Funded mode: starts fresh at principal P, fixed floor 0.97 × P (never
 > ratchets), win target +24% of P, paycheck 12% gross / 9.6% net (80% player
 > split). Contest entry fees: $1k $20, $10k $90, $25k $250, $100k $1,000.
 > All rankings use chronological paths only (no reshuffled Monte Carlo).
+>
+> **Recorded payout default (2026-12-25).** The funded-stage tuned Policy A
+> vs B replay (67 and 134 chronological starts; lifetime net paychecks, 2+
+> consecutive wins, floor survival) puts **Policy A ahead at all four tiers**.
+> Policy A is the recorded default at $1k, $10k, $25k and $100k today. Policy B
+> stays in the engine and is re-tested as exits change; it becomes a tier's
+> default only where it beats Policy A on that chronological score.
+> **$100k is INSUFFICIENT_SAMPLE**: paper and shadow calibration only; live
+> auto-promotion is blocked for $100k until enough resolved chronological
+> starts are available. Auto-promotion stays on for $1k, $10k and $25k.
 
 Written 2026-11-19. **Revised twice.** Every constant was refitted on data before 2026-10-19 only
 and reported on anchors after it (§7); then the book was rebuilt on the challenge's LIQUID universe,

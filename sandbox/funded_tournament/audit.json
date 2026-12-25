@@ -7,5 +7,41 @@
     "metrics": {},
     "setting_sha256": "4ceb58119a59a6c7d97c7e3d31f6080c1c9aedd05b95e5ffdd3e79a2e7d6a52b",
     "holdout_label": "4 / 31 days \u00b7 NOT READY"
+  },
+  {
+    "at": "2026-12-25T18:38:42+00:00",
+    "action": "promotion_blocked",
+    "tier": "100k",
+    "sample_status": "INSUFFICIENT_SAMPLE",
+    "reason": "blocked: $100k tier is INSUFFICIENT_SAMPLE: paper and shadow calibration only; live auto-promotion blocked until 100 resolved chronological starts are available (currently 0); also failed: contest_pass_prerequisite, min_resolved_paths, min_forward_days, more_net_paper_paychecks",
+    "blocked_challengers": [
+      "100k_s35_TREND_UP",
+      "100k_s50_TREND_UP",
+      "100k_s65_TREND_UP",
+      "100k_s35_CHOP_RANGE",
+      "100k_s50_CHOP_RANGE",
+      "100k_s65_CHOP_RANGE",
+      "100k_s35_HIGH_VOL",
+      "100k_s50_HIGH_VOL",
+      "100k_s65_HIGH_VOL",
+      "100k_s35_RISK_OFF",
+      "100k_s50_RISK_OFF",
+      "100k_s65_RISK_OFF"
+    ],
+    "resolved_paths": {
+      "100k_s35_TREND_UP": 0,
+      "100k_s50_TREND_UP": 0,
+      "100k_s65_TREND_UP": 0,
+      "100k_s35_CHOP_RANGE": 0,
+      "100k_s50_CHOP_RANGE": 0,
+      "100k_s65_CHOP_RANGE": 0,
+      "100k_s35_HIGH_VOL": 0,
+      "100k_s50_HIGH_VOL": 0,
+      "100k_s65_HIGH_VOL": 0,
+      "100k_s35_RISK_OFF": 0,
+      "100k_s50_RISK_OFF": 0,
+      "100k_s65_RISK_OFF": 0
+    },
+    "holdout_label": "4 / 31 days \u00b7 NOT READY"
   }
 ]

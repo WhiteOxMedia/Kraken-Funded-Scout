@@ -21,7 +21,10 @@ Scout**:
   order are: lifetime net funded paper paychecks after contest entry fees,
   accounts with 2+ consecutive funded wins (streak length), fixed-floor
   survival (contest −3%; funded 0.97 × principal), and keeping the initial
-  drawdown buffer (Policy B skips the 1st funded paycheck). `scout/` holds the
+  drawdown buffer (Policy B skips the 1st funded paycheck; recorded default
+  after the 2026-12-25 funded-tuned replay is Policy A at all four tiers, with
+  Policy B kept and re-tested as exits change; $100k is INSUFFICIENT_SAMPLE
+  and blocked from live auto-promotion). `scout/` holds the
   desktop console app as it ships (`app.py`, `push_client.py`);
   `scout/engine/` is the scanner engine source (signal + execution brain:
   pair scans, entry grading, exit-ladder bot rules), merged here with its full

@@ -6,13 +6,21 @@ The primary objective is **recurring funded-account paychecks after passing
 the contest**. Passing the contest is a step, not the goal. Priorities, in
 order: (1) consecutive funded wins (2+); (2) floor survival (contest −3%;
 funded floor fixed at 0.97 × P and never ratcheted); (3) keeping the initial
-drawdown buffer by skipping the 1st funded paycheck (Policy B: the account
-holds about 1.24 × P after the first funded win, a 27% cushion above the
+drawdown buffer (Policy B skips the 1st funded paycheck: the account holds
+about 1.24 × P after the first funded win, a 27% cushion above the
 0.97 × P floor). Funded win target = +24% of P; paycheck = 12% gross / 9.6%
 net (80% player split); entry fees are $20 / $90 / $250 / $1,000 at
 $1k / $10k / $25k / $100k. Scores use chronological forward paths only —
 never reshuffled Monte Carlo. Contest pass rate is a prerequisite filter,
 not the main score.
+
+**Recorded payout default (2026-12-25):** the funded-stage tuned Policy A vs
+B replay puts Policy A ahead on the chronological score at all four tiers.
+Policy A is the default at $1k, $10k, $25k and $100k today. Policy B stays in
+the engine and is re-tested as exits change; the default moves to B only on a
+tier where B beats A on net paychecks, 2+ consecutive wins and floor survival.
+**$100k is INSUFFICIENT_SAMPLE** (paper and shadow calibration only; live
+auto-promotion blocked until enough resolved chronological starts).
 
 Source: `kraken_scout/README.md`, `SCOUT_OPS.md`, `CONTEST_BOOK.md`,
 `MONITOR_STRATEGY.md`, `docs/SCOUT_2026-12-11.md`, `RUNTIME_INVARIANTS.md`,

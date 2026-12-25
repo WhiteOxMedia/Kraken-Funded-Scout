@@ -41,6 +41,13 @@ MIN_RESOLVED_PATHS = 20
 MIN_FORWARD_DAYS = 7.0
 PROMOTION_EPS = 1e-6
 
+# Tier sample-depth guard. $100k is paper/shadow calibration only until it
+# has enough resolved chronological starts to trust a live promotion.
+INSUFFICIENT_SAMPLE_TIERS = ("100k",)
+TIER_SAMPLE_STATUS = {"1k": "OK", "10k": "OK", "25k": "OK",
+                      "100k": "INSUFFICIENT_SAMPLE"}
+MIN_RESOLVED_STARTS_100K = 100
+
 # Live guardrails for a newly promoted Champion.
 LIVE_DRAWDOWN_GUARDRAIL_PCT = 2.0      # drawdown from high/principal
 CONSECUTIVE_LOSS_GUARDRAIL = 4
@@ -225,9 +232,32 @@ def candidate_metrics(rows: list[dict], candidate_id: str) -> dict:
     return _record_metrics(rows, candidate_id)
 
 
+def tier_sample_guard(tier: str | None, challenger_metrics: dict | None) -> dict:
+    """Sample-depth guard; blocks live promotion for $100k until enough starts."""
+    tier_key = str(tier or "").lower().lstrip("t")
+    c = challenger_metrics or {}
+    resolved = int(c.get("resolved_paths") or 0)
+    if tier_key not in INSUFFICIENT_SAMPLE_TIERS:
+        return {"blocked": False, "tier": tier_key, "status": "OK",
+                "resolved_paths": resolved, "required_resolved_starts": 0}
+    enough = resolved >= MIN_RESOLVED_STARTS_100K
+    return {
+        "blocked": not enough,
+        "tier": tier_key,
+        "status": "OK" if enough else "INSUFFICIENT_SAMPLE",
+        "resolved_paths": resolved,
+        "required_resolved_starts": MIN_RESOLVED_STARTS_100K,
+        "reason": (None if enough else
+                   ("$100k tier is INSUFFICIENT_SAMPLE: paper and shadow calibration "
+                    f"only; live auto-promotion blocked until {MIN_RESOLVED_STARTS_100K} "
+                    f"resolved chronological starts are available (currently {resolved})")),
+    }
+
+
 def can_promote(champion_metrics: dict, challenger_metrics: dict,
                 min_resolved_paths: int = MIN_RESOLVED_PATHS,
-                min_days: float = MIN_FORWARD_DAYS) -> dict:
+                min_days: float = MIN_FORWARD_DAYS,
+                tier: str | None = None) -> dict:
     """Safe promotion bar on fresh forward chronological paper data."""
     c = challenger_metrics or {}
     ch = champion_metrics or {}
@@ -241,14 +271,27 @@ def can_promote(champion_metrics: dict, challenger_metrics: dict,
     cs = fs._floor_survival(c)
     chs = fs._floor_survival(ch)
     checks["equal_or_better_floor_survival"] = bool(cs >= chs - PROMOTION_EPS)
+    sample = tier_sample_guard(tier, c)
+    checks["tier_sample_sufficient"] = not sample["blocked"]
     ok = all(checks.values())
     failed = [k for k, v in checks.items() if not v]
+    if ok:
+        reason = "all guardrails passed"
+    elif sample["blocked"]:
+        reason = "blocked: " + sample["reason"]
+        others = [k for k in failed if k != "tier_sample_sufficient"]
+        if others:
+            reason += "; also failed: " + ", ".join(others)
+    else:
+        reason = "blocked: " + ", ".join(failed)
     return {
         "promote": ok,
         "checks": checks,
         "failed": failed,
-        "reason": ("all guardrails passed" if ok
-                   else "blocked: " + ", ".join(failed)),
+        "reason": reason,
+        "tier": sample["tier"],
+        "tier_sample_status": sample["status"],
+        "tier_sample": sample,
         "challenger_net_paychecks_usd": cnet,
         "champion_net_paychecks_usd": chnet,
         "challenger_floor_survival": round(cs, 6),
@@ -296,20 +339,27 @@ def challenger_specs(tiers: dict | None = None) -> list[dict]:
         for regime in REGIMES:
             for slice_frac in FUNDED_1K_SLICE_TESTS:
                 cid = f"{tier_key}_s{int(round(slice_frac * 100))}_{regime}"
+                sample_status = TIER_SAMPLE_STATUS.get(tier_key, "OK")
                 out.append({
                     "id": cid,
                     "tier": tier_key,
                     "principal": float(principal),
                     "regime": regime,
                     "slice_frac": float(slice_frac),
-                    "policy": "B",
+                    "policy": "A",
+                    "policy_b_retained": True,
                     "contested_tier": True,
+                    "sample_status": sample_status,
+                    "paper_only": sample_status == "INSUFFICIENT_SAMPLE",
+                    "live_promotion": ("BLOCKED_INSUFFICIENT_SAMPLE"
+                                       if sample_status == "INSUFFICIENT_SAMPLE"
+                                       else "ALLOWED"),
                 })
     return out
 
 
 def paper_funded_path(trades: list[dict], spec: dict,
-                      policy: str = "B") -> list[dict]:
+                      policy: str | None = None) -> list[dict]:
     """Paper-trade a Challenger on a chronological live trade list.
 
     Each trade: {"ts": iso/epoch, "net_frac": return fraction after cost}
@@ -319,6 +369,7 @@ def paper_funded_path(trades: list[dict], spec: dict,
     """
     p = float(spec.get("principal") or 1000.0)
     slice_frac = float(spec.get("slice_frac") or 0.0)
+    policy = str(policy or spec.get("policy") or "A").upper()
     tier = spec.get("tier")
     regime = str(spec.get("regime") or "UNKNOWN")
     cid = str(spec.get("id") or "challenger")
@@ -365,7 +416,7 @@ def paper_funded_path(trades: list[dict], spec: dict,
             return rows
         while bal >= target - 1e-9:
             wins += 1
-            if policy.upper() == "B" and wins == 1:
+            if policy == "B" and wins == 1:
                 gross = 0.0
             else:
                 gross = min(gross_pay, max(0.0, bal - min_post))
@@ -509,12 +560,21 @@ class FundedTournament:
         hstatus = self.update_holdout(now)
         decisions = []
         best = None
+        blocked_sample = []
         for cid, spec in (self.state.get("challengers") or {}).items():
             met = candidate_metrics(rows, cid)
             spec["metrics"] = met
-            gate = can_promote(champ_metrics, met, min_resolved_paths, min_days)
+            tier = spec.get("tier")
+            gate = can_promote(champ_metrics, met, min_resolved_paths, min_days,
+                               tier=tier)
             decisions.append({"challenger_id": cid, "promote": gate["promote"],
-                              "gate": gate, "metrics": met})
+                              "tier": tier, "gate": gate, "metrics": met})
+            if gate.get("tier_sample_status") == "INSUFFICIENT_SAMPLE":
+                blocked_sample.append({
+                    "challenger_id": cid, "tier": tier,
+                    "resolved_paths": met.get("resolved_paths"),
+                    "reason": gate["reason"],
+                })
             if gate["promote"]:
                 key = fs.score_key(met)
                 if best is None or key > best[0]:
@@ -522,6 +582,23 @@ class FundedTournament:
         result = {"champion": champ.get("id"), "champion_metrics": champ_metrics,
                   "decisions": decisions, "promoted": None,
                   "holdout": hstatus}
+        if blocked_sample:
+            tier_key = str(blocked_sample[0].get("tier") or "100k")
+            sample_reason = next(
+                (b["reason"] for b in blocked_sample if b.get("reason")),
+                "$100k tier is INSUFFICIENT_SAMPLE: paper/shadow calibration only")
+            ev_block = self.audit("promotion_blocked", {
+                "tier": tier_key,
+                "sample_status": "INSUFFICIENT_SAMPLE",
+                "reason": sample_reason,
+                "blocked_challengers": [b["challenger_id"] for b in blocked_sample],
+                "resolved_paths": {b["challenger_id"]: b["resolved_paths"]
+                                   for b in blocked_sample},
+                "holdout_label": hstatus["label"],
+            })
+            result["blocked_audit"] = ev_block
+            result["blocked_sample"] = blocked_sample
+            self.save()
         if promote and best is not None:
             _, cid, met, gate = best
             prior = copy.deepcopy(champ)
@@ -593,7 +670,10 @@ class FundedTournament:
         for spec in specs:
             cid = spec.get("id")
             if cid:
-                self.state.setdefault("challengers", {})[cid] = copy.deepcopy(spec)
+                cur = self.state.setdefault("challengers", {}).get(cid) or {}
+                merged = copy.deepcopy(cur)
+                merged.update(copy.deepcopy(spec))
+                self.state["challengers"][cid] = merged
         self.save()
 
     def status(self, now=None) -> dict:
@@ -602,6 +682,8 @@ class FundedTournament:
             "prior_champion": (self.state.get("prior_champion") or {}).get("id"),
             "defensive": bool(self.state.get("defensive")),
             "challengers": sorted((self.state.get("challengers") or {}).keys()),
+            "tier_sample_status": dict(TIER_SAMPLE_STATUS),
+            "last_daily_at": self.state.get("last_daily_at"),
             "holdout": holdout_status(now=now),
         }
 
@@ -748,10 +830,21 @@ def run_daily(state_dir: Path | str | None = None, now=None,
             "setting_sha256": init.get("setting_sha256"),
             "holdout_label": holdout_status(now=now)["label"],
         })
-    if not t.state.get("challengers"):
-        t.add_challengers(challenger_specs())
+    # Register/refresh the tier x regime x slice grid, preserving any existing
+    # setting/metrics on a Challenger while updating sample-depth flags.
+    for spec in challenger_specs():
+        cid = spec.get("id")
+        cur = (t.state.get("challengers") or {}).get(cid) or {}
+        merged = copy.deepcopy(cur)
+        merged.update(copy.deepcopy(spec))
+        t.state.setdefault("challengers", {})[cid] = merged
     res = t.score_candidates(now=now, min_resolved_paths=min_paths,
                              min_days=min_days, promote=True)
+    t.state["last_daily_at"] = _iso(_parse_ts(now) if now is not None else None)
+    t.state["last_daily_holdout"] = res["holdout"]["label"]
+    t.state["last_daily_promoted"] = res.get("promoted")
+    t.state["last_daily_blocked_sample"] = len(res.get("blocked_sample") or [])
+    t.save()
     return {"state": t.state, "result": res}
 
 

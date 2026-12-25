@@ -1,11 +1,30 @@
 {
-  "created_at": "2026-12-25T18:20:20Z",
+  "created_at": "2026-12-25T18:41:23Z",
   "paper_only": true,
   "live_state_touched": false,
   "chronological_only": true,
   "monte_carlo_used": false,
   "source": "contest_funded_stage_tune_2026_12_25.json best funded-tuned exits",
   "old_contest_chosen_exits_used": false,
+  "policy_default_selection": {
+    "order": [
+      "lifetime_net_paychecks_after_fees",
+      "accounts_streak_ge2",
+      "floor_survival_rate"
+    ],
+    "rule": "B is default only on tiers where it beats A; otherwise A stays default",
+    "defaults_by_tier": {
+      "t1k": "A",
+      "t10k": "A",
+      "t25k": "A",
+      "t100k": "A",
+      "t100k_sample_status": "INSUFFICIENT_SAMPLE"
+    },
+    "policy_b_retained": true,
+    "t100k_status": "INSUFFICIENT_SAMPLE (paper and shadow calibration only; live auto-promotion blocked)",
+    "recorded_in_engine_config": "contest_account.FUNDED_PAYOUT_POLICY_CONFIG; sandbox/racer_config.json funded_payout_policy",
+    "auto_promotion_scope": "paper state only; does not overwrite live exit rules"
+  },
   "assumptions": {
     "cost_round_trip_pct": 0.08,
     "commission": 0.0,
@@ -930,6 +949,8 @@
       "tier": "t1k",
       "grid": "starts67",
       "winner_by_funded_order": "A",
+      "default_policy": "A",
+      "default_policy_basis": "A stays default (B does not beat A on lifetime net paychecks, 2+ consecutive wins, floor survival)",
       "A": {
         "starts": 67,
         "contest_passes": 36,
@@ -961,6 +982,8 @@
       "tier": "t1k",
       "grid": "starts134",
       "winner_by_funded_order": "A",
+      "default_policy": "A",
+      "default_policy_basis": "A stays default (B does not beat A on lifetime net paychecks, 2+ consecutive wins, floor survival)",
       "A": {
         "starts": 134,
         "contest_passes": 70,
@@ -992,6 +1015,8 @@
       "tier": "t10k",
       "grid": "starts67",
       "winner_by_funded_order": "A",
+      "default_policy": "A",
+      "default_policy_basis": "A stays default (B does not beat A on lifetime net paychecks, 2+ consecutive wins, floor survival)",
       "A": {
         "starts": 67,
         "contest_passes": 47,
@@ -1023,6 +1048,8 @@
       "tier": "t10k",
       "grid": "starts134",
       "winner_by_funded_order": "A",
+      "default_policy": "A",
+      "default_policy_basis": "A stays default (B does not beat A on lifetime net paychecks, 2+ consecutive wins, floor survival)",
       "A": {
         "starts": 134,
         "contest_passes": 97,
@@ -1054,6 +1081,8 @@
       "tier": "t25k",
       "grid": "starts67",
       "winner_by_funded_order": "A",
+      "default_policy": "A",
+      "default_policy_basis": "A stays default (B does not beat A on lifetime net paychecks, 2+ consecutive wins, floor survival)",
       "A": {
         "starts": 67,
         "contest_passes": 48,
@@ -1085,6 +1114,8 @@
       "tier": "t25k",
       "grid": "starts134",
       "winner_by_funded_order": "A",
+      "default_policy": "A",
+      "default_policy_basis": "A stays default (B does not beat A on lifetime net paychecks, 2+ consecutive wins, floor survival)",
       "A": {
         "starts": 134,
         "contest_passes": 94,
@@ -1116,6 +1147,8 @@
       "tier": "t100k",
       "grid": "starts67",
       "winner_by_funded_order": "A",
+      "default_policy": "A",
+      "default_policy_basis": "A stays default (B does not beat A on lifetime net paychecks, 2+ consecutive wins, floor survival)",
       "A": {
         "starts": 67,
         "contest_passes": 48,
@@ -1147,6 +1180,8 @@
       "tier": "t100k",
       "grid": "starts134",
       "winner_by_funded_order": "A",
+      "default_policy": "A",
+      "default_policy_basis": "A stays default (B does not beat A on lifetime net paychecks, 2+ consecutive wins, floor survival)",
       "A": {
         "starts": 134,
         "contest_passes": 94,

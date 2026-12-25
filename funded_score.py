@@ -237,6 +237,22 @@ def sort_key(metrics: dict[str, Any] | None) -> tuple:
     return tuple(-v for v in key)
 
 
+def payout_policy_key(metrics: dict[str, Any] | None) -> tuple:
+    """Chronological Policy A vs B score: net paychecks, 2+ wins, floor."""
+    return (
+        round(lifetime_net_paychecks_usd(metrics), 2),
+        int(_num(metrics, "accounts_streak_ge2", "streak_accounts",
+                 "funded_accounts_streak_ge2", default=0)),
+        round(_floor_survival(metrics), 6),
+    )
+
+
+def choose_payout_policy(a_metrics: dict[str, Any] | None,
+                         b_metrics: dict[str, Any] | None) -> str:
+    """Return B only when B beats A on the chronological score; else A."""
+    return "B" if payout_policy_key(b_metrics) > payout_policy_key(a_metrics) else "A"
+
+
 def explain(metrics: dict[str, Any] | None) -> dict:
     """Human-readable numbers behind a rank key."""
     key = score_key(metrics)

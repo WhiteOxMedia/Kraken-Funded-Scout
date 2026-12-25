@@ -106,6 +106,29 @@ check("reanchor_after_win on FUNDED goes to fixed-floor settlement, not ratchet"
       ca.reanchor_after_win({**st, "current_balance": 1240.0,
                              "contest_high": 1240.0})["funded_floor"] == 970.0)
 
+print("== recorded payout policy defaults ==")
+check("Policy A is recorded default at all 4 tiers today",
+      [ca.default_payout_policy(x) for x in (1000, 10000, 25000, 100000,
+                                              "1k", "10k", "25k", "100k")]
+      == ["A"] * 8)
+check("engine config records default A and keeps Policy B",
+      ca.FUNDED_PAYOUT_POLICY_CONFIG["default_by_tier"]
+      == {"1k": "A", "10k": "A", "25k": "A", "100k": "A"}
+      and ca.FUNDED_PAYOUT_POLICY_CONFIG["policy_b_retained"] is True
+      and ca.FUNDED_PAYOUT_POLICY_CONFIG["tier_sample_status"]["100k"]
+      == "INSUFFICIENT_SAMPLE", ca.FUNDED_PAYOUT_POLICY_CONFIG)
+plan_default = ca.funded_payout_plan(1000, 1240, wins_completed=0)
+check("funded_payout_plan defaults to Policy A (pays on 1st win)",
+      plan_default["policy"] == "A"
+      and plan_default["withdrawal_gross"] == 120.0
+      and plan_default["balance_after"] == 1120.0, plan_default)
+check("Policy B stays available and skips 1st paycheck",
+      ca.funded_payout_plan(1000, 1240, wins_completed=0,
+                            policy="B")["withdrawal_gross"] == 0.0)
+st_a = ca.promote_to_funded(25000)
+check("promote_to_funded records Policy A default on 25k",
+      st_a["payout_policy"] == "A" and st_a["funded_floor"] == 24250.0, st_a)
+
 print("== phase push tags ==")
 check("contest push tag", ca.phase_push_label(
     {"phase": "CONTEST", "current_balance": 1000, "contest_high": 1000})
@@ -209,6 +232,16 @@ check("higher buffer breaks tie after floor survival",
       fs.score_key(c_buf) > fs.score_key(base))
 check("ascending sort puts best first",
       best_first[0] is c_net, [fs.explain(x) for x in best_first[:3]])
+policy_a = {"contest_passes": 10, "lifetime_net_paychecks_usd": 500.0,
+            "accounts_streak_ge2": 2, "floor_survival_rate": 0.90}
+policy_b_better = {"contest_passes": 10, "lifetime_net_paychecks_usd": 600.0,
+                   "accounts_streak_ge2": 2, "floor_survival_rate": 0.90}
+policy_b_less = {"contest_passes": 10, "lifetime_net_paychecks_usd": 400.0,
+                 "accounts_streak_ge2": 3, "floor_survival_rate": 0.95}
+check("policy choice: B default only when it beats A on chronological score",
+      fs.choose_payout_policy(policy_a, policy_b_better) == "B"
+      and fs.choose_payout_policy(policy_a, policy_b_less) == "A"
+      and fs.choose_payout_policy(policy_a, dict(policy_a)) == "A")
 
 print("== challenger paper path Policy B ==")
 spec = {"id": "t1k_s50_TREND_UP", "tier": "1k", "principal": 1000.0,
@@ -250,6 +283,66 @@ for label, bad in (
 ):
     gb = ft.can_promote(champ, bad)
     check(f"promotion blocked: {label}", gb["promote"] is False, gb)
+
+for _tier in ("1k", "10k", "25k"):
+    g_ok = ft.can_promote(champ, chal, tier=_tier)
+    check(f"auto-promotion allowed on sample tier {_tier}",
+          g_ok["promote"] is True and g_ok["tier_sample_status"] == "OK", g_ok)
+g100 = ft.can_promote(champ, chal, tier="100k")
+check("$100k tier auto-promotion blocked as INSUFFICIENT_SAMPLE",
+      g100["promote"] is False
+      and g100["tier_sample_status"] == "INSUFFICIENT_SAMPLE"
+      and "INSUFFICIENT_SAMPLE" in g100["reason"]
+      and "paper and shadow calibration only" in g100["reason"], g100)
+g100_ok = ft.can_promote(champ, {**chal, "resolved_paths": 100}, tier="100k")
+check("$100k sample guard releases at 100 resolved chronological starts",
+      g100_ok["promote"] is True
+      and g100_ok["tier_sample_status"] == "OK", g100_ok)
+_specs_100 = [s for s in ft.challenger_specs() if s["tier"] == "100k"]
+check("challenger grid flags all $100k specs paper/shadow only",
+      len(_specs_100) == 12
+      and all(s["sample_status"] == "INSUFFICIENT_SAMPLE"
+              and s["paper_only"] is True
+              and s["live_promotion"] == "BLOCKED_INSUFFICIENT_SAMPLE"
+              for s in _specs_100), _specs_100[:1])
+# Audit-log check: a good $100k challenger is refused with a clear reason.
+t100 = ft.FundedTournament(_TMP / "tournament_100k_block")
+t100.set_champion({"id": "old_champ", "metrics": champ})
+t100.state["challengers"]["100k_cand"] = {
+    "id": "100k_cand", "tier": "100k", "principal": 100000.0,
+    "slice_frac": 0.45, "regime": "TREND_UP", "setting": {"goal": 0.08}}
+t100.save()
+recs100 = []
+for i in range(20):
+    aid = f"k100-{i}"
+    recs100.append({"ts": f"2026-12-21T00:{i:02d}:00+00:00",
+                    "candidate_id": "100k_cand", "funded_account_id": aid,
+                    "tier": "100k", "principal": 100000.0,
+                    "entry_fee_usd": 1000.0, "regime": "TREND_UP",
+                    "event": "contest_pass", "contest_passed": True})
+    recs100.append({"ts": f"2026-12-28T00:{i:02d}:00+00:00",
+                    "candidate_id": "100k_cand", "funded_account_id": aid,
+                    "tier": "100k", "principal": 100000.0,
+                    "regime": "TREND_UP", "event": "paycheck",
+                    "net_paycheck_usd": 9600.0,
+                    "post_payout_buffer_pct_principal": 27.0})
+t100.add_records(recs100)
+res100 = t100.score_candidates(now="2026-12-29T00:00:00+00:00", promote=True)
+check("good $100k challenger is not promoted",
+      res100["promoted"] is None
+      and t100.state["champion"]["id"] == "old_champ"
+      and any(d["challenger_id"] == "100k_cand"
+              and d["gate"]["tier_sample_status"] == "INSUFFICIENT_SAMPLE"
+              for d in res100["decisions"]), res100.get("decisions"))
+check("$100k refusal is written to audit JSON and Markdown with reason",
+      any(e.get("action") == "promotion_blocked"
+          and e.get("sample_status") == "INSUFFICIENT_SAMPLE"
+          and "INSUFFICIENT_SAMPLE" in str(e.get("reason"))
+          and "100k_cand" in (e.get("blocked_challengers") or [])
+          for e in json.loads(t100.audit_json.read_text()))
+      and "promotion_blocked" in t100.audit_md.read_text()
+      and "INSUFFICIENT_SAMPLE" in t100.audit_md.read_text(),
+      t100.audit_md.read_text())
 
 print("== rollback guardrails + audit ==")
 normal = ft.check_guardrails(1000, 1000, high=1240, consecutive_losses=0)

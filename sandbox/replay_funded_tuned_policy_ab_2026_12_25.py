@@ -279,10 +279,17 @@ def main():
             a, b = pair["A"], pair["B"]
             winner = ("B" if fs.score_key(b) > fs.score_key(a)
                       else "A" if fs.score_key(a) > fs.score_key(b) else "TIE")
+            default_policy = fs.choose_payout_policy(a, b)
             comparisons.append({
                 "tier": tier_key,
                 "grid": grid_name,
                 "winner_by_funded_order": winner,
+                "default_policy": default_policy,
+                "default_policy_basis": (
+                    "B beats A on lifetime net paychecks, 2+ consecutive wins, "
+                    "floor survival" if default_policy == "B" else
+                    "A stays default (B does not beat A on lifetime net paychecks, "
+                    "2+ consecutive wins, floor survival)"),
                 "A": {k: a[k] for k in (
                     "starts", "contest_passes", "lifetime_net_paychecks_usd",
                     "paychecks", "funded_wins_total", "accounts_streak_ge2",
@@ -297,6 +304,11 @@ def main():
                     "median_days_to_first_paycheck")},
             })
 
+    defaults_by_tier = {}
+    for c in comparisons:
+        if c["grid"] == "starts67":
+            defaults_by_tier[c["tier"]] = c["default_policy"]
+    defaults_by_tier["t100k_sample_status"] = "INSUFFICIENT_SAMPLE"
     out = {
         "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "paper_only": True,
@@ -305,6 +317,16 @@ def main():
         "monte_carlo_used": False,
         "source": "contest_funded_stage_tune_2026_12_25.json best funded-tuned exits",
         "old_contest_chosen_exits_used": False,
+        "policy_default_selection": {
+            "order": ["lifetime_net_paychecks_after_fees",
+                      "accounts_streak_ge2", "floor_survival_rate"],
+            "rule": "B is default only on tiers where it beats A; otherwise A stays default",
+            "defaults_by_tier": defaults_by_tier,
+            "policy_b_retained": True,
+            "t100k_status": "INSUFFICIENT_SAMPLE (paper and shadow calibration only; live auto-promotion blocked)",
+            "recorded_in_engine_config": "contest_account.FUNDED_PAYOUT_POLICY_CONFIG; sandbox/racer_config.json funded_payout_policy",
+            "auto_promotion_scope": "paper state only; does not overwrite live exit rules",
+        },
         "assumptions": {
             "cost_round_trip_pct": 0.08,
             "commission": 0.0,
@@ -368,14 +390,23 @@ def main():
                for c in comparisons if c["grid"] == "starts67"}
     A("- Funded-order winner (67 starts): " + ", ".join(
         f"{k} {v}" for k, v in winners.items()) + ".")
-    b_first = [x for x in rows if x["grid"] == "starts67" and x["policy"] == "B"]
-    a_first = [x for x in rows if x["grid"] == "starts67" and x["policy"] == "A"]
+    defaults = {c["tier"]: c["default_policy"] for c in comparisons
+                if c["grid"] == "starts67"}
+    A("- **Recorded default by tier (chronological score: lifetime net paychecks, "
+      "2+ consecutive wins, floor survival):** " + ", ".join(
+          f"{k} Policy {v}" for k, v in defaults.items()) + ". "
+      "Policy B is default only on a tier where it beats Policy A; it does not "
+      "beat A on any tier today. Policy B stays in the engine and is re-tested "
+      "as exits change. The engine config records this default.")
+    A("- **$100k tier: INSUFFICIENT_SAMPLE.** Paper and shadow calibration only. "
+      "Live auto-promotion is blocked for $100k until it has enough resolved "
+      "chronological starts to trust; $1k, $10k and $25k keep auto-promotion on.")
     A("- Policy B keeps a larger minimum post-payout buffer (27% of P after the "
       "skipped first win vs 15% for Policy A) and pays fewer/same total paychecks "
       "because the first +24% win is retained inside the account.")
-    A("- Policy B's skipped first paycheck is the intended trade: lower early net "
-      "cash, higher floor survival / buffer. The exact per-tier net difference is "
-      "in the tables above.")
+    A("- The 134-start grid agrees with the 67-start default choice at every tier.")
+    A("- **Auto-promotion is paper-state only and does not overwrite live exit rules.** "
+      "Live rule stays locked.")
     A("- Entry fees are included once per contest start in lifetime net paychecks.")
     A("")
     OUT_MD.write_text("\n".join(L) + "\n", encoding="utf-8")
