@@ -765,7 +765,11 @@ def plan_steps(setting: dict) -> list[dict]:
 
 
 def _risk_values(setting: dict, tier: dict, balance: float) -> tuple[float, float, float]:
-    """Return (risk_dollars, notional, stop_fraction)."""
+    """Return (risk_dollars, notional, stop_fraction).
+
+    An optional tier size_frac caps the notional at that share of balance.
+    Tier 1k uses 0.25 (25% of book per entry, from the depth-capped search).
+    """
     stop = float(setting.get("stop") or 0.05)
     rv = float(setting.get("risk_value") or 0.05)
     mode = str(setting.get("risk_mode") or "percent")
@@ -779,6 +783,12 @@ def _risk_values(setting: dict, tier: dict, balance: float) -> tuple[float, floa
     else:
         risk_d = rv * max(0.0, float(balance))
         notional = base_slot
+    try:
+        size_frac = float(tier.get("size_frac") or 0.0)
+    except (TypeError, ValueError):
+        size_frac = 0.0
+    if size_frac > 0:
+        notional = min(notional, max(0.0, float(balance)) * size_frac)
     return risk_d, notional, stop
 
 
@@ -1521,6 +1531,7 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         "buy_reason": reasons,
         "tier_key": str(tier_key),
         "slot_usd": float(tier.get("slot_usd") or tier.get("start") or notional),
+        "size_frac": float(tier.get("size_frac") or 0.0),
         "champion_reason": (dict(champ) if champ else None),
         "champion_size_mult": float(champion_mult),
     })

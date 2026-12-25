@@ -244,12 +244,64 @@ def test_filtered_rule_enters_at_signal_close():
     assert pos["setting"] == s
 
 
+def test_one_k_entry_is_25pct_of_book():
+    cfg = _cfg()
+    s = cfg["active_setting"]
+    tier = cfg["tiers"]["1k"]
+    assert tier.get("size_frac") == 0.25, tier
+    for bal in (1000.0, 1031.5, 1120.0):
+        _, notional, _ = rl._risk_values(s, tier, bal)
+        assert abs(notional - 0.25 * bal) < 1e-9, (bal, notional)
+    for key in ("10k", "25k", "100k"):
+        t = cfg["tiers"][key]
+        assert not t.get("size_frac"), t
+        _, notional, _ = rl._risk_values(s, t, float(t["start"]))
+        assert abs(notional - float(t["slot_usd"])) < 1e-9, (key, notional)
+    # New entry through _open_position computes 25% of the live balance.
+    import contest_account as ca
+    import background_scanner as bs
+    state = {"open": [], "coin_last_entry": {}}
+    pending = {
+        "pair": "AKEUSD", "signal_ts": 1_800_000_000,
+        "signal_px": 102.8, "strength": 0.028,
+        "trigger_px": 102.8, "expires_ts": 1_800_000_000,
+        "entry_at_close": True,
+    }
+    bar = (1_800_000_000, 103.5, 104.0, 102.5, 102.8, 100.0)
+    orig_entry = ca.record_racer_entry
+    orig_t_open, orig_w_open = bs.racer_trade_open, bs.racer_watch_open
+    called = {}
+
+    def rec_entry(**kw):
+        called["size"] = kw["size"]
+        return {"entry": kw["entry"], "size": kw["size"]}
+
+    ca.record_racer_entry = rec_entry
+    bs.racer_trade_open = lambda *a, **kw: None
+    bs.racer_watch_open = lambda *a, **kw: None
+    try:
+        ok = rl._open_position(
+            state, pending, bar, {}, s, "1k", tier,
+            {"current_balance": 1031.5}, {"AKE": {"avg_pct": 0.5}},
+            1_800_000_060)
+    finally:
+        ca.record_racer_entry = orig_entry
+        bs.racer_trade_open = orig_t_open
+        bs.racer_watch_open = orig_w_open
+    assert ok and state["open"], state
+    pos = state["open"][0]
+    assert abs(float(pos["notional"]) - 0.25 * 1031.5) < 1e-9, pos["notional"]
+    assert abs(float(called["size"]) - 0.25 * 1031.5) < 1e-9, called
+    assert pos.get("size_frac") == 0.25, pos.get("size_frac")
+
+
 def main():
     test_config_matches_approved_rank1()
     test_open_trade_keeps_old_setting()
     test_push_text_carries_exact_levels()
     test_filters_and_cooldown_semantics()
     test_filtered_rule_enters_at_signal_close()
+    test_one_k_entry_is_25pct_of_book()
     print("PASS rank1 live rule tests")
 
 
