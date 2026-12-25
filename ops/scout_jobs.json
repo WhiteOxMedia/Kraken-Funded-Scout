@@ -236,6 +236,18 @@
       "stuck_s": 900,
       "enabled": true
     },
+    "daily_calibration": {
+      "cwd": "C:\\Users\\birds\\Workspace\\scout_sandbox",
+      "python": "C:\\Python314\\python.exe",
+      "script": "daily_calibration.py",
+      "args": ["--loop", "--interval", "60"],
+      "heartbeat": "daily_calibration.hb",
+      "pid": "daily_calibration.pid",
+      "log": "daily_calibration.log",
+      "err": "daily_calibration.err",
+      "stuck_s": 300,
+      "enabled": true
+    },
     "watchdog": {
       "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
       "python": "C:\\Python314\\python.exe",
