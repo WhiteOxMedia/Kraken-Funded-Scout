@@ -1401,6 +1401,24 @@ def _ow_read_console_state():
             "next_test": report.get("next_test"),
             "read_at": read_at,
         }
+    results = cs.get("overwatch_results") if isinstance(cs.get("overwatch_results"), dict) else None
+    results_view = None
+    if results is not None:
+        fresh = results.get("fresh_holdout") if isinstance(results.get("fresh_holdout"), dict) else {}
+        results_view = {
+            "ready": bool(results.get("results") or results.get("format")),
+            "format": results.get("format"),
+            "updated_at": results.get("updated_at"),
+            "source_repo": results.get("source_repo"),
+            "results": results.get("results"),
+            "decisions": results.get("decisions"),
+            "overwatch_gates": list(results.get("overwatch_gates") or []),
+            "fresh_holdout": dict(fresh),
+            "tier_sizing_live": results.get("tier_sizing_live"),
+            "holdout_gate": results.get("holdout_gate"),
+            "read_only": True,
+            "read_at": read_at,
+        }
     record = cs.get("scout_record")
     if not isinstance(record, dict):
         try:
@@ -1421,7 +1439,13 @@ def _ow_read_console_state():
         **({"dream_focus": dream_focus} if dream_focus else {}),
         **({"scout_journal": journal_view} if journal_view is not None else {}),
         **({"dream_report": report_view} if report_view is not None else {}),
+        **({"overwatch_results": results_view} if results_view is not None else {}),
     )
+    if results_view is not None:
+        _ow_log("overwatch_results_read",
+                results=list((results.get("results") or {}).keys()),
+                holdout_gate=(results.get("holdout_gate") or {}),
+                tier1_size_frac=((results.get("tier_sizing_live") or {}).get("1k") or {}).get("size_frac"))
     if report_view is not None:
         _ow_log("dream_report_read", week=report_view.get("week"),
                 focus_id=(report_view.get("focus") or {}).get("id"),

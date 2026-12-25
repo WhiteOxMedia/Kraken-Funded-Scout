@@ -210,6 +210,32 @@
       "stuck_s": 180,
       "enabled": true
     },
+    "merge_new_coins_backfill": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Python314\\python.exe",
+      "script": "merge_new_coins_trades.py",
+      "args": [
+        "--loop"
+      ],
+      "heartbeat": "logs/merge_new_coins.hb",
+      "pid": "merge_new_coins.pid",
+      "log": "logs/merge_new_coins.log",
+      "err": "logs/merge_new_coins.err",
+      "stuck_s": 300,
+      "enabled": true
+    },
+    "holdout_collector": {
+      "cwd": "C:\\Users\\birds\\Workspace\\scout_sandbox",
+      "python": "C:\\Python314\\python.exe",
+      "script": "collect_fresh_holdout.py",
+      "args": ["--loop", "--interval", "300"],
+      "heartbeat": "holdout_collector.hb",
+      "pid": "holdout_collector.pid",
+      "log": "holdout_collector.log",
+      "err": "holdout_collector.err",
+      "stuck_s": 900,
+      "enabled": true
+    },
     "watchdog": {
       "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
       "python": "C:\\Python314\\python.exe",
