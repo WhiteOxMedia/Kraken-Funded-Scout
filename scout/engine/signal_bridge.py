@@ -20,7 +20,10 @@ Each signal includes:
 from __future__ import annotations
 
 import logging
+import os as _os
 import sqlite3
+import sys as _sys
+import tempfile as _tempfile
 import uuid
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -41,8 +44,34 @@ except Exception:
                       Path(__file__).resolve().parent.parent / "kraken_scout")
 DB_PATH = _SCOUT_DIR / "signals.db"
 
-# Kill switch lock file — when present, no new trades
-KILL_SWITCH_FILE = _SCOUT_DIR / "kill_switch.lock"
+# Kill switch lock file — when present, no new trades.
+# TESTS MUST NEVER WRITE THE LIVE LOCK: under a test runner the default
+# points at a temp file, and the write guard below refuses the live path.
+_TEST_MODE = ("pytest" in _sys.modules
+              or str(_os.environ.get("BOT_TEST_MODE", "")).strip().lower()
+              in ("1", "true", "yes", "on")
+              or Path(_sys.argv[0] or "").name.startswith("test_"))
+_LIVE_KILL_SWITCH_FILE = _SCOUT_DIR / "kill_switch.lock"
+if _TEST_MODE:
+    KILL_SWITCH_FILE = Path(
+        _os.environ.get("BOT_TEST_KILL_SWITCH_FILE")
+        or Path(_tempfile.gettempdir())
+        / f"kraken_bot_test_kill_switch_{_os.getpid()}.lock")
+else:
+    KILL_SWITCH_FILE = _LIVE_KILL_SWITCH_FILE
+
+
+def assert_lock_path_writable(path: str | Path | None = None) -> None:
+    """Refuse a test write to the live kill_switch.lock path."""
+    if not _TEST_MODE:
+        return
+    target = Path(path if path is not None else KILL_SWITCH_FILE)
+    try:
+        if target.resolve() == _LIVE_KILL_SWITCH_FILE.resolve():
+            raise RuntimeError(
+                "test mode refuses to write live kill_switch.lock; use a temp lock path")
+    except OSError:
+        pass
 
 # ── THE EXIT-WATCH SWITCH (Sep 14) ──────────────────────────────────
 # One switch that silences the exit WATCHING machinery — the scanner's
@@ -986,6 +1015,7 @@ def trigger_kill_switch(reason: str):
 
     Writes the lock file, then runs reset_positions.py to sell everything on Kraken.
     """
+    assert_lock_path_writable(KILL_SWITCH_FILE)
     KILL_SWITCH_FILE.write_text(f"{_now_iso()}\n{reason}\n")
     logger.error("KILL SWITCH ACTIVATED: %s", reason)
     logger.error("Flattening all positions on Kraken...")
