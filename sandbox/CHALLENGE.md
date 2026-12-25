@@ -1,5 +1,13 @@
 # How often does a fresh $1,000 reach +12% before -3%?
 
+> **North star (2026-12-25).** This contest pass is a prerequisite step, not
+> the goal. The goal is recurring funded-account paychecks after passing:
+> consecutive funded wins (2+), survival of the fixed 0.97 × P funded floor,
+> and keeping the initial drawdown buffer by skipping the 1st funded paycheck
+> (Policy B, ~1.24 × P after the first win). Funded win target = +24% of P;
+> paycheck = 12% gross / 9.6% net. Rank on chronological forward paths only,
+> never reshuffled Monte Carlo.
+
 Written 2026-12-14. `sandbox/chal.py` (new), `sandbox/sim.py`, `sandbox/sim5.py`.
 Nothing live was touched. Backfill kept running. Nothing committed.
 

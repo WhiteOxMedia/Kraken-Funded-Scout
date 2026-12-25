@@ -1775,28 +1775,59 @@ def _ow_tune_window_ok(split):
         return False
 
 
-def _ow_unseen_candidate_ok(setting, tier="1k"):
-    """Overwatch candidate rule: pass means win +12% before the floor on the
-    tune window, days 62-91. A learned-half or holdout pass is never enough."""
-    r = _ow_split_check(setting, tier)
+def _ow_funded_metrics(r, P=1000.0):
+    """Map a split result onto the shared funded-paycheck rank fields."""
+    import funded_score as _fs
+    r = r or {}
     U = r.get("unseen") or {}
-    return bool(int(U.get("wins") or 0) > 0) and _ow_tune_window_ok(r), r
+    L = r.get("learned") or {}
+    wins = int(U.get("wins") or 0)
+    losses = int(U.get("losses") or 0)
+    floor_hits = U.get("floor_hits")
+    if floor_hits is None:
+        floor_hits = max(0, losses - int(U.get("early_stops") or 0))
+    paths = int(U.get("attempts") or (wins + losses) or 0)
+    net_paid = float(U.get("dollars_paid_net") or U.get("net_paychecks_usd") or 0.0)
+    if not net_paid:
+        # The split rows carry path dollar results; use them when present.
+        net_paid = float(U.get("net_usd") or 0.0)
+    starts_n = int(U.get("starts") or paths or 0)
+    fees = _fs.entry_fee_usd(P) * starts_n
+    longest = int(U.get("longest_streak") or (1 if wins > 0 else 0))
+    return {
+        "contest_passes": wins,
+        "contest_pass_eligible": bool(wins > 0),
+        "funded_accounts": wins,
+        "paychecks": int(U.get("paychecks") or 0),
+        "lifetime_net_paychecks_usd": round(net_paid - fees, 2),
+        "accounts_streak_ge2": int(U.get("accounts_streak_ge2") or 0),
+        "longest_streak": longest,
+        "floor_survival_rate": max(0.0, 1.0 - int(floor_hits or 0) / max(1, paths)),
+        "post_payout_buffer_pct_principal": float(U.get("post_payout_buffer_pct_principal") or 0.0),
+        "median_days_to_first_paycheck": U.get("median_days_to_first_paycheck"),
+        "trade_win_rate": float(U.get("win_rate") or 0.0),
+        "learned_wins": int(L.get("wins") or 0),
+        "best_days": U.get("best_days"),
+    }
+
+
+def _ow_unseen_candidate_ok(setting, tier="1k"):
+    """Overwatch candidate rule: win +12% before the floor on the tune
+    window (days 62-91) is the prerequisite. A learned-half or holdout pass
+    is never enough."""
+    import funded_score as _fs
+    r = _ow_split_check(setting, tier)
+    met = _ow_funded_metrics(r)
+    return bool(_fs.contest_pass_eligible(met)) and _ow_tune_window_ok(r), r
 
 
 def _ow_split_rank(r):
-    L = r.get("learned") or {}
-    U = r.get("unseen") or {}
+    """Higher-is-better funded-paycheck rank (funded_score.score_key)."""
+    import funded_score as _fs
+    U = (r or {}).get("unseen") or {}
     if int(U.get("wins") or 0) <= 0:
-        return (0, 0, 0, -1e9, -1e9, -1e9)
-    wr = float(U.get("win_rate") or 0.0)
-    best = U.get("best_days")
-    first = U.get("first_win_attempt")
-    ww = U.get("worst_winning_path")
-    return (1, 1 if wr > 0.75 else 0,
-            1 if int(L.get("wins") or 0) > 0 else 0,
-            -(float(best) if best is not None else 1e9), wr,
-            -float(first if first is not None else 1e9),
-            float(ww if ww is not None else -1e9))
+        return tuple(0 for _ in range(9))
+    return _fs.score_key(_ow_funded_metrics(r))
 
 
 def _ow_contest_tune(max_rounds=2):
@@ -2220,6 +2251,7 @@ def _ow_promote():
         tl = int(st.get("losses_trades") or 0)
         wr = float(st.get("win_rate") or 0.0)
         tuned = bool(tr > 0 and wr > 0.75)
+        funded_met = _ow_funded_metrics({"unseen": st})
         details[t] = {
             "win_rate": round(wr, 4), "trades": tr, "wins": tw,
             "losses": tl, "tuned": tuned,
@@ -2230,6 +2262,8 @@ def _ow_promote():
             "worst_bal": round(st.get("worst_bal"), 2) if st.get("worst_bal") is not None else None,
             "worst_winning_path": (round(st.get("worst_winning_path"), 2)
                                    if st.get("worst_winning_path") is not None else None),
+            "funded_metrics": funded_met,
+            "funded_rank": list(_ow_split_rank({"unseen": st})),
         }
     promoted_to = None
     for i, t in enumerate(order):
@@ -2243,11 +2277,19 @@ def _ow_promote():
         promoted_to = None
         _ow_log("holdout_promotion_blocked", source="overwatch_promotion_rule",
                 reason="active setting failed holdout 92-122; no fresh holdout available")
+    try:
+        import funded_tournament as _ft
+        _holdout_label = _ft.holdout_status()["label"]
+    except Exception:
+        _holdout_label = None
     progress = {
         "at": now,
-        "rule": "setting is tuned and may move up when closed-trade win rate is > 75%, tier one first",
+        "rule": ("funded_score order: contest pass prerequisite; net funded "
+                 "paychecks after fees, 2+ win streak accounts, floor survival, "
+                 "post-payout buffer; chronological forward data only"),
         "window": [sp.LEARN_END, sp.TUNE_END],
         "holdout_used_to_choose": False,
+        "holdout_status": _holdout_label,
         "promotion_blocked": promotion_blocked,
         "tiers": details,
         "promoted_to": promoted_to,

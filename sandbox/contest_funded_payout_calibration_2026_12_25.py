@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 import time
 from pathlib import Path
 
@@ -39,6 +40,9 @@ import numpy as np
 import contest_ladder_search_2026_12_25 as cls
 
 ROOT = Path(__file__).resolve().parent
+if str(ROOT.parent) not in sys.path:
+    sys.path.insert(0, str(ROOT.parent))
+import funded_score as _fs
 OUT_JSON = ROOT / "contest_funded_payout_calibration_2026_12_25.json"
 OUT_MD = ROOT / "CONTEST_FUNDED_PAYOUT_CALIBRATION_2026_12_25.md"
 
@@ -141,6 +145,7 @@ def contest_and_funded(trades, depth_arr, P, starts):
             wins = 0
             paychecks = 0
             first_pay_m = None
+            min_buf_pct = None
             fail = False
             end_m = int(xt[T - 1]) if T else start_m
             for ti in range(j0, T):
@@ -177,6 +182,9 @@ def contest_and_funded(trades, depth_arr, P, starts):
                             bal -= gross_pay
                     baseline = bal
                     target = baseline + win_amount
+                    buf_pct = 100.0 * (bal - floor_f) / P
+                    min_buf_pct = (buf_pct if min_buf_pct is None
+                                   else min(min_buf_pct, buf_pct))
                 end_m = exit_m
             row["policies"][policy] = {
                 "funded_wins": wins,
@@ -188,6 +196,8 @@ def contest_and_funded(trades, depth_arr, P, starts):
                 "floor_failed": bool(fail),
                 "end_minute": int(end_m),
                 "final_balance": float(bal),
+                "min_post_payout_buffer_pct_principal": (
+                    round(float(min_buf_pct), 4) if min_buf_pct is not None else 0.0),
             }
         funded_rows.append(row)
 
@@ -216,8 +226,22 @@ def summarize_policy(run, policy):
     total_wins = int(sum(wins))
     net_each = run["net_paycheck_usd"]
     gross_each = run["gross_paycheck_usd"]
+    streak_accounts = sum(1 for w in wins if w >= 2)
+    streak_pairs = sum(max(0, w - 1) for w in wins)
+    fees = _fs.entry_fee_usd(run["principal"]) * int(starts)
+    bufs = [a["policies"][policy].get("min_post_payout_buffer_pct_principal") or 0.0
+            for a in accs]
+    buffer_pct = min(bufs) if bufs else 0.0
+    floor_surv = 1.0 - (sum(bool(x) for x in fails) / len(accs)) if accs else 0.0
     return {
         "tier": run["tier"],
+        "principal": float(run["principal"]),
+        "entry_fees_usd": round(fees, 2),
+        "lifetime_net_paychecks_usd": round(total_pc * net_each - fees, 2),
+        "accounts_streak_ge2": int(streak_accounts),
+        "streak_pairs": int(streak_pairs),
+        "floor_survival_rate": round(floor_surv, 6),
+        "post_payout_buffer_pct_principal": round(buffer_pct, 4),
         "tier_label": run["tier_label"],
         "name": run["name"],
         "policy": policy,
@@ -250,9 +274,14 @@ def summarize_policy(run, policy):
 
 
 def rank_key(x):
-    return (-x["paychecks_per_start"], -x["longest_win_streak"],
-            x["median_days_to_first_paycheck"] if x["median_days_to_first_paycheck"] is not None
-            else float("inf"), -x["paychecks"])
+    """Ascending funded-paycheck rank key (lower is better)."""
+    m = dict(x or {})
+    m.setdefault("contest_passes", m.get("contest_passes") or m.get("funded_accounts") or 0)
+    m.setdefault("contest_pass_eligible", bool(m.get("contest_passes")))
+    if m.get("lifetime_net_paychecks_usd") is None:
+        fees = _fs.entry_fee_usd(m.get("principal")) * int(m.get("starts") or 0)
+        m["lifetime_net_paychecks_usd"] = round(float(m.get("dollars_paid_net") or 0.0) - fees, 2)
+    return _fs.sort_key(m)
 
 
 def main():

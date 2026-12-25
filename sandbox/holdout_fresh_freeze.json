@@ -65,5 +65,12 @@
   "live_setting_sha256": "4ceb58119a59a6c7d97c7e3d31f6080c1c9aedd05b95e5ffdd3e79a2e7d6a52b",
   "live_setting_matches": true,
   "scored": false,
-  "rule": "Do not score this holdout until the fresh tape has 31 start days."
+  "rule": "Do not score this holdout until the fresh tape has 31 start days.",
+  "unfrozen_at": "2026-12-25T18:30:00+00:00",
+  "unfrozen_from": "old Dec 15 holdout (days 92-122)",
+  "status": "NOT READY",
+  "holdout_status": "4 / 31 days \u00b7 NOT READY",
+  "days_elapsed": 4,
+  "days_required": 31,
+  "ready": false
 }

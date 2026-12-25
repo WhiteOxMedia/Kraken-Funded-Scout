@@ -1,4 +1,17 @@
-# CONTEST BOOK — the calibrated answer to "+12% without crossing −3%"
+# CONTEST BOOK — funded paychecks after passing the contest
+
+> **North star (2026-12-25).** The primary objective is recurring funded-account
+> paychecks AFTER passing the contest. Passing the contest (+12% before the
+> −3% floor) is a required step, not the goal. Priorities, in order:
+> 1. consecutive funded wins (2+);
+> 2. floor survival (contest −3%; funded floor fixed at 0.97 × principal);
+> 3. keeping the initial drawdown buffer by skipping the 1st funded paycheck
+>    (Policy B, account holds ~1.24 × P after the first win).
+>
+> Funded mode: starts fresh at principal P, fixed floor 0.97 × P (never
+> ratchets), win target +24% of P, paycheck 12% gross / 9.6% net (80% player
+> split). Contest entry fees: $1k $20, $10k $90, $25k $250, $100k $1,000.
+> All rankings use chronological paths only (no reshuffled Monte Carlo).
 
 Written 2026-11-19. **Revised twice.** Every constant was refitted on data before 2026-10-19 only
 and reported on anchors after it (§7); then the book was rebuilt on the challenge's LIQUID universe,

@@ -1,7 +1,15 @@
-"""THE CONTEST CONTROL SYSTEM — the Overwatch's only objective is P(pass).
+"""THE CONTEST CONTROL SYSTEM — north star: recurring funded paychecks.
 
-Objective: maximise P(hit +12% before -3%) over REPEATED attempts.
+Primary objective: recurring funded-account paychecks AFTER passing the
+contest. Passing the contest (+12% before the -3% floor) is a required step,
+not the goal. Priorities, in order:
 
+  1. consecutive funded wins (2+);
+  2. survival of the fixed funded floor 0.97 * P (and contest floor -3%);
+  3. keeping the initial drawdown buffer by skipping the 1st funded paycheck
+     (Policy B), so the account holds about 1.24 * P after the first win.
+
+The old contest pass probability is kept as the prerequisite measurement.
 That objective changes what a controller is allowed to believe:
 
   * entries and exits are REPLACEABLE, so nothing here defends a rule. The exit
@@ -74,6 +82,28 @@ def data_age_days(series_path=SERIES_FILE, verdict_path=VERDICT_FILE):
     ages = [a for a in (_dated_age_days(series_path),
                         _dated_age_days(verdict_path)) if a is not None]
     return max(ages) if ages else None
+
+NORTH_STAR = {
+    "objective": "recurring funded-account paychecks after passing the contest",
+    "contest_pass_is": "prerequisite step, not the goal",
+    "priorities": [
+        "consecutive funded wins (2+)",
+        "floor survival (contest -3%; funded fixed floor 0.97 * P)",
+        "keep initial drawdown buffer (Policy B skips the 1st paycheck)",
+    ],
+    "funded_floor_frac": 0.97,
+    "funded_win_pct_of_principal": 24.0,
+    "paycheck_gross_frac": 0.12,
+    "paycheck_net_frac": 0.096,
+    "default_payout_policy": "B (skip 1st funded paycheck)",
+}
+
+
+def funded_priority_key(metrics):
+    """Shared funded-paycheck rank order (higher is better)."""
+    import funded_score
+    return funded_score.score_key(metrics)
+
 
 A = math.log(1.12)                    # +12% barrier, log space
 B = math.log(1.0 / 0.97)              # -3% barrier, log space
@@ -756,6 +786,7 @@ def verdict(data=None):
                    f"(swing {top['swing']*100:.1f} pts, base {top['base']*100:.1f}%)")
     out = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
+        "north_star": NORTH_STAR,
         "1_best_config": ({"name": best["name"], "cfg": CONFIGS.get(best["name"]),
                            "theta": best["theta"], "mu": best["mu"],
                            "contest_worthy": worthy,

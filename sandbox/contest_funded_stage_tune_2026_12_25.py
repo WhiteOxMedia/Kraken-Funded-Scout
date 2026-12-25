@@ -30,6 +30,7 @@ import bisect
 import copy
 import json
 import math
+import sys
 import time
 from pathlib import Path
 
@@ -38,6 +39,9 @@ import numpy as np
 import contest_ladder_search_2026_12_25 as cls
 
 ROOT = Path(__file__).resolve().parent
+if str(ROOT.parent) not in sys.path:
+    sys.path.insert(0, str(ROOT.parent))
+import funded_score as _fs
 OUT_JSON = ROOT / "contest_funded_stage_tune_2026_12_25.json"
 OUT_MD = ROOT / "CONTEST_FUNDED_STAGE_TUNE_2026_12_25.md"
 
@@ -385,11 +389,36 @@ def eval_funded(trades, pass_rows, starts_count, P, slice_frac, depth_arr, pay_n
     }
 
 
+def funded_rank_metrics(x):
+    """Map one funded-stage row onto the shared funded-paycheck metrics."""
+    x = x or {}
+    P = float(x.get("principal") or 0.0)
+    starts = int(x.get("starts") or 0)
+    net_paid = float(x.get("dollars_paid_net") or 0.0)
+    fees = float(x.get("entry_fees_usd"))
+    fees = fees if x.get("entry_fees_usd") is not None else _fs.entry_fee_usd(P) * starts
+    return {
+        "contest_passes": int(x.get("funded_accounts") or 0),
+        "contest_pass_eligible": int(x.get("funded_accounts") or 0) > 0,
+        "funded_accounts": int(x.get("funded_accounts") or 0),
+        "paychecks": int(x.get("paychecks") or 0),
+        "lifetime_net_paychecks_usd": round(net_paid - fees, 2),
+        "accounts_streak_ge2": int(x.get("accounts_streak_ge2") or 0),
+        "longest_streak": int(x.get("longest_streak") or 0),
+        "streak_pairs": int(x.get("streak_pairs") or 0),
+        "floor_survival_pct": 100.0 - float(x.get("floor_ended_pct_of_funded") or 0.0),
+        "floor_survival_rate": 1.0 - float(x.get("floor_ended_pct_of_funded") or 0.0) / 100.0,
+        "post_payout_buffer_pct_principal": float(
+            x.get("post_payout_buffer_pct_principal")
+            if x.get("post_payout_buffer_pct_principal") is not None
+            else (15.0 if int(x.get("paychecks") or 0) > 0 else 0.0)),
+        "median_days_to_first_paycheck": x.get("median_days_to_first_paycheck"),
+    }
+
+
 def rank_key(x):
-    return (-x["paychecks_per_start"], -x["accounts_streak_ge2"],
-            x["median_days_to_first_paycheck"] if x["median_days_to_first_paycheck"] is not None
-            else float("inf"), x["floor_ended_pct_of_funded"],
-            -x["longest_streak"], -x["streak_pairs"])
+    """Ascending funded-paycheck rank key (lower is better)."""
+    return _fs.sort_key(funded_rank_metrics(x))
 
 
 def desc_setting(s, base_filters, goal, stop, hold, hs, hl, cd, sl):
@@ -710,6 +739,7 @@ def main():
             "funded_floor": "fixed at 0.97 * principal for the whole funded account",
             "funded_win": "balance rises +24% of principal above cycle start balance; next cycle starts from balance after paycheck",
             "payout": "policy a: 12% of principal gross paycheck deducted at each win; player keeps 80% (9.6% of principal net)",
+            "ranking": "funded_score order: net paychecks after entry fees, 2+ win streak accounts/longest streak, floor survival (lowest floor-ended %), post-payout buffer; contest pass is a prerequisite only; chronological paths only",
             "ranking": "paychecks per start, then number of funded accounts with a streak of two or more wins, then median days to first paycheck; lower floor-ended rate breaks exact ties, then longest streak and streak pairs",
             "floor_first_class": "floor-ended rate is among funded accounts (contest passes) unless stated otherwise",
         },

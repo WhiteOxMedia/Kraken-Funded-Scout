@@ -30,6 +30,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+if str(ROOT.parent) not in sys.path:
+    sys.path.insert(0, str(ROOT.parent))
+import funded_score as _fs
 
 LIVE_DB = ROOT.parent / "kraken_scout" / "ohlcv_cache.db"
 CFG = ROOT / "racer_config.json"
@@ -414,10 +417,59 @@ def _score_setting(D, setting, days, rg, core, rl, entries_cache):
     return {"tiers": tier_out, "totals": totals}
 
 
-def _rank_key(score):
+def _funded_metrics(score):
+    """Project a calibration score onto the shared funded-paycheck order.
+
+    Explicit funded fields are used when present; older contest-only scores
+    are projected so the prerequisite, pass/streak and floor facts still
+    rank in the one house order.
+    """
+    score = score or {}
+    explicit = score.get("funded")
+    if isinstance(explicit, dict) and explicit:
+        return explicit
     t = score.get("totals") or {}
-    return (int(t.get("wins") or 0), float(t.get("net_usd") or 0.0),
-            float(t.get("trade_win_rate") or 0.0), int(t.get("trade_wins") or 0))
+    wins = int(t.get("wins") or 0)
+    losses = int(t.get("losses") or 0)
+    paths = wins + losses
+    tiers = score.get("tiers") or {}
+    streak_accounts = 0
+    longest = 0
+    fees = 0.0
+    paychecks = 0
+    for tier_key, tr in tiers.items():
+        try:
+            principal = float(tr.get("principal") or tr.get("start") or 0.0)
+            tier_wins = int(tr.get("wins") or 0)
+        except (TypeError, ValueError):
+            continue
+        if tier_wins >= 2:
+            streak_accounts += 1
+            longest = max(longest, tier_wins)
+        paychecks += tier_wins
+        if principal <= 0:
+            principal = next((float(k) for k in _fs.ENTRY_FEES_USD
+                              if f"{int(k)}" == tier_key.replace("k", "000")), 0.0)
+        fees += _fs.entry_fee_usd(principal) * int(tr.get("starts") or 0)
+    net_usd = float(t.get("net_usd") or 0.0)
+    return {
+        "contest_passes": wins,
+        "contest_pass_eligible": wins > 0,
+        "funded_accounts": wins,
+        "paychecks": paychecks,
+        "lifetime_net_paychecks_usd": round(net_usd - fees, 2),
+        "accounts_streak_ge2": streak_accounts,
+        "longest_streak": longest,
+        "floor_survival_rate": ((paths - losses) / paths) if paths else 0.0,
+        "post_payout_buffer_pct_principal": 0.0,
+        "trade_win_rate": float(t.get("trade_win_rate") or 0.0),
+        "median_days_to_first_paycheck": None,
+    }
+
+
+def _rank_key(score):
+    """Higher-is-better funded-paycheck rank key (funded_score.score_key)."""
+    return _fs.score_key(_funded_metrics(score))
 
 
 def _delta(best_score, live_score):

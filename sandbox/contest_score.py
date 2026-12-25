@@ -8,10 +8,15 @@ measurement; it does not write the active setting.
 import argparse
 import json
 import sys
+from pathlib import Path
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+if str(ROOT.parent) not in sys.path:
+    sys.path.insert(0, str(ROOT.parent))
+import funded_score as _fs
 
 
 def _primary(doc):
@@ -38,13 +43,17 @@ def score_doc(doc):
     floor_hits = a.get("floor_hits")
     if floor_hits is None:
         floor_hits = max(0, losses - int(a.get("early_stops") or 0))
+    principal = float(doc.get("principal") or a.get("principal") or 0.0)
+    starts_n = len(doc.get("starts") or []) or int(a.get("starts") or 0)
+    fees = _fs.entry_fee_usd(principal) * max(0, starts_n) if principal else 0.0
+    net_paid = float(a.get("dollars_paid_net") or a.get("net_paychecks_usd") or 0.0)
     return {
         "job_id": doc.get("job_id"),
         "shard": doc.get("shard"),
         "tier": doc.get("tier"),
         "coin_rule": doc.get("coin_rule") or key,
         "coin": doc.get("full_leader") if key == "learned_leader" else doc.get("recent_leader"),
-        "starts": len(doc.get("starts") or []),
+        "starts": starts_n,
         "paths": paths,
         "wins": wins,
         "losses": losses,
@@ -59,6 +68,19 @@ def score_doc(doc):
         "worst_bal": a.get("worst_bal"),
         "pass_75": bool(wins > 0 and wr > 0.75),
         "source": doc.get("format"),
+        # Funded-paycheck rank fields (contest pass is only a prerequisite).
+        "principal": principal,
+        "contest_passes": wins,
+        "contest_pass_eligible": bool(wins > 0),
+        "lifetime_net_paychecks_usd": round(net_paid - fees, 2),
+        "paychecks": int(a.get("paychecks") or 0),
+        "net_paychecks_usd": round(net_paid, 2),
+        "entry_fees_usd": round(fees, 2),
+        "accounts_streak_ge2": int(a.get("accounts_streak_ge2") or 0),
+        "longest_streak": int(a.get("longest_streak") or 0),
+        "floor_survival_rate": round(1.0 - (int(floor_hits or 0) / max(1, paths)), 6),
+        "post_payout_buffer_pct_principal": float(a.get("post_payout_buffer_pct_principal") or 0.0),
+        "median_days_to_first_paycheck": a.get("median_days_to_first_paycheck"),
     }
 
 
@@ -83,14 +105,12 @@ def main():
             row = score_doc(doc)
             if row:
                 rows.append(row)
-    rows.sort(key=lambda r: (r["pass_75"], r["trade_win_rate"],
-                             r["path_win_rate"], r["wins"], -r["floor_hits"]),
-              reverse=True)
+    rows.sort(key=lambda r: _fs.score_key(r), reverse=True)
     out = {
         "format": "scout_contest_score_v1",
         "at": datetime.now(timezone.utc).isoformat(),
         "source": str(src),
-        "bar": "closed-trade win rate > 0.75 and at least one winning path",
+        "bar": "contest pass prerequisite; rank by net funded paychecks after entry fees, 2+ win streak accounts, floor survival, post-payout buffer (chronological only)",
         "rows": rows,
         "best": rows[0] if rows else None,
     }

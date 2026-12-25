@@ -26,6 +26,48 @@ import contest_54_per_tier_2026_12_25 as c54
 
 TMP = Path(tempfile.gettempdir()) / "contest_search_2026_12_25"
 ROOT = Path(__file__).resolve().parent
+if str(ROOT.parent) not in sys.path:
+    sys.path.insert(0, str(ROOT.parent))
+import funded_score as _fs
+
+P_BY_KEY = {"t1k": 1000.0, "t10k": 10000.0, "t25k": 25000.0, "t100k": 100000.0}
+
+
+def funded_rank_metrics(x, P=None, starts=None):
+    """Project one search row onto the shared funded-paycheck rank fields."""
+    x = x or {}
+    nested_key = "t1k_134" if isinstance(x.get("t1k_134"), dict) else (
+        "t1k_67" if isinstance(x.get("t1k_67"), dict) else None)
+    r = x.get(nested_key) if nested_key else x
+    if P is None:
+        P = 1000.0 if nested_key else (float(x.get("principal") or 100000.0))
+    passes = int(r.get("passes") or 0)
+    doubles = int(r.get("doubles") or 0)
+    starts_n = int(r.get("starts") or starts or (134 if starts == 134 else 67))
+    pay_usd = doubles * float(P) * _fs.PAYCHECK_NET_FRAC
+    fees = _fs.entry_fee_usd(P) * starts_n
+    floor_hits = int(r.get("floor_hits") or 0)
+    survival = max(0.0, 1.0 - floor_hits / passes) if passes else 0.0
+    return {
+        "contest_passes": passes,
+        "contest_pass_eligible": passes > 0,
+        "funded_accounts": passes,
+        "paychecks": doubles,
+        "lifetime_net_paychecks_usd": round(pay_usd - fees, 2),
+        "accounts_streak_ge2": int(r.get("accounts_streak_ge2") or 0),
+        "longest_streak": int(r.get("longest_streak") or (2 if doubles > 0 else 0)),
+        "floor_survival_rate": survival,
+        "post_payout_buffer_pct_principal": float(
+            r.get("post_payout_buffer_pct_principal")
+            if r.get("post_payout_buffer_pct_principal") is not None
+            else (15.0 if doubles > 0 else 0.0)),
+        "median_days_to_first_paycheck": r.get("median_days"),
+    }
+
+
+def row_rank_key(x, P=None, starts=None):
+    """Ascending funded-paycheck order (lower is better)."""
+    return _fs.sort_key(funded_rank_metrics(x, P=P, starts=starts))
 NEIGHBOR_JSON = ROOT / "contest_winner_neighborhood_search_2026_12_24.json"
 EDGE_JSON = ROOT / "contest_edge_random_search_2026_12_24.json"
 PRIOR_JSON = ROOT / "contest_54_per_tier_2026_12_25.json"
@@ -616,12 +658,9 @@ def cmd_search1(args):
     for s, r in zip(settings, res):
         rr = {"setting": s, "desc": desc(s), **r}
         records.append(rr)
-    by_rank = sorted(records, key=lambda x: (-x["passes"],
-                      x["median_days"] if x["median_days"] is not None else 1e9, -x["doubles"]))
-    by_double = sorted(records, key=lambda x: (-x["doubles"], -x["passes"],
-                      x["median_days"] if x["median_days"] is not None else 1e9))
-    by_progress = sorted(records, key=lambda x: (-x["max_funded_progress_pct"], -x["passes"],
-                         -x["doubles"]))
+    by_rank = sorted(records, key=lambda x: row_rank_key(x, 100000.0, len(starts)))
+    by_double = sorted(records, key=lambda x: row_rank_key(x, 100000.0, len(starts)))
+    by_progress = sorted(records, key=lambda x: row_rank_key(x, 100000.0, len(starts)))
     n_double = sum(1 for x in records if x["doubles"] > 0)
     top_double = by_double[:60] if n_double else []
     out = {"tag": args.tag, "n": len(settings), "seed": args.seed, "starts": len(starts),
@@ -653,16 +692,10 @@ def cmd_focus2(args):
     for s, r134, r67 in zip(settings, res134, res67):
         rr = {"setting": s, "desc": desc(s), "t1k_134": r134, "t1k_67": r67}
         records.append(rr)
-    by134 = sorted(records, key=lambda x: (-x["t1k_134"]["passes"],
-                   x["t1k_134"]["median_days"] if x["t1k_134"]["median_days"] is not None else 1e9,
-                   -x["t1k_134"]["doubles"]))
-    by67 = sorted(records, key=lambda x: (-x["t1k_67"]["passes"],
-                  x["t1k_67"]["median_days"] if x["t1k_67"]["median_days"] is not None else 1e9,
-                  -x["t1k_67"]["doubles"]))
-    byd134 = sorted(records, key=lambda x: (-x["t1k_134"]["doubles"], -x["t1k_134"]["passes"],
-                    x["t1k_134"]["median_days"] if x["t1k_134"]["median_days"] is not None else 1e9))
-    byd67 = sorted(records, key=lambda x: (-x["t1k_67"]["doubles"], -x["t1k_67"]["passes"],
-                   x["t1k_67"]["median_days"] if x["t1k_67"]["median_days"] is not None else 1e9))
+    by134 = sorted(records, key=lambda x: row_rank_key(x, 1000.0, len(starts134)))
+    by67 = sorted(records, key=lambda x: row_rank_key(x, 1000.0, len(starts67)))
+    byd134 = sorted(records, key=lambda x: row_rank_key(x, 1000.0, len(starts134)))
+    byd67 = sorted(records, key=lambda x: row_rank_key(x, 1000.0, len(starts67)))
     out = {"tag": args.tag, "n": len(settings), "seed": args.seed,
            "starts67": len(starts67), "starts134": len(starts134),
            "top_134": by134[:100], "top_67": by67[:60],
@@ -742,13 +775,10 @@ def cmd_finalize(_args):
                          "hour_len": s["filters"].get("hour_len", 24),
                          "cooldown_min": s["filters"].get("cooldown_min", 0),
                          **r})
-        rows.sort(key=lambda x: (-x["passes"],
-                                  x["median_days"] if x["median_days"] is not None else 1e9,
-                                  -x["doubles"]))
+        rows.sort(key=lambda x: row_rank_key(x, P, len(starts67)))
         tier_results[key] = rows
         doubles = sorted([r for r in rows if r["doubles"] > 0],
-                         key=lambda x: (-x["doubles"], -x["passes"],
-                                        x["median_days"] if x["median_days"] is not None else 1e9))
+                         key=lambda x: row_rank_key(x, P, len(starts67)))
         print(f"  {key}: top pass={rows[0]['passes']} dbl_settings={len(doubles)} max_dbl={max([r['doubles'] for r in rows] or [0])}", flush=True)
     # focus2 expanded 134 starts at $1k for all final candidates
     res134 = evaluate_grouped(settings, ctx, man, 1000.0, starts134, label="fin-t1k-134")
@@ -762,9 +792,7 @@ def cmd_finalize(_args):
                         "hour_len": s["filters"].get("hour_len", 24),
                         "cooldown_min": s["filters"].get("cooldown_min", 0),
                         **r})
-    rows135.sort(key=lambda x: (-x["passes"],
-                                x["median_days"] if x["median_days"] is not None else 1e9,
-                                -x["doubles"]))
+    rows135.sort(key=lambda x: row_rank_key(x, 1000.0, len(starts134)))
     # find named baseline positions
     def find(rows, name):
         for i, r in enumerate(rows, 1):
@@ -791,11 +819,11 @@ def cmd_finalize(_args):
     for key in ("t1k", "t10k", "t25k", "t100k"):
         rows = tier_results[key]
         ds = sorted([r for r in rows if r["doubles"] > 0],
-                    key=lambda x: (-x["doubles"], -x["passes"]))
+                    key=lambda x: row_rank_key(x, P_BY_KEY[key], len(starts67)))
         doc[f"best_double_{key}"] = ds[0] if ds else None
     # robustness of best $100k double settings on the wider 134-start grid
     double100 = sorted([r for r in tier_results["t100k"] if r["doubles"] > 0],
-                       key=lambda x: (-x["doubles"], -x["passes"]))[:8]
+                       key=lambda x: row_rank_key(x, 100000.0, len(starts67)))[:8]
     t100k_double_134 = []
     if double100:
         dsettings = []
@@ -853,8 +881,7 @@ def cmd_finalize(_args):
     for key, label, P in TIERS:
         rows = tier_results[key]
         doubles = sorted([r for r in rows if r["doubles"] > 0],
-                         key=lambda x: (-x["doubles"], -x["passes"],
-                                        x["median_days"] if x["median_days"] is not None else 1e9))
+                         key=lambda x: row_rank_key(x, P, len(starts67)))
         A(f"### {label}")
         A("")
         if doubles:

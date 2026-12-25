@@ -302,6 +302,40 @@ def _pair_display(pair: str | None) -> str:
     return raw
 
 
+def _phase_tag(account: dict | None = None) -> str:
+    """Active phase tag for Scout Pro pushes (CONTEST / FUNDED ...)."""
+    try:
+        import contest_account as _ca
+        st = account if isinstance(account, dict) else _ca.load_state()
+        return _ca.phase_push_label(st)
+    except Exception:
+        return "CONTEST"
+
+
+def _neutral_regime(state: dict | None = None) -> dict:
+    """Offline/test fallback: no live feed, no profile change."""
+    import market_regime as _mr
+    saved = (state or {}).get("regime_reading") if isinstance(state, dict) else None
+    if isinstance(saved, dict) and saved.get("regime") in _mr.REGIMES:
+        out = dict(saved)
+        out["profile"] = _mr.profile_for(out["regime"])
+        return out
+    return {
+        "regime": _mr.CHOP_RANGE,
+        "profile": _mr.profile_for(_mr.CHOP_RANGE),
+        "breadth": 0.5, "realized_vol_pct": 0.0,
+        "sit_out": bool(_mr.profile_for(_mr.CHOP_RANGE).get("sit_out")),
+        "data_ok": False,
+        "source": "offline-fallback",
+    }
+
+
+def _read_regime(now: float | None = None) -> dict:
+    """Live Kraken regime read (tests monkeypatch this function)."""
+    import market_regime as _mr
+    return _mr.read_live_regime(now=now)
+
+
 def _tier_key(cfg: dict, account: dict | None) -> str:
     tiers = cfg.get("tiers") or {}
     acct = account or {}
@@ -784,11 +818,23 @@ def _risk_values(setting: dict, tier: dict, balance: float) -> tuple[float, floa
         risk_d = rv * max(0.0, float(balance))
         notional = base_slot
     try:
-        size_frac = float(tier.get("size_frac") or 0.0)
+        override = setting.get("size_frac_override")
+        size_frac = (float(override) if override is not None
+                     else float(tier.get("size_frac") or 0.0))
     except (TypeError, ValueError):
         size_frac = 0.0
     if size_frac > 0:
         notional = min(notional, max(0.0, float(balance)) * size_frac)
+    # Tournament auto-rollback defensive sizing: multiplies new size when the
+    # funded Champion breaches a drawdown/loss guardrail (1.0 in normal state).
+    try:
+        import funded_tournament as _ft
+        tourn_mult = float(_ft.live_size_multiplier() or 1.0)
+    except Exception:
+        tourn_mult = 1.0
+    if tourn_mult != 1.0:
+        notional = float(notional) * tourn_mult
+        risk_d = float(risk_d) * tourn_mult
     return risk_d, notional, stop
 
 
@@ -834,8 +880,10 @@ def format_plan_lines(setting: dict, tier_key: str, tier: dict,
 
 def format_buy_push(pair: str, entry: float, notional: float, risk_d: float,
                     balance: float, tier_key: str, tier: dict, setting: dict,
-                    reasons: str, full_plan: bool, now: datetime | None = None) -> str:
+                    reasons: str, full_plan: bool, now: datetime | None = None,
+                    phase: str | None = None) -> str:
     c = _coin_short(pair)
+    phase_txt = phase or _phase_tag()
     goal = setting.get("goal")
     stop = float(setting.get("stop") or 0.05)
     hold = int(setting.get("hold") or 720)
@@ -845,6 +893,7 @@ def format_buy_push(pair: str, entry: float, notional: float, risk_d: float,
                 if goal is None else f"+{_pct(float(goal))}")
     lines = [
         f"Buy {c} Now — {_usd(notional)}",
+        f"Phase: {phase_txt}",
         f"in {sp.px(entry)} · stop {sp.px(entry * (1.0 - stop))} · goal {goal_txt}",
         f"get out by {out_by:%H:%M} MST ({hold} min) · risk {_pct(float(setting.get('risk_value') or 0.05))} ({_usd(risk_d)})",
         f"why: {reasons}",
@@ -865,6 +914,7 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
                           hold: int | None = None) -> str:
     """A hand-copyable sell push for one step, goal, stop or hold expiry."""
     c = _coin_short(pair)
+    phase_txt = _phase_tag()
     rem_usd = notional * max(0.0, remaining_before)
     stop_frac = float(stop if stop is not None else 0.05)
     hold_min = int(hold if hold is not None else 720)
@@ -879,7 +929,8 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
         else:
             word = f"GOAL HIT (+{_pct(float(goal or 0.0))})"
         head = f"SELL {c} NOW — {word}"
-        lines = [head, f"Sell 100% of what is left = {_usd(rem_usd)}",
+        lines = [head, f"Phase: {phase_txt}",
+                 f"Sell 100% of what is left = {_usd(rem_usd)}",
                  f"100% of your remaining position ({_usd(rem_usd)})"]
         if last_px:
             lines.append(f"last {sp.px(last_px)}")
@@ -889,7 +940,7 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
         amt = notional * float(st.get("frac_of_orig") or 0.0)
         rem_after = max(0.0, remaining_before - float(st.get("frac_of_orig") or 0.0))
         head = f"SELL {c} NOW — {st.get('label') or 'SELL STEP'}"
-        lines = [head,
+        lines = [head, f"Phase: {phase_txt}",
                  f"Sell {st.get('desc') or ''} = {_usd(amt)}",
                  f"Target price {sp.px(entry * (1.0 + pct_level))} (+{_pct(pct_level)} from entry {sp.px(entry)})"
                  + (f" · last {sp.px(last_px)}" if last_px else "")
@@ -1195,6 +1246,8 @@ def _record_contest_entry(pos: dict, setting: dict) -> None:
         goal_pct=(round(float(goal) * 100.0, 4) if goal is not None else None),
         setting=setting,
         push_ts=pos.get("buy_push_ts") or pos.get("opened_at") or _now_iso(),
+        phase=str(pos.get("phase") or setting.get("phase") or _phase_tag()),
+        regime=str(pos.get("regime") or setting.get("regime") or ""),
         note="racer_live entry recorded at open; fill unknown — price from entry push",
     )
     pos["contest_entry_recorded"] = True
@@ -1230,6 +1283,8 @@ def _record_contest_close(pos: dict, setting: dict, now: float,
         exit_reason=f"racer_live {closed_by} sell pushed; fill from push price",
         push_ts=sold_at, push_price=float(exit_px),
         entry_source="racer_live_push_price",
+        phase=str(pos.get("phase") or setting.get("phase") or _phase_tag()),
+        regime=str(pos.get("regime") or setting.get("regime") or ""),
         note=note,
         dedupe_key=f"{pos['pair']}|{sold_at}|racer_{closed_by}",
     )
@@ -1256,7 +1311,8 @@ def _queue_buy_push(state: dict, pos: dict, setting: dict, now: float,
         float(pos.get("balance_at_entry") or 0.0),
         str(pos.get("tier_key") or "1k"), tier, setting, reasons,
         full_plan=full_plan,
-        now=datetime.fromtimestamp(now, MST))
+        now=datetime.fromtimestamp(now, MST),
+        phase=str(pos.get("phase") or _phase_tag()))
     _queue_push(state, text, "entry", "high", str(pos["trade_id"]),
                 mark_plan=full_plan, now=now,
                 signal_side="buy", ledger_price=float(pos["entry_price"]),
@@ -1496,7 +1552,9 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
             risk_d = float(risk_d) * champion_mult
     # A tier size_frac is a hard cap on new size, after any multipliers.
     try:
-        _size_frac = float(tier.get("size_frac") or 0.0)
+        _override = setting.get("size_frac_override")
+        _size_frac = (float(_override) if _override is not None
+                      else float(tier.get("size_frac") or 0.0))
     except (TypeError, ValueError):
         _size_frac = 0.0
     if _size_frac > 0 and notional > 0:
@@ -1528,6 +1586,10 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         "opened_at": _now_iso(now),
         "tide_size_mult": float(tide_mult),
         "tide_state": ("OUT" if tide_mult < 1.0 else None),
+        "phase": str(setting.get("phase") or cfg.get("active_phase")
+                     or _phase_tag(account)),
+        "regime": str(setting.get("regime") or cfg.get("active_regime")
+                      or pending.get("regime") or ""),
     }
     full_plan = not bool(state.get("plan_announced"))
     reasons = _spread_reason(display_pair, pos["strength"], setting, notional, spreads)
@@ -1542,7 +1604,7 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         "buy_reason": reasons,
         "tier_key": str(tier_key),
         "slot_usd": float(tier.get("slot_usd") or tier.get("start") or notional),
-        "size_frac": float(tier.get("size_frac") or 0.0),
+        "size_frac": float(_size_frac or tier.get("size_frac") or 0.0),
         "champion_reason": (dict(champ) if champ else None),
         "champion_size_mult": float(champion_mult),
     })
@@ -1598,6 +1660,10 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                            setting.get("family"))
             return _load_state()
         account = _account_state()
+        try:
+            import contest_account as _ca
+        except Exception:
+            _ca = None
         tier_key = _tier_key(cfg, account)
         tier = (cfg.get("tiers") or {}).get(tier_key) or {}
         spreads = _load_spreads()
@@ -1625,6 +1691,54 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                     logger.error("racer live %s", msg)
                     _last_rule_block_log.update(ts=ts_now, key=msg)
                 return _load_state()
+            # ── LIVE REGIME READER (wired to entries, sizing and sit-out) ──
+            # Production (no explicit test paths) reads live Kraken data by
+            # default; tests/explicit config paths must opt in with
+            # regime_profiles_enabled=true. The regime is logged on every
+            # position and paycheck record even when profile changes are off.
+            profile_on = bool(cfg.get("regime_profiles_enabled")
+                              or setting.get("regime_profiles"))
+            if (cfg.get("regime_profiles_enabled") is not False
+                    and not (config_path or state_path or db_path)):
+                profile_on = True
+            try:
+                import market_regime as _mr
+                reading = (_read_regime(ts_now) if profile_on
+                           else _neutral_regime(state))
+                regime_name = str(reading.get("regime") or _mr.CHOP_RANGE)
+                if regime_name not in _mr.REGIMES:
+                    regime_name = _mr.CHOP_RANGE
+                phase = _ca.account_phase(account) if _ca else "CONTEST"
+                sit_out = bool(profile_on and reading.get("data_ok")
+                               and reading.get("sit_out"))
+                if profile_on and reading.get("data_ok"):
+                    setting = _mr.apply_regime_profile(setting, regime_name,
+                                                       phase=phase)
+                else:
+                    cfg = dict(cfg)
+                    cfg["active_regime"] = regime_name
+                    cfg["active_phase"] = phase
+                state["regime"] = regime_name
+                state["regime_reading"] = {
+                    k: reading.get(k) for k in
+                    ("regime", "breadth", "realized_vol_pct", "sit_out",
+                     "data_ok", "at", "btc_ema20_15m", "btc_ema50_15m",
+                     "btc_ema20_1h", "btc_ema50_1h")
+                }
+                state["regime_sit_out"] = sit_out
+                state["phase"] = phase
+                if sit_out:
+                    logger.info(
+                        "racer live REGIME SIT-OUT %s — no new entries; "
+                        "open exits still managed", regime_name)
+            except Exception as _rg_exc:
+                logger.warning("racer live regime read failed: %s", _rg_exc)
+                regime_name = "CHOP_RANGE"
+                sit_out = False
+                phase = "CONTEST"
+                cfg = dict(cfg)
+                cfg["active_regime"] = regime_name
+                cfg["active_phase"] = phase
             # Chosen champion from the scanner tournament: an additional entry
             # reason for the old unfiltered rule.  A filtered live rule (the
             # approved rank 1 setting) admits only its own filtered signals on
@@ -1725,7 +1839,7 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                     logger.warning("champion mover pick_vs_pick sync failed: %s",
                                    _cmp_exc)
             missed = list(state.get("missed_signals") or [])
-            if susp is not None:
+            if susp is not None or sit_out:
                 # Clear stale triggers even when no new bars arrive.
                 state["pending_signals"] = []
             for ts_bar in sorted(by_ts):
@@ -1789,7 +1903,7 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 for pair, bar in bars_here.items():
                     if pair not in entry_pairs:
                         continue
-                    if susp is not None:
+                    if susp is not None or sit_out:
                         continue
                     ts_b, op, hi, lo, cl, vol = bar
                     if fam == "hump":
@@ -1881,8 +1995,8 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                     remaining_pend.append(_pend)
                 # Champion-only entry reason: keep own signals untouched, add
                 # the chosen champion as a second path when no entry is armed.
-                if (champ and champ_db and susp is None and champ_db in bars_here
-                        and not past
+                if (champ and champ_db and susp is None and not sit_out
+                        and champ_db in bars_here and not past
                         and not any(p.get("pair") == champ_db for p in remaining_pend)
                         and not any(p.get("pair") == champ_db
                                     for p in (state.get("open") or []))):
@@ -1914,6 +2028,7 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 {"rule": susp.get("rule"), "at": susp.get("at"),
                  "by": susp.get("by"), "reason": susp.get("reason")}
                 if susp is not None else None)
+            state["regime_sit_out"] = bool(sit_out)
             for pair, mts in max_ts_by_pair.items():
                 state["coin_cursor"][pair] = mts
             flush_pushes(state, send_fn=send_fn, now=ts_now)

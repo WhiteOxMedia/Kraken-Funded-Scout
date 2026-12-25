@@ -1,0 +1,11 @@
+[
+  {
+    "at": "2026-12-25T18:29:02+00:00",
+    "action": "initial_champion",
+    "champion_id": "live_champion_4ceb5811",
+    "reason": "initial Champion from live fresh-holdout setting",
+    "metrics": {},
+    "setting_sha256": "4ceb58119a59a6c7d97c7e3d31f6080c1c9aedd05b95e5ffdd3e79a2e7d6a52b",
+    "holdout_label": "4 / 31 days \u00b7 NOT READY"
+  }
+]

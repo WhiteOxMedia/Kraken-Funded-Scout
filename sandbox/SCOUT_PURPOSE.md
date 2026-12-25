@@ -1,5 +1,19 @@
 # What the Scout is supposed to do — one page, in its own words
 
+## North star (2026-12-25)
+
+The primary objective is **recurring funded-account paychecks after passing
+the contest**. Passing the contest is a step, not the goal. Priorities, in
+order: (1) consecutive funded wins (2+); (2) floor survival (contest −3%;
+funded floor fixed at 0.97 × P and never ratcheted); (3) keeping the initial
+drawdown buffer by skipping the 1st funded paycheck (Policy B: the account
+holds about 1.24 × P after the first funded win, a 27% cushion above the
+0.97 × P floor). Funded win target = +24% of P; paycheck = 12% gross / 9.6%
+net (80% player split); entry fees are $20 / $90 / $250 / $1,000 at
+$1k / $10k / $25k / $100k. Scores use chronological forward paths only —
+never reshuffled Monte Carlo. Contest pass rate is a prerequisite filter,
+not the main score.
+
 Source: `kraken_scout/README.md`, `SCOUT_OPS.md`, `CONTEST_BOOK.md`,
 `MONITOR_STRATEGY.md`, `docs/SCOUT_2026-12-11.md`, `RUNTIME_INVARIANTS.md`,
 `overwatch_learner.py`, `auto_adjust.py`, `nightly_selfcheck.py`,
@@ -12,9 +26,9 @@ book, and tells the operator what happened.
 
 It reads real market data and real costs. The tape is 1-minute Kraken bars. The
 cost is each coin's real round trip spread, plus the Funded challenge rules:
-start $1,000, pass at +12% ($1,120), fail at −3% ($970), no time limit. The
-contest book is the calibrated answer to "+12% without crossing −3%." The
-document is honest that no configuration has yet passed a contest on fillable
+start $1,000, pass at +12% ($1,120), fail at −3% ($970), no time limit. The contest book is the calibrated answer to "+12% without crossing −3%,"
+which is now only the entry step to the funded paycheck engine. The document
+is honest that no configuration has yet passed a contest on fillable
 liquidity. That is why the Scout keeps testing instead of claiming an edge.
 
 The bot exit is one decision per cycle from an ordered ladder: SL −5% → TP +10%

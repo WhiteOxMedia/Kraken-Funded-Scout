@@ -15,11 +15,17 @@ Scout**:
   a free account at xmrjackpot.com lets you mine under your own wallet and
   adds the dashboard, entry controls and account settings.
 - **`scout/` — Kraken Scout** (the product). The free, open-source market
-  scanner built to beat the Kraken funded challenge, shipped to everyone in
-  the same bundle. `scout/` holds the desktop console app as it ships
-  (`app.py`, `push_client.py`); `scout/engine/` is the scanner engine
-  source (signal + execution brain: pair scans, entry grading, exit-ladder
-  bot rules), merged here with its full commit history intact.
+  scanner built to produce recurring funded-account paychecks, shipped to
+  everyone in the same bundle. Passing the Kraken Funded contest (+12% before
+  the −3% floor) is a required step, not the goal. The north star and rank
+  order are: lifetime net funded paper paychecks after contest entry fees,
+  accounts with 2+ consecutive funded wins (streak length), fixed-floor
+  survival (contest −3%; funded 0.97 × principal), and keeping the initial
+  drawdown buffer (Policy B skips the 1st funded paycheck). `scout/` holds the
+  desktop console app as it ships (`app.py`, `push_client.py`);
+  `scout/engine/` is the scanner engine source (signal + execution brain:
+  pair scans, entry grading, exit-ladder bot rules), merged here with its full
+  commit history intact.
 - **Kraken Pro** (the Pro unlock, a.k.a. Scout Pro) is unlocked on the site,
   not here: create a free account at xmrjackpot.com and unlock it from the
   dashboard ([/scout-pro](https://xmrjackpot.com/scout-pro)). Pro adds live
