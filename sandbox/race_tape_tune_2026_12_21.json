@@ -1,0 +1,115 @@
+{
+  "format": "scout_tuning_tape_v1",
+  "file": "race_bars_tune_2026_12_21.npz",
+  "source": "kraken_scout/ohlcv_cache.db table ohlcv1m (read-only)",
+  "method": "complete UTC days only from 2026-12-21 00:00; missing minutes flat-filled with prior close, volume 0",
+  "t0": 1797811200,
+  "t0_iso": "2026-12-21T00:00:00+00:00",
+  "end": 1798156800,
+  "end_iso": "2026-12-25T00:00:00+00:00",
+  "last_bar_utc": "2026-12-24T23:59:00+00:00",
+  "days": 4,
+  "days_added": 0,
+  "minutes": 5760,
+  "start_days": 4,
+  "meaningful_start_days": 31,
+  "coins": [
+    "ADAUSD",
+    "AVAXUSD",
+    "BTCUSD",
+    "ETHUSD",
+    "HYPEUSD",
+    "NEARUSD",
+    "SOLUSD",
+    "SUIUSD",
+    "TAOUSD",
+    "TRXUSD",
+    "UNIUSD",
+    "XRPUSD",
+    "ZECUSD"
+  ],
+  "coin_count": 13,
+  "keys": 117,
+  "holdout_isolated": true,
+  "coverage": {
+    "ADAUSD": {
+      "bars": 5760,
+      "missing_minutes": 0,
+      "first_utc": "2026-12-21T00:00:00+00:00",
+      "last_utc": "2026-12-24T23:59:00+00:00"
+    },
+    "AVAXUSD": {
+      "bars": 5760,
+      "missing_minutes": 0,
+      "first_utc": "2026-12-21T00:00:00+00:00",
+      "last_utc": "2026-12-24T23:59:00+00:00"
+    },
+    "BTCUSD": {
+      "bars": 5760,
+      "missing_minutes": 0,
+      "first_utc": "2026-12-21T00:00:00+00:00",
+      "last_utc": "2026-12-24T23:59:00+00:00"
+    },
+    "ETHUSD": {
+      "bars": 5760,
+      "missing_minutes": 0,
+      "first_utc": "2026-12-21T00:00:00+00:00",
+      "last_utc": "2026-12-24T23:59:00+00:00"
+    },
+    "HYPEUSD": {
+      "bars": 5760,
+      "missing_minutes": 0,
+      "first_utc": "2026-12-21T00:00:00+00:00",
+      "last_utc": "2026-12-24T23:59:00+00:00"
+    },
+    "NEARUSD": {
+      "bars": 5760,
+      "missing_minutes": 0,
+      "first_utc": "2026-12-21T00:00:00+00:00",
+      "last_utc": "2026-12-24T23:59:00+00:00"
+    },
+    "SOLUSD": {
+      "bars": 5760,
+      "missing_minutes": 0,
+      "first_utc": "2026-12-21T00:00:00+00:00",
+      "last_utc": "2026-12-24T23:59:00+00:00"
+    },
+    "SUIUSD": {
+      "bars": 5760,
+      "missing_minutes": 0,
+      "first_utc": "2026-12-21T00:00:00+00:00",
+      "last_utc": "2026-12-24T23:59:00+00:00"
+    },
+    "TAOUSD": {
+      "bars": 5760,
+      "missing_minutes": 0,
+      "first_utc": "2026-12-21T00:00:00+00:00",
+      "last_utc": "2026-12-24T23:59:00+00:00"
+    },
+    "TRXUSD": {
+      "bars": 5760,
+      "missing_minutes": 0,
+      "first_utc": "2026-12-21T00:00:00+00:00",
+      "last_utc": "2026-12-24T23:59:00+00:00"
+    },
+    "UNIUSD": {
+      "bars": 5760,
+      "missing_minutes": 0,
+      "first_utc": "2026-12-21T00:00:00+00:00",
+      "last_utc": "2026-12-24T23:59:00+00:00"
+    },
+    "XRPUSD": {
+      "bars": 5760,
+      "missing_minutes": 0,
+      "first_utc": "2026-12-21T00:00:00+00:00",
+      "last_utc": "2026-12-24T23:59:00+00:00"
+    },
+    "ZECUSD": {
+      "bars": 5760,
+      "missing_minutes": 0,
+      "first_utc": "2026-12-21T00:00:00+00:00",
+      "last_utc": "2026-12-24T23:59:00+00:00"
+    }
+  },
+  "updated_at": "2026-12-25T02:43:11.301976+00:00"
+}

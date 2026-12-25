@@ -26,6 +26,7 @@ SEQUENCE_TESTS = [
 ]
 TIER_LABEL = {"1k": "$1,000", "10k": "$10,000", "25k": "$25,000", "100k": "$100,000"}
 OVERWATCH_RESULTS_FILE = "overwatch_results.json"
+DAILY_CALIBRATION_FILE = "daily_calibration_result.json"
 FRESH_HOLDOUT_META = "race_tape_holdout_2026_12_21.json"
 FRESH_HOLDOUT_FREEZE = "holdout_fresh_freeze.json"
 AVAX_DIP_BOOK_KEY = "watchpath_avax_dip_w15_x2p5_p0p625_g12_s2_h90_cushion"
@@ -584,6 +585,30 @@ def _overwatch_results(cfg=None):
         "days_saved": fresh["days_saved"],
         "scoring_rule": fresh["scoring_rule"],
     }
+    dc = _read_json(DAILY_CALIBRATION_FILE, {})
+    if isinstance(dc, dict) and dc:
+        out.setdefault("results", {})["daily_calibration"] = {
+            "file": DAILY_CALIBRATION_FILE,
+            "at": dc.get("at"),
+            "tuning_tape": dc.get("tuning_tape"),
+            "holdout_isolated": dc.get("holdout_isolated"),
+            "live_setting_sha256": dc.get("live_setting_sha256"),
+            "live_score": dc.get("live_score"),
+            "best": dc.get("best"),
+            "best_challenger": dc.get("best_challenger"),
+            "beat_live": dc.get("beat_live"),
+            "candidate_count": dc.get("candidate_count"),
+            "top": dc.get("top"),
+            "summary_line": dc.get("summary_line"),
+        }
+        out["daily_calibration"] = out["results"]["daily_calibration"]
+        line = dc.get("summary_line")
+        if isinstance(line, str) and line:
+            gates = [g for g in (out.get("overwatch_gates") or [])
+                     if not (isinstance(g, str) and g.startswith("Daily calibration"))]
+            gates.append(line if line.startswith("Daily calibration")
+                         else "Daily calibration: " + line)
+            out["overwatch_gates"] = gates
     out["read_only"] = True
     return out
 
