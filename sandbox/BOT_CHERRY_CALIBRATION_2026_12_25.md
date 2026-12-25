@@ -61,8 +61,9 @@ Files:
 Cost: 1.60% round-trip flat fee. Axes searched at signal level:
 goal 1.0-10.0% (10 values), stop 0.5-5.0% (10 values), hold 30-720 min
 (7 values), entry move 1.0-6.0% (9 values), all 8,191 non-empty coin
-subsets, minimum 20 trades per half. Total: 6,300 parameter configs ×
-8,191 coin subsets.
+subsets, minimum 20 trades per half. Total: all 8,191 coin subsets across
+6,300 parameter configs (700 configs had at least one subset with 20+
+trades per half and were scored).
 
 - Subsets with positive net on both back-tape halves: **0**.
 - Top 40 signal-level attempts were then portfolio-checked with the exact
@@ -82,9 +83,10 @@ front tape H1 14 trades -1.1230%, H2 9 trades +1.3431% (inconsistent).
 The best portfolio-checked attempt is less negative than the live rule on
 the back-tape halves (live at 1.60%: H1 -1.5032%, H2 -1.7672%) but it does
 not clear the fee on both halves and is not consistent on the front tape.
-Ticket size only scales USD risk; it does not change the sign of net % per
-trade. **No candidate clears 1.60% on both halves. Nothing was promoted;
-Anthony decides.**
+Ticket size 10-100% was checked on the best portfolio candidate: mean net
+% per trade is unchanged (H1 -1.1168%, H2 -0.9013%); ticket size only
+scales USD risk and does not change the sign. **No candidate clears 1.60%
+on both halves. Nothing was promoted; Anthony decides.**
 
 Files:
 - `bot_cherry_fee_search.py`
