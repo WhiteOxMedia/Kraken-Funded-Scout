@@ -1,0 +1,548 @@
+diff --git a/app.py b/app.py
+index d8758ce..7635aa3 100644
+--- a/app.py
++++ b/app.py
+@@ -645,7 +645,7 @@ def _write_plate_cache_state() -> dict:
+ 
+ 
+ def _pick_vs_pick_lines() -> list[str]:
+-    """Read the running racer-vs-champion pick score from disk."""
++    """Read the running champion-mover-vs-racer pick score from disk."""
+     p = Path(os.environ.get("SCOUT_PICK_VS_PICK_SCORE") or
+              (Path(__file__).resolve().parent / "pick_vs_pick_score.json"))
+     try:
+@@ -657,10 +657,11 @@ def _pick_vs_pick_lines() -> list[str]:
+     if not sc:
+         return ["Wait for the first paper pick pair."]
+     return [
+-        f"Racer picks <span class='dim'>......</span> {sc.get('racer_wins', 0)} wins "
++        f"Racer picks <span class='dim'>.......</span> {sc.get('racer_wins', 0)} wins "
+         f"· net ${float(sc.get('racer_net') or 0):+,.2f}",
+-        f"Champion picks <span class='dim'>...</span> {sc.get('champion_wins', 0)} wins "
+-        f"· net ${float(sc.get('champion_net') or 0):+,.2f}",
++        f"Champion mover picks <span class='dim'>...</span> "
++        f"{sc.get('champion_mover_wins', 0)} wins "
++        f"· net ${float(sc.get('champion_mover_net') or 0):+,.2f}",
+         f"Pairs closed <span class='dim'>.....</span> {sc.get('pairs_closed', 0)}"
+         f" · open {sc.get('pairs_open', 0)} · ties {sc.get('ties', 0)}"
+         f" · leader {sc.get('leader') or 'waiting'}",
+@@ -668,13 +669,144 @@ def _pick_vs_pick_lines() -> list[str]:
+ 
+ 
+ def _render_pick_vs_pick():
+-    with st.expander("🥊 PICK AGAINST PICK — racer vs champion (paper, "
++    with st.expander("🥊 PICK AGAINST PICK — champion mover vs racer (paper, "
+                      "sent:false)", expanded=False):
+-        st.markdown(plate("🥊 PICK AGAINST PICK — live",
++        st.markdown(plate("🥊 PICK AGAINST PICK — champion mover vs racer",
+                           lcd(_pick_vs_pick_lines())),
+                     unsafe_allow_html=True)
+-        st.caption("Paper only. Racer own pick and scanner champion pick enter "
+-                   "with the same exits and the same size. No phone push.")
++        st.caption("Paper only. Racer own thrust pick and champion mover pick "
++                   "enter as separate picks with the same exits and the same "
++                   "size. No phone push.")
++
++
++def _daily_health_result_path() -> Path:
++    p = os.environ.get("SCOUT_DAILY_HEALTH_RESULT")
++    if p:
++        return Path(p)
++    return Path(__file__).resolve().parent / "daily_health_check.json"
++
++
++def _daily_health_check_lines(result_path=None) -> list[str]:
++    """Read the one daily health result file and format the panel lines."""
++    p = Path(result_path) if result_path else _daily_health_result_path()
++    try:
++        doc = json.loads(p.read_text(encoding="utf-8"))
++        if not isinstance(doc, dict):
++            doc = {}
++    except Exception:
++        return ["No daily health result yet.",
++                f"Waiting for the daily job to write {p.name}."]
++    parts = doc.get("parts") or []
++    counts = doc.get("counts") or {}
++    overall = doc.get("overall") or "UNKNOWN"
++    lines = [
++        f"OVERALL <b>{overall}</b> · checked {doc.get('checked_at') or '—'}"
++        f" · read-only · sent:{bool(doc.get('sent'))}",
++        f"PASS {counts.get('PASS', 0)} · WARN {counts.get('WARN', 0)}"
++        f" · FAIL {counts.get('FAIL', 0)}",
++    ]
++    for part in parts:
++        st = part.get("status") or "UNKNOWN"
++        lines.append(f"[{st}] {part.get('part')} — {part.get('detail')}")
++    push = doc.get("push") or {}
++    if push.get("skipped"):
++        lines.append(f"phone push: skipped ({push.get('skipped')})")
++    elif overall == "PASS":
++        lines.append("phone push: all good" if doc.get("sent")
++                     else "phone push: not sent")
++    else:
++        lines.append("phone push: " + ("sent" if doc.get("sent")
++                                       else "not sent"))
++    return lines
++
++
++def _sandbox_dir() -> Path:
++    p = os.environ.get("SCOUT_SANDBOX")
++    if p:
++        return Path(p)
++    return Path(__file__).resolve().parent.parent / "scout_sandbox"
++
++
++def _paper_books_lines(sandbox=None) -> list[str]:
++    """Read each of the 11 paper book tallies (8 family + 3 watchpath)."""
++    root = Path(sandbox) if sandbox else _sandbox_dir()
++    files = sorted(list(root.glob("paper_forward_family_rel*_tally.json"))
++                   + list(root.glob("paper_forward_watchpath_*_tally.json")))
++    if not files:
++        return [f"No paper book tallies found in {root}."]
++    lines = [f"{len(files)} paper forward books · live tally read"]
++    for f in files:
++        try:
++            t = json.loads(f.read_text(encoding="utf-8"))
++        except Exception as exc:
++            lines.append(f"[BAD] {f.name} — {exc}")
++            continue
++        try:
++            s_path = f.with_name(f.name.replace("_tally.json", "_state.json"))
++            st = json.loads(s_path.read_text(encoding="utf-8"))
++        except Exception:
++            st = {}
++        book = t.get("book") or f.stem
++        coin = t.get("coin") or st.get("coin") or "—"
++        setting = (st.get("setting") or st.get("rule") or t.get("setting")
++                   or t.get("settings") or "—")
++        if isinstance(setting, dict):
++            setting = ", ".join(f"{k}={v}" for k, v in setting.items())
++        bal = float(t.get("balance") or 0.0)
++        closed = int(t.get("closed_trades") or 0)
++        wr = t.get("win_rate")
++        wr_txt = "n/a" if wr is None else f"{float(wr) * 100:.1f}%"
++        open_val = (t.get("open_position") or t.get("watch_row")
++                    or st.get("open") or st.get("watch"))
++        if not open_val:
++            open_txt = "flat"
++        elif isinstance(open_val, dict):
++            side = open_val.get("side") or open_val.get("action") or "open"
++            pair = open_val.get("pair") or open_val.get("coin") or coin
++            entry = open_val.get("entry") or open_val.get("entry_px") or "?"
++            open_txt = f"{side} {pair} @ {entry}"
++        else:
++            open_txt = str(open_val)
++        fs = t.get("forward_score") or {}
++        watch_only = bool(t.get("watch_only") or st.get("watch_only"))
++        min_n = int(fs.get("min_closed_trades") or 20)
++        if watch_only:
++            pass_txt = "WATCH ONLY — no size"
++        elif fs:
++            pass_txt = (f"{fs.get('status') or 'pending'} "
++                        f"({closed}/{min_n} closed) · "
++                        f"{'PASS' if fs.get('passes') else 'not passed'}")
++            reasons = fs.get("fail_reasons") or []
++            if reasons:
++                pass_txt += " · " + "; ".join(str(x) for x in reasons[:2])
++        else:
++            pass_txt = (f"{t.get('status') or 'paper_forward'} · "
++                        f"pending ({closed}/{min_n} closed)")
++        lines.append(
++            f"<b>{book}</b> · {coin} · bal ${bal:,.2f} · closed {closed}"
++            f" · WR {wr_txt} · open {open_txt} · pass {pass_txt}")
++        lines.append(f"    settings: {setting}")
++    return lines
++
++
++def _render_daily_health_check():
++    with st.expander("🩺 DAILY HEALTH CHECK — one pass a day, read-only",
++                     expanded=False):
++        st.markdown(plate("🩺 DAILY HEALTH CHECK — live",
++                          lcd(_daily_health_check_lines())),
++                    unsafe_allow_html=True)
++        st.caption("Written once a day by daily_health_check.py. Read-only on "
++                   "money and rules: no restarts, no dial changes, no orders.")
++
++
++def _render_paper_books():
++    with st.expander("📚 PAPER BOOKS — 11 forward books (paper, sent:false)",
++                     expanded=False):
++        st.markdown(plate("📚 PAPER BOOKS — live tallies",
++                          lcd(_paper_books_lines())),
++                    unsafe_allow_html=True)
++        st.caption("Reads the 8 family-relative tallies and the 3 watch-path "
++                   "tallies on every refresh. Paper only; no phone push.")
+ 
+ 
+ def _render_master_diagnostics():
+@@ -2952,6 +3084,8 @@ def render_master(cfg: TradingConfig, kraken):
+     # diag_cachesweep's offline audit.
+     _render_master_diagnostics()
+     _render_pick_vs_pick()
++    _render_daily_health_check()
++    _render_paper_books()
+ 
+ 
+ def _funnel_plate_rows(rot_key: str, sup_rows: list, fire_rows: list):
+diff --git a/pick_vs_pick.py b/pick_vs_pick.py
+index f69c9ba..33cd0a1 100644
+--- a/pick_vs_pick.py
++++ b/pick_vs_pick.py
+@@ -1,11 +1,15 @@
+-"""Paper-only live pick against pick: racer own pick vs scanner champion.
++"""Paper-only live pick against pick: racer own pick vs champion mover.
+ 
+ Every pick is a separate paper record with the same exit rules and the same
+-notional size for both sides.  Picks enter as they fire, then pair FIFO with
+-the opposite side.  The ledger stores pick_time, coin, confidence, entry,
+-exit and net.  The score file holds the running pair count and net.
++notional size for both sides. Picks enter as they fire, then pair FIFO with
++the opposite side. The ledger stores pick_time, coin, confidence, entry,
++exit and net. The score file holds the running pair count and net.
+ 
+-No live order, book, push or contest ledger is touched.  Every record carries
++Sides: "racer" (racer own thrust entry) and "champion_mover" (Anthony's
++champion mover entry, up or dip). Old scanner "champion" records stay in
++the ledger as history but are not paired or scored on the new board.
++
++No live order, book, push or contest ledger is touched. Every record carries
+ sent:false, phone_push:false and paper_only:true.
+ """
+ from __future__ import annotations
+@@ -96,6 +100,7 @@ def _default_state() -> dict:
+         "pending": [],
+         "open": [],
+         "champion_last": None,
++        "champion_mover_cursor": None,
+         "next_pick": 1,
+         "next_pair": 1,
+         "updated_at": _iso(),
+@@ -136,7 +141,15 @@ def _public_record(rec: dict) -> dict:
+     return out
+ 
+ 
++SIDES = ("racer", "champion_mover")
++LEGACY_CHAMPION_SIDE = "champion"
++OPPOSITE = {"racer": "champion_mover", "champion_mover": "racer"}
++
++
+ def _pair_context(state: dict, side: str):
++    opposite = OPPOSITE.get(side)
++    if opposite is None:
++        return None
+     for rec in state.get("records") or []:
+         # Ignore records whose entry predates the pick (old catch-up bug).
+         try:
+@@ -145,7 +158,7 @@ def _pair_context(state: dict, side: str):
+                 continue
+         except (TypeError, ValueError):
+             pass
+-        if (rec.get("side") != side and rec.get("pair_id") is None
++        if (rec.get("side") == opposite and rec.get("pair_id") is None
+                 and rec.get("status") != "expired"):
+             return rec
+     return None
+@@ -156,8 +169,8 @@ def arm_pick(state: dict, side: str, *, pair: str, coin=None, confidence,
+              strength=None, source=None, now=None) -> dict:
+     """Add one pending paper pick.  Pairs FIFO with an unpaired opposite pick."""
+     side = str(side).lower()
+-    if side not in ("racer", "champion"):
+-        raise ValueError("side must be racer or champion")
++    if side not in SIDES + (LEGACY_CHAMPION_SIDE,):
++        raise ValueError("side must be racer or champion_mover")
+     pair_n = _pair_norm(pair)
+     p_ts = int(float(pick_ts))
+     pick_id = f"{side}:{pair_n}:{p_ts}"
+@@ -218,8 +231,42 @@ def arm_racer(state: dict, pair: str, *, signal_ts: float, signal_px: float,
+         strength=strength, source=source, now=now)
+ 
+ 
++def arm_champion_mover(state: dict, pair: str, *, signal_ts: float,
++                       signal_px: float, trigger_px: float, move_6h: float,
++                       move_5m: float, direction: str, expires_ts: float,
++                       now=None, source=None) -> dict:
++    """Arm one champion mover pick (Anthony's side).
++
++    Up: 6h move >= +2.0%, then 5m move >= +0.05%. Dip mirrors it.
++    Confidence is the 6h move in percent; direction and the two moves stay
++    on the paper record.
++    """
++    pair_n = _pair_norm(pair)
++    if not pair_n:
++        raise ValueError("pair is required")
++    direction = str(direction or "up").lower()
++    if direction not in ("up", "dip"):
++        raise ValueError("direction must be up or dip")
++    confidence = round(abs(float(move_6h)) * 100.0, 2)
++    rec = arm_pick(
++        state, "champion_mover", pair=pair_n, coin=_coin(pair_n),
++        confidence=confidence, pick_ts=signal_ts,
++        trigger_px=trigger_px, expires_ts=expires_ts,
++        strength=float(move_6h),
++        source=source or f"champion_mover_{direction}", now=now)
++    rec["direction"] = direction
++    rec["move_6h_pct"] = round(float(move_6h) * 100.0, 3)
++    rec["move_5m_pct"] = round(float(move_5m) * 100.0, 3)
++    rec["signal_px"] = float(signal_px)
++    return rec
++
++
+ def arm_champion(state: dict, champion: dict | None, now=None) -> dict | None:
+-    """Arm a fresh scanner champion once per champion episode (1h window)."""
++    """Legacy scanner champion arm (kept for old episode records only).
++
++    Legacy scanner champion records are not paired or scored on the new
++    champion mover against racer board.
++    """
+     if not isinstance(champion, dict):
+         return None
+     if str(champion.get("action") or "buy").lower() != "buy":
+@@ -449,58 +496,66 @@ def advance(state: dict, bars_by_pair: dict, ts: int, *, setting: dict,
+ 
+ 
+ def score_state(state: dict) -> dict:
+-    """Running score of racer picks against champion picks over closed pairs."""
++    """Running score of racer picks against champion mover picks."""
+     records = state.get("records") or []
+     pairs = {}
+     for rec in records:
+         pid = rec.get("pair_id")
+         if pid:
+             pairs.setdefault(pid, {})[rec.get("side")] = rec
+-    racer_wins = champion_wins = ties = pairs_closed = pairs_open = 0
+-    racer_net = champion_net = 0.0
++    racer_wins = cm_wins = ties = pairs_closed = pairs_open = 0
++    racer_net = cm_net = 0.0
++    scored_pairs = 0
+     for sides in pairs.values():
+         r = sides.get("racer")
+-        c = sides.get("champion")
++        c = sides.get("champion_mover")
+         if not r or not c:
+             continue
++        scored_pairs += 1
+         if r.get("status") == "closed" and c.get("status") == "closed":
+             pairs_closed += 1
+             rn = float(r.get("net") or 0.0)
+             cn = float(c.get("net") or 0.0)
+             racer_net += rn
+-            champion_net += cn
++            cm_net += cn
+             if rn > cn:
+                 racer_wins += 1
+             elif cn > rn:
+-                champion_wins += 1
++                cm_wins += 1
+             else:
+                 ties += 1
+         else:
+             pairs_open += 1
+-    leader = ("racer" if racer_wins > champion_wins
+-              else "champion" if champion_wins > racer_wins
++    leader = ("racer" if racer_wins > cm_wins
++              else "champion_mover" if cm_wins > racer_wins
+               else "tie" if pairs_closed else None)
++    legacy = [r for r in records if r.get("side") == LEGACY_CHAMPION_SIDE]
+     return {
+         "updated_at": _iso(),
+         "paper_only": True,
+         "sent": False,
+         "phone_push": False,
+-        "pairs_total": len(pairs),
++        "pairs_total": scored_pairs,
+         "pairs_open": pairs_open,
+         "pairs_closed": pairs_closed,
+         "racer_wins": racer_wins,
+-        "champion_wins": champion_wins,
++        "champion_mover_wins": cm_wins,
++        "champion_wins": cm_wins,
+         "ties": ties,
+         "racer_win_rate": (round(racer_wins / pairs_closed, 4)
+                            if pairs_closed else None),
+         "racer_net": round(racer_net, 2),
+-        "champion_net": round(champion_net, 2),
+-        "net_diff": round(racer_net - champion_net, 2),
++        "champion_mover_net": round(cm_net, 2),
++        "champion_net": round(cm_net, 2),
++        "net_diff": round(racer_net - cm_net, 2),
+         "leader": leader,
+         "picks_total": len(records),
+         "racer_picks": sum(1 for r in records if r.get("side") == "racer"),
++        "champion_mover_picks": sum(1 for r in records
++                                    if r.get("side") == "champion_mover"),
+         "champion_picks": sum(1 for r in records
+-                              if r.get("side") == "champion"),
++                              if r.get("side") == "champion_mover"),
++        "legacy_champion_picks": len(legacy),
+         "open_picks": len(state.get("open") or []),
+         "pending_picks": len(state.get("pending") or []),
+     }
+diff --git a/racer_live.py b/racer_live.py
+index e782db8..fa3a7ee 100644
+--- a/racer_live.py
++++ b/racer_live.py
+@@ -1375,8 +1375,6 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
+                 import pick_vs_pick as _pvp
+                 pvp = _pvp
+                 pvp_state = pvp.load_state()
+-                if susp is None:
+-                    pvp.arm_champion(pvp_state, champ, now=ts_now)
+             except Exception as _pvp_exc:
+                 logger.debug("racer live pick_vs_pick init skipped: %s", _pvp_exc)
+             champ_db = ""
+@@ -1422,6 +1420,17 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
+                 pvp_size = _risk_values(setting, tier, _pvp_bal)[1]
+             except Exception:
+                 pvp_size = float(tier.get("slot_usd") or tier.get("start") or 1000.0)
++            if pvp_state is not None:
++                # Paper-only champion mover side for the pick-vs-pick ledger.
++                # This does not place a live entry; racer entries are unchanged.
++                try:
++                    import champion_mover_picks as _cmp
++                    _cmp.sync_pvp(pvp_state, con, ts_now,
++                                  push_usd=push_usd, slot_usd=slot_usd,
++                                  rt_frac=0.0008, now=ts_now)
++                except Exception as _cmp_exc:
++                    logger.warning("champion mover pick_vs_pick sync failed: %s",
++                                   _cmp_exc)
+             missed = list(state.get("missed_signals") or [])
+             if susp is not None:
+                 # Clear stale triggers even when no new bars arrive.
+diff --git a/test_pick_vs_pick.py b/test_pick_vs_pick.py
+index 8ec434c..55fdc52 100644
+--- a/test_pick_vs_pick.py
++++ b/test_pick_vs_pick.py
+@@ -1,4 +1,4 @@
+-"""Tests for paper-only live pick against pick (racer vs champion).
++"""Tests for paper-only live pick against pick (racer vs champion mover).
+ 
+ Run with the venv python from the scout folder:
+     .venv/Scripts/python.exe test_pick_vs_pick.py
+@@ -45,24 +45,28 @@ state = pvp.load_state()
+ r = pvp.arm_racer(state, "SOLUSD", signal_ts=100, signal_px=99.0,
+                   trigger_px=100.0, strength=0.03, expires_ts=3700,
+                   now=100, source="racer_thrust")
+-c = pvp.arm_champion(state, {
+-    "pair": "ETH/USD", "action": "buy", "source": "MOMENTUM",
+-    "confidence": 88.0, "entry_price": 100.0,
+-    "ts": "1970-01-01T00:01:40+00:00",
+-}, now=100)
+-check("racer and champion picks pair FIFO as they fire",
++c = pvp.arm_champion_mover(
++    state, "ETH/USD", signal_ts=100, signal_px=100.0, trigger_px=100.0,
++    move_6h=0.022, move_5m=0.0006, direction="up", expires_ts=3700,
++    now=100, source="champion_mover_up")
++check("racer and champion mover picks pair FIFO as they fire",
+       r and c and r.get("pair_id") and r.get("pair_id") == c.get("pair_id")
+-      and r.get("side") == "racer" and c.get("side") == "champion",
++      and r.get("side") == "racer" and c.get("side") == "champion_mover",
+       (r.get("pair_id"), c.get("pair_id")))
+-check("racer confidence is the thrust strength in percent",
+-      r.get("confidence") == 3.0 and c.get("confidence") == 88.0,
+-      (r.get("confidence"), c.get("confidence")))
+-check("same champion episode is not armed twice",
+-      pvp.arm_champion(state, {
+-          "pair": "ETH/USD", "action": "buy", "source": "MOMENTUM",
+-          "confidence": 88.0, "entry_price": 100.0,
+-          "ts": "1970-01-01T00:02:00+00:00",
+-      }, now=200) is None)
++check("racer confidence is thrust % and champion mover confidence is 6h %",
++      r.get("confidence") == 3.0 and c.get("confidence") == 2.2
++      and c.get("direction") == "up"
++      and c.get("move_6h_pct") == 2.2 and c.get("move_5m_pct") == 0.06,
++      (r.get("confidence"), c.get("confidence"),
++       c.get("direction"), c.get("move_6h_pct"), c.get("move_5m_pct")))
++same = pvp.arm_champion_mover(
++    state, "ETH/USD", signal_ts=100, signal_px=100.0, trigger_px=100.0,
++    move_6h=0.022, move_5m=0.0006, direction="up", expires_ts=3700,
++    now=101, source="champion_mover_up")
++check("same champion mover signal is not armed twice",
++      same.get("pick_id") == c.get("pick_id")
++      and len(state["records"]) == 2,
++      (same.get("pick_id"), len(state["records"])))
+ 
+ # Bar 1: both triggers hit at open/trigger 100.
+ bars1 = {"SOLUSD": (120, 100.0, 105.0, 99.0, 102.0, 1.0),
+@@ -73,7 +77,7 @@ check("both sides fill with the same size",
+           for rec in (r, c)),
+       [(r.get("entry"), r.get("size")), (c.get("entry"), c.get("size"))])
+ 
+-# Bar 2: racer hits +1% goal; champion hits -5% stop.
++# Bar 2: racer hits +1% goal; champion mover hits -5% stop.
+ bars2 = {"SOLUSD": (180, 100.5, 101.5, 100.0, 101.2, 1.0),
+          "ETHUSD": (180, 100.0, 100.2, 94.0, 95.0, 1.0)}
+ pvp.advance(state, bars2, 180, setting=SETTING, size=SIZE, now=180)
+@@ -83,10 +87,12 @@ check("both picks close with exit and net",
+       and r.get("exit") == 101.0 and c.get("exit") == 95.0
+       and r.get("net") is not None and c.get("net") is not None,
+       [(r.get("exit"), r.get("net")), (c.get("exit"), c.get("net"))])
+-check("racer wins the pair and running score records it",
++check("racer wins the pair and running score records champion mover side",
+       score["pairs_closed"] == 1 and score["racer_wins"] == 1
+-      and score["champion_wins"] == 0 and score["leader"] == "racer"
+-      and score["racer_net"] > score["champion_net"],
++      and score["champion_mover_wins"] == 0
++      and score["champion_mover_picks"] == 1
++      and score["leader"] == "racer"
++      and score["racer_net"] > score["champion_mover_net"],
+       score)
+ rows = [json.loads(x) for x in
+         Path(os.environ["SCOUT_PICK_VS_PICK_LEDGER"]).read_text(
+@@ -106,11 +112,10 @@ check("every pick is paper only, sent false, no phone push",
+ 
+ # Fresh pick must ignore catch-up bars older than pick time.
+ state2 = pvp.load_state(TP / "state2.json")
+-c2 = pvp.arm_champion(state2, {
+-    "pair": "ETH/USD", "action": "buy", "source": "MOMENTUM",
+-    "confidence": 70.0, "entry_price": 100.0,
+-    "ts": "1970-01-01T00:16:40+00:00",
+-}, now=1000)
++c2 = pvp.arm_champion_mover(
++    state2, "ETH/USD", signal_ts=1000, signal_px=100.0, trigger_px=100.0,
++    move_6h=-0.021, move_5m=-0.0007, direction="dip", expires_ts=4600,
++    now=1000, source="champion_mover_dip")
+ old_bar = {"ETHUSD": (120, 100.0, 105.0, 99.0, 102.0, 1.0)}
+ pvp.advance(state2, old_bar, 120, setting=SETTING, size=SIZE, now=1000)
+ check("old catch-up bar does not trigger a fresh pick",
+@@ -124,7 +129,7 @@ check("current bar triggers the fresh pick at its own bar time",
+       and c2.get("entry_ts") == 1020,
+       (c2.get("status"), c2.get("entry"), c2.get("entry_ts")))
+ 
+-# An old bad record with entry before pick must not pair with a new pick.
++# Legacy scanner champion records must not pair with or score against racer.
+ state3 = pvp.load_state(TP / "state3.json")
+ bad = pvp.arm_pick(state3, "champion", pair="POL/USD", confidence=60.0,
+                    pick_ts=2000, trigger_px=1.0, expires_ts=5600,
+@@ -133,9 +138,29 @@ bad.update({"status": "closed", "entry_ts": 1000, "entry": 1.0})
+ r3 = pvp.arm_racer(state3, "SOLUSD", signal_ts=3000, signal_px=99.0,
+                    trigger_px=100.0, strength=0.03, expires_ts=6600,
+                    now=3000, source="racer_thrust")
+-check("old invalid closed record does not pair with a new pick",
+-      r3.get("pair_id") is None and bad.get("pair_id") is None,
+-      (r3.get("pair_id"), bad.get("pair_id")))
++sc3 = pvp.score_state(state3)
++check("legacy scanner champion does not pair with a new racer pick",
++      r3.get("pair_id") is None and bad.get("pair_id") is None
++      and sc3.get("pairs_total") == 0
++      and sc3.get("legacy_champion_picks") == 1
++      and sc3.get("champion_mover_picks") == 0,
++      (r3.get("pair_id"), bad.get("pair_id"), sc3.get("pairs_total"),
++       sc3.get("legacy_champion_picks")))
++
++# Dip side arms and records separately.
++state4 = pvp.load_state(TP / "state4.json")
++r4 = pvp.arm_racer(state4, "XRPUSD", signal_ts=100, signal_px=99.0,
++                   trigger_px=100.0, strength=0.03, expires_ts=3700,
++                   now=100, source="racer_thrust")
++c4 = pvp.arm_champion_mover(
++    state4, "XRP/USD", signal_ts=100, signal_px=100.0, trigger_px=100.0,
++    move_6h=-0.025, move_5m=-0.0008, direction="dip", expires_ts=3700,
++    now=100, source="champion_mover_dip")
++check("champion mover dip pick pairs with racer as a separate pick",
++      r4.get("pair_id") and r4.get("pair_id") == c4.get("pair_id")
++      and c4.get("side") == "champion_mover"
++      and c4.get("direction") == "dip",
++      (r4.get("pair_id"), c4.get("pair_id"), c4.get("direction")))
+ 
+ print(f"\nRESULT: {PASS} passed, {FAIL} failed")
+ sys.exit(1 if FAIL else 0)

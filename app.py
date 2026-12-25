@@ -728,7 +728,9 @@ def _sandbox_dir() -> Path:
 
 
 def _paper_books_lines(sandbox=None) -> list[str]:
-    """Read each of the 11 paper book tallies (8 family + 3 watchpath)."""
+    """Read each paper book tally (family-relative and watch-path books,
+    including the AVAX dip book, the fast ZEC/SUI/NEAR book and the fast
+    ZEC-alone book)."""
     root = Path(sandbox) if sandbox else _sandbox_dir()
     files = sorted(list(root.glob("paper_forward_family_rel*_tally.json"))
                    + list(root.glob("paper_forward_watchpath_*_tally.json")))
@@ -747,7 +749,9 @@ def _paper_books_lines(sandbox=None) -> list[str]:
         except Exception:
             st = {}
         book = t.get("book") or f.stem
-        coin = t.get("coin") or st.get("coin") or "—"
+        coins = t.get("coins") or st.get("coins")
+        coin = (", ".join(str(c) for c in coins) if isinstance(coins, list) and coins
+                else (t.get("coin") or st.get("coin") or "—"))
         setting = (st.get("setting") or st.get("rule") or t.get("setting")
                    or t.get("settings") or "—")
         if isinstance(setting, dict):
@@ -800,13 +804,15 @@ def _render_daily_health_check():
 
 
 def _render_paper_books():
-    with st.expander("📚 PAPER BOOKS — 11 forward books (paper, sent:false)",
+    with st.expander("📚 PAPER BOOKS — forward paper books (paper, sent:false)",
                      expanded=False):
         st.markdown(plate("📚 PAPER BOOKS — live tallies",
                           lcd(_paper_books_lines())),
                     unsafe_allow_html=True)
-        st.caption("Reads the 8 family-relative tallies and the 3 watch-path "
-                   "tallies on every refresh. Paper only; no phone push.")
+        st.caption("Reads the family-relative and watch-path tallies on every "
+                   "refresh (including the AVAX dip book, the ZEC/SUI/NEAR "
+                   "fast book and the ZEC-alone fast book). Paper only; no "
+                   "phone push.")
 
 
 def _render_master_diagnostics():

@@ -1,0 +1,1299 @@
+{
+  "generated_at": "2026-12-15T13:30:36Z",
+  "tape": {
+    "bars_days": 123,
+    "learned_days": "0-61 (minutes 0..89280)",
+    "unseen_days": "62-122 (minutes 89280..end)"
+  },
+  "candidate_rule": "unseen half must pass: wins > 0 at +12% before floor",
+  "settings": [
+    {
+      "label": "baseline_current",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.005,
+        "stop": 0.0075,
+        "trail": null,
+        "hold": 240,
+        "partial": "half1",
+        "ladder": "trail2",
+        "risk_mode": "last_shot",
+        "risk_value": 0.5,
+        "gate": "btc_trend",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "coin_rule": "learned_leader"
+      },
+      "tiers": {
+        "1k": {
+          "learned": {
+            "wins": 2,
+            "losses": 2,
+            "attempts": 4,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 29.5715,
+            "best_days": 18.5354,
+            "median_days": 24.0535,
+            "worst_bal_all": 967.45,
+            "worst_winning_path": 983.77,
+            "trades": 273,
+            "trade_wins": 213,
+            "trade_losses": 60,
+            "win_rate": 0.7802
+          },
+          "unseen": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 28.6715,
+            "best_days": 28.6715,
+            "median_days": 28.6715,
+            "worst_bal_all": 969.45,
+            "worst_winning_path": 985.68,
+            "trades": 64,
+            "trade_wins": 51,
+            "trade_losses": 13,
+            "win_rate": 0.7969
+          }
+        },
+        "10k": {
+          "learned": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 8.9618,
+            "best_days": 8.9618,
+            "median_days": 8.9618,
+            "worst_bal_all": 9692.36,
+            "worst_winning_path": 9744.83,
+            "trades": 274,
+            "trade_wins": 235,
+            "trade_losses": 39,
+            "win_rate": 0.8577
+          },
+          "unseen": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 42.8722,
+            "best_days": 42.8722,
+            "median_days": 42.8722,
+            "worst_bal_all": 9679.73,
+            "worst_winning_path": 9784.94,
+            "trades": 159,
+            "trade_wins": 137,
+            "trade_losses": 22,
+            "win_rate": 0.8616
+          }
+        },
+        "25k": {
+          "learned": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 38.6764,
+            "best_days": 38.6764,
+            "median_days": 38.6764,
+            "worst_bal_all": 24133.29,
+            "worst_winning_path": 24436.97,
+            "trades": 275,
+            "trade_wins": 252,
+            "trade_losses": 23,
+            "win_rate": 0.9164
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 25000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          }
+        },
+        "100k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          }
+        }
+      }
+    },
+    {
+      "label": "best_unseen",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.005,
+        "stop": 0.0075,
+        "trail": null,
+        "hold": 240,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "last_shot",
+        "risk_value": 0.5,
+        "gate": "btc_trend",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "coin_rule": "learned_leader"
+      },
+      "tiers": {
+        "1k": {
+          "learned": {
+            "wins": 2,
+            "losses": 1,
+            "attempts": 3,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 29.5472,
+            "best_days": 18.3694,
+            "median_days": 23.9583,
+            "worst_bal_all": 963.69,
+            "worst_winning_path": 994.19,
+            "trades": 244,
+            "trade_wins": 197,
+            "trade_losses": 47,
+            "win_rate": 0.8074
+          },
+          "unseen": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 24.2729,
+            "best_days": 24.2729,
+            "median_days": 24.2729,
+            "worst_bal_all": 969.45,
+            "worst_winning_path": 985.68,
+            "trades": 55,
+            "trade_wins": 43,
+            "trade_losses": 12,
+            "win_rate": 0.7818
+          }
+        },
+        "10k": {
+          "learned": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 8.484,
+            "best_days": 8.484,
+            "median_days": 8.484,
+            "worst_bal_all": 9693.36,
+            "worst_winning_path": 9759.83,
+            "trades": 268,
+            "trade_wins": 230,
+            "trade_losses": 38,
+            "win_rate": 0.8582
+          },
+          "unseen": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 42.8729,
+            "best_days": 42.8729,
+            "median_days": 42.8729,
+            "worst_bal_all": 9689.62,
+            "worst_winning_path": 9814.94,
+            "trades": 163,
+            "trade_wins": 136,
+            "trade_losses": 27,
+            "win_rate": 0.8344
+          }
+        },
+        "25k": {
+          "learned": {
+            "wins": 1,
+            "losses": 0,
+            "attempts": 1,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 38.5319,
+            "best_days": 38.5319,
+            "median_days": 38.5319,
+            "worst_bal_all": 24474.47,
+            "worst_winning_path": 24474.47,
+            "trades": 221,
+            "trade_wins": 203,
+            "trade_losses": 18,
+            "win_rate": 0.9186
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 25000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          }
+        },
+        "100k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          }
+        }
+      }
+    },
+    {
+      "label": "highest_unseen_win_rate",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.005,
+        "stop": 0.014,
+        "trail": null,
+        "hold": 240,
+        "partial": "half1",
+        "ladder": "trail2",
+        "risk_mode": "percent",
+        "risk_value": 0.01,
+        "gate": "btc_trend",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "coin_rule": "learned_leader"
+      },
+      "tiers": {
+        "1k": {
+          "learned": {
+            "wins": 1,
+            "losses": 0,
+            "attempts": 1,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 45.2812,
+            "best_days": 45.2812,
+            "median_days": 45.2812,
+            "worst_bal_all": 995.57,
+            "worst_winning_path": 995.57,
+            "trades": 210,
+            "trade_wins": 165,
+            "trade_losses": 45,
+            "win_rate": 0.7857
+          },
+          "unseen": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 32.2799,
+            "best_days": 32.2799,
+            "median_days": 32.2799,
+            "worst_bal_all": 969.88,
+            "worst_winning_path": 995.73,
+            "trades": 69,
+            "trade_wins": 59,
+            "trade_losses": 10,
+            "win_rate": 0.8551
+          }
+        },
+        "10k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 10000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 2,
+            "attempts": 2,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 9663.06,
+            "worst_winning_path": null,
+            "trades": 30,
+            "trade_wins": 17,
+            "trade_losses": 13,
+            "win_rate": 0.5667
+          }
+        },
+        "25k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 25000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 1,
+            "attempts": 1,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 24238.28,
+            "worst_winning_path": null,
+            "trades": 44,
+            "trade_wins": 25,
+            "trade_losses": 19,
+            "win_rate": 0.5682
+          }
+        },
+        "100k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          }
+        }
+      }
+    },
+    {
+      "label": "cand_2_last_shot_g0.005_st0.0075_h1440",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.005,
+        "stop": 0.0075,
+        "trail": null,
+        "hold": 1440,
+        "partial": "half1",
+        "ladder": "trail2",
+        "risk_mode": "last_shot",
+        "risk_value": 0.5,
+        "gate": "btc_trend",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "coin_rule": "learned_leader"
+      },
+      "tiers": {
+        "1k": {
+          "learned": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 29.5715,
+            "best_days": 29.5715,
+            "median_days": 29.5715,
+            "worst_bal_all": 967.45,
+            "worst_winning_path": 994.19,
+            "trades": 62,
+            "trade_wins": 52,
+            "trade_losses": 10,
+            "win_rate": 0.8387
+          },
+          "unseen": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 28.6715,
+            "best_days": 28.6715,
+            "median_days": 28.6715,
+            "worst_bal_all": 969.45,
+            "worst_winning_path": 985.68,
+            "trades": 64,
+            "trade_wins": 51,
+            "trade_losses": 13,
+            "win_rate": 0.7969
+          }
+        },
+        "10k": {
+          "learned": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 8.2312,
+            "best_days": 8.2312,
+            "median_days": 8.2312,
+            "worst_bal_all": 9680.91,
+            "worst_winning_path": 9878.05,
+            "trades": 268,
+            "trade_wins": 237,
+            "trade_losses": 31,
+            "win_rate": 0.8843
+          },
+          "unseen": {
+            "wins": 1,
+            "losses": 2,
+            "attempts": 3,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 31.1382,
+            "best_days": 31.1382,
+            "median_days": 31.1382,
+            "worst_bal_all": 9689.0,
+            "worst_winning_path": 9904.05,
+            "trades": 158,
+            "trade_wins": 141,
+            "trade_losses": 17,
+            "win_rate": 0.8924
+          }
+        },
+        "25k": {
+          "learned": {
+            "wins": 1,
+            "losses": 3,
+            "attempts": 4,
+            "reached_12pct": true,
+            "first_win_attempt": 3,
+            "first_win_days": 9.7132,
+            "best_days": 9.7132,
+            "median_days": 9.7132,
+            "worst_bal_all": 24152.52,
+            "worst_winning_path": 24776.49,
+            "trades": 452,
+            "trade_wins": 421,
+            "trade_losses": 31,
+            "win_rate": 0.9314
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 1,
+            "attempts": 1,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 24249.55,
+            "worst_winning_path": null,
+            "trades": 51,
+            "trade_wins": 44,
+            "trade_losses": 7,
+            "win_rate": 0.8627
+          }
+        },
+        "100k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          }
+        }
+      }
+    },
+    {
+      "label": "cand_3_last_shot_g0.005_st0.014_h240",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.005,
+        "stop": 0.014,
+        "trail": null,
+        "hold": 240,
+        "partial": "half1",
+        "ladder": "trail2",
+        "risk_mode": "last_shot",
+        "risk_value": 0.5,
+        "gate": "btc_trend",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "coin_rule": "learned_leader"
+      },
+      "tiers": {
+        "1k": {
+          "learned": {
+            "wins": 2,
+            "losses": 2,
+            "attempts": 4,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 29.5715,
+            "best_days": 18.5354,
+            "median_days": 24.0535,
+            "worst_bal_all": 967.45,
+            "worst_winning_path": 983.77,
+            "trades": 273,
+            "trade_wins": 213,
+            "trade_losses": 60,
+            "win_rate": 0.7802
+          },
+          "unseen": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 28.6715,
+            "best_days": 28.6715,
+            "median_days": 28.6715,
+            "worst_bal_all": 969.45,
+            "worst_winning_path": 985.68,
+            "trades": 64,
+            "trade_wins": 51,
+            "trade_losses": 13,
+            "win_rate": 0.7969
+          }
+        },
+        "10k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 10000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 1,
+            "attempts": 1,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 9697.69,
+            "worst_winning_path": null,
+            "trades": 22,
+            "trade_wins": 12,
+            "trade_losses": 10,
+            "win_rate": 0.5455
+          }
+        },
+        "25k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 25000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 1,
+            "attempts": 1,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 24161.45,
+            "worst_winning_path": null,
+            "trades": 36,
+            "trade_wins": 23,
+            "trade_losses": 13,
+            "win_rate": 0.6389
+          }
+        },
+        "100k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          }
+        }
+      }
+    },
+    {
+      "label": "cand_4_last_shot_g0.005_st0.014_h1440",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.005,
+        "stop": 0.014,
+        "trail": null,
+        "hold": 1440,
+        "partial": "half1",
+        "ladder": "trail2",
+        "risk_mode": "last_shot",
+        "risk_value": 0.5,
+        "gate": "btc_trend",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "coin_rule": "learned_leader"
+      },
+      "tiers": {
+        "1k": {
+          "learned": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 29.5715,
+            "best_days": 29.5715,
+            "median_days": 29.5715,
+            "worst_bal_all": 967.45,
+            "worst_winning_path": 994.19,
+            "trades": 62,
+            "trade_wins": 52,
+            "trade_losses": 10,
+            "win_rate": 0.8387
+          },
+          "unseen": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 28.6715,
+            "best_days": 28.6715,
+            "median_days": 28.6715,
+            "worst_bal_all": 969.45,
+            "worst_winning_path": 985.68,
+            "trades": 64,
+            "trade_wins": 51,
+            "trade_losses": 13,
+            "win_rate": 0.7969
+          }
+        },
+        "10k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 10000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 1,
+            "attempts": 1,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 9697.69,
+            "worst_winning_path": null,
+            "trades": 22,
+            "trade_wins": 12,
+            "trade_losses": 10,
+            "win_rate": 0.5455
+          }
+        },
+        "25k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 25000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 2,
+            "attempts": 2,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 24117.93,
+            "worst_winning_path": null,
+            "trades": 33,
+            "trade_wins": 25,
+            "trade_losses": 8,
+            "win_rate": 0.7576
+          }
+        },
+        "100k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          }
+        }
+      }
+    },
+    {
+      "label": "cand_5_last_shot_g0.005_st0.0075_h240",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.005,
+        "stop": 0.0075,
+        "trail": null,
+        "hold": 240,
+        "partial": "half1",
+        "ladder": "none",
+        "risk_mode": "last_shot",
+        "risk_value": 0.5,
+        "gate": "btc_trend",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "coin_rule": "learned_leader"
+      },
+      "tiers": {
+        "1k": {
+          "learned": {
+            "wins": 2,
+            "losses": 1,
+            "attempts": 3,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 29.5715,
+            "best_days": 18.5167,
+            "median_days": 24.0441,
+            "worst_bal_all": 967.45,
+            "worst_winning_path": 983.77,
+            "trades": 249,
+            "trade_wins": 199,
+            "trade_losses": 50,
+            "win_rate": 0.7992
+          },
+          "unseen": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 28.6715,
+            "best_days": 28.6715,
+            "median_days": 28.6715,
+            "worst_bal_all": 969.45,
+            "worst_winning_path": 985.68,
+            "trades": 64,
+            "trade_wins": 51,
+            "trade_losses": 13,
+            "win_rate": 0.7969
+          }
+        },
+        "10k": {
+          "learned": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 8.9812,
+            "best_days": 8.9812,
+            "median_days": 8.9812,
+            "worst_bal_all": 9692.36,
+            "worst_winning_path": 9744.83,
+            "trades": 275,
+            "trade_wins": 236,
+            "trade_losses": 39,
+            "win_rate": 0.8582
+          },
+          "unseen": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 42.8722,
+            "best_days": 42.8722,
+            "median_days": 42.8722,
+            "worst_bal_all": 9692.12,
+            "worst_winning_path": 9784.94,
+            "trades": 162,
+            "trade_wins": 136,
+            "trade_losses": 26,
+            "win_rate": 0.8395
+          }
+        },
+        "25k": {
+          "learned": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 38.6764,
+            "best_days": 38.6764,
+            "median_days": 38.6764,
+            "worst_bal_all": 24208.29,
+            "worst_winning_path": 24436.97,
+            "trades": 253,
+            "trade_wins": 229,
+            "trade_losses": 24,
+            "win_rate": 0.9051
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 25000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          }
+        },
+        "100k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          }
+        }
+      }
+    },
+    {
+      "label": "cand_6_last_shot_g0.005_st0.0075_h240",
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.005,
+        "stop": 0.0075,
+        "trail": null,
+        "hold": 240,
+        "partial": "half1",
+        "ladder": "2step",
+        "risk_mode": "last_shot",
+        "risk_value": 0.5,
+        "gate": "btc_trend",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "coin_rule": "learned_leader"
+      },
+      "tiers": {
+        "1k": {
+          "learned": {
+            "wins": 2,
+            "losses": 2,
+            "attempts": 4,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 29.5715,
+            "best_days": 18.5354,
+            "median_days": 24.0535,
+            "worst_bal_all": 967.45,
+            "worst_winning_path": 983.77,
+            "trades": 273,
+            "trade_wins": 213,
+            "trade_losses": 60,
+            "win_rate": 0.7802
+          },
+          "unseen": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 28.6715,
+            "best_days": 28.6715,
+            "median_days": 28.6715,
+            "worst_bal_all": 969.45,
+            "worst_winning_path": 985.68,
+            "trades": 64,
+            "trade_wins": 51,
+            "trade_losses": 13,
+            "win_rate": 0.7969
+          }
+        },
+        "10k": {
+          "learned": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 2,
+            "first_win_days": 8.9618,
+            "best_days": 8.9618,
+            "median_days": 8.9618,
+            "worst_bal_all": 9692.36,
+            "worst_winning_path": 9744.83,
+            "trades": 274,
+            "trade_wins": 235,
+            "trade_losses": 39,
+            "win_rate": 0.8577
+          },
+          "unseen": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 42.8722,
+            "best_days": 42.8722,
+            "median_days": 42.8722,
+            "worst_bal_all": 9679.73,
+            "worst_winning_path": 9784.94,
+            "trades": 159,
+            "trade_wins": 137,
+            "trade_losses": 22,
+            "win_rate": 0.8616
+          }
+        },
+        "25k": {
+          "learned": {
+            "wins": 1,
+            "losses": 1,
+            "attempts": 2,
+            "reached_12pct": true,
+            "first_win_attempt": 1,
+            "first_win_days": 38.6764,
+            "best_days": 38.6764,
+            "median_days": 38.6764,
+            "worst_bal_all": 24133.29,
+            "worst_winning_path": 24436.97,
+            "trades": 275,
+            "trade_wins": 252,
+            "trade_losses": 23,
+            "win_rate": 0.9164
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 25000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          }
+        },
+        "100k": {
+          "learned": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          },
+          "unseen": {
+            "wins": 0,
+            "losses": 0,
+            "attempts": 0,
+            "reached_12pct": false,
+            "first_win_attempt": null,
+            "first_win_days": null,
+            "best_days": null,
+            "median_days": null,
+            "worst_bal_all": 100000.0,
+            "worst_winning_path": null,
+            "trades": 0,
+            "trade_wins": 0,
+            "trade_losses": 0,
+            "win_rate": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

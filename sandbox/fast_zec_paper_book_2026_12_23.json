@@ -1,0 +1,45 @@
+{
+ "recorded_at": "2026-12-23T02:53:14+00:00",
+ "book_key": "watchpath_fast_zec_w24_x2p5_g1p5_s1_h180",
+ "coins": [
+  "ZECUSD"
+ ],
+ "rule": {
+  "window_min": 24,
+  "entry_move_pct": 2.5,
+  "push_usd": 0.1,
+  "wait_cap_min": 180,
+  "goal_pct": 1.5,
+  "stop_pct": 1.0,
+  "hold_min": 180,
+  "slot_usd": 1000.0
+ },
+ "slot_rule": "full $1,000 slot; one position; ZECUSD alone",
+ "expected": {
+  "tape_days": 356,
+  "tape_start": "2026-01-01",
+  "tape_end": "2026-12-23",
+  "basis": "Anthony's real money rule on the corrected $1,000 funded principal",
+  "paychecks": 13,
+  "per_month": 1.111,
+  "net_after_fees_usd": 1008.0,
+  "candidate_entry_3p5_w48": {
+   "paychecks": 11,
+   "per_month": 0.94,
+   "net_after_fees_usd": 896.0,
+   "result": "lost"
+  },
+  "three_coin_comparison": {
+   "paychecks": 10,
+   "per_month": 0.855,
+   "net_after_fees_usd": 500.0
+  }
+ },
+ "paper_only": true,
+ "sent": false,
+ "phone_push": false,
+ "live_config_changed": false,
+ "coin_models": {
+  "ZECUSD": 2
+ }
+}

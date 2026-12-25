@@ -1,0 +1,630 @@
+{
+  "format": "scout_sequence_avaxdip_unseen_result_v1",
+  "kind": "sequence_avaxdip_unseen_day_gate",
+  "created_at": "2026-12-21T20:35:05.198495+00:00",
+  "batch": "rambo",
+  "worker": "Rambo",
+  "paper_only": true,
+  "live_config_changed": false,
+  "book_started": false,
+  "branch": "sandbox-results",
+  "tape": {
+    "file": "sequence_2026_12_21/race_bars_back.npz",
+    "source": "prints_back.db",
+    "full_window": [
+      "2026-01-01",
+      "2026-09-21"
+    ],
+    "full_days": 263,
+    "tuned_window": [
+      "2026-01-01",
+      "2026-08-12"
+    ],
+    "tuned_days": 224,
+    "unseen_window": [
+      "2026-08-13",
+      "2026-09-21"
+    ],
+    "unseen_days": 39,
+    "coins": [
+      "ADAUSD",
+      "AVAXUSD",
+      "BTCUSD",
+      "ETHUSD",
+      "HYPEUSD",
+      "NEARUSD",
+      "SOLUSD",
+      "SUIUSD",
+      "TAOUSD",
+      "TRXUSD",
+      "UNIUSD",
+      "XRPUSD",
+      "ZECUSD"
+    ],
+    "avax_valid_bars": 34346,
+    "avax_volume_bars": 34346,
+    "avax_slice_minutes": 56160,
+    "separation": "Time-disjoint slice of the same npz file: the first 224 days (2026-01-01..2026-08-12) were the tuning tape; the last 39 days (2026-08-13..2026-09-21) were never read in the tune or prior AVAX checks. No separate raw front tape file is tracked on this branch.",
+    "cost_rt": 0.0008
+  },
+  "setup": {
+    "coin": "AVAXUSD",
+    "pattern": "dip",
+    "window_min": 15,
+    "entry_move_pct": 2.5,
+    "pullback_frac": 0.25,
+    "pullback_pct": 0.625,
+    "stop_pct": 2.5,
+    "goal_pct": 5.0,
+    "hold_min": 60,
+    "trail": null,
+    "positions": 1,
+    "entry": "next 1m open; one position at a time",
+    "raw_signals": 12,
+    "non_overlapping_day0": 8
+  },
+  "contest_rule": {
+    "start_balance": 1000.0,
+    "target": 1120.0,
+    "floor": 970.0,
+    "risk_pct": 0.05,
+    "slot_usd": 1000.0,
+    "stop_pct": 0.025,
+    "sizing": "notional = min(1000, 0.05*balance/0.025) = $1,000 (slot cap)",
+    "floor_check": "open worst mark and realised close",
+    "fill": "plain next 1m open (1k slot)",
+    "start_step_days": 5
+  },
+  "contest_walk": {
+    "start_date": "2026-08-13",
+    "start_minute": 0,
+    "start_balance": 1000.0,
+    "target": 1120.0,
+    "floor": 970.0,
+    "slot_usd": 1000.0,
+    "risk_pct": 0.05,
+    "pass": false,
+    "result": "FAIL_no_target",
+    "days": null,
+    "final_balance": 1028.0023,
+    "worst_balance": 992.7597,
+    "worst_drawdown_usd": 55.702,
+    "trades_executed": 8,
+    "most_trades_one_day": 4,
+    "floor_touch": null,
+    "events": [],
+    "trades": [
+      {
+        "entry_day": 8,
+        "entry_date": "2026-08-21",
+        "entry_minute": 12071,
+        "entry_hour_utc": 9,
+        "exit_day": 8,
+        "exit_minute": 12131,
+        "outcome": "time",
+        "order_usd": 1000.0,
+        "net_pct": 1.382495,
+        "worst_net_pct": -0.724034,
+        "pnl_usd": 13.8249,
+        "balance_before": 1000.0,
+        "worst_mark_usd": 992.7597,
+        "balance_after": 1013.8249,
+        "exit_date": "2026-08-21"
+      },
+      {
+        "entry_day": 9,
+        "entry_date": "2026-08-22",
+        "entry_minute": 13273,
+        "entry_hour_utc": 5,
+        "exit_day": 9,
+        "exit_minute": 13333,
+        "outcome": "time",
+        "order_usd": 1000.0,
+        "net_pct": 1.429685,
+        "worst_net_pct": -0.146802,
+        "pnl_usd": 14.2968,
+        "balance_before": 1013.8249,
+        "worst_mark_usd": 1012.3569,
+        "balance_after": 1028.1218,
+        "exit_date": "2026-08-22"
+      },
+      {
+        "entry_day": 33,
+        "entry_date": "2026-09-15",
+        "entry_minute": 48652,
+        "entry_hour_utc": 18,
+        "exit_day": 33,
+        "exit_minute": 48712,
+        "outcome": "time",
+        "order_usd": 1000.0,
+        "net_pct": 0.510656,
+        "worst_net_pct": 0.290878,
+        "pnl_usd": 5.1066,
+        "balance_before": 1028.1218,
+        "worst_mark_usd": 1028.1218,
+        "balance_after": 1033.2284,
+        "exit_date": "2026-09-15"
+      },
+      {
+        "entry_day": 37,
+        "entry_date": "2026-09-19",
+        "entry_minute": 54035,
+        "entry_hour_utc": 12,
+        "exit_day": 37,
+        "exit_minute": 54095,
+        "outcome": "time",
+        "order_usd": 1000.0,
+        "net_pct": 2.481579,
+        "worst_net_pct": -0.353679,
+        "pnl_usd": 24.8158,
+        "balance_before": 1033.2284,
+        "worst_mark_usd": 1029.6916,
+        "balance_after": 1058.0441,
+        "exit_date": "2026-09-19"
+      },
+      {
+        "entry_day": 38,
+        "entry_date": "2026-09-20",
+        "entry_minute": 54782,
+        "entry_hour_utc": 1,
+        "exit_day": 38,
+        "exit_minute": 54784,
+        "outcome": "stop",
+        "order_usd": 1000.0,
+        "net_pct": -2.58,
+        "worst_net_pct": -3.271595,
+        "pnl_usd": -25.8,
+        "balance_before": 1058.0441,
+        "worst_mark_usd": 1025.3282,
+        "balance_after": 1032.2441,
+        "exit_date": "2026-09-20"
+      },
+      {
+        "entry_day": 38,
+        "entry_date": "2026-09-20",
+        "entry_minute": 54799,
+        "entry_hour_utc": 1,
+        "exit_day": 38,
+        "exit_minute": 54839,
+        "outcome": "stop",
+        "order_usd": 1000.0,
+        "net_pct": -2.58,
+        "worst_net_pct": -2.588026,
+        "pnl_usd": -25.8,
+        "balance_before": 1032.2441,
+        "worst_mark_usd": 1006.3639,
+        "balance_after": 1006.4441,
+        "exit_date": "2026-09-20"
+      },
+      {
+        "entry_day": 38,
+        "entry_date": "2026-09-20",
+        "entry_minute": 55476,
+        "entry_hour_utc": 12,
+        "exit_day": 38,
+        "exit_minute": 55536,
+        "outcome": "time",
+        "order_usd": 1000.0,
+        "net_pct": 1.260201,
+        "worst_net_pct": -0.410197,
+        "pnl_usd": 12.602,
+        "balance_before": 1006.4441,
+        "worst_mark_usd": 1002.3422,
+        "balance_after": 1019.0461,
+        "exit_date": "2026-09-20"
+      },
+      {
+        "entry_day": 38,
+        "entry_date": "2026-09-20",
+        "entry_minute": 55708,
+        "entry_hour_utc": 16,
+        "exit_day": 38,
+        "exit_minute": 55768,
+        "outcome": "time",
+        "order_usd": 1000.0,
+        "net_pct": 0.895617,
+        "worst_net_pct": -0.314869,
+        "pnl_usd": 8.9562,
+        "balance_before": 1019.0461,
+        "worst_mark_usd": 1015.8975,
+        "balance_after": 1028.0023,
+        "exit_date": "2026-09-20"
+      }
+    ]
+  },
+  "start_day_test": {
+    "label": "AVAXUSD unseen 2026-08-13..2026-09-21",
+    "starts": 8,
+    "step_days": 5,
+    "start_days": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35
+    ],
+    "tape_days": 39,
+    "pass_n": 0,
+    "pass_rate": 0.0,
+    "resolved_starts": 1,
+    "resolved_pass_rate": 0.0,
+    "median_days": null,
+    "best_days": null,
+    "worst_days": null,
+    "floor_touches": 1,
+    "no_target": 7,
+    "no_trades": 0,
+    "mean_worst_balance": 978.22,
+    "min_worst_balance": 969.11,
+    "per_start": [
+      {
+        "start_day": 0,
+        "start_date": "2026-08-13",
+        "tape_days_available": 39,
+        "pass": false,
+        "result": "FAIL_no_target",
+        "days": null,
+        "worst_balance": 992.7597,
+        "floor_touch": null,
+        "trades_executed": 8,
+        "final_balance": 1028.0023,
+        "most_trades_one_day": 4
+      },
+      {
+        "start_day": 5,
+        "start_date": "2026-08-18",
+        "tape_days_available": 34,
+        "pass": false,
+        "result": "FAIL_no_target",
+        "days": null,
+        "worst_balance": 992.7597,
+        "floor_touch": null,
+        "trades_executed": 8,
+        "final_balance": 1028.0023,
+        "most_trades_one_day": 4
+      },
+      {
+        "start_day": 10,
+        "start_date": "2026-08-23",
+        "tape_days_available": 29,
+        "pass": false,
+        "result": "FAIL_no_target",
+        "days": null,
+        "worst_balance": 974.2204,
+        "floor_touch": null,
+        "trades_executed": 6,
+        "final_balance": 999.8805,
+        "most_trades_one_day": 4
+      },
+      {
+        "start_day": 15,
+        "start_date": "2026-08-28",
+        "tape_days_available": 24,
+        "pass": false,
+        "result": "FAIL_no_target",
+        "days": null,
+        "worst_balance": 974.2204,
+        "floor_touch": null,
+        "trades_executed": 6,
+        "final_balance": 999.8805,
+        "most_trades_one_day": 4
+      },
+      {
+        "start_day": 20,
+        "start_date": "2026-09-02",
+        "tape_days_available": 19,
+        "pass": false,
+        "result": "FAIL_no_target",
+        "days": null,
+        "worst_balance": 974.2204,
+        "floor_touch": null,
+        "trades_executed": 6,
+        "final_balance": 999.8805,
+        "most_trades_one_day": 4
+      },
+      {
+        "start_day": 25,
+        "start_date": "2026-09-07",
+        "tape_days_available": 14,
+        "pass": false,
+        "result": "FAIL_no_target",
+        "days": null,
+        "worst_balance": 974.2204,
+        "floor_touch": null,
+        "trades_executed": 6,
+        "final_balance": 999.8805,
+        "most_trades_one_day": 4
+      },
+      {
+        "start_day": 30,
+        "start_date": "2026-09-12",
+        "tape_days_available": 9,
+        "pass": false,
+        "result": "FAIL_no_target",
+        "days": null,
+        "worst_balance": 974.2204,
+        "floor_touch": null,
+        "trades_executed": 6,
+        "final_balance": 999.8805,
+        "most_trades_one_day": 4
+      },
+      {
+        "start_day": 35,
+        "start_date": "2026-09-17",
+        "tape_days_available": 4,
+        "pass": false,
+        "result": "FAIL_floor",
+        "days": 3.525,
+        "worst_balance": 969.1138,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_day": 38,
+          "entry_minute": 55476,
+          "worst_mark_usd": 969.1138,
+          "balance_before": 973.2158,
+          "entry_date": "2026-09-20"
+        },
+        "trades_executed": 4,
+        "final_balance": 973.2158,
+        "most_trades_one_day": 3
+      }
+    ]
+  },
+  "comparison_tuned_tape_224d": {
+    "tape": "2026-01-01..2026-08-12, 224 days, 45 starts every 5th day",
+    "contest_walk_day0": {
+      "pass": true,
+      "result": "PASS",
+      "days": 36.0257,
+      "final_balance": 1122.4336,
+      "worst_balance": 991.2817,
+      "trades_executed": 14
+    },
+    "start_day_test": {
+      "starts": 45,
+      "pass_n": 25,
+      "pass_rate": 0.5556,
+      "median_days": 75.3097,
+      "best_days": 21.0257,
+      "worst_days": 130.3097,
+      "floor_touches": 2,
+      "no_target": 18,
+      "min_worst_balance": 957.53
+    }
+  },
+  "data_inventory": [
+    {
+      "file": "sequence_2026_12_21/race_bars_back.npz",
+      "on_branch": true,
+      "kind": "1-minute OHLCV price tape",
+      "date_range": [
+        "2026-01-01",
+        "2026-09-21"
+      ],
+      "days": 263,
+      "coins": [
+        "ADAUSD",
+        "AVAXUSD",
+        "BTCUSD",
+        "ETHUSD",
+        "HYPEUSD",
+        "NEARUSD",
+        "SOLUSD",
+        "SUIUSD",
+        "TAOUSD",
+        "TRXUSD",
+        "UNIUSD",
+        "XRPUSD",
+        "ZECUSD"
+      ],
+      "coin_count": 13,
+      "usable_for_price_contest": true,
+      "notes": "Tuned window used first 224 days (2026-01-01..2026-08-12). Extra 39 days (2026-08-13..2026-09-21) are the newest raw 1m prices on the branch and are used for this unseen check."
+    },
+    {
+      "file": "sandbox/race_bars.npz",
+      "on_branch": false,
+      "kind": "four-month 1-minute OHLCV cache (front tape)",
+      "date_range": [
+        "2026-08-13",
+        "2026-12-14"
+      ],
+      "days": 123,
+      "coins": [
+        "ADAUSD",
+        "AVAXUSD",
+        "BTCUSD",
+        "ETHUSD",
+        "HYPEUSD",
+        "NEARUSD",
+        "SOLUSD",
+        "SUIUSD",
+        "TAOUSD",
+        "TRXUSD",
+        "UNIUSD",
+        "XRPUSD",
+        "ZECUSD"
+      ],
+      "coin_count": 13,
+      "usable_for_price_contest": false,
+      "notes": "Not tracked on branch: .gitignore excludes sandbox/race_bars.npz. sandbox/race_build.py builds it from sandbox/sandbox.db (untracked, also ignored). This is the missing full four-month set."
+    },
+    {
+      "file": "sandbox/history_cache_front.npz",
+      "on_branch": true,
+      "kind": "derived 15-minute feature cache (front tape)",
+      "date_range": [
+        "2026-08-13",
+        "2026-11-12"
+      ],
+      "days": 92,
+      "coins": [
+        "ADAUSD",
+        "AVAXUSD",
+        "BTCUSD",
+        "ETHUSD",
+        "HYPEUSD",
+        "NEARUSD",
+        "SOLUSD",
+        "SUIUSD",
+        "TAOUSD",
+        "TRXUSD",
+        "UNIUSD",
+        "XRPUSD",
+        "ZECUSD"
+      ],
+      "coin_count": 13,
+      "usable_for_price_contest": false,
+      "notes": "Source race_bars.npz; read_minutes 132480 = 92 days; full_minutes 177120 = 123 days. Holds returns/usual/bias/spread/capacity features, no OHLC bars."
+    },
+    {
+      "file": "sandbox/pattern_front.npz",
+      "on_branch": true,
+      "kind": "derived pattern masks (front tape)",
+      "date_range": [
+        "2026-08-13",
+        "2026-12-14"
+      ],
+      "days": 123,
+      "coins": [
+        "ADAUSD",
+        "AVAXUSD",
+        "BTCUSD",
+        "ETHUSD",
+        "HYPEUSD",
+        "NEARUSD",
+        "SOLUSD",
+        "SUIUSD",
+        "TAOUSD",
+        "TRXUSD",
+        "UNIUSD",
+        "XRPUSD",
+        "ZECUSD"
+      ],
+      "coin_count": 13,
+      "usable_for_price_contest": false,
+      "notes": "Source race_bars.npz; boolean pattern masks only, no prices."
+    },
+    {
+      "file": "sandbox/race_depth.json",
+      "on_branch": true,
+      "kind": "four-month depth/turnover summary",
+      "date_range": [
+        "2026-08-13",
+        "2026-12-14"
+      ],
+      "days": 123,
+      "coins": [
+        "ADAUSD",
+        "AVAXUSD",
+        "BTCUSD",
+        "ETHUSD",
+        "HYPEUSD",
+        "NEARUSD",
+        "SOLUSD",
+        "SUIUSD",
+        "TAOUSD",
+        "TRXUSD",
+        "UNIUSD",
+        "XRPUSD",
+        "ZECUSD"
+      ],
+      "coin_count": 13,
+      "usable_for_price_contest": false,
+      "notes": "Per-coin summary only (bar count, median/p10 USD, fractions clearing 5k/25k/50k, range/roll); no OHLC time series."
+    },
+    {
+      "file": "sandbox/depth_monthly.csv + sandbox/depth_summary.json",
+      "on_branch": true,
+      "kind": "monthly depth/turnover summary",
+      "date_range": [
+        "2026-09",
+        "2026-12"
+      ],
+      "months": [
+        "2026-09",
+        "2026-10",
+        "2026-11",
+        "2026-12"
+      ],
+      "coins": 207,
+      "coin_count": 207,
+      "usable_for_price_contest": false,
+      "notes": "207 pairs, 607 pair-month rows; AVAX included. Monthly turnover stats only, no 1m prices."
+    },
+    {
+      "file": "sandbox/rotation.csv",
+      "on_branch": true,
+      "kind": "daily per-pair liquidity flags",
+      "date_range": [
+        "2026-09-21",
+        "2026-12-13"
+      ],
+      "days": 84,
+      "coins": 207,
+      "coin_count": 207,
+      "usable_for_price_contest": false,
+      "notes": "Thin-hour USD and slot clearance flags only; no prices."
+    },
+    {
+      "file": "sandbox/rambo_scout_records/signals.db.gz",
+      "on_branch": true,
+      "kind": "signal event database (gzipped SQLite)",
+      "date_range": [
+        "2026-08-18",
+        "2026-12-15"
+      ],
+      "rows": 19183,
+      "coins": 223,
+      "coin_count": 223,
+      "usable_for_price_contest": false,
+      "notes": "Event rows with price_at_signal/entry/stop/target, not continuous 1m OHLCV; no volume tape."
+    }
+  ],
+  "external_references_from_repo_reports": [
+    {
+      "path": "OneDrive\\Documents\\WindowsPowerShell\\sandbox\\sandbox.db",
+      "source": "scout_queue/reports/overwatch_search.md",
+      "range": "1m bars for 13 coins from 2026-08-13; depth-hours Sep 20 - Dec 14",
+      "notes": "Outside this branch and not read here; used by sandbox/race_build.py if copied to sandbox/sandbox.db."
+    },
+    {
+      "path": "Workspace\\kraken_scout\\ohlcv_cache.db (ohlcv)",
+      "source": "scout_queue/reports/overwatch_search.md",
+      "range": "1h bars, 207 pairs, 2026-09-20..2026-12-13",
+      "notes": "Outside branch; hourly, not 1m."
+    },
+    {
+      "path": "Workspace\\kraken_scout\\scratch\\kraken_5m_long_183d.json",
+      "source": "scout_queue/reports/overwatch_search.md",
+      "range": "5m bars, 30 coins, 2026-05-14..2026-11-13",
+      "notes": "Outside branch; 5m source, not 1m."
+    }
+  ],
+  "fetch_to_store_missing_front_tape": {
+    "missing_file": "sandbox/race_bars.npz",
+    "builder": "sandbox/race_build.py",
+    "input_db": "sandbox/sandbox.db",
+    "fetcher": "sandbox/backfill_1m.py",
+    "commands": [
+      "python sandbox/backfill_1m.py --status",
+      "python sandbox/backfill_1m.py",
+      "python sandbox/race_build.py",
+      "git add -f sandbox/race_bars.npz"
+    ],
+    "notes": "backfill_1m.py reads Kraken public Trades from 2026-08-13 for the 13 coins and resumes from its cursor; race_build.py writes sandbox/race_bars.npz (123 days, 2026-08-13..2026-12-14, 13 coins). .gitignore ignores that file, so use git add -f, or copy it to sequence_2026_12_21/."
+  },
+  "verdict": {
+    "unseen_data_found": true,
+    "unseen_data_kind": "39 extra days (2026-08-13..2026-09-21) in race_bars_back.npz, 13 coins; no separate tracked raw front price file",
+    "contest_pass": false,
+    "contest_result": "FAIL_no_target",
+    "contest_days": null,
+    "start_pass_n": 0,
+    "start_total": 8,
+    "elapsed_s": 0.196
+  }
+}

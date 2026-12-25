@@ -1,0 +1,23 @@
+{
+  "job_id": "job_20261215T154905_1106_55",
+  "shard": 9,
+  "runner": "race_push",
+  "offset": 392,
+  "rows": 7,
+  "tier": null,
+  "starts": null,
+  "coin_rule": null,
+  "worker_id": "worker-c",
+  "machine": "worker-c",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "pid": 19516,
+  "status": "done",
+  "started_at": "2026-12-15T17:13:32.372088+00:00",
+  "rc": 0,
+  "elapsed_s": 218.78,
+  "finished_at": "2026-12-15T17:17:12.216479+00:00",
+  "out": "<WORKSPACE>\\sandbox\\sweep_out\\job_20261215T154905_1106_55__shard_9__race_push.jsonl",
+  "log": "<WORKSPACE>\\sandbox\\sweep_out\\logs\\job_20261215T154905_1106_55__shard_9.log",
+  "merged_to": "<WORKSPACE>\\sandbox\\race_push_results.jsonl",
+  "merge_error": null
+}

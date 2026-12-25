@@ -1,0 +1,6795 @@
+{
+  "format": "scout_sequence_unseen39_revalidate_result_v1",
+  "kind": "sequence_unseen39_fixed_setting_revalidation",
+  "created_at": "2026-12-21T20:54:05.848038+00:00",
+  "batch": "rambo",
+  "worker": "Rambo",
+  "paper_only": true,
+  "live_config_changed": false,
+  "book_started": false,
+  "branch": "sandbox-results",
+  "discovery_only": false,
+  "tape": {
+    "file": "sequence_2026_12_21/race_bars_back.npz",
+    "window": [
+      "2026-01-01",
+      "2026-08-12"
+    ],
+    "days": 224,
+    "tune_days": 112,
+    "test_days": 112,
+    "coins": [
+      "ADAUSD",
+      "AVAXUSD",
+      "BTCUSD",
+      "ETHUSD",
+      "HYPEUSD",
+      "NEARUSD",
+      "SOLUSD",
+      "SUIUSD",
+      "TAOUSD",
+      "TRXUSD",
+      "UNIUSD",
+      "XRPUSD",
+      "ZECUSD"
+    ],
+    "source_rows": "sweep_out/sequence_unseen39_rambo.json (39 days 2026-08-13..2026-09-21)"
+  },
+  "rule": {
+    "setting_policy": "fixed from 39-day coin-best row; not re-picked",
+    "cost_rt": 0.0008,
+    "min_trades_per_half": 10,
+    "pass_rule": "tune_trades>=10, tune_net>0, test_trades>=10, test_net>0, test_net>fixed_setting_20_shuffle_max",
+    "net_measure": "mean net % per trade (same as first coin scan)",
+    "shuffle": "20 whole-day block shuffles inside each half, stitched at previous close; same fixed setting on every shuffled tape; same seed base 20261221",
+    "floor_walk": "one position at a time; $1,000 start; order = min($1,000, 5% * balance / stop); floor $970 on worst open mark and realised close; full 224 days"
+  },
+  "reference": {
+    "label": "locked_avax_dip_reference",
+    "source": "locked_reference",
+    "coin": "AVAXUSD",
+    "pattern": "dip",
+    "setting": {
+      "window_min": 15,
+      "entry_move_pct": 2.5,
+      "stop_pct": 2.5,
+      "pullback_or_bounce_pct": 0.625,
+      "goal_pct": 5.0,
+      "hold_min": 60
+    },
+    "tune_trades": 29,
+    "tune_net_pct": 0.729138,
+    "test_trades": 19,
+    "test_net_pct": 1.117533,
+    "total_trades_raw": 48,
+    "total_net_pct_raw": 0.882877,
+    "test_wins": 14,
+    "test_losses": 5,
+    "shuffle_max_pct": 0.887055,
+    "shuffle_median_pct": 0.842726,
+    "shuffle_runs": 20,
+    "shuffle_test_nets_pct": [
+      0.834085,
+      0.873798,
+      0.822355,
+      0.821602,
+      0.84778,
+      0.825523,
+      0.818375,
+      0.856705,
+      0.817132,
+      0.887055,
+      0.853269,
+      0.834085,
+      0.803507,
+      0.815146,
+      0.851233,
+      0.842763,
+      0.842763,
+      0.861123,
+      0.850164,
+      0.842689
+    ],
+    "beats_shuffle": true,
+    "pass": true,
+    "reasons": [],
+    "floor_39d": {
+      "worst_balance": 992.7597,
+      "final_balance": 1028.0023,
+      "floor_safe": true,
+      "floor_touch": null
+    },
+    "main_walk": {
+      "start_balance": 1000.0,
+      "floor": 970.0,
+      "slot_usd": 1000.0,
+      "risk_pct": 0.05,
+      "stop_pct": 2.5,
+      "trades": 33,
+      "wins": 23,
+      "losses": 10,
+      "total_net_pct": 24.800067,
+      "avg_net_pct_per_trade": 0.751517,
+      "final_balance": 1248.0007,
+      "total_pnl_usd": 248.0007,
+      "worst_balance": 991.2817,
+      "floor_touched": false,
+      "floor_touch": null,
+      "floor_safe": true
+    },
+    "main_walk_trades": 33,
+    "main_walk_trade_details": [
+      {
+        "entry_date": "2026-01-19",
+        "exit_date": "2026-01-19",
+        "outcome": "time",
+        "net_pct": 0.480903,
+        "worst_net_pct": -0.320382
+      },
+      {
+        "entry_date": "2026-01-29",
+        "exit_date": "2026-01-29",
+        "outcome": "time",
+        "net_pct": -0.261822,
+        "worst_net_pct": -1.35273
+      },
+      {
+        "entry_date": "2026-01-30",
+        "exit_date": "2026-01-30",
+        "outcome": "time",
+        "net_pct": 0.75026,
+        "worst_net_pct": -0.818007
+      },
+      {
+        "entry_date": "2026-01-30",
+        "exit_date": "2026-01-30",
+        "outcome": "time",
+        "net_pct": 2.24342,
+        "worst_net_pct": -0.265878
+      },
+      {
+        "entry_date": "2026-01-31",
+        "exit_date": "2026-01-31",
+        "outcome": "time",
+        "net_pct": 0.909123,
+        "worst_net_pct": -1.266943
+      },
+      {
+        "entry_date": "2026-01-31",
+        "exit_date": "2026-01-31",
+        "outcome": "time",
+        "net_pct": -0.68976,
+        "worst_net_pct": -1.706015
+      },
+      {
+        "entry_date": "2026-01-31",
+        "exit_date": "2026-01-31",
+        "outcome": "time",
+        "net_pct": 2.318327,
+        "worst_net_pct": 0.754201
+      },
+      {
+        "entry_date": "2026-02-01",
+        "exit_date": "2026-02-02",
+        "outcome": "time",
+        "net_pct": 1.442839,
+        "worst_net_pct": -0.587616
+      },
+      {
+        "entry_date": "2026-02-02",
+        "exit_date": "2026-02-02",
+        "outcome": "time",
+        "net_pct": 2.818548,
+        "worst_net_pct": -1.425757
+      },
+      {
+        "entry_date": "2026-02-05",
+        "exit_date": "2026-02-05",
+        "outcome": "stop",
+        "net_pct": -2.58,
+        "worst_net_pct": -2.64697
+      },
+      {
+        "entry_date": "2026-02-05",
+        "exit_date": "2026-02-05",
+        "outcome": "time",
+        "net_pct": 2.074201,
+        "worst_net_pct": -1.667295
+      },
+      {
+        "entry_date": "2026-02-05",
+        "exit_date": "2026-02-05",
+        "outcome": "time",
+        "net_pct": 0.397327,
+        "worst_net_pct": -1.51198
+      },
+      {
+        "entry_date": "2026-02-06",
+        "exit_date": "2026-02-06",
+        "outcome": "stop",
+        "net_pct": -2.58,
+        "worst_net_pct": -4.769479
+      },
+      {
+        "entry_date": "2026-02-06",
+        "exit_date": "2026-02-06",
+        "outcome": "goal",
+        "net_pct": 4.92,
+        "worst_net_pct": -0.08
+      },
+      {
+        "entry_date": "2026-02-23",
+        "exit_date": "2026-02-23",
+        "outcome": "time",
+        "net_pct": -0.552813,
+        "worst_net_pct": -1.616644
+      },
+      {
+        "entry_date": "2026-02-28",
+        "exit_date": "2026-02-28",
+        "outcome": "time",
+        "net_pct": 0.962875,
+        "worst_net_pct": -1.702252
+      },
+      {
+        "entry_date": "2026-03-22",
+        "exit_date": "2026-03-22",
+        "outcome": "time",
+        "net_pct": 0.354782,
+        "worst_net_pct": -1.710431
+      },
+      {
+        "entry_date": "2026-04-12",
+        "exit_date": "2026-04-12",
+        "outcome": "time",
+        "net_pct": 0.139775,
+        "worst_net_pct": -0.189893
+      },
+      {
+        "entry_date": "2026-05-10",
+        "exit_date": "2026-05-10",
+        "outcome": "time",
+        "net_pct": 0.912067,
+        "worst_net_pct": -0.377616
+      },
+      {
+        "entry_date": "2026-05-17",
+        "exit_date": "2026-05-18",
+        "outcome": "time",
+        "net_pct": 0.912284,
+        "worst_net_pct": -0.08
+      },
+      {
+        "entry_date": "2026-06-04",
+        "exit_date": "2026-06-04",
+        "outcome": "time",
+        "net_pct": 3.710849,
+        "worst_net_pct": -0.210722
+      },
+      {
+        "entry_date": "2026-06-05",
+        "exit_date": "2026-06-05",
+        "outcome": "time",
+        "net_pct": 1.197912,
+        "worst_net_pct": -1.020878
+      },
+      {
+        "entry_date": "2026-06-05",
+        "exit_date": "2026-06-05",
+        "outcome": "time",
+        "net_pct": 0.039562,
+        "worst_net_pct": -1.694106
+      },
+      {
+        "entry_date": "2026-06-06",
+        "exit_date": "2026-06-06",
+        "outcome": "stop",
+        "net_pct": -2.58,
+        "worst_net_pct": -2.75104
+      },
+      {
+        "entry_date": "2026-06-06",
+        "exit_date": "2026-06-06",
+        "outcome": "time",
+        "net_pct": 3.610747,
+        "worst_net_pct": -1.066316
+      },
+      {
+        "entry_date": "2026-06-18",
+        "exit_date": "2026-06-18",
+        "outcome": "time",
+        "net_pct": 0.494625,
+        "worst_net_pct": -0.064039
+      },
+      {
+        "entry_date": "2026-06-19",
+        "exit_date": "2026-06-19",
+        "outcome": "time",
+        "net_pct": -0.580609,
+        "worst_net_pct": -2.047898
+      },
+      {
+        "entry_date": "2026-06-20",
+        "exit_date": "2026-06-20",
+        "outcome": "goal",
+        "net_pct": 4.92,
+        "worst_net_pct": -1.192805
+      },
+      {
+        "entry_date": "2026-06-25",
+        "exit_date": "2026-06-25",
+        "outcome": "stop",
+        "net_pct": -2.58,
+        "worst_net_pct": -3.049007
+      },
+      {
+        "entry_date": "2026-06-25",
+        "exit_date": "2026-06-25",
+        "outcome": "time",
+        "net_pct": 1.44951,
+        "worst_net_pct": 0.186006
+      },
+      {
+        "entry_date": "2026-08-01",
+        "exit_date": "2026-08-01",
+        "outcome": "time",
+        "net_pct": 0.395883,
+        "worst_net_pct": -0.145634
+      },
+      {
+        "entry_date": "2026-08-06",
+        "exit_date": "2026-08-06",
+        "outcome": "time",
+        "net_pct": -0.235114,
+        "worst_net_pct": -0.964135
+      },
+      {
+        "entry_date": "2026-08-11",
+        "exit_date": "2026-08-11",
+        "outcome": "time",
+        "net_pct": -0.015634,
+        "worst_net_pct": -0.466227
+      }
+    ]
+  },
+  "rows": [
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "ADAUSD",
+      "pattern": "dip",
+      "setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 60
+      },
+      "tune_trades": 5,
+      "tune_net_pct": 1.132449,
+      "test_trades": 0,
+      "test_net_pct": 0.0,
+      "total_trades_raw": 5,
+      "total_net_pct_raw": 1.132449,
+      "test_wins": 0,
+      "test_losses": 0,
+      "shuffle_max_pct": 0.0,
+      "shuffle_median_pct": 0.0,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "tune_trades<10",
+        "test_trades<10",
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 990.9656,
+        "final_balance": 1067.642,
+        "floor_safe": true,
+        "floor_touch": null
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 5,
+        "wins": 4,
+        "losses": 1,
+        "total_net_pct": 5.662246,
+        "avg_net_pct_per_trade": 1.132449,
+        "final_balance": 1056.6225,
+        "total_pnl_usd": 56.6225,
+        "worst_balance": 990.2618,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "main_walk_trades": 5,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-19",
+          "exit_date": "2026-01-19",
+          "outcome": "time",
+          "net_pct": 1.185196,
+          "worst_net_pct": -0.358953
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": 1.55339,
+          "worst_net_pct": 0.036469
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": 1.08366,
+          "worst_net_pct": 0.16298
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -4.796064
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.334039
+        }
+      ]
+    },
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "AVAXUSD",
+      "pattern": "hump",
+      "setting": {
+        "window_min": 15,
+        "entry_move_pct": 1.5,
+        "stop_pct": 1.5,
+        "pullback_or_bounce_pct": 0.375,
+        "goal_pct": 5.0,
+        "hold_min": 240
+      },
+      "tune_trades": 114,
+      "tune_net_pct": -0.219727,
+      "test_trades": 61,
+      "test_net_pct": -0.083619,
+      "total_trades_raw": 175,
+      "total_net_pct_raw": -0.172283,
+      "test_wins": 24,
+      "test_losses": 37,
+      "shuffle_max_pct": -0.076611,
+      "shuffle_median_pct": -0.161329,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        -0.14725,
+        -0.150575,
+        -0.110233,
+        -0.169463,
+        -0.196038,
+        -0.168757,
+        -0.166206,
+        -0.185512,
+        -0.267112,
+        -0.25114,
+        -0.156452,
+        -0.150557,
+        -0.123545,
+        -0.120933,
+        -0.194166,
+        -0.167049,
+        -0.076611,
+        -0.14936,
+        -0.192682,
+        -0.113647
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "tune_net<=0",
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 938.3877,
+        "final_balance": 1239.5353,
+        "floor_safe": false,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-09-14",
+          "entry_minute": 47410,
+          "worst_mark_usd": 967.3197,
+          "balance_before": 983.6733
+        }
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 1.5,
+        "trades": 119,
+        "wins": 47,
+        "losses": 72,
+        "total_net_pct": -13.3099,
+        "avg_net_pct_per_trade": -0.111848,
+        "final_balance": 866.901,
+        "total_pnl_usd": -133.099,
+        "worst_balance": 729.1582,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-01-31",
+          "entry_minute": 44350,
+          "worst_mark_usd": 964.3288,
+          "balance_before": 976.2964
+        },
+        "floor_safe": false
+      },
+      "main_walk_trades": 119,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-01",
+          "exit_date": "2026-01-01",
+          "outcome": "time",
+          "net_pct": 1.115813,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-01-02",
+          "exit_date": "2026-01-02",
+          "outcome": "time",
+          "net_pct": 3.342059,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-01-03",
+          "exit_date": "2026-01-03",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.621698
+        },
+        {
+          "entry_date": "2026-01-03",
+          "exit_date": "2026-01-03",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.717014
+        },
+        {
+          "entry_date": "2026-01-04",
+          "exit_date": "2026-01-05",
+          "outcome": "time",
+          "net_pct": 0.547172,
+          "worst_net_pct": -1.1253
+        },
+        {
+          "entry_date": "2026-01-05",
+          "exit_date": "2026-01-06",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.588918
+        },
+        {
+          "entry_date": "2026-01-06",
+          "exit_date": "2026-01-07",
+          "outcome": "time",
+          "net_pct": -0.629457,
+          "worst_net_pct": -0.698133
+        },
+        {
+          "entry_date": "2026-01-09",
+          "exit_date": "2026-01-09",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.939795
+        },
+        {
+          "entry_date": "2026-01-12",
+          "exit_date": "2026-01-12",
+          "outcome": "time",
+          "net_pct": 0.787051,
+          "worst_net_pct": -0.224512
+        },
+        {
+          "entry_date": "2026-01-13",
+          "exit_date": "2026-01-13",
+          "outcome": "time",
+          "net_pct": 1.246819,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-01-13",
+          "exit_date": "2026-01-14",
+          "outcome": "time",
+          "net_pct": 0.327889,
+          "worst_net_pct": -0.69183
+        },
+        {
+          "entry_date": "2026-01-19",
+          "exit_date": "2026-01-19",
+          "outcome": "time",
+          "net_pct": 0.637133,
+          "worst_net_pct": -0.876816
+        },
+        {
+          "entry_date": "2026-01-21",
+          "exit_date": "2026-01-21",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.702058
+        },
+        {
+          "entry_date": "2026-01-21",
+          "exit_date": "2026-01-21",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.591532
+        },
+        {
+          "entry_date": "2026-01-30",
+          "exit_date": "2026-01-30",
+          "outcome": "time",
+          "net_pct": -0.264838,
+          "worst_net_pct": -0.449685
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": 1.239788,
+          "worst_net_pct": -1.196757
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-02-01",
+          "outcome": "time",
+          "net_pct": 0.413089,
+          "worst_net_pct": -0.868954
+        },
+        {
+          "entry_date": "2026-02-01",
+          "exit_date": "2026-02-01",
+          "outcome": "time",
+          "net_pct": 1.557665,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-02-01",
+          "exit_date": "2026-02-01",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -2.003082
+        },
+        {
+          "entry_date": "2026-02-01",
+          "exit_date": "2026-02-02",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.788544
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.605937
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "time",
+          "net_pct": 0.935223,
+          "worst_net_pct": -0.993707
+        },
+        {
+          "entry_date": "2026-02-03",
+          "exit_date": "2026-02-03",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.664166
+        },
+        {
+          "entry_date": "2026-02-03",
+          "exit_date": "2026-02-03",
+          "outcome": "time",
+          "net_pct": 0.122025,
+          "worst_net_pct": -0.585043
+        },
+        {
+          "entry_date": "2026-02-04",
+          "exit_date": "2026-02-04",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.609058
+        },
+        {
+          "entry_date": "2026-02-04",
+          "exit_date": "2026-02-05",
+          "outcome": "time",
+          "net_pct": 0.023095,
+          "worst_net_pct": -1.110922
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "time",
+          "net_pct": -0.185266,
+          "worst_net_pct": -0.816839
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.588614
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -2.105592
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.754103
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.667295
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.885061
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 1.171569
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.633167
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "time",
+          "net_pct": 2.478131,
+          "worst_net_pct": -0.312563
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.191115
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.892368
+        },
+        {
+          "entry_date": "2026-02-07",
+          "exit_date": "2026-02-07",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.600091
+        },
+        {
+          "entry_date": "2026-02-07",
+          "exit_date": "2026-02-07",
+          "outcome": "time",
+          "net_pct": 0.35431,
+          "worst_net_pct": -0.73147
+        },
+        {
+          "entry_date": "2026-02-08",
+          "exit_date": "2026-02-09",
+          "outcome": "time",
+          "net_pct": 1.359647,
+          "worst_net_pct": -0.190734
+        },
+        {
+          "entry_date": "2026-02-09",
+          "exit_date": "2026-02-09",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.824818
+        },
+        {
+          "entry_date": "2026-02-18",
+          "exit_date": "2026-02-18",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.626965
+        },
+        {
+          "entry_date": "2026-02-24",
+          "exit_date": "2026-02-24",
+          "outcome": "time",
+          "net_pct": -0.319229,
+          "worst_net_pct": -0.678077
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-25",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.581156
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-25",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.357636
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-25",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.825381
+        },
+        {
+          "entry_date": "2026-02-28",
+          "exit_date": "2026-02-28",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.707911
+        },
+        {
+          "entry_date": "2026-02-28",
+          "exit_date": "2026-02-28",
+          "outcome": "time",
+          "net_pct": 0.390588,
+          "worst_net_pct": -0.903526
+        },
+        {
+          "entry_date": "2026-02-28",
+          "exit_date": "2026-02-28",
+          "outcome": "time",
+          "net_pct": 0.266417,
+          "worst_net_pct": -1.350204
+        },
+        {
+          "entry_date": "2026-02-28",
+          "exit_date": "2026-03-01",
+          "outcome": "time",
+          "net_pct": 0.359078,
+          "worst_net_pct": -0.299534
+        },
+        {
+          "entry_date": "2026-03-01",
+          "exit_date": "2026-03-01",
+          "outcome": "time",
+          "net_pct": -0.509645,
+          "worst_net_pct": -1.476349
+        },
+        {
+          "entry_date": "2026-03-01",
+          "exit_date": "2026-03-01",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.712205
+        },
+        {
+          "entry_date": "2026-03-02",
+          "exit_date": "2026-03-02",
+          "outcome": "time",
+          "net_pct": -0.9393,
+          "worst_net_pct": -1.368946
+        },
+        {
+          "entry_date": "2026-03-03",
+          "exit_date": "2026-03-03",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.796737
+        },
+        {
+          "entry_date": "2026-03-04",
+          "exit_date": "2026-03-04",
+          "outcome": "time",
+          "net_pct": -0.401541,
+          "worst_net_pct": -0.937448
+        },
+        {
+          "entry_date": "2026-03-04",
+          "exit_date": "2026-03-04",
+          "outcome": "time",
+          "net_pct": 1.169999,
+          "worst_net_pct": -1.017502
+        },
+        {
+          "entry_date": "2026-03-09",
+          "exit_date": "2026-03-09",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.595145
+        },
+        {
+          "entry_date": "2026-03-10",
+          "exit_date": "2026-03-10",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.722709
+        },
+        {
+          "entry_date": "2026-03-11",
+          "exit_date": "2026-03-11",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -2.034738
+        },
+        {
+          "entry_date": "2026-03-16",
+          "exit_date": "2026-03-16",
+          "outcome": "time",
+          "net_pct": 0.3061,
+          "worst_net_pct": -1.2383
+        },
+        {
+          "entry_date": "2026-03-23",
+          "exit_date": "2026-03-23",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.764209
+        },
+        {
+          "entry_date": "2026-03-23",
+          "exit_date": "2026-03-23",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.722709
+        },
+        {
+          "entry_date": "2026-03-24",
+          "exit_date": "2026-03-25",
+          "outcome": "time",
+          "net_pct": 1.075459,
+          "worst_net_pct": -0.185044
+        },
+        {
+          "entry_date": "2026-03-30",
+          "exit_date": "2026-03-30",
+          "outcome": "time",
+          "net_pct": 2.121617,
+          "worst_net_pct": -0.195878
+        },
+        {
+          "entry_date": "2026-04-01",
+          "exit_date": "2026-04-01",
+          "outcome": "time",
+          "net_pct": -1.051924,
+          "worst_net_pct": -1.051924
+        },
+        {
+          "entry_date": "2026-04-06",
+          "exit_date": "2026-04-06",
+          "outcome": "time",
+          "net_pct": 0.663886,
+          "worst_net_pct": -0.186272
+        },
+        {
+          "entry_date": "2026-04-07",
+          "exit_date": "2026-04-07",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.648184
+        },
+        {
+          "entry_date": "2026-04-07",
+          "exit_date": "2026-04-08",
+          "outcome": "time",
+          "net_pct": 1.757839,
+          "worst_net_pct": 0.136221
+        },
+        {
+          "entry_date": "2026-04-09",
+          "exit_date": "2026-04-09",
+          "outcome": "time",
+          "net_pct": -0.186954,
+          "worst_net_pct": -1.149523
+        },
+        {
+          "entry_date": "2026-04-09",
+          "exit_date": "2026-04-09",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.96482
+        },
+        {
+          "entry_date": "2026-04-13",
+          "exit_date": "2026-04-13",
+          "outcome": "time",
+          "net_pct": 0.246449,
+          "worst_net_pct": -0.406439
+        },
+        {
+          "entry_date": "2026-04-13",
+          "exit_date": "2026-04-14",
+          "outcome": "time",
+          "net_pct": -0.813749,
+          "worst_net_pct": -1.233036
+        },
+        {
+          "entry_date": "2026-04-16",
+          "exit_date": "2026-04-16",
+          "outcome": "time",
+          "net_pct": -0.897995,
+          "worst_net_pct": -1.306993
+        },
+        {
+          "entry_date": "2026-04-17",
+          "exit_date": "2026-04-17",
+          "outcome": "time",
+          "net_pct": -0.181413,
+          "worst_net_pct": -1.094193
+        },
+        {
+          "entry_date": "2026-05-18",
+          "exit_date": "2026-05-18",
+          "outcome": "time",
+          "net_pct": 0.247151,
+          "worst_net_pct": -0.625258
+        },
+        {
+          "entry_date": "2026-05-23",
+          "exit_date": "2026-05-24",
+          "outcome": "time",
+          "net_pct": -1.028368,
+          "worst_net_pct": -1.449864
+        },
+        {
+          "entry_date": "2026-05-29",
+          "exit_date": "2026-05-29",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.647753
+        },
+        {
+          "entry_date": "2026-06-02",
+          "exit_date": "2026-06-02",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.740739
+        },
+        {
+          "entry_date": "2026-06-02",
+          "exit_date": "2026-06-02",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.887236
+        },
+        {
+          "entry_date": "2026-06-03",
+          "exit_date": "2026-06-03",
+          "outcome": "time",
+          "net_pct": 2.262793,
+          "worst_net_pct": -0.326603
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "time",
+          "net_pct": 1.705713,
+          "worst_net_pct": -0.207554
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "time",
+          "net_pct": -0.800439,
+          "worst_net_pct": -0.954821
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.632448
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.829149
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.600803
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-06",
+          "outcome": "time",
+          "net_pct": 1.530015,
+          "worst_net_pct": -1.198072
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.654348
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "time",
+          "net_pct": 4.737604,
+          "worst_net_pct": -0.495583
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.583985
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-07",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.606271
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-07",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.707434
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-08",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.894724
+        },
+        {
+          "entry_date": "2026-06-09",
+          "exit_date": "2026-06-09",
+          "outcome": "time",
+          "net_pct": -0.921207,
+          "worst_net_pct": -1.216366
+        },
+        {
+          "entry_date": "2026-06-10",
+          "exit_date": "2026-06-10",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.84104
+        },
+        {
+          "entry_date": "2026-06-11",
+          "exit_date": "2026-06-11",
+          "outcome": "time",
+          "net_pct": 0.527348,
+          "worst_net_pct": -0.732896
+        },
+        {
+          "entry_date": "2026-06-14",
+          "exit_date": "2026-06-15",
+          "outcome": "time",
+          "net_pct": -0.332116,
+          "worst_net_pct": -0.866
+        },
+        {
+          "entry_date": "2026-06-19",
+          "exit_date": "2026-06-19",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -3.635707
+        },
+        {
+          "entry_date": "2026-06-19",
+          "exit_date": "2026-06-20",
+          "outcome": "time",
+          "net_pct": 1.28752,
+          "worst_net_pct": -0.302222
+        },
+        {
+          "entry_date": "2026-06-20",
+          "exit_date": "2026-06-20",
+          "outcome": "time",
+          "net_pct": 1.536896,
+          "worst_net_pct": -0.129493
+        },
+        {
+          "entry_date": "2026-06-20",
+          "exit_date": "2026-06-20",
+          "outcome": "time",
+          "net_pct": 0.396735,
+          "worst_net_pct": -0.573181
+        },
+        {
+          "entry_date": "2026-06-21",
+          "exit_date": "2026-06-21",
+          "outcome": "time",
+          "net_pct": -0.207225,
+          "worst_net_pct": -1.002393
+        },
+        {
+          "entry_date": "2026-06-22",
+          "exit_date": "2026-06-22",
+          "outcome": "time",
+          "net_pct": -0.239748,
+          "worst_net_pct": -1.198214
+        },
+        {
+          "entry_date": "2026-06-23",
+          "exit_date": "2026-06-24",
+          "outcome": "time",
+          "net_pct": 0.682405,
+          "worst_net_pct": -0.36007
+        },
+        {
+          "entry_date": "2026-06-24",
+          "exit_date": "2026-06-24",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.816017
+        },
+        {
+          "entry_date": "2026-06-25",
+          "exit_date": "2026-06-25",
+          "outcome": "time",
+          "net_pct": -1.160671,
+          "worst_net_pct": -1.449865
+        },
+        {
+          "entry_date": "2026-06-25",
+          "exit_date": "2026-06-25",
+          "outcome": "time",
+          "net_pct": 2.174403,
+          "worst_net_pct": -0.721765
+        },
+        {
+          "entry_date": "2026-06-26",
+          "exit_date": "2026-06-26",
+          "outcome": "time",
+          "net_pct": 0.312705,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-06-26",
+          "exit_date": "2026-06-27",
+          "outcome": "time",
+          "net_pct": 0.896505,
+          "worst_net_pct": -0.995471
+        },
+        {
+          "entry_date": "2026-06-29",
+          "exit_date": "2026-06-29",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.630148
+        },
+        {
+          "entry_date": "2026-06-29",
+          "exit_date": "2026-06-29",
+          "outcome": "time",
+          "net_pct": -1.057633,
+          "worst_net_pct": -1.561261
+        },
+        {
+          "entry_date": "2026-07-06",
+          "exit_date": "2026-07-07",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.722619
+        },
+        {
+          "entry_date": "2026-07-09",
+          "exit_date": "2026-07-09",
+          "outcome": "time",
+          "net_pct": -0.924822,
+          "worst_net_pct": -1.013751
+        },
+        {
+          "entry_date": "2026-07-13",
+          "exit_date": "2026-07-13",
+          "outcome": "time",
+          "net_pct": -0.172751,
+          "worst_net_pct": -1.038414
+        },
+        {
+          "entry_date": "2026-07-20",
+          "exit_date": "2026-07-20",
+          "outcome": "time",
+          "net_pct": 0.856874,
+          "worst_net_pct": -0.970802
+        },
+        {
+          "entry_date": "2026-07-25",
+          "exit_date": "2026-07-25",
+          "outcome": "time",
+          "net_pct": 2.962471,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-08-02",
+          "exit_date": "2026-08-02",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.332801
+        },
+        {
+          "entry_date": "2026-08-02",
+          "exit_date": "2026-08-02",
+          "outcome": "time",
+          "net_pct": -0.004527,
+          "worst_net_pct": -1.181886
+        },
+        {
+          "entry_date": "2026-08-04",
+          "exit_date": "2026-08-04",
+          "outcome": "time",
+          "net_pct": -0.720561,
+          "worst_net_pct": -1.448465
+        },
+        {
+          "entry_date": "2026-08-12",
+          "exit_date": "2026-08-12",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.637631
+        }
+      ]
+    },
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "BTCUSD",
+      "pattern": "hump",
+      "setting": {
+        "window_min": 5,
+        "entry_move_pct": 1.5,
+        "stop_pct": 1.5,
+        "pullback_or_bounce_pct": 0.375,
+        "goal_pct": 2.0,
+        "hold_min": 60
+      },
+      "tune_trades": 13,
+      "tune_net_pct": 0.234874,
+      "test_trades": 3,
+      "test_net_pct": -0.263016,
+      "total_trades_raw": 16,
+      "total_net_pct_raw": 0.141519,
+      "test_wins": 1,
+      "test_losses": 2,
+      "shuffle_max_pct": -0.263016,
+      "shuffle_median_pct": -0.263016,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016,
+        -0.263016
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "test_trades<10",
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 999.1956,
+        "final_balance": 1016.3608,
+        "floor_safe": true,
+        "floor_touch": null
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 1.5,
+        "trades": 15,
+        "wins": 8,
+        "losses": 7,
+        "total_net_pct": 0.344306,
+        "avg_net_pct_per_trade": 0.022954,
+        "final_balance": 1003.4431,
+        "total_pnl_usd": 3.4431,
+        "worst_balance": 985.2959,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "main_walk_trades": 15,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-13",
+          "exit_date": "2026-01-13",
+          "outcome": "time",
+          "net_pct": -0.018707,
+          "worst_net_pct": -0.432355
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": -0.569868,
+          "worst_net_pct": -1.320239
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "time",
+          "net_pct": 0.036156,
+          "worst_net_pct": -0.879498
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "time",
+          "net_pct": 0.182608,
+          "worst_net_pct": -0.73604
+        },
+        {
+          "entry_date": "2026-02-03",
+          "exit_date": "2026-02-03",
+          "outcome": "time",
+          "net_pct": 0.503405,
+          "worst_net_pct": -0.526815
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": -0.600779
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.632805
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "time",
+          "net_pct": -0.38129,
+          "worst_net_pct": -0.584658
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": -1.562713
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-25",
+          "outcome": "time",
+          "net_pct": 0.373111,
+          "worst_net_pct": -0.18804
+        },
+        {
+          "entry_date": "2026-03-23",
+          "exit_date": "2026-03-23",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.764618
+        },
+        {
+          "entry_date": "2026-03-30",
+          "exit_date": "2026-03-30",
+          "outcome": "time",
+          "net_pct": 0.32794,
+          "worst_net_pct": -0.224014
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "time",
+          "net_pct": -0.783945,
+          "worst_net_pct": -0.783945
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-07",
+          "outcome": "time",
+          "net_pct": -0.052588,
+          "worst_net_pct": -0.599058
+        },
+        {
+          "entry_date": "2026-06-11",
+          "exit_date": "2026-06-11",
+          "outcome": "time",
+          "net_pct": 0.047484,
+          "worst_net_pct": -0.266804
+        }
+      ]
+    },
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "ETHUSD",
+      "pattern": "hump",
+      "setting": {
+        "window_min": 15,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 240
+      },
+      "tune_trades": 26,
+      "tune_net_pct": -0.550838,
+      "test_trades": 7,
+      "test_net_pct": -0.733777,
+      "total_trades_raw": 33,
+      "total_net_pct_raw": -0.589643,
+      "test_wins": 2,
+      "test_losses": 5,
+      "shuffle_max_pct": -0.110007,
+      "shuffle_median_pct": -0.616233,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        -0.775216,
+        -0.335563,
+        -1.038826,
+        -0.744309,
+        -0.332567,
+        -0.110007,
+        -0.855381,
+        -1.053775,
+        -0.521631,
+        -0.328964,
+        -0.691827,
+        -0.594734,
+        -0.765874,
+        -0.390635,
+        -0.558932,
+        -0.442362,
+        -0.519796,
+        -0.912192,
+        -0.638746,
+        -0.637732
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "test_trades<10",
+        "tune_net<=0",
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 973.4445,
+        "final_balance": 992.8036,
+        "floor_safe": true,
+        "floor_touch": null
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 2.5,
+        "trades": 29,
+        "wins": 11,
+        "losses": 18,
+        "total_net_pct": -15.46498,
+        "avg_net_pct_per_trade": -0.533275,
+        "final_balance": 845.3502,
+        "total_pnl_usd": -154.6498,
+        "worst_balance": 843.694,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-01-31",
+          "entry_minute": 44388,
+          "worst_mark_usd": 960.1765,
+          "balance_before": 977.8052
+        },
+        "floor_safe": false
+      },
+      "main_walk_trades": 29,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-13",
+          "exit_date": "2026-01-14",
+          "outcome": "time",
+          "net_pct": 0.360517,
+          "worst_net_pct": -0.400151
+        },
+        {
+          "entry_date": "2026-01-21",
+          "exit_date": "2026-01-21",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.581265
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": 1.884185,
+          "worst_net_pct": -1.762872
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.752181
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.666013
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "time",
+          "net_pct": 2.317203,
+          "worst_net_pct": -0.329628
+        },
+        {
+          "entry_date": "2026-02-03",
+          "exit_date": "2026-02-03",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.15957
+        },
+        {
+          "entry_date": "2026-02-03",
+          "exit_date": "2026-02-03",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.714821
+        },
+        {
+          "entry_date": "2026-02-04",
+          "exit_date": "2026-02-04",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.662726
+        },
+        {
+          "entry_date": "2026-02-04",
+          "exit_date": "2026-02-05",
+          "outcome": "time",
+          "net_pct": 0.052298,
+          "worst_net_pct": -0.781032
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.054438
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.035627
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "time",
+          "net_pct": 2.403703,
+          "worst_net_pct": -0.704419
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "time",
+          "net_pct": 2.855166,
+          "worst_net_pct": -1.751009
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-25",
+          "outcome": "time",
+          "net_pct": -0.809882,
+          "worst_net_pct": -1.803991
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-25",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.861275
+        },
+        {
+          "entry_date": "2026-03-01",
+          "exit_date": "2026-03-01",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.61185
+        },
+        {
+          "entry_date": "2026-03-02",
+          "exit_date": "2026-03-02",
+          "outcome": "time",
+          "net_pct": -0.031945,
+          "worst_net_pct": -1.106345
+        },
+        {
+          "entry_date": "2026-03-13",
+          "exit_date": "2026-03-13",
+          "outcome": "time",
+          "net_pct": -1.02974,
+          "worst_net_pct": -1.323776
+        },
+        {
+          "entry_date": "2026-03-16",
+          "exit_date": "2026-03-16",
+          "outcome": "time",
+          "net_pct": 1.290689,
+          "worst_net_pct": 0.010225
+        },
+        {
+          "entry_date": "2026-03-23",
+          "exit_date": "2026-03-23",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.19358
+        },
+        {
+          "entry_date": "2026-04-13",
+          "exit_date": "2026-04-14",
+          "outcome": "time",
+          "net_pct": 1.259267,
+          "worst_net_pct": -0.13816
+        },
+        {
+          "entry_date": "2026-05-23",
+          "exit_date": "2026-05-24",
+          "outcome": "time",
+          "net_pct": 0.167237,
+          "worst_net_pct": -0.313538
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.731542
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.760207
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "time",
+          "net_pct": 1.907883,
+          "worst_net_pct": -0.309302
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-08",
+          "outcome": "time",
+          "net_pct": -0.17696,
+          "worst_net_pct": -0.757529
+        },
+        {
+          "entry_date": "2026-06-11",
+          "exit_date": "2026-06-11",
+          "outcome": "time",
+          "net_pct": -1.13481,
+          "worst_net_pct": -1.422054
+        },
+        {
+          "entry_date": "2026-06-30",
+          "exit_date": "2026-06-30",
+          "outcome": "time",
+          "net_pct": -0.739791,
+          "worst_net_pct": -0.739791
+        }
+      ]
+    },
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "HYPEUSD",
+      "pattern": "dip",
+      "setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120
+      },
+      "tune_trades": 2,
+      "tune_net_pct": -0.274265,
+      "test_trades": 2,
+      "test_net_pct": -0.696668,
+      "total_trades_raw": 4,
+      "total_net_pct_raw": -0.485466,
+      "test_wins": 1,
+      "test_losses": 1,
+      "shuffle_max_pct": -0.696668,
+      "shuffle_median_pct": -0.696668,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668,
+        -0.696668
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "tune_trades<10",
+        "test_trades<10",
+        "tune_net<=0",
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 1000.0,
+        "final_balance": 1049.2,
+        "floor_safe": true,
+        "floor_touch": null
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 4,
+        "wins": 2,
+        "losses": 2,
+        "total_net_pct": -1.941865,
+        "avg_net_pct_per_trade": -0.485466,
+        "final_balance": 980.5814,
+        "total_pnl_usd": -19.4186,
+        "worst_balance": 966.6657,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-01-31",
+          "entry_minute": 44068,
+          "worst_mark_usd": 966.6657,
+          "balance_before": 1000.0
+        },
+        "floor_safe": false
+      },
+      "main_walk_trades": 4,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.333427
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "time",
+          "net_pct": 2.53147,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-05-21",
+          "exit_date": "2026-05-21",
+          "outcome": "time",
+          "net_pct": 1.686665,
+          "worst_net_pct": -0.342371
+        },
+        {
+          "entry_date": "2026-05-22",
+          "exit_date": "2026-05-22",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.436176
+        }
+      ]
+    },
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "NEARUSD",
+      "pattern": "hump",
+      "setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 240
+      },
+      "tune_trades": 6,
+      "tune_net_pct": 1.780728,
+      "test_trades": 9,
+      "test_net_pct": -0.71621,
+      "total_trades_raw": 15,
+      "total_net_pct_raw": 0.282565,
+      "test_wins": 4,
+      "test_losses": 5,
+      "shuffle_max_pct": -0.682616,
+      "shuffle_median_pct": -0.847049,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        -0.937687,
+        -0.844992,
+        -0.849106,
+        -0.905467,
+        -0.943147,
+        -0.844992,
+        -1.201103,
+        -0.744133,
+        -1.040373,
+        -0.987365,
+        -0.905921,
+        -0.813844,
+        -0.774596,
+        -0.875068,
+        -0.842276,
+        -0.682616,
+        -0.74072,
+        -0.794045,
+        -0.744133,
+        -0.93011
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "tune_trades<10",
+        "test_trades<10",
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 998.1473,
+        "final_balance": 1082.9221,
+        "floor_safe": true,
+        "floor_touch": null
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 13,
+        "wins": 7,
+        "losses": 6,
+        "total_net_pct": -0.684396,
+        "avg_net_pct_per_trade": -0.052646,
+        "final_balance": 993.156,
+        "total_pnl_usd": -6.844,
+        "worst_balance": 979.0911,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "main_walk_trades": 13,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-19",
+          "exit_date": "2026-01-19",
+          "outcome": "time",
+          "net_pct": 2.37478,
+          "worst_net_pct": -0.532194
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": 1.546717,
+          "worst_net_pct": -0.850543
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.186214
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.78956
+        },
+        {
+          "entry_date": "2026-05-23",
+          "exit_date": "2026-05-23",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.508568
+        },
+        {
+          "entry_date": "2026-06-02",
+          "exit_date": "2026-06-02",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -2.092634
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.903477
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.125538
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "time",
+          "net_pct": 0.335844,
+          "worst_net_pct": -0.693372
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-08",
+          "outcome": "time",
+          "net_pct": 1.284035,
+          "worst_net_pct": -1.654257
+        },
+        {
+          "entry_date": "2026-06-10",
+          "exit_date": "2026-06-10",
+          "outcome": "time",
+          "net_pct": -2.730675,
+          "worst_net_pct": -3.072086
+        },
+        {
+          "entry_date": "2026-06-11",
+          "exit_date": "2026-06-11",
+          "outcome": "time",
+          "net_pct": 0.336929,
+          "worst_net_pct": -2.421592
+        },
+        {
+          "entry_date": "2026-06-28",
+          "exit_date": "2026-06-28",
+          "outcome": "time",
+          "net_pct": -1.352026,
+          "worst_net_pct": -1.774298
+        }
+      ]
+    },
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "SOLUSD",
+      "pattern": "hump",
+      "setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 2.0,
+        "hold_min": 240
+      },
+      "tune_trades": 5,
+      "tune_net_pct": 0.714523,
+      "test_trades": 1,
+      "test_net_pct": -0.709966,
+      "total_trades_raw": 6,
+      "total_net_pct_raw": 0.477108,
+      "test_wins": 0,
+      "test_losses": 1,
+      "shuffle_max_pct": 0.908466,
+      "shuffle_median_pct": -0.568108,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        -1.026538,
+        -3.08,
+        -0.408632,
+        -3.08,
+        -0.980123,
+        -0.403252,
+        -0.01851,
+        -0.174921,
+        -0.87966,
+        -0.69986,
+        0.688199,
+        0.908466,
+        -0.474879,
+        -0.888787,
+        -0.592372,
+        -0.695011,
+        -1.506277,
+        -0.264348,
+        -0.543845,
+        0.847253
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "tune_trades<10",
+        "test_trades<10",
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 988.808,
+        "final_balance": 1019.2,
+        "floor_safe": true,
+        "floor_touch": null
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 6,
+        "wins": 4,
+        "losses": 2,
+        "total_net_pct": 2.862647,
+        "avg_net_pct_per_trade": 0.477108,
+        "final_balance": 1028.6265,
+        "total_pnl_usd": 28.6265,
+        "worst_balance": 948.4645,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-01-31",
+          "entry_minute": 44257,
+          "worst_mark_usd": 968.2197,
+          "balance_before": 1000.0
+        },
+        "floor_safe": false
+      },
+      "main_walk_trades": 6,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.178027
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": 1.503109,
+          "worst_net_pct": -2.073551
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": -0.308647
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 1.92,
+          "worst_net_pct": -0.507189
+        },
+        {
+          "entry_date": "2026-03-23",
+          "exit_date": "2026-03-23",
+          "outcome": "time",
+          "net_pct": 1.309504,
+          "worst_net_pct": -2.660507
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-08",
+          "outcome": "time",
+          "net_pct": -0.709966,
+          "worst_net_pct": -2.044898
+        }
+      ]
+    },
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "SUIUSD",
+      "pattern": "dip",
+      "setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 240
+      },
+      "tune_trades": 7,
+      "tune_net_pct": -0.200943,
+      "test_trades": 4,
+      "test_net_pct": 1.278828,
+      "total_trades_raw": 11,
+      "total_net_pct_raw": 0.337156,
+      "test_wins": 4,
+      "test_losses": 0,
+      "shuffle_max_pct": 1.714088,
+      "shuffle_median_pct": 1.242666,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        1.714088,
+        1.714088,
+        1.036167,
+        1.323321,
+        1.714088,
+        1.150745,
+        1.214764,
+        1.714088,
+        0.943875,
+        1.126664,
+        1.41702,
+        1.714088,
+        1.0332,
+        1.270568,
+        0.89161,
+        0.93187,
+        1.126664,
+        1.288538,
+        1.422149,
+        1.075911
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "tune_trades<10",
+        "test_trades<10",
+        "tune_net<=0",
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 987.1332,
+        "final_balance": 1086.5195,
+        "floor_safe": true,
+        "floor_touch": null
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 10,
+        "wins": 7,
+        "losses": 3,
+        "total_net_pct": 4.867736,
+        "avg_net_pct_per_trade": 0.486774,
+        "final_balance": 1048.6774,
+        "total_pnl_usd": 48.6774,
+        "worst_balance": 939.3099,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-01-31",
+          "entry_minute": 44233,
+          "worst_mark_usd": 939.3099,
+          "balance_before": 1000.7243
+        },
+        "floor_safe": false
+      },
+      "main_walk_trades": 10,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-19",
+          "exit_date": "2026-01-19",
+          "outcome": "time",
+          "net_pct": -0.39963,
+          "worst_net_pct": -2.116853
+        },
+        {
+          "entry_date": "2026-01-30",
+          "exit_date": "2026-01-30",
+          "outcome": "time",
+          "net_pct": 0.472056,
+          "worst_net_pct": -2.163822
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -6.141432
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 0.757625
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -4.289385
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.239769
+        },
+        {
+          "entry_date": "2026-05-17",
+          "exit_date": "2026-05-18",
+          "outcome": "time",
+          "net_pct": 1.178959,
+          "worst_net_pct": -0.448006
+        },
+        {
+          "entry_date": "2026-05-23",
+          "exit_date": "2026-05-23",
+          "outcome": "time",
+          "net_pct": 0.947503,
+          "worst_net_pct": -0.603821
+        },
+        {
+          "entry_date": "2026-05-31",
+          "exit_date": "2026-05-31",
+          "outcome": "time",
+          "net_pct": 0.068848,
+          "worst_net_pct": -0.870011
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.404928
+        }
+      ]
+    },
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "TAOUSD",
+      "pattern": "hump",
+      "setting": {
+        "window_min": 15,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 120
+      },
+      "tune_trades": 38,
+      "tune_net_pct": 0.331456,
+      "test_trades": 15,
+      "test_net_pct": 0.886195,
+      "total_trades_raw": 53,
+      "total_net_pct_raw": 0.488458,
+      "test_wins": 11,
+      "test_losses": 4,
+      "shuffle_max_pct": 0.871272,
+      "shuffle_median_pct": 0.778758,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        0.755747,
+        0.777307,
+        0.838161,
+        0.770632,
+        0.779304,
+        0.745968,
+        0.759461,
+        0.792779,
+        0.801709,
+        0.729585,
+        0.734117,
+        0.80529,
+        0.865471,
+        0.778213,
+        0.862201,
+        0.799764,
+        0.759177,
+        0.779342,
+        0.871272,
+        0.770632
+      ],
+      "beats_shuffle": true,
+      "pass": true,
+      "reasons": [],
+      "floor_39d": {
+        "worst_balance": 999.0833,
+        "final_balance": 1068.4783,
+        "floor_safe": true,
+        "floor_touch": null
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 48,
+        "wins": 27,
+        "losses": 21,
+        "total_net_pct": 14.713188,
+        "avg_net_pct_per_trade": 0.306525,
+        "final_balance": 1147.1319,
+        "total_pnl_usd": 147.1319,
+        "worst_balance": 933.514,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-01-21",
+          "entry_minute": 29746,
+          "worst_mark_usd": 959.1793,
+          "balance_before": 995.2097
+        },
+        "floor_safe": false
+      },
+      "main_walk_trades": 48,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-02",
+          "exit_date": "2026-01-02",
+          "outcome": "time",
+          "net_pct": -1.078681,
+          "worst_net_pct": -1.283838
+        },
+        {
+          "entry_date": "2026-01-19",
+          "exit_date": "2026-01-19",
+          "outcome": "time",
+          "net_pct": 0.599653,
+          "worst_net_pct": -0.378758
+        },
+        {
+          "entry_date": "2026-01-21",
+          "exit_date": "2026-01-21",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.603041
+        },
+        {
+          "entry_date": "2026-01-21",
+          "exit_date": "2026-01-21",
+          "outcome": "time",
+          "net_pct": -0.326844,
+          "worst_net_pct": -0.397762
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.860289
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.171997
+        },
+        {
+          "entry_date": "2026-02-03",
+          "exit_date": "2026-02-03",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.18976
+        },
+        {
+          "entry_date": "2026-02-03",
+          "exit_date": "2026-02-03",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.137488
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "time",
+          "net_pct": -1.896875,
+          "worst_net_pct": -2.442726
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 0.180682
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 0.93346
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.456602
+        },
+        {
+          "entry_date": "2026-02-11",
+          "exit_date": "2026-02-11",
+          "outcome": "time",
+          "net_pct": 0.02644,
+          "worst_net_pct": -0.686107
+        },
+        {
+          "entry_date": "2026-02-13",
+          "exit_date": "2026-02-14",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -1.374968
+        },
+        {
+          "entry_date": "2026-02-14",
+          "exit_date": "2026-02-14",
+          "outcome": "time",
+          "net_pct": 1.4436,
+          "worst_net_pct": -0.377649
+        },
+        {
+          "entry_date": "2026-02-16",
+          "exit_date": "2026-02-16",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -1.696728
+        },
+        {
+          "entry_date": "2026-02-16",
+          "exit_date": "2026-02-16",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.327703
+        },
+        {
+          "entry_date": "2026-02-16",
+          "exit_date": "2026-02-16",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.101282
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-25",
+          "outcome": "time",
+          "net_pct": -0.632647,
+          "worst_net_pct": -1.114028
+        },
+        {
+          "entry_date": "2026-02-28",
+          "exit_date": "2026-02-28",
+          "outcome": "time",
+          "net_pct": -1.697586,
+          "worst_net_pct": -2.428301
+        },
+        {
+          "entry_date": "2026-03-02",
+          "exit_date": "2026-03-02",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.111802
+        },
+        {
+          "entry_date": "2026-03-09",
+          "exit_date": "2026-03-09",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -1.115324
+        },
+        {
+          "entry_date": "2026-03-15",
+          "exit_date": "2026-03-15",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -1.098036
+        },
+        {
+          "entry_date": "2026-03-15",
+          "exit_date": "2026-03-15",
+          "outcome": "time",
+          "net_pct": -0.160135,
+          "worst_net_pct": -2.959547
+        },
+        {
+          "entry_date": "2026-03-19",
+          "exit_date": "2026-03-19",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.997039
+        },
+        {
+          "entry_date": "2026-03-20",
+          "exit_date": "2026-03-20",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.20854
+        },
+        {
+          "entry_date": "2026-03-22",
+          "exit_date": "2026-03-22",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.343456
+        },
+        {
+          "entry_date": "2026-03-23",
+          "exit_date": "2026-03-23",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.956246
+        },
+        {
+          "entry_date": "2026-03-25",
+          "exit_date": "2026-03-25",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.915235
+        },
+        {
+          "entry_date": "2026-03-25",
+          "exit_date": "2026-03-25",
+          "outcome": "time",
+          "net_pct": 1.971182,
+          "worst_net_pct": -1.127873
+        },
+        {
+          "entry_date": "2026-04-07",
+          "exit_date": "2026-04-08",
+          "outcome": "time",
+          "net_pct": -0.980791,
+          "worst_net_pct": -1.627861
+        },
+        {
+          "entry_date": "2026-04-10",
+          "exit_date": "2026-04-10",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.647306
+        },
+        {
+          "entry_date": "2026-04-10",
+          "exit_date": "2026-04-10",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.416492
+        },
+        {
+          "entry_date": "2026-04-10",
+          "exit_date": "2026-04-10",
+          "outcome": "time",
+          "net_pct": 2.832949,
+          "worst_net_pct": -1.865325
+        },
+        {
+          "entry_date": "2026-05-23",
+          "exit_date": "2026-05-23",
+          "outcome": "time",
+          "net_pct": -1.602614,
+          "worst_net_pct": -2.71432
+        },
+        {
+          "entry_date": "2026-06-03",
+          "exit_date": "2026-06-03",
+          "outcome": "time",
+          "net_pct": 1.921537,
+          "worst_net_pct": -0.21445
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "time",
+          "net_pct": 0.561111,
+          "worst_net_pct": 0.148564
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "time",
+          "net_pct": 0.062041,
+          "worst_net_pct": -0.238032
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.222774
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-08",
+          "outcome": "time",
+          "net_pct": 1.462085,
+          "worst_net_pct": -1.298594
+        },
+        {
+          "entry_date": "2026-06-13",
+          "exit_date": "2026-06-13",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -1.692946
+        },
+        {
+          "entry_date": "2026-06-13",
+          "exit_date": "2026-06-13",
+          "outcome": "time",
+          "net_pct": 1.149508,
+          "worst_net_pct": -1.190533
+        },
+        {
+          "entry_date": "2026-06-13",
+          "exit_date": "2026-06-13",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -2.156945
+        },
+        {
+          "entry_date": "2026-06-13",
+          "exit_date": "2026-06-13",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -2.296965
+        },
+        {
+          "entry_date": "2026-06-13",
+          "exit_date": "2026-06-13",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -4.580632
+        },
+        {
+          "entry_date": "2026-06-13",
+          "exit_date": "2026-06-13",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -1.503001
+        },
+        {
+          "entry_date": "2026-06-14",
+          "exit_date": "2026-06-14",
+          "outcome": "time",
+          "net_pct": -1.043474,
+          "worst_net_pct": -1.847273
+        },
+        {
+          "entry_date": "2026-06-15",
+          "exit_date": "2026-06-15",
+          "outcome": "time",
+          "net_pct": 2.342729,
+          "worst_net_pct": -0.386248
+        }
+      ]
+    },
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "TRXUSD",
+      "pattern": "dip",
+      "setting": {
+        "window_min": 5,
+        "entry_move_pct": 1.0,
+        "stop_pct": 1.0,
+        "pullback_or_bounce_pct": 0.25,
+        "goal_pct": 2.0,
+        "hold_min": 120
+      },
+      "tune_trades": 1,
+      "tune_net_pct": -0.127529,
+      "test_trades": 6,
+      "test_net_pct": -0.344866,
+      "total_trades_raw": 7,
+      "total_net_pct_raw": -0.313817,
+      "test_wins": 2,
+      "test_losses": 4,
+      "shuffle_max_pct": -0.186722,
+      "shuffle_median_pct": -0.186722,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722,
+        -0.186722
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "tune_trades<10",
+        "test_trades<10",
+        "tune_net<=0",
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 1000.0,
+        "final_balance": 1005.6732,
+        "floor_safe": true,
+        "floor_touch": null
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 1.0,
+        "trades": 7,
+        "wins": 2,
+        "losses": 5,
+        "total_net_pct": -2.196723,
+        "avg_net_pct_per_trade": -0.313818,
+        "final_balance": 978.0328,
+        "total_pnl_usd": -21.9672,
+        "worst_balance": 973.8705,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "main_walk_trades": 7,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-20",
+          "exit_date": "2026-01-20",
+          "outcome": "time",
+          "net_pct": -0.127529,
+          "worst_net_pct": -0.493761
+        },
+        {
+          "entry_date": "2026-04-24",
+          "exit_date": "2026-04-24",
+          "outcome": "time",
+          "net_pct": 0.351734,
+          "worst_net_pct": -0.207605
+        },
+        {
+          "entry_date": "2026-05-03",
+          "exit_date": "2026-05-03",
+          "outcome": "stop",
+          "net_pct": -1.08,
+          "worst_net_pct": -1.100311
+        },
+        {
+          "entry_date": "2026-05-25",
+          "exit_date": "2026-05-25",
+          "outcome": "time",
+          "net_pct": 0.486163,
+          "worst_net_pct": -0.237324
+        },
+        {
+          "entry_date": "2026-05-28",
+          "exit_date": "2026-05-28",
+          "outcome": "stop",
+          "net_pct": -1.08,
+          "worst_net_pct": -1.139833
+        },
+        {
+          "entry_date": "2026-05-29",
+          "exit_date": "2026-05-29",
+          "outcome": "time",
+          "net_pct": -0.340674,
+          "worst_net_pct": -1.042688
+        },
+        {
+          "entry_date": "2026-06-11",
+          "exit_date": "2026-06-11",
+          "outcome": "time",
+          "net_pct": -0.406417,
+          "worst_net_pct": -0.822645
+        }
+      ]
+    },
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "UNIUSD",
+      "pattern": "dip",
+      "setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120
+      },
+      "tune_trades": 14,
+      "tune_net_pct": -1.08726,
+      "test_trades": 3,
+      "test_net_pct": 0.201062,
+      "total_trades_raw": 17,
+      "total_net_pct_raw": -0.859909,
+      "test_wins": 1,
+      "test_losses": 2,
+      "shuffle_max_pct": 1.106073,
+      "shuffle_median_pct": 0.570042,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        0.813583,
+        0.477119,
+        0.700287,
+        0.498335,
+        -0.604584,
+        0.64175,
+        -0.072532,
+        0.695179,
+        0.469668,
+        0.919706,
+        1.106073,
+        0.824877,
+        0.908304,
+        0.263688,
+        0.128954,
+        0.904438,
+        0.238194,
+        0.188094,
+        1.097152,
+        -0.321479
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "test_trades<10",
+        "tune_net<=0",
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 999.5792,
+        "final_balance": 1072.4201,
+        "floor_safe": true,
+        "floor_touch": null
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 15,
+        "wins": 5,
+        "losses": 10,
+        "total_net_pct": -12.415091,
+        "avg_net_pct_per_trade": -0.827673,
+        "final_balance": 875.8491,
+        "total_pnl_usd": -124.1509,
+        "worst_balance": 846.1448,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-02-06",
+          "entry_minute": 51857,
+          "worst_mark_usd": 952.9997,
+          "balance_before": 995.1999
+        },
+        "floor_safe": false
+      },
+      "main_walk_trades": 15,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-19",
+          "exit_date": "2026-01-19",
+          "outcome": "time",
+          "net_pct": 1.830434,
+          "worst_net_pct": -0.511387
+        },
+        {
+          "entry_date": "2026-01-26",
+          "exit_date": "2026-01-26",
+          "outcome": "time",
+          "net_pct": 2.928853,
+          "worst_net_pct": -0.389733
+        },
+        {
+          "entry_date": "2026-01-30",
+          "exit_date": "2026-01-30",
+          "outcome": "time",
+          "net_pct": -0.385595,
+          "worst_net_pct": -1.30238
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -6.512291
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": 1.306298,
+          "worst_net_pct": 0.53317
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.362026
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -4.220017
+        },
+        {
+          "entry_date": "2026-02-11",
+          "exit_date": "2026-02-11",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.283007
+        },
+        {
+          "entry_date": "2026-02-11",
+          "exit_date": "2026-02-11",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.147931
+        },
+        {
+          "entry_date": "2026-02-11",
+          "exit_date": "2026-02-11",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.602353
+        },
+        {
+          "entry_date": "2026-02-11",
+          "exit_date": "2026-02-11",
+          "outcome": "time",
+          "net_pct": -1.86572,
+          "worst_net_pct": -2.404263
+        },
+        {
+          "entry_date": "2026-04-02",
+          "exit_date": "2026-04-02",
+          "outcome": "time",
+          "net_pct": 1.647452,
+          "worst_net_pct": -0.719795
+        },
+        {
+          "entry_date": "2026-05-27",
+          "exit_date": "2026-05-28",
+          "outcome": "time",
+          "net_pct": -1.236813,
+          "worst_net_pct": -1.62242
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.384188
+        },
+        {
+          "entry_date": "2026-06-17",
+          "exit_date": "2026-06-17",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.203034
+        }
+      ]
+    },
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "XRPUSD",
+      "pattern": "hump",
+      "setting": {
+        "window_min": 15,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 120
+      },
+      "tune_trades": 36,
+      "tune_net_pct": -0.319778,
+      "test_trades": 2,
+      "test_net_pct": 0.560639,
+      "total_trades_raw": 38,
+      "total_net_pct_raw": -0.27344,
+      "test_wins": 2,
+      "test_losses": 0,
+      "shuffle_max_pct": 0.613315,
+      "shuffle_median_pct": 0.192663,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        -0.071778,
+        0.613315,
+        0.172046,
+        0.019149,
+        0.503619,
+        0.195456,
+        0.058978,
+        0.128333,
+        0.024817,
+        0.235427,
+        0.162294,
+        0.222488,
+        0.120498,
+        0.307391,
+        0.330375,
+        0.325271,
+        0.18987,
+        -0.035813,
+        0.245902,
+        0.275329
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "test_trades<10",
+        "tune_net<=0",
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 996.8282,
+        "final_balance": 1214.4957,
+        "floor_safe": true,
+        "floor_touch": null
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 2.5,
+        "trades": 28,
+        "wins": 9,
+        "losses": 19,
+        "total_net_pct": -15.07226,
+        "avg_net_pct_per_trade": -0.538295,
+        "final_balance": 849.2774,
+        "total_pnl_usd": -150.7226,
+        "worst_balance": 816.8568,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-01-30",
+          "entry_minute": 42977,
+          "worst_mark_usd": 962.9119,
+          "balance_before": 989.4225
+        },
+        "floor_safe": false
+      },
+      "main_walk_trades": 28,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-09",
+          "exit_date": "2026-01-09",
+          "outcome": "time",
+          "net_pct": -0.927132,
+          "worst_net_pct": -1.398125
+        },
+        {
+          "entry_date": "2026-01-19",
+          "exit_date": "2026-01-19",
+          "outcome": "time",
+          "net_pct": 0.063423,
+          "worst_net_pct": -0.493367
+        },
+        {
+          "entry_date": "2026-01-21",
+          "exit_date": "2026-01-21",
+          "outcome": "time",
+          "net_pct": -0.355576,
+          "worst_net_pct": -0.831386
+        },
+        {
+          "entry_date": "2026-01-21",
+          "exit_date": "2026-01-21",
+          "outcome": "time",
+          "net_pct": 0.16153,
+          "worst_net_pct": -0.193117
+        },
+        {
+          "entry_date": "2026-01-30",
+          "exit_date": "2026-01-30",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.651057
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": 2.015873,
+          "worst_net_pct": -1.131404
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "time",
+          "net_pct": -0.207702,
+          "worst_net_pct": -1.1436
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "time",
+          "net_pct": -0.709054,
+          "worst_net_pct": -2.383977
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "time",
+          "net_pct": 0.946445,
+          "worst_net_pct": -0.649969
+        },
+        {
+          "entry_date": "2026-02-03",
+          "exit_date": "2026-02-03",
+          "outcome": "time",
+          "net_pct": 2.463766,
+          "worst_net_pct": -0.690534
+        },
+        {
+          "entry_date": "2026-02-04",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.665189
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.847918
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.766476
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.652027
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.660302
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.892551
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.740844
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.12589
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.757665
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "time",
+          "net_pct": -0.217829,
+          "worst_net_pct": -2.173593
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.022927
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "time",
+          "net_pct": -1.38443,
+          "worst_net_pct": -2.478047
+        },
+        {
+          "entry_date": "2026-02-08",
+          "exit_date": "2026-02-08",
+          "outcome": "time",
+          "net_pct": -1.536644,
+          "worst_net_pct": -1.963168
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-25",
+          "outcome": "time",
+          "net_pct": -1.625633,
+          "worst_net_pct": -1.742207
+        },
+        {
+          "entry_date": "2026-02-28",
+          "exit_date": "2026-02-28",
+          "outcome": "time",
+          "net_pct": -1.449336,
+          "worst_net_pct": -2.322976
+        },
+        {
+          "entry_date": "2026-03-23",
+          "exit_date": "2026-03-23",
+          "outcome": "time",
+          "net_pct": -0.05124,
+          "worst_net_pct": -1.711796
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "time",
+          "net_pct": 0.836622,
+          "worst_net_pct": -0.425804
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-08",
+          "outcome": "time",
+          "net_pct": 0.284657,
+          "worst_net_pct": -1.107584
+        }
+      ]
+    },
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "ZECUSD",
+      "pattern": "dip",
+      "setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 3.0,
+        "hold_min": 240
+      },
+      "tune_trades": 14,
+      "tune_net_pct": 1.025783,
+      "test_trades": 35,
+      "test_net_pct": 0.17162,
+      "total_trades_raw": 49,
+      "total_net_pct_raw": 0.415666,
+      "test_wins": 20,
+      "test_losses": 15,
+      "shuffle_max_pct": 0.145255,
+      "shuffle_median_pct": 0.063855,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        0.069027,
+        0.045163,
+        -0.009159,
+        0.013728,
+        -0.000823,
+        0.112715,
+        0.117968,
+        0.145255,
+        0.046778,
+        0.000591,
+        0.136285,
+        0.034947,
+        0.111635,
+        0.100624,
+        0.118775,
+        0.11058,
+        0.058682,
+        0.018372,
+        -0.021083,
+        0.10887
+      ],
+      "beats_shuffle": true,
+      "pass": true,
+      "reasons": [],
+      "floor_39d": {
+        "worst_balance": 988.5366,
+        "final_balance": 1150.7233,
+        "floor_safe": true,
+        "floor_touch": null
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 45,
+        "wins": 27,
+        "losses": 18,
+        "total_net_pct": 16.915079,
+        "avg_net_pct_per_trade": 0.375891,
+        "final_balance": 1169.1508,
+        "total_pnl_usd": 169.1508,
+        "worst_balance": 991.5947,
+        "floor_touched": false,
+        "floor_touch": null,
+        "floor_safe": true
+      },
+      "main_walk_trades": 45,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-08",
+          "exit_date": "2026-01-08",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.840531
+        },
+        {
+          "entry_date": "2026-01-10",
+          "exit_date": "2026-01-10",
+          "outcome": "time",
+          "net_pct": 0.968088,
+          "worst_net_pct": -1.994465
+        },
+        {
+          "entry_date": "2026-01-10",
+          "exit_date": "2026-01-10",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.713622
+        },
+        {
+          "entry_date": "2026-01-15",
+          "exit_date": "2026-01-15",
+          "outcome": "time",
+          "net_pct": -0.554642,
+          "worst_net_pct": -1.537653
+        },
+        {
+          "entry_date": "2026-01-19",
+          "exit_date": "2026-01-19",
+          "outcome": "time",
+          "net_pct": 1.369802,
+          "worst_net_pct": -1.712403
+        },
+        {
+          "entry_date": "2026-01-30",
+          "exit_date": "2026-01-30",
+          "outcome": "time",
+          "net_pct": -0.693964,
+          "worst_net_pct": -1.842206
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": 1.219109,
+          "worst_net_pct": -1.37565
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.326262
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.838231
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -6.060469
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 0.494225
+        },
+        {
+          "entry_date": "2026-04-09",
+          "exit_date": "2026-04-09",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -2.077276
+        },
+        {
+          "entry_date": "2026-05-05",
+          "exit_date": "2026-05-06",
+          "outcome": "time",
+          "net_pct": 0.596434,
+          "worst_net_pct": -2.023792
+        },
+        {
+          "entry_date": "2026-05-06",
+          "exit_date": "2026-05-06",
+          "outcome": "time",
+          "net_pct": 0.528914,
+          "worst_net_pct": -2.112631
+        },
+        {
+          "entry_date": "2026-05-30",
+          "exit_date": "2026-05-30",
+          "outcome": "time",
+          "net_pct": 1.441338,
+          "worst_net_pct": -1.644457
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 1.972268
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.108048
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -1.427284
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -2.816286
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.179924
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.367535
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.178933
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.924254
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 1.188062
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -7.061761
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -2.222057
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -7.1283
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.508727
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -4.481446
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 1.202694
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.111163
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -2.962365
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.172752
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -1.213417
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.29158
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.877169
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -4.054316
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -2.641683
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": 0.05855
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -1.942145
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-06",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -1.813561
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.169252
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.2194
+        },
+        {
+          "entry_date": "2026-06-09",
+          "exit_date": "2026-06-09",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.097335
+        },
+        {
+          "entry_date": "2026-06-09",
+          "exit_date": "2026-06-10",
+          "outcome": "goal",
+          "net_pct": 2.92,
+          "worst_net_pct": -0.568084
+        }
+      ]
+    }
+  ],
+  "floor_flag_rows": [
+    {
+      "label": "coin_best_39d",
+      "source": "39d_coin_best",
+      "coin": "AVAXUSD",
+      "pattern": "hump",
+      "setting": {
+        "window_min": 15,
+        "entry_move_pct": 1.5,
+        "stop_pct": 1.5,
+        "pullback_or_bounce_pct": 0.375,
+        "goal_pct": 5.0,
+        "hold_min": 240
+      },
+      "tune_trades": 114,
+      "tune_net_pct": -0.219727,
+      "test_trades": 61,
+      "test_net_pct": -0.083619,
+      "total_trades_raw": 175,
+      "total_net_pct_raw": -0.172283,
+      "test_wins": 24,
+      "test_losses": 37,
+      "shuffle_max_pct": -0.076611,
+      "shuffle_median_pct": -0.161329,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        -0.14725,
+        -0.150575,
+        -0.110233,
+        -0.169463,
+        -0.196038,
+        -0.168757,
+        -0.166206,
+        -0.185512,
+        -0.267112,
+        -0.25114,
+        -0.156452,
+        -0.150557,
+        -0.123545,
+        -0.120933,
+        -0.194166,
+        -0.167049,
+        -0.076611,
+        -0.14936,
+        -0.192682,
+        -0.113647
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "tune_net<=0",
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 938.3877,
+        "final_balance": 1239.5353,
+        "floor_safe": false,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-09-14",
+          "entry_minute": 47410,
+          "worst_mark_usd": 967.3197,
+          "balance_before": 983.6733
+        }
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 1.5,
+        "trades": 119,
+        "wins": 47,
+        "losses": 72,
+        "total_net_pct": -13.3099,
+        "avg_net_pct_per_trade": -0.111848,
+        "final_balance": 866.901,
+        "total_pnl_usd": -133.099,
+        "worst_balance": 729.1582,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-01-31",
+          "entry_minute": 44350,
+          "worst_mark_usd": 964.3288,
+          "balance_before": 976.2964
+        },
+        "floor_safe": false
+      },
+      "main_walk_trades": 119,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-01",
+          "exit_date": "2026-01-01",
+          "outcome": "time",
+          "net_pct": 1.115813,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-01-02",
+          "exit_date": "2026-01-02",
+          "outcome": "time",
+          "net_pct": 3.342059,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-01-03",
+          "exit_date": "2026-01-03",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.621698
+        },
+        {
+          "entry_date": "2026-01-03",
+          "exit_date": "2026-01-03",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.717014
+        },
+        {
+          "entry_date": "2026-01-04",
+          "exit_date": "2026-01-05",
+          "outcome": "time",
+          "net_pct": 0.547172,
+          "worst_net_pct": -1.1253
+        },
+        {
+          "entry_date": "2026-01-05",
+          "exit_date": "2026-01-06",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.588918
+        },
+        {
+          "entry_date": "2026-01-06",
+          "exit_date": "2026-01-07",
+          "outcome": "time",
+          "net_pct": -0.629457,
+          "worst_net_pct": -0.698133
+        },
+        {
+          "entry_date": "2026-01-09",
+          "exit_date": "2026-01-09",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.939795
+        },
+        {
+          "entry_date": "2026-01-12",
+          "exit_date": "2026-01-12",
+          "outcome": "time",
+          "net_pct": 0.787051,
+          "worst_net_pct": -0.224512
+        },
+        {
+          "entry_date": "2026-01-13",
+          "exit_date": "2026-01-13",
+          "outcome": "time",
+          "net_pct": 1.246819,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-01-13",
+          "exit_date": "2026-01-14",
+          "outcome": "time",
+          "net_pct": 0.327889,
+          "worst_net_pct": -0.69183
+        },
+        {
+          "entry_date": "2026-01-19",
+          "exit_date": "2026-01-19",
+          "outcome": "time",
+          "net_pct": 0.637133,
+          "worst_net_pct": -0.876816
+        },
+        {
+          "entry_date": "2026-01-21",
+          "exit_date": "2026-01-21",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.702058
+        },
+        {
+          "entry_date": "2026-01-21",
+          "exit_date": "2026-01-21",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.591532
+        },
+        {
+          "entry_date": "2026-01-30",
+          "exit_date": "2026-01-30",
+          "outcome": "time",
+          "net_pct": -0.264838,
+          "worst_net_pct": -0.449685
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": 1.239788,
+          "worst_net_pct": -1.196757
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-02-01",
+          "outcome": "time",
+          "net_pct": 0.413089,
+          "worst_net_pct": -0.868954
+        },
+        {
+          "entry_date": "2026-02-01",
+          "exit_date": "2026-02-01",
+          "outcome": "time",
+          "net_pct": 1.557665,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-02-01",
+          "exit_date": "2026-02-01",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -2.003082
+        },
+        {
+          "entry_date": "2026-02-01",
+          "exit_date": "2026-02-02",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.788544
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.605937
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "time",
+          "net_pct": 0.935223,
+          "worst_net_pct": -0.993707
+        },
+        {
+          "entry_date": "2026-02-03",
+          "exit_date": "2026-02-03",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.664166
+        },
+        {
+          "entry_date": "2026-02-03",
+          "exit_date": "2026-02-03",
+          "outcome": "time",
+          "net_pct": 0.122025,
+          "worst_net_pct": -0.585043
+        },
+        {
+          "entry_date": "2026-02-04",
+          "exit_date": "2026-02-04",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.609058
+        },
+        {
+          "entry_date": "2026-02-04",
+          "exit_date": "2026-02-05",
+          "outcome": "time",
+          "net_pct": 0.023095,
+          "worst_net_pct": -1.110922
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "time",
+          "net_pct": -0.185266,
+          "worst_net_pct": -0.816839
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.588614
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -2.105592
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.754103
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.667295
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.885061
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 1.171569
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.633167
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "time",
+          "net_pct": 2.478131,
+          "worst_net_pct": -0.312563
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.191115
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.892368
+        },
+        {
+          "entry_date": "2026-02-07",
+          "exit_date": "2026-02-07",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.600091
+        },
+        {
+          "entry_date": "2026-02-07",
+          "exit_date": "2026-02-07",
+          "outcome": "time",
+          "net_pct": 0.35431,
+          "worst_net_pct": -0.73147
+        },
+        {
+          "entry_date": "2026-02-08",
+          "exit_date": "2026-02-09",
+          "outcome": "time",
+          "net_pct": 1.359647,
+          "worst_net_pct": -0.190734
+        },
+        {
+          "entry_date": "2026-02-09",
+          "exit_date": "2026-02-09",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.824818
+        },
+        {
+          "entry_date": "2026-02-18",
+          "exit_date": "2026-02-18",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.626965
+        },
+        {
+          "entry_date": "2026-02-24",
+          "exit_date": "2026-02-24",
+          "outcome": "time",
+          "net_pct": -0.319229,
+          "worst_net_pct": -0.678077
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-25",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.581156
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-25",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.357636
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-25",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.825381
+        },
+        {
+          "entry_date": "2026-02-28",
+          "exit_date": "2026-02-28",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.707911
+        },
+        {
+          "entry_date": "2026-02-28",
+          "exit_date": "2026-02-28",
+          "outcome": "time",
+          "net_pct": 0.390588,
+          "worst_net_pct": -0.903526
+        },
+        {
+          "entry_date": "2026-02-28",
+          "exit_date": "2026-02-28",
+          "outcome": "time",
+          "net_pct": 0.266417,
+          "worst_net_pct": -1.350204
+        },
+        {
+          "entry_date": "2026-02-28",
+          "exit_date": "2026-03-01",
+          "outcome": "time",
+          "net_pct": 0.359078,
+          "worst_net_pct": -0.299534
+        },
+        {
+          "entry_date": "2026-03-01",
+          "exit_date": "2026-03-01",
+          "outcome": "time",
+          "net_pct": -0.509645,
+          "worst_net_pct": -1.476349
+        },
+        {
+          "entry_date": "2026-03-01",
+          "exit_date": "2026-03-01",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.712205
+        },
+        {
+          "entry_date": "2026-03-02",
+          "exit_date": "2026-03-02",
+          "outcome": "time",
+          "net_pct": -0.9393,
+          "worst_net_pct": -1.368946
+        },
+        {
+          "entry_date": "2026-03-03",
+          "exit_date": "2026-03-03",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.796737
+        },
+        {
+          "entry_date": "2026-03-04",
+          "exit_date": "2026-03-04",
+          "outcome": "time",
+          "net_pct": -0.401541,
+          "worst_net_pct": -0.937448
+        },
+        {
+          "entry_date": "2026-03-04",
+          "exit_date": "2026-03-04",
+          "outcome": "time",
+          "net_pct": 1.169999,
+          "worst_net_pct": -1.017502
+        },
+        {
+          "entry_date": "2026-03-09",
+          "exit_date": "2026-03-09",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.595145
+        },
+        {
+          "entry_date": "2026-03-10",
+          "exit_date": "2026-03-10",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.722709
+        },
+        {
+          "entry_date": "2026-03-11",
+          "exit_date": "2026-03-11",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -2.034738
+        },
+        {
+          "entry_date": "2026-03-16",
+          "exit_date": "2026-03-16",
+          "outcome": "time",
+          "net_pct": 0.3061,
+          "worst_net_pct": -1.2383
+        },
+        {
+          "entry_date": "2026-03-23",
+          "exit_date": "2026-03-23",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.764209
+        },
+        {
+          "entry_date": "2026-03-23",
+          "exit_date": "2026-03-23",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.722709
+        },
+        {
+          "entry_date": "2026-03-24",
+          "exit_date": "2026-03-25",
+          "outcome": "time",
+          "net_pct": 1.075459,
+          "worst_net_pct": -0.185044
+        },
+        {
+          "entry_date": "2026-03-30",
+          "exit_date": "2026-03-30",
+          "outcome": "time",
+          "net_pct": 2.121617,
+          "worst_net_pct": -0.195878
+        },
+        {
+          "entry_date": "2026-04-01",
+          "exit_date": "2026-04-01",
+          "outcome": "time",
+          "net_pct": -1.051924,
+          "worst_net_pct": -1.051924
+        },
+        {
+          "entry_date": "2026-04-06",
+          "exit_date": "2026-04-06",
+          "outcome": "time",
+          "net_pct": 0.663886,
+          "worst_net_pct": -0.186272
+        },
+        {
+          "entry_date": "2026-04-07",
+          "exit_date": "2026-04-07",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.648184
+        },
+        {
+          "entry_date": "2026-04-07",
+          "exit_date": "2026-04-08",
+          "outcome": "time",
+          "net_pct": 1.757839,
+          "worst_net_pct": 0.136221
+        },
+        {
+          "entry_date": "2026-04-09",
+          "exit_date": "2026-04-09",
+          "outcome": "time",
+          "net_pct": -0.186954,
+          "worst_net_pct": -1.149523
+        },
+        {
+          "entry_date": "2026-04-09",
+          "exit_date": "2026-04-09",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.96482
+        },
+        {
+          "entry_date": "2026-04-13",
+          "exit_date": "2026-04-13",
+          "outcome": "time",
+          "net_pct": 0.246449,
+          "worst_net_pct": -0.406439
+        },
+        {
+          "entry_date": "2026-04-13",
+          "exit_date": "2026-04-14",
+          "outcome": "time",
+          "net_pct": -0.813749,
+          "worst_net_pct": -1.233036
+        },
+        {
+          "entry_date": "2026-04-16",
+          "exit_date": "2026-04-16",
+          "outcome": "time",
+          "net_pct": -0.897995,
+          "worst_net_pct": -1.306993
+        },
+        {
+          "entry_date": "2026-04-17",
+          "exit_date": "2026-04-17",
+          "outcome": "time",
+          "net_pct": -0.181413,
+          "worst_net_pct": -1.094193
+        },
+        {
+          "entry_date": "2026-05-18",
+          "exit_date": "2026-05-18",
+          "outcome": "time",
+          "net_pct": 0.247151,
+          "worst_net_pct": -0.625258
+        },
+        {
+          "entry_date": "2026-05-23",
+          "exit_date": "2026-05-24",
+          "outcome": "time",
+          "net_pct": -1.028368,
+          "worst_net_pct": -1.449864
+        },
+        {
+          "entry_date": "2026-05-29",
+          "exit_date": "2026-05-29",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.647753
+        },
+        {
+          "entry_date": "2026-06-02",
+          "exit_date": "2026-06-02",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.740739
+        },
+        {
+          "entry_date": "2026-06-02",
+          "exit_date": "2026-06-02",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.887236
+        },
+        {
+          "entry_date": "2026-06-03",
+          "exit_date": "2026-06-03",
+          "outcome": "time",
+          "net_pct": 2.262793,
+          "worst_net_pct": -0.326603
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "time",
+          "net_pct": 1.705713,
+          "worst_net_pct": -0.207554
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "time",
+          "net_pct": -0.800439,
+          "worst_net_pct": -0.954821
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.632448
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.829149
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.600803
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-06",
+          "outcome": "time",
+          "net_pct": 1.530015,
+          "worst_net_pct": -1.198072
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.654348
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "time",
+          "net_pct": 4.737604,
+          "worst_net_pct": -0.495583
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.583985
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-07",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.606271
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-07",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.707434
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-08",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.894724
+        },
+        {
+          "entry_date": "2026-06-09",
+          "exit_date": "2026-06-09",
+          "outcome": "time",
+          "net_pct": -0.921207,
+          "worst_net_pct": -1.216366
+        },
+        {
+          "entry_date": "2026-06-10",
+          "exit_date": "2026-06-10",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.84104
+        },
+        {
+          "entry_date": "2026-06-11",
+          "exit_date": "2026-06-11",
+          "outcome": "time",
+          "net_pct": 0.527348,
+          "worst_net_pct": -0.732896
+        },
+        {
+          "entry_date": "2026-06-14",
+          "exit_date": "2026-06-15",
+          "outcome": "time",
+          "net_pct": -0.332116,
+          "worst_net_pct": -0.866
+        },
+        {
+          "entry_date": "2026-06-19",
+          "exit_date": "2026-06-19",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -3.635707
+        },
+        {
+          "entry_date": "2026-06-19",
+          "exit_date": "2026-06-20",
+          "outcome": "time",
+          "net_pct": 1.28752,
+          "worst_net_pct": -0.302222
+        },
+        {
+          "entry_date": "2026-06-20",
+          "exit_date": "2026-06-20",
+          "outcome": "time",
+          "net_pct": 1.536896,
+          "worst_net_pct": -0.129493
+        },
+        {
+          "entry_date": "2026-06-20",
+          "exit_date": "2026-06-20",
+          "outcome": "time",
+          "net_pct": 0.396735,
+          "worst_net_pct": -0.573181
+        },
+        {
+          "entry_date": "2026-06-21",
+          "exit_date": "2026-06-21",
+          "outcome": "time",
+          "net_pct": -0.207225,
+          "worst_net_pct": -1.002393
+        },
+        {
+          "entry_date": "2026-06-22",
+          "exit_date": "2026-06-22",
+          "outcome": "time",
+          "net_pct": -0.239748,
+          "worst_net_pct": -1.198214
+        },
+        {
+          "entry_date": "2026-06-23",
+          "exit_date": "2026-06-24",
+          "outcome": "time",
+          "net_pct": 0.682405,
+          "worst_net_pct": -0.36007
+        },
+        {
+          "entry_date": "2026-06-24",
+          "exit_date": "2026-06-24",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.816017
+        },
+        {
+          "entry_date": "2026-06-25",
+          "exit_date": "2026-06-25",
+          "outcome": "time",
+          "net_pct": -1.160671,
+          "worst_net_pct": -1.449865
+        },
+        {
+          "entry_date": "2026-06-25",
+          "exit_date": "2026-06-25",
+          "outcome": "time",
+          "net_pct": 2.174403,
+          "worst_net_pct": -0.721765
+        },
+        {
+          "entry_date": "2026-06-26",
+          "exit_date": "2026-06-26",
+          "outcome": "time",
+          "net_pct": 0.312705,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-06-26",
+          "exit_date": "2026-06-27",
+          "outcome": "time",
+          "net_pct": 0.896505,
+          "worst_net_pct": -0.995471
+        },
+        {
+          "entry_date": "2026-06-29",
+          "exit_date": "2026-06-29",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.630148
+        },
+        {
+          "entry_date": "2026-06-29",
+          "exit_date": "2026-06-29",
+          "outcome": "time",
+          "net_pct": -1.057633,
+          "worst_net_pct": -1.561261
+        },
+        {
+          "entry_date": "2026-07-06",
+          "exit_date": "2026-07-07",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.722619
+        },
+        {
+          "entry_date": "2026-07-09",
+          "exit_date": "2026-07-09",
+          "outcome": "time",
+          "net_pct": -0.924822,
+          "worst_net_pct": -1.013751
+        },
+        {
+          "entry_date": "2026-07-13",
+          "exit_date": "2026-07-13",
+          "outcome": "time",
+          "net_pct": -0.172751,
+          "worst_net_pct": -1.038414
+        },
+        {
+          "entry_date": "2026-07-20",
+          "exit_date": "2026-07-20",
+          "outcome": "time",
+          "net_pct": 0.856874,
+          "worst_net_pct": -0.970802
+        },
+        {
+          "entry_date": "2026-07-25",
+          "exit_date": "2026-07-25",
+          "outcome": "time",
+          "net_pct": 2.962471,
+          "worst_net_pct": -0.08
+        },
+        {
+          "entry_date": "2026-08-02",
+          "exit_date": "2026-08-02",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.332801
+        },
+        {
+          "entry_date": "2026-08-02",
+          "exit_date": "2026-08-02",
+          "outcome": "time",
+          "net_pct": -0.004527,
+          "worst_net_pct": -1.181886
+        },
+        {
+          "entry_date": "2026-08-04",
+          "exit_date": "2026-08-04",
+          "outcome": "time",
+          "net_pct": -0.720561,
+          "worst_net_pct": -1.448465
+        },
+        {
+          "entry_date": "2026-08-12",
+          "exit_date": "2026-08-12",
+          "outcome": "stop",
+          "net_pct": -1.58,
+          "worst_net_pct": -1.637631
+        }
+      ]
+    },
+    {
+      "label": "floor_flag_39d",
+      "source": "floor_flag_extra",
+      "coin": "SUIUSD",
+      "pattern": "hump",
+      "setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 120
+      },
+      "tune_trades": 7,
+      "tune_net_pct": -0.877454,
+      "test_trades": 3,
+      "test_net_pct": 2.558426,
+      "total_trades_raw": 10,
+      "total_net_pct_raw": 0.15331,
+      "test_wins": 3,
+      "test_losses": 0,
+      "shuffle_max_pct": 2.533885,
+      "shuffle_median_pct": 2.30491,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        2.288007,
+        2.477793,
+        2.298302,
+        2.244168,
+        2.381478,
+        2.411737,
+        2.079315,
+        2.533885,
+        2.347709,
+        2.313254,
+        2.450193,
+        2.079638,
+        2.533885,
+        2.381478,
+        1.643291,
+        2.24995,
+        2.259546,
+        2.311518,
+        2.278682,
+        2.145694
+      ],
+      "beats_shuffle": true,
+      "pass": false,
+      "reasons": [
+        "tune_trades<10",
+        "test_trades<10",
+        "tune_net<=0"
+      ],
+      "floor_39d": {
+        "worst_balance": 956.4739,
+        "final_balance": 1009.0679,
+        "floor_safe": false,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-08-22",
+          "entry_minute": 13278,
+          "worst_mark_usd": 957.7764,
+          "balance_before": 1000.0
+        }
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 10,
+        "wins": 6,
+        "losses": 4,
+        "total_net_pct": 1.533099,
+        "avg_net_pct_per_trade": 0.15331,
+        "final_balance": 1015.331,
+        "total_pnl_usd": 15.331,
+        "worst_balance": 914.3957,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-01-07",
+          "entry_minute": 9131,
+          "worst_mark_usd": 969.0792,
+          "balance_before": 1000.0
+        },
+        "floor_safe": false
+      },
+      "main_walk_trades": 10,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-07",
+          "exit_date": "2026-01-07",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.09208
+        },
+        {
+          "entry_date": "2026-01-19",
+          "exit_date": "2026-01-19",
+          "outcome": "time",
+          "net_pct": -1.003093,
+          "worst_net_pct": -2.587328
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": 0.432728,
+          "worst_net_pct": -1.735129
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.088884
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "time",
+          "net_pct": 0.109718,
+          "worst_net_pct": -0.983423
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "time",
+          "net_pct": 1.242391,
+          "worst_net_pct": -1.402391
+        },
+        {
+          "entry_date": "2026-03-23",
+          "exit_date": "2026-03-23",
+          "outcome": "time",
+          "net_pct": -0.763923,
+          "worst_net_pct": -1.847675
+        },
+        {
+          "entry_date": "2026-05-10",
+          "exit_date": "2026-05-10",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -2.418252
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "time",
+          "net_pct": 2.625474,
+          "worst_net_pct": -0.299364
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-08",
+          "outcome": "time",
+          "net_pct": 0.129804,
+          "worst_net_pct": -1.653567
+        }
+      ]
+    },
+    {
+      "label": "floor_flag_39d",
+      "source": "floor_flag_extra",
+      "coin": "UNIUSD",
+      "pattern": "hump",
+      "setting": {
+        "window_min": 5,
+        "entry_move_pct": 3.0,
+        "stop_pct": 3.0,
+        "pullback_or_bounce_pct": 0.75,
+        "goal_pct": 5.0,
+        "hold_min": 240
+      },
+      "tune_trades": 8,
+      "tune_net_pct": -0.361592,
+      "test_trades": 1,
+      "test_net_pct": -0.8374,
+      "total_trades_raw": 9,
+      "total_net_pct_raw": -0.41446,
+      "test_wins": 0,
+      "test_losses": 1,
+      "shuffle_max_pct": 4.005698,
+      "shuffle_median_pct": 2.24548,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        2.231181,
+        2.76464,
+        2.222238,
+        2.222238,
+        2.347834,
+        1.994986,
+        1.921737,
+        3.285805,
+        3.276614,
+        0.961798,
+        1.620211,
+        0.92,
+        2.71127,
+        2.053621,
+        3.114297,
+        0.92,
+        2.37534,
+        2.25978,
+        4.005698,
+        2.991663
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "tune_trades<10",
+        "test_trades<10",
+        "tune_net<=0",
+        "test_net<=0",
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 946.1381,
+        "final_balance": 1029.1528,
+        "floor_safe": false,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-09-16",
+          "entry_minute": 50070,
+          "worst_mark_usd": 946.1381,
+          "balance_before": 972.2228
+        }
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 3.0,
+        "trades": 9,
+        "wins": 3,
+        "losses": 6,
+        "total_net_pct": -3.730135,
+        "avg_net_pct_per_trade": -0.414459,
+        "final_balance": 962.6987,
+        "total_pnl_usd": -37.3014,
+        "worst_balance": 940.4546,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-02-11",
+          "entry_minute": 59892,
+          "worst_mark_usd": 947.395,
+          "balance_before": 981.391
+        },
+        "floor_safe": false
+      },
+      "main_walk_trades": 9,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-05",
+          "exit_date": "2026-01-06",
+          "outcome": "time",
+          "net_pct": -0.386799,
+          "worst_net_pct": -1.856193
+        },
+        {
+          "entry_date": "2026-01-19",
+          "exit_date": "2026-01-19",
+          "outcome": "time",
+          "net_pct": 2.698916,
+          "worst_net_pct": -1.040358
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": 1.986981,
+          "worst_net_pct": -1.309721
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.258844
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.082529
+        },
+        {
+          "entry_date": "2026-02-11",
+          "exit_date": "2026-02-11",
+          "outcome": "stop",
+          "net_pct": -3.08,
+          "worst_net_pct": -3.399597
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-25",
+          "outcome": "time",
+          "net_pct": 3.32651,
+          "worst_net_pct": -1.013635
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-26",
+          "outcome": "time",
+          "net_pct": -1.278343,
+          "worst_net_pct": -2.672325
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-08",
+          "outcome": "time",
+          "net_pct": -0.8374,
+          "worst_net_pct": -1.552072
+        }
+      ]
+    },
+    {
+      "label": "floor_flag_39d",
+      "source": "floor_flag_extra",
+      "coin": "ZECUSD",
+      "pattern": "hump",
+      "setting": {
+        "window_min": 15,
+        "entry_move_pct": 2.5,
+        "stop_pct": 2.5,
+        "pullback_or_bounce_pct": 0.625,
+        "goal_pct": 5.0,
+        "hold_min": 240
+      },
+      "tune_trades": 117,
+      "tune_net_pct": 0.268301,
+      "test_trades": 171,
+      "test_net_pct": 0.183978,
+      "total_trades_raw": 288,
+      "total_net_pct_raw": 0.218234,
+      "test_wins": 74,
+      "test_losses": 97,
+      "shuffle_max_pct": 0.261846,
+      "shuffle_median_pct": 0.16036,
+      "shuffle_runs": 20,
+      "shuffle_test_nets_pct": [
+        0.106225,
+        0.080947,
+        0.261846,
+        0.224443,
+        0.068278,
+        0.096998,
+        0.155873,
+        0.164847,
+        0.186516,
+        0.201176,
+        0.142575,
+        0.120242,
+        0.152951,
+        0.131103,
+        0.118895,
+        0.172379,
+        0.204688,
+        0.189377,
+        0.174807,
+        0.177952
+      ],
+      "beats_shuffle": false,
+      "pass": false,
+      "reasons": [
+        "test_net<=shuffle_max"
+      ],
+      "floor_39d": {
+        "worst_balance": 944.2645,
+        "final_balance": 1366.7583,
+        "floor_safe": false,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-08-20",
+          "entry_minute": 11083,
+          "worst_mark_usd": 956.8073,
+          "balance_before": 983.05
+        }
+      },
+      "main_walk": {
+        "start_balance": 1000.0,
+        "floor": 970.0,
+        "slot_usd": 1000.0,
+        "risk_pct": 0.05,
+        "stop_pct": 2.5,
+        "trades": 192,
+        "wins": 86,
+        "losses": 106,
+        "total_net_pct": 43.237524,
+        "avg_net_pct_per_trade": 0.225195,
+        "final_balance": 1432.3752,
+        "total_pnl_usd": 432.3752,
+        "worst_balance": 764.7084,
+        "floor_touched": true,
+        "floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-01-08",
+          "entry_minute": 10465,
+          "worst_mark_usd": 931.4031,
+          "balance_before": 974.2
+        },
+        "floor_safe": false
+      },
+      "main_walk_trades": 192,
+      "main_walk_trade_details": [
+        {
+          "entry_date": "2026-01-06",
+          "exit_date": "2026-01-06",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.590913
+        },
+        {
+          "entry_date": "2026-01-08",
+          "exit_date": "2026-01-08",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -4.279688
+        },
+        {
+          "entry_date": "2026-01-08",
+          "exit_date": "2026-01-08",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.879829
+        },
+        {
+          "entry_date": "2026-01-08",
+          "exit_date": "2026-01-08",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.448656
+        },
+        {
+          "entry_date": "2026-01-08",
+          "exit_date": "2026-01-08",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.977839
+        },
+        {
+          "entry_date": "2026-01-10",
+          "exit_date": "2026-01-10",
+          "outcome": "time",
+          "net_pct": -1.343836,
+          "worst_net_pct": -2.256456
+        },
+        {
+          "entry_date": "2026-01-12",
+          "exit_date": "2026-01-12",
+          "outcome": "time",
+          "net_pct": 3.149164,
+          "worst_net_pct": -0.516846
+        },
+        {
+          "entry_date": "2026-01-13",
+          "exit_date": "2026-01-14",
+          "outcome": "time",
+          "net_pct": 1.410443,
+          "worst_net_pct": -1.113743
+        },
+        {
+          "entry_date": "2026-01-14",
+          "exit_date": "2026-01-14",
+          "outcome": "time",
+          "net_pct": 0.359985,
+          "worst_net_pct": -1.907276
+        },
+        {
+          "entry_date": "2026-01-14",
+          "exit_date": "2026-01-14",
+          "outcome": "time",
+          "net_pct": 3.335463,
+          "worst_net_pct": -2.219056
+        },
+        {
+          "entry_date": "2026-01-19",
+          "exit_date": "2026-01-19",
+          "outcome": "time",
+          "net_pct": 1.33388,
+          "worst_net_pct": -1.516055
+        },
+        {
+          "entry_date": "2026-01-20",
+          "exit_date": "2026-01-20",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.7272
+        },
+        {
+          "entry_date": "2026-01-21",
+          "exit_date": "2026-01-21",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.7225
+        },
+        {
+          "entry_date": "2026-01-21",
+          "exit_date": "2026-01-21",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.694409
+        },
+        {
+          "entry_date": "2026-01-24",
+          "exit_date": "2026-01-24",
+          "outcome": "time",
+          "net_pct": -1.087151,
+          "worst_net_pct": -1.461843
+        },
+        {
+          "entry_date": "2026-01-26",
+          "exit_date": "2026-01-26",
+          "outcome": "time",
+          "net_pct": 2.283576,
+          "worst_net_pct": -1.361008
+        },
+        {
+          "entry_date": "2026-01-27",
+          "exit_date": "2026-01-27",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.683682
+        },
+        {
+          "entry_date": "2026-01-30",
+          "exit_date": "2026-01-30",
+          "outcome": "time",
+          "net_pct": -1.320882,
+          "worst_net_pct": -1.463721
+        },
+        {
+          "entry_date": "2026-01-30",
+          "exit_date": "2026-01-30",
+          "outcome": "time",
+          "net_pct": -1.255269,
+          "worst_net_pct": -2.468452
+        },
+        {
+          "entry_date": "2026-01-31",
+          "exit_date": "2026-01-31",
+          "outcome": "time",
+          "net_pct": 0.921707,
+          "worst_net_pct": -2.411626
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.681623
+        },
+        {
+          "entry_date": "2026-02-02",
+          "exit_date": "2026-02-02",
+          "outcome": "time",
+          "net_pct": 0.293418,
+          "worst_net_pct": -2.132147
+        },
+        {
+          "entry_date": "2026-02-03",
+          "exit_date": "2026-02-03",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.013395
+        },
+        {
+          "entry_date": "2026-02-03",
+          "exit_date": "2026-02-03",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.881483
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.694146
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "time",
+          "net_pct": 1.057445,
+          "worst_net_pct": -1.547133
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.827035
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.859816
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.443957
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.668641
+        },
+        {
+          "entry_date": "2026-02-05",
+          "exit_date": "2026-02-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.00965
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "time",
+          "net_pct": 2.430834,
+          "worst_net_pct": -1.227106
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "time",
+          "net_pct": 1.038128,
+          "worst_net_pct": -1.071811
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.423229
+        },
+        {
+          "entry_date": "2026-02-06",
+          "exit_date": "2026-02-06",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.593105
+        },
+        {
+          "entry_date": "2026-02-07",
+          "exit_date": "2026-02-07",
+          "outcome": "time",
+          "net_pct": 0.417015,
+          "worst_net_pct": -0.744076
+        },
+        {
+          "entry_date": "2026-02-08",
+          "exit_date": "2026-02-09",
+          "outcome": "time",
+          "net_pct": 1.916889,
+          "worst_net_pct": -0.735819
+        },
+        {
+          "entry_date": "2026-02-11",
+          "exit_date": "2026-02-11",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.679237
+        },
+        {
+          "entry_date": "2026-02-11",
+          "exit_date": "2026-02-11",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.763594
+        },
+        {
+          "entry_date": "2026-02-13",
+          "exit_date": "2026-02-13",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.072012
+        },
+        {
+          "entry_date": "2026-02-13",
+          "exit_date": "2026-02-13",
+          "outcome": "time",
+          "net_pct": 0.748046,
+          "worst_net_pct": -0.373345
+        },
+        {
+          "entry_date": "2026-02-14",
+          "exit_date": "2026-02-14",
+          "outcome": "time",
+          "net_pct": 1.288424,
+          "worst_net_pct": -0.861958
+        },
+        {
+          "entry_date": "2026-02-14",
+          "exit_date": "2026-02-14",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.046565
+        },
+        {
+          "entry_date": "2026-02-14",
+          "exit_date": "2026-02-14",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.607233
+        },
+        {
+          "entry_date": "2026-02-14",
+          "exit_date": "2026-02-14",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.881865
+        },
+        {
+          "entry_date": "2026-02-14",
+          "exit_date": "2026-02-15",
+          "outcome": "time",
+          "net_pct": -1.26122,
+          "worst_net_pct": -1.878047
+        },
+        {
+          "entry_date": "2026-02-16",
+          "exit_date": "2026-02-16",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.824055
+        },
+        {
+          "entry_date": "2026-02-16",
+          "exit_date": "2026-02-16",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.64245
+        },
+        {
+          "entry_date": "2026-02-17",
+          "exit_date": "2026-02-17",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.648664
+        },
+        {
+          "entry_date": "2026-02-18",
+          "exit_date": "2026-02-18",
+          "outcome": "time",
+          "net_pct": 1.54907,
+          "worst_net_pct": -0.212277
+        },
+        {
+          "entry_date": "2026-02-23",
+          "exit_date": "2026-02-23",
+          "outcome": "time",
+          "net_pct": 0.481816,
+          "worst_net_pct": -0.837237
+        },
+        {
+          "entry_date": "2026-02-25",
+          "exit_date": "2026-02-25",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.916051
+        },
+        {
+          "entry_date": "2026-02-28",
+          "exit_date": "2026-02-28",
+          "outcome": "time",
+          "net_pct": -1.162762,
+          "worst_net_pct": -2.377338
+        },
+        {
+          "entry_date": "2026-03-01",
+          "exit_date": "2026-03-01",
+          "outcome": "time",
+          "net_pct": -1.458674,
+          "worst_net_pct": -1.458674
+        },
+        {
+          "entry_date": "2026-03-04",
+          "exit_date": "2026-03-04",
+          "outcome": "time",
+          "net_pct": 2.144852,
+          "worst_net_pct": -1.471082
+        },
+        {
+          "entry_date": "2026-03-13",
+          "exit_date": "2026-03-13",
+          "outcome": "time",
+          "net_pct": -0.879772,
+          "worst_net_pct": -1.052827
+        },
+        {
+          "entry_date": "2026-03-15",
+          "exit_date": "2026-03-15",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.665145
+        },
+        {
+          "entry_date": "2026-03-16",
+          "exit_date": "2026-03-16",
+          "outcome": "time",
+          "net_pct": -1.407117,
+          "worst_net_pct": -1.568238
+        },
+        {
+          "entry_date": "2026-03-16",
+          "exit_date": "2026-03-16",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.25845
+        },
+        {
+          "entry_date": "2026-03-16",
+          "exit_date": "2026-03-16",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.147819
+        },
+        {
+          "entry_date": "2026-03-17",
+          "exit_date": "2026-03-17",
+          "outcome": "time",
+          "net_pct": -1.530579,
+          "worst_net_pct": -2.239672
+        },
+        {
+          "entry_date": "2026-03-23",
+          "exit_date": "2026-03-23",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.781869
+        },
+        {
+          "entry_date": "2026-03-24",
+          "exit_date": "2026-03-25",
+          "outcome": "time",
+          "net_pct": 3.074905,
+          "worst_net_pct": -1.52582
+        },
+        {
+          "entry_date": "2026-03-30",
+          "exit_date": "2026-03-30",
+          "outcome": "time",
+          "net_pct": 3.231381,
+          "worst_net_pct": -0.2458
+        },
+        {
+          "entry_date": "2026-03-31",
+          "exit_date": "2026-03-31",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.779604
+        },
+        {
+          "entry_date": "2026-04-07",
+          "exit_date": "2026-04-07",
+          "outcome": "time",
+          "net_pct": 3.215162,
+          "worst_net_pct": -1.012804
+        },
+        {
+          "entry_date": "2026-04-07",
+          "exit_date": "2026-04-07",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.023598
+        },
+        {
+          "entry_date": "2026-04-07",
+          "exit_date": "2026-04-07",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.613329
+        },
+        {
+          "entry_date": "2026-04-07",
+          "exit_date": "2026-04-07",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.072647
+        },
+        {
+          "entry_date": "2026-04-07",
+          "exit_date": "2026-04-08",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.99715
+        },
+        {
+          "entry_date": "2026-04-09",
+          "exit_date": "2026-04-09",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.213007
+        },
+        {
+          "entry_date": "2026-04-09",
+          "exit_date": "2026-04-09",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.810564
+        },
+        {
+          "entry_date": "2026-04-09",
+          "exit_date": "2026-04-09",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.921383
+        },
+        {
+          "entry_date": "2026-04-10",
+          "exit_date": "2026-04-10",
+          "outcome": "time",
+          "net_pct": -1.018438,
+          "worst_net_pct": -2.341141
+        },
+        {
+          "entry_date": "2026-04-10",
+          "exit_date": "2026-04-10",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.708511
+        },
+        {
+          "entry_date": "2026-04-13",
+          "exit_date": "2026-04-13",
+          "outcome": "time",
+          "net_pct": 1.117408,
+          "worst_net_pct": -1.241373
+        },
+        {
+          "entry_date": "2026-04-13",
+          "exit_date": "2026-04-13",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.590087
+        },
+        {
+          "entry_date": "2026-04-21",
+          "exit_date": "2026-04-21",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.662584
+        },
+        {
+          "entry_date": "2026-04-23",
+          "exit_date": "2026-04-24",
+          "outcome": "time",
+          "net_pct": 1.91674,
+          "worst_net_pct": -1.376542
+        },
+        {
+          "entry_date": "2026-05-03",
+          "exit_date": "2026-05-03",
+          "outcome": "time",
+          "net_pct": 2.243577,
+          "worst_net_pct": -1.348327
+        },
+        {
+          "entry_date": "2026-05-04",
+          "exit_date": "2026-05-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.589652
+        },
+        {
+          "entry_date": "2026-05-05",
+          "exit_date": "2026-05-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.684059
+        },
+        {
+          "entry_date": "2026-05-05",
+          "exit_date": "2026-05-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.741157
+        },
+        {
+          "entry_date": "2026-05-05",
+          "exit_date": "2026-05-06",
+          "outcome": "time",
+          "net_pct": 0.824363,
+          "worst_net_pct": -1.758137
+        },
+        {
+          "entry_date": "2026-05-06",
+          "exit_date": "2026-05-06",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -4.635119
+        },
+        {
+          "entry_date": "2026-05-07",
+          "exit_date": "2026-05-07",
+          "outcome": "time",
+          "net_pct": 0.456897,
+          "worst_net_pct": -2.557139
+        },
+        {
+          "entry_date": "2026-05-08",
+          "exit_date": "2026-05-09",
+          "outcome": "time",
+          "net_pct": 1.21115,
+          "worst_net_pct": -2.492554
+        },
+        {
+          "entry_date": "2026-05-14",
+          "exit_date": "2026-05-14",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.675053
+        },
+        {
+          "entry_date": "2026-05-18",
+          "exit_date": "2026-05-18",
+          "outcome": "time",
+          "net_pct": 1.083599,
+          "worst_net_pct": -1.526027
+        },
+        {
+          "entry_date": "2026-05-18",
+          "exit_date": "2026-05-18",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.046673
+        },
+        {
+          "entry_date": "2026-05-20",
+          "exit_date": "2026-05-20",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -2.269603
+        },
+        {
+          "entry_date": "2026-05-20",
+          "exit_date": "2026-05-20",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.337232
+        },
+        {
+          "entry_date": "2026-05-20",
+          "exit_date": "2026-05-20",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.723546
+        },
+        {
+          "entry_date": "2026-05-23",
+          "exit_date": "2026-05-23",
+          "outcome": "time",
+          "net_pct": -2.058867,
+          "worst_net_pct": -2.237233
+        },
+        {
+          "entry_date": "2026-05-23",
+          "exit_date": "2026-05-23",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.962949
+        },
+        {
+          "entry_date": "2026-05-23",
+          "exit_date": "2026-05-23",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.080043
+        },
+        {
+          "entry_date": "2026-05-23",
+          "exit_date": "2026-05-24",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.627325
+        },
+        {
+          "entry_date": "2026-05-24",
+          "exit_date": "2026-05-24",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.683726
+        },
+        {
+          "entry_date": "2026-05-24",
+          "exit_date": "2026-05-24",
+          "outcome": "time",
+          "net_pct": 0.041872,
+          "worst_net_pct": -2.278213
+        },
+        {
+          "entry_date": "2026-05-24",
+          "exit_date": "2026-05-25",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.805528
+        },
+        {
+          "entry_date": "2026-05-28",
+          "exit_date": "2026-05-28",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.104697
+        },
+        {
+          "entry_date": "2026-05-28",
+          "exit_date": "2026-05-28",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.761368
+        },
+        {
+          "entry_date": "2026-05-29",
+          "exit_date": "2026-05-29",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.699298
+        },
+        {
+          "entry_date": "2026-06-01",
+          "exit_date": "2026-06-01",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.703084
+        },
+        {
+          "entry_date": "2026-06-02",
+          "exit_date": "2026-06-02",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.508007
+        },
+        {
+          "entry_date": "2026-06-02",
+          "exit_date": "2026-06-02",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.574537
+        },
+        {
+          "entry_date": "2026-06-02",
+          "exit_date": "2026-06-02",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.677292
+        },
+        {
+          "entry_date": "2026-06-02",
+          "exit_date": "2026-06-03",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.949253
+        },
+        {
+          "entry_date": "2026-06-03",
+          "exit_date": "2026-06-03",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.764211
+        },
+        {
+          "entry_date": "2026-06-03",
+          "exit_date": "2026-06-04",
+          "outcome": "time",
+          "net_pct": -1.165227,
+          "worst_net_pct": -1.978753
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "time",
+          "net_pct": 1.883833,
+          "worst_net_pct": -0.734049
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.147215
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.662281
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.4565
+        },
+        {
+          "entry_date": "2026-06-04",
+          "exit_date": "2026-06-04",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.251533
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.636784
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.944016
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.187881
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.849829
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.82653
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.016896
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -2.327079
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.891297
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.811752
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -4.481446
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -4.450487
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.600863
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.645913
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -2.043927
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.962365
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.150926
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.87644
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.045451
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.979098
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.783472
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.576065
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 1.411056
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.057374
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.479999
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.877169
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.471125
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.999322
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.749706
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.298351
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.415021
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -6.32414
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.05855
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.842107
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.885123
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-05",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.546042
+        },
+        {
+          "entry_date": "2026-06-05",
+          "exit_date": "2026-06-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.64626
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.702619
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.724854
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.680716
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.485362
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.663236
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.598291
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.897091
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.989538
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-06",
+          "outcome": "time",
+          "net_pct": -2.238459,
+          "worst_net_pct": -2.569033
+        },
+        {
+          "entry_date": "2026-06-06",
+          "exit_date": "2026-06-07",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.269703
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-07",
+          "outcome": "time",
+          "net_pct": -0.175081,
+          "worst_net_pct": -1.535211
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-07",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.04939
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-07",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -4.205908
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-07",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.221774
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-07",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.45262
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-07",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.649862
+        },
+        {
+          "entry_date": "2026-06-07",
+          "exit_date": "2026-06-08",
+          "outcome": "time",
+          "net_pct": -1.079117,
+          "worst_net_pct": -2.038639
+        },
+        {
+          "entry_date": "2026-06-08",
+          "exit_date": "2026-06-08",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": 0.083427
+        },
+        {
+          "entry_date": "2026-06-08",
+          "exit_date": "2026-06-08",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.988533
+        },
+        {
+          "entry_date": "2026-06-09",
+          "exit_date": "2026-06-09",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.912188
+        },
+        {
+          "entry_date": "2026-06-09",
+          "exit_date": "2026-06-09",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.685423
+        },
+        {
+          "entry_date": "2026-06-09",
+          "exit_date": "2026-06-09",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.013107
+        },
+        {
+          "entry_date": "2026-06-10",
+          "exit_date": "2026-06-10",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.872424
+        },
+        {
+          "entry_date": "2026-06-10",
+          "exit_date": "2026-06-10",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -1.472224
+        },
+        {
+          "entry_date": "2026-06-10",
+          "exit_date": "2026-06-10",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.648563
+        },
+        {
+          "entry_date": "2026-06-11",
+          "exit_date": "2026-06-11",
+          "outcome": "time",
+          "net_pct": 1.667545,
+          "worst_net_pct": -0.63003
+        },
+        {
+          "entry_date": "2026-06-14",
+          "exit_date": "2026-06-15",
+          "outcome": "time",
+          "net_pct": 2.033493,
+          "worst_net_pct": -1.912702
+        },
+        {
+          "entry_date": "2026-06-15",
+          "exit_date": "2026-06-15",
+          "outcome": "time",
+          "net_pct": 3.764218,
+          "worst_net_pct": -0.151189
+        },
+        {
+          "entry_date": "2026-06-15",
+          "exit_date": "2026-06-15",
+          "outcome": "time",
+          "net_pct": 0.318031,
+          "worst_net_pct": -2.291702
+        },
+        {
+          "entry_date": "2026-06-15",
+          "exit_date": "2026-06-15",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -2.679065
+        },
+        {
+          "entry_date": "2026-06-16",
+          "exit_date": "2026-06-16",
+          "outcome": "time",
+          "net_pct": -0.87884,
+          "worst_net_pct": -1.721214
+        },
+        {
+          "entry_date": "2026-06-16",
+          "exit_date": "2026-06-16",
+          "outcome": "time",
+          "net_pct": 0.880799,
+          "worst_net_pct": -0.223612
+        },
+        {
+          "entry_date": "2026-06-20",
+          "exit_date": "2026-06-20",
+          "outcome": "time",
+          "net_pct": -2.201404,
+          "worst_net_pct": -2.29172
+        },
+        {
+          "entry_date": "2026-06-24",
+          "exit_date": "2026-06-24",
+          "outcome": "time",
+          "net_pct": 2.137317,
+          "worst_net_pct": -0.5438
+        },
+        {
+          "entry_date": "2026-06-25",
+          "exit_date": "2026-06-26",
+          "outcome": "stop",
+          "net_pct": -2.58,
+          "worst_net_pct": -3.0338
+        },
+        {
+          "entry_date": "2026-06-29",
+          "exit_date": "2026-06-29",
+          "outcome": "time",
+          "net_pct": 1.853073,
+          "worst_net_pct": -0.460644
+        },
+        {
+          "entry_date": "2026-07-03",
+          "exit_date": "2026-07-03",
+          "outcome": "time",
+          "net_pct": 0.048032,
+          "worst_net_pct": -1.803016
+        },
+        {
+          "entry_date": "2026-07-07",
+          "exit_date": "2026-07-07",
+          "outcome": "time",
+          "net_pct": 0.554988,
+          "worst_net_pct": -1.554218
+        },
+        {
+          "entry_date": "2026-07-09",
+          "exit_date": "2026-07-09",
+          "outcome": "time",
+          "net_pct": -0.816447,
+          "worst_net_pct": -1.295141
+        },
+        {
+          "entry_date": "2026-07-12",
+          "exit_date": "2026-07-12",
+          "outcome": "time",
+          "net_pct": -1.501872,
+          "worst_net_pct": -1.967274
+        },
+        {
+          "entry_date": "2026-07-14",
+          "exit_date": "2026-07-14",
+          "outcome": "goal",
+          "net_pct": 4.92,
+          "worst_net_pct": -0.339876
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "coin_best_rows": 13,
+    "survivors_13": 2,
+    "survivor_coins": [
+      "TAOUSD",
+      "ZECUSD"
+    ],
+    "survivor_rows": [
+      {
+        "coin": "TAOUSD",
+        "pattern": "hump",
+        "setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "pullback_or_bounce_pct": 0.75,
+          "goal_pct": 3.0,
+          "hold_min": 120
+        },
+        "tune_net_pct": 0.331456,
+        "tune_trades": 38,
+        "test_net_pct": 0.886195,
+        "test_trades": 15,
+        "shuffle_max_pct": 0.871272,
+        "main_worst_balance": 933.514,
+        "main_floor_safe": false
+      },
+      {
+        "coin": "ZECUSD",
+        "pattern": "dip",
+        "setting": {
+          "window_min": 5,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "pullback_or_bounce_pct": 0.75,
+          "goal_pct": 3.0,
+          "hold_min": 240
+        },
+        "tune_net_pct": 1.025783,
+        "tune_trades": 14,
+        "test_net_pct": 0.17162,
+        "test_trades": 35,
+        "shuffle_max_pct": 0.145255,
+        "main_worst_balance": 991.5947,
+        "main_floor_safe": true
+      }
+    ],
+    "fail_count": 11,
+    "fail_reasons": {
+      "tune_trades<10": 6,
+      "test_trades<10": 10,
+      "test_net<=0": 8,
+      "test_net<=shuffle_max": 11,
+      "tune_net<=0": 7
+    },
+    "reference_pass": true,
+    "reference_main_floor_safe": true,
+    "floor_flag_results": [
+      {
+        "coin": "AVAXUSD",
+        "pattern": "hump",
+        "setting": {
+          "window_min": 15,
+          "entry_move_pct": 1.5,
+          "stop_pct": 1.5,
+          "pullback_or_bounce_pct": 0.375,
+          "goal_pct": 5.0,
+          "hold_min": 240
+        },
+        "floor_39d_worst": 938.3877,
+        "floor_39d_safe": false,
+        "main_worst_balance": 729.1582,
+        "main_final_balance": 866.901,
+        "main_floor_safe": false,
+        "main_floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-01-31",
+          "entry_minute": 44350,
+          "worst_mark_usd": 964.3288,
+          "balance_before": 976.2964
+        }
+      },
+      {
+        "coin": "SUIUSD",
+        "pattern": "hump",
+        "setting": {
+          "window_min": 5,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "pullback_or_bounce_pct": 0.75,
+          "goal_pct": 5.0,
+          "hold_min": 120
+        },
+        "floor_39d_worst": 956.4739,
+        "floor_39d_safe": false,
+        "main_worst_balance": 914.3957,
+        "main_final_balance": 1015.331,
+        "main_floor_safe": false,
+        "main_floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-01-07",
+          "entry_minute": 9131,
+          "worst_mark_usd": 969.0792,
+          "balance_before": 1000.0
+        }
+      },
+      {
+        "coin": "UNIUSD",
+        "pattern": "hump",
+        "setting": {
+          "window_min": 5,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "pullback_or_bounce_pct": 0.75,
+          "goal_pct": 5.0,
+          "hold_min": 240
+        },
+        "floor_39d_worst": 946.1381,
+        "floor_39d_safe": false,
+        "main_worst_balance": 940.4546,
+        "main_final_balance": 962.6987,
+        "main_floor_safe": false,
+        "main_floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-02-11",
+          "entry_minute": 59892,
+          "worst_mark_usd": 947.395,
+          "balance_before": 981.391
+        }
+      },
+      {
+        "coin": "ZECUSD",
+        "pattern": "hump",
+        "setting": {
+          "window_min": 15,
+          "entry_move_pct": 2.5,
+          "stop_pct": 2.5,
+          "pullback_or_bounce_pct": 0.625,
+          "goal_pct": 5.0,
+          "hold_min": 240
+        },
+        "floor_39d_worst": 944.2645,
+        "floor_39d_safe": false,
+        "main_worst_balance": 764.7084,
+        "main_final_balance": 1432.3752,
+        "main_floor_safe": false,
+        "main_floor_touch": {
+          "at": "open_mark",
+          "entry_date": "2026-01-08",
+          "entry_minute": 10465,
+          "worst_mark_usd": 931.4031,
+          "balance_before": 974.2
+        }
+      }
+    ],
+    "survivors_floor_safe_coins": [
+      "ZECUSD"
+    ],
+    "survivors_floor_breach": [
+      {
+        "coin": "TAOUSD",
+        "pattern": "hump",
+        "setting": {
+          "window_min": 15,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "pullback_or_bounce_pct": 0.75,
+          "goal_pct": 3.0,
+          "hold_min": 120
+        },
+        "main_worst_balance": 933.514,
+        "main_final_balance": 1147.1319
+      }
+    ],
+    "failed_revalidation_coins": [
+      "ADAUSD",
+      "AVAXUSD",
+      "BTCUSD",
+      "ETHUSD",
+      "HYPEUSD",
+      "NEARUSD",
+      "SOLUSD",
+      "SUIUSD",
+      "TRXUSD",
+      "UNIUSD",
+      "XRPUSD"
+    ],
+    "matrix_coins": [
+      "ZECUSD",
+      "AVAXUSD"
+    ],
+    "matrix_details": [
+      {
+        "coin": "ZECUSD",
+        "via": "39d_coin_best",
+        "pattern": "dip",
+        "setting": {
+          "window_min": 5,
+          "entry_move_pct": 3.0,
+          "stop_pct": 3.0,
+          "pullback_or_bounce_pct": 0.75,
+          "goal_pct": 3.0,
+          "hold_min": 240
+        },
+        "test_net_pct": 0.17162,
+        "worst_balance": 991.5947
+      },
+      {
+        "coin": "AVAXUSD",
+        "via": "locked_avax_dip_reference",
+        "pattern": "dip",
+        "setting": {
+          "window_min": 15,
+          "entry_move_pct": 2.5,
+          "stop_pct": 2.5,
+          "pullback_or_bounce_pct": 0.625,
+          "goal_pct": 5.0,
+          "hold_min": 60
+        },
+        "test_net_pct": 1.117533,
+        "worst_balance": 991.2817
+      }
+    ],
+    "easy_days_luck_coins": [
+      "ADAUSD",
+      "BTCUSD",
+      "ETHUSD",
+      "HYPEUSD",
+      "NEARUSD",
+      "SOLUSD",
+      "SUIUSD",
+      "TRXUSD",
+      "UNIUSD",
+      "XRPUSD"
+    ],
+    "verdict": "13-row survivors: 2/13; locked AVAX dip reference PASS; floor flags tested on main tape; matrix entries: ZECUSD, AVAXUSD."
+  },
+  "elapsed_s": 56.38
+}

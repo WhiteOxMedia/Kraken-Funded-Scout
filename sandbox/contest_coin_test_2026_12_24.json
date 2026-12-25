@@ -1,0 +1,3993 @@
+{
+ "created_at": "2026-12-24T16:49:53+00:00",
+ "paper_only": true,
+ "tape": {
+  "file": "C:\\Users\\birds\\Workspace\\scout_sandbox\\race_bars_combined_2026_01_01_now.npz",
+  "minutes": 512730,
+  "start_utc": "2026-01-01T00:00:00+00:00",
+  "end_exclusive_utc": "2026-12-23T01:30:00+00:00"
+ },
+ "contest": {
+  "start_bal": 1000.0,
+  "target_bal": 1120.0,
+  "floor_bal": 970.0,
+  "order_usd": 1000.0,
+  "starts": "every 5th day, days 0..355 (72 starts)",
+  "coins_total": 54,
+  "coins_tested": [
+   "BTCUSD",
+   "ETHUSD",
+   "AVAXUSD",
+   "ADAUSD",
+   "NEARUSD",
+   "SOLUSD",
+   "UNIUSD",
+   "XRPUSD",
+   "SUIUSD",
+   "TAOUSD",
+   "TRXUSD",
+   "HYPEUSD",
+   "ZECUSD"
+  ],
+  "coins_left_out": [
+   "LINKUSD",
+   "BCHUSD",
+   "DOGEUSD",
+   "ARBUSD",
+   "AAVEUSD",
+   "BNBUSD",
+   "CRVUSD",
+   "DOTUSD",
+   "FILUSD",
+   "GRASSUSD",
+   "HBARUSD",
+   "INJUSD",
+   "KAITOUSD",
+   "LDOUSD",
+   "LTCUSD",
+   "MOODENGUSD",
+   "PNUTUSD",
+   "SUSD",
+   "TRUMPUSD",
+   "WLDUSD",
+   "ALGOUSD",
+   "APTUSD",
+   "ATOMUSD",
+   "ETCUSD",
+   "JTOUSD",
+   "JUPUSD",
+   "ONDOUSD",
+   "OPUSD",
+   "POLUSD",
+   "POPCATUSD",
+   "RENDERUSD",
+   "STXUSD",
+   "TIAUSD",
+   "WIFUSD",
+   "AIXBTUSD",
+   "ASTERUSD",
+   "FARTCOINUSD",
+   "PENGUUSD",
+   "PUMPUSD",
+   "VIRTUALUSD",
+   "XPLUSD"
+  ],
+  "inventory": {
+   "BTCUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "ETHUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "LINKUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (54131 bars, partial)"
+   },
+   "BCHUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-22 partial from Trades backfill (3726 bars); live cache 2026-12-21..2026-12-24 (4386 bars, partial)"
+   },
+   "DOGEUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume)"
+   },
+   "ARBUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume); live cache 2026-09-03..2026-12-24 (53484 bars, partial)"
+   },
+   "AAVEUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-21 partial from Trades backfill (3754 bars); live cache 2026-12-21..2026-12-24 (4386 bars, partial)"
+   },
+   "AVAXUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "BNBUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-20 partial from Trades backfill (5473 bars); live cache 2026-12-21..2026-12-24 (4386 bars, partial)"
+   },
+   "CRVUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (42941 bars, partial)"
+   },
+   "DOTUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (56443 bars, partial)"
+   },
+   "FILUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (39926 bars, partial)"
+   },
+   "GRASSUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (27499 bars, partial)"
+   },
+   "ADAUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "HBARUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume); live cache 2026-09-03..2026-12-24 (49839 bars, partial)"
+   },
+   "INJUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-11-02 partial from Trades backfill (73272 bars); live cache 2026-12-21..2026-12-24 (4384 bars, partial)"
+   },
+   "KAITOUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-12-24 partial from Trades backfill (18779 bars); live cache 2026-12-21..2026-12-24 (4384 bars, partial)"
+   },
+   "LDOUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (32882 bars, partial)"
+   },
+   "LTCUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (58900 bars, partial)"
+   },
+   "MOODENGUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (31447 bars, partial)"
+   },
+   "NEARUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "PNUTUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-29 partial from Trades backfill (2977 bars); live cache 2026-12-21..2026-12-24 (4368 bars, partial)"
+   },
+   "SOLUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "SUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-10-13..2026-12-24 (104689 bars, partial)"
+   },
+   "TRUMPUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-12-21..2026-12-24 (4725 bars, partial)"
+   },
+   "UNIUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "WLDUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (46657 bars, partial)"
+   },
+   "XRPUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "ALGOUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume); live cache 2026-09-03..2026-12-24 (47961 bars, partial)"
+   },
+   "APTUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (42771 bars, partial)"
+   },
+   "ATOMUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (43071 bars, partial)"
+   },
+   "ETCUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-12-21..2026-12-24 (4726 bars, partial)"
+   },
+   "JTOUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-11-08 partial from Trades backfill (48932 bars); live cache 2026-12-21..2026-12-24 (4384 bars, partial)"
+   },
+   "JUPUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (42332 bars, partial)"
+   },
+   "ONDOUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (52342 bars, partial)"
+   },
+   "OPUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (39667 bars, partial)"
+   },
+   "POLUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (40926 bars, partial)"
+   },
+   "POPCATUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-22 partial from Trades backfill (1997 bars); live cache 2026-12-21..2026-12-24 (4384 bars, partial)"
+   },
+   "RENDERUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (44528 bars, partial)"
+   },
+   "STXUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-25 partial from Trades backfill (3684 bars); live cache 2026-12-21..2026-12-24 (4384 bars, partial)"
+   },
+   "SUIUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "TAOUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "TIAUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (47764 bars, partial)"
+   },
+   "TRXUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "WIFUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (42954 bars, partial)"
+   },
+   "AIXBTUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-12-01 partial from Trades backfill (3842 bars); live cache 2026-10-13..2026-12-24 (104689 bars, partial)"
+   },
+   "ASTERUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-25 partial from Trades backfill (3355 bars); live cache 2026-12-21..2026-12-24 (4386 bars, partial)"
+   },
+   "FARTCOINUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume); live cache 2026-09-03..2026-12-24 (44152 bars, partial)"
+   },
+   "HYPEUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   },
+   "PENGUUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume); live cache 2026-09-03..2026-12-24 (49440 bars, partial)"
+   },
+   "PUMPUSD": {
+    "status": "left_out",
+    "why": "Jan 1..Aug 12 only (Kraken Futures cheap_bars_1m.npz, no volume); live cache 2026-09-03..2026-12-24 (48214 bars, partial)"
+   },
+   "VIRTUALUSD": {
+    "status": "left_out",
+    "why": "Aug 13..2026-08-21 partial from Trades backfill (1770 bars); live cache 2026-12-21..2026-12-24 (4383 bars, partial)"
+   },
+   "XPLUSD": {
+    "status": "left_out",
+    "why": "live cache 2026-09-03..2026-12-24 (42766 bars, partial)"
+   },
+   "ZECUSD": {
+    "status": "tested",
+    "tape": "whole year 2026-01-01..2026-12-23 01:30 UTC 1m"
+   }
+  },
+  "exit_fill_rule": "stop at min(open, stop); goal at max(open, goal); 1m high/low taps; stop first on tie",
+  "trend_break_rule": "Slow Stochastic 14/3/3 on 1m closes; descending trendline of slow %K swing highs (2-bar fractal, last 10 swings, +/-2.0 %K touch); %K crosses down through the line and is below %D; OR 1m close below the move's higher low (last confirmed swing low in the 24m entry window, else the window's lowest low)",
+  "fill_drag_rule": "qty=$1000/entry; excess over entry 5m bar volume fills at that bar's high; excess over exit 5m bar volume fills at that bar's low; own coin round-trip spread",
+  "indicator_stats": {
+   "BTCUSD": {
+    "tb_cross_down": 23190,
+    "tb_signal": 22393
+   },
+   "ETHUSD": {
+    "tb_cross_down": 22846,
+    "tb_signal": 21967
+   },
+   "AVAXUSD": {
+    "tb_cross_down": 1317,
+    "tb_signal": 1225
+   },
+   "ADAUSD": {
+    "tb_cross_down": 3425,
+    "tb_signal": 3192
+   },
+   "NEARUSD": {
+    "tb_cross_down": 4467,
+    "tb_signal": 4236
+   },
+   "SOLUSD": {
+    "tb_cross_down": 23144,
+    "tb_signal": 22239
+   },
+   "UNIUSD": {
+    "tb_cross_down": 1811,
+    "tb_signal": 1691
+   },
+   "XRPUSD": {
+    "tb_cross_down": 21686,
+    "tb_signal": 20878
+   },
+   "SUIUSD": {
+    "tb_cross_down": 3194,
+    "tb_signal": 3003
+   },
+   "TAOUSD": {
+    "tb_cross_down": 3214,
+    "tb_signal": 2994
+   },
+   "TRXUSD": {
+    "tb_cross_down": 1615,
+    "tb_signal": 1487
+   },
+   "HYPEUSD": {
+    "tb_cross_down": 7107,
+    "tb_signal": 6741
+   },
+   "ZECUSD": {
+    "tb_cross_down": 7495,
+    "tb_signal": 7131
+   }
+  }
+ },
+ "pengu_case": {
+  "row1": {
+   "label": "Current rule: entry +2.50%/24m, goal +1.50%, stop -1.25%, hold 180m",
+   "threshold": 0.025,
+   "variant": "base",
+   "signals": 2,
+   "trades": [
+    {
+     "entry_utc": "2026-12-22T20:41:00+00:00",
+     "entry_mst": "2026-12-22T13:41:00+00:00",
+     "entry_px": 0.003164,
+     "exit_utc": "2026-12-22T21:28:00+00:00",
+     "exit_mst": "2026-12-22T14:28:00+00:00",
+     "exit_px": 0.0032114599999999997,
+     "reason": "goal",
+     "gross_pct": 1.5,
+     "net_pct_spread": 1.347,
+     "pnl_usd_spread": 13.47,
+     "hold_min": 47
+    },
+    {
+     "entry_utc": "2026-12-24T15:11:00+00:00",
+     "entry_mst": "2026-12-24T08:11:00+00:00",
+     "entry_px": 0.003483,
+     "exit_utc": "2026-12-24T15:18:00+00:00",
+     "exit_mst": "2026-12-24T08:18:00+00:00",
+     "exit_px": 0.003439,
+     "reason": "stop",
+     "gross_pct": -1.263,
+     "net_pct_spread": -1.417,
+     "pnl_usd_spread": -14.17,
+     "hold_min": 7
+    }
+   ]
+  },
+  "row2": {
+   "label": "Entry +1.50%/24m, same exit as row 1",
+   "threshold": 0.015,
+   "variant": "base",
+   "signals": 54,
+   "trades": [
+    {
+     "entry_utc": "2026-12-22T20:28:00+00:00",
+     "entry_mst": "2026-12-22T13:28:00+00:00",
+     "entry_px": 0.003141,
+     "exit_utc": "2026-12-22T21:06:00+00:00",
+     "exit_mst": "2026-12-22T14:06:00+00:00",
+     "exit_px": 0.003189,
+     "reason": "goal",
+     "gross_pct": 1.528,
+     "net_pct_spread": 1.375,
+     "pnl_usd_spread": 13.75,
+     "hold_min": 38
+    },
+    {
+     "entry_utc": "2026-12-22T21:12:00+00:00",
+     "entry_mst": "2026-12-22T14:12:00+00:00",
+     "entry_px": 0.003205,
+     "exit_utc": "2026-12-22T22:00:00+00:00",
+     "exit_mst": "2026-12-22T15:00:00+00:00",
+     "exit_px": 0.003259,
+     "reason": "goal",
+     "gross_pct": 1.685,
+     "net_pct_spread": 1.531,
+     "pnl_usd_spread": 15.31,
+     "hold_min": 48
+    },
+    {
+     "entry_utc": "2026-12-22T22:02:00+00:00",
+     "entry_mst": "2026-12-22T15:02:00+00:00",
+     "entry_px": 0.003263,
+     "exit_utc": "2026-12-22T22:23:00+00:00",
+     "exit_mst": "2026-12-22T15:23:00+00:00",
+     "exit_px": 0.003333,
+     "reason": "goal",
+     "gross_pct": 2.145,
+     "net_pct_spread": 1.992,
+     "pnl_usd_spread": 19.92,
+     "hold_min": 21
+    },
+    {
+     "entry_utc": "2026-12-22T22:23:00+00:00",
+     "entry_mst": "2026-12-22T15:23:00+00:00",
+     "entry_px": 0.003321,
+     "exit_utc": "2026-12-22T22:32:00+00:00",
+     "exit_mst": "2026-12-22T15:32:00+00:00",
+     "exit_px": 0.003271,
+     "reason": "stop",
+     "gross_pct": -1.506,
+     "net_pct_spread": -1.659,
+     "pnl_usd_spread": -16.59,
+     "hold_min": 9
+    },
+    {
+     "entry_utc": "2026-12-24T15:08:00+00:00",
+     "entry_mst": "2026-12-24T08:08:00+00:00",
+     "entry_px": 0.00345,
+     "exit_utc": "2026-12-24T16:00:00+00:00",
+     "exit_mst": "2026-12-24T09:00:00+00:00",
+     "exit_px": 0.003454,
+     "reason": "time",
+     "gross_pct": 0.116,
+     "net_pct_spread": -0.038,
+     "pnl_usd_spread": -0.38,
+     "hold_min": 52
+    }
+   ]
+  },
+  "row3": {
+   "label": "Entry +1.50%/24m, exit as row 1 plus trend break",
+   "threshold": 0.015,
+   "variant": "combo",
+   "signals": 54,
+   "trades": [
+    {
+     "entry_utc": "2026-12-22T20:28:00+00:00",
+     "entry_mst": "2026-12-22T13:28:00+00:00",
+     "entry_px": 0.003141,
+     "exit_utc": "2026-12-22T20:37:00+00:00",
+     "exit_mst": "2026-12-22T13:37:00+00:00",
+     "exit_px": 0.003127,
+     "reason": "trend_break",
+     "gross_pct": -0.446,
+     "net_pct_spread": -0.599,
+     "pnl_usd_spread": -5.99,
+     "hold_min": 9
+    },
+    {
+     "entry_utc": "2026-12-22T20:39:00+00:00",
+     "entry_mst": "2026-12-22T13:39:00+00:00",
+     "entry_px": 0.00314,
+     "exit_utc": "2026-12-22T20:43:00+00:00",
+     "exit_mst": "2026-12-22T13:43:00+00:00",
+     "exit_px": 0.003155,
+     "reason": "trend_break",
+     "gross_pct": 0.478,
+     "net_pct_spread": 0.324,
+     "pnl_usd_spread": 3.24,
+     "hold_min": 4
+    },
+    {
+     "entry_utc": "2026-12-22T20:43:00+00:00",
+     "entry_mst": "2026-12-22T13:43:00+00:00",
+     "entry_px": 0.003155,
+     "exit_utc": "2026-12-22T20:57:00+00:00",
+     "exit_mst": "2026-12-22T13:57:00+00:00",
+     "exit_px": 0.00317,
+     "reason": "trend_break",
+     "gross_pct": 0.475,
+     "net_pct_spread": 0.322,
+     "pnl_usd_spread": 3.22,
+     "hold_min": 14
+    },
+    {
+     "entry_utc": "2026-12-22T21:01:00+00:00",
+     "entry_mst": "2026-12-22T14:01:00+00:00",
+     "entry_px": 0.003176,
+     "exit_utc": "2026-12-22T21:42:00+00:00",
+     "exit_mst": "2026-12-22T14:42:00+00:00",
+     "exit_px": 0.003208,
+     "reason": "trend_break",
+     "gross_pct": 1.008,
+     "net_pct_spread": 0.854,
+     "pnl_usd_spread": 8.54,
+     "hold_min": 41
+    },
+    {
+     "entry_utc": "2026-12-22T22:02:00+00:00",
+     "entry_mst": "2026-12-22T15:02:00+00:00",
+     "entry_px": 0.003263,
+     "exit_utc": "2026-12-22T22:07:00+00:00",
+     "exit_mst": "2026-12-22T15:07:00+00:00",
+     "exit_px": 0.003274,
+     "reason": "trend_break",
+     "gross_pct": 0.337,
+     "net_pct_spread": 0.184,
+     "pnl_usd_spread": 1.84,
+     "hold_min": 5
+    },
+    {
+     "entry_utc": "2026-12-22T22:07:00+00:00",
+     "entry_mst": "2026-12-22T15:07:00+00:00",
+     "entry_px": 0.003274,
+     "exit_utc": "2026-12-22T22:23:00+00:00",
+     "exit_mst": "2026-12-22T15:23:00+00:00",
+     "exit_px": 0.003321,
+     "reason": "trend_break",
+     "gross_pct": 1.436,
+     "net_pct_spread": 1.282,
+     "pnl_usd_spread": 12.82,
+     "hold_min": 16
+    },
+    {
+     "entry_utc": "2026-12-22T22:23:00+00:00",
+     "entry_mst": "2026-12-22T15:23:00+00:00",
+     "entry_px": 0.003321,
+     "exit_utc": "2026-12-22T22:25:00+00:00",
+     "exit_mst": "2026-12-22T15:25:00+00:00",
+     "exit_px": 0.003315,
+     "reason": "trend_break",
+     "gross_pct": -0.181,
+     "net_pct_spread": -0.334,
+     "pnl_usd_spread": -3.34,
+     "hold_min": 2
+    },
+    {
+     "entry_utc": "2026-12-22T22:25:00+00:00",
+     "entry_mst": "2026-12-22T15:25:00+00:00",
+     "entry_px": 0.003315,
+     "exit_utc": "2026-12-22T22:32:00+00:00",
+     "exit_mst": "2026-12-22T15:32:00+00:00",
+     "exit_px": 0.003271,
+     "reason": "stop",
+     "gross_pct": -1.327,
+     "net_pct_spread": -1.481,
+     "pnl_usd_spread": -14.81,
+     "hold_min": 7
+    },
+    {
+     "entry_utc": "2026-12-24T15:08:00+00:00",
+     "entry_mst": "2026-12-24T08:08:00+00:00",
+     "entry_px": 0.00345,
+     "exit_utc": "2026-12-24T15:13:00+00:00",
+     "exit_mst": "2026-12-24T08:13:00+00:00",
+     "exit_px": 0.003476,
+     "reason": "trend_break",
+     "gross_pct": 0.754,
+     "net_pct_spread": 0.6,
+     "pnl_usd_spread": 6.0,
+     "hold_min": 5
+    },
+    {
+     "entry_utc": "2026-12-24T15:13:00+00:00",
+     "entry_mst": "2026-12-24T08:13:00+00:00",
+     "entry_px": 0.003476,
+     "exit_utc": "2026-12-24T15:16:00+00:00",
+     "exit_mst": "2026-12-24T08:16:00+00:00",
+     "exit_px": 0.003455,
+     "reason": "trend_break",
+     "gross_pct": -0.604,
+     "net_pct_spread": -0.758,
+     "pnl_usd_spread": -7.58,
+     "hold_min": 3
+    }
+   ]
+  },
+  "row4": {
+   "label": "Entry +1.50%/24m, trend break only, stop -1.25%, hold cap 12h",
+   "threshold": 0.015,
+   "variant": "trend",
+   "signals": 54,
+   "trades": [
+    {
+     "entry_utc": "2026-12-22T20:28:00+00:00",
+     "entry_mst": "2026-12-22T13:28:00+00:00",
+     "entry_px": 0.003141,
+     "exit_utc": "2026-12-22T20:37:00+00:00",
+     "exit_mst": "2026-12-22T13:37:00+00:00",
+     "exit_px": 0.003127,
+     "reason": "trend_break",
+     "gross_pct": -0.446,
+     "net_pct_spread": -0.599,
+     "pnl_usd_spread": -5.99,
+     "hold_min": 9
+    },
+    {
+     "entry_utc": "2026-12-22T20:39:00+00:00",
+     "entry_mst": "2026-12-22T13:39:00+00:00",
+     "entry_px": 0.00314,
+     "exit_utc": "2026-12-22T20:43:00+00:00",
+     "exit_mst": "2026-12-22T13:43:00+00:00",
+     "exit_px": 0.003155,
+     "reason": "trend_break",
+     "gross_pct": 0.478,
+     "net_pct_spread": 0.324,
+     "pnl_usd_spread": 3.24,
+     "hold_min": 4
+    },
+    {
+     "entry_utc": "2026-12-22T20:43:00+00:00",
+     "entry_mst": "2026-12-22T13:43:00+00:00",
+     "entry_px": 0.003155,
+     "exit_utc": "2026-12-22T20:57:00+00:00",
+     "exit_mst": "2026-12-22T13:57:00+00:00",
+     "exit_px": 0.00317,
+     "reason": "trend_break",
+     "gross_pct": 0.475,
+     "net_pct_spread": 0.322,
+     "pnl_usd_spread": 3.22,
+     "hold_min": 14
+    },
+    {
+     "entry_utc": "2026-12-22T21:01:00+00:00",
+     "entry_mst": "2026-12-22T14:01:00+00:00",
+     "entry_px": 0.003176,
+     "exit_utc": "2026-12-22T21:42:00+00:00",
+     "exit_mst": "2026-12-22T14:42:00+00:00",
+     "exit_px": 0.003208,
+     "reason": "trend_break",
+     "gross_pct": 1.008,
+     "net_pct_spread": 0.854,
+     "pnl_usd_spread": 8.54,
+     "hold_min": 41
+    },
+    {
+     "entry_utc": "2026-12-22T22:02:00+00:00",
+     "entry_mst": "2026-12-22T15:02:00+00:00",
+     "entry_px": 0.003263,
+     "exit_utc": "2026-12-22T22:07:00+00:00",
+     "exit_mst": "2026-12-22T15:07:00+00:00",
+     "exit_px": 0.003274,
+     "reason": "trend_break",
+     "gross_pct": 0.337,
+     "net_pct_spread": 0.184,
+     "pnl_usd_spread": 1.84,
+     "hold_min": 5
+    },
+    {
+     "entry_utc": "2026-12-22T22:07:00+00:00",
+     "entry_mst": "2026-12-22T15:07:00+00:00",
+     "entry_px": 0.003274,
+     "exit_utc": "2026-12-22T22:23:00+00:00",
+     "exit_mst": "2026-12-22T15:23:00+00:00",
+     "exit_px": 0.003321,
+     "reason": "trend_break",
+     "gross_pct": 1.436,
+     "net_pct_spread": 1.282,
+     "pnl_usd_spread": 12.82,
+     "hold_min": 16
+    },
+    {
+     "entry_utc": "2026-12-22T22:23:00+00:00",
+     "entry_mst": "2026-12-22T15:23:00+00:00",
+     "entry_px": 0.003321,
+     "exit_utc": "2026-12-22T22:25:00+00:00",
+     "exit_mst": "2026-12-22T15:25:00+00:00",
+     "exit_px": 0.003315,
+     "reason": "trend_break",
+     "gross_pct": -0.181,
+     "net_pct_spread": -0.334,
+     "pnl_usd_spread": -3.34,
+     "hold_min": 2
+    },
+    {
+     "entry_utc": "2026-12-22T22:25:00+00:00",
+     "entry_mst": "2026-12-22T15:25:00+00:00",
+     "entry_px": 0.003315,
+     "exit_utc": "2026-12-22T22:32:00+00:00",
+     "exit_mst": "2026-12-22T15:32:00+00:00",
+     "exit_px": 0.003271,
+     "reason": "stop",
+     "gross_pct": -1.327,
+     "net_pct_spread": -1.481,
+     "pnl_usd_spread": -14.81,
+     "hold_min": 7
+    },
+    {
+     "entry_utc": "2026-12-24T15:08:00+00:00",
+     "entry_mst": "2026-12-24T08:08:00+00:00",
+     "entry_px": 0.00345,
+     "exit_utc": "2026-12-24T15:13:00+00:00",
+     "exit_mst": "2026-12-24T08:13:00+00:00",
+     "exit_px": 0.003476,
+     "reason": "trend_break",
+     "gross_pct": 0.754,
+     "net_pct_spread": 0.6,
+     "pnl_usd_spread": 6.0,
+     "hold_min": 5
+    },
+    {
+     "entry_utc": "2026-12-24T15:13:00+00:00",
+     "entry_mst": "2026-12-24T08:13:00+00:00",
+     "entry_px": 0.003476,
+     "exit_utc": "2026-12-24T15:16:00+00:00",
+     "exit_mst": "2026-12-24T08:16:00+00:00",
+     "exit_px": 0.003455,
+     "reason": "trend_break",
+     "gross_pct": -0.604,
+     "net_pct_spread": -0.758,
+     "pnl_usd_spread": -7.58,
+     "hold_min": 3
+    }
+   ]
+  },
+  "row5": {
+   "label": "Entry +2.00%/24m, same exit as row 1",
+   "threshold": 0.02,
+   "variant": "base",
+   "signals": 28,
+   "trades": [
+    {
+     "entry_utc": "2026-12-22T20:28:00+00:00",
+     "entry_mst": "2026-12-22T13:28:00+00:00",
+     "entry_px": 0.003141,
+     "exit_utc": "2026-12-22T21:06:00+00:00",
+     "exit_mst": "2026-12-22T14:06:00+00:00",
+     "exit_px": 0.003189,
+     "reason": "goal",
+     "gross_pct": 1.528,
+     "net_pct_spread": 1.375,
+     "pnl_usd_spread": 13.75,
+     "hold_min": 38
+    },
+    {
+     "entry_utc": "2026-12-22T22:05:00+00:00",
+     "entry_mst": "2026-12-22T15:05:00+00:00",
+     "entry_px": 0.003279,
+     "exit_utc": "2026-12-22T22:23:00+00:00",
+     "exit_mst": "2026-12-22T15:23:00+00:00",
+     "exit_px": 0.003333,
+     "reason": "goal",
+     "gross_pct": 1.647,
+     "net_pct_spread": 1.493,
+     "pnl_usd_spread": 14.93,
+     "hold_min": 18
+    },
+    {
+     "entry_utc": "2026-12-22T22:23:00+00:00",
+     "entry_mst": "2026-12-22T15:23:00+00:00",
+     "entry_px": 0.003321,
+     "exit_utc": "2026-12-22T22:32:00+00:00",
+     "exit_mst": "2026-12-22T15:32:00+00:00",
+     "exit_px": 0.003271,
+     "reason": "stop",
+     "gross_pct": -1.506,
+     "net_pct_spread": -1.659,
+     "pnl_usd_spread": -16.59,
+     "hold_min": 9
+    },
+    {
+     "entry_utc": "2026-12-24T15:10:00+00:00",
+     "entry_mst": "2026-12-24T08:10:00+00:00",
+     "entry_px": 0.003472,
+     "exit_utc": "2026-12-24T15:46:00+00:00",
+     "exit_mst": "2026-12-24T08:46:00+00:00",
+     "exit_px": 0.003425,
+     "reason": "stop",
+     "gross_pct": -1.354,
+     "net_pct_spread": -1.507,
+     "pnl_usd_spread": -15.07,
+     "hold_min": 36
+    }
+   ]
+  },
+  "window": {
+   "mst": "2026-12-22 09:36 -> 2026-12-24 09:00 (America/Denver, UTC-7)",
+   "utc": "2026-12-22 16:36 -> 2026-12-24 16:00 UTC",
+   "first_close": 0.003045,
+   "last_close": 0.003454,
+   "window_high": 0.003489,
+   "window_low": 0.003017,
+   "source": "kraken_scout/ohlcv_cache.db ohlcv1m PENGUUSD, read only",
+   "bars": 2845,
+   "spread_pct_round_trip": 0.1535
+  },
+  "indicator_stats": {
+   "tb_cross_down": 109,
+   "tb_signal": 104
+  }
+ },
+ "rows": {
+  "row1": {
+   "label": "Current rule: entry +2.50%/24m, goal +1.50%, stop -1.25%, hold 180m",
+   "entry_threshold": 0.025,
+   "exit_variant": "base",
+   "spread_only": {
+    "trades": 1801,
+    "trades_per_day": 5.058,
+    "win_rate": 0.4425,
+    "wins": 797,
+    "net_usd": -1427.18,
+    "avg_drag_usd": 0.008,
+    "total_drag_usd": 14.47,
+    "starts": 72,
+    "passes": 9,
+    "pass_pct": 12.5,
+    "median_days_to_pass": 9.6618,
+    "best_days_to_pass": 0.8799,
+    "worst_days_to_pass": 50.8799,
+    "floor_touches": 63,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 952.1,
+    "outcomes": {
+     "goal": 787,
+     "stop": 979,
+     "time": 35
+    }
+   },
+   "with_fill_drag": {
+    "trades": 1801,
+    "trades_per_day": 5.058,
+    "win_rate": 0.4425,
+    "wins": 797,
+    "net_usd": -1441.65,
+    "avg_drag_usd": 0.008,
+    "total_drag_usd": 14.47,
+    "starts": 72,
+    "passes": 9,
+    "pass_pct": 12.5,
+    "median_days_to_pass": 9.6618,
+    "best_days_to_pass": 0.8799,
+    "worst_days_to_pass": 50.8799,
+    "floor_touches": 63,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 952.1,
+    "outcomes": {
+     "goal": 787,
+     "stop": 979,
+     "time": 35
+    }
+   },
+   "starts_rows": [
+    {
+     "start_day": 0,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 5.8986,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.107
+    },
+    {
+     "start_day": 5,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.8986,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.1472
+    },
+    {
+     "start_day": 10,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 25.7049,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.8521
+    },
+    {
+     "start_day": 15,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 13.2632,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.8984
+    },
+    {
+     "start_day": 20,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 11.9028,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.2774
+    },
+    {
+     "start_day": 25,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.2979,
+     "floor_touch": "open_mark",
+     "worst_balance": 964.8674
+    },
+    {
+     "start_day": 30,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7326,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.8056
+    },
+    {
+     "start_day": 35,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.591,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.8394
+    },
+    {
+     "start_day": 40,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.6528,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.6506
+    },
+    {
+     "start_day": 45,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.0069,
+     "floor_touch": "open_mark",
+     "worst_balance": 952.1041
+    },
+    {
+     "start_day": 50,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.2521,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.0061
+    },
+    {
+     "start_day": 55,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.5674,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.3037
+    },
+    {
+     "start_day": 60,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.2799,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.7476
+    },
+    {
+     "start_day": 65,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 17.8479,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.7974
+    },
+    {
+     "start_day": 70,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.9528,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.5355
+    },
+    {
+     "start_day": 75,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.1403,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.6909
+    },
+    {
+     "start_day": 80,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.5139,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.877
+    },
+    {
+     "start_day": 85,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 11.2,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.283
+    },
+    {
+     "start_day": 90,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 6.2,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.756
+    },
+    {
+     "start_day": 95,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.6451,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.5437
+    },
+    {
+     "start_day": 100,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.2521,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.6415
+    },
+    {
+     "start_day": 105,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 7.7611,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.4214
+    },
+    {
+     "start_day": 110,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.7403,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.0483
+    },
+    {
+     "start_day": 115,
+     "pass": true,
+     "result": "PASS",
+     "days": 14.6618,
+     "floor_touch": null,
+     "worst_balance": 992.6806
+    },
+    {
+     "start_day": 120,
+     "pass": true,
+     "result": "PASS",
+     "days": 9.6618,
+     "floor_touch": null,
+     "worst_balance": 992.6806
+    },
+    {
+     "start_day": 125,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.7417,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.8134
+    },
+    {
+     "start_day": 130,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.0507,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.9556
+    },
+    {
+     "start_day": 135,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 5.6299,
+     "floor_touch": "open_mark",
+     "worst_balance": 964.0096
+    },
+    {
+     "start_day": 140,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6042,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.133
+    },
+    {
+     "start_day": 145,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 10.1271,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.7439
+    },
+    {
+     "start_day": 150,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.9354,
+     "floor_touch": "open_mark",
+     "worst_balance": 957.2381
+    },
+    {
+     "start_day": 155,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.0604,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.427
+    },
+    {
+     "start_day": 160,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.2896,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.7822
+    },
+    {
+     "start_day": 165,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.0944,
+     "floor_touch": "open_mark",
+     "worst_balance": 957.8829
+    },
+    {
+     "start_day": 170,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.7646,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.7045
+    },
+    {
+     "start_day": 175,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6708,
+     "floor_touch": "open_mark",
+     "worst_balance": 956.7657
+    },
+    {
+     "start_day": 180,
+     "pass": true,
+     "result": "PASS",
+     "days": 50.8799,
+     "floor_touch": null,
+     "worst_balance": 972.3447
+    },
+    {
+     "start_day": 185,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 28.2111,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.9957
+    },
+    {
+     "start_day": 190,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 20.5833,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.9072
+    },
+    {
+     "start_day": 195,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 15.5833,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.3012
+    },
+    {
+     "start_day": 200,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 11.4354,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.8166
+    },
+    {
+     "start_day": 205,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 8.3097,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.5188
+    },
+    {
+     "start_day": 210,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.3097,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.6624
+    },
+    {
+     "start_day": 215,
+     "pass": true,
+     "result": "PASS",
+     "days": 15.8778,
+     "floor_touch": null,
+     "worst_balance": 989.6401
+    },
+    {
+     "start_day": 220,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 8.2715,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.3751
+    },
+    {
+     "start_day": 225,
+     "pass": true,
+     "result": "PASS",
+     "days": 7.3208,
+     "floor_touch": null,
+     "worst_balance": 982.4736
+    },
+    {
+     "start_day": 230,
+     "pass": true,
+     "result": "PASS",
+     "days": 0.8799,
+     "floor_touch": null,
+     "worst_balance": 998.1983
+    },
+    {
+     "start_day": 235,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6451,
+     "floor_touch": "open_mark",
+     "worst_balance": 954.5926
+    },
+    {
+     "start_day": 240,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.6187,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.4384
+    },
+    {
+     "start_day": 245,
+     "pass": true,
+     "result": "PASS",
+     "days": 6.4382,
+     "floor_touch": null,
+     "worst_balance": 987.3483
+    },
+    {
+     "start_day": 250,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 8.8569,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.7834
+    },
+    {
+     "start_day": 255,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.5632,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.683
+    },
+    {
+     "start_day": 260,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.2021,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.0161
+    },
+    {
+     "start_day": 265,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.3167,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.9349
+    },
+    {
+     "start_day": 270,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.15,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.7978
+    },
+    {
+     "start_day": 275,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 5.2229,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.6776
+    },
+    {
+     "start_day": 280,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6799,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.3239
+    },
+    {
+     "start_day": 285,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.116,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.2311
+    },
+    {
+     "start_day": 290,
+     "pass": true,
+     "result": "PASS",
+     "days": 11.6715,
+     "floor_touch": null,
+     "worst_balance": 999.0974
+    },
+    {
+     "start_day": 295,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 7.0312,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.6824
+    },
+    {
+     "start_day": 300,
+     "pass": true,
+     "result": "PASS",
+     "days": 1.8917,
+     "floor_touch": null,
+     "worst_balance": 996.2061
+    },
+    {
+     "start_day": 305,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 7.4708,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.6742
+    },
+    {
+     "start_day": 310,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.5243,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.4683
+    },
+    {
+     "start_day": 315,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.9014,
+     "floor_touch": "open_mark",
+     "worst_balance": 957.7841
+    },
+    {
+     "start_day": 320,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.7361,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.2734
+    },
+    {
+     "start_day": 325,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 5.7535,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.8889
+    },
+    {
+     "start_day": 330,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.6056,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.9979
+    },
+    {
+     "start_day": 335,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.091,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.4866
+    },
+    {
+     "start_day": 340,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.4035,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.6756
+    },
+    {
+     "start_day": 345,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.4306,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.4672
+    },
+    {
+     "start_day": 350,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.5778,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.8502
+    },
+    {
+     "start_day": 355,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.8292,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.6208
+    }
+   ],
+   "outcomes": {
+    "goal": 787,
+    "stop": 979,
+    "time": 35
+   }
+  },
+  "row2": {
+   "label": "Entry +1.50%/24m, same exit as row 1",
+   "entry_threshold": 0.015,
+   "exit_variant": "base",
+   "spread_only": {
+    "trades": 3739,
+    "trades_per_day": 10.501,
+    "win_rate": 0.4413,
+    "wins": 1650,
+    "net_usd": -3135.85,
+    "avg_drag_usd": 0.017,
+    "total_drag_usd": 61.8,
+    "starts": 72,
+    "passes": 7,
+    "pass_pct": 9.72,
+    "median_days_to_pass": 1.8201,
+    "best_days_to_pass": 0.6562,
+    "worst_days_to_pass": 5.8757,
+    "floor_touches": 65,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 954.74,
+    "outcomes": {
+     "time": 291,
+     "goal": 1525,
+     "stop": 1923
+    }
+   },
+   "with_fill_drag": {
+    "trades": 3739,
+    "trades_per_day": 10.501,
+    "win_rate": 0.441,
+    "wins": 1649,
+    "net_usd": -3197.65,
+    "avg_drag_usd": 0.017,
+    "total_drag_usd": 61.8,
+    "starts": 72,
+    "passes": 7,
+    "pass_pct": 9.72,
+    "median_days_to_pass": 1.8201,
+    "best_days_to_pass": 0.6562,
+    "worst_days_to_pass": 5.8757,
+    "floor_touches": 65,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 954.74,
+    "outcomes": {
+     "time": 291,
+     "goal": 1525,
+     "stop": 1923
+    }
+   },
+   "starts_rows": [
+    {
+     "start_day": 0,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.0153,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.6453
+    },
+    {
+     "start_day": 5,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7132,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.7741
+    },
+    {
+     "start_day": 10,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6639,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.5921
+    },
+    {
+     "start_day": 15,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 14.6611,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.6178
+    },
+    {
+     "start_day": 20,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 9.6611,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.0631
+    },
+    {
+     "start_day": 25,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.9042,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.6638
+    },
+    {
+     "start_day": 30,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6826,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.4766
+    },
+    {
+     "start_day": 35,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1951,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.2777
+    },
+    {
+     "start_day": 40,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.1542,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.403
+    },
+    {
+     "start_day": 45,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1667,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.0441
+    },
+    {
+     "start_day": 50,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7403,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.07
+    },
+    {
+     "start_day": 55,
+     "pass": true,
+     "result": "PASS",
+     "days": 0.8361,
+     "floor_touch": null,
+     "worst_balance": 996.1195
+    },
+    {
+     "start_day": 60,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.3201,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.9204
+    },
+    {
+     "start_day": 65,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6681,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.824
+    },
+    {
+     "start_day": 70,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.8889,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.2306
+    },
+    {
+     "start_day": 75,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.5597,
+     "floor_touch": "open_mark",
+     "worst_balance": 954.7378
+    },
+    {
+     "start_day": 80,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.3236,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.278
+    },
+    {
+     "start_day": 85,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7771,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.3457
+    },
+    {
+     "start_day": 90,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 10.2368,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.9342
+    },
+    {
+     "start_day": 95,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.3806,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.2702
+    },
+    {
+     "start_day": 100,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.9167,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.9016
+    },
+    {
+     "start_day": 105,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.6437,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.7097
+    },
+    {
+     "start_day": 110,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.8403,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.6574
+    },
+    {
+     "start_day": 115,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.8917,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.8223
+    },
+    {
+     "start_day": 120,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.1993,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.6785
+    },
+    {
+     "start_day": 125,
+     "pass": true,
+     "result": "PASS",
+     "days": 0.6562,
+     "floor_touch": null,
+     "worst_balance": 979.5103
+    },
+    {
+     "start_day": 130,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1653,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.3388
+    },
+    {
+     "start_day": 135,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.5438,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.4024
+    },
+    {
+     "start_day": 140,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.0972,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.3962
+    },
+    {
+     "start_day": 145,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.2743,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.3507
+    },
+    {
+     "start_day": 150,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.5271,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.1667
+    },
+    {
+     "start_day": 155,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.0583,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.5345
+    },
+    {
+     "start_day": 160,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1833,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.8191
+    },
+    {
+     "start_day": 165,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.2528,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.5902
+    },
+    {
+     "start_day": 170,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.3236,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.5162
+    },
+    {
+     "start_day": 175,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.8333,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.0092
+    },
+    {
+     "start_day": 180,
+     "pass": true,
+     "result": "PASS",
+     "days": 3.5826,
+     "floor_touch": null,
+     "worst_balance": 982.2143
+    },
+    {
+     "start_day": 185,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.5208,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.6368
+    },
+    {
+     "start_day": 190,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 7.0132,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.6642
+    },
+    {
+     "start_day": 195,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.6187,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.8875
+    },
+    {
+     "start_day": 200,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 17.1139,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.1006
+    },
+    {
+     "start_day": 205,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 5.35,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.605
+    },
+    {
+     "start_day": 210,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.541,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.7666
+    },
+    {
+     "start_day": 215,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.1139,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.3051
+    },
+    {
+     "start_day": 220,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 5.5104,
+     "floor_touch": "open_mark",
+     "worst_balance": 964.4694
+    },
+    {
+     "start_day": 225,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.6042,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.9016
+    },
+    {
+     "start_day": 230,
+     "pass": true,
+     "result": "PASS",
+     "days": 0.8042,
+     "floor_touch": null,
+     "worst_balance": 997.6641
+    },
+    {
+     "start_day": 235,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.2201,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.5323
+    },
+    {
+     "start_day": 240,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.9049,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.9639
+    },
+    {
+     "start_day": 245,
+     "pass": true,
+     "result": "PASS",
+     "days": 1.8201,
+     "floor_touch": null,
+     "worst_balance": 984.2134
+    },
+    {
+     "start_day": 250,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 5.0062,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.4164
+    },
+    {
+     "start_day": 255,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.5757,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.329
+    },
+    {
+     "start_day": 260,
+     "pass": true,
+     "result": "PASS",
+     "days": 2.6868,
+     "floor_touch": null,
+     "worst_balance": 998.8517
+    },
+    {
+     "start_day": 265,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.2597,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.9392
+    },
+    {
+     "start_day": 270,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.2514,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.6534
+    },
+    {
+     "start_day": 275,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.4854,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.3001
+    },
+    {
+     "start_day": 280,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1472,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.8084
+    },
+    {
+     "start_day": 285,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.616,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.4722
+    },
+    {
+     "start_day": 290,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 5.6111,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.8618
+    },
+    {
+     "start_day": 295,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.4826,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.6745
+    },
+    {
+     "start_day": 300,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7521,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.9771
+    },
+    {
+     "start_day": 305,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.0111,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.0153
+    },
+    {
+     "start_day": 310,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.1208,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.2559
+    },
+    {
+     "start_day": 315,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6076,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.6125
+    },
+    {
+     "start_day": 320,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.0028,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.5129
+    },
+    {
+     "start_day": 325,
+     "pass": true,
+     "result": "PASS",
+     "days": 5.8757,
+     "floor_touch": null,
+     "worst_balance": 976.2383
+    },
+    {
+     "start_day": 330,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 6.4313,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.3756
+    },
+    {
+     "start_day": 335,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7014,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.1136
+    },
+    {
+     "start_day": 340,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.5215,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.95
+    },
+    {
+     "start_day": 345,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.534,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.4347
+    },
+    {
+     "start_day": 350,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.6049,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.7855
+    },
+    {
+     "start_day": 355,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.8292,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.5074
+    }
+   ],
+   "outcomes": {
+    "time": 291,
+    "goal": 1525,
+    "stop": 1923
+   }
+  },
+  "row3": {
+   "label": "Entry +1.50%/24m, exit as row 1 plus trend break",
+   "entry_threshold": 0.015,
+   "exit_variant": "combo",
+   "spread_only": {
+    "trades": 6281,
+    "trades_per_day": 17.64,
+    "win_rate": 0.4089,
+    "wins": 2568,
+    "net_usd": -4478.13,
+    "avg_drag_usd": 0.01,
+    "total_drag_usd": 64.63,
+    "starts": 72,
+    "passes": 4,
+    "pass_pct": 5.56,
+    "median_days_to_pass": 3.7038,
+    "best_days_to_pass": 2.3743,
+    "worst_days_to_pass": 7.9472,
+    "floor_touches": 67,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 948.59,
+    "outcomes": {
+     "time": 134,
+     "goal": 1127,
+     "trend_break": 2861,
+     "stop": 1087,
+     "higher_low_close": 1072
+    }
+   },
+   "with_fill_drag": {
+    "trades": 6281,
+    "trades_per_day": 17.64,
+    "win_rate": 0.4089,
+    "wins": 2568,
+    "net_usd": -4542.75,
+    "avg_drag_usd": 0.01,
+    "total_drag_usd": 64.63,
+    "starts": 72,
+    "passes": 4,
+    "pass_pct": 5.56,
+    "median_days_to_pass": 3.708,
+    "best_days_to_pass": 2.3743,
+    "worst_days_to_pass": 7.9472,
+    "floor_touches": 67,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 948.59,
+    "outcomes": {
+     "time": 134,
+     "goal": 1127,
+     "trend_break": 2861,
+     "stop": 1087,
+     "higher_low_close": 1072
+    }
+   },
+   "starts_rows": [
+    {
+     "start_day": 0,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.5319,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.7301
+    },
+    {
+     "start_day": 5,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.4868,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.3376
+    },
+    {
+     "start_day": 10,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6889,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.4228
+    },
+    {
+     "start_day": 15,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.6104,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.9093
+    },
+    {
+     "start_day": 20,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 5.5646,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.1326
+    },
+    {
+     "start_day": 25,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.9042,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.3037
+    },
+    {
+     "start_day": 30,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6826,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.8012
+    },
+    {
+     "start_day": 35,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1951,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.3532
+    },
+    {
+     "start_day": 40,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.1542,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.403
+    },
+    {
+     "start_day": 45,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1667,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.0441
+    },
+    {
+     "start_day": 50,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7403,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.07
+    },
+    {
+     "start_day": 55,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.1736,
+     "floor_touch": "open_mark",
+     "worst_balance": 957.7437
+    },
+    {
+     "start_day": 60,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.3201,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.0373
+    },
+    {
+     "start_day": 65,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.3028,
+     "floor_touch": "open_mark",
+     "worst_balance": 964.3738
+    },
+    {
+     "start_day": 70,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6236,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.1644
+    },
+    {
+     "start_day": 75,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.6278,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.2582
+    },
+    {
+     "start_day": 80,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.0444,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.1039
+    },
+    {
+     "start_day": 85,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7771,
+     "floor_touch": "open_mark",
+     "worst_balance": 964.9871
+    },
+    {
+     "start_day": 90,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.9181,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.6642
+    },
+    {
+     "start_day": 95,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.0646,
+     "floor_touch": "open_mark",
+     "worst_balance": 964.4935
+    },
+    {
+     "start_day": 100,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.5583,
+     "floor_touch": "open_mark",
+     "worst_balance": 957.6172
+    },
+    {
+     "start_day": 105,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 5.6118,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.4224
+    },
+    {
+     "start_day": 110,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.8403,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.0019
+    },
+    {
+     "start_day": 115,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.7076,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.301
+    },
+    {
+     "start_day": 120,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.4493,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.3282
+    },
+    {
+     "start_day": 125,
+     "pass": true,
+     "result": "PASS",
+     "days": 4.7208,
+     "floor_touch": null,
+     "worst_balance": 981.0027
+    },
+    {
+     "start_day": 130,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.3201,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.9108
+    },
+    {
+     "start_day": 135,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.216,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.9097
+    },
+    {
+     "start_day": 140,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1951,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.2665
+    },
+    {
+     "start_day": 145,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.2743,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.624
+    },
+    {
+     "start_day": 150,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6389,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.1182
+    },
+    {
+     "start_day": 155,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.0549,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.6948
+    },
+    {
+     "start_day": 160,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1833,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.8639
+    },
+    {
+     "start_day": 165,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.3493,
+     "floor_touch": "open_mark",
+     "worst_balance": 948.5903
+    },
+    {
+     "start_day": 170,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.65,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.4983
+    },
+    {
+     "start_day": 175,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.8333,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.7064
+    },
+    {
+     "start_day": 180,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.5576,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.024
+    },
+    {
+     "start_day": 185,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.8813,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.1657
+    },
+    {
+     "start_day": 190,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6771,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.9673
+    },
+    {
+     "start_day": 195,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 7.5868,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.972
+    },
+    {
+     "start_day": 200,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.6389,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.3004
+    },
+    {
+     "start_day": 205,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.7868,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.0289
+    },
+    {
+     "start_day": 210,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.541,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.7666
+    },
+    {
+     "start_day": 215,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6632,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.5924
+    },
+    {
+     "start_day": 220,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.7118,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.5732
+    },
+    {
+     "start_day": 225,
+     "pass": true,
+     "result": "PASS",
+     "days": 7.9472,
+     "floor_touch": null,
+     "worst_balance": 978.0323
+    },
+    {
+     "start_day": 230,
+     "pass": true,
+     "result": "PASS",
+     "days": 2.3743,
+     "floor_touch": null,
+     "worst_balance": 997.6641
+    },
+    {
+     "start_day": 235,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.0972,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.982
+    },
+    {
+     "start_day": 240,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.0118,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.3933
+    },
+    {
+     "start_day": 245,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.0069,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.0138
+    },
+    {
+     "start_day": 250,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.4,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.0833
+    },
+    {
+     "start_day": 255,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.4118,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.1025
+    },
+    {
+     "start_day": 260,
+     "pass": true,
+     "result": "PASS",
+     "days": 2.6868,
+     "floor_touch": null,
+     "worst_balance": 970.9395
+    },
+    {
+     "start_day": 265,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.3667,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.9324
+    },
+    {
+     "start_day": 270,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.3444,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.6811
+    },
+    {
+     "start_day": 275,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.0264,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.2267
+    },
+    {
+     "start_day": 280,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1868,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.1359
+    },
+    {
+     "start_day": 285,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.6979,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.5502
+    },
+    {
+     "start_day": 290,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.2764,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.2164
+    },
+    {
+     "start_day": 295,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7007,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.6625
+    },
+    {
+     "start_day": 300,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.775,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.714
+    },
+    {
+     "start_day": 305,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.5111,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.1148
+    },
+    {
+     "start_day": 310,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.016,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.7957
+    },
+    {
+     "start_day": 315,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.5056,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.569
+    },
+    {
+     "start_day": 320,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.1243,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.5248
+    },
+    {
+     "start_day": 325,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.6507,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.3917
+    },
+    {
+     "start_day": 330,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.7611,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.881
+    },
+    {
+     "start_day": 335,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7014,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.0024
+    },
+    {
+     "start_day": 340,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.4632,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.6608
+    },
+    {
+     "start_day": 345,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.2069,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.3171
+    },
+    {
+     "start_day": 350,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.6986,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.6918
+    },
+    {
+     "start_day": 355,
+     "pass": false,
+     "result": "FAIL_no_target",
+     "days": null,
+     "floor_touch": null,
+     "worst_balance": 974.6161
+    }
+   ],
+   "outcomes": {
+    "time": 134,
+    "goal": 1127,
+    "trend_break": 2861,
+    "stop": 1087,
+    "higher_low_close": 1072
+   }
+  },
+  "row4": {
+   "label": "Entry +1.50%/24m, trend break only, stop -1.25%, hold cap 12h",
+   "entry_threshold": 0.015,
+   "exit_variant": "trend",
+   "spread_only": {
+    "trades": 4588,
+    "trades_per_day": 12.885,
+    "win_rate": 0.3747,
+    "wins": 1719,
+    "net_usd": -2477.57,
+    "avg_drag_usd": 0.004,
+    "total_drag_usd": 16.81,
+    "starts": 72,
+    "passes": 10,
+    "pass_pct": 13.89,
+    "median_days_to_pass": 2.1826,
+    "best_days_to_pass": 0.6639,
+    "worst_days_to_pass": 8.7181,
+    "floor_touches": 62,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 955.54,
+    "outcomes": {
+     "trend_break": 2748,
+     "time": 68,
+     "higher_low_close": 919,
+     "stop": 853
+    }
+   },
+   "with_fill_drag": {
+    "trades": 4588,
+    "trades_per_day": 12.885,
+    "win_rate": 0.3747,
+    "wins": 1719,
+    "net_usd": -2494.37,
+    "avg_drag_usd": 0.004,
+    "total_drag_usd": 16.81,
+    "starts": 72,
+    "passes": 10,
+    "pass_pct": 13.89,
+    "median_days_to_pass": 2.1826,
+    "best_days_to_pass": 0.6639,
+    "worst_days_to_pass": 9.5576,
+    "floor_touches": 62,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 954.11,
+    "outcomes": {
+     "trend_break": 2748,
+     "time": 68,
+     "higher_low_close": 919,
+     "stop": 853
+    }
+   },
+   "starts_rows": [
+    {
+     "start_day": 0,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.5319,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.2734
+    },
+    {
+     "start_day": 5,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7132,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.6639
+    },
+    {
+     "start_day": 10,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.0208,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.3844
+    },
+    {
+     "start_day": 15,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.609,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.0981
+    },
+    {
+     "start_day": 20,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.9722,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.5679
+    },
+    {
+     "start_day": 25,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.9042,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.571
+    },
+    {
+     "start_day": 30,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6826,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.788
+    },
+    {
+     "start_day": 35,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1951,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.3532
+    },
+    {
+     "start_day": 40,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.1542,
+     "floor_touch": "open_mark",
+     "worst_balance": 955.5434
+    },
+    {
+     "start_day": 45,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1667,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.2606
+    },
+    {
+     "start_day": 50,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6062,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.1615
+    },
+    {
+     "start_day": 55,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.3917,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.4564
+    },
+    {
+     "start_day": 60,
+     "pass": true,
+     "result": "PASS",
+     "days": 8.7181,
+     "floor_touch": null,
+     "worst_balance": 982.2821
+    },
+    {
+     "start_day": 65,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.5236,
+     "floor_touch": "open_mark",
+     "worst_balance": 956.8311
+    },
+    {
+     "start_day": 70,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.4062,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.9235
+    },
+    {
+     "start_day": 75,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.5625,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.567
+    },
+    {
+     "start_day": 80,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.0444,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.013
+    },
+    {
+     "start_day": 85,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.0847,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.5774
+    },
+    {
+     "start_day": 90,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.725,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.61
+    },
+    {
+     "start_day": 95,
+     "pass": true,
+     "result": "PASS",
+     "days": 1.9438,
+     "floor_touch": null,
+     "worst_balance": 982.3693
+    },
+    {
+     "start_day": 100,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.0264,
+     "floor_touch": "open_mark",
+     "worst_balance": 957.0983
+    },
+    {
+     "start_day": 105,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7819,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.6538
+    },
+    {
+     "start_day": 110,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 14.8035,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.083
+    },
+    {
+     "start_day": 115,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 8.1993,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.6409
+    },
+    {
+     "start_day": 120,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.559,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.3156
+    },
+    {
+     "start_day": 125,
+     "pass": true,
+     "result": "PASS",
+     "days": 0.6639,
+     "floor_touch": null,
+     "worst_balance": 975.1823
+    },
+    {
+     "start_day": 130,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.3201,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.9108
+    },
+    {
+     "start_day": 135,
+     "pass": true,
+     "result": "PASS",
+     "days": 1.8889,
+     "floor_touch": null,
+     "worst_balance": 979.844
+    },
+    {
+     "start_day": 140,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1951,
+     "floor_touch": "open_mark",
+     "worst_balance": 957.4449
+    },
+    {
+     "start_day": 145,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.2743,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.624
+    },
+    {
+     "start_day": 150,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.3722,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.2788
+    },
+    {
+     "start_day": 155,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.0549,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.6948
+    },
+    {
+     "start_day": 160,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1833,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.8639
+    },
+    {
+     "start_day": 165,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6896,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.8948
+    },
+    {
+     "start_day": 170,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.4653,
+     "floor_touch": "open_mark",
+     "worst_balance": 957.8115
+    },
+    {
+     "start_day": 175,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.716,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.6342
+    },
+    {
+     "start_day": 180,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.625,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.2572
+    },
+    {
+     "start_day": 185,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.5201,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.7487
+    },
+    {
+     "start_day": 190,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 6.5604,
+     "floor_touch": "open_mark",
+     "worst_balance": 956.4614
+    },
+    {
+     "start_day": 195,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.1292,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.0131
+    },
+    {
+     "start_day": 200,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 11.8486,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.5384
+    },
+    {
+     "start_day": 205,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 8.0479,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.6393
+    },
+    {
+     "start_day": 210,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.8486,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.119
+    },
+    {
+     "start_day": 215,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.0208,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.334
+    },
+    {
+     "start_day": 220,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 7.7958,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.2328
+    },
+    {
+     "start_day": 225,
+     "pass": true,
+     "result": "PASS",
+     "days": 7.3729,
+     "floor_touch": null,
+     "worst_balance": 978.0675
+    },
+    {
+     "start_day": 230,
+     "pass": true,
+     "result": "PASS",
+     "days": 2.3354,
+     "floor_touch": null,
+     "worst_balance": 997.6641
+    },
+    {
+     "start_day": 235,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.0972,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.4908
+    },
+    {
+     "start_day": 240,
+     "pass": true,
+     "result": "PASS",
+     "days": 3.2861,
+     "floor_touch": null,
+     "worst_balance": 981.5577
+    },
+    {
+     "start_day": 245,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.3785,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.891
+    },
+    {
+     "start_day": 250,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.4,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.0833
+    },
+    {
+     "start_day": 255,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.2479,
+     "floor_touch": "open_mark",
+     "worst_balance": 957.5968
+    },
+    {
+     "start_day": 260,
+     "pass": true,
+     "result": "PASS",
+     "days": 2.0299,
+     "floor_touch": null,
+     "worst_balance": 983.2455
+    },
+    {
+     "start_day": 265,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.384,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.6857
+    },
+    {
+     "start_day": 270,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.3444,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.6811
+    },
+    {
+     "start_day": 275,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.0264,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.2267
+    },
+    {
+     "start_day": 280,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1868,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.1359
+    },
+    {
+     "start_day": 285,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.1125,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.9884
+    },
+    {
+     "start_day": 290,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.2764,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.2164
+    },
+    {
+     "start_day": 295,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7007,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.6625
+    },
+    {
+     "start_day": 300,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.775,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.714
+    },
+    {
+     "start_day": 305,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.3139,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.1906
+    },
+    {
+     "start_day": 310,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.0187,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.7914
+    },
+    {
+     "start_day": 315,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.6958,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.3354
+    },
+    {
+     "start_day": 320,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.0028,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.1398
+    },
+    {
+     "start_day": 325,
+     "pass": true,
+     "result": "PASS",
+     "days": 5.1486,
+     "floor_touch": null,
+     "worst_balance": 981.9036
+    },
+    {
+     "start_day": 330,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.65,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.4699
+    },
+    {
+     "start_day": 335,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7014,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.0024
+    },
+    {
+     "start_day": 340,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.8736,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.0196
+    },
+    {
+     "start_day": 345,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.2069,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.1484
+    },
+    {
+     "start_day": 350,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.6049,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.5605
+    },
+    {
+     "start_day": 355,
+     "pass": true,
+     "result": "PASS",
+     "days": 0.8625,
+     "floor_touch": null,
+     "worst_balance": 971.882
+    }
+   ],
+   "outcomes": {
+    "trend_break": 2748,
+    "time": 68,
+    "higher_low_close": 919,
+    "stop": 853
+   }
+  },
+  "row5": {
+   "label": "Entry +2.00%/24m, same exit as row 1",
+   "entry_threshold": 0.02,
+   "exit_variant": "base",
+   "spread_only": {
+    "trades": 2642,
+    "trades_per_day": 7.42,
+    "win_rate": 0.4391,
+    "wins": 1160,
+    "net_usd": -2373.34,
+    "avg_drag_usd": 0.01,
+    "total_drag_usd": 26.86,
+    "starts": 72,
+    "passes": 8,
+    "pass_pct": 11.11,
+    "median_days_to_pass": 5.9482,
+    "best_days_to_pass": 0.8799,
+    "worst_days_to_pass": 17.2236,
+    "floor_touches": 63,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 955.55,
+    "outcomes": {
+     "goal": 1118,
+     "time": 112,
+     "stop": 1412
+    }
+   },
+   "with_fill_drag": {
+    "trades": 2642,
+    "trades_per_day": 7.42,
+    "win_rate": 0.4391,
+    "wins": 1160,
+    "net_usd": -2400.19,
+    "avg_drag_usd": 0.01,
+    "total_drag_usd": 26.86,
+    "starts": 72,
+    "passes": 8,
+    "pass_pct": 11.11,
+    "median_days_to_pass": 5.9482,
+    "best_days_to_pass": 0.8799,
+    "worst_days_to_pass": 17.2236,
+    "floor_touches": 63,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 955.5,
+    "outcomes": {
+     "goal": 1118,
+     "time": 112,
+     "stop": 1412
+    }
+   },
+   "starts_rows": [
+    {
+     "start_day": 0,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 7.1944,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.1909
+    },
+    {
+     "start_day": 5,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.8868,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.1784
+    },
+    {
+     "start_day": 10,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 15.1799,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.3039
+    },
+    {
+     "start_day": 15,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 5.0326,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.6801
+    },
+    {
+     "start_day": 20,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.1528,
+     "floor_touch": "open_mark",
+     "worst_balance": 957.9593
+    },
+    {
+     "start_day": 25,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.2972,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.9959
+    },
+    {
+     "start_day": 30,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7326,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.254
+    },
+    {
+     "start_day": 35,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.3542,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.0333
+    },
+    {
+     "start_day": 40,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.7257,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.7788
+    },
+    {
+     "start_day": 45,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1681,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.0432
+    },
+    {
+     "start_day": 50,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.6396,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.3867
+    },
+    {
+     "start_day": 55,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 7.6444,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.1419
+    },
+    {
+     "start_day": 60,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.3757,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.2364
+    },
+    {
+     "start_day": 65,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.4347,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.9031
+    },
+    {
+     "start_day": 70,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.4174,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.625
+    },
+    {
+     "start_day": 75,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.5625,
+     "floor_touch": "open_mark",
+     "worst_balance": 964.7355
+    },
+    {
+     "start_day": 80,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.0257,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.9668
+    },
+    {
+     "start_day": 85,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.2625,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.5842
+    },
+    {
+     "start_day": 90,
+     "pass": true,
+     "result": "PASS",
+     "days": 8.8368,
+     "floor_touch": null,
+     "worst_balance": 984.2363
+    },
+    {
+     "start_day": 95,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.834,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.2395
+    },
+    {
+     "start_day": 100,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.2521,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.669
+    },
+    {
+     "start_day": 105,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.6757,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.1561
+    },
+    {
+     "start_day": 110,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.6604,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.7618
+    },
+    {
+     "start_day": 115,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 8.0396,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.88
+    },
+    {
+     "start_day": 120,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.0396,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.88
+    },
+    {
+     "start_day": 125,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.941,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.1853
+    },
+    {
+     "start_day": 130,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.2701,
+     "floor_touch": "open_mark",
+     "worst_balance": 959.1008
+    },
+    {
+     "start_day": 135,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 13.3056,
+     "floor_touch": "open_mark",
+     "worst_balance": 955.5472
+    },
+    {
+     "start_day": 140,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1667,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.2347
+    },
+    {
+     "start_day": 145,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.5924,
+     "floor_touch": "open_mark",
+     "worst_balance": 964.8307
+    },
+    {
+     "start_day": 150,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.8854,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.067
+    },
+    {
+     "start_day": 155,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.059,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.0551
+    },
+    {
+     "start_day": 160,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.4444,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.7722
+    },
+    {
+     "start_day": 165,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.0958,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.5249
+    },
+    {
+     "start_day": 170,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.4653,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.2721
+    },
+    {
+     "start_day": 175,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.7188,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.8618
+    },
+    {
+     "start_day": 180,
+     "pass": true,
+     "result": "PASS",
+     "days": 4.6819,
+     "floor_touch": null,
+     "worst_balance": 976.5642
+    },
+    {
+     "start_day": 185,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 9.5215,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.7945
+    },
+    {
+     "start_day": 190,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.3465,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.3259
+    },
+    {
+     "start_day": 195,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.4028,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.0445
+    },
+    {
+     "start_day": 200,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.7368,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.9408
+    },
+    {
+     "start_day": 205,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 21.1208,
+     "floor_touch": "open_mark",
+     "worst_balance": 961.9894
+    },
+    {
+     "start_day": 210,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.1806,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.6209
+    },
+    {
+     "start_day": 215,
+     "pass": true,
+     "result": "PASS",
+     "days": 17.2236,
+     "floor_touch": null,
+     "worst_balance": 974.855
+    },
+    {
+     "start_day": 220,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.7153,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.4374
+    },
+    {
+     "start_day": 225,
+     "pass": true,
+     "result": "PASS",
+     "days": 7.2146,
+     "floor_touch": null,
+     "worst_balance": 982.4736
+    },
+    {
+     "start_day": 230,
+     "pass": true,
+     "result": "PASS",
+     "days": 0.8799,
+     "floor_touch": null,
+     "worst_balance": 998.3291
+    },
+    {
+     "start_day": 235,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1812,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.7737
+    },
+    {
+     "start_day": 240,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.1007,
+     "floor_touch": "open_mark",
+     "worst_balance": 968.0313
+    },
+    {
+     "start_day": 245,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.2972,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.4977
+    },
+    {
+     "start_day": 250,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.4062,
+     "floor_touch": "open_mark",
+     "worst_balance": 958.6934
+    },
+    {
+     "start_day": 255,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.259,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.0412
+    },
+    {
+     "start_day": 260,
+     "pass": true,
+     "result": "PASS",
+     "days": 2.516,
+     "floor_touch": null,
+     "worst_balance": 984.5807
+    },
+    {
+     "start_day": 265,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.1556,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.1938
+    },
+    {
+     "start_day": 270,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.7174,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.8344
+    },
+    {
+     "start_day": 275,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.1049,
+     "floor_touch": "open_mark",
+     "worst_balance": 965.9755
+    },
+    {
+     "start_day": 280,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.5868,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.8143
+    },
+    {
+     "start_day": 285,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.0715,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.2222
+    },
+    {
+     "start_day": 290,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 9.4479,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.9654
+    },
+    {
+     "start_day": 295,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.6118,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.0019
+    },
+    {
+     "start_day": 300,
+     "pass": true,
+     "result": "PASS",
+     "days": 1.925,
+     "floor_touch": null,
+     "worst_balance": 993.6028
+    },
+    {
+     "start_day": 305,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.8354,
+     "floor_touch": "open_mark",
+     "worst_balance": 957.6927
+    },
+    {
+     "start_day": 310,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 2.3722,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.8551
+    },
+    {
+     "start_day": 315,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.2257,
+     "floor_touch": "open_mark",
+     "worst_balance": 962.5545
+    },
+    {
+     "start_day": 320,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.7215,
+     "floor_touch": "open_mark",
+     "worst_balance": 963.443
+    },
+    {
+     "start_day": 325,
+     "pass": true,
+     "result": "PASS",
+     "days": 10.8653,
+     "floor_touch": null,
+     "worst_balance": 989.3368
+    },
+    {
+     "start_day": 330,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 3.6042,
+     "floor_touch": "open_mark",
+     "worst_balance": 966.2944
+    },
+    {
+     "start_day": 335,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.4187,
+     "floor_touch": "open_mark",
+     "worst_balance": 967.8328
+    },
+    {
+     "start_day": 340,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.3049,
+     "floor_touch": "open_mark",
+     "worst_balance": 960.7666
+    },
+    {
+     "start_day": 345,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 10.1118,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.923
+    },
+    {
+     "start_day": 350,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.6139,
+     "floor_touch": "open_mark",
+     "worst_balance": 969.2338
+    },
+    {
+     "start_day": 355,
+     "pass": false,
+     "result": "FAIL_no_target",
+     "days": null,
+     "floor_touch": null,
+     "worst_balance": 973.6192
+    }
+   ],
+   "outcomes": {
+    "goal": 1118,
+    "time": 112,
+    "stop": 1412
+   }
+  }
+ },
+ "answer": "No clear beat: row 1 current rule passes 9/72; row 2 (+1.50% entry, same exit) 7/72; row 3 (+1.50% entry, fixed exit plus trend break) 4/72; row 4 (+1.50% entry, trend-break exit only) 10/72; row 5 (+2.00% entry) 8/72. With fill drag: 9/72, 7/72, 4/72, 10/72, 8/72. So the +1.50% entry with a trend-break exit does not clearly beat the current rule at passing contests (at most one extra start of 72)."
+}

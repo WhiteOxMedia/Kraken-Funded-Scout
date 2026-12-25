@@ -1,0 +1,55 @@
+{
+ "R": 3,
+ "at": "2026-12-15T10:11:03.744338+00:00",
+ "reps": [
+  {
+   "rep": 0,
+   "rows": 1120,
+   "rows_n100": 764,
+   "pass_bar": 11,
+   "positive_mean_n100": 29,
+   "best": {
+    "v": "C_15m_25",
+    "exit": "5_t24h",
+    "risk": "off",
+    "n": 115,
+    "mean": 7.558,
+    "h1": 9.417,
+    "h2": 5.731
+   }
+  },
+  {
+   "rep": 1,
+   "rows": 1120,
+   "rows_n100": 768,
+   "pass_bar": 9,
+   "positive_mean_n100": 27,
+   "best": {
+    "v": "A_btc_up_5",
+    "exit": "5_t24h",
+    "risk": "off",
+    "n": 14,
+    "mean": 17.165,
+    "h1": null,
+    "h2": 17.165
+   }
+  },
+  {
+   "rep": 2,
+   "rows": 1120,
+   "rows_n100": 769,
+   "pass_bar": 10,
+   "positive_mean_n100": 26,
+   "best": {
+    "v": "C_15m_25",
+    "exit": "5_t24h",
+    "risk": "off",
+    "n": 115,
+    "mean": 9.866,
+    "h1": 20.301,
+    "h2": -0.388
+   }
+  }
+ ],
+ "seconds": 389.0
+}

@@ -47,6 +47,8 @@ STATE_FILE = Path(os.environ.get("SCOUT_CONTEST_ACCOUNT_FILE")
                   or (Path(__file__).parent / "contest_account.json"))
 TRADES_FILE = Path(os.environ.get("SCOUT_CONTEST_TRADES_FILE")
                    or (Path(__file__).parent / "contest_trades.jsonl"))
+FUNDED_HISTORY_FILE = Path(os.environ.get("SCOUT_FUNDED_HISTORY_FILE")
+                           or (Path(__file__).parent / "funded_paychecks.jsonl"))
 ROLLING_ETA_WINDOWS = (3, 5, 10, 20, 50, 100)
 
 # ── The platform's rules (one source of truth) ─────────────────────────
@@ -63,8 +65,8 @@ TIERS = {
     1000: {"start": 1_000.0, "fee": 20.0, "label": "$1,000", "funded": True},
     5000: {"start": 5_000.0, "fee": 50.0, "label": "$5,000", "funded": False},
     10000: {"start": 10_000.0, "fee": 90.0, "label": "$10,000", "funded": True},
-    25000: {"start": 25_000.0, "fee": None, "label": "$25,000", "funded": True},
-    100000: {"start": 100_000.0, "fee": None, "label": "$100,000",
+    25000: {"start": 25_000.0, "fee": 250.0, "label": "$25,000", "funded": True},
+    100000: {"start": 100_000.0, "fee": 1000.0, "label": "$100,000",
              "funded": True},
 }
 FUNDED_TIERS = (1000, 10000, 25000, 100000)   # the sizes the selector offers
@@ -92,6 +94,171 @@ for _t in TIERS.values():
     _t["floor_usd"] = round(_t["start"] * MAX_LOSS_PCT / 100.0, 2)
     _t["target_usd"] = round(_t["start"] * PROFIT_TARGET_PCT / 100.0, 2)
 COST_ROUNDTRIP_PCT = 0.08     # the platform spread: 0.04% each side
+
+# ── THE TWO-PHASE FUNDED ENGINE (Dec 25) ────────────────────────────────
+# Contest Mode passes at +12% and fails at -3%.  Funded Mode starts fresh
+# at principal P, its floor is FIXED at 0.97 * P and never ratchets.  A
+# funded win target is +24% of P above the cycle baseline; the paycheck is
+# 12% gross / 9.6% net (80% player split).  Policy B skips the 1st funded
+# paycheck so the account keeps ~1.24 * P and a ~27% cushion above floor.
+PHASE_CONTEST = "CONTEST"
+PHASE_FUNDED = "FUNDED"
+FUNDED_FLOOR_FRAC = 0.97
+FUNDED_WIN_PCT = 24.0
+PAYCHECK_GROSS_FRAC = 0.12
+PAYCHECK_NET_FRAC = 0.096
+# Recorded engine default after the 2026-12-25 funded-tuned Policy A vs B
+# replay (67 and 134 chronological starts, funded-stage tuned exits).
+# Policy A leads on the chronological score at all four tiers today:
+# lifetime net paychecks, 2+ consecutive wins, floor survival. Policy B stays
+# in the engine and is re-tested as exits change; it becomes the default for
+# a tier only on a tier where it beats Policy A on that score.
+PAYOUT_POLICY_DEFAULT_BY_TIER = {1000: "A", 10000: "A", 25000: "A", 100000: "A"}
+PAYOUT_POLICY_DEFAULT = "A"
+FUNDED_PAYOUT_POLICY_CONFIG = {
+    "recorded_at": "2026-12-25",
+    "default_by_tier": {"1k": "A", "10k": "A", "25k": "A", "100k": "A"},
+    "policy_b_retained": True,
+    "policy_b_skips_first_paycheck": True,
+    "choice_order": ["lifetime_net_paychecks_after_fees",
+                     "accounts_streak_ge2",
+                     "floor_survival_rate"],
+    "basis": ("Funded-stage tuned Policy A vs B replay (67 and 134 chronological "
+              "starts): Policy A ahead on net paychecks at all 4 tiers; Policy B "
+              "kept and re-tested as exits change"),
+    "report": "sandbox/CONTEST_FUNDED_TUNED_POLICY_AB_2026_12_25.md",
+    "tier_sample_status": {"1k": "OK", "10k": "OK", "25k": "OK",
+                           "100k": "INSUFFICIENT_SAMPLE"},
+    "note": ("$100k is INSUFFICIENT_SAMPLE: paper/shadow calibration only; "
+             "live auto-promotion is blocked until enough resolved chronological "
+             "starts are available"),
+}
+FUNDED_MIN_BUFFER_FRAC = 0.12   # above the fixed floor after any payout
+
+
+def default_payout_policy(tier: int | float | str | None = None) -> str:
+    """Recorded default payout policy for a tier (A today on all tiers)."""
+    if tier is None:
+        return PAYOUT_POLICY_DEFAULT
+    if isinstance(tier, str):
+        key = tier.strip().lower().lstrip("t")
+        if key in ("1k", "10k", "25k", "100k"):
+            tier = {"1k": 1000, "10k": 10000,
+                    "25k": 25000, "100k": 100000}[key]
+    try:
+        return PAYOUT_POLICY_DEFAULT_BY_TIER.get(int(tier), PAYOUT_POLICY_DEFAULT)
+    except (TypeError, ValueError):
+        return PAYOUT_POLICY_DEFAULT
+
+
+def account_phase(state: dict | None = None) -> str:
+    """CONTEST or FUNDED; legacy/missing states are Contest Mode."""
+    s = state or load_state()
+    return PHASE_FUNDED if str(s.get("phase") or "").upper() == PHASE_FUNDED else PHASE_CONTEST
+
+
+def funded_principal(state: dict | None = None) -> float:
+    """Principal P for a funded account (tier start, never the balance)."""
+    s = state or load_state()
+    try:
+        if float(s.get("principal") or 0) > 0:
+            return float(s["principal"])
+    except (TypeError, ValueError):
+        pass
+    try:
+        tier = int(s.get("tier") or 0)
+        if tier in TIERS:
+            return float(TIERS[tier]["start"])
+    except (TypeError, ValueError):
+        pass
+    return float(s.get("contest_size") or 0.0)
+
+
+def funded_floor(state: dict | None = None) -> float:
+    """The fixed funded floor: 0.97 * P. It NEVER ratchets."""
+    return round(funded_principal(state) * FUNDED_FLOOR_FRAC, 2)
+
+
+def funded_cycle_start(state: dict | None = None) -> float:
+    """Balance baseline for the next +24%-of-P funded win target."""
+    s = state or load_state()
+    try:
+        v = float(s.get("funded_cycle_start") or 0.0)
+        if v > 0:
+            return v
+    except (TypeError, ValueError):
+        pass
+    return funded_principal(s)
+
+
+def funded_win_line(state: dict | None = None) -> float:
+    """Next funded win line: cycle baseline + 24% of principal P."""
+    s = state or load_state()
+    return round(funded_cycle_start(s) + funded_principal(s) * FUNDED_WIN_PCT / 100.0, 2)
+
+
+def funded_min_post_payout_balance(state: dict | None = None) -> float:
+    """Lowest balance allowed after a payout: floor + 12% of P."""
+    s = state or load_state()
+    p = funded_principal(s)
+    return round(p * (FUNDED_FLOOR_FRAC + FUNDED_MIN_BUFFER_FRAC), 2)
+
+
+def funded_payout_plan(principal: float, balance: float,
+                       wins_completed: int = 0,
+                       policy: str | None = None,
+                       tier: int | float | str | None = None) -> dict:
+    """Policy A/B paycheck math on a funded win.
+
+    The default is the recorded per-tier choice (Policy A today on all four
+    tiers). Policy B remains available and skips the 1st paycheck: gross =
+    net = $0 and the balance stays at ~1.24 * P (27% cushion above the
+    0.97 * P floor). Later wins pay 12% gross / 9.6% net of P, capped so the
+    post-payout balance never falls below floor + 12% of P.
+    """
+    p = float(principal)
+    bal = float(balance)
+    default_tier = tier if tier is not None else p
+    pol = str(policy or default_payout_policy(default_tier)).upper()
+    floor = round(p * FUNDED_FLOOR_FRAC, 2)
+    min_post = round(p * (FUNDED_FLOOR_FRAC + FUNDED_MIN_BUFFER_FRAC), 2)
+    target_gross = round(p * PAYCHECK_GROSS_FRAC, 2)
+    skip = (pol == "B" and int(wins_completed) == 0)
+    want_gross = 0.0 if skip else target_gross
+    available = max(0.0, bal - min_post)
+    gross = round(min(want_gross, available), 2)
+    net = round(gross * (PAYCHECK_NET_FRAC / PAYCHECK_GROSS_FRAC), 2)
+    post = round(bal - gross, 2)
+    cushion = round(post - floor, 2)
+    return {
+        "policy": pol,
+        "win_number": int(wins_completed) + 1,
+        "principal": round(p, 2),
+        "floor": floor,
+        "min_post_payout_balance": min_post,
+        "balance_before": round(bal, 2),
+        "target_gross": target_gross,
+        "withdrawal_gross": gross,
+        "paycheck_net": net,
+        "skipped": bool(skip or gross <= 0.0),
+        "buffer_capped": bool(not skip and gross < want_gross - 1e-9),
+        "balance_after": post,
+        "cushion_above_floor_usd": cushion,
+        "buffer_pct_principal": round(100.0 * cushion / p, 4) if p > 0 else 0.0,
+        "post_payout_buffer_kept_usd": cushion,
+        "floor_held": post >= floor - 1e-9,
+        "min_buffer_held": post >= min_post - 1e-9,
+    }
+
+
+def phase_push_label(state: dict | None = None) -> str:
+    """Phone-push tag for the active phase (Scout Pro)."""
+    s = state or load_state()
+    if account_phase(s) != PHASE_FUNDED:
+        return "CONTEST"
+    if _contest_high_of(s) >= funded_win_line(s) - 1e-9:
+        return "FUNDED · PAYCHECK READY"
+    return "FUNDED · BUFFER BUILD"
 
 # Manual-click lag for the Funded forward sim (Dec 21 work order).
 # A hand-followed push fills 15-30 seconds later, priced off the next 1m
@@ -455,7 +622,9 @@ def save_state(tier: int, current_balance: float) -> dict:
                "hail_mary_count", "hail_mary_mode", "contest_id",
                "applied_trades", "applied_pnl_total", "applied_closes",
                "migration", "contest_high", "contest_high_at",
-               "last_scan_at"):
+               "last_scan_at", "phase", "principal", "funded_floor",
+               "funded_cycle_start", "funded_wins", "payout_policy",
+               "last_payout", "funded_from_contest"):
         if prev.get(_k) is not None:
             s[_k] = prev[_k]
     # THE HIGH-WATER MARK SURVIVES A CONSOLE BALANCE EDIT: a hand-entered
@@ -574,8 +743,10 @@ def win_rate_line_placeholder() -> None:
 
 
 def win_line(state: dict | None = None) -> float:
-    """The win line: the contest start +12% (11,200 on the 10k tier)."""
+    """The active phase target: contest +12%, or funded baseline +24% of P."""
     s = state or load_state()
+    if account_phase(s) == PHASE_FUNDED:
+        return funded_win_line(s)
     return round(float(s["contest_size"]) * (1.0 + PROFIT_TARGET_PCT / 100.0), 2)
 
 
@@ -599,6 +770,8 @@ def standing(state: dict | None = None) -> dict:
     so every surface (scanner log, console) grades the contest the same way.
     """
     s = state or load_state()
+    if account_phase(s) == PHASE_FUNDED:
+        return _funded_standing(s)
     start = float(s.get("contest_size") or s.get("start_balance") or 0.0)
     now = float(s["current_balance"])
     win = round(start * (1.0 + PROFIT_TARGET_PCT / 100.0), 2)
@@ -635,6 +808,8 @@ def standing(state: dict | None = None) -> dict:
     else:
         result = "ALIVE"
     return {
+        "phase": PHASE_CONTEST,
+        "phase_push_label": phase_push_label(s),
         "contest_size": round(start, 2),
         "current_balance": round(now, 2),
         "contest_high": round(high, 2),
@@ -1085,6 +1260,161 @@ def score_and_restart(tier: int | None = None) -> dict:
                        contest_size=float(s["current_balance"]), reason="win")
 
 
+def _funded_standing(s: dict) -> dict:
+    """Standing for a funded account: fixed floor, +24%-of-P target."""
+    p = funded_principal(s)
+    now = float(s["current_balance"])
+    high = _contest_high_of(s)
+    win = funded_win_line(s)
+    dead = funded_floor(s)
+    low = min(now, float(s.get("contest_low") or now))
+    won = high >= win - 1e-9
+    result = "PAYCHECK READY" if won else ("DEAD" if low <= dead else "BUFFER BUILD")
+    return {
+        "phase": PHASE_FUNDED,
+        "phase_push_label": phase_push_label(s),
+        "principal": round(p, 2),
+        "contest_size": round(p, 2),
+        "current_balance": round(now, 2),
+        "contest_high": round(high, 2),
+        "peak_balance": round(high, 2),
+        "contest_high_at": s.get("contest_high_at"),
+        "win_line": win,
+        "death_line": dead,
+        "funded_floor": dead,
+        "funded_cycle_start": round(funded_cycle_start(s), 2),
+        "funded_wins": int(s.get("funded_wins") or 0),
+        "payout_policy": str(s.get("payout_policy")
+                             or default_payout_policy(s.get("tier"))),
+        "target_pct": FUNDED_WIN_PCT,
+        "progress_pct": round(100.0 * (now / p - 1.0), 2) if p > 0 else 0.0,
+        "percent_to_win": (round(100.0 * (now - p) / (p * FUNDED_WIN_PCT / 100.0), 1)
+                           if p > 0 else 0.0),
+        "to_go_usd": round(max(win - now, 0.0), 2),
+        "buffer_usd": round(now - dead, 2),
+        "post_payout_buffer_usd": round(now - dead, 2),
+        "contest_low": round(low, 2),
+        "won": won,
+        "won_on_touch": won and now < win - 1e-9,
+        "dead_on_touch": low <= dead,
+        "result": result,
+        "survived": result != "DEAD",
+        "passed_window": False,
+        "window_days": None,
+        "window_start": None,
+        "window_end": None,
+        "days_remaining": None,
+        "window_closed": False,
+    }
+
+
+def promote_to_funded(tier: int | None = None,
+                      policy: str | None = None,
+                      contest_id: str | None = None) -> dict:
+    """Enter Funded Mode fresh at principal P with a fixed 0.97*P floor.
+
+    P is the tier's starting principal, not the contest's final balance.
+    """
+    s = load_state()
+    if tier is None:
+        tier = int(s.get("tier") or DEFAULT_TIER)
+    tier = int(tier) if int(tier) in TIERS else DEFAULT_TIER
+    p = float(TIERS[tier]["start"])
+    now_iso = datetime.now(MST).isoformat()
+    out = {
+        "phase": PHASE_FUNDED,
+        "tier": tier,
+        "principal": p,
+        "contest_size": p,
+        "current_balance": p,
+        "contest_high": p,
+        "contest_high_at": now_iso,
+        "contest_low": p,
+        "contest_low_at": now_iso,
+        "funded_floor": round(p * FUNDED_FLOOR_FRAC, 2),
+        "funded_cycle_start": p,
+        "funded_wins": 0,
+        "payout_policy": str(policy or default_payout_policy(tier)).upper(),
+        "funded_from_contest": str(s.get("contest_id") or ""),
+        "contest_id": contest_id or now_iso,
+        "updated_at": now_iso,
+    }
+    with _StateLock() as _lk:
+        if not _lk.held:
+            raise RuntimeError("account state busy -- retry in a moment")
+        _write_state(out)
+    return out
+
+
+start_funded = promote_to_funded
+
+
+def settle_funded_win(state: dict | None = None,
+                      policy: str | None = None,
+                      regime: str | None = None) -> dict:
+    """Settle one funded win with Policy A/B payout math; floor stays fixed.
+
+    Never ratchets the floor. Policy B skips the 1st paycheck. Later wins
+    pay 12% gross / 9.6% net of P while keeping floor + 12% of P.
+    """
+    s = dict(state) if state else load_state()
+    if account_phase(s) != PHASE_FUNDED:
+        raise ValueError("funded settlement needs a FUNDED account")
+    if _contest_high_of(s) < funded_win_line(s) - 1e-9:
+        raise ValueError(
+            f"funded win not reached: high {_contest_high_of(s):,.2f} < "
+            f"target {funded_win_line(s):,.2f}")
+    pol = policy or s.get("payout_policy") or default_payout_policy(s.get("tier"))
+    plan = funded_payout_plan(funded_principal(s),
+                              float(s.get("current_balance") or 0.0),
+                              int(s.get("funded_wins") or 0), pol,
+                              tier=s.get("tier"))
+    now_iso = datetime.now(MST).isoformat()
+    record = {
+        "payout_id": now_iso,
+        "contest_id": s.get("contest_id"),
+        "tier": s.get("tier"),
+        "regime": str(regime or s.get("regime") or "UNKNOWN"),
+        "high_before": round(_contest_high_of(s), 2),
+        "floor_before": funded_floor(s),
+        "settled_at": now_iso,
+        **plan,
+    }
+    with _StateLock() as _lk:
+        if not _lk.held:
+            raise RuntimeError("account state busy -- retry in a moment")
+        out = dict(s)
+        out["current_balance"] = plan["balance_after"]
+        out["contest_high"] = plan["balance_after"]
+        out["contest_high_at"] = now_iso
+        out["contest_low"] = plan["balance_after"]
+        out["contest_low_at"] = now_iso
+        out["funded_cycle_start"] = plan["balance_after"]
+        out["funded_wins"] = int(s.get("funded_wins") or 0) + 1
+        out["payout_policy"] = plan["policy"]
+        out["funded_floor"] = funded_floor(s)   # fixed, never ratcheted
+        out["last_payout"] = record
+        out["updated_at"] = now_iso
+        _write_state(out)
+    try:
+        FUNDED_HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with open(FUNDED_HISTORY_FILE, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, default=str) + "\n")
+    except OSError:
+        logging.getLogger(__name__).warning(
+            "funded paycheck record could not be appended: %s",
+            FUNDED_HISTORY_FILE)
+    try:
+        # Paper tournament observation: records live funded paychecks/wins
+        # with the active regime for daily Champion scoring and audit.
+        import funded_tournament as _ft
+        _ft.observe_champion_paycheck(record)
+    except Exception as _ft_exc:
+        logging.getLogger(__name__).warning(
+            "funded tournament paycheck observe failed: %s", _ft_exc)
+    return out
+
+
 def reanchor_after_win(state: dict | None = None) -> dict:
     """MARK THE CONTEST WON and RE-ANCHOR to the new balance (user rule, Nov 11).
 
@@ -1098,6 +1428,9 @@ def reanchor_after_win(state: dict | None = None) -> dict:
     tracking. Refuses below the win line, so it can never re-anchor early.
     """
     s = dict(state) if state else load_state()
+    if account_phase(s) == PHASE_FUNDED:
+        # Funded wins settle paychecks against the FIXED 0.97*P floor.
+        return settle_funded_win(s)
     # the TOUCH is the win: read the high-water mark, not the spot balance, so
     # a line crossed and given back still re-anchors instead of being refused
     if _contest_high_of(s) < win_line(s):
@@ -1699,8 +2032,10 @@ def _start_of_state(s: dict | None) -> float:
 
 
 def death_line(state: dict | None = None) -> float:
-    """The line: start - 3%. It NEVER moves, and never crashes."""
+    """The fixed floor: contest start -3%, funded 0.97 * P. Never moves."""
     s = state or load_state()
+    if account_phase(s) == PHASE_FUNDED:
+        return funded_floor(s)
     return _start_of_state(s) * (1.0 - MAX_LOSS_PCT / 100.0)
 
 
@@ -1959,7 +2294,9 @@ def record_racer_entry(*, key: str, pair: str, entry: float, size: float,
                        setting: dict | None = None,
                        note: str = "", push_ts: str | None = None,
                        lag_sec: float | None = None,
-                       cache_path=None) -> dict:
+                       cache_path=None,
+                       phase: str | None = None,
+                       regime: str | None = None) -> dict:
     if not key or not pair:
         raise ValueError("racer entry needs a key and pair")
     if float(entry) <= 0 or float(size) <= 0:
@@ -1983,6 +2320,8 @@ def record_racer_entry(*, key: str, pair: str, entry: float, size: float,
         "push_price": float(entry),
         "manual_fill": manual,
         "setting": dict(setting) if isinstance(setting, dict) else None,
+        "phase": str(phase or setting.get("phase") if isinstance(setting, dict) else phase or "CONTEST"),
+        "regime": str(regime or (setting.get("regime") if isinstance(setting, dict) else "") or ""),
         "note": str(note or "racer_live entry; fill unknown — price from entry push"),
     }
     with _StateLock() as _lk:
@@ -2010,7 +2349,9 @@ def record_racer_exit(*, key: str | None = None, pair: str,
                       note: str = "", dedupe_key: str | None = None,
                       contest_id: str | None = None,
                       lag_sec: float | None = None,
-                      cache_path=None) -> dict:
+                      cache_path=None,
+                      phase: str | None = None,
+                      regime: str | None = None) -> dict:
     """Write one racer close to contest_trades.jsonl and move the balance.
 
     Called once per closed racer trade (exit). The row is appended under the
@@ -2073,6 +2414,8 @@ def record_racer_exit(*, key: str | None = None, pair: str,
             "source": "racer_live",
             "price_source": "push_price",
             "racer_key": key,
+            "phase": str(phase or account_phase(s)),
+            "regime": str(regime or ""),
         }
         TRADES_FILE.parent.mkdir(parents=True, exist_ok=True)
         with open(TRADES_FILE, "a", encoding="utf-8") as _fh:
@@ -3142,6 +3485,13 @@ def observe_contest() -> dict:
         reasons.append(f"balance jump {residual:+.2f}")
     if contest_won(s):
         try:
+            if account_phase(s) == PHASE_FUNDED:
+                out = settle_funded_win(s)
+                _observer_mark(out, [])
+                logging.getLogger(__name__).warning(
+                    "FUNDED CHANGE: paycheck settled — floor fixed %.2f balance %.2f",
+                    funded_floor(out), float(out.get("current_balance") or 0))
+                return {"changed": True, "reason": "funded win", "state": out}
             out = reanchor_after_win(s)
             _observer_mark(out, [])
             logging.getLogger(__name__).warning(
@@ -3150,6 +3500,17 @@ def observe_contest() -> dict:
             return {"changed": True, "reason": "contest won", "state": out}
         except Exception as exc:
             logging.getLogger(__name__).warning("auto re-anchor failed: %s", exc)
+    if account_phase(s) == PHASE_FUNDED:
+        try:
+            # Safe auto-rollback: drawdown/floor guardrail on the funded book.
+            import funded_tournament as _ft
+            _ft.FundedTournament().rollback_check(
+                balance=float(s.get("current_balance") or 0.0),
+                principal=funded_principal(s),
+                high=_contest_high_of(s), auto=True)
+        except Exception as _rb_exc:
+            logging.getLogger(__name__).warning(
+                "funded tournament rollback check failed: %s", _rb_exc)
     if not reasons:
         _observer_mark(s, rows)
         return {"changed": False, "reason": "no change"}

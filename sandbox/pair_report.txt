@@ -1,0 +1,75 @@
+PAIR CORRELATION TABLE - front tape days 0-61 and 62-91 only
+Tape resolution 1m; returns on minutes where both coins traded.
+
+== learned top move-together pairs ==
+  BTC|ETH   corr +0.805 together  79.5% opposite  20.5% hour range +0.73..+0.87
+  ETH|SOL   corr +0.746 together  78.7% opposite  21.3% hour range +0.63..+0.83
+  BTC|SOL   corr +0.720 together  77.6% opposite  22.4% hour range +0.59..+0.80
+  SOL|XRP   corr +0.701 together  77.6% opposite  22.4% hour range +0.62..+0.77
+  ETH|XRP   corr +0.668 together  75.1% opposite  24.9% hour range +0.54..+0.77
+  ADA|SOL   corr +0.655 together  70.9% opposite  29.1% hour range +0.52..+0.89
+  ADA|XRP   corr +0.647 together  70.6% opposite  29.4% hour range +0.55..+0.81
+  BTC|XRP   corr +0.646 together  74.3% opposite  25.7% hour range +0.58..+0.74
+  SOL|SUI   corr +0.638 together  73.1% opposite  26.9% hour range +0.51..+0.77
+  ADA|SUI   corr +0.632 together  70.7% opposite  29.3% hour range +0.54..+0.74
+== learned top move-opposite pairs ==
+  TAO|TRX   corr +0.230 together  55.8% opposite  44.2% hour range +0.10..+0.52
+  TRX|XRP   corr +0.220 together  56.1% opposite  43.9% hour range +0.12..+0.35
+  SOL|TRX   corr +0.220 together  56.5% opposite  43.5% hour range +0.14..+0.29
+  TRX|UNI   corr +0.216 together  55.1% opposite  44.9% hour range +0.08..+0.57
+  NEAR|TRX  corr +0.209 together  55.1% opposite  44.9% hour range +0.08..+0.56
+  SUI|TRX   corr +0.202 together  57.2% opposite  42.8% hour range +0.13..+0.28
+  BTC|TRX   corr +0.200 together  57.0% opposite  43.0% hour range +0.09..+0.33
+  ETH|TRX   corr +0.174 together  56.5% opposite  43.5% hour range -0.06..+0.30
+  HYPE|TRX  corr +0.132 together  55.8% opposite  44.2% hour range +0.01..+0.22
+  TRX|ZEC   corr +0.111 together  54.6% opposite  45.4% hour range -0.08..+0.23
+
+== tune top move-together pairs ==
+  BTC|ETH   corr +0.858 together  82.4% opposite  17.6% hour range +0.82..+0.89
+  ETH|SOL   corr +0.838 together  82.7% opposite  17.3% hour range +0.77..+0.88
+  BTC|SOL   corr +0.818 together  81.2% opposite  18.8% hour range +0.72..+0.87
+  SOL|XRP   corr +0.795 together  79.4% opposite  20.6% hour range +0.71..+0.86
+  ETH|XRP   corr +0.781 together  76.7% opposite  23.3% hour range +0.69..+0.86
+  BTC|XRP   corr +0.760 together  75.8% opposite  24.2% hour range +0.68..+0.84
+  ADA|SUI   corr +0.755 together  74.7% opposite  25.3% hour range +0.59..+0.85
+  SOL|SUI   corr +0.746 together  76.2% opposite  23.8% hour range +0.63..+0.81
+  SUI|XRP   corr +0.719 together  74.0% opposite  26.0% hour range +0.60..+0.78
+  ETH|SUI   corr +0.718 together  73.8% opposite  26.2% hour range +0.56..+0.81
+== tune top move-opposite pairs ==
+  SUI|TRX   corr +0.056 together  56.0% opposite  44.0% hour range -0.01..+0.25
+  SOL|TRX   corr +0.055 together  55.3% opposite  44.7% hour range -0.02..+0.31
+  TRX|XRP   corr +0.052 together  54.8% opposite  45.2% hour range -0.03..+0.18
+  ADA|TRX   corr +0.051 together  55.7% opposite  44.3% hour range -0.04..+0.24
+  HYPE|TRX  corr +0.050 together  55.0% opposite  45.0% hour range -0.05..+0.29
+  ETH|TRX   corr +0.049 together  54.7% opposite  45.3% hour range -0.03..+0.27
+  TRX|ZEC   corr +0.039 together  54.6% opposite  45.4% hour range -0.03..+0.35
+  NEAR|TRX  corr +0.037 together  54.4% opposite  45.6% hour range -0.07..+0.18
+  TRX|UNI   corr +0.028 together  55.7% opposite  44.3% hour range -0.06..+0.17
+  TAO|TRX   corr +0.027 together  55.4% opposite  44.6% hour range -0.06..+0.26
+
+== Lead/lag (learned, 1m resolution) ==
+    ETH->HYPE  moves_together lag  0m hit 86.7% avg +1.296% n=60 corr +0.501
+    BTC->HYPE  moves_together lag  0m hit 80.0% avg +1.248% n=15 corr +0.494
+    ETH->UNI   moves_together lag  0m hit 76.7% avg +0.784% n=60 corr +0.445
+    ETH->ZEC   moves_together lag  0m hit 73.3% avg +0.249% n=60 corr +0.484
+   HYPE->UNI   moves_together lag  0m hit 72.4% avg +0.492% n=87 corr +0.353
+   HYPE->SUI   moves_together lag  0m hit 71.3% avg +0.824% n=87 corr +0.466
+   HYPE->NEAR  moves_together lag  0m hit 70.1% avg +0.546% n=87 corr +0.342
+    ETH->XRP   moves_together lag  0m hit 66.7% avg +0.735% n=60 corr +0.668
+    ETH->NEAR  moves_together lag  0m hit 66.7% avg +0.686% n=60 corr +0.391
+    BTC->ETH   moves_together lag  0m hit 66.7% avg +0.216% n=15 corr +0.805
+   HYPE->SOL   moves_together lag  0m hit 66.7% avg +0.141% n=87 corr +0.531
+   HYPE->TAO   moves_together lag  0m hit 63.2% avg +0.625% n=87 corr +0.403
+    SOL->TRX   moves_together lag  0m hit 62.2% avg -0.012% n=74 corr +0.220
+   AVAX->UNI   moves_together lag  0m hit 61.9% avg +0.113% n=126 corr +0.423
+    SOL->ZEC   moves_together lag  0m hit 60.8% avg -0.204% n=74 corr +0.502
+    BTC->UNI   moves_together lag  0m hit 60.0% avg +0.323% n=15 corr +0.418
+    BTC->ZEC   moves_together lag  0m hit 60.0% avg -0.008% n=15 corr +0.466
+    BTC->TRX   moves_together lag  0m hit 60.0% avg -0.026% n=15 corr +0.200
+    ETH->SOL   moves_together lag  0m hit 58.3% avg +0.492% n=60 corr +0.746
+    ETH->TAO   moves_together lag  0m hit 58.3% avg +0.267% n=60 corr +0.495
+    SOL->XRP   moves_together lag  0m hit 58.1% avg -0.191% n=74 corr +0.701
+    SOL->UNI   moves_together lag  0m hit 56.8% avg -0.567% n=74 corr +0.464
+    ETH->TRX   moves_together lag  0m hit 56.7% avg +0.028% n=60 corr +0.174
+    TAO->UNI   moves_together lag  0m hit 56.0% avg +0.092% n=175 corr +0.409
+    ADA->HYPE  moves_together lag  0m hit 56.0% avg +0.009% n=134 corr +0.486

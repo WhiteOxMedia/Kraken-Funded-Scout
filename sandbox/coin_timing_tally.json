@@ -1,0 +1,3314 @@
+{
+ "format": "scout_coin_timing_tally_v1",
+ "kind": "per_coin_late_early_entry_exit_tally",
+ "paper_only": true,
+ "sent": false,
+ "phone_push": false,
+ "live_config_changed": false,
+ "description": "Per-coin running late/early entry and exit tally on the 1m dip rule, one record per contest coin. Paper only; no live rule or book changed.",
+ "created_at": "2026-12-23T01:19:15.622827+00:00",
+ "updated_at": "2026-12-23T01:51:28+00:00",
+ "worker": "Rocky",
+ "branch": "sandbox-results",
+ "source_report": "sequence_2026_12_21/SEQUENCE_COIN_TIMING_TALLY_ROCKY_REPORT.md",
+ "source_json": "sequence_2026_12_21/sweep_out/sequence_coin_timing_tally_rocky.json",
+ "tally_method": "Same as the AVAX timing study 98338ef: next 1m open entry, 1m closes, 5-minute window for the early/late tag, flat 0.04% a side (0.08% round trip), tuned tape days 0..223 with holdout days 92..122 masked.",
+ "definitions": {
+  "entry_late": "cheapest price in the 5 minutes around the entry (entry price included) came before the entry",
+  "entry_early": "cheapest price in that window came after the entry",
+  "entry_on_time": "the entry price was the cheapest in the window",
+  "exit_late": "highest price in the 5 minutes around the exit (exit fill included) came before the exit",
+  "exit_early": "highest price in that window came after the exit",
+  "exit_on_time": "the exit fill was the highest in the window",
+  "minutes": "distance in minutes from the fill to the best price",
+  "percent": "how much cheaper the best buy was than the entry fill (entry) or how much higher the best sell was than the exit fill (exit)"
+ },
+ "thin_rule": "thin when trades < 10 or winners < 5 or losers < 5",
+ "shift_mark_rule": "marked when a shift's mean gain is at least +$0.25 per $1,000 trade for winners and for losers (at least 5 trades in each group); near_miss when both means are positive but below the bar",
+ "coin_order": [
+  "XRPUSD",
+  "SOLUSD",
+  "ETHUSD",
+  "BTCUSD",
+  "ADAUSD",
+  "HYPEUSD",
+  "SUIUSD",
+  "AVAXUSD",
+  "UNIUSD",
+  "NEARUSD",
+  "TAOUSD",
+  "TRXUSD",
+  "ZECUSD"
+ ],
+ "marked_coins": [],
+ "near_miss_coins": [
+  {
+   "coin": "XRPUSD",
+   "shift": "sell 1 minute later",
+   "winners_usd": 0.15,
+   "losers_usd": 0.27,
+   "min_usd": 0.15
+  },
+  {
+   "coin": "NEARUSD",
+   "shift": "sell 3 minutes later",
+   "winners_usd": 0.09,
+   "losers_usd": 0.04,
+   "min_usd": 0.04
+  },
+  {
+   "coin": "ZECUSD",
+   "shift": "sell 5 minutes later",
+   "winners_usd": 0.04,
+   "losers_usd": 0.06,
+   "min_usd": 0.04
+  },
+  {
+   "coin": "ETHUSD",
+   "shift": "wait 1 more minute after the turn up",
+   "winners_usd": 0.03,
+   "losers_usd": 2.29,
+   "min_usd": 0.03
+  },
+  {
+   "coin": "ADAUSD",
+   "shift": "sell 10 minutes later",
+   "winners_usd": 0.12,
+   "losers_usd": 0.01,
+   "min_usd": 0.01
+  },
+  {
+   "coin": "TAOUSD",
+   "shift": "sell 5 minutes later",
+   "winners_usd": 0.02,
+   "losers_usd": 0.01,
+   "min_usd": 0.01
+  }
+ ],
+ "thin_coins": [
+  "BTCUSD",
+  "TRXUSD"
+ ],
+ "strongest_readable": {
+  "coin": "ZECUSD",
+  "net_usd": 406.11
+ },
+ "weakest_readable": {
+  "coin": "SUIUSD",
+  "net_usd": -34.4
+ },
+ "coins": {
+  "XRPUSD": {
+   "coin": "XRPUSD",
+   "settings": {
+    "pullback_pct": 0.625,
+    "goal_pct": 5.0,
+    "stop_pct": 2.0,
+    "hold_min": 90,
+    "push_usd_ref": 0.1,
+    "has_own_rule": false
+   },
+   "source": "shared AVAX dip rule from the multi-coin watch-list pool (ad1da35 / c4e10e4): goal 5%, stop 2%, hold 90m, pullback 0.625%; no own-rule setting yet",
+   "own_spread_rt_pct": 0.0073,
+   "signals": 28,
+   "trades": 18,
+   "winners": 8,
+   "losers": 10,
+   "net_usd": -20.67,
+   "net_own_spread_usd": -7.59,
+   "winners_own_spread": 8,
+   "losers_own_spread": 10,
+   "outcomes": {
+    "time": 10,
+    "stop": 7,
+    "goal": 1
+   },
+   "fees_paid_usd": 14.4,
+   "thin": false,
+   "thin_reasons": [],
+   "groups": {
+    "losers": {
+     "n": 10,
+     "entry": {
+      "late": {
+       "n": 5,
+       "mean_min": 2.4,
+       "mean_pct": 1.86
+      },
+      "early": {
+       "n": 5,
+       "mean_min": 3.0,
+       "mean_pct": 1.77
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 7,
+       "mean_min": 4.29,
+       "mean_pct": 1.49
+      },
+      "early": {
+       "n": 3,
+       "mean_min": 3.0,
+       "mean_pct": 2.07
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     }
+    },
+    "winners": {
+     "n": 8,
+     "entry": {
+      "late": {
+       "n": 7,
+       "mean_min": 3.0,
+       "mean_pct": 1.23
+      },
+      "early": {
+       "n": 1,
+       "mean_min": 4.0,
+       "mean_pct": 1.3
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 2,
+       "mean_min": 5.0,
+       "mean_pct": 0.17
+      },
+      "early": {
+       "n": 5,
+       "mean_min": 2.8,
+       "mean_pct": 0.42
+      },
+      "on_time": {
+       "n": 1,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    }
+   },
+   "shift_scan": {
+    "readable": true,
+    "bar_usd": 0.25,
+    "marked": false,
+    "near_miss": true,
+    "best": {
+     "shift": "sell_+1",
+     "plain": "sell 1 minute later",
+     "kind": "sell",
+     "minutes": 1,
+     "winners_usd": 0.15,
+     "losers_usd": 0.27,
+     "min_usd": 0.15
+    },
+    "mark": "near_miss",
+    "shifts": [
+     {
+      "shift": "wait_1",
+      "plain": "wait 1 more minute after the turn up",
+      "kind": "wait",
+      "minutes": 1,
+      "winners_usd": -1.53,
+      "losers_usd": 3.48,
+      "min_usd": -1.53
+     },
+     {
+      "shift": "wait_3",
+      "plain": "wait 3 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 3,
+      "winners_usd": -1.45,
+      "losers_usd": 2.85,
+      "min_usd": -1.45
+     },
+     {
+      "shift": "wait_5",
+      "plain": "wait 5 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 5,
+      "winners_usd": -4.76,
+      "losers_usd": 0.81,
+      "min_usd": -4.76
+     },
+     {
+      "shift": "wait_10",
+      "plain": "wait 10 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 10,
+      "winners_usd": -7.67,
+      "losers_usd": 1.96,
+      "min_usd": -7.67
+     },
+     {
+      "shift": "sell_-10",
+      "plain": "sell 10 minutes earlier",
+      "kind": "sell",
+      "minutes": -10,
+      "winners_usd": -0.57,
+      "losers_usd": 1.71,
+      "min_usd": -0.57
+     },
+     {
+      "shift": "sell_-5",
+      "plain": "sell 5 minutes earlier",
+      "kind": "sell",
+      "minutes": -5,
+      "winners_usd": -0.53,
+      "losers_usd": 1.03,
+      "min_usd": -0.53
+     },
+     {
+      "shift": "sell_-3",
+      "plain": "sell 3 minutes earlier",
+      "kind": "sell",
+      "minutes": -3,
+      "winners_usd": -0.32,
+      "losers_usd": 0.69,
+      "min_usd": -0.32
+     },
+     {
+      "shift": "sell_-1",
+      "plain": "sell 1 minute earlier",
+      "kind": "sell",
+      "minutes": -1,
+      "winners_usd": -0.12,
+      "losers_usd": 0.39,
+      "min_usd": -0.12
+     },
+     {
+      "shift": "sell_+1",
+      "plain": "sell 1 minute later",
+      "kind": "sell",
+      "minutes": 1,
+      "winners_usd": 0.15,
+      "losers_usd": 0.27,
+      "min_usd": 0.15
+     },
+     {
+      "shift": "sell_+3",
+      "plain": "sell 3 minutes later",
+      "kind": "sell",
+      "minutes": 3,
+      "winners_usd": 0.01,
+      "losers_usd": 0.36,
+      "min_usd": 0.01
+     },
+     {
+      "shift": "sell_+5",
+      "plain": "sell 5 minutes later",
+      "kind": "sell",
+      "minutes": 5,
+      "winners_usd": -0.01,
+      "losers_usd": 0.37,
+      "min_usd": -0.01
+     },
+     {
+      "shift": "sell_+10",
+      "plain": "sell 10 minutes later",
+      "kind": "sell",
+      "minutes": 10,
+      "winners_usd": -0.28,
+      "losers_usd": 0.47,
+      "min_usd": -0.28
+     }
+    ]
+   },
+   "own_rule": {
+    "has_own_rule": true,
+    "working": true,
+    "model_id": "xrp_dip_w30_x2.5_p0.75_u0.50_g5_s3_h240",
+    "name": "xrp_dip_w30_x2.5_p0.75_u0.50_g5_s3_h240",
+    "status": "paper_rule_candidate",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "params": {
+     "window_min": 30,
+     "dip_pct": 2.5,
+     "pullback_share_of_dip": 0.3,
+     "pullback_pct": 0.75,
+     "push_usd": 0.5,
+     "goal_pct": 5.0,
+     "stop_pct": 3.0,
+     "hold_min": 240
+    },
+    "plain_rule": "Buy XRPUSD when the 1m close is 2.5% below the close 30 minutes before and then turns up 0.75% from the low; enter when the watch row shows +$0.50 profit (up to 240 minutes after the turn up); goal +5%, stop -3%, hold 240 minutes.",
+    "cost": {
+     "spread_rt_pct": 0.0073,
+     "depth": "tape volume; entry excess at bar high, exit excess at bar low"
+    },
+    "unseen_check_thin": false,
+    "record": {
+     "main": {
+      "trades": 37,
+      "wins": 17,
+      "passes": 19,
+      "median_days": 70.7507,
+      "floor_touches": 12,
+      "net_usd": 53.61,
+      "outcomes": {
+       "stop": 10,
+       "time": 23,
+       "goal": 4
+      },
+      "depth_drag_pct_mean": -0.0029,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.0
+     },
+     "unseen": {
+      "trades": 20,
+      "net_usd": 40.12,
+      "passes": 0,
+      "floor_touches": 7,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 10,
+       "stop": 6,
+       "goal": 4
+      }
+     }
+    },
+    "tested_settings": 9216,
+    "counting_settings": 1660,
+    "thin_settings": 240,
+    "recorded_at": "2026-12-23T01:51:28+00:00",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false
+   },
+   "has_own_rule": true
+  },
+  "SOLUSD": {
+   "coin": "SOLUSD",
+   "settings": {
+    "pullback_pct": 0.625,
+    "goal_pct": 5.0,
+    "stop_pct": 2.0,
+    "hold_min": 90,
+    "push_usd_ref": 0.1,
+    "has_own_rule": false
+   },
+   "source": "shared AVAX dip rule from the multi-coin watch-list pool (ad1da35 / c4e10e4): goal 5%, stop 2%, hold 90m, pullback 0.625%; no own-rule setting yet",
+   "own_spread_rt_pct": 0.014,
+   "signals": 36,
+   "trades": 26,
+   "winners": 13,
+   "losers": 13,
+   "net_usd": 73.55,
+   "net_own_spread_usd": 90.71,
+   "winners_own_spread": 13,
+   "losers_own_spread": 13,
+   "outcomes": {
+    "time": 17,
+    "stop": 7,
+    "goal": 2
+   },
+   "fees_paid_usd": 20.8,
+   "thin": false,
+   "thin_reasons": [],
+   "groups": {
+    "losers": {
+     "n": 13,
+     "entry": {
+      "late": {
+       "n": 7,
+       "mean_min": 3.86,
+       "mean_pct": 0.8
+      },
+      "early": {
+       "n": 6,
+       "mean_min": 3.83,
+       "mean_pct": 2.23
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 8,
+       "mean_min": 4.25,
+       "mean_pct": 1.74
+      },
+      "early": {
+       "n": 5,
+       "mean_min": 4.2,
+       "mean_pct": 0.21
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     }
+    },
+    "winners": {
+     "n": 13,
+     "entry": {
+      "late": {
+       "n": 11,
+       "mean_min": 2.73,
+       "mean_pct": 1.43
+      },
+      "early": {
+       "n": 2,
+       "mean_min": 3.0,
+       "mean_pct": 1.02
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 6,
+       "mean_min": 3.33,
+       "mean_pct": 0.27
+      },
+      "early": {
+       "n": 5,
+       "mean_min": 3.2,
+       "mean_pct": 0.68
+      },
+      "on_time": {
+       "n": 2,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    }
+   },
+   "shift_scan": {
+    "readable": true,
+    "bar_usd": 0.25,
+    "marked": false,
+    "near_miss": false,
+    "best": {
+     "shift": "sell_-1",
+     "plain": "sell 1 minute earlier",
+     "kind": "sell",
+     "minutes": -1,
+     "winners_usd": -0.05,
+     "losers_usd": 0.35,
+     "min_usd": -0.05
+    },
+    "mark": "no",
+    "shifts": [
+     {
+      "shift": "wait_1",
+      "plain": "wait 1 more minute after the turn up",
+      "kind": "wait",
+      "minutes": 1,
+      "winners_usd": -3.6,
+      "losers_usd": 1.47,
+      "min_usd": -3.6
+     },
+     {
+      "shift": "wait_3",
+      "plain": "wait 3 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 3,
+      "winners_usd": -3.7,
+      "losers_usd": 6.25,
+      "min_usd": -3.7
+     },
+     {
+      "shift": "wait_5",
+      "plain": "wait 5 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 5,
+      "winners_usd": -5.62,
+      "losers_usd": 4.94,
+      "min_usd": -5.62
+     },
+     {
+      "shift": "wait_10",
+      "plain": "wait 10 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 10,
+      "winners_usd": -6.5,
+      "losers_usd": 8.93,
+      "min_usd": -6.5
+     },
+     {
+      "shift": "sell_-10",
+      "plain": "sell 10 minutes earlier",
+      "kind": "sell",
+      "minutes": -10,
+      "winners_usd": -0.51,
+      "losers_usd": 1.5,
+      "min_usd": -0.51
+     },
+     {
+      "shift": "sell_-5",
+      "plain": "sell 5 minutes earlier",
+      "kind": "sell",
+      "minutes": -5,
+      "winners_usd": -0.36,
+      "losers_usd": 0.91,
+      "min_usd": -0.36
+     },
+     {
+      "shift": "sell_-3",
+      "plain": "sell 3 minutes earlier",
+      "kind": "sell",
+      "minutes": -3,
+      "winners_usd": -0.25,
+      "losers_usd": 0.34,
+      "min_usd": -0.25
+     },
+     {
+      "shift": "sell_-1",
+      "plain": "sell 1 minute earlier",
+      "kind": "sell",
+      "minutes": -1,
+      "winners_usd": -0.05,
+      "losers_usd": 0.35,
+      "min_usd": -0.05
+     },
+     {
+      "shift": "sell_+1",
+      "plain": "sell 1 minute later",
+      "kind": "sell",
+      "minutes": 1,
+      "winners_usd": -0.03,
+      "losers_usd": -0.28,
+      "min_usd": -0.28
+     },
+     {
+      "shift": "sell_+3",
+      "plain": "sell 3 minutes later",
+      "kind": "sell",
+      "minutes": 3,
+      "winners_usd": 0.18,
+      "losers_usd": -0.26,
+      "min_usd": -0.26
+     },
+     {
+      "shift": "sell_+5",
+      "plain": "sell 5 minutes later",
+      "kind": "sell",
+      "minutes": 5,
+      "winners_usd": 0.04,
+      "losers_usd": -0.2,
+      "min_usd": -0.2
+     },
+     {
+      "shift": "sell_+10",
+      "plain": "sell 10 minutes later",
+      "kind": "sell",
+      "minutes": 10,
+      "winners_usd": 0.05,
+      "losers_usd": -0.17,
+      "min_usd": -0.17
+     }
+    ]
+   },
+   "own_rule": {
+    "has_own_rule": true,
+    "working": true,
+    "model_id": "sol_dip_w30_x3_p0.3_u0.10_g3_s1.5_h90",
+    "name": "sol_dip_w30_x3_p0.3_u0.10_g3_s1.5_h90",
+    "status": "paper_rule_candidate",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "params": {
+     "window_min": 30,
+     "dip_pct": 3.0,
+     "pullback_share_of_dip": 0.1,
+     "pullback_pct": 0.3,
+     "push_usd": 0.1,
+     "goal_pct": 3.0,
+     "stop_pct": 1.5,
+     "hold_min": 90
+    },
+    "plain_rule": "Buy SOLUSD when the 1m close is 3% below the close 30 minutes before and then turns up 0.3% from the low; enter when the watch row shows +$0.10 profit (up to 90 minutes after the turn up); goal +3%, stop -1.5%, hold 90 minutes.",
+    "cost": {
+     "spread_rt_pct": 0.014,
+     "depth": "tape volume; entry excess at bar high, exit excess at bar low"
+    },
+    "unseen_check_thin": true,
+    "record": {
+     "main": {
+      "trades": 41,
+      "wins": 23,
+      "passes": 22,
+      "median_days": 75.9282,
+      "floor_touches": 9,
+      "net_usd": 216.86,
+      "outcomes": {
+       "time": 13,
+       "stop": 15,
+       "goal": 13
+      },
+      "depth_drag_pct_mean": -0.0018,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.0
+     },
+     "unseen": {
+      "trades": 5,
+      "net_usd": 31.12,
+      "passes": 0,
+      "floor_touches": 0,
+      "unseen_check_thin": true,
+      "outcomes": {
+       "goal": 1,
+       "stop": 1,
+       "time": 3
+      }
+     }
+    },
+    "tested_settings": 9216,
+    "counting_settings": 2924,
+    "thin_settings": 3908,
+    "recorded_at": "2026-12-23T01:51:28+00:00",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false
+   },
+   "has_own_rule": true
+  },
+  "ETHUSD": {
+   "coin": "ETHUSD",
+   "settings": {
+    "pullback_pct": 1.0,
+    "goal_pct": 8.0,
+    "stop_pct": 2.0,
+    "hold_min": 90,
+    "push_usd_ref": 0.1,
+    "has_own_rule": true
+   },
+   "source": "own-rule sweep 3055ca5 winner: goal 8%, stop 2%, hold 90m, pullback 1.000%, push $0.10",
+   "own_spread_rt_pct": 0.0064,
+   "signals": 24,
+   "trades": 20,
+   "winners": 13,
+   "losers": 7,
+   "net_usd": 222.65,
+   "net_own_spread_usd": 237.37,
+   "winners_own_spread": 14,
+   "losers_own_spread": 6,
+   "outcomes": {
+    "time": 14,
+    "stop": 4,
+    "goal": 2
+   },
+   "fees_paid_usd": 16.0,
+   "thin": false,
+   "thin_reasons": [],
+   "groups": {
+    "losers": {
+     "n": 7,
+     "entry": {
+      "late": {
+       "n": 6,
+       "mean_min": 3.67,
+       "mean_pct": 1.17
+      },
+      "early": {
+       "n": 1,
+       "mean_min": 5.0,
+       "mean_pct": 1.77
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 4,
+       "mean_min": 4.0,
+       "mean_pct": 0.85
+      },
+      "early": {
+       "n": 3,
+       "mean_min": 4.0,
+       "mean_pct": 1.28
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     }
+    },
+    "winners": {
+     "n": 13,
+     "entry": {
+      "late": {
+       "n": 12,
+       "mean_min": 3.92,
+       "mean_pct": 1.22
+      },
+      "early": {
+       "n": 1,
+       "mean_min": 4.0,
+       "mean_pct": 1.27
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 11,
+       "mean_min": 4.09,
+       "mean_pct": 0.24
+      },
+      "early": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      },
+      "on_time": {
+       "n": 2,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    }
+   },
+   "shift_scan": {
+    "readable": true,
+    "bar_usd": 0.25,
+    "marked": false,
+    "near_miss": true,
+    "best": {
+     "shift": "wait_1",
+     "plain": "wait 1 more minute after the turn up",
+     "kind": "wait",
+     "minutes": 1,
+     "winners_usd": 0.03,
+     "losers_usd": 2.29,
+     "min_usd": 0.03
+    },
+    "mark": "near_miss",
+    "shifts": [
+     {
+      "shift": "wait_1",
+      "plain": "wait 1 more minute after the turn up",
+      "kind": "wait",
+      "minutes": 1,
+      "winners_usd": 0.03,
+      "losers_usd": 2.29,
+      "min_usd": 0.03
+     },
+     {
+      "shift": "wait_3",
+      "plain": "wait 3 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 3,
+      "winners_usd": -0.53,
+      "losers_usd": 3.29,
+      "min_usd": -0.53
+     },
+     {
+      "shift": "wait_5",
+      "plain": "wait 5 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 5,
+      "winners_usd": -2.68,
+      "losers_usd": 3.89,
+      "min_usd": -2.68
+     },
+     {
+      "shift": "wait_10",
+      "plain": "wait 10 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 10,
+      "winners_usd": -4.76,
+      "losers_usd": 5.43,
+      "min_usd": -4.76
+     },
+     {
+      "shift": "sell_-10",
+      "plain": "sell 10 minutes earlier",
+      "kind": "sell",
+      "minutes": -10,
+      "winners_usd": -0.46,
+      "losers_usd": 0.83,
+      "min_usd": -0.46
+     },
+     {
+      "shift": "sell_-5",
+      "plain": "sell 5 minutes earlier",
+      "kind": "sell",
+      "minutes": -5,
+      "winners_usd": -0.21,
+      "losers_usd": 0.73,
+      "min_usd": -0.21
+     },
+     {
+      "shift": "sell_-3",
+      "plain": "sell 3 minutes earlier",
+      "kind": "sell",
+      "minutes": -3,
+      "winners_usd": -0.23,
+      "losers_usd": 0.64,
+      "min_usd": -0.23
+     },
+     {
+      "shift": "sell_-1",
+      "plain": "sell 1 minute earlier",
+      "kind": "sell",
+      "minutes": -1,
+      "winners_usd": -0.21,
+      "losers_usd": 0.36,
+      "min_usd": -0.21
+     },
+     {
+      "shift": "sell_+1",
+      "plain": "sell 1 minute later",
+      "kind": "sell",
+      "minutes": 1,
+      "winners_usd": -0.13,
+      "losers_usd": 0.02,
+      "min_usd": -0.13
+     },
+     {
+      "shift": "sell_+3",
+      "plain": "sell 3 minutes later",
+      "kind": "sell",
+      "minutes": 3,
+      "winners_usd": -0.13,
+      "losers_usd": 0.25,
+      "min_usd": -0.13
+     },
+     {
+      "shift": "sell_+5",
+      "plain": "sell 5 minutes later",
+      "kind": "sell",
+      "minutes": 5,
+      "winners_usd": -0.22,
+      "losers_usd": 0.48,
+      "min_usd": -0.22
+     },
+     {
+      "shift": "sell_+10",
+      "plain": "sell 10 minutes later",
+      "kind": "sell",
+      "minutes": 10,
+      "winners_usd": -0.28,
+      "losers_usd": 0.46,
+      "min_usd": -0.28
+     }
+    ]
+   }
+  },
+  "BTCUSD": {
+   "coin": "BTCUSD",
+   "settings": {
+    "pullback_pct": 0.625,
+    "goal_pct": 5.0,
+    "stop_pct": 2.0,
+    "hold_min": 90,
+    "push_usd_ref": 0.1,
+    "has_own_rule": false
+   },
+   "source": "shared AVAX dip rule from the multi-coin watch-list pool (ad1da35 / c4e10e4): goal 5%, stop 2%, hold 90m, pullback 0.625%; no own-rule setting yet",
+   "own_spread_rt_pct": 0.0002,
+   "signals": 7,
+   "trades": 7,
+   "winners": 5,
+   "losers": 2,
+   "net_usd": 41.05,
+   "net_own_spread_usd": 46.63,
+   "winners_own_spread": 5,
+   "losers_own_spread": 2,
+   "outcomes": {
+    "time": 5,
+    "stop": 1,
+    "goal": 1
+   },
+   "fees_paid_usd": 5.6,
+   "thin": true,
+   "thin_reasons": [
+    "trades 7 < 10",
+    "losers 2 < 5"
+   ],
+   "groups": {
+    "losers": {
+     "n": 2,
+     "entry": {
+      "late": {
+       "n": 2,
+       "mean_min": 2.0,
+       "mean_pct": 1.54
+      },
+      "early": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 2,
+       "mean_min": 4.5,
+       "mean_pct": 0.72
+      },
+      "early": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     }
+    },
+    "winners": {
+     "n": 5,
+     "entry": {
+      "late": {
+       "n": 5,
+       "mean_min": 3.6,
+       "mean_pct": 0.6
+      },
+      "early": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 2,
+       "mean_min": 2.5,
+       "mean_pct": 0.38
+      },
+      "early": {
+       "n": 2,
+       "mean_min": 3.5,
+       "mean_pct": 0.37
+      },
+      "on_time": {
+       "n": 1,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    }
+   },
+   "shift_scan": {
+    "readable": false,
+    "bar_usd": 0.25,
+    "marked": false,
+    "near_miss": false,
+    "best": null,
+    "mark": "thin",
+    "shifts": []
+   },
+   "own_rule": {
+    "has_own_rule": true,
+    "working": true,
+    "model_id": "btc_dip_w15_x1.5_p0.3_u0.10_g3_s2_h90",
+    "name": "btc_dip_w15_x1.5_p0.3_u0.10_g3_s2_h90",
+    "status": "paper_rule_candidate",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "params": {
+     "window_min": 15,
+     "dip_pct": 1.5,
+     "pullback_share_of_dip": 0.2,
+     "pullback_pct": 0.3,
+     "push_usd": 0.1,
+     "goal_pct": 3.0,
+     "stop_pct": 2.0,
+     "hold_min": 90
+    },
+    "plain_rule": "Buy BTCUSD when the 1m close is 1.5% below the close 15 minutes before and then turns up 0.3% from the low; enter when the watch row shows +$0.10 profit (up to 90 minutes after the turn up); goal +3%, stop -2%, hold 90 minutes.",
+    "cost": {
+     "spread_rt_pct": 0.0002,
+     "depth": "tape volume; entry excess at bar high, exit excess at bar low"
+    },
+    "unseen_check_thin": true,
+    "record": {
+     "main": {
+      "trades": 55,
+      "wins": 28,
+      "passes": 18,
+      "median_days": 93.1063,
+      "floor_touches": 8,
+      "net_usd": 156.59,
+      "outcomes": {
+       "time": 44,
+       "stop": 6,
+       "goal": 5
+      },
+      "depth_drag_pct_mean": 0.0,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.0
+     },
+     "unseen": {
+      "trades": 5,
+      "net_usd": 6.25,
+      "passes": 0,
+      "floor_touches": 0,
+      "unseen_check_thin": true,
+      "outcomes": {
+       "time": 5
+      }
+     }
+    },
+    "tested_settings": 9216,
+    "counting_settings": 564,
+    "thin_settings": 7056,
+    "recorded_at": "2026-12-23T01:51:28+00:00",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false
+   },
+   "has_own_rule": true
+  },
+  "ADAUSD": {
+   "coin": "ADAUSD",
+   "settings": {
+    "pullback_pct": 0.625,
+    "goal_pct": 3.0,
+    "stop_pct": 1.5,
+    "hold_min": 90,
+    "push_usd_ref": 1.0,
+    "has_own_rule": true
+   },
+   "source": "own-rule sweep 3055ca5 winner: goal 3%, stop 1.5%, hold 90m, pullback 0.625%, push $1.00 (also d400b0b, 873d242)",
+   "own_spread_rt_pct": 0.05785,
+   "signals": 41,
+   "trades": 31,
+   "winners": 14,
+   "losers": 17,
+   "net_usd": 74.27,
+   "net_own_spread_usd": 81.14,
+   "winners_own_spread": 14,
+   "losers_own_spread": 17,
+   "outcomes": {
+    "stop": 11,
+    "time": 14,
+    "goal": 6
+   },
+   "fees_paid_usd": 24.8,
+   "thin": false,
+   "thin_reasons": [],
+   "groups": {
+    "losers": {
+     "n": 17,
+     "entry": {
+      "late": {
+       "n": 12,
+       "mean_min": 3.33,
+       "mean_pct": 0.89
+      },
+      "early": {
+       "n": 5,
+       "mean_min": 4.2,
+       "mean_pct": 2.15
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 14,
+       "mean_min": 3.93,
+       "mean_pct": 0.93
+      },
+      "early": {
+       "n": 3,
+       "mean_min": 2.67,
+       "mean_pct": 0.98
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     }
+    },
+    "winners": {
+     "n": 14,
+     "entry": {
+      "late": {
+       "n": 14,
+       "mean_min": 3.0,
+       "mean_pct": 1.17
+      },
+      "early": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 6,
+       "mean_min": 3.83,
+       "mean_pct": 0.34
+      },
+      "early": {
+       "n": 8,
+       "mean_min": 3.62,
+       "mean_pct": 0.54
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     }
+    }
+   },
+   "shift_scan": {
+    "readable": true,
+    "bar_usd": 0.25,
+    "marked": false,
+    "near_miss": true,
+    "best": {
+     "shift": "sell_+10",
+     "plain": "sell 10 minutes later",
+     "kind": "sell",
+     "minutes": 10,
+     "winners_usd": 0.12,
+     "losers_usd": 0.01,
+     "min_usd": 0.01
+    },
+    "mark": "near_miss",
+    "shifts": [
+     {
+      "shift": "wait_1",
+      "plain": "wait 1 more minute after the turn up",
+      "kind": "wait",
+      "minutes": 1,
+      "winners_usd": -4.21,
+      "losers_usd": -0.45,
+      "min_usd": -4.21
+     },
+     {
+      "shift": "wait_3",
+      "plain": "wait 3 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 3,
+      "winners_usd": -4.3,
+      "losers_usd": 2.87,
+      "min_usd": -4.3
+     },
+     {
+      "shift": "wait_5",
+      "plain": "wait 5 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 5,
+      "winners_usd": -6.56,
+      "losers_usd": 4.35,
+      "min_usd": -6.56
+     },
+     {
+      "shift": "wait_10",
+      "plain": "wait 10 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 10,
+      "winners_usd": -9.84,
+      "losers_usd": 4.43,
+      "min_usd": -9.84
+     },
+     {
+      "shift": "sell_-10",
+      "plain": "sell 10 minutes earlier",
+      "kind": "sell",
+      "minutes": -10,
+      "winners_usd": -0.63,
+      "losers_usd": 1.18,
+      "min_usd": -0.63
+     },
+     {
+      "shift": "sell_-5",
+      "plain": "sell 5 minutes earlier",
+      "kind": "sell",
+      "minutes": -5,
+      "winners_usd": -0.6,
+      "losers_usd": 0.75,
+      "min_usd": -0.6
+     },
+     {
+      "shift": "sell_-3",
+      "plain": "sell 3 minutes earlier",
+      "kind": "sell",
+      "minutes": -3,
+      "winners_usd": -0.37,
+      "losers_usd": 0.43,
+      "min_usd": -0.37
+     },
+     {
+      "shift": "sell_-1",
+      "plain": "sell 1 minute earlier",
+      "kind": "sell",
+      "minutes": -1,
+      "winners_usd": -0.14,
+      "losers_usd": 0.34,
+      "min_usd": -0.14
+     },
+     {
+      "shift": "sell_+1",
+      "plain": "sell 1 minute later",
+      "kind": "sell",
+      "minutes": 1,
+      "winners_usd": 0.11,
+      "losers_usd": -0.11,
+      "min_usd": -0.11
+     },
+     {
+      "shift": "sell_+3",
+      "plain": "sell 3 minutes later",
+      "kind": "sell",
+      "minutes": 3,
+      "winners_usd": 0.01,
+      "losers_usd": -0.11,
+      "min_usd": -0.11
+     },
+     {
+      "shift": "sell_+5",
+      "plain": "sell 5 minutes later",
+      "kind": "sell",
+      "minutes": 5,
+      "winners_usd": 0.0,
+      "losers_usd": -0.13,
+      "min_usd": -0.13
+     },
+     {
+      "shift": "sell_+10",
+      "plain": "sell 10 minutes later",
+      "kind": "sell",
+      "minutes": 10,
+      "winners_usd": 0.12,
+      "losers_usd": 0.01,
+      "min_usd": 0.01
+     }
+    ]
+   }
+  },
+  "HYPEUSD": {
+   "coin": "HYPEUSD",
+   "settings": {
+    "pullback_pct": 0.5,
+    "goal_pct": 5.0,
+    "stop_pct": 3.0,
+    "hold_min": 120,
+    "push_usd_ref": 0.1,
+    "has_own_rule": true
+   },
+   "source": "own-rule sweep 3055ca5 winner: goal 5%, stop 3%, hold 120m, pullback 0.500%, push $0.10",
+   "own_spread_rt_pct": 0.0226,
+   "signals": 73,
+   "trades": 51,
+   "winners": 27,
+   "losers": 24,
+   "net_usd": 279.28,
+   "net_own_spread_usd": 308.55,
+   "winners_own_spread": 28,
+   "losers_own_spread": 23,
+   "outcomes": {
+    "time": 29,
+    "goal": 9,
+    "stop": 13
+   },
+   "fees_paid_usd": 40.8,
+   "thin": false,
+   "thin_reasons": [],
+   "groups": {
+    "losers": {
+     "n": 24,
+     "entry": {
+      "late": {
+       "n": 16,
+       "mean_min": 3.31,
+       "mean_pct": 0.73
+      },
+      "early": {
+       "n": 8,
+       "mean_min": 3.25,
+       "mean_pct": 1.43
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 16,
+       "mean_min": 3.75,
+       "mean_pct": 1.33
+      },
+      "early": {
+       "n": 8,
+       "mean_min": 2.88,
+       "mean_pct": 0.57
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     }
+    },
+    "winners": {
+     "n": 27,
+     "entry": {
+      "late": {
+       "n": 21,
+       "mean_min": 2.81,
+       "mean_pct": 0.88
+      },
+      "early": {
+       "n": 6,
+       "mean_min": 1.67,
+       "mean_pct": 0.8
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 7,
+       "mean_min": 3.43,
+       "mean_pct": 0.3
+      },
+      "early": {
+       "n": 16,
+       "mean_min": 2.56,
+       "mean_pct": 0.35
+      },
+      "on_time": {
+       "n": 4,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    }
+   },
+   "shift_scan": {
+    "readable": true,
+    "bar_usd": 0.25,
+    "marked": false,
+    "near_miss": false,
+    "best": {
+     "shift": "sell_+1",
+     "plain": "sell 1 minute later",
+     "kind": "sell",
+     "minutes": 1,
+     "winners_usd": 0.0,
+     "losers_usd": 0.18,
+     "min_usd": 0.0
+    },
+    "mark": "no",
+    "shifts": [
+     {
+      "shift": "wait_1",
+      "plain": "wait 1 more minute after the turn up",
+      "kind": "wait",
+      "minutes": 1,
+      "winners_usd": -1.59,
+      "losers_usd": 2.9,
+      "min_usd": -1.59
+     },
+     {
+      "shift": "wait_3",
+      "plain": "wait 3 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 3,
+      "winners_usd": -3.12,
+      "losers_usd": 2.69,
+      "min_usd": -3.12
+     },
+     {
+      "shift": "wait_5",
+      "plain": "wait 5 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 5,
+      "winners_usd": -5.43,
+      "losers_usd": 2.76,
+      "min_usd": -5.43
+     },
+     {
+      "shift": "wait_10",
+      "plain": "wait 10 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 10,
+      "winners_usd": -7.5,
+      "losers_usd": 3.73,
+      "min_usd": -7.5
+     },
+     {
+      "shift": "sell_-10",
+      "plain": "sell 10 minutes earlier",
+      "kind": "sell",
+      "minutes": -10,
+      "winners_usd": -0.85,
+      "losers_usd": 1.23,
+      "min_usd": -0.85
+     },
+     {
+      "shift": "sell_-5",
+      "plain": "sell 5 minutes earlier",
+      "kind": "sell",
+      "minutes": -5,
+      "winners_usd": -0.77,
+      "losers_usd": 0.87,
+      "min_usd": -0.77
+     },
+     {
+      "shift": "sell_-3",
+      "plain": "sell 3 minutes earlier",
+      "kind": "sell",
+      "minutes": -3,
+      "winners_usd": -0.42,
+      "losers_usd": 0.73,
+      "min_usd": -0.42
+     },
+     {
+      "shift": "sell_-1",
+      "plain": "sell 1 minute earlier",
+      "kind": "sell",
+      "minutes": -1,
+      "winners_usd": -0.16,
+      "losers_usd": 0.24,
+      "min_usd": -0.16
+     },
+     {
+      "shift": "sell_+1",
+      "plain": "sell 1 minute later",
+      "kind": "sell",
+      "minutes": 1,
+      "winners_usd": 0.0,
+      "losers_usd": 0.18,
+      "min_usd": 0.0
+     },
+     {
+      "shift": "sell_+3",
+      "plain": "sell 3 minutes later",
+      "kind": "sell",
+      "minutes": 3,
+      "winners_usd": -0.11,
+      "losers_usd": 0.22,
+      "min_usd": -0.11
+     },
+     {
+      "shift": "sell_+5",
+      "plain": "sell 5 minutes later",
+      "kind": "sell",
+      "minutes": 5,
+      "winners_usd": -0.11,
+      "losers_usd": 0.18,
+      "min_usd": -0.11
+     },
+     {
+      "shift": "sell_+10",
+      "plain": "sell 10 minutes later",
+      "kind": "sell",
+      "minutes": 10,
+      "winners_usd": -0.07,
+      "losers_usd": 0.32,
+      "min_usd": -0.07
+     }
+    ]
+   }
+  },
+  "SUIUSD": {
+   "coin": "SUIUSD",
+   "settings": {
+    "pullback_pct": 0.625,
+    "goal_pct": 5.0,
+    "stop_pct": 2.0,
+    "hold_min": 90,
+    "push_usd_ref": 0.1,
+    "has_own_rule": false
+   },
+   "source": "shared AVAX dip rule from the multi-coin watch-list pool (ad1da35 / c4e10e4): goal 5%, stop 2%, hold 90m, pullback 0.625%; no own-rule setting yet",
+   "own_spread_rt_pct": 0.0208,
+   "signals": 63,
+   "trades": 50,
+   "winners": 26,
+   "losers": 24,
+   "net_usd": -34.4,
+   "net_own_spread_usd": -4.8,
+   "winners_own_spread": 26,
+   "losers_own_spread": 24,
+   "outcomes": {
+    "stop": 15,
+    "time": 33,
+    "goal": 2
+   },
+   "fees_paid_usd": 40.0,
+   "thin": false,
+   "thin_reasons": [],
+   "groups": {
+    "losers": {
+     "n": 24,
+     "entry": {
+      "late": {
+       "n": 19,
+       "mean_min": 2.95,
+       "mean_pct": 0.86
+      },
+      "early": {
+       "n": 5,
+       "mean_min": 3.2,
+       "mean_pct": 1.99
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 16,
+       "mean_min": 3.62,
+       "mean_pct": 1.22
+      },
+      "early": {
+       "n": 7,
+       "mean_min": 3.29,
+       "mean_pct": 0.76
+      },
+      "on_time": {
+       "n": 1,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    },
+    "winners": {
+     "n": 26,
+     "entry": {
+      "late": {
+       "n": 23,
+       "mean_min": 2.61,
+       "mean_pct": 1.23
+      },
+      "early": {
+       "n": 3,
+       "mean_min": 2.67,
+       "mean_pct": 0.89
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 14,
+       "mean_min": 2.86,
+       "mean_pct": 0.22
+      },
+      "early": {
+       "n": 11,
+       "mean_min": 3.55,
+       "mean_pct": 0.47
+      },
+      "on_time": {
+       "n": 1,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    }
+   },
+   "shift_scan": {
+    "readable": true,
+    "bar_usd": 0.25,
+    "marked": false,
+    "near_miss": false,
+    "best": {
+     "shift": "sell_-1",
+     "plain": "sell 1 minute earlier",
+     "kind": "sell",
+     "minutes": -1,
+     "winners_usd": -0.05,
+     "losers_usd": 0.33,
+     "min_usd": -0.05
+    },
+    "mark": "no",
+    "shifts": [
+     {
+      "shift": "wait_1",
+      "plain": "wait 1 more minute after the turn up",
+      "kind": "wait",
+      "minutes": 1,
+      "winners_usd": -0.57,
+      "losers_usd": -0.21,
+      "min_usd": -0.57
+     },
+     {
+      "shift": "wait_3",
+      "plain": "wait 3 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 3,
+      "winners_usd": -0.87,
+      "losers_usd": 0.1,
+      "min_usd": -0.87
+     },
+     {
+      "shift": "wait_5",
+      "plain": "wait 5 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 5,
+      "winners_usd": -3.07,
+      "losers_usd": 0.66,
+      "min_usd": -3.07
+     },
+     {
+      "shift": "wait_10",
+      "plain": "wait 10 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 10,
+      "winners_usd": -5.12,
+      "losers_usd": 2.26,
+      "min_usd": -5.12
+     },
+     {
+      "shift": "sell_-10",
+      "plain": "sell 10 minutes earlier",
+      "kind": "sell",
+      "minutes": -10,
+      "winners_usd": -0.29,
+      "losers_usd": 1.4,
+      "min_usd": -0.29
+     },
+     {
+      "shift": "sell_-5",
+      "plain": "sell 5 minutes earlier",
+      "kind": "sell",
+      "minutes": -5,
+      "winners_usd": -0.21,
+      "losers_usd": 0.79,
+      "min_usd": -0.21
+     },
+     {
+      "shift": "sell_-3",
+      "plain": "sell 3 minutes earlier",
+      "kind": "sell",
+      "minutes": -3,
+      "winners_usd": -0.07,
+      "losers_usd": 0.69,
+      "min_usd": -0.07
+     },
+     {
+      "shift": "sell_-1",
+      "plain": "sell 1 minute earlier",
+      "kind": "sell",
+      "minutes": -1,
+      "winners_usd": -0.05,
+      "losers_usd": 0.33,
+      "min_usd": -0.05
+     },
+     {
+      "shift": "sell_+1",
+      "plain": "sell 1 minute later",
+      "kind": "sell",
+      "minutes": 1,
+      "winners_usd": 0.01,
+      "losers_usd": -0.05,
+      "min_usd": -0.05
+     },
+     {
+      "shift": "sell_+3",
+      "plain": "sell 3 minutes later",
+      "kind": "sell",
+      "minutes": 3,
+      "winners_usd": 0.04,
+      "losers_usd": -0.15,
+      "min_usd": -0.15
+     },
+     {
+      "shift": "sell_+5",
+      "plain": "sell 5 minutes later",
+      "kind": "sell",
+      "minutes": 5,
+      "winners_usd": 0.06,
+      "losers_usd": -0.11,
+      "min_usd": -0.11
+     },
+     {
+      "shift": "sell_+10",
+      "plain": "sell 10 minutes later",
+      "kind": "sell",
+      "minutes": 10,
+      "winners_usd": -0.05,
+      "losers_usd": 0.24,
+      "min_usd": -0.05
+     }
+    ]
+   },
+   "own_rule": {
+    "has_own_rule": true,
+    "working": true,
+    "model_id": "sui_dip_w30_x3_p0.6_u0.10_g3_s3_h240",
+    "name": "sui_dip_w30_x3_p0.6_u0.10_g3_s3_h240",
+    "status": "paper_rule_candidate",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "params": {
+     "window_min": 30,
+     "dip_pct": 3.0,
+     "pullback_share_of_dip": 0.2,
+     "pullback_pct": 0.6,
+     "push_usd": 0.1,
+     "goal_pct": 3.0,
+     "stop_pct": 3.0,
+     "hold_min": 240
+    },
+    "plain_rule": "Buy SUIUSD when the 1m close is 3% below the close 30 minutes before and then turns up 0.6% from the low; enter when the watch row shows +$0.10 profit (up to 240 minutes after the turn up); goal +3%, stop -3%, hold 240 minutes.",
+    "cost": {
+     "spread_rt_pct": 0.0208,
+     "depth": "tape volume; entry excess at bar high, exit excess at bar low"
+    },
+    "unseen_check_thin": false,
+    "record": {
+     "main": {
+      "trades": 54,
+      "wins": 35,
+      "passes": 26,
+      "median_days": 58.75,
+      "floor_touches": 9,
+      "net_usd": 262.78,
+      "outcomes": {
+       "time": 22,
+       "goal": 19,
+       "stop": 13
+      },
+      "depth_drag_pct_mean": -0.0069,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.0
+     },
+     "unseen": {
+      "trades": 16,
+      "net_usd": 100.03,
+      "passes": 2,
+      "floor_touches": 3,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 9,
+       "goal": 5,
+       "stop": 2
+      }
+     }
+    },
+    "tested_settings": 9216,
+    "counting_settings": 6485,
+    "thin_settings": 0,
+    "recorded_at": "2026-12-23T01:51:28+00:00",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false
+   },
+   "has_own_rule": true
+  },
+  "AVAXUSD": {
+   "coin": "AVAXUSD",
+   "settings": {
+    "pullback_pct": 0.625,
+    "goal_pct": 5.0,
+    "stop_pct": 2.0,
+    "hold_min": 90,
+    "push_usd_ref": 0.1,
+    "has_own_rule": true
+   },
+   "source": "live h90 paper book watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h90; frozen rule 98338ef / ad2789b control",
+   "own_spread_rt_pct": 0.03485,
+   "signals": 47,
+   "trades": 32,
+   "winners": 22,
+   "losers": 10,
+   "net_usd": 309.28,
+   "net_own_spread_usd": 323.72,
+   "winners_own_spread": 23,
+   "losers_own_spread": 9,
+   "outcomes": {
+    "time": 24,
+    "stop": 5,
+    "goal": 3
+   },
+   "fees_paid_usd": 25.6,
+   "thin": false,
+   "thin_reasons": [],
+   "groups": {
+    "losers": {
+     "n": 10,
+     "entry": {
+      "late": {
+       "n": 4,
+       "mean_min": 4.0,
+       "mean_pct": 0.91
+      },
+      "early": {
+       "n": 5,
+       "mean_min": 3.2,
+       "mean_pct": 1.82
+      },
+      "on_time": {
+       "n": 1,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 7,
+       "mean_min": 3.86,
+       "mean_pct": 1.31
+      },
+      "early": {
+       "n": 3,
+       "mean_min": 3.67,
+       "mean_pct": 0.23
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     }
+    },
+    "winners": {
+     "n": 22,
+     "entry": {
+      "late": {
+       "n": 20,
+       "mean_min": 2.95,
+       "mean_pct": 1.23
+      },
+      "early": {
+       "n": 2,
+       "mean_min": 3.0,
+       "mean_pct": 0.96
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 12,
+       "mean_min": 3.33,
+       "mean_pct": 0.22
+      },
+      "early": {
+       "n": 7,
+       "mean_min": 3.57,
+       "mean_pct": 0.46
+      },
+      "on_time": {
+       "n": 3,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    }
+   },
+   "shift_scan": {
+    "readable": true,
+    "bar_usd": 0.25,
+    "marked": false,
+    "near_miss": false,
+    "best": {
+     "shift": "sell_+3",
+     "plain": "sell 3 minutes later",
+     "kind": "sell",
+     "minutes": 3,
+     "winners_usd": -0.06,
+     "losers_usd": -0.06,
+     "min_usd": -0.06
+    },
+    "mark": "no",
+    "shifts": [
+     {
+      "shift": "wait_1",
+      "plain": "wait 1 more minute after the turn up",
+      "kind": "wait",
+      "minutes": 1,
+      "winners_usd": -1.57,
+      "losers_usd": 2.0,
+      "min_usd": -1.57
+     },
+     {
+      "shift": "wait_3",
+      "plain": "wait 3 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 3,
+      "winners_usd": -1.52,
+      "losers_usd": 6.59,
+      "min_usd": -1.52
+     },
+     {
+      "shift": "wait_5",
+      "plain": "wait 5 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 5,
+      "winners_usd": -2.76,
+      "losers_usd": 6.81,
+      "min_usd": -2.76
+     },
+     {
+      "shift": "wait_10",
+      "plain": "wait 10 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 10,
+      "winners_usd": -4.79,
+      "losers_usd": 5.93,
+      "min_usd": -4.79
+     },
+     {
+      "shift": "sell_-10",
+      "plain": "sell 10 minutes earlier",
+      "kind": "sell",
+      "minutes": -10,
+      "winners_usd": -0.41,
+      "losers_usd": 1.06,
+      "min_usd": -0.41
+     },
+     {
+      "shift": "sell_-5",
+      "plain": "sell 5 minutes earlier",
+      "kind": "sell",
+      "minutes": -5,
+      "winners_usd": -0.34,
+      "losers_usd": 0.68,
+      "min_usd": -0.34
+     },
+     {
+      "shift": "sell_-3",
+      "plain": "sell 3 minutes earlier",
+      "kind": "sell",
+      "minutes": -3,
+      "winners_usd": -0.14,
+      "losers_usd": 0.53,
+      "min_usd": -0.14
+     },
+     {
+      "shift": "sell_-1",
+      "plain": "sell 1 minute earlier",
+      "kind": "sell",
+      "minutes": -1,
+      "winners_usd": -0.11,
+      "losers_usd": 0.28,
+      "min_usd": -0.11
+     },
+     {
+      "shift": "sell_+1",
+      "plain": "sell 1 minute later",
+      "kind": "sell",
+      "minutes": 1,
+      "winners_usd": -0.04,
+      "losers_usd": -0.2,
+      "min_usd": -0.2
+     },
+     {
+      "shift": "sell_+3",
+      "plain": "sell 3 minutes later",
+      "kind": "sell",
+      "minutes": 3,
+      "winners_usd": -0.06,
+      "losers_usd": -0.06,
+      "min_usd": -0.06
+     },
+     {
+      "shift": "sell_+5",
+      "plain": "sell 5 minutes later",
+      "kind": "sell",
+      "minutes": 5,
+      "winners_usd": -0.14,
+      "losers_usd": 0.01,
+      "min_usd": -0.14
+     },
+     {
+      "shift": "sell_+10",
+      "plain": "sell 10 minutes later",
+      "kind": "sell",
+      "minutes": 10,
+      "winners_usd": -0.16,
+      "losers_usd": 0.09,
+      "min_usd": -0.16
+     }
+    ]
+   }
+  },
+  "UNIUSD": {
+   "coin": "UNIUSD",
+   "settings": {
+    "pullback_pct": 0.625,
+    "goal_pct": 5.0,
+    "stop_pct": 2.0,
+    "hold_min": 90,
+    "push_usd_ref": 0.1,
+    "has_own_rule": false
+   },
+   "source": "shared AVAX dip rule from the multi-coin watch-list pool (ad1da35 / c4e10e4): goal 5%, stop 2%, hold 90m, pullback 0.625%; no own-rule setting yet",
+   "own_spread_rt_pct": 0.05475,
+   "signals": 82,
+   "trades": 61,
+   "winners": 29,
+   "losers": 32,
+   "net_usd": 27.98,
+   "net_own_spread_usd": 43.39,
+   "winners_own_spread": 29,
+   "losers_own_spread": 32,
+   "outcomes": {
+    "time": 36,
+    "stop": 22,
+    "goal": 3
+   },
+   "fees_paid_usd": 48.8,
+   "thin": false,
+   "thin_reasons": [],
+   "groups": {
+    "losers": {
+     "n": 32,
+     "entry": {
+      "late": {
+       "n": 14,
+       "mean_min": 3.5,
+       "mean_pct": 1.22
+      },
+      "early": {
+       "n": 18,
+       "mean_min": 3.0,
+       "mean_pct": 1.84
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 24,
+       "mean_min": 3.38,
+       "mean_pct": 1.33
+      },
+      "early": {
+       "n": 6,
+       "mean_min": 3.0,
+       "mean_pct": 1.76
+      },
+      "on_time": {
+       "n": 2,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    },
+    "winners": {
+     "n": 29,
+     "entry": {
+      "late": {
+       "n": 25,
+       "mean_min": 2.92,
+       "mean_pct": 1.16
+      },
+      "early": {
+       "n": 4,
+       "mean_min": 2.75,
+       "mean_pct": 0.73
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 11,
+       "mean_min": 3.64,
+       "mean_pct": 0.48
+      },
+      "early": {
+       "n": 12,
+       "mean_min": 3.33,
+       "mean_pct": 0.54
+      },
+      "on_time": {
+       "n": 6,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    }
+   },
+   "shift_scan": {
+    "readable": true,
+    "bar_usd": 0.25,
+    "marked": false,
+    "near_miss": false,
+    "best": {
+     "shift": "sell_-3",
+     "plain": "sell 3 minutes earlier",
+     "kind": "sell",
+     "minutes": -3,
+     "winners_usd": -0.07,
+     "losers_usd": 0.67,
+     "min_usd": -0.07
+    },
+    "mark": "no",
+    "shifts": [
+     {
+      "shift": "wait_1",
+      "plain": "wait 1 more minute after the turn up",
+      "kind": "wait",
+      "minutes": 1,
+      "winners_usd": -2.69,
+      "losers_usd": 5.06,
+      "min_usd": -2.69
+     },
+     {
+      "shift": "wait_3",
+      "plain": "wait 3 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 3,
+      "winners_usd": -3.08,
+      "losers_usd": 8.96,
+      "min_usd": -3.08
+     },
+     {
+      "shift": "wait_5",
+      "plain": "wait 5 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 5,
+      "winners_usd": -4.26,
+      "losers_usd": 7.0,
+      "min_usd": -4.26
+     },
+     {
+      "shift": "wait_10",
+      "plain": "wait 10 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 10,
+      "winners_usd": -4.76,
+      "losers_usd": 8.15,
+      "min_usd": -4.76
+     },
+     {
+      "shift": "sell_-10",
+      "plain": "sell 10 minutes earlier",
+      "kind": "sell",
+      "minutes": -10,
+      "winners_usd": -0.15,
+      "losers_usd": 1.39,
+      "min_usd": -0.15
+     },
+     {
+      "shift": "sell_-5",
+      "plain": "sell 5 minutes earlier",
+      "kind": "sell",
+      "minutes": -5,
+      "winners_usd": -0.09,
+      "losers_usd": 0.83,
+      "min_usd": -0.09
+     },
+     {
+      "shift": "sell_-3",
+      "plain": "sell 3 minutes earlier",
+      "kind": "sell",
+      "minutes": -3,
+      "winners_usd": -0.07,
+      "losers_usd": 0.67,
+      "min_usd": -0.07
+     },
+     {
+      "shift": "sell_-1",
+      "plain": "sell 1 minute earlier",
+      "kind": "sell",
+      "minutes": -1,
+      "winners_usd": -0.08,
+      "losers_usd": 0.41,
+      "min_usd": -0.08
+     },
+     {
+      "shift": "sell_+1",
+      "plain": "sell 1 minute later",
+      "kind": "sell",
+      "minutes": 1,
+      "winners_usd": -0.08,
+      "losers_usd": -0.11,
+      "min_usd": -0.11
+     },
+     {
+      "shift": "sell_+3",
+      "plain": "sell 3 minutes later",
+      "kind": "sell",
+      "minutes": 3,
+      "winners_usd": -0.11,
+      "losers_usd": -0.21,
+      "min_usd": -0.21
+     },
+     {
+      "shift": "sell_+5",
+      "plain": "sell 5 minutes later",
+      "kind": "sell",
+      "minutes": 5,
+      "winners_usd": 0.0,
+      "losers_usd": -0.27,
+      "min_usd": -0.27
+     },
+     {
+      "shift": "sell_+10",
+      "plain": "sell 10 minutes later",
+      "kind": "sell",
+      "minutes": 10,
+      "winners_usd": -0.05,
+      "losers_usd": -0.56,
+      "min_usd": -0.56
+     }
+    ]
+   },
+   "own_rule": {
+    "has_own_rule": true,
+    "working": true,
+    "model_id": "uni_dip_w30_x3_p0.9_u0.25_g3_s2_h240",
+    "name": "uni_dip_w30_x3_p0.9_u0.25_g3_s2_h240",
+    "status": "paper_rule_candidate",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "params": {
+     "window_min": 30,
+     "dip_pct": 3.0,
+     "pullback_share_of_dip": 0.3,
+     "pullback_pct": 0.9,
+     "push_usd": 0.25,
+     "goal_pct": 3.0,
+     "stop_pct": 2.0,
+     "hold_min": 240
+    },
+    "plain_rule": "Buy UNIUSD when the 1m close is 3% below the close 30 minutes before and then turns up 0.9% from the low; enter when the watch row shows +$0.25 profit (up to 240 minutes after the turn up); goal +3%, stop -2%, hold 240 minutes.",
+    "cost": {
+     "spread_rt_pct": 0.05475,
+     "depth": "tape volume; entry excess at bar high, exit excess at bar low"
+    },
+    "unseen_check_thin": false,
+    "record": {
+     "main": {
+      "trades": 44,
+      "wins": 25,
+      "passes": 32,
+      "median_days": 59.7059,
+      "floor_touches": 9,
+      "net_usd": 284.83,
+      "outcomes": {
+       "goal": 18,
+       "stop": 15,
+       "time": 11
+      },
+      "depth_drag_pct_mean": -0.0556,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.0
+     },
+     "unseen": {
+      "trades": 18,
+      "net_usd": 136.52,
+      "passes": 3,
+      "floor_touches": 1,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 5,
+       "goal": 7,
+       "stop": 6
+      }
+     }
+    },
+    "tested_settings": 9216,
+    "counting_settings": 5556,
+    "thin_settings": 0,
+    "recorded_at": "2026-12-23T01:51:28+00:00",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false
+   },
+   "has_own_rule": true
+  },
+  "NEARUSD": {
+   "coin": "NEARUSD",
+   "settings": {
+    "pullback_pct": 0.625,
+    "goal_pct": 5.0,
+    "stop_pct": 2.0,
+    "hold_min": 90,
+    "push_usd_ref": 0.1,
+    "has_own_rule": false
+   },
+   "source": "shared AVAX dip rule from the multi-coin watch-list pool (ad1da35 / c4e10e4): goal 5%, stop 2%, hold 90m, pullback 0.625%; no own-rule setting yet",
+   "own_spread_rt_pct": 0.03825,
+   "signals": 121,
+   "trades": 90,
+   "winners": 43,
+   "losers": 47,
+   "net_usd": 63.88,
+   "net_own_spread_usd": 101.45,
+   "winners_own_spread": 44,
+   "losers_own_spread": 46,
+   "outcomes": {
+    "time": 45,
+    "stop": 36,
+    "goal": 9
+   },
+   "fees_paid_usd": 72.0,
+   "thin": false,
+   "thin_reasons": [],
+   "groups": {
+    "losers": {
+     "n": 47,
+     "entry": {
+      "late": {
+       "n": 32,
+       "mean_min": 3.41,
+       "mean_pct": 0.99
+      },
+      "early": {
+       "n": 15,
+       "mean_min": 3.67,
+       "mean_pct": 1.57
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 33,
+       "mean_min": 3.61,
+       "mean_pct": 1.3
+      },
+      "early": {
+       "n": 13,
+       "mean_min": 3.69,
+       "mean_pct": 0.88
+      },
+      "on_time": {
+       "n": 1,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    },
+    "winners": {
+     "n": 43,
+     "entry": {
+      "late": {
+       "n": 40,
+       "mean_min": 3.48,
+       "mean_pct": 1.09
+      },
+      "early": {
+       "n": 3,
+       "mean_min": 3.0,
+       "mean_pct": 1.02
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 11,
+       "mean_min": 2.64,
+       "mean_pct": 0.36
+      },
+      "early": {
+       "n": 26,
+       "mean_min": 3.65,
+       "mean_pct": 0.7
+      },
+      "on_time": {
+       "n": 6,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    }
+   },
+   "shift_scan": {
+    "readable": true,
+    "bar_usd": 0.25,
+    "marked": false,
+    "near_miss": true,
+    "best": {
+     "shift": "sell_+3",
+     "plain": "sell 3 minutes later",
+     "kind": "sell",
+     "minutes": 3,
+     "winners_usd": 0.09,
+     "losers_usd": 0.04,
+     "min_usd": 0.04
+    },
+    "mark": "near_miss",
+    "shifts": [
+     {
+      "shift": "wait_1",
+      "plain": "wait 1 more minute after the turn up",
+      "kind": "wait",
+      "minutes": 1,
+      "winners_usd": -2.54,
+      "losers_usd": 1.73,
+      "min_usd": -2.54
+     },
+     {
+      "shift": "wait_3",
+      "plain": "wait 3 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 3,
+      "winners_usd": -2.68,
+      "losers_usd": 2.2,
+      "min_usd": -2.68
+     },
+     {
+      "shift": "wait_5",
+      "plain": "wait 5 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 5,
+      "winners_usd": -4.4,
+      "losers_usd": 3.13,
+      "min_usd": -4.4
+     },
+     {
+      "shift": "wait_10",
+      "plain": "wait 10 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 10,
+      "winners_usd": -6.66,
+      "losers_usd": 5.31,
+      "min_usd": -6.66
+     },
+     {
+      "shift": "sell_-10",
+      "plain": "sell 10 minutes earlier",
+      "kind": "sell",
+      "minutes": -10,
+      "winners_usd": -0.6,
+      "losers_usd": 1.44,
+      "min_usd": -0.6
+     },
+     {
+      "shift": "sell_-5",
+      "plain": "sell 5 minutes earlier",
+      "kind": "sell",
+      "minutes": -5,
+      "winners_usd": -0.49,
+      "losers_usd": 0.87,
+      "min_usd": -0.49
+     },
+     {
+      "shift": "sell_-3",
+      "plain": "sell 3 minutes earlier",
+      "kind": "sell",
+      "minutes": -3,
+      "winners_usd": -0.45,
+      "losers_usd": 0.67,
+      "min_usd": -0.45
+     },
+     {
+      "shift": "sell_-1",
+      "plain": "sell 1 minute earlier",
+      "kind": "sell",
+      "minutes": -1,
+      "winners_usd": -0.26,
+      "losers_usd": 0.38,
+      "min_usd": -0.26
+     },
+     {
+      "shift": "sell_+1",
+      "plain": "sell 1 minute later",
+      "kind": "sell",
+      "minutes": 1,
+      "winners_usd": 0.03,
+      "losers_usd": -0.02,
+      "min_usd": -0.02
+     },
+     {
+      "shift": "sell_+3",
+      "plain": "sell 3 minutes later",
+      "kind": "sell",
+      "minutes": 3,
+      "winners_usd": 0.09,
+      "losers_usd": 0.04,
+      "min_usd": 0.04
+     },
+     {
+      "shift": "sell_+5",
+      "plain": "sell 5 minutes later",
+      "kind": "sell",
+      "minutes": 5,
+      "winners_usd": 0.1,
+      "losers_usd": -0.01,
+      "min_usd": -0.01
+     },
+     {
+      "shift": "sell_+10",
+      "plain": "sell 10 minutes later",
+      "kind": "sell",
+      "minutes": 10,
+      "winners_usd": -0.0,
+      "losers_usd": 0.13,
+      "min_usd": -0.0
+     }
+    ]
+   },
+   "own_rule": {
+    "has_own_rule": true,
+    "working": true,
+    "model_id": "nea_dip_w15_x3_p1.2_u1.00_g3_s1.5_h90",
+    "name": "nea_dip_w15_x3_p1.2_u1.00_g3_s1.5_h90",
+    "status": "paper_rule_candidate",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "params": {
+     "window_min": 15,
+     "dip_pct": 3.0,
+     "pullback_share_of_dip": 0.4,
+     "pullback_pct": 1.2,
+     "push_usd": 1.0,
+     "goal_pct": 3.0,
+     "stop_pct": 1.5,
+     "hold_min": 90
+    },
+    "plain_rule": "Buy NEARUSD when the 1m close is 3% below the close 15 minutes before and then turns up 1.2% from the low; enter when the watch row shows +$1.00 profit (up to 90 minutes after the turn up); goal +3%, stop -1.5%, hold 90 minutes.",
+    "cost": {
+     "spread_rt_pct": 0.03825,
+     "depth": "tape volume; entry excess at bar high, exit excess at bar low"
+    },
+    "unseen_check_thin": false,
+    "record": {
+     "main": {
+      "trades": 47,
+      "wins": 25,
+      "passes": 30,
+      "median_days": 75.3667,
+      "floor_touches": 1,
+      "net_usd": 273.35,
+      "outcomes": {
+       "time": 11,
+       "stop": 19,
+       "goal": 17
+      },
+      "depth_drag_pct_mean": -0.0423,
+      "depth_entry_excess_median": 0.0,
+      "depth_exit_excess_median": 0.0
+     },
+     "unseen": {
+      "trades": 18,
+      "net_usd": 61.65,
+      "passes": 0,
+      "floor_touches": 5,
+      "unseen_check_thin": false,
+      "outcomes": {
+       "time": 7,
+       "goal": 5,
+       "stop": 6
+      }
+     }
+    },
+    "tested_settings": 9216,
+    "counting_settings": 7749,
+    "thin_settings": 0,
+    "recorded_at": "2026-12-23T01:51:28+00:00",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false
+   },
+   "has_own_rule": true
+  },
+  "TAOUSD": {
+   "coin": "TAOUSD",
+   "settings": {
+    "pullback_pct": 0.625,
+    "goal_pct": 8.0,
+    "stop_pct": 2.0,
+    "hold_min": 60,
+    "push_usd_ref": 0.1,
+    "has_own_rule": true
+   },
+   "source": "own-rule sweep 3055ca5 winner: goal 8%, stop 2%, hold 60m, pullback 0.625%, push $0.10",
+   "own_spread_rt_pct": 0.05925,
+   "signals": 102,
+   "trades": 77,
+   "winners": 38,
+   "losers": 39,
+   "net_usd": 136.38,
+   "net_own_spread_usd": 152.36,
+   "winners_own_spread": 38,
+   "losers_own_spread": 39,
+   "outcomes": {
+    "time": 51,
+    "stop": 25,
+    "goal": 1
+   },
+   "fees_paid_usd": 61.6,
+   "thin": false,
+   "thin_reasons": [],
+   "groups": {
+    "losers": {
+     "n": 39,
+     "entry": {
+      "late": {
+       "n": 29,
+       "mean_min": 3.14,
+       "mean_pct": 0.89
+      },
+      "early": {
+       "n": 10,
+       "mean_min": 4.0,
+       "mean_pct": 1.39
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 33,
+       "mean_min": 4.18,
+       "mean_pct": 1.19
+      },
+      "early": {
+       "n": 5,
+       "mean_min": 3.8,
+       "mean_pct": 0.54
+      },
+      "on_time": {
+       "n": 1,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    },
+    "winners": {
+     "n": 38,
+     "entry": {
+      "late": {
+       "n": 35,
+       "mean_min": 3.17,
+       "mean_pct": 1.07
+      },
+      "early": {
+       "n": 3,
+       "mean_min": 4.0,
+       "mean_pct": 0.75
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 10,
+       "mean_min": 3.1,
+       "mean_pct": 0.47
+      },
+      "early": {
+       "n": 22,
+       "mean_min": 3.55,
+       "mean_pct": 0.45
+      },
+      "on_time": {
+       "n": 6,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    }
+   },
+   "shift_scan": {
+    "readable": true,
+    "bar_usd": 0.25,
+    "marked": false,
+    "near_miss": true,
+    "best": {
+     "shift": "sell_+5",
+     "plain": "sell 5 minutes later",
+     "kind": "sell",
+     "minutes": 5,
+     "winners_usd": 0.02,
+     "losers_usd": 0.01,
+     "min_usd": 0.01
+    },
+    "mark": "near_miss",
+    "shifts": [
+     {
+      "shift": "wait_1",
+      "plain": "wait 1 more minute after the turn up",
+      "kind": "wait",
+      "minutes": 1,
+      "winners_usd": -2.93,
+      "losers_usd": -0.59,
+      "min_usd": -2.93
+     },
+     {
+      "shift": "wait_3",
+      "plain": "wait 3 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 3,
+      "winners_usd": -2.55,
+      "losers_usd": 0.99,
+      "min_usd": -2.55
+     },
+     {
+      "shift": "wait_5",
+      "plain": "wait 5 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 5,
+      "winners_usd": -3.31,
+      "losers_usd": 0.48,
+      "min_usd": -3.31
+     },
+     {
+      "shift": "wait_10",
+      "plain": "wait 10 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 10,
+      "winners_usd": -5.16,
+      "losers_usd": 1.99,
+      "min_usd": -5.16
+     },
+     {
+      "shift": "sell_-10",
+      "plain": "sell 10 minutes earlier",
+      "kind": "sell",
+      "minutes": -10,
+      "winners_usd": -0.61,
+      "losers_usd": 1.16,
+      "min_usd": -0.61
+     },
+     {
+      "shift": "sell_-5",
+      "plain": "sell 5 minutes earlier",
+      "kind": "sell",
+      "minutes": -5,
+      "winners_usd": -0.48,
+      "losers_usd": 0.9,
+      "min_usd": -0.48
+     },
+     {
+      "shift": "sell_-3",
+      "plain": "sell 3 minutes earlier",
+      "kind": "sell",
+      "minutes": -3,
+      "winners_usd": -0.29,
+      "losers_usd": 0.58,
+      "min_usd": -0.29
+     },
+     {
+      "shift": "sell_-1",
+      "plain": "sell 1 minute earlier",
+      "kind": "sell",
+      "minutes": -1,
+      "winners_usd": -0.08,
+      "losers_usd": 0.4,
+      "min_usd": -0.08
+     },
+     {
+      "shift": "sell_+1",
+      "plain": "sell 1 minute later",
+      "kind": "sell",
+      "minutes": 1,
+      "winners_usd": -0.04,
+      "losers_usd": -0.09,
+      "min_usd": -0.09
+     },
+     {
+      "shift": "sell_+3",
+      "plain": "sell 3 minutes later",
+      "kind": "sell",
+      "minutes": 3,
+      "winners_usd": -0.07,
+      "losers_usd": -0.09,
+      "min_usd": -0.09
+     },
+     {
+      "shift": "sell_+5",
+      "plain": "sell 5 minutes later",
+      "kind": "sell",
+      "minutes": 5,
+      "winners_usd": 0.02,
+      "losers_usd": 0.01,
+      "min_usd": 0.01
+     },
+     {
+      "shift": "sell_+10",
+      "plain": "sell 10 minutes later",
+      "kind": "sell",
+      "minutes": 10,
+      "winners_usd": -0.12,
+      "losers_usd": 0.31,
+      "min_usd": -0.12
+     }
+    ]
+   }
+  },
+  "TRXUSD": {
+   "coin": "TRXUSD",
+   "settings": {
+    "pullback_pct": 0.625,
+    "goal_pct": 5.0,
+    "stop_pct": 2.0,
+    "hold_min": 90,
+    "push_usd_ref": 0.1,
+    "has_own_rule": false
+   },
+   "source": "shared AVAX dip rule from the multi-coin watch-list pool (ad1da35 / c4e10e4): goal 5%, stop 2%, hold 90m, pullback 0.625%; no own-rule setting yet",
+   "own_spread_rt_pct": 0.0109,
+   "signals": 1,
+   "trades": 1,
+   "winners": 0,
+   "losers": 1,
+   "net_usd": -0.78,
+   "net_own_spread_usd": -0.09,
+   "winners_own_spread": 0,
+   "losers_own_spread": 1,
+   "outcomes": {
+    "time": 1
+   },
+   "fees_paid_usd": 0.8,
+   "thin": true,
+   "thin_reasons": [
+    "trades 1 < 10",
+    "winners 0 < 5",
+    "losers 1 < 5"
+   ],
+   "groups": {
+    "losers": {
+     "n": 1,
+     "entry": {
+      "late": {
+       "n": 1,
+       "mean_min": 2.0,
+       "mean_pct": 1.06
+      },
+      "early": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 1,
+       "mean_min": 3.0,
+       "mean_pct": 0.35
+      },
+      "early": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     }
+    },
+    "winners": {
+     "n": 0,
+     "entry": {
+      "late": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      },
+      "early": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      },
+      "early": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     }
+    }
+   },
+   "shift_scan": {
+    "readable": false,
+    "bar_usd": 0.25,
+    "marked": false,
+    "near_miss": false,
+    "best": null,
+    "mark": "thin",
+    "shifts": []
+   },
+   "own_rule": {
+    "has_own_rule": false,
+    "working": false,
+    "status": "no_working_rule",
+    "source": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+    "source_json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+    "sweep_ref": "own-rule sweep 7 coins (Rocky) 2026-12-23",
+    "verdict": "nothing works",
+    "max_main_trades": 7,
+    "max_pushed_rows": 9,
+    "max_raw_rows": 9,
+    "gaps_main": {
+     "valid_share": 0.7169,
+     "invalid_bars": 91320,
+     "longest_invalid_run_bars": 21,
+     "invalid_runs": 60500
+    },
+    "gaps_unseen": {
+     "valid_share": 0.7807,
+     "invalid_bars": 12315,
+     "longest_invalid_run_bars": 13,
+     "invalid_runs": 8886
+    },
+    "tested_settings": 9216,
+    "counting_settings": 0,
+    "thin_settings": 9216,
+    "recorded_at": "2026-12-23T01:51:28+00:00",
+    "paper_only": true,
+    "sent": false,
+    "phone_push": false,
+    "live_config_changed": false
+   },
+   "has_own_rule": false
+  },
+  "ZECUSD": {
+   "coin": "ZECUSD",
+   "settings": {
+    "pullback_pct": 0.25,
+    "goal_pct": 8.0,
+    "stop_pct": 2.0,
+    "hold_min": 90,
+    "push_usd_ref": 1.0,
+    "has_own_rule": true
+   },
+   "source": "own-rule sweep 3055ca5 winner: goal 8%, stop 2%, hold 90m, pullback 0.250%, push $1.00 (also d400b0b, 873d242)",
+   "own_spread_rt_pct": 0.05985,
+   "signals": 335,
+   "trades": 182,
+   "winners": 80,
+   "losers": 102,
+   "net_usd": 406.11,
+   "net_own_spread_usd": 442.79,
+   "winners_own_spread": 81,
+   "losers_own_spread": 101,
+   "outcomes": {
+    "time": 88,
+    "stop": 80,
+    "goal": 14
+   },
+   "fees_paid_usd": 145.6,
+   "thin": false,
+   "thin_reasons": [],
+   "groups": {
+    "losers": {
+     "n": 102,
+     "entry": {
+      "late": {
+       "n": 50,
+       "mean_min": 2.54,
+       "mean_pct": 1.07
+      },
+      "early": {
+       "n": 52,
+       "mean_min": 3.5,
+       "mean_pct": 1.9
+      },
+      "on_time": {
+       "n": 0,
+       "mean_min": null,
+       "mean_pct": null
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 83,
+       "mean_min": 4.08,
+       "mean_pct": 1.88
+      },
+      "early": {
+       "n": 18,
+       "mean_min": 3.22,
+       "mean_pct": 1.66
+      },
+      "on_time": {
+       "n": 1,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    },
+    "winners": {
+     "n": 80,
+     "entry": {
+      "late": {
+       "n": 62,
+       "mean_min": 2.29,
+       "mean_pct": 0.9
+      },
+      "early": {
+       "n": 17,
+       "mean_min": 3.12,
+       "mean_pct": 0.83
+      },
+      "on_time": {
+       "n": 1,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     },
+     "exit": {
+      "late": {
+       "n": 29,
+       "mean_min": 3.0,
+       "mean_pct": 0.36
+      },
+      "early": {
+       "n": 33,
+       "mean_min": 3.73,
+       "mean_pct": 1.16
+      },
+      "on_time": {
+       "n": 18,
+       "mean_min": 0.0,
+       "mean_pct": 0.0
+      }
+     }
+    }
+   },
+   "shift_scan": {
+    "readable": true,
+    "bar_usd": 0.25,
+    "marked": false,
+    "near_miss": true,
+    "best": {
+     "shift": "sell_+5",
+     "plain": "sell 5 minutes later",
+     "kind": "sell",
+     "minutes": 5,
+     "winners_usd": 0.04,
+     "losers_usd": 0.06,
+     "min_usd": 0.04
+    },
+    "mark": "near_miss",
+    "shifts": [
+     {
+      "shift": "wait_1",
+      "plain": "wait 1 more minute after the turn up",
+      "kind": "wait",
+      "minutes": 1,
+      "winners_usd": -3.57,
+      "losers_usd": 2.8,
+      "min_usd": -3.57
+     },
+     {
+      "shift": "wait_3",
+      "plain": "wait 3 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 3,
+      "winners_usd": -4.69,
+      "losers_usd": 3.59,
+      "min_usd": -4.69
+     },
+     {
+      "shift": "wait_5",
+      "plain": "wait 5 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 5,
+      "winners_usd": -6.74,
+      "losers_usd": 3.84,
+      "min_usd": -6.74
+     },
+     {
+      "shift": "wait_10",
+      "plain": "wait 10 more minutes after the turn up",
+      "kind": "wait",
+      "minutes": 10,
+      "winners_usd": -10.04,
+      "losers_usd": 5.7,
+      "min_usd": -10.04
+     },
+     {
+      "shift": "sell_-10",
+      "plain": "sell 10 minutes earlier",
+      "kind": "sell",
+      "minutes": -10,
+      "winners_usd": -1.0,
+      "losers_usd": 2.14,
+      "min_usd": -1.0
+     },
+     {
+      "shift": "sell_-5",
+      "plain": "sell 5 minutes earlier",
+      "kind": "sell",
+      "minutes": -5,
+      "winners_usd": -1.01,
+      "losers_usd": 1.38,
+      "min_usd": -1.01
+     },
+     {
+      "shift": "sell_-3",
+      "plain": "sell 3 minutes earlier",
+      "kind": "sell",
+      "minutes": -3,
+      "winners_usd": -0.83,
+      "losers_usd": 0.98,
+      "min_usd": -0.83
+     },
+     {
+      "shift": "sell_-1",
+      "plain": "sell 1 minute earlier",
+      "kind": "sell",
+      "minutes": -1,
+      "winners_usd": -0.5,
+      "losers_usd": 0.47,
+      "min_usd": -0.5
+     },
+     {
+      "shift": "sell_+1",
+      "plain": "sell 1 minute later",
+      "kind": "sell",
+      "minutes": 1,
+      "winners_usd": -0.08,
+      "losers_usd": 0.06,
+      "min_usd": -0.08
+     },
+     {
+      "shift": "sell_+3",
+      "plain": "sell 3 minutes later",
+      "kind": "sell",
+      "minutes": 3,
+      "winners_usd": -0.18,
+      "losers_usd": 0.05,
+      "min_usd": -0.18
+     },
+     {
+      "shift": "sell_+5",
+      "plain": "sell 5 minutes later",
+      "kind": "sell",
+      "minutes": 5,
+      "winners_usd": 0.04,
+      "losers_usd": 0.06,
+      "min_usd": 0.04
+     },
+     {
+      "shift": "sell_+10",
+      "plain": "sell 10 minutes later",
+      "kind": "sell",
+      "minutes": 10,
+      "winners_usd": -0.07,
+      "losers_usd": 0.07,
+      "min_usd": -0.07
+     }
+    ]
+   }
+  }
+ },
+ "own_rule_sweep": {
+  "report": "sequence_2026_12_21/SEQUENCE_MISSING7_OWN_RULE_SWEEP_ROCKY_REPORT.md",
+  "json": "sequence_2026_12_21/sweep_out/sequence_missing7_own_rule_sweep_rocky.json",
+  "created_at": "2026-12-23T01:51:28+00:00",
+  "coins_with_rule": [
+   "XRPUSD",
+   "SOLUSD",
+   "BTCUSD",
+   "SUIUSD",
+   "UNIUSD",
+   "NEARUSD"
+  ],
+  "coins_with_nothing": [
+   "TRXUSD"
+  ],
+  "note": "Timing tally rows stay the record of the shared AVAX rule used at tally time. The own_rule block in each coin record holds that coin's own sweep result."
+ }
+}

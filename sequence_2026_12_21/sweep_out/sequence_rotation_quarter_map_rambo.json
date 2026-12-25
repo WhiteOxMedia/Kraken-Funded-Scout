@@ -1,0 +1,5299 @@
+{
+  "format": "scout_sequence_rotation_quarter_map_result_v1",
+  "kind": "sequence_rotation_quarter_map",
+  "created_at": "2026-12-23T02:37:12+00:00",
+  "batch": "rambo",
+  "worker": "Rambo",
+  "paper_only": true,
+  "sent": false,
+  "phone_push": false,
+  "live_config_changed": false,
+  "live_jobs_touched": false,
+  "ten_k_touched": false,
+  "whole_tape_path": "C:\\Users\\Rambo\\Poly+Kalshi\\polymarket-kalshi-weather-bot\\scout_queue\\sequence_2026_12_21\\race_bars_back.npz",
+  "fresh_tape_path": "C:\\Users\\Rambo\\Poly+Kalshi\\polymarket-kalshi-weather-bot\\scout_queue\\sequence_2026_12_21\\fresh_tape_build\\race_bars_gap_2026_09_20.npz",
+  "whole_tape_days": 356.0625,
+  "rule_choice": {
+    "XRPUSD": {
+      "coin": "XRPUSD",
+      "rule_type": "own",
+      "rule": {
+        "W": 30,
+        "dip": 0.025,
+        "pullback": 0.0075,
+        "push": 0.5,
+        "goal": 0.05,
+        "stop": 0.03,
+        "hold": 240
+      },
+      "spread_rt_pct": 0.0073,
+      "fresh_fast_net_usd": -22.34,
+      "fresh_fast_trades": 32,
+      "fresh_own_net_usd": 19.37,
+      "fresh_own_trades": 23,
+      "fresh_selected_net_usd": 19.37,
+      "fresh_selected_trades": 23,
+      "whole_candidates": 138
+    },
+    "SOLUSD": {
+      "coin": "SOLUSD",
+      "rule_type": "own",
+      "rule": {
+        "W": 30,
+        "dip": 0.03,
+        "pullback": 0.003,
+        "push": 0.1,
+        "goal": 0.03,
+        "stop": 0.015,
+        "hold": 90
+      },
+      "spread_rt_pct": 0.014,
+      "fresh_fast_net_usd": -20.32,
+      "fresh_fast_trades": 35,
+      "fresh_own_net_usd": 7.7,
+      "fresh_own_trades": 20,
+      "fresh_selected_net_usd": 7.7,
+      "fresh_selected_trades": 20,
+      "whole_candidates": 120
+    },
+    "HYPEUSD": {
+      "coin": "HYPEUSD",
+      "rule_type": "own",
+      "rule": {
+        "W": 15,
+        "dip": 0.025,
+        "pullback": 0.005,
+        "push": 0.1,
+        "goal": 0.05,
+        "stop": 0.03,
+        "hold": 120
+      },
+      "spread_rt_pct": 0.0226,
+      "fresh_fast_net_usd": 213.76,
+      "fresh_fast_trades": 94,
+      "fresh_own_net_usd": 248.14,
+      "fresh_own_trades": 17,
+      "fresh_selected_net_usd": 248.14,
+      "fresh_selected_trades": 17,
+      "whole_candidates": 110
+    },
+    "SUIUSD": {
+      "coin": "SUIUSD",
+      "rule_type": "fast",
+      "rule": "fast +2.5%/24m push $0.10 goal +1.50% stop -1.00% hold 180m",
+      "spread_rt_pct": 0.0208,
+      "fresh_fast_net_usd": 292.54,
+      "fresh_fast_trades": 86,
+      "fresh_own_net_usd": 99.5,
+      "fresh_own_trades": 40,
+      "fresh_selected_net_usd": 292.54,
+      "fresh_selected_trades": 86,
+      "whole_candidates": 1251
+    },
+    "AVAXUSD": {
+      "coin": "AVAXUSD",
+      "rule_type": "fast",
+      "rule": "fast +2.5%/24m push $0.10 goal +1.50% stop -1.00% hold 180m",
+      "spread_rt_pct": 0.03485,
+      "fresh_fast_net_usd": 62.8,
+      "fresh_fast_trades": 35,
+      "fresh_own_net_usd": -58.4,
+      "fresh_own_trades": 25,
+      "fresh_selected_net_usd": 62.8,
+      "fresh_selected_trades": 35,
+      "whole_candidates": 573
+    },
+    "UNIUSD": {
+      "coin": "UNIUSD",
+      "rule_type": "fast",
+      "rule": "fast +2.5%/24m push $0.10 goal +1.50% stop -1.00% hold 180m",
+      "spread_rt_pct": 0.05475,
+      "fresh_fast_net_usd": 147.43,
+      "fresh_fast_trades": 133,
+      "fresh_own_net_usd": 42.04,
+      "fresh_own_trades": 53,
+      "fresh_selected_net_usd": 147.43,
+      "fresh_selected_trades": 133,
+      "whole_candidates": 1279
+    },
+    "ADAUSD": {
+      "coin": "ADAUSD",
+      "rule_type": "fast",
+      "rule": "fast +2.5%/24m push $0.10 goal +1.50% stop -1.00% hold 180m",
+      "spread_rt_pct": 0.05785,
+      "fresh_fast_net_usd": 26.76,
+      "fresh_fast_trades": 41,
+      "fresh_own_net_usd": 3.85,
+      "fresh_own_trades": 26,
+      "fresh_selected_net_usd": 26.76,
+      "fresh_selected_trades": 41,
+      "whole_candidates": 811
+    },
+    "NEARUSD": {
+      "coin": "NEARUSD",
+      "rule_type": "fast",
+      "rule": "fast +2.5%/24m push $0.10 goal +1.50% stop -1.00% hold 180m",
+      "spread_rt_pct": 0.03825,
+      "fresh_fast_net_usd": 248.64,
+      "fresh_fast_trades": 265,
+      "fresh_own_net_usd": -40.0,
+      "fresh_own_trades": 46,
+      "fresh_selected_net_usd": 248.64,
+      "fresh_selected_trades": 265,
+      "whole_candidates": 2806
+    },
+    "TAOUSD": {
+      "coin": "TAOUSD",
+      "rule_type": "fast",
+      "rule": "fast +2.5%/24m push $0.10 goal +1.50% stop -1.00% hold 180m",
+      "spread_rt_pct": 0.05925,
+      "fresh_fast_net_usd": -10.06,
+      "fresh_fast_trades": 72,
+      "fresh_own_net_usd": -16.35,
+      "fresh_own_trades": 33,
+      "fresh_selected_net_usd": -10.06,
+      "fresh_selected_trades": 72,
+      "whole_candidates": 1350
+    },
+    "TRXUSD": {
+      "coin": "TRXUSD",
+      "rule_type": "fast",
+      "rule": "fast +2.5%/24m push $0.10 goal +1.50% stop -1.00% hold 180m",
+      "spread_rt_pct": 0.0109,
+      "fresh_fast_net_usd": -43.71,
+      "fresh_fast_trades": 34,
+      "fresh_own_net_usd": null,
+      "fresh_own_trades": null,
+      "fresh_selected_net_usd": -43.71,
+      "fresh_selected_trades": 34,
+      "whole_candidates": 55
+    },
+    "BTCUSD": {
+      "coin": "BTCUSD",
+      "rule_type": "fast",
+      "rule": "fast +2.5%/24m push $0.10 goal +1.50% stop -1.00% hold 180m",
+      "spread_rt_pct": 0.0002,
+      "fresh_fast_net_usd": 14.94,
+      "fresh_fast_trades": 31,
+      "fresh_own_net_usd": -186.28,
+      "fresh_own_trades": 56,
+      "fresh_selected_net_usd": 14.94,
+      "fresh_selected_trades": 31,
+      "whole_candidates": 245
+    },
+    "ETHUSD": {
+      "coin": "ETHUSD",
+      "rule_type": "fast",
+      "rule": "fast +2.5%/24m push $0.10 goal +1.50% stop -1.00% hold 180m",
+      "spread_rt_pct": 0.0064,
+      "fresh_fast_net_usd": 140.74,
+      "fresh_fast_trades": 30,
+      "fresh_own_net_usd": 6.1,
+      "fresh_own_trades": 16,
+      "fresh_selected_net_usd": 140.74,
+      "fresh_selected_trades": 30,
+      "whole_candidates": 658
+    },
+    "ZECUSD": {
+      "coin": "ZECUSD",
+      "rule_type": "fast",
+      "rule": "fast +2.5%/24m push $0.10 goal +1.50% stop -1.00% hold 180m",
+      "spread_rt_pct": 0.05985,
+      "fresh_fast_net_usd": 689.96,
+      "fresh_fast_trades": 376,
+      "fresh_own_net_usd": -307.09,
+      "fresh_own_trades": 101,
+      "fresh_selected_net_usd": 689.96,
+      "fresh_selected_trades": 376,
+      "whole_candidates": 4446
+    }
+  },
+  "per_coin_quarters": {
+    "XRPUSD": {
+      "whole": {
+        "label": "XRPUSD alone",
+        "tape_days": 356.0625,
+        "funded_slot_usd": 1000.0,
+        "challenges_paid": 6,
+        "challenges_passed": 2,
+        "challenges_failed_floor": 3,
+        "challenges_unfinished": 1,
+        "challenge_pass_rate_pct": 40.0,
+        "funded_accounts_opened": 2,
+        "funded_accounts_ended_loss_line": 2,
+        "funded_accounts_alive_at_tape_end": 0,
+        "funded_days_each": [
+          56.0389,
+          0.1451
+        ],
+        "funded_days_mean": 28.092,
+        "funded_days_longest": 56.0389,
+        "funded_days_total": 56.184,
+        "paychecks_taken": 0,
+        "dollars_withdrawn": 0,
+        "dollars_kept_80pct": 0,
+        "fees_paid_usd": 120.0,
+        "net_after_fees_usd": -120.0,
+        "paychecks_per_month": 0.0,
+        "target_paychecks_one_per_month": 11.6982,
+        "gap_paychecks": 11.6982,
+        "pending_withdrawals_count": 0,
+        "pending_withdrawn_usd": 0,
+        "pending_kept_usd": 0,
+        "challenges": [
+          {
+            "challenge_no": 1,
+            "start_date": "2026-01-01",
+            "end_date": "2026-01-06",
+            "start_minute": 0,
+            "end_minute": 8275,
+            "days": 5.7465,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 1,
+            "final_balance": 1000.0,
+            "worst_balance": 968.6679,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 2,
+            "start_date": "2026-01-06",
+            "end_date": "2026-02-05",
+            "start_minute": 8275,
+            "end_minute": 51614,
+            "days": 30.0965,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 13,
+            "final_balance": 986.4993,
+            "worst_balance": 954.636,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 3,
+            "start_date": "2026-02-05",
+            "end_date": "2026-06-25",
+            "start_minute": 51614,
+            "end_minute": 253081,
+            "days": 139.9076,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 23,
+            "final_balance": 1128.3335,
+            "worst_balance": 974.3201,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 4,
+            "start_date": "2026-08-20",
+            "end_date": "2026-08-22",
+            "start_minute": 333777,
+            "end_minute": 335627,
+            "days": 1.2847,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 4,
+            "final_balance": 1131.2344,
+            "worst_balance": 986.7371,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 5,
+            "start_date": "2026-08-22",
+            "end_date": "2026-08-22",
+            "start_minute": 335836,
+            "end_minute": 335842,
+            "days": 0.0042,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 1,
+            "final_balance": 1000.0,
+            "worst_balance": 958.2413,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 6,
+            "start_date": "2026-08-22",
+            "end_date": "2026-12-23",
+            "start_minute": 335842,
+            "end_minute": 512730,
+            "days": 122.8389,
+            "outcome": "UNFINISHED",
+            "floor_at": null,
+            "trades": 35,
+            "final_balance": 1030.6112,
+            "worst_balance": 984.3724,
+            "fee_usd": 20.0
+          }
+        ],
+        "funded_accounts": [
+          {
+            "account_id": 1,
+            "challenge_no": 3,
+            "start_date": "2026-06-25",
+            "end_date": "2026-08-20",
+            "start_minute": 253081,
+            "end_minute": 333777,
+            "days": 56.0389,
+            "outcome": "loss_line",
+            "loss_at": "open_mark",
+            "principal_usd": 1128.3335,
+            "loss_line_usd": 1094.4835,
+            "final_balance": 1094.4835,
+            "trades": 2,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          },
+          {
+            "account_id": 2,
+            "challenge_no": 4,
+            "start_date": "2026-08-22",
+            "end_date": "2026-08-22",
+            "start_minute": 335627,
+            "end_minute": 335836,
+            "days": 0.1451,
+            "outcome": "loss_line",
+            "loss_at": "open_mark",
+            "principal_usd": 1131.2344,
+            "loss_line_usd": 1097.2974,
+            "final_balance": 1097.2974,
+            "trades": 1,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          }
+        ],
+        "withdrawals": []
+      },
+      "quarters": [
+        {
+          "quarter": "Q1 2026",
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31",
+          "days": 90.0,
+          "target_paychecks_one_per_month": 2.9569,
+          "challenges_paid_started": 3,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 60.0,
+          "net_after_fees_usd": -60.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q2 2026",
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30",
+          "days": 91.0,
+          "target_paychecks_one_per_month": 2.9897,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q3 2026",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "days": 92.0,
+          "target_paychecks_one_per_month": 3.0226,
+          "challenges_paid_started": 3,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 60.0,
+          "net_after_fees_usd": -60.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q4 2026",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-23",
+          "days": 83.0625,
+          "target_paychecks_one_per_month": 2.729,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        }
+      ]
+    },
+    "SOLUSD": {
+      "whole": {
+        "label": "SOLUSD alone",
+        "tape_days": 356.0625,
+        "funded_slot_usd": 1000.0,
+        "challenges_paid": 2,
+        "challenges_passed": 1,
+        "challenges_failed_floor": 1,
+        "challenges_unfinished": 0,
+        "challenge_pass_rate_pct": 50.0,
+        "funded_accounts_opened": 1,
+        "funded_accounts_ended_loss_line": 0,
+        "funded_accounts_alive_at_tape_end": 1,
+        "funded_days_each": [
+          320.0368
+        ],
+        "funded_days_mean": 320.0368,
+        "funded_days_longest": 320.0368,
+        "funded_days_total": 320.0368,
+        "paychecks_taken": 0,
+        "dollars_withdrawn": 0,
+        "dollars_kept_80pct": 0,
+        "fees_paid_usd": 40.0,
+        "net_after_fees_usd": -40.0,
+        "paychecks_per_month": 0.0,
+        "target_paychecks_one_per_month": 11.6982,
+        "gap_paychecks": 11.6982,
+        "pending_withdrawals_count": 0,
+        "pending_withdrawn_usd": 0,
+        "pending_kept_usd": 0,
+        "challenges": [
+          {
+            "challenge_no": 1,
+            "start_date": "2026-01-01",
+            "end_date": "2026-01-31",
+            "start_minute": 0,
+            "end_minute": 44169,
+            "days": 30.6729,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 5,
+            "final_balance": 975.1018,
+            "worst_balance": 959.4779,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 2,
+            "start_date": "2026-01-31",
+            "end_date": "2026-02-06",
+            "start_minute": 44169,
+            "end_minute": 51877,
+            "days": 5.3528,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 16,
+            "final_balance": 1131.2167,
+            "worst_balance": 984.2256,
+            "fee_usd": 20.0
+          }
+        ],
+        "funded_accounts": [
+          {
+            "account_id": 1,
+            "challenge_no": 2,
+            "start_date": "2026-02-06",
+            "end_date": "2026-12-23",
+            "start_minute": 51877,
+            "end_minute": 512730,
+            "days": 320.0368,
+            "outcome": "tape_end",
+            "loss_at": null,
+            "principal_usd": 1131.2167,
+            "loss_line_usd": 1097.2802,
+            "final_balance": 1296.452,
+            "trades": 45,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          }
+        ],
+        "withdrawals": []
+      },
+      "quarters": [
+        {
+          "quarter": "Q1 2026",
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31",
+          "days": 90.0,
+          "target_paychecks_one_per_month": 2.9569,
+          "challenges_paid_started": 2,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 40.0,
+          "net_after_fees_usd": -40.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q2 2026",
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30",
+          "days": 91.0,
+          "target_paychecks_one_per_month": 2.9897,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q3 2026",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "days": 92.0,
+          "target_paychecks_one_per_month": 3.0226,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q4 2026",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-23",
+          "days": 83.0625,
+          "target_paychecks_one_per_month": 2.729,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        }
+      ]
+    },
+    "HYPEUSD": {
+      "whole": {
+        "label": "HYPEUSD alone",
+        "tape_days": 356.0625,
+        "funded_slot_usd": 1000.0,
+        "challenges_paid": 1,
+        "challenges_passed": 1,
+        "challenges_failed_floor": 0,
+        "challenges_unfinished": 0,
+        "challenge_pass_rate_pct": 100.0,
+        "funded_accounts_opened": 1,
+        "funded_accounts_ended_loss_line": 0,
+        "funded_accounts_alive_at_tape_end": 1,
+        "funded_days_each": [
+          325.2799
+        ],
+        "funded_days_mean": 325.2799,
+        "funded_days_longest": 325.2799,
+        "funded_days_total": 325.2799,
+        "paychecks_taken": 2,
+        "dollars_withdrawn": 272.42,
+        "dollars_kept_80pct": 217.93,
+        "fees_paid_usd": 20.0,
+        "net_after_fees_usd": 197.93,
+        "paychecks_per_month": 0.171,
+        "target_paychecks_one_per_month": 11.6982,
+        "gap_paychecks": 9.6982,
+        "pending_withdrawals_count": 0,
+        "pending_withdrawn_usd": 0,
+        "pending_kept_usd": 0,
+        "challenges": [
+          {
+            "challenge_no": 1,
+            "start_date": "2026-01-01",
+            "end_date": "2026-01-31",
+            "start_minute": 0,
+            "end_minute": 44327,
+            "days": 30.7826,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 6,
+            "final_balance": 1135.0718,
+            "worst_balance": 972.9357,
+            "fee_usd": 20.0
+          }
+        ],
+        "funded_accounts": [
+          {
+            "account_id": 1,
+            "challenge_no": 1,
+            "start_date": "2026-01-31",
+            "end_date": "2026-12-23",
+            "start_minute": 44327,
+            "end_minute": 512730,
+            "days": 325.2799,
+            "outcome": "tape_end",
+            "loss_at": null,
+            "principal_usd": 1135.0718,
+            "loss_line_usd": 1101.0197,
+            "final_balance": 1375.2046,
+            "trades": 66,
+            "paychecks": 2,
+            "withdrawn_usd": 272.42,
+            "kept_usd": 217.93,
+            "pending_withdrawn_usd": 0
+          }
+        ],
+        "withdrawals": [
+          {
+            "account_id": 1,
+            "request_minute": 456845,
+            "request_date": "2026-11-14",
+            "gross_usd": 136.2086,
+            "kept_usd": 108.9669,
+            "settle_minute": 458285,
+            "settled_by_tape_end": true,
+            "principal_usd": 1135.0718,
+            "reason": "profit_24pct_withdraw_12pct"
+          },
+          {
+            "account_id": 1,
+            "request_minute": 485936,
+            "request_date": "2026-12-04",
+            "gross_usd": 136.2086,
+            "kept_usd": 108.9669,
+            "settle_minute": 487376,
+            "settled_by_tape_end": true,
+            "principal_usd": 1135.0718,
+            "reason": "profit_24pct_withdraw_12pct"
+          }
+        ]
+      },
+      "quarters": [
+        {
+          "quarter": "Q1 2026",
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31",
+          "days": 90.0,
+          "target_paychecks_one_per_month": 2.9569,
+          "challenges_paid_started": 1,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 20.0,
+          "net_after_fees_usd": -20.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q2 2026",
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30",
+          "days": 91.0,
+          "target_paychecks_one_per_month": 2.9897,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q3 2026",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "days": 92.0,
+          "target_paychecks_one_per_month": 3.0226,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q4 2026",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-23",
+          "days": 83.0625,
+          "target_paychecks_one_per_month": 2.729,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 2,
+          "paychecks_per_month": 0.7329,
+          "dollars_withdrawn": 272.42,
+          "dollars_kept_80pct": 217.93,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 217.93,
+          "holds_one_paycheck_and_positive_net": true
+        }
+      ]
+    },
+    "SUIUSD": {
+      "whole": {
+        "label": "SUIUSD alone",
+        "tape_days": 356.0625,
+        "funded_slot_usd": 1000.0,
+        "challenges_paid": 3,
+        "challenges_passed": 1,
+        "challenges_failed_floor": 2,
+        "challenges_unfinished": 0,
+        "challenge_pass_rate_pct": 33.3333,
+        "funded_accounts_opened": 1,
+        "funded_accounts_ended_loss_line": 0,
+        "funded_accounts_alive_at_tape_end": 1,
+        "funded_days_each": [
+          226.4069
+        ],
+        "funded_days_mean": 226.4069,
+        "funded_days_longest": 226.4069,
+        "funded_days_total": 226.4069,
+        "paychecks_taken": 2,
+        "dollars_withdrawn": 269.7,
+        "dollars_kept_80pct": 215.76,
+        "fees_paid_usd": 60.0,
+        "net_after_fees_usd": 155.76,
+        "paychecks_per_month": 0.171,
+        "target_paychecks_one_per_month": 11.6982,
+        "gap_paychecks": 9.6982,
+        "pending_withdrawals_count": 0,
+        "pending_withdrawn_usd": 0,
+        "pending_kept_usd": 0,
+        "challenges": [
+          {
+            "challenge_no": 1,
+            "start_date": "2026-01-01",
+            "end_date": "2026-02-02",
+            "start_minute": 0,
+            "end_minute": 46150,
+            "days": 32.0486,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 32,
+            "final_balance": 982.0911,
+            "worst_balance": 969.9675,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 2,
+            "start_date": "2026-02-02",
+            "end_date": "2026-02-06",
+            "start_minute": 46150,
+            "end_minute": 51885,
+            "days": 3.9826,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 16,
+            "final_balance": 971.88,
+            "worst_balance": 966.8266,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 3,
+            "start_date": "2026-02-06",
+            "end_date": "2026-05-10",
+            "start_minute": 51885,
+            "end_minute": 186704,
+            "days": 93.6243,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 54,
+            "final_balance": 1123.768,
+            "worst_balance": 989.6148,
+            "fee_usd": 20.0
+          }
+        ],
+        "funded_accounts": [
+          {
+            "account_id": 1,
+            "challenge_no": 3,
+            "start_date": "2026-05-10",
+            "end_date": "2026-12-23",
+            "start_minute": 186704,
+            "end_minute": 512730,
+            "days": 226.4069,
+            "outcome": "tape_end",
+            "loss_at": null,
+            "principal_usd": 1123.768,
+            "loss_line_usd": 1090.055,
+            "final_balance": 1304.26,
+            "trades": 183,
+            "paychecks": 2,
+            "withdrawn_usd": 269.7,
+            "kept_usd": 215.76,
+            "pending_withdrawn_usd": 0
+          }
+        ],
+        "withdrawals": [
+          {
+            "account_id": 1,
+            "request_minute": 419003,
+            "request_date": "2026-10-18",
+            "gross_usd": 134.8522,
+            "kept_usd": 107.8817,
+            "settle_minute": 420443,
+            "settled_by_tape_end": true,
+            "principal_usd": 1123.768,
+            "reason": "profit_24pct_withdraw_12pct"
+          },
+          {
+            "account_id": 1,
+            "request_minute": 470305,
+            "request_date": "2026-11-23",
+            "gross_usd": 134.8522,
+            "kept_usd": 107.8817,
+            "settle_minute": 471745,
+            "settled_by_tape_end": true,
+            "principal_usd": 1123.768,
+            "reason": "profit_24pct_withdraw_12pct"
+          }
+        ]
+      },
+      "quarters": [
+        {
+          "quarter": "Q1 2026",
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31",
+          "days": 90.0,
+          "target_paychecks_one_per_month": 2.9569,
+          "challenges_paid_started": 3,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 60.0,
+          "net_after_fees_usd": -60.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q2 2026",
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30",
+          "days": 91.0,
+          "target_paychecks_one_per_month": 2.9897,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q3 2026",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "days": 92.0,
+          "target_paychecks_one_per_month": 3.0226,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q4 2026",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-23",
+          "days": 83.0625,
+          "target_paychecks_one_per_month": 2.729,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 2,
+          "paychecks_per_month": 0.7329,
+          "dollars_withdrawn": 269.7,
+          "dollars_kept_80pct": 215.76,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 215.76,
+          "holds_one_paycheck_and_positive_net": true
+        }
+      ]
+    },
+    "AVAXUSD": {
+      "whole": {
+        "label": "AVAXUSD alone",
+        "tape_days": 356.0625,
+        "funded_slot_usd": 1000.0,
+        "challenges_paid": 1,
+        "challenges_passed": 1,
+        "challenges_failed_floor": 0,
+        "challenges_unfinished": 0,
+        "challenge_pass_rate_pct": 100.0,
+        "funded_accounts_opened": 1,
+        "funded_accounts_ended_loss_line": 0,
+        "funded_accounts_alive_at_tape_end": 1,
+        "funded_days_each": [
+          281.816
+        ],
+        "funded_days_mean": 281.816,
+        "funded_days_longest": 281.816,
+        "funded_days_total": 281.816,
+        "paychecks_taken": 0,
+        "dollars_withdrawn": 0,
+        "dollars_kept_80pct": 0,
+        "fees_paid_usd": 20.0,
+        "net_after_fees_usd": -20.0,
+        "paychecks_per_month": 0.0,
+        "target_paychecks_one_per_month": 11.6982,
+        "gap_paychecks": 11.6982,
+        "pending_withdrawals_count": 0,
+        "pending_withdrawn_usd": 0,
+        "pending_kept_usd": 0,
+        "challenges": [
+          {
+            "challenge_no": 1,
+            "start_date": "2026-01-01",
+            "end_date": "2026-03-16",
+            "start_minute": 0,
+            "end_minute": 106915,
+            "days": 74.2465,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 31,
+            "final_balance": 1122.3688,
+            "worst_balance": 985.3361,
+            "fee_usd": 20.0
+          }
+        ],
+        "funded_accounts": [
+          {
+            "account_id": 1,
+            "challenge_no": 1,
+            "start_date": "2026-03-16",
+            "end_date": "2026-12-23",
+            "start_minute": 106915,
+            "end_minute": 512730,
+            "days": 281.816,
+            "outcome": "tape_end",
+            "loss_at": null,
+            "principal_usd": 1122.3688,
+            "loss_line_usd": 1088.6978,
+            "final_balance": 1334.8232,
+            "trades": 100,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          }
+        ],
+        "withdrawals": []
+      },
+      "quarters": [
+        {
+          "quarter": "Q1 2026",
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31",
+          "days": 90.0,
+          "target_paychecks_one_per_month": 2.9569,
+          "challenges_paid_started": 1,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 20.0,
+          "net_after_fees_usd": -20.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q2 2026",
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30",
+          "days": 91.0,
+          "target_paychecks_one_per_month": 2.9897,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q3 2026",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "days": 92.0,
+          "target_paychecks_one_per_month": 3.0226,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q4 2026",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-23",
+          "days": 83.0625,
+          "target_paychecks_one_per_month": 2.729,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        }
+      ]
+    },
+    "UNIUSD": {
+      "whole": {
+        "label": "UNIUSD alone",
+        "tape_days": 356.0625,
+        "funded_slot_usd": 1000.0,
+        "challenges_paid": 8,
+        "challenges_passed": 2,
+        "challenges_failed_floor": 6,
+        "challenges_unfinished": 0,
+        "challenge_pass_rate_pct": 25.0,
+        "funded_accounts_opened": 2,
+        "funded_accounts_ended_loss_line": 1,
+        "funded_accounts_alive_at_tape_end": 1,
+        "funded_days_each": [
+          28.9319,
+          95.9257
+        ],
+        "funded_days_mean": 62.4288,
+        "funded_days_longest": 95.9257,
+        "funded_days_total": 124.8576,
+        "paychecks_taken": 0,
+        "dollars_withdrawn": 0,
+        "dollars_kept_80pct": 0,
+        "fees_paid_usd": 160.0,
+        "net_after_fees_usd": -160.0,
+        "paychecks_per_month": 0.0,
+        "target_paychecks_one_per_month": 11.6982,
+        "gap_paychecks": 11.6982,
+        "pending_withdrawals_count": 0,
+        "pending_withdrawn_usd": 0,
+        "pending_kept_usd": 0,
+        "challenges": [
+          {
+            "challenge_no": 1,
+            "start_date": "2026-01-01",
+            "end_date": "2026-01-13",
+            "start_minute": 0,
+            "end_minute": 18693,
+            "days": 12.9812,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 6,
+            "final_balance": 972.2625,
+            "worst_balance": 961.2041,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 2,
+            "start_date": "2026-01-13",
+            "end_date": "2026-02-02",
+            "start_minute": 18693,
+            "end_minute": 46326,
+            "days": 19.1896,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 8,
+            "final_balance": 976.1675,
+            "worst_balance": 964.7222,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 3,
+            "start_date": "2026-02-02",
+            "end_date": "2026-02-05",
+            "start_minute": 46326,
+            "end_minute": 51422,
+            "days": 3.5389,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 10,
+            "final_balance": 980.0725,
+            "worst_balance": 964.4155,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 4,
+            "start_date": "2026-02-05",
+            "end_date": "2026-02-28",
+            "start_minute": 51422,
+            "end_minute": 84364,
+            "days": 22.8764,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 29,
+            "final_balance": 979.67,
+            "worst_balance": 965.2085,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 5,
+            "start_date": "2026-02-28",
+            "end_date": "2026-06-17",
+            "start_minute": 84364,
+            "end_minute": 240800,
+            "days": 108.6361,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 44,
+            "final_balance": 982.3243,
+            "worst_balance": 961.4797,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 6,
+            "start_date": "2026-06-17",
+            "end_date": "2026-07-02",
+            "start_minute": 240800,
+            "end_minute": 262853,
+            "days": 15.3146,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 12,
+            "final_balance": 1123.43,
+            "worst_balance": 995.8642,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 7,
+            "start_date": "2026-07-31",
+            "end_date": "2026-08-22",
+            "start_minute": 304515,
+            "end_minute": 336367,
+            "days": 22.1194,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 8,
+            "final_balance": 976.1675,
+            "worst_balance": 959.3552,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 8,
+            "start_date": "2026-08-22",
+            "end_date": "2026-09-18",
+            "start_minute": 336367,
+            "end_minute": 374597,
+            "days": 26.5486,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 77,
+            "final_balance": 1128.3619,
+            "worst_balance": 981.4491,
+            "fee_usd": 20.0
+          }
+        ],
+        "funded_accounts": [
+          {
+            "account_id": 1,
+            "challenge_no": 6,
+            "start_date": "2026-07-02",
+            "end_date": "2026-07-31",
+            "start_minute": 262853,
+            "end_minute": 304515,
+            "days": 28.9319,
+            "outcome": "loss_line",
+            "loss_at": "open_mark",
+            "principal_usd": 1123.43,
+            "loss_line_usd": 1089.7271,
+            "final_balance": 1089.7271,
+            "trades": 4,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          },
+          {
+            "account_id": 2,
+            "challenge_no": 8,
+            "start_date": "2026-09-18",
+            "end_date": "2026-12-23",
+            "start_minute": 374597,
+            "end_minute": 512730,
+            "days": 95.9257,
+            "outcome": "tape_end",
+            "loss_at": null,
+            "principal_usd": 1128.3619,
+            "loss_line_usd": 1094.5111,
+            "final_balance": 1274.2265,
+            "trades": 145,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          }
+        ],
+        "withdrawals": []
+      },
+      "quarters": [
+        {
+          "quarter": "Q1 2026",
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31",
+          "days": 90.0,
+          "target_paychecks_one_per_month": 2.9569,
+          "challenges_paid_started": 5,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 100.0,
+          "net_after_fees_usd": -100.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q2 2026",
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30",
+          "days": 91.0,
+          "target_paychecks_one_per_month": 2.9897,
+          "challenges_paid_started": 1,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 20.0,
+          "net_after_fees_usd": -20.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q3 2026",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "days": 92.0,
+          "target_paychecks_one_per_month": 3.0226,
+          "challenges_paid_started": 2,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 40.0,
+          "net_after_fees_usd": -40.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q4 2026",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-23",
+          "days": 83.0625,
+          "target_paychecks_one_per_month": 2.729,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        }
+      ]
+    },
+    "ADAUSD": {
+      "whole": {
+        "label": "ADAUSD alone",
+        "tape_days": 356.0625,
+        "funded_slot_usd": 1000.0,
+        "challenges_paid": 7,
+        "challenges_passed": 2,
+        "challenges_failed_floor": 5,
+        "challenges_unfinished": 0,
+        "challenge_pass_rate_pct": 28.5714,
+        "funded_accounts_opened": 2,
+        "funded_accounts_ended_loss_line": 1,
+        "funded_accounts_alive_at_tape_end": 1,
+        "funded_days_each": [
+          80.0931,
+          29.4694
+        ],
+        "funded_days_mean": 54.7812,
+        "funded_days_longest": 80.0931,
+        "funded_days_total": 109.5625,
+        "paychecks_taken": 0,
+        "dollars_withdrawn": 0,
+        "dollars_kept_80pct": 0,
+        "fees_paid_usd": 140.0,
+        "net_after_fees_usd": -140.0,
+        "paychecks_per_month": 0.0,
+        "target_paychecks_one_per_month": 11.6982,
+        "gap_paychecks": 11.6982,
+        "pending_withdrawals_count": 0,
+        "pending_withdrawn_usd": 0,
+        "pending_kept_usd": 0,
+        "challenges": [
+          {
+            "challenge_no": 1,
+            "start_date": "2026-01-01",
+            "end_date": "2026-01-13",
+            "start_minute": 0,
+            "end_minute": 18612,
+            "days": 12.925,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 5,
+            "final_balance": 982.686,
+            "worst_balance": 969.2393,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 2,
+            "start_date": "2026-01-13",
+            "end_date": "2026-06-14",
+            "start_minute": 18612,
+            "end_minute": 237587,
+            "days": 152.066,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 74,
+            "final_balance": 1120.0017,
+            "worst_balance": 994.9999,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 3,
+            "start_date": "2026-09-03",
+            "end_date": "2026-09-03",
+            "start_minute": 352921,
+            "end_minute": 353915,
+            "days": 0.6903,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 3,
+            "final_balance": 978.843,
+            "worst_balance": 968.1542,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 4,
+            "start_date": "2026-09-03",
+            "end_date": "2026-09-24",
+            "start_minute": 353915,
+            "end_minute": 384053,
+            "days": 20.9292,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 10,
+            "final_balance": 979.7935,
+            "worst_balance": 968.129,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 5,
+            "start_date": "2026-09-24",
+            "end_date": "2026-10-04",
+            "start_minute": 384053,
+            "end_minute": 398625,
+            "days": 10.1194,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 3,
+            "final_balance": 978.843,
+            "worst_balance": 968.1407,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 6,
+            "start_date": "2026-10-04",
+            "end_date": "2026-10-06",
+            "start_minute": 398625,
+            "end_minute": 400886,
+            "days": 1.5701,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 5,
+            "final_balance": 982.686,
+            "worst_balance": 968.9576,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 7,
+            "start_date": "2026-10-06",
+            "end_date": "2026-11-23",
+            "start_minute": 400886,
+            "end_minute": 470294,
+            "days": 48.2,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 17,
+            "final_balance": 1130.64,
+            "worst_balance": 986.6224,
+            "fee_usd": 20.0
+          }
+        ],
+        "funded_accounts": [
+          {
+            "account_id": 1,
+            "challenge_no": 2,
+            "start_date": "2026-06-14",
+            "end_date": "2026-09-03",
+            "start_minute": 237587,
+            "end_minute": 352921,
+            "days": 80.0931,
+            "outcome": "loss_line",
+            "loss_at": "open_mark",
+            "principal_usd": 1120.0017,
+            "loss_line_usd": 1086.4016,
+            "final_balance": 1086.4016,
+            "trades": 34,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          },
+          {
+            "account_id": 2,
+            "challenge_no": 7,
+            "start_date": "2026-11-23",
+            "end_date": "2026-12-23",
+            "start_minute": 470294,
+            "end_minute": 512730,
+            "days": 29.4694,
+            "outcome": "tape_end",
+            "loss_at": null,
+            "principal_usd": 1130.64,
+            "loss_line_usd": 1096.7208,
+            "final_balance": 1107.541,
+            "trades": 14,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          }
+        ],
+        "withdrawals": []
+      },
+      "quarters": [
+        {
+          "quarter": "Q1 2026",
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31",
+          "days": 90.0,
+          "target_paychecks_one_per_month": 2.9569,
+          "challenges_paid_started": 2,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 40.0,
+          "net_after_fees_usd": -40.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q2 2026",
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30",
+          "days": 91.0,
+          "target_paychecks_one_per_month": 2.9897,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q3 2026",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "days": 92.0,
+          "target_paychecks_one_per_month": 3.0226,
+          "challenges_paid_started": 3,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 60.0,
+          "net_after_fees_usd": -60.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q4 2026",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-23",
+          "days": 83.0625,
+          "target_paychecks_one_per_month": 2.729,
+          "challenges_paid_started": 2,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 40.0,
+          "net_after_fees_usd": -40.0,
+          "holds_one_paycheck_and_positive_net": false
+        }
+      ]
+    },
+    "NEARUSD": {
+      "whole": {
+        "label": "NEARUSD alone",
+        "tape_days": 356.0625,
+        "funded_slot_usd": 1000.0,
+        "challenges_paid": 9,
+        "challenges_passed": 3,
+        "challenges_failed_floor": 6,
+        "challenges_unfinished": 0,
+        "challenge_pass_rate_pct": 33.3333,
+        "funded_accounts_opened": 3,
+        "funded_accounts_ended_loss_line": 2,
+        "funded_accounts_alive_at_tape_end": 1,
+        "funded_days_each": [
+          3.616,
+          18.7861,
+          72.3965
+        ],
+        "funded_days_mean": 31.5995,
+        "funded_days_longest": 72.3965,
+        "funded_days_total": 94.7986,
+        "paychecks_taken": 1,
+        "dollars_withdrawn": 134.46,
+        "dollars_kept_80pct": 107.57,
+        "fees_paid_usd": 180.0,
+        "net_after_fees_usd": -72.43,
+        "paychecks_per_month": 0.0855,
+        "target_paychecks_one_per_month": 11.6982,
+        "gap_paychecks": 10.6982,
+        "pending_withdrawals_count": 0,
+        "pending_withdrawn_usd": 0,
+        "pending_kept_usd": 0,
+        "challenges": [
+          {
+            "challenge_no": 1,
+            "start_date": "2026-01-01",
+            "end_date": "2026-01-31",
+            "start_minute": 0,
+            "end_minute": 44167,
+            "days": 30.6715,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 6,
+            "final_balance": 973.0875,
+            "worst_balance": 960.6374,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 2,
+            "start_date": "2026-01-31",
+            "end_date": "2026-02-02",
+            "start_minute": 44167,
+            "end_minute": 46383,
+            "days": 1.5389,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 6,
+            "final_balance": 973.0875,
+            "worst_balance": 962.5269,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 3,
+            "start_date": "2026-02-02",
+            "end_date": "2026-03-23",
+            "start_minute": 46383,
+            "end_minute": 117320,
+            "days": 49.2618,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 39,
+            "final_balance": 980.465,
+            "worst_balance": 969.5404,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 4,
+            "start_date": "2026-03-23",
+            "end_date": "2026-05-21",
+            "start_minute": 117320,
+            "end_minute": 202573,
+            "days": 59.2035,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 11,
+            "final_balance": 971.175,
+            "worst_balance": 960.5294,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 5,
+            "start_date": "2026-05-21",
+            "end_date": "2026-05-29",
+            "start_minute": 202573,
+            "end_minute": 213172,
+            "days": 7.3604,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 60,
+            "final_balance": 1127.05,
+            "worst_balance": 988.0718,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 6,
+            "start_date": "2026-06-01",
+            "end_date": "2026-06-02",
+            "start_minute": 218379,
+            "end_minute": 219860,
+            "days": 1.0285,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 13,
+            "final_balance": 975.7902,
+            "worst_balance": 961.428,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 7,
+            "start_date": "2026-06-02",
+            "end_date": "2026-06-05",
+            "start_minute": 219860,
+            "end_minute": 224285,
+            "days": 3.0729,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 51,
+            "final_balance": 980.875,
+            "worst_balance": 969.4863,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 8,
+            "start_date": "2026-06-05",
+            "end_date": "2026-09-06",
+            "start_minute": 224285,
+            "end_minute": 357964,
+            "days": 92.8326,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 105,
+            "final_balance": 1129.9963,
+            "worst_balance": 998.7307,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 9,
+            "start_date": "2026-09-25",
+            "end_date": "2026-10-11",
+            "start_minute": 385016,
+            "end_minute": 408479,
+            "days": 16.2937,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 51,
+            "final_balance": 1120.4925,
+            "worst_balance": 991.9604,
+            "fee_usd": 20.0
+          }
+        ],
+        "funded_accounts": [
+          {
+            "account_id": 1,
+            "challenge_no": 5,
+            "start_date": "2026-05-29",
+            "end_date": "2026-06-01",
+            "start_minute": 213172,
+            "end_minute": 218379,
+            "days": 3.616,
+            "outcome": "loss_line",
+            "loss_at": "open_mark",
+            "principal_usd": 1127.05,
+            "loss_line_usd": 1093.2385,
+            "final_balance": 1093.2385,
+            "trades": 18,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          },
+          {
+            "account_id": 2,
+            "challenge_no": 8,
+            "start_date": "2026-09-06",
+            "end_date": "2026-09-25",
+            "start_minute": 357964,
+            "end_minute": 385016,
+            "days": 18.7861,
+            "outcome": "loss_line",
+            "loss_at": "open_mark",
+            "principal_usd": 1129.9963,
+            "loss_line_usd": 1096.0964,
+            "final_balance": 1096.0964,
+            "trades": 141,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          },
+          {
+            "account_id": 3,
+            "challenge_no": 9,
+            "start_date": "2026-10-11",
+            "end_date": "2026-12-23",
+            "start_minute": 408479,
+            "end_minute": 512730,
+            "days": 72.3965,
+            "outcome": "tape_end",
+            "loss_at": null,
+            "principal_usd": 1120.4925,
+            "loss_line_usd": 1086.8777,
+            "final_balance": 1224.8334,
+            "trades": 160,
+            "paychecks": 1,
+            "withdrawn_usd": 134.46,
+            "kept_usd": 107.57,
+            "pending_withdrawn_usd": 0
+          }
+        ],
+        "withdrawals": [
+          {
+            "account_id": 3,
+            "request_minute": 484714,
+            "request_date": "2026-12-03",
+            "gross_usd": 134.4591,
+            "kept_usd": 107.5673,
+            "settle_minute": 486154,
+            "settled_by_tape_end": true,
+            "principal_usd": 1120.4925,
+            "reason": "profit_24pct_withdraw_12pct"
+          }
+        ]
+      },
+      "quarters": [
+        {
+          "quarter": "Q1 2026",
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31",
+          "days": 90.0,
+          "target_paychecks_one_per_month": 2.9569,
+          "challenges_paid_started": 4,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 80.0,
+          "net_after_fees_usd": -80.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q2 2026",
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30",
+          "days": 91.0,
+          "target_paychecks_one_per_month": 2.9897,
+          "challenges_paid_started": 4,
+          "challenges_passed_started": 2,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 80.0,
+          "net_after_fees_usd": -80.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q3 2026",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "days": 92.0,
+          "target_paychecks_one_per_month": 3.0226,
+          "challenges_paid_started": 1,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 20.0,
+          "net_after_fees_usd": -20.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q4 2026",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-23",
+          "days": 83.0625,
+          "target_paychecks_one_per_month": 2.729,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 1,
+          "paychecks_per_month": 0.3664,
+          "dollars_withdrawn": 134.46,
+          "dollars_kept_80pct": 107.57,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 107.57,
+          "holds_one_paycheck_and_positive_net": true
+        }
+      ]
+    },
+    "TAOUSD": {
+      "whole": {
+        "label": "TAOUSD alone",
+        "tape_days": 356.0625,
+        "funded_slot_usd": 1000.0,
+        "challenges_paid": 12,
+        "challenges_passed": 3,
+        "challenges_failed_floor": 9,
+        "challenges_unfinished": 0,
+        "challenge_pass_rate_pct": 25.0,
+        "funded_accounts_opened": 3,
+        "funded_accounts_ended_loss_line": 3,
+        "funded_accounts_alive_at_tape_end": 0,
+        "funded_days_each": [
+          0.8222,
+          15.5347,
+          22.859
+        ],
+        "funded_days_mean": 13.072,
+        "funded_days_longest": 22.859,
+        "funded_days_total": 39.2159,
+        "paychecks_taken": 0,
+        "dollars_withdrawn": 0,
+        "dollars_kept_80pct": 0,
+        "fees_paid_usd": 240.0,
+        "net_after_fees_usd": -240.0,
+        "paychecks_per_month": 0.0,
+        "target_paychecks_one_per_month": 11.6982,
+        "gap_paychecks": 11.6982,
+        "pending_withdrawals_count": 0,
+        "pending_withdrawn_usd": 0,
+        "pending_kept_usd": 0,
+        "challenges": [
+          {
+            "challenge_no": 1,
+            "start_date": "2026-01-01",
+            "end_date": "2026-03-15",
+            "start_minute": 0,
+            "end_minute": 106246,
+            "days": 73.7819,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 99,
+            "final_balance": 1121.417,
+            "worst_balance": 983.7585,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 2,
+            "start_date": "2026-03-16",
+            "end_date": "2026-03-19",
+            "start_minute": 107430,
+            "end_minute": 112304,
+            "days": 3.3847,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 9,
+            "final_balance": 990.26,
+            "worst_balance": 953.6957,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 3,
+            "start_date": "2026-03-19",
+            "end_date": "2026-03-23",
+            "start_minute": 112304,
+            "end_minute": 117323,
+            "days": 3.4854,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 22,
+            "final_balance": 977.5575,
+            "worst_balance": 962.8506,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 4,
+            "start_date": "2026-03-23",
+            "end_date": "2026-03-26",
+            "start_minute": 117323,
+            "end_minute": 121811,
+            "days": 3.1167,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 27,
+            "final_balance": 974.595,
+            "worst_balance": 960.64,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 5,
+            "start_date": "2026-03-26",
+            "end_date": "2026-04-10",
+            "start_minute": 121811,
+            "end_minute": 143502,
+            "days": 15.0632,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 15,
+            "final_balance": 976.705,
+            "worst_balance": 964.1202,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 6,
+            "start_date": "2026-04-10",
+            "end_date": "2026-06-03",
+            "start_minute": 143502,
+            "end_minute": 220652,
+            "days": 53.5764,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 15,
+            "final_balance": 976.705,
+            "worst_balance": 964.4376,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 7,
+            "start_date": "2026-06-03",
+            "end_date": "2026-08-22",
+            "start_minute": 220652,
+            "end_minute": 335717,
+            "days": 79.9062,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 52,
+            "final_balance": 1124.19,
+            "worst_balance": 970.4227,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 8,
+            "start_date": "2026-09-06",
+            "end_date": "2026-09-21",
+            "start_minute": 358087,
+            "end_minute": 379240,
+            "days": 14.6896,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 10,
+            "final_balance": 979.6675,
+            "worst_balance": 962.5693,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 9,
+            "start_date": "2026-09-21",
+            "end_date": "2026-09-24",
+            "start_minute": 379240,
+            "end_minute": 384217,
+            "days": 3.4562,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 13,
+            "final_balance": 972.89,
+            "worst_balance": 961.7008,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 10,
+            "start_date": "2026-09-24",
+            "end_date": "2026-09-26",
+            "start_minute": 384217,
+            "end_minute": 386662,
+            "days": 1.6979,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 6,
+            "final_balance": 972.0375,
+            "worst_balance": 967.7261,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 11,
+            "start_date": "2026-09-26",
+            "end_date": "2026-09-30",
+            "start_minute": 386662,
+            "end_minute": 392443,
+            "days": 4.0146,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 3,
+            "final_balance": 978.815,
+            "worst_balance": 964.8458,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 12,
+            "start_date": "2026-09-30",
+            "end_date": "2026-11-25",
+            "start_minute": 392443,
+            "end_minute": 473416,
+            "days": 56.2313,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 26,
+            "final_balance": 1127.1901,
+            "worst_balance": 997.3222,
+            "fee_usd": 20.0
+          }
+        ],
+        "funded_accounts": [
+          {
+            "account_id": 1,
+            "challenge_no": 1,
+            "start_date": "2026-03-15",
+            "end_date": "2026-03-16",
+            "start_minute": 106246,
+            "end_minute": 107430,
+            "days": 0.8222,
+            "outcome": "loss_line",
+            "loss_at": "open_mark",
+            "principal_usd": 1121.417,
+            "loss_line_usd": 1087.7745,
+            "final_balance": 1087.7745,
+            "trades": 5,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          },
+          {
+            "account_id": 2,
+            "challenge_no": 7,
+            "start_date": "2026-08-22",
+            "end_date": "2026-09-06",
+            "start_minute": 335717,
+            "end_minute": 358087,
+            "days": 15.5347,
+            "outcome": "loss_line",
+            "loss_at": "open_mark",
+            "principal_usd": 1124.19,
+            "loss_line_usd": 1090.4643,
+            "final_balance": 1090.4643,
+            "trades": 11,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          },
+          {
+            "account_id": 3,
+            "challenge_no": 12,
+            "start_date": "2026-11-25",
+            "end_date": "2026-12-18",
+            "start_minute": 473416,
+            "end_minute": 506333,
+            "days": 22.859,
+            "outcome": "loss_line",
+            "loss_at": "open_mark",
+            "principal_usd": 1127.1901,
+            "loss_line_usd": 1093.3744,
+            "final_balance": 1093.3744,
+            "trades": 22,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          }
+        ],
+        "withdrawals": []
+      },
+      "quarters": [
+        {
+          "quarter": "Q1 2026",
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31",
+          "days": 90.0,
+          "target_paychecks_one_per_month": 2.9569,
+          "challenges_paid_started": 5,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 100.0,
+          "net_after_fees_usd": -100.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q2 2026",
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30",
+          "days": 91.0,
+          "target_paychecks_one_per_month": 2.9897,
+          "challenges_paid_started": 2,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 40.0,
+          "net_after_fees_usd": -40.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q3 2026",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "days": 92.0,
+          "target_paychecks_one_per_month": 3.0226,
+          "challenges_paid_started": 5,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 100.0,
+          "net_after_fees_usd": -100.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q4 2026",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-23",
+          "days": 83.0625,
+          "target_paychecks_one_per_month": 2.729,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        }
+      ]
+    },
+    "TRXUSD": {
+      "whole": {
+        "label": "TRXUSD alone",
+        "tape_days": 356.0625,
+        "funded_slot_usd": 1000.0,
+        "challenges_paid": 3,
+        "challenges_passed": 0,
+        "challenges_failed_floor": 2,
+        "challenges_unfinished": 1,
+        "challenge_pass_rate_pct": 0.0,
+        "funded_accounts_opened": 0,
+        "funded_accounts_ended_loss_line": 0,
+        "funded_accounts_alive_at_tape_end": 0,
+        "funded_days_each": [],
+        "funded_days_mean": null,
+        "funded_days_longest": null,
+        "funded_days_total": 0,
+        "paychecks_taken": 0,
+        "dollars_withdrawn": 0,
+        "dollars_kept_80pct": 0,
+        "fees_paid_usd": 60.0,
+        "net_after_fees_usd": -60.0,
+        "paychecks_per_month": 0.0,
+        "target_paychecks_one_per_month": 11.6982,
+        "gap_paychecks": 11.6982,
+        "pending_withdrawals_count": 0,
+        "pending_withdrawn_usd": 0,
+        "pending_kept_usd": 0,
+        "challenges": [
+          {
+            "challenge_no": 1,
+            "start_date": "2026-01-01",
+            "end_date": "2026-10-29",
+            "start_minute": 0,
+            "end_minute": 434753,
+            "days": 301.9118,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 11,
+            "final_balance": 983.6856,
+            "worst_balance": 956.5008,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 2,
+            "start_date": "2026-10-29",
+            "end_date": "2026-10-29",
+            "start_minute": 434753,
+            "end_minute": 434758,
+            "days": 0.0035,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 5,
+            "final_balance": 984.564,
+            "worst_balance": 968.148,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 3,
+            "start_date": "2026-10-29",
+            "end_date": "2026-12-23",
+            "start_minute": 434758,
+            "end_minute": 512730,
+            "days": 54.1472,
+            "outcome": "UNFINISHED",
+            "floor_at": null,
+            "trades": 19,
+            "final_balance": 1007.929,
+            "worst_balance": 993.0623,
+            "fee_usd": 20.0
+          }
+        ],
+        "funded_accounts": [],
+        "withdrawals": []
+      },
+      "quarters": [
+        {
+          "quarter": "Q1 2026",
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31",
+          "days": 90.0,
+          "target_paychecks_one_per_month": 2.9569,
+          "challenges_paid_started": 1,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 20.0,
+          "net_after_fees_usd": -20.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q2 2026",
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30",
+          "days": 91.0,
+          "target_paychecks_one_per_month": 2.9897,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q3 2026",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "days": 92.0,
+          "target_paychecks_one_per_month": 3.0226,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q4 2026",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-23",
+          "days": 83.0625,
+          "target_paychecks_one_per_month": 2.729,
+          "challenges_paid_started": 2,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 40.0,
+          "net_after_fees_usd": -40.0,
+          "holds_one_paycheck_and_positive_net": false
+        }
+      ]
+    },
+    "BTCUSD": {
+      "whole": {
+        "label": "BTCUSD alone",
+        "tape_days": 356.0625,
+        "funded_slot_usd": 1000.0,
+        "challenges_paid": 3,
+        "challenges_passed": 0,
+        "challenges_failed_floor": 2,
+        "challenges_unfinished": 1,
+        "challenge_pass_rate_pct": 0.0,
+        "funded_accounts_opened": 0,
+        "funded_accounts_ended_loss_line": 0,
+        "funded_accounts_alive_at_tape_end": 0,
+        "funded_days_each": [],
+        "funded_days_mean": null,
+        "funded_days_longest": null,
+        "funded_days_total": 0,
+        "paychecks_taken": 0,
+        "dollars_withdrawn": 0,
+        "dollars_kept_80pct": 0,
+        "fees_paid_usd": 60.0,
+        "net_after_fees_usd": -60.0,
+        "paychecks_per_month": 0.0,
+        "target_paychecks_one_per_month": 11.6982,
+        "gap_paychecks": 11.6982,
+        "pending_withdrawals_count": 0,
+        "pending_withdrawn_usd": 0,
+        "pending_kept_usd": 0,
+        "challenges": [
+          {
+            "challenge_no": 1,
+            "start_date": "2026-01-01",
+            "end_date": "2026-02-06",
+            "start_minute": 0,
+            "end_minute": 51889,
+            "days": 36.034,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 3,
+            "final_balance": 979.996,
+            "worst_balance": 969.7226,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 2,
+            "start_date": "2026-02-06",
+            "end_date": "2026-08-19",
+            "start_minute": 51889,
+            "end_minute": 332129,
+            "days": 194.6111,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 13,
+            "final_balance": 979.976,
+            "worst_balance": 963.1285,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 3,
+            "start_date": "2026-08-19",
+            "end_date": "2026-12-23",
+            "start_minute": 332129,
+            "end_minute": 512730,
+            "days": 125.4174,
+            "outcome": "UNFINISHED",
+            "floor_at": null,
+            "trades": 35,
+            "final_balance": 1029.8472,
+            "worst_balance": 992.1238,
+            "fee_usd": 20.0
+          }
+        ],
+        "funded_accounts": [],
+        "withdrawals": []
+      },
+      "quarters": [
+        {
+          "quarter": "Q1 2026",
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31",
+          "days": 90.0,
+          "target_paychecks_one_per_month": 2.9569,
+          "challenges_paid_started": 2,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 40.0,
+          "net_after_fees_usd": -40.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q2 2026",
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30",
+          "days": 91.0,
+          "target_paychecks_one_per_month": 2.9897,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q3 2026",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "days": 92.0,
+          "target_paychecks_one_per_month": 3.0226,
+          "challenges_paid_started": 1,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 20.0,
+          "net_after_fees_usd": -20.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q4 2026",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-23",
+          "days": 83.0625,
+          "target_paychecks_one_per_month": 2.729,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        }
+      ]
+    },
+    "ETHUSD": {
+      "whole": {
+        "label": "ETHUSD alone",
+        "tape_days": 356.0625,
+        "funded_slot_usd": 1000.0,
+        "challenges_paid": 1,
+        "challenges_passed": 1,
+        "challenges_failed_floor": 0,
+        "challenges_unfinished": 0,
+        "challenge_pass_rate_pct": 100.0,
+        "funded_accounts_opened": 1,
+        "funded_accounts_ended_loss_line": 0,
+        "funded_accounts_alive_at_tape_end": 1,
+        "funded_days_each": [
+          274.5979
+        ],
+        "funded_days_mean": 274.5979,
+        "funded_days_longest": 274.5979,
+        "funded_days_total": 274.5979,
+        "paychecks_taken": 1,
+        "dollars_withdrawn": 134.97,
+        "dollars_kept_80pct": 107.98,
+        "fees_paid_usd": 20.0,
+        "net_after_fees_usd": 87.98,
+        "paychecks_per_month": 0.0855,
+        "target_paychecks_one_per_month": 11.6982,
+        "gap_paychecks": 10.6982,
+        "pending_withdrawals_count": 0,
+        "pending_withdrawn_usd": 0,
+        "pending_kept_usd": 0,
+        "challenges": [
+          {
+            "challenge_no": 1,
+            "start_date": "2026-01-01",
+            "end_date": "2026-03-23",
+            "start_minute": 0,
+            "end_minute": 117309,
+            "days": 81.4646,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 49,
+            "final_balance": 1124.784,
+            "worst_balance": 973.0896,
+            "fee_usd": 20.0
+          }
+        ],
+        "funded_accounts": [
+          {
+            "account_id": 1,
+            "challenge_no": 1,
+            "start_date": "2026-03-23",
+            "end_date": "2026-12-23",
+            "start_minute": 117309,
+            "end_minute": 512730,
+            "days": 274.5979,
+            "outcome": "tape_end",
+            "loss_at": null,
+            "principal_usd": 1124.784,
+            "loss_line_usd": 1091.0405,
+            "final_balance": 1318.9935,
+            "trades": 72,
+            "paychecks": 1,
+            "withdrawn_usd": 134.97,
+            "kept_usd": 107.98,
+            "pending_withdrawn_usd": 0
+          }
+        ],
+        "withdrawals": [
+          {
+            "account_id": 1,
+            "request_minute": 470279,
+            "request_date": "2026-11-23",
+            "gross_usd": 134.9741,
+            "kept_usd": 107.9793,
+            "settle_minute": 471719,
+            "settled_by_tape_end": true,
+            "principal_usd": 1124.784,
+            "reason": "profit_24pct_withdraw_12pct"
+          }
+        ]
+      },
+      "quarters": [
+        {
+          "quarter": "Q1 2026",
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31",
+          "days": 90.0,
+          "target_paychecks_one_per_month": 2.9569,
+          "challenges_paid_started": 1,
+          "challenges_passed_started": 1,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 20.0,
+          "net_after_fees_usd": -20.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q2 2026",
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30",
+          "days": 91.0,
+          "target_paychecks_one_per_month": 2.9897,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q3 2026",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "days": 92.0,
+          "target_paychecks_one_per_month": 3.0226,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 0.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q4 2026",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-23",
+          "days": 83.0625,
+          "target_paychecks_one_per_month": 2.729,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 1,
+          "paychecks_per_month": 0.3664,
+          "dollars_withdrawn": 134.97,
+          "dollars_kept_80pct": 107.98,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 107.98,
+          "holds_one_paycheck_and_positive_net": true
+        }
+      ]
+    },
+    "ZECUSD": {
+      "whole": {
+        "label": "ZECUSD alone",
+        "tape_days": 356.0625,
+        "funded_slot_usd": 1000.0,
+        "challenges_paid": 15,
+        "challenges_passed": 5,
+        "challenges_failed_floor": 10,
+        "challenges_unfinished": 0,
+        "challenge_pass_rate_pct": 33.3333,
+        "funded_accounts_opened": 5,
+        "funded_accounts_ended_loss_line": 4,
+        "funded_accounts_alive_at_tape_end": 1,
+        "funded_days_each": [
+          3.1931,
+          73.9201,
+          168.6556,
+          0.0049,
+          22.0958
+        ],
+        "funded_days_mean": 53.5739,
+        "funded_days_longest": 168.6556,
+        "funded_days_total": 267.8695,
+        "paychecks_taken": 10,
+        "dollars_withdrawn": 1354.6,
+        "dollars_kept_80pct": 1083.68,
+        "fees_paid_usd": 300.0,
+        "net_after_fees_usd": 783.68,
+        "paychecks_per_month": 0.8548,
+        "target_paychecks_one_per_month": 11.6982,
+        "gap_paychecks": 1.6982,
+        "pending_withdrawals_count": 1,
+        "pending_withdrawn_usd": 134.57,
+        "pending_kept_usd": 107.66,
+        "challenges": [
+          {
+            "challenge_no": 1,
+            "start_date": "2026-01-01",
+            "end_date": "2026-01-08",
+            "start_minute": 0,
+            "end_minute": 10702,
+            "days": 7.4319,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 6,
+            "final_balance": 972.0075,
+            "worst_balance": 957.369,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 2,
+            "start_date": "2026-01-08",
+            "end_date": "2026-01-08",
+            "start_minute": 10702,
+            "end_minute": 11171,
+            "days": 0.3257,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 10,
+            "final_balance": 979.6135,
+            "worst_balance": 968.6041,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 3,
+            "start_date": "2026-01-08",
+            "end_date": "2026-02-05",
+            "start_minute": 11171,
+            "end_minute": 51255,
+            "days": 27.8361,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 50,
+            "final_balance": 980.6735,
+            "worst_balance": 969.6646,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 4,
+            "start_date": "2026-02-05",
+            "end_date": "2026-02-06",
+            "start_minute": 51255,
+            "end_minute": 52731,
+            "days": 1.025,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 27,
+            "final_balance": 974.439,
+            "worst_balance": 962.9497,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 5,
+            "start_date": "2026-02-06",
+            "end_date": "2026-02-07",
+            "start_minute": 52731,
+            "end_minute": 54068,
+            "days": 0.9285,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 8,
+            "final_balance": 975.8105,
+            "worst_balance": 965.1434,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 6,
+            "start_date": "2026-02-07",
+            "end_date": "2026-02-11",
+            "start_minute": 54068,
+            "end_minute": 59901,
+            "days": 4.0507,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 10,
+            "final_balance": 979.6135,
+            "worst_balance": 964.7249,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 7,
+            "start_date": "2026-02-11",
+            "end_date": "2026-02-14",
+            "start_minute": 59901,
+            "end_minute": 64547,
+            "days": 3.2264,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 24,
+            "final_balance": 1120.636,
+            "worst_balance": 981.9671,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 8,
+            "start_date": "2026-02-18",
+            "end_date": "2026-02-25",
+            "start_minute": 69145,
+            "end_minute": 80105,
+            "days": 7.6111,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 7,
+            "final_balance": 977.8921,
+            "worst_balance": 964.2437,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 9,
+            "start_date": "2026-02-25",
+            "end_date": "2026-03-13",
+            "start_minute": 80105,
+            "end_minute": 102400,
+            "days": 15.4826,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 22,
+            "final_balance": 981.2299,
+            "worst_balance": 967.1517,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 10,
+            "start_date": "2026-03-13",
+            "end_date": "2026-03-15",
+            "start_minute": 102400,
+            "end_minute": 106439,
+            "days": 2.8049,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 3,
+            "final_balance": 978.803,
+            "worst_balance": 966.6664,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 11,
+            "start_date": "2026-03-15",
+            "end_date": "2026-03-23",
+            "start_minute": 106439,
+            "end_minute": 117311,
+            "days": 7.55,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 22,
+            "final_balance": 1120.0287,
+            "worst_balance": 976.8674,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 12,
+            "start_date": "2026-06-05",
+            "end_date": "2026-06-05",
+            "start_minute": 223756,
+            "end_minute": 223786,
+            "days": 0.0208,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 18,
+            "final_balance": 1134.227,
+            "worst_balance": 979.1849,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 13,
+            "start_date": "2026-11-21",
+            "end_date": "2026-11-23",
+            "start_minute": 466650,
+            "end_minute": 470307,
+            "days": 2.5396,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 30,
+            "final_balance": 1132.045,
+            "worst_balance": 973.468,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 14,
+            "start_date": "2026-11-23",
+            "end_date": "2026-11-25",
+            "start_minute": 470314,
+            "end_minute": 473225,
+            "days": 2.0215,
+            "outcome": "FAIL_floor",
+            "floor_at": "open_mark",
+            "trades": 3,
+            "final_balance": 978.803,
+            "worst_balance": 966.5514,
+            "fee_usd": 20.0
+          },
+          {
+            "challenge_no": 15,
+            "start_date": "2026-11-25",
+            "end_date": "2026-11-30",
+            "start_minute": 473225,
+            "end_minute": 480912,
+            "days": 5.3382,
+            "outcome": "PASS",
+            "floor_at": null,
+            "trades": 31,
+            "final_balance": 1121.4465,
+            "worst_balance": 977.5776,
+            "fee_usd": 20.0
+          }
+        ],
+        "funded_accounts": [
+          {
+            "account_id": 1,
+            "challenge_no": 7,
+            "start_date": "2026-02-14",
+            "end_date": "2026-02-18",
+            "start_minute": 64547,
+            "end_minute": 69145,
+            "days": 3.1931,
+            "outcome": "loss_line",
+            "loss_at": "open_mark",
+            "principal_usd": 1120.636,
+            "loss_line_usd": 1087.0169,
+            "final_balance": 1087.0169,
+            "trades": 15,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          },
+          {
+            "account_id": 2,
+            "challenge_no": 11,
+            "start_date": "2026-03-23",
+            "end_date": "2026-06-05",
+            "start_minute": 117311,
+            "end_minute": 223756,
+            "days": 73.9201,
+            "outcome": "loss_line",
+            "loss_at": "open_mark",
+            "principal_usd": 1120.0287,
+            "loss_line_usd": 1086.4279,
+            "final_balance": 1086.4279,
+            "trades": 238,
+            "paychecks": 2,
+            "withdrawn_usd": 268.81,
+            "kept_usd": 215.05,
+            "pending_withdrawn_usd": 0
+          },
+          {
+            "account_id": 3,
+            "challenge_no": 12,
+            "start_date": "2026-06-05",
+            "end_date": "2026-11-21",
+            "start_minute": 223786,
+            "end_minute": 466650,
+            "days": 168.6556,
+            "outcome": "loss_line",
+            "loss_at": "open_mark",
+            "principal_usd": 1134.227,
+            "loss_line_usd": 1100.2002,
+            "final_balance": 1100.2002,
+            "trades": 509,
+            "paychecks": 6,
+            "withdrawn_usd": 816.64,
+            "kept_usd": 653.31,
+            "pending_withdrawn_usd": 0
+          },
+          {
+            "account_id": 4,
+            "challenge_no": 13,
+            "start_date": "2026-11-23",
+            "end_date": "2026-11-23",
+            "start_minute": 470307,
+            "end_minute": 470314,
+            "days": 0.0049,
+            "outcome": "loss_line",
+            "loss_at": "open_mark",
+            "principal_usd": 1132.045,
+            "loss_line_usd": 1098.0836,
+            "final_balance": 1098.0836,
+            "trades": 3,
+            "paychecks": 0,
+            "withdrawn_usd": 0,
+            "kept_usd": 0,
+            "pending_withdrawn_usd": 0
+          },
+          {
+            "account_id": 5,
+            "challenge_no": 15,
+            "start_date": "2026-11-30",
+            "end_date": "2026-12-23",
+            "start_minute": 480912,
+            "end_minute": 512730,
+            "days": 22.0958,
+            "outcome": "tape_end",
+            "loss_at": null,
+            "principal_usd": 1121.4465,
+            "loss_line_usd": 1087.8031,
+            "final_balance": 1332.5993,
+            "trades": 200,
+            "paychecks": 2,
+            "withdrawn_usd": 269.15,
+            "kept_usd": 215.32,
+            "pending_withdrawn_usd": 134.57
+          }
+        ],
+        "withdrawals": [
+          {
+            "account_id": 2,
+            "request_minute": 179796,
+            "request_date": "2026-05-05",
+            "gross_usd": 134.4034,
+            "kept_usd": 107.5228,
+            "settle_minute": 181236,
+            "settled_by_tape_end": true,
+            "principal_usd": 1120.0287,
+            "reason": "profit_24pct_withdraw_12pct"
+          },
+          {
+            "account_id": 2,
+            "request_minute": 219928,
+            "request_date": "2026-06-02",
+            "gross_usd": 134.4034,
+            "kept_usd": 107.5228,
+            "settle_minute": 221368,
+            "settled_by_tape_end": true,
+            "principal_usd": 1120.0287,
+            "reason": "profit_24pct_withdraw_12pct"
+          },
+          {
+            "account_id": 3,
+            "request_minute": 224415,
+            "request_date": "2026-06-05",
+            "gross_usd": 136.1072,
+            "kept_usd": 108.8858,
+            "settle_minute": 225855,
+            "settled_by_tape_end": true,
+            "principal_usd": 1134.227,
+            "reason": "profit_24pct_withdraw_12pct"
+          },
+          {
+            "account_id": 3,
+            "request_minute": 226427,
+            "request_date": "2026-06-07",
+            "gross_usd": 136.1072,
+            "kept_usd": 108.8858,
+            "settle_minute": 227867,
+            "settled_by_tape_end": true,
+            "principal_usd": 1134.227,
+            "reason": "profit_24pct_withdraw_12pct"
+          },
+          {
+            "account_id": 3,
+            "request_minute": 270245,
+            "request_date": "2026-07-07",
+            "gross_usd": 136.1072,
+            "kept_usd": 108.8858,
+            "settle_minute": 271685,
+            "settled_by_tape_end": true,
+            "principal_usd": 1134.227,
+            "reason": "profit_24pct_withdraw_12pct"
+          },
+          {
+            "account_id": 3,
+            "request_minute": 334531,
+            "request_date": "2026-08-21",
+            "gross_usd": 136.1072,
+            "kept_usd": 108.8858,
+            "settle_minute": 335971,
+            "settled_by_tape_end": true,
+            "principal_usd": 1134.227,
+            "reason": "profit_24pct_withdraw_12pct"
+          },
+          {
+            "account_id": 3,
+            "request_minute": 335646,
+            "request_date": "2026-08-22",
+            "gross_usd": 136.1072,
+            "kept_usd": 108.8858,
+            "settle_minute": 337086,
+            "settled_by_tape_end": true,
+            "principal_usd": 1134.227,
+            "reason": "profit_24pct_withdraw_12pct"
+          },
+          {
+            "account_id": 3,
+            "request_minute": 445850,
+            "request_date": "2026-11-06",
+            "gross_usd": 136.1072,
+            "kept_usd": 108.8858,
+            "settle_minute": 447290,
+            "settled_by_tape_end": true,
+            "principal_usd": 1134.227,
+            "reason": "profit_24pct_withdraw_12pct"
+          },
+          {
+            "account_id": 5,
+            "request_minute": 484735,
+            "request_date": "2026-12-03",
+            "gross_usd": 134.5736,
+            "kept_usd": 107.6589,
+            "settle_minute": 486175,
+            "settled_by_tape_end": true,
+            "principal_usd": 1121.4465,
+            "reason": "profit_24pct_withdraw_12pct"
+          },
+          {
+            "account_id": 5,
+            "request_minute": 512472,
+            "request_date": "2026-12-22",
+            "gross_usd": 134.5736,
+            "kept_usd": 107.6589,
+            "settle_minute": 513912,
+            "settled_by_tape_end": false,
+            "principal_usd": 1121.4465,
+            "reason": "profit_24pct_withdraw_12pct"
+          }
+        ]
+      },
+      "quarters": [
+        {
+          "quarter": "Q1 2026",
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31",
+          "days": 90.0,
+          "target_paychecks_one_per_month": 2.9569,
+          "challenges_paid_started": 11,
+          "challenges_passed_started": 2,
+          "paychecks": 0,
+          "paychecks_per_month": 0.0,
+          "dollars_withdrawn": 0,
+          "dollars_kept_80pct": 0,
+          "fees_paid_usd": 220.0,
+          "net_after_fees_usd": -220.0,
+          "holds_one_paycheck_and_positive_net": false
+        },
+        {
+          "quarter": "Q2 2026",
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30",
+          "days": 91.0,
+          "target_paychecks_one_per_month": 2.9897,
+          "challenges_paid_started": 1,
+          "challenges_passed_started": 1,
+          "paychecks": 4,
+          "paychecks_per_month": 1.3379,
+          "dollars_withdrawn": 541.02,
+          "dollars_kept_80pct": 432.82,
+          "fees_paid_usd": 20.0,
+          "net_after_fees_usd": 412.82,
+          "holds_one_paycheck_and_positive_net": true
+        },
+        {
+          "quarter": "Q3 2026",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "days": 92.0,
+          "target_paychecks_one_per_month": 3.0226,
+          "challenges_paid_started": 0,
+          "challenges_passed_started": 0,
+          "paychecks": 3,
+          "paychecks_per_month": 0.9925,
+          "dollars_withdrawn": 408.32,
+          "dollars_kept_80pct": 326.66,
+          "fees_paid_usd": 0.0,
+          "net_after_fees_usd": 326.66,
+          "holds_one_paycheck_and_positive_net": true
+        },
+        {
+          "quarter": "Q4 2026",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-23",
+          "days": 83.0625,
+          "target_paychecks_one_per_month": 2.729,
+          "challenges_paid_started": 3,
+          "challenges_passed_started": 2,
+          "paychecks": 3,
+          "paychecks_per_month": 1.0993,
+          "dollars_withdrawn": 405.25,
+          "dollars_kept_80pct": 324.2,
+          "fees_paid_usd": 60.0,
+          "net_after_fees_usd": 264.2,
+          "holds_one_paycheck_and_positive_net": true
+        }
+      ]
+    }
+  },
+  "monthly_picks": [
+    {
+      "month": "2026-01",
+      "label": "Jan 2026",
+      "start_date": "2026-01-01",
+      "end_date": "2026-01-31",
+      "start_minute": 0,
+      "end_minute": 44640,
+      "no_history": true,
+      "positive_30d_coins": 0,
+      "selected_count": 0,
+      "fewer_than_three": true,
+      "selected": [],
+      "trailing_net_all": null
+    },
+    {
+      "month": "2026-02",
+      "label": "Feb 2026",
+      "start_date": "2026-02-01",
+      "end_date": "2026-02-28",
+      "start_minute": 44640,
+      "end_minute": 84960,
+      "no_history": false,
+      "positive_30d_coins": 7,
+      "selected_count": 3,
+      "fewer_than_three": false,
+      "selected": [
+        {
+          "coin": "HYPEUSD",
+          "trailing_30d_net_usd": 135.07
+        },
+        {
+          "coin": "TAOUSD",
+          "trailing_30d_net_usd": 66.96
+        },
+        {
+          "coin": "ETHUSD",
+          "trailing_30d_net_usd": 17.47
+        }
+      ],
+      "trailing_net_all": {
+        "XRPUSD": {
+          "net_usd": 11.32,
+          "trades": 8
+        },
+        "SOLUSD": {
+          "net_usd": -25.32,
+          "trades": 7
+        },
+        "HYPEUSD": {
+          "net_usd": 135.07,
+          "trades": 6
+        },
+        "SUIUSD": {
+          "net_usd": 6.49,
+          "trades": 28
+        },
+        "AVAXUSD": {
+          "net_usd": 12.91,
+          "trades": 6
+        },
+        "UNIUSD": {
+          "net_usd": -51.57,
+          "trades": 12
+        },
+        "ADAUSD": {
+          "net_usd": 14.31,
+          "trades": 12
+        },
+        "NEARUSD": {
+          "net_usd": -43.44,
+          "trades": 9
+        },
+        "TAOUSD": {
+          "net_usd": 66.96,
+          "trades": 22
+        },
+        "TRXUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "BTCUSD": {
+          "net_usd": -10.0,
+          "trades": 1
+        },
+        "ETHUSD": {
+          "net_usd": 17.47,
+          "trades": 7
+        },
+        "ZECUSD": {
+          "net_usd": -44.33,
+          "trades": 49
+        }
+      }
+    },
+    {
+      "month": "2026-03",
+      "label": "Mar 2026",
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-31",
+      "start_minute": 84960,
+      "end_minute": 129600,
+      "no_history": false,
+      "positive_30d_coins": 6,
+      "selected_count": 3,
+      "fewer_than_three": false,
+      "selected": [
+        {
+          "coin": "HYPEUSD",
+          "trailing_30d_net_usd": 304.39
+        },
+        {
+          "coin": "SOLUSD",
+          "trailing_30d_net_usd": 94.57
+        },
+        {
+          "coin": "AVAXUSD",
+          "trailing_30d_net_usd": 68.03
+        }
+      ],
+      "trailing_net_all": {
+        "XRPUSD": {
+          "net_usd": -117.21,
+          "trades": 25
+        },
+        "SOLUSD": {
+          "net_usd": 94.57,
+          "trades": 30
+        },
+        "HYPEUSD": {
+          "net_usd": 304.39,
+          "trades": 23
+        },
+        "SUIUSD": {
+          "net_usd": 1.45,
+          "trades": 47
+        },
+        "AVAXUSD": {
+          "net_usd": 68.03,
+          "trades": 20
+        },
+        "UNIUSD": {
+          "net_usd": -114.09,
+          "trades": 44
+        },
+        "ADAUSD": {
+          "net_usd": 25.91,
+          "trades": 33
+        },
+        "NEARUSD": {
+          "net_usd": -30.33,
+          "trades": 27
+        },
+        "TAOUSD": {
+          "net_usd": -43.18,
+          "trades": 56
+        },
+        "TRXUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "BTCUSD": {
+          "net_usd": -50.02,
+          "trades": 10
+        },
+        "ETHUSD": {
+          "net_usd": 67.89,
+          "trades": 33
+        },
+        "ZECUSD": {
+          "net_usd": -98.54,
+          "trades": 117
+        }
+      }
+    },
+    {
+      "month": "2026-04",
+      "label": "Apr 2026",
+      "start_date": "2026-04-01",
+      "end_date": "2026-04-30",
+      "start_minute": 129600,
+      "end_minute": 172800,
+      "no_history": false,
+      "positive_30d_coins": 7,
+      "selected_count": 3,
+      "fewer_than_three": false,
+      "selected": [
+        {
+          "coin": "ZECUSD",
+          "trailing_30d_net_usd": 116.48
+        },
+        {
+          "coin": "AVAXUSD",
+          "trailing_30d_net_usd": 71.51
+        },
+        {
+          "coin": "ETHUSD",
+          "trailing_30d_net_usd": 59.23
+        }
+      ],
+      "trailing_net_all": {
+        "XRPUSD": {
+          "net_usd": -6.27,
+          "trades": 2
+        },
+        "SOLUSD": {
+          "net_usd": 5.96,
+          "trades": 1
+        },
+        "HYPEUSD": {
+          "net_usd": -21.2,
+          "trades": 3
+        },
+        "SUIUSD": {
+          "net_usd": -13.33,
+          "trades": 16
+        },
+        "AVAXUSD": {
+          "net_usd": 71.51,
+          "trades": 10
+        },
+        "UNIUSD": {
+          "net_usd": 36.71,
+          "trades": 6
+        },
+        "ADAUSD": {
+          "net_usd": 9.62,
+          "trades": 12
+        },
+        "NEARUSD": {
+          "net_usd": -57.65,
+          "trades": 20
+        },
+        "TAOUSD": {
+          "net_usd": -8.25,
+          "trades": 90
+        },
+        "TRXUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "BTCUSD": {
+          "net_usd": 19.99,
+          "trades": 3
+        },
+        "ETHUSD": {
+          "net_usd": 59.23,
+          "trades": 12
+        },
+        "ZECUSD": {
+          "net_usd": 116.48,
+          "trades": 53
+        }
+      }
+    },
+    {
+      "month": "2026-05",
+      "label": "May 2026",
+      "start_date": "2026-05-01",
+      "end_date": "2026-05-31",
+      "start_minute": 172800,
+      "end_minute": 217440,
+      "no_history": false,
+      "positive_30d_coins": 4,
+      "selected_count": 3,
+      "fewer_than_three": false,
+      "selected": [
+        {
+          "coin": "ZECUSD",
+          "trailing_30d_net_usd": 123.88
+        },
+        {
+          "coin": "ETHUSD",
+          "trailing_30d_net_usd": 29.87
+        },
+        {
+          "coin": "SUIUSD",
+          "trailing_30d_net_usd": 19.38
+        }
+      ],
+      "trailing_net_all": {
+        "XRPUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "SOLUSD": {
+          "net_usd": 2.54,
+          "trades": 1
+        },
+        "HYPEUSD": {
+          "net_usd": -20.78,
+          "trades": 2
+        },
+        "SUIUSD": {
+          "net_usd": 19.38,
+          "trades": 3
+        },
+        "AVAXUSD": {
+          "net_usd": -6.05,
+          "trades": 3
+        },
+        "UNIUSD": {
+          "net_usd": -10.55,
+          "trades": 1
+        },
+        "ADAUSD": {
+          "net_usd": -10.58,
+          "trades": 1
+        },
+        "NEARUSD": {
+          "net_usd": -10.38,
+          "trades": 1
+        },
+        "TAOUSD": {
+          "net_usd": -58.89,
+          "trades": 15
+        },
+        "TRXUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "BTCUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "ETHUSD": {
+          "net_usd": 29.87,
+          "trades": 2
+        },
+        "ZECUSD": {
+          "net_usd": 123.88,
+          "trades": 52
+        }
+      }
+    },
+    {
+      "month": "2026-06",
+      "label": "Jun 2026",
+      "start_date": "2026-06-01",
+      "end_date": "2026-06-30",
+      "start_minute": 217440,
+      "end_minute": 260640,
+      "no_history": false,
+      "positive_30d_coins": 5,
+      "selected_count": 3,
+      "fewer_than_three": false,
+      "selected": [
+        {
+          "coin": "ZECUSD",
+          "trailing_30d_net_usd": 112.72
+        },
+        {
+          "coin": "NEARUSD",
+          "trailing_30d_net_usd": 98.63
+        },
+        {
+          "coin": "SUIUSD",
+          "trailing_30d_net_usd": 76.89
+        }
+      ],
+      "trailing_net_all": {
+        "XRPUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "SOLUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "HYPEUSD": {
+          "net_usd": 23.13,
+          "trades": 6
+        },
+        "SUIUSD": {
+          "net_usd": 76.89,
+          "trades": 39
+        },
+        "AVAXUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "UNIUSD": {
+          "net_usd": 5.07,
+          "trades": 9
+        },
+        "ADAUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "NEARUSD": {
+          "net_usd": 98.63,
+          "trades": 82
+        },
+        "TAOUSD": {
+          "net_usd": -9.74,
+          "trades": 8
+        },
+        "TRXUSD": {
+          "net_usd": -0.33,
+          "trades": 1
+        },
+        "BTCUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "ETHUSD": {
+          "net_usd": -10.06,
+          "trades": 1
+        },
+        "ZECUSD": {
+          "net_usd": 112.72,
+          "trades": 79
+        }
+      }
+    },
+    {
+      "month": "2026-07",
+      "label": "Jul 2026",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-31",
+      "start_minute": 260640,
+      "end_minute": 305280,
+      "no_history": false,
+      "positive_30d_coins": 9,
+      "selected_count": 3,
+      "fewer_than_three": false,
+      "selected": [
+        {
+          "coin": "ZECUSD",
+          "trailing_30d_net_usd": 549.5
+        },
+        {
+          "coin": "XRPUSD",
+          "trailing_30d_net_usd": 132.22
+        },
+        {
+          "coin": "SOLUSD",
+          "trailing_30d_net_usd": 126.61
+        }
+      ],
+      "trailing_net_all": {
+        "XRPUSD": {
+          "net_usd": 132.22,
+          "trades": 6
+        },
+        "SOLUSD": {
+          "net_usd": 126.61,
+          "trades": 7
+        },
+        "HYPEUSD": {
+          "net_usd": -37.65,
+          "trades": 13
+        },
+        "SUIUSD": {
+          "net_usd": 62.01,
+          "trades": 28
+        },
+        "AVAXUSD": {
+          "net_usd": 42.75,
+          "trades": 19
+        },
+        "UNIUSD": {
+          "net_usd": 31.16,
+          "trades": 36
+        },
+        "ADAUSD": {
+          "net_usd": 96.12,
+          "trades": 24
+        },
+        "NEARUSD": {
+          "net_usd": -67.79,
+          "trades": 139
+        },
+        "TAOUSD": {
+          "net_usd": 52.15,
+          "trades": 47
+        },
+        "TRXUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "BTCUSD": {
+          "net_usd": -20.0,
+          "trades": 2
+        },
+        "ETHUSD": {
+          "net_usd": 10.49,
+          "trades": 10
+        },
+        "ZECUSD": {
+          "net_usd": 549.5,
+          "trades": 335
+        }
+      }
+    },
+    {
+      "month": "2026-08",
+      "label": "Aug 2026",
+      "start_date": "2026-08-01",
+      "end_date": "2026-08-31",
+      "start_minute": 305280,
+      "end_minute": 349920,
+      "no_history": false,
+      "positive_30d_coins": 5,
+      "selected_count": 3,
+      "fewer_than_three": false,
+      "selected": [
+        {
+          "coin": "ZECUSD",
+          "trailing_30d_net_usd": 127.43
+        },
+        {
+          "coin": "NEARUSD",
+          "trailing_30d_net_usd": 32.86
+        },
+        {
+          "coin": "AVAXUSD",
+          "trailing_30d_net_usd": 14.65
+        }
+      ],
+      "trailing_net_all": {
+        "XRPUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "SOLUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "HYPEUSD": {
+          "net_usd": -7.11,
+          "trades": 1
+        },
+        "SUIUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "AVAXUSD": {
+          "net_usd": 14.65,
+          "trades": 1
+        },
+        "UNIUSD": {
+          "net_usd": 1.17,
+          "trades": 7
+        },
+        "ADAUSD": {
+          "net_usd": -9.63,
+          "trades": 8
+        },
+        "NEARUSD": {
+          "net_usd": 32.86,
+          "trades": 6
+        },
+        "TAOUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "TRXUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "BTCUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "ETHUSD": {
+          "net_usd": 4.87,
+          "trades": 2
+        },
+        "ZECUSD": {
+          "net_usd": 127.43,
+          "trades": 21
+        }
+      }
+    },
+    {
+      "month": "2026-09",
+      "label": "Sep 2026",
+      "start_date": "2026-09-01",
+      "end_date": "2026-09-30",
+      "start_minute": 349920,
+      "end_minute": 393120,
+      "no_history": false,
+      "positive_30d_coins": 8,
+      "selected_count": 3,
+      "fewer_than_three": false,
+      "selected": [
+        {
+          "coin": "HYPEUSD",
+          "trailing_30d_net_usd": 100.79
+        },
+        {
+          "coin": "ETHUSD",
+          "trailing_30d_net_usd": 99.04
+        },
+        {
+          "coin": "XRPUSD",
+          "trailing_30d_net_usd": 98.24
+        }
+      ],
+      "trailing_net_all": {
+        "XRPUSD": {
+          "net_usd": 98.24,
+          "trades": 16
+        },
+        "SOLUSD": {
+          "net_usd": 25.8,
+          "trades": 3
+        },
+        "HYPEUSD": {
+          "net_usd": 100.79,
+          "trades": 3
+        },
+        "SUIUSD": {
+          "net_usd": 31.05,
+          "trades": 19
+        },
+        "AVAXUSD": {
+          "net_usd": -26.6,
+          "trades": 13
+        },
+        "UNIUSD": {
+          "net_usd": -8.72,
+          "trades": 26
+        },
+        "ADAUSD": {
+          "net_usd": -22.15,
+          "trades": 21
+        },
+        "NEARUSD": {
+          "net_usd": 15.03,
+          "trades": 13
+        },
+        "TAOUSD": {
+          "net_usd": 51.7,
+          "trades": 14
+        },
+        "TRXUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "BTCUSD": {
+          "net_usd": -0.09,
+          "trades": 3
+        },
+        "ETHUSD": {
+          "net_usd": 99.04,
+          "trades": 15
+        },
+        "ZECUSD": {
+          "net_usd": 86.91,
+          "trades": 72
+        }
+      }
+    },
+    {
+      "month": "2026-10",
+      "label": "Oct 2026",
+      "start_date": "2026-10-01",
+      "end_date": "2026-10-31",
+      "start_minute": 393120,
+      "end_minute": 437760,
+      "no_history": false,
+      "positive_30d_coins": 9,
+      "selected_count": 3,
+      "fewer_than_three": false,
+      "selected": [
+        {
+          "coin": "UNIUSD",
+          "trailing_30d_net_usd": 194.85
+        },
+        {
+          "coin": "NEARUSD",
+          "trailing_30d_net_usd": 133.47
+        },
+        {
+          "coin": "SUIUSD",
+          "trailing_30d_net_usd": 79.39
+        }
+      ],
+      "trailing_net_all": {
+        "XRPUSD": {
+          "net_usd": -61.24,
+          "trades": 6
+        },
+        "SOLUSD": {
+          "net_usd": 2.22,
+          "trades": 3
+        },
+        "HYPEUSD": {
+          "net_usd": 14.31,
+          "trades": 2
+        },
+        "SUIUSD": {
+          "net_usd": 79.39,
+          "trades": 51
+        },
+        "AVAXUSD": {
+          "net_usd": 74.89,
+          "trades": 29
+        },
+        "UNIUSD": {
+          "net_usd": 194.85,
+          "trades": 119
+        },
+        "ADAUSD": {
+          "net_usd": -94.26,
+          "trades": 16
+        },
+        "NEARUSD": {
+          "net_usd": 133.47,
+          "trades": 187
+        },
+        "TAOUSD": {
+          "net_usd": -145.74,
+          "trades": 35
+        },
+        "TRXUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "BTCUSD": {
+          "net_usd": 5.0,
+          "trades": 2
+        },
+        "ETHUSD": {
+          "net_usd": 34.42,
+          "trades": 9
+        },
+        "ZECUSD": {
+          "net_usd": 36.35,
+          "trades": 98
+        }
+      }
+    },
+    {
+      "month": "2026-11",
+      "label": "Nov 2026",
+      "start_date": "2026-11-01",
+      "end_date": "2026-11-30",
+      "start_minute": 437760,
+      "end_minute": 480960,
+      "no_history": false,
+      "positive_30d_coins": 7,
+      "selected_count": 3,
+      "fewer_than_three": false,
+      "selected": [
+        {
+          "coin": "ZECUSD",
+          "trailing_30d_net_usd": 185.85
+        },
+        {
+          "coin": "NEARUSD",
+          "trailing_30d_net_usd": 166.26
+        },
+        {
+          "coin": "SUIUSD",
+          "trailing_30d_net_usd": 62.71
+        }
+      ],
+      "trailing_net_all": {
+        "XRPUSD": {
+          "net_usd": 25.1,
+          "trades": 6
+        },
+        "SOLUSD": {
+          "net_usd": 0.27,
+          "trades": 3
+        },
+        "HYPEUSD": {
+          "net_usd": -4.25,
+          "trades": 1
+        },
+        "SUIUSD": {
+          "net_usd": 62.71,
+          "trades": 11
+        },
+        "AVAXUSD": {
+          "net_usd": 4.3,
+          "trades": 2
+        },
+        "UNIUSD": {
+          "net_usd": -4.31,
+          "trades": 17
+        },
+        "ADAUSD": {
+          "net_usd": -16.36,
+          "trades": 11
+        },
+        "NEARUSD": {
+          "net_usd": 166.26,
+          "trades": 49
+        },
+        "TAOUSD": {
+          "net_usd": 36.44,
+          "trades": 6
+        },
+        "TRXUSD": {
+          "net_usd": -43.71,
+          "trades": 34
+        },
+        "BTCUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "ETHUSD": {
+          "net_usd": -10.06,
+          "trades": 1
+        },
+        "ZECUSD": {
+          "net_usd": 185.85,
+          "trades": 32
+        }
+      }
+    },
+    {
+      "month": "2026-12",
+      "label": "Dec 2026",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-23",
+      "start_minute": 480960,
+      "end_minute": 512730,
+      "no_history": false,
+      "positive_30d_coins": 10,
+      "selected_count": 3,
+      "fewer_than_three": false,
+      "selected": [
+        {
+          "coin": "SUIUSD",
+          "trailing_30d_net_usd": 152.26
+        },
+        {
+          "coin": "ADAUSD",
+          "trailing_30d_net_usd": 130.64
+        },
+        {
+          "coin": "ETHUSD",
+          "trailing_30d_net_usd": 126.76
+        }
+      ],
+      "trailing_net_all": {
+        "XRPUSD": {
+          "net_usd": -28.09,
+          "trades": 8
+        },
+        "SOLUSD": {
+          "net_usd": -3.35,
+          "trades": 8
+        },
+        "HYPEUSD": {
+          "net_usd": 46.53,
+          "trades": 7
+        },
+        "SUIUSD": {
+          "net_usd": 152.26,
+          "trades": 20
+        },
+        "AVAXUSD": {
+          "net_usd": 93.03,
+          "trades": 20
+        },
+        "UNIUSD": {
+          "net_usd": 42.8,
+          "trades": 41
+        },
+        "ADAUSD": {
+          "net_usd": 130.64,
+          "trades": 17
+        },
+        "NEARUSD": {
+          "net_usd": 5.87,
+          "trades": 50
+        },
+        "TAOUSD": {
+          "net_usd": 90.75,
+          "trades": 20
+        },
+        "TRXUSD": {
+          "net_usd": 0.0,
+          "trades": 0
+        },
+        "BTCUSD": {
+          "net_usd": 34.99,
+          "trades": 4
+        },
+        "ETHUSD": {
+          "net_usd": 126.76,
+          "trades": 14
+        },
+        "ZECUSD": {
+          "net_usd": 53.99,
+          "trades": 127
+        }
+      }
+    }
+  ],
+  "no_history_month_count": 1,
+  "fewer_than_three_all_months": 1,
+  "fewer_than_three_usable_months": 0,
+  "selection_count_distribution": {
+    "0": 1,
+    "3": 11
+  },
+  "today_window_end_minute": 512730,
+  "today_picks": [
+    {
+      "coin": "ZECUSD",
+      "trailing_30d_net_usd": 639.78
+    },
+    {
+      "coin": "HYPEUSD",
+      "trailing_30d_net_usd": 262.04
+    },
+    {
+      "coin": "NEARUSD",
+      "trailing_30d_net_usd": 130.19
+    }
+  ],
+  "today_positive_count": 11,
+  "today_trailing_net_all": {
+    "XRPUSD": {
+      "net_usd": 2.91,
+      "trades": 9
+    },
+    "SOLUSD": {
+      "net_usd": 40.18,
+      "trades": 9
+    },
+    "HYPEUSD": {
+      "net_usd": 262.04,
+      "trades": 10
+    },
+    "SUIUSD": {
+      "net_usd": 107.77,
+      "trades": 30
+    },
+    "AVAXUSD": {
+      "net_usd": 15.47,
+      "trades": 13
+    },
+    "UNIUSD": {
+      "net_usd": 70.12,
+      "trades": 42
+    },
+    "ADAUSD": {
+      "net_usd": 20.17,
+      "trades": 17
+    },
+    "NEARUSD": {
+      "net_usd": 130.19,
+      "trades": 91
+    },
+    "TAOUSD": {
+      "net_usd": 28.41,
+      "trades": 28
+    },
+    "TRXUSD": {
+      "net_usd": 0.0,
+      "trades": 0
+    },
+    "BTCUSD": {
+      "net_usd": -15.06,
+      "trades": 29
+    },
+    "ETHUSD": {
+      "net_usd": 73.72,
+      "trades": 20
+    },
+    "ZECUSD": {
+      "net_usd": 639.78,
+      "trades": 251
+    }
+  },
+  "frozen_comparator": {
+    "whole_result": {
+      "label": "ZECUSD + SUIUSD + NEARUSD (whole 356d)",
+      "tape_days": 356.0625,
+      "funded_slot_usd": 1000.0,
+      "challenges_paid": 17,
+      "challenges_passed": 6,
+      "challenges_failed_floor": 11,
+      "challenges_unfinished": 0,
+      "challenge_pass_rate_pct": 35.2941,
+      "funded_accounts_opened": 6,
+      "funded_accounts_ended_loss_line": 5,
+      "funded_accounts_alive_at_tape_end": 1,
+      "funded_days_each": [
+        1.725,
+        79.5896,
+        110.9979,
+        0.3868,
+        75.3181,
+        0.1799
+      ],
+      "funded_days_mean": 44.6995,
+      "funded_days_longest": 110.9979,
+      "funded_days_total": 268.1973,
+      "paychecks_taken": 10,
+      "dollars_withdrawn": 1351.19,
+      "dollars_kept_80pct": 1080.95,
+      "fees_paid_usd": 340.0,
+      "net_after_fees_usd": 740.95,
+      "paychecks_per_month": 0.8548,
+      "target_paychecks_one_per_month": 11.6982,
+      "gap_paychecks": 1.6982,
+      "pending_withdrawals_count": 0,
+      "pending_withdrawn_usd": 0,
+      "pending_kept_usd": 0,
+      "challenges": [
+        {
+          "challenge_no": 1,
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-09",
+          "start_minute": 0,
+          "end_minute": 11937,
+          "days": 8.2896,
+          "outcome": "FAIL_floor",
+          "floor_at": "open_mark",
+          "trades": 22,
+          "final_balance": 980.946,
+          "worst_balance": 969.9291,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 2,
+          "start_date": "2026-01-09",
+          "end_date": "2026-01-10",
+          "start_minute": 11937,
+          "end_minute": 14233,
+          "days": 1.5944,
+          "outcome": "FAIL_floor",
+          "floor_at": "open_mark",
+          "trades": 3,
+          "final_balance": 979.4095,
+          "worst_balance": 967.4821,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 3,
+          "start_date": "2026-01-10",
+          "end_date": "2026-02-04",
+          "start_minute": 14233,
+          "end_minute": 50264,
+          "days": 25.0215,
+          "outcome": "FAIL_floor",
+          "floor_at": "open_mark",
+          "trades": 57,
+          "final_balance": 980.948,
+          "worst_balance": 967.0417,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 4,
+          "start_date": "2026-02-04",
+          "end_date": "2026-02-05",
+          "start_minute": 50264,
+          "end_minute": 51255,
+          "days": 0.6882,
+          "outcome": "FAIL_floor",
+          "floor_at": "open_mark",
+          "trades": 3,
+          "final_balance": 979.1935,
+          "worst_balance": 968.1846,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 5,
+          "start_date": "2026-02-05",
+          "end_date": "2026-02-14",
+          "start_minute": 51255,
+          "end_minute": 64551,
+          "days": 9.2333,
+          "outcome": "PASS",
+          "floor_at": null,
+          "trades": 71,
+          "final_balance": 1125.4975,
+          "worst_balance": 972.4271,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 6,
+          "start_date": "2026-02-16",
+          "end_date": "2026-02-23",
+          "start_minute": 67035,
+          "end_minute": 76868,
+          "days": 6.8285,
+          "outcome": "FAIL_floor",
+          "floor_at": "open_mark",
+          "trades": 8,
+          "final_balance": 976.5915,
+          "worst_balance": 969.3024,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 7,
+          "start_date": "2026-02-23",
+          "end_date": "2026-03-15",
+          "start_minute": 76868,
+          "end_minute": 105541,
+          "days": 19.9118,
+          "outcome": "FAIL_floor",
+          "floor_at": "open_mark",
+          "trades": 52,
+          "final_balance": 979.1359,
+          "worst_balance": 967.9236,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 8,
+          "start_date": "2026-03-15",
+          "end_date": "2026-03-16",
+          "start_minute": 105541,
+          "end_minute": 106955,
+          "days": 0.9819,
+          "outcome": "FAIL_floor",
+          "floor_at": "open_mark",
+          "trades": 3,
+          "final_balance": 978.803,
+          "worst_balance": 969.2376,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 9,
+          "start_date": "2026-03-16",
+          "end_date": "2026-03-17",
+          "start_minute": 106955,
+          "end_minute": 109086,
+          "days": 1.4799,
+          "outcome": "PASS",
+          "floor_at": null,
+          "trades": 16,
+          "final_balance": 1130.424,
+          "worst_balance": 994.8687,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 10,
+          "start_date": "2026-06-05",
+          "end_date": "2026-06-05",
+          "start_minute": 223695,
+          "end_minute": 223696,
+          "days": 0.0007,
+          "outcome": "FAIL_floor",
+          "floor_at": "open_mark",
+          "trades": 1,
+          "final_balance": 1000.0,
+          "worst_balance": 969.0061,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 11,
+          "start_date": "2026-06-05",
+          "end_date": "2026-06-05",
+          "start_minute": 223696,
+          "end_minute": 223700,
+          "days": 0.0028,
+          "outcome": "FAIL_floor",
+          "floor_at": "open_mark",
+          "trades": 3,
+          "final_balance": 978.803,
+          "worst_balance": 966.9371,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 12,
+          "start_date": "2026-06-05",
+          "end_date": "2026-06-05",
+          "start_minute": 223700,
+          "end_minute": 223870,
+          "days": 0.1181,
+          "outcome": "FAIL_floor",
+          "floor_at": "open_mark",
+          "trades": 10,
+          "final_balance": 979.6135,
+          "worst_balance": 968.1705,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 13,
+          "start_date": "2026-06-05",
+          "end_date": "2026-06-05",
+          "start_minute": 223870,
+          "end_minute": 224387,
+          "days": 0.359,
+          "outcome": "PASS",
+          "floor_at": null,
+          "trades": 38,
+          "final_balance": 1123.0795,
+          "worst_balance": 971.7508,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 14,
+          "start_date": "2026-09-24",
+          "end_date": "2026-09-25",
+          "start_minute": 384224,
+          "end_minute": 385173,
+          "days": 0.659,
+          "outcome": "PASS",
+          "floor_at": null,
+          "trades": 15,
+          "final_balance": 1120.484,
+          "worst_balance": 972.449,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 15,
+          "start_date": "2026-09-25",
+          "end_date": "2026-09-27",
+          "start_minute": 385730,
+          "end_minute": 387831,
+          "days": 1.459,
+          "outcome": "PASS",
+          "floor_at": null,
+          "trades": 12,
+          "final_balance": 1124.8535,
+          "worst_balance": 992.0118,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 16,
+          "start_date": "2026-12-11",
+          "end_date": "2026-12-22",
+          "start_minute": 496289,
+          "end_minute": 512396,
+          "days": 11.1854,
+          "outcome": "FAIL_floor",
+          "floor_at": "open_mark",
+          "trades": 16,
+          "final_balance": 980.638,
+          "worst_balance": 968.4507,
+          "fee_usd": 20.0
+        },
+        {
+          "challenge_no": 17,
+          "start_date": "2026-12-22",
+          "end_date": "2026-12-22",
+          "start_minute": 512396,
+          "end_minute": 512471,
+          "days": 0.0521,
+          "outcome": "PASS",
+          "floor_at": null,
+          "trades": 19,
+          "final_balance": 1124.0605,
+          "worst_balance": 1000.0,
+          "fee_usd": 20.0
+        }
+      ],
+      "funded_accounts": [
+        {
+          "account_id": 1,
+          "challenge_no": 5,
+          "start_date": "2026-02-14",
+          "end_date": "2026-02-16",
+          "start_minute": 64551,
+          "end_minute": 67035,
+          "days": 1.725,
+          "outcome": "loss_line",
+          "loss_at": "open_mark",
+          "principal_usd": 1125.4975,
+          "loss_line_usd": 1091.7326,
+          "final_balance": 1091.7326,
+          "trades": 12,
+          "paychecks": 0,
+          "withdrawn_usd": 0,
+          "kept_usd": 0,
+          "pending_withdrawn_usd": 0
+        },
+        {
+          "account_id": 2,
+          "challenge_no": 9,
+          "start_date": "2026-03-17",
+          "end_date": "2026-06-05",
+          "start_minute": 109086,
+          "end_minute": 223695,
+          "days": 79.5896,
+          "outcome": "loss_line",
+          "loss_at": "open_mark",
+          "principal_usd": 1130.424,
+          "loss_line_usd": 1096.5113,
+          "final_balance": 1096.5113,
+          "trades": 356,
+          "paychecks": 3,
+          "withdrawn_usd": 406.95,
+          "kept_usd": 325.56,
+          "pending_withdrawn_usd": 0
+        },
+        {
+          "account_id": 3,
+          "challenge_no": 13,
+          "start_date": "2026-06-05",
+          "end_date": "2026-09-24",
+          "start_minute": 224387,
+          "end_minute": 384224,
+          "days": 110.9979,
+          "outcome": "loss_line",
+          "loss_at": "open_mark",
+          "principal_usd": 1123.0795,
+          "loss_line_usd": 1089.3871,
+          "final_balance": 1089.3871,
+          "trades": 514,
+          "paychecks": 3,
+          "withdrawn_usd": 404.31,
+          "kept_usd": 323.45,
+          "pending_withdrawn_usd": 0
+        },
+        {
+          "account_id": 4,
+          "challenge_no": 14,
+          "start_date": "2026-09-25",
+          "end_date": "2026-09-25",
+          "start_minute": 385173,
+          "end_minute": 385730,
+          "days": 0.3868,
+          "outcome": "loss_line",
+          "loss_at": "open_mark",
+          "principal_usd": 1120.484,
+          "loss_line_usd": 1086.8695,
+          "final_balance": 1086.8695,
+          "trades": 6,
+          "paychecks": 0,
+          "withdrawn_usd": 0,
+          "kept_usd": 0,
+          "pending_withdrawn_usd": 0
+        },
+        {
+          "account_id": 5,
+          "challenge_no": 15,
+          "start_date": "2026-09-27",
+          "end_date": "2026-12-11",
+          "start_minute": 387831,
+          "end_minute": 496289,
+          "days": 75.3181,
+          "outcome": "loss_line",
+          "loss_at": "open_mark",
+          "principal_usd": 1124.8535,
+          "loss_line_usd": 1091.1079,
+          "final_balance": 1091.1079,
+          "trades": 371,
+          "paychecks": 4,
+          "withdrawn_usd": 539.93,
+          "kept_usd": 431.94,
+          "pending_withdrawn_usd": 0
+        },
+        {
+          "account_id": 6,
+          "challenge_no": 17,
+          "start_date": "2026-12-22",
+          "end_date": "2026-12-23",
+          "start_minute": 512471,
+          "end_minute": 512730,
+          "days": 0.1799,
+          "outcome": "tape_end",
+          "loss_at": null,
+          "principal_usd": 1124.0605,
+          "loss_line_usd": 1090.3387,
+          "final_balance": 1132.693,
+          "trades": 11,
+          "paychecks": 0,
+          "withdrawn_usd": 0,
+          "kept_usd": 0,
+          "pending_withdrawn_usd": 0
+        }
+      ],
+      "withdrawals": [
+        {
+          "account_id": 2,
+          "request_minute": 142330,
+          "request_date": "2026-04-09",
+          "gross_usd": 135.6509,
+          "kept_usd": 108.5207,
+          "settle_minute": 143770,
+          "settled_by_tape_end": true,
+          "principal_usd": 1130.424,
+          "reason": "profit_24pct_withdraw_12pct"
+        },
+        {
+          "account_id": 2,
+          "request_minute": 181849,
+          "request_date": "2026-05-07",
+          "gross_usd": 135.6509,
+          "kept_usd": 108.5207,
+          "settle_minute": 183289,
+          "settled_by_tape_end": true,
+          "principal_usd": 1130.424,
+          "reason": "profit_24pct_withdraw_12pct"
+        },
+        {
+          "account_id": 2,
+          "request_minute": 220150,
+          "request_date": "2026-06-02",
+          "gross_usd": 135.6509,
+          "kept_usd": 108.5207,
+          "settle_minute": 221590,
+          "settled_by_tape_end": true,
+          "principal_usd": 1130.424,
+          "reason": "profit_24pct_withdraw_12pct"
+        },
+        {
+          "account_id": 3,
+          "request_minute": 238294,
+          "request_date": "2026-06-15",
+          "gross_usd": 134.7695,
+          "kept_usd": 107.8156,
+          "settle_minute": 239734,
+          "settled_by_tape_end": true,
+          "principal_usd": 1123.0795,
+          "reason": "profit_24pct_withdraw_12pct"
+        },
+        {
+          "account_id": 3,
+          "request_minute": 334542,
+          "request_date": "2026-08-21",
+          "gross_usd": 134.7695,
+          "kept_usd": 107.8156,
+          "settle_minute": 335982,
+          "settled_by_tape_end": true,
+          "principal_usd": 1123.0795,
+          "reason": "profit_24pct_withdraw_12pct"
+        },
+        {
+          "account_id": 3,
+          "request_minute": 363953,
+          "request_date": "2026-09-10",
+          "gross_usd": 134.7695,
+          "kept_usd": 107.8156,
+          "settle_minute": 365393,
+          "settled_by_tape_end": true,
+          "principal_usd": 1123.0795,
+          "reason": "profit_24pct_withdraw_12pct"
+        },
+        {
+          "account_id": 5,
+          "request_minute": 421329,
+          "request_date": "2026-10-20",
+          "gross_usd": 134.9824,
+          "kept_usd": 107.9859,
+          "settle_minute": 422769,
+          "settled_by_tape_end": true,
+          "principal_usd": 1124.8535,
+          "reason": "profit_24pct_withdraw_12pct"
+        },
+        {
+          "account_id": 5,
+          "request_minute": 484664,
+          "request_date": "2026-12-03",
+          "gross_usd": 134.9824,
+          "kept_usd": 107.9859,
+          "settle_minute": 486104,
+          "settled_by_tape_end": true,
+          "principal_usd": 1124.8535,
+          "reason": "profit_24pct_withdraw_12pct"
+        },
+        {
+          "account_id": 5,
+          "request_minute": 484717,
+          "request_date": "2026-12-03",
+          "gross_usd": 134.9824,
+          "kept_usd": 107.9859,
+          "settle_minute": 486157,
+          "settled_by_tape_end": true,
+          "principal_usd": 1124.8535,
+          "reason": "profit_24pct_withdraw_12pct"
+        },
+        {
+          "account_id": 5,
+          "request_minute": 485905,
+          "request_date": "2026-12-04",
+          "gross_usd": 134.9824,
+          "kept_usd": 107.9859,
+          "settle_minute": 487345,
+          "settled_by_tape_end": true,
+          "principal_usd": 1124.8535,
+          "reason": "profit_24pct_withdraw_12pct"
+        }
+      ]
+    },
+    "quarter_breakdown": [
+      {
+        "quarter": "Q1 2026",
+        "start_date": "2026-01-01",
+        "end_date": "2026-03-31",
+        "days": 90.0,
+        "target_paychecks_one_per_month": 2.9569,
+        "challenges_paid_started": 9,
+        "challenges_passed_started": 2,
+        "paychecks": 0,
+        "paychecks_per_month": 0.0,
+        "dollars_withdrawn": 0,
+        "dollars_kept_80pct": 0,
+        "fees_paid_usd": 180.0,
+        "net_after_fees_usd": -180.0,
+        "holds_one_paycheck_and_positive_net": false
+      },
+      {
+        "quarter": "Q2 2026",
+        "start_date": "2026-04-01",
+        "end_date": "2026-06-30",
+        "days": 91.0,
+        "target_paychecks_one_per_month": 2.9897,
+        "challenges_paid_started": 4,
+        "challenges_passed_started": 1,
+        "paychecks": 4,
+        "paychecks_per_month": 1.3379,
+        "dollars_withdrawn": 541.72,
+        "dollars_kept_80pct": 433.38,
+        "fees_paid_usd": 80.0,
+        "net_after_fees_usd": 353.38,
+        "holds_one_paycheck_and_positive_net": true
+      },
+      {
+        "quarter": "Q3 2026",
+        "start_date": "2026-07-01",
+        "end_date": "2026-09-30",
+        "days": 92.0,
+        "target_paychecks_one_per_month": 3.0226,
+        "challenges_paid_started": 2,
+        "challenges_passed_started": 2,
+        "paychecks": 2,
+        "paychecks_per_month": 0.6617,
+        "dollars_withdrawn": 269.54,
+        "dollars_kept_80pct": 215.63,
+        "fees_paid_usd": 40.0,
+        "net_after_fees_usd": 175.63,
+        "holds_one_paycheck_and_positive_net": true
+      },
+      {
+        "quarter": "Q4 2026",
+        "start_date": "2026-10-01",
+        "end_date": "2026-12-23",
+        "days": 83.0625,
+        "target_paychecks_one_per_month": 2.729,
+        "challenges_paid_started": 2,
+        "challenges_passed_started": 1,
+        "paychecks": 4,
+        "paychecks_per_month": 1.4658,
+        "dollars_withdrawn": 539.93,
+        "dollars_kept_80pct": 431.94,
+        "fees_paid_usd": 40.0,
+        "net_after_fees_usd": 391.94,
+        "holds_one_paycheck_and_positive_net": true
+      }
+    ]
+  },
+  "rotation_result": {
+    "label": "Monthly top-3 rotation",
+    "tape_days": 356.0625,
+    "funded_slot_usd": 1000.0,
+    "challenges_paid": 20,
+    "challenges_passed": 7,
+    "challenges_failed_floor": 13,
+    "challenges_unfinished": 0,
+    "challenge_pass_rate_pct": 35.0,
+    "funded_accounts_opened": 7,
+    "funded_accounts_ended_loss_line": 6,
+    "funded_accounts_alive_at_tape_end": 1,
+    "funded_days_each": [
+      0.8396,
+      0.0757,
+      73.6674,
+      124.4688,
+      3.2681,
+      0.0229,
+      25.9167
+    ],
+    "funded_days_mean": 32.6085,
+    "funded_days_longest": 124.4688,
+    "funded_days_total": 228.2592,
+    "paychecks_taken": 5,
+    "dollars_withdrawn": 673.29,
+    "dollars_kept_80pct": 538.63,
+    "fees_paid_usd": 400.0,
+    "net_after_fees_usd": 138.63,
+    "paychecks_per_month": 0.4274,
+    "target_paychecks_one_per_month": 11.6982,
+    "gap_paychecks": 6.6982,
+    "pending_withdrawals_count": 0,
+    "pending_withdrawn_usd": 0,
+    "pending_kept_usd": 0,
+    "challenges": [
+      {
+        "challenge_no": 1,
+        "start_date": "2026-01-01",
+        "end_date": "2026-02-02",
+        "start_minute": 0,
+        "end_minute": 46150,
+        "days": 32.0486,
+        "outcome": "FAIL_floor",
+        "floor_at": "open_mark",
+        "trades": 4,
+        "final_balance": 974.5349,
+        "worst_balance": 962.5434,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 2,
+        "start_date": "2026-02-02",
+        "end_date": "2026-02-02",
+        "start_minute": 46150,
+        "end_minute": 47312,
+        "days": 0.8069,
+        "outcome": "PASS",
+        "floor_at": null,
+        "trades": 9,
+        "final_balance": 1122.7995,
+        "worst_balance": 990.5518,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 3,
+        "start_date": "2026-02-03",
+        "end_date": "2026-02-05",
+        "start_minute": 48521,
+        "end_minute": 51785,
+        "days": 2.2667,
+        "outcome": "PASS",
+        "floor_at": null,
+        "trades": 14,
+        "final_balance": 1167.4877,
+        "worst_balance": 994.3167,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 4,
+        "start_date": "2026-02-06",
+        "end_date": "2026-02-06",
+        "start_minute": 51894,
+        "end_minute": 52735,
+        "days": 0.584,
+        "outcome": "FAIL_floor",
+        "floor_at": "open_mark",
+        "trades": 7,
+        "final_balance": 974.6833,
+        "worst_balance": 963.3706,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 5,
+        "start_date": "2026-02-06",
+        "end_date": "2026-02-13",
+        "start_minute": 52735,
+        "end_minute": 62912,
+        "days": 7.0674,
+        "outcome": "FAIL_floor",
+        "floor_at": "open_mark",
+        "trades": 6,
+        "final_balance": 972.0375,
+        "worst_balance": 964.604,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 6,
+        "start_date": "2026-02-13",
+        "end_date": "2026-03-23",
+        "start_minute": 62912,
+        "end_minute": 117307,
+        "days": 37.7743,
+        "outcome": "PASS",
+        "floor_at": null,
+        "trades": 36,
+        "final_balance": 1120.4228,
+        "worst_balance": 995.3874,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 7,
+        "start_date": "2026-06-05",
+        "end_date": "2026-06-05",
+        "start_minute": 223388,
+        "end_minute": 223695,
+        "days": 0.2132,
+        "outcome": "FAIL_floor",
+        "floor_at": "open_mark",
+        "trades": 6,
+        "final_balance": 972.4395,
+        "worst_balance": 960.4784,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 8,
+        "start_date": "2026-06-05",
+        "end_date": "2026-06-05",
+        "start_minute": 223695,
+        "end_minute": 223696,
+        "days": 0.0007,
+        "outcome": "FAIL_floor",
+        "floor_at": "open_mark",
+        "trades": 1,
+        "final_balance": 1000.0,
+        "worst_balance": 969.0061,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 9,
+        "start_date": "2026-06-05",
+        "end_date": "2026-06-05",
+        "start_minute": 223696,
+        "end_minute": 223700,
+        "days": 0.0028,
+        "outcome": "FAIL_floor",
+        "floor_at": "open_mark",
+        "trades": 3,
+        "final_balance": 978.803,
+        "worst_balance": 966.9371,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 10,
+        "start_date": "2026-06-05",
+        "end_date": "2026-06-05",
+        "start_minute": 223700,
+        "end_minute": 223870,
+        "days": 0.1181,
+        "outcome": "FAIL_floor",
+        "floor_at": "open_mark",
+        "trades": 10,
+        "final_balance": 979.6135,
+        "worst_balance": 968.1705,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 11,
+        "start_date": "2026-06-05",
+        "end_date": "2026-06-05",
+        "start_minute": 223870,
+        "end_minute": 224388,
+        "days": 0.3597,
+        "outcome": "PASS",
+        "floor_at": null,
+        "trades": 38,
+        "final_balance": 1123.2955,
+        "worst_balance": 971.7508,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 12,
+        "start_date": "2026-10-08",
+        "end_date": "2026-10-11",
+        "start_minute": 403623,
+        "end_minute": 408884,
+        "days": 3.6535,
+        "outcome": "PASS",
+        "floor_at": null,
+        "trades": 12,
+        "final_balance": 1125.41,
+        "worst_balance": 979.4162,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 13,
+        "start_date": "2026-10-15",
+        "end_date": "2026-11-06",
+        "start_minute": 413590,
+        "end_minute": 445850,
+        "days": 22.4028,
+        "outcome": "PASS",
+        "floor_at": null,
+        "trades": 54,
+        "final_balance": 1134.2165,
+        "worst_balance": 994.6014,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 14,
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-09",
+        "start_minute": 445883,
+        "end_minute": 449341,
+        "days": 2.4014,
+        "outcome": "FAIL_floor",
+        "floor_at": "open_mark",
+        "trades": 3,
+        "final_balance": 978.803,
+        "worst_balance": 969.2696,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 15,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-10",
+        "start_minute": 449341,
+        "end_minute": 451779,
+        "days": 1.6931,
+        "outcome": "FAIL_floor",
+        "floor_at": "open_mark",
+        "trades": 3,
+        "final_balance": 979.019,
+        "worst_balance": 968.2055,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 16,
+        "start_date": "2026-11-10",
+        "end_date": "2026-11-11",
+        "start_minute": 451779,
+        "end_minute": 453097,
+        "days": 0.9153,
+        "outcome": "FAIL_floor",
+        "floor_at": "open_mark",
+        "trades": 6,
+        "final_balance": 972.8715,
+        "worst_balance": 959.2246,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 17,
+        "start_date": "2026-11-11",
+        "end_date": "2026-11-14",
+        "start_minute": 453097,
+        "end_minute": 457848,
+        "days": 3.2993,
+        "outcome": "FAIL_floor",
+        "floor_at": "open_mark",
+        "trades": 13,
+        "final_balance": 973.4245,
+        "worst_balance": 961.3337,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 18,
+        "start_date": "2026-11-14",
+        "end_date": "2026-11-20",
+        "start_minute": 457848,
+        "end_minute": 466231,
+        "days": 5.8215,
+        "outcome": "FAIL_floor",
+        "floor_at": "open_mark",
+        "trades": 15,
+        "final_balance": 977.269,
+        "worst_balance": 966.0063,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 19,
+        "start_date": "2026-11-20",
+        "end_date": "2026-11-21",
+        "start_minute": 466231,
+        "end_minute": 466650,
+        "days": 0.291,
+        "outcome": "FAIL_floor",
+        "floor_at": "open_mark",
+        "trades": 3,
+        "final_balance": 979.019,
+        "worst_balance": 966.4362,
+        "fee_usd": 20.0
+      },
+      {
+        "challenge_no": 20,
+        "start_date": "2026-11-21",
+        "end_date": "2026-11-27",
+        "start_minute": 466650,
+        "end_minute": 475410,
+        "days": 6.0833,
+        "outcome": "PASS",
+        "floor_at": null,
+        "trades": 40,
+        "final_balance": 1130.696,
+        "worst_balance": 973.468,
+        "fee_usd": 20.0
+      }
+    ],
+    "funded_accounts": [
+      {
+        "account_id": 1,
+        "challenge_no": 2,
+        "start_date": "2026-02-02",
+        "end_date": "2026-02-03",
+        "start_minute": 47312,
+        "end_minute": 48521,
+        "days": 0.8396,
+        "outcome": "loss_line",
+        "loss_at": "open_mark",
+        "principal_usd": 1122.7995,
+        "loss_line_usd": 1089.1155,
+        "final_balance": 1089.1155,
+        "trades": 2,
+        "paychecks": 0,
+        "withdrawn_usd": 0,
+        "kept_usd": 0,
+        "pending_withdrawn_usd": 0
+      },
+      {
+        "account_id": 2,
+        "challenge_no": 3,
+        "start_date": "2026-02-05",
+        "end_date": "2026-02-06",
+        "start_minute": 51785,
+        "end_minute": 51894,
+        "days": 0.0757,
+        "outcome": "loss_line",
+        "loss_at": "open_mark",
+        "principal_usd": 1167.4877,
+        "loss_line_usd": 1132.463,
+        "final_balance": 1132.463,
+        "trades": 2,
+        "paychecks": 0,
+        "withdrawn_usd": 0,
+        "kept_usd": 0,
+        "pending_withdrawn_usd": 0
+      },
+      {
+        "account_id": 3,
+        "challenge_no": 6,
+        "start_date": "2026-03-23",
+        "end_date": "2026-06-05",
+        "start_minute": 117307,
+        "end_minute": 223388,
+        "days": 73.6674,
+        "outcome": "loss_line",
+        "loss_at": "open_mark",
+        "principal_usd": 1120.4228,
+        "loss_line_usd": 1086.8102,
+        "final_balance": 1086.8102,
+        "trades": 266,
+        "paychecks": 2,
+        "withdrawn_usd": 268.9,
+        "kept_usd": 215.12,
+        "pending_withdrawn_usd": 0
+      },
+      {
+        "account_id": 4,
+        "challenge_no": 11,
+        "start_date": "2026-06-05",
+        "end_date": "2026-10-08",
+        "start_minute": 224388,
+        "end_minute": 403623,
+        "days": 124.4688,
+        "outcome": "loss_line",
+        "loss_at": "open_mark",
+        "principal_usd": 1123.2955,
+        "loss_line_usd": 1089.5966,
+        "final_balance": 1089.5966,
+        "trades": 312,
+        "paychecks": 3,
+        "withdrawn_usd": 404.39,
+        "kept_usd": 323.51,
+        "pending_withdrawn_usd": 0
+      },
+      {
+        "account_id": 5,
+        "challenge_no": 12,
+        "start_date": "2026-10-11",
+        "end_date": "2026-10-15",
+        "start_minute": 408884,
+        "end_minute": 413590,
+        "days": 3.2681,
+        "outcome": "loss_line",
+        "loss_at": "open_mark",
+        "principal_usd": 1125.41,
+        "loss_line_usd": 1091.6477,
+        "final_balance": 1091.6477,
+        "trades": 6,
+        "paychecks": 0,
+        "withdrawn_usd": 0,
+        "kept_usd": 0,
+        "pending_withdrawn_usd": 0
+      },
+      {
+        "account_id": 6,
+        "challenge_no": 13,
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-06",
+        "start_minute": 445850,
+        "end_minute": 445883,
+        "days": 0.0229,
+        "outcome": "loss_line",
+        "loss_at": "open_mark",
+        "principal_usd": 1134.2165,
+        "loss_line_usd": 1100.19,
+        "final_balance": 1100.19,
+        "trades": 4,
+        "paychecks": 0,
+        "withdrawn_usd": 0,
+        "kept_usd": 0,
+        "pending_withdrawn_usd": 0
+      },
+      {
+        "account_id": 7,
+        "challenge_no": 20,
+        "start_date": "2026-11-27",
+        "end_date": "2026-12-23",
+        "start_minute": 475410,
+        "end_minute": 512730,
+        "days": 25.9167,
+        "outcome": "tape_end",
+        "loss_at": null,
+        "principal_usd": 1130.696,
+        "loss_line_usd": 1096.7751,
+        "final_balance": 1204.776,
+        "trades": 45,
+        "paychecks": 0,
+        "withdrawn_usd": 0,
+        "kept_usd": 0,
+        "pending_withdrawn_usd": 0
+      }
+    ],
+    "withdrawals": [
+      {
+        "account_id": 3,
+        "request_minute": 179805,
+        "request_date": "2026-05-05",
+        "gross_usd": 134.4507,
+        "kept_usd": 107.5606,
+        "settle_minute": 181245,
+        "settled_by_tape_end": true,
+        "principal_usd": 1120.4228,
+        "reason": "profit_24pct_withdraw_12pct"
+      },
+      {
+        "account_id": 3,
+        "request_minute": 186794,
+        "request_date": "2026-05-10",
+        "gross_usd": 134.4507,
+        "kept_usd": 107.5606,
+        "settle_minute": 188234,
+        "settled_by_tape_end": true,
+        "principal_usd": 1120.4228,
+        "reason": "profit_24pct_withdraw_12pct"
+      },
+      {
+        "account_id": 4,
+        "request_minute": 238280,
+        "request_date": "2026-06-15",
+        "gross_usd": 134.7955,
+        "kept_usd": 107.8364,
+        "settle_minute": 239720,
+        "settled_by_tape_end": true,
+        "principal_usd": 1123.2955,
+        "reason": "profit_24pct_withdraw_12pct"
+      },
+      {
+        "account_id": 4,
+        "request_minute": 334531,
+        "request_date": "2026-08-21",
+        "gross_usd": 134.7955,
+        "kept_usd": 107.8364,
+        "settle_minute": 335971,
+        "settled_by_tape_end": true,
+        "principal_usd": 1123.2955,
+        "reason": "profit_24pct_withdraw_12pct"
+      },
+      {
+        "account_id": 4,
+        "request_minute": 335646,
+        "request_date": "2026-08-22",
+        "gross_usd": 134.7955,
+        "kept_usd": 107.8364,
+        "settle_minute": 337086,
+        "settled_by_tape_end": true,
+        "principal_usd": 1123.2955,
+        "reason": "profit_24pct_withdraw_12pct"
+      }
+    ]
+  },
+  "rotation_quarters": [
+    {
+      "quarter": "Q1 2026",
+      "start_date": "2026-01-01",
+      "end_date": "2026-03-31",
+      "days": 90.0,
+      "target_paychecks_one_per_month": 2.9569,
+      "challenges_paid_started": 6,
+      "challenges_passed_started": 3,
+      "paychecks": 0,
+      "paychecks_per_month": 0.0,
+      "dollars_withdrawn": 0,
+      "dollars_kept_80pct": 0,
+      "fees_paid_usd": 120.0,
+      "net_after_fees_usd": -120.0,
+      "holds_one_paycheck_and_positive_net": false
+    },
+    {
+      "quarter": "Q2 2026",
+      "start_date": "2026-04-01",
+      "end_date": "2026-06-30",
+      "days": 91.0,
+      "target_paychecks_one_per_month": 2.9897,
+      "challenges_paid_started": 5,
+      "challenges_passed_started": 1,
+      "paychecks": 3,
+      "paychecks_per_month": 1.0034,
+      "dollars_withdrawn": 403.7,
+      "dollars_kept_80pct": 322.96,
+      "fees_paid_usd": 100.0,
+      "net_after_fees_usd": 222.96,
+      "holds_one_paycheck_and_positive_net": true
+    },
+    {
+      "quarter": "Q3 2026",
+      "start_date": "2026-07-01",
+      "end_date": "2026-09-30",
+      "days": 92.0,
+      "target_paychecks_one_per_month": 3.0226,
+      "challenges_paid_started": 0,
+      "challenges_passed_started": 0,
+      "paychecks": 2,
+      "paychecks_per_month": 0.6617,
+      "dollars_withdrawn": 269.59,
+      "dollars_kept_80pct": 215.67,
+      "fees_paid_usd": 0.0,
+      "net_after_fees_usd": 215.67,
+      "holds_one_paycheck_and_positive_net": true
+    },
+    {
+      "quarter": "Q4 2026",
+      "start_date": "2026-10-01",
+      "end_date": "2026-12-23",
+      "days": 83.0625,
+      "target_paychecks_one_per_month": 2.729,
+      "challenges_paid_started": 9,
+      "challenges_passed_started": 3,
+      "paychecks": 0,
+      "paychecks_per_month": 0.0,
+      "dollars_withdrawn": 0,
+      "dollars_kept_80pct": 0,
+      "fees_paid_usd": 180.0,
+      "net_after_fees_usd": -180.0,
+      "holds_one_paycheck_and_positive_net": false
+    }
+  ],
+  "verdict": "worse",
+  "pace_better": false,
+  "q1_better": false,
+  "keeper": "frozen_zec_sui_near",
+  "keeper_reason": [
+    "Rotation makes 5 paychecks and $138.63 net vs frozen 10 paychecks and $740.95.",
+    "Q1 still has 0 paychecks under both; keep frozen ZEC+SUI+NEAR."
+  ],
+  "distance": {
+    "frozen": {
+      "target_paychecks": 11.6982,
+      "paychecks_short": 1.6982,
+      "paychecks_per_month_short": 0.1452
+    },
+    "rotation": {
+      "target_paychecks": 11.6982,
+      "paychecks_short": 6.6982,
+      "paychecks_per_month_short": 0.5726
+    }
+  },
+  "controls": [
+    "Whole stretch 2026-01-01..2026-12-23, 356.0625 days; old tape joined to fresh from 2026-09-21 00:00 UTC; Sep20 overlap excluded.",
+    "Per-coin rule chosen from fresh-tape full-walk net only between own dip rule and fast rule; TRX has no own rule and uses fast.",
+    "Rotation ranking uses only fully closed trades with entry and exit before each month start (previous 30 days). No look-ahead. Raw full-$1,000 net for ranking; no challenge fees in ranking.",
+    "January 2026 has no prior 30-day history on the tape, so it selects 0 coins. Later months select up to top 3 positive-net coins; fewer if fewer are positive.",
+    "Rotation trade entries only in the month a coin is selected; open trades may finish after month end. One position, earliest push, exact tie by fixed contest order.",
+    "Funded principal is pass balance (~$1,120), not fixed $1,000; Anthony's principal question is still open and unchanged from prior runs.",
+    "No live rule, book, loan data, bot, console, Rainforest job, phone push or $10,000 tier touched."
+  ]
+}

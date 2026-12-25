@@ -1,0 +1,712 @@
+{
+ "format": "scout_zec_fast_family_tune_test_v1",
+ "kind": "zec_fast_family_fresh_tune_test_split",
+ "created_at": "2026-12-23T02:38:05+00:00",
+ "worker": "Rocky",
+ "branch": "sandbox-results",
+ "paper_only": true,
+ "sent": false,
+ "phone_push": false,
+ "live_config_changed": false,
+ "live_jobs_touched": false,
+ "coin": "ZECUSD",
+ "spread_rt_pct": 0.05985,
+ "fresh_tape": {
+  "file": "sequence_2026_12_21/fresh_tape_build_zec/race_bars_gap_zec_2026_09_21.npz",
+  "source": "Kraken public Trades rebuild of the 2026-09-21 -> 2026-12-23 window with the committed backfill method (sandbox/backfill_gap_1m_2026_12_23.py). This Kraken Trades rebuild is the accepted tape for now (Anthony, 2026-12-23). Same tape as 8f8a799.",
+  "meta": {
+   "t0_iso": "2026-09-21T00:00:00+00:00",
+   "end_iso": "2026-12-23T01:30:00+00:00",
+   "last_bar_utc": "2026-12-23T01:29:00+00:00",
+   "minutes": 134010
+  },
+  "raw_bars": 127111,
+  "valid_share_tune": 0.9502,
+  "valid_share_test": 0.946
+ },
+ "split": {
+  "tune": {
+   "from_utc": "2026-09-21 00:00",
+   "to_utc": "2026-11-16 00:00",
+   "days": 56,
+   "minutes": 80640,
+   "start_step_days": 5,
+   "start_days": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+   ],
+   "n_start_days": 12
+  },
+  "test": {
+   "from_utc": "2026-11-16 00:00",
+   "to_utc": "2026-12-23 01:30",
+   "days": 37.0625,
+   "full_days": 37,
+   "minutes": 53370,
+   "start_step_days": 5,
+   "start_days": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35
+   ],
+   "n_start_days": 8
+  }
+ },
+ "contest": {
+  "start_bal": 1000.0,
+  "target_bal": 1120.0,
+  "floor_bal": 970.0,
+  "slot_usd": 1000.0,
+  "slot_rule": "full $1,000 slot on every trade",
+  "floor_check": "worst open mark and realised close",
+  "fill": "depth from ZEC tape volume: entry excess at bar high, exit excess at bar low",
+  "spread": "ZEC own round-trip spread from spread_table.json"
+ },
+ "step1": {
+  "grid": {
+   "move_windows_min": [
+    12,
+    18,
+    24,
+    36,
+    48
+   ],
+   "move_sizes_pct": [
+    1.5,
+    2.0,
+    2.5,
+    3.5
+   ],
+   "push_usd": [
+    0.1,
+    0.25,
+    1.0
+   ],
+   "goals_pct": [
+    1.0,
+    1.5,
+    2.5,
+    4.0
+   ],
+   "stops_pct": [
+    0.75,
+    1.0,
+    1.5
+   ],
+   "holds_min": [
+    120,
+    180,
+    240
+   ],
+   "wait_cap": "equal to the hold cap",
+   "settings": 2160
+  },
+  "tested_settings": 2160,
+  "thin_lt10_trades": 3,
+  "losing_net": 1063,
+  "counting_settings": 1094,
+  "max_tune_trades": 610,
+  "max_raw_rows": 4410,
+  "tune_starts": 12,
+  "best": {
+   "coin": "ZECUSD",
+   "window": 48,
+   "move_pct": 3.5,
+   "push_usd": 0.1,
+   "goal_pct": 1.5,
+   "stop_pct": 1.0,
+   "hold": 120,
+   "tune": {
+    "trades": 62,
+    "wins": 34,
+    "net_usd": 178.52,
+    "depth_drag_pct_mean": -0.0005,
+    "outcomes": {
+     "goal": 33,
+     "stop": 28,
+     "time": 1
+    },
+    "passes": 6,
+    "median_days": 26.1587,
+    "best_days": 18.6472,
+    "worst_days": 38.6472,
+    "floor_touches": 1,
+    "no_target": 5
+   },
+   "plain_rule": "Buy ZECUSD when the 1m close is +3.5% above the close 48 minutes before; watch row at the signal close; enter when the row shows +$0.10 profit (wait cap 120 minutes); goal +1.5%, stop -1%, hold 120 minutes."
+  },
+  "best_tune": {
+   "raw_rows": 466,
+   "pushed_rows": 438,
+   "trades": 62,
+   "wins": 34,
+   "net_usd": 178.52,
+   "outcomes": {
+    "goal": 33,
+    "stop": 28,
+    "time": 1
+   },
+   "depth_drag_pct_mean": -0.0005,
+   "starts": 12,
+   "passes": 6,
+   "median_days": 26.1587,
+   "best_days": 18.6472,
+   "worst_days": 38.6472,
+   "floor_touches": 1,
+   "no_target": 5
+  },
+  "top_rows": [
+   {
+    "coin": "ZECUSD",
+    "window": 48,
+    "move_pct": 3.5,
+    "push_usd": 0.1,
+    "goal_pct": 1.5,
+    "stop_pct": 1.0,
+    "hold": 120,
+    "tune": {
+     "trades": 62,
+     "wins": 34,
+     "net_usd": 178.52,
+     "depth_drag_pct_mean": -0.0005,
+     "outcomes": {
+      "goal": 33,
+      "stop": 28,
+      "time": 1
+     },
+     "passes": 6,
+     "median_days": 26.1587,
+     "best_days": 18.6472,
+     "worst_days": 38.6472,
+     "floor_touches": 1,
+     "no_target": 5
+    },
+    "plain_rule": "Buy ZECUSD when the 1m close is +3.5% above the close 48 minutes before; watch row at the signal close; enter when the row shows +$0.10 profit (wait cap 120 minutes); goal +1.5%, stop -1%, hold 120 minutes."
+   },
+   {
+    "coin": "ZECUSD",
+    "window": 48,
+    "move_pct": 3.5,
+    "push_usd": 0.1,
+    "goal_pct": 1.5,
+    "stop_pct": 0.75,
+    "hold": 120,
+    "tune": {
+     "trades": 71,
+     "wins": 34,
+     "net_usd": 175.41,
+     "depth_drag_pct_mean": -0.0007,
+     "outcomes": {
+      "goal": 33,
+      "stop": 37,
+      "time": 1
+     },
+     "passes": 6,
+     "median_days": 29.3913,
+     "best_days": 18.6701,
+     "worst_days": 38.6701,
+     "floor_touches": 0,
+     "no_target": 6
+    }
+   },
+   {
+    "coin": "ZECUSD",
+    "window": 48,
+    "move_pct": 3.5,
+    "push_usd": 0.25,
+    "goal_pct": 1.5,
+    "stop_pct": 0.75,
+    "hold": 120,
+    "tune": {
+     "trades": 71,
+     "wins": 33,
+     "net_usd": 175.22,
+     "depth_drag_pct_mean": -0.0008,
+     "outcomes": {
+      "goal": 33,
+      "stop": 37,
+      "time": 1
+     },
+     "passes": 6,
+     "median_days": 29.3913,
+     "best_days": 18.6701,
+     "worst_days": 38.6701,
+     "floor_touches": 1,
+     "no_target": 5
+    }
+   },
+   {
+    "coin": "ZECUSD",
+    "window": 48,
+    "move_pct": 3.5,
+    "push_usd": 0.25,
+    "goal_pct": 1.5,
+    "stop_pct": 0.75,
+    "hold": 240,
+    "tune": {
+     "trades": 72,
+     "wins": 34,
+     "net_usd": 170.15,
+     "depth_drag_pct_mean": -0.0004,
+     "outcomes": {
+      "stop": 38,
+      "goal": 33,
+      "time": 1
+     },
+     "passes": 6,
+     "median_days": 29.3913,
+     "best_days": 18.6701,
+     "worst_days": 38.6701,
+     "floor_touches": 1,
+     "no_target": 5
+    }
+   },
+   {
+    "coin": "ZECUSD",
+    "window": 48,
+    "move_pct": 3.5,
+    "push_usd": 0.25,
+    "goal_pct": 1.5,
+    "stop_pct": 1.0,
+    "hold": 120,
+    "tune": {
+     "trades": 63,
+     "wins": 33,
+     "net_usd": 167.74,
+     "depth_drag_pct_mean": -0.0005,
+     "outcomes": {
+      "goal": 33,
+      "stop": 29,
+      "time": 1
+     },
+     "passes": 6,
+     "median_days": 26.1587,
+     "best_days": 18.6472,
+     "worst_days": 38.6472,
+     "floor_touches": 2,
+     "no_target": 4
+    }
+   },
+   {
+    "coin": "ZECUSD",
+    "window": 48,
+    "move_pct": 3.5,
+    "push_usd": 0.25,
+    "goal_pct": 1.5,
+    "stop_pct": 0.75,
+    "hold": 180,
+    "tune": {
+     "trades": 72,
+     "wins": 33,
+     "net_usd": 163.17,
+     "depth_drag_pct_mean": -0.0004,
+     "outcomes": {
+      "stop": 38,
+      "goal": 33,
+      "time": 1
+     },
+     "passes": 6,
+     "median_days": 29.3913,
+     "best_days": 18.6701,
+     "worst_days": 38.6722,
+     "floor_touches": 1,
+     "no_target": 5
+    }
+   },
+   {
+    "coin": "ZECUSD",
+    "window": 48,
+    "move_pct": 3.5,
+    "push_usd": 0.1,
+    "goal_pct": 1.5,
+    "stop_pct": 1.0,
+    "hold": 240,
+    "tune": {
+     "trades": 64,
+     "wins": 34,
+     "net_usd": 160.35,
+     "depth_drag_pct_mean": 0.0,
+     "outcomes": {
+      "stop": 30,
+      "goal": 33,
+      "time": 1
+     },
+     "passes": 6,
+     "median_days": 26.1472,
+     "best_days": 18.6472,
+     "worst_days": 38.6701,
+     "floor_touches": 2,
+     "no_target": 4
+    }
+   },
+   {
+    "coin": "ZECUSD",
+    "window": 48,
+    "move_pct": 3.5,
+    "push_usd": 0.25,
+    "goal_pct": 1.5,
+    "stop_pct": 1.0,
+    "hold": 240,
+    "tune": {
+     "trades": 64,
+     "wins": 34,
+     "net_usd": 160.18,
+     "depth_drag_pct_mean": -0.0,
+     "outcomes": {
+      "stop": 30,
+      "goal": 33,
+      "time": 1
+     },
+     "passes": 6,
+     "median_days": 26.1472,
+     "best_days": 18.6472,
+     "worst_days": 38.6701,
+     "floor_touches": 2,
+     "no_target": 4
+    }
+   },
+   {
+    "coin": "ZECUSD",
+    "window": 48,
+    "move_pct": 3.5,
+    "push_usd": 0.1,
+    "goal_pct": 1.5,
+    "stop_pct": 1.5,
+    "hold": 120,
+    "tune": {
+     "trades": 50,
+     "wins": 30,
+     "net_usd": 152.45,
+     "depth_drag_pct_mean": 0.0,
+     "outcomes": {
+      "goal": 30,
+      "stop": 16,
+      "time": 4
+     },
+     "passes": 6,
+     "median_days": 29.3989,
+     "best_days": 18.6701,
+     "worst_days": 38.6722,
+     "floor_touches": 2,
+     "no_target": 4
+    }
+   },
+   {
+    "coin": "ZECUSD",
+    "window": 48,
+    "move_pct": 2.0,
+    "push_usd": 1.0,
+    "goal_pct": 1.5,
+    "stop_pct": 0.75,
+    "hold": 120,
+    "tune": {
+     "trades": 284,
+     "wins": 108,
+     "net_usd": 103.56,
+     "depth_drag_pct_mean": -0.0021,
+     "outcomes": {
+      "stop": 172,
+      "goal": 104,
+      "time": 8
+     },
+     "passes": 6,
+     "median_days": 9.7226,
+     "best_days": 4.6285,
+     "worst_days": 17.975,
+     "floor_touches": 5,
+     "no_target": 1
+    }
+   }
+  ],
+  "best_edge_fields": [
+   "window at max 48",
+   "move_pct at max 3.5",
+   "push_usd at min 0.1",
+   "hold at min 120"
+  ],
+  "current_rule_rank_in_counting": {
+   "rank": 87,
+   "tune": {
+    "trades": 100,
+    "wins": 46,
+    "net_usd": 89.63,
+    "depth_drag_pct_mean": -0.0005,
+    "outcomes": {
+     "stop": 54,
+     "goal": 46
+    },
+    "passes": 5,
+    "median_days": 14.6236,
+    "best_days": 10.0347,
+    "worst_days": 24.5833,
+    "floor_touches": 6,
+    "no_target": 1
+   }
+  }
+ },
+ "step2_cut": {
+  "min_trades": 10,
+  "net_gt_zero": true,
+  "rank": "tune passes, tune net, fewer floor touches, fewer trades",
+  "note": "Selection uses the tune half only. Test half never used to pick a setting."
+ },
+ "step3": {
+  "current_rule": {
+   "window": 24,
+   "move": 0.025,
+   "push": 0.1,
+   "goal": 0.015,
+   "stop": 0.01,
+   "hold": 180
+  },
+  "current_on_tune": {
+   "raw_rows": 414,
+   "pushed_rows": 396,
+   "trades": 100,
+   "wins": 46,
+   "net_usd": 89.63,
+   "outcomes": {
+    "stop": 54,
+    "goal": 46
+   },
+   "depth_drag_pct_mean": -0.0005,
+   "starts": 12,
+   "passes": 5,
+   "median_days": 14.6236,
+   "best_days": 10.0347,
+   "worst_days": 24.5833,
+   "floor_touches": 6,
+   "no_target": 1
+  },
+  "current_on_test": {
+   "raw_rows": 914,
+   "pushed_rows": 896,
+   "trades": 276,
+   "wins": 141,
+   "net_usd": 598.17,
+   "outcomes": {
+    "stop": 135,
+    "goal": 141
+   },
+   "depth_drag_pct_mean": -0.0006,
+   "starts": 8,
+   "passes": 3,
+   "median_days": 2.6021,
+   "best_days": 2.5896,
+   "worst_days": 7.5729,
+   "floor_touches": 5,
+   "no_target": 0,
+   "per_start": [
+    {
+     "start_day": 0,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.7646,
+     "floor_touch": {
+      "at": "open_mark",
+      "entry_day": 4,
+      "entry_minute": 6861,
+      "worst_mark_usd": 960.7448
+     },
+     "trades_executed": 276
+    },
+    {
+     "start_day": 5,
+     "pass": true,
+     "result": "PASS",
+     "days": 2.6021,
+     "floor_touch": null,
+     "trades_executed": 267
+    },
+    {
+     "start_day": 10,
+     "pass": true,
+     "result": "PASS",
+     "days": 7.5729,
+     "floor_touch": null,
+     "trades_executed": 224
+    },
+    {
+     "start_day": 15,
+     "pass": true,
+     "result": "PASS",
+     "days": 2.5896,
+     "floor_touch": null,
+     "trades_executed": 199
+    },
+    {
+     "start_day": 20,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.4694,
+     "floor_touch": {
+      "at": "open_mark",
+      "entry_day": 24,
+      "entry_minute": 35236,
+      "worst_mark_usd": 960.1
+     },
+     "trades_executed": 76
+    },
+    {
+     "start_day": 25,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 4.7549,
+     "floor_touch": {
+      "at": "open_mark",
+      "entry_day": 29,
+      "entry_minute": 42847,
+      "worst_mark_usd": 966.2035
+     },
+     "trades_executed": 56
+    },
+    {
+     "start_day": 30,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 6.8299,
+     "floor_touch": {
+      "at": "open_mark",
+      "entry_day": 36,
+      "entry_minute": 53035,
+      "worst_mark_usd": 967.4262
+     },
+     "trades_executed": 51
+    },
+    {
+     "start_day": 35,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 1.8299,
+     "floor_touch": {
+      "at": "open_mark",
+      "entry_day": 36,
+      "entry_minute": 53035,
+      "worst_mark_usd": 966.6157
+     },
+     "trades_executed": 44
+    }
+   ]
+  },
+  "best_on_test": {
+   "raw_rows": 977,
+   "pushed_rows": 957,
+   "trades": 234,
+   "wins": 126,
+   "net_usd": 653.59,
+   "outcomes": {
+    "goal": 124,
+    "stop": 107,
+    "time": 3
+   },
+   "depth_drag_pct_mean": -0.0,
+   "starts": 8,
+   "passes": 7,
+   "median_days": 6.8604,
+   "best_days": 1.8604,
+   "worst_days": 11.8604,
+   "floor_touches": 1,
+   "no_target": 0,
+   "per_start": [
+    {
+     "start_day": 0,
+     "pass": true,
+     "result": "PASS",
+     "days": 7.6014,
+     "floor_touch": null,
+     "trades_executed": 234
+    },
+    {
+     "start_day": 5,
+     "pass": true,
+     "result": "PASS",
+     "days": 2.6021,
+     "floor_touch": null,
+     "trades_executed": 229
+    },
+    {
+     "start_day": 10,
+     "pass": true,
+     "result": "PASS",
+     "days": 7.5722,
+     "floor_touch": null,
+     "trades_executed": 193
+    },
+    {
+     "start_day": 15,
+     "pass": true,
+     "result": "PASS",
+     "days": 2.5847,
+     "floor_touch": null,
+     "trades_executed": 179
+    },
+    {
+     "start_day": 20,
+     "pass": false,
+     "result": "FAIL_floor",
+     "days": 0.675,
+     "floor_touch": {
+      "at": "open_mark",
+      "entry_day": 20,
+      "entry_minute": 29772,
+      "worst_mark_usd": 958.6219
+     },
+     "trades_executed": 66
+    },
+    {
+     "start_day": 25,
+     "pass": true,
+     "result": "PASS",
+     "days": 11.8604,
+     "floor_touch": null,
+     "trades_executed": 56
+    },
+    {
+     "start_day": 30,
+     "pass": true,
+     "result": "PASS",
+     "days": 6.8604,
+     "floor_touch": null,
+     "trades_executed": 54
+    },
+    {
+     "start_day": 35,
+     "pass": true,
+     "result": "PASS",
+     "days": 1.8604,
+     "floor_touch": null,
+     "trades_executed": 49
+    }
+   ],
+   "setting": {
+    "window": 48,
+    "move_pct": 3.5,
+    "push_usd": 0.1,
+    "goal_pct": 1.5,
+    "stop_pct": 1.0,
+    "hold": 120
+   }
+  },
+  "test_rank_key": "passes, net, fewer floor touches, fewer trades",
+  "beats_current_on_test": true,
+  "winner_holds": true,
+  "current_is_keeper": false
+ },
+ "step4_verdict": "a fast-rule setting beats the current fast rule on the test half",
+ "step5_model_candidate_saved": true
+}

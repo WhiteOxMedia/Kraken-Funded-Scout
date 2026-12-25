@@ -1,0 +1,23 @@
+{
+  "format": "scout_sequence_spec_v1",
+  "label": "sequence_coins_rambo",
+  "batch": "rambo",
+  "tests": ["coins"],
+  "tiers": ["1k"],
+  "tape": "race_bars_back.npz",
+  "tape_meta": "race_tape_back.json",
+  "days": 224,
+  "cost_rt": 0.0008,
+  "stress_rt": 0.0012,
+  "min_trades_per_half": 10,
+  "setting": null,
+  "date": "2026-12-21",
+  "shuffles": 20,
+  "patterns": ["hump", "dip"],
+  "windows_min": [5, 15],
+  "entry_moves_pct": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0],
+  "goals_pct": [2.0, 3.0, 5.0],
+  "holds_min": [60, 120, 240],
+  "stop": "same as entry move",
+  "pullback_frac_of_move": 0.25
+}

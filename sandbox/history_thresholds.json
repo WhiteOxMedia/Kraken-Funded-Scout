@@ -1,0 +1,10 @@
+{
+  "created": "2026-12-15T15:59:08Z",
+  "source_window": "front learned days 0-61 only",
+  "spread_cut_frac": 0.00025503,
+  "usual4h_cut": 0.00747649,
+  "capacity_cut_usd": 3662.05,
+  "hour_bias_cut": 0.0,
+  "hour_up_cut": 0.5,
+  "capacity_order_1k": 1000.0
+}

@@ -1,0 +1,113 @@
+{
+ "loss cap -$5.00": {
+  "pass_n": 25,
+  "fail_n": 34,
+  "unfin_n": 125,
+  "tries": 184,
+  "trades": 6515,
+  "win_rate": 58.4,
+  "net": 3827.91,
+  "per_trade": 0.59,
+  "worst": -6.94,
+  "worst_dd": 106.11,
+  "loss_run": 8,
+  "med_days": 2.45,
+  "counts": {
+   "setups": 17724,
+   "pushed": 14475,
+   "no_push": 3241
+  },
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    6,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    19,
+    58
+   ]
+  }
+ },
+ "loss cap -$1.50": {
+  "pass_n": 33,
+  "fail_n": 14,
+  "unfin_n": 137,
+  "tries": 184,
+  "trades": 8228,
+  "win_rate": 45.7,
+  "net": 6830.29,
+  "per_trade": 0.83,
+  "worst": -3.5,
+  "worst_dd": 73.41,
+  "loss_run": 19,
+  "med_days": 2.56,
+  "counts": {
+   "setups": 19572,
+   "pushed": 14531,
+   "no_push": 5038
+  },
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    10,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    23,
+    58
+   ]
+  }
+ },
+ "loss cap -$3.00": {
+  "pass_n": 33,
+  "fail_n": 18,
+  "unfin_n": 133,
+  "tries": 184,
+  "trades": 7492,
+  "win_rate": 54.4,
+  "net": 6226.62,
+  "per_trade": 0.83,
+  "worst": -4.98,
+  "worst_dd": 104.15,
+  "loss_run": 16,
+  "med_days": 2.48,
+  "counts": {
+   "setups": 18677,
+   "pushed": 14567,
+   "no_push": 4106
+  },
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    10,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    23,
+    58
+   ]
+  }
+ }
+}

@@ -1,0 +1,16 @@
+checked 10/40 4.1s
+checked 20/40 6.4s
+checked 30/40 8.7s
+checked 40/40 11.2s
+wrote C:\Users\birds\Workspace\scout_sandbox\bot_cherry_fee_candidates_result.json elapsed=13.07s
+ADA+BTC+ETH+SUI+XRP+ZEC  g=4.0 s=3.0 h=720 mv=5.0 | H1 n=9 net%=-1.117 H2 n=16 net%=-0.901 clear=False
+ETH+SOL+TRX+XRP+ZEC      g=10.0 s=3.0 h=720 mv=5.0 | H1 n=8 net%=-1.201 H2 n=14 net%=-1.078 clear=False
+BTC+ETH+SOL+TRX+XRP+ZEC  g=10.0 s=3.0 h=720 mv=5.0 | H1 n=8 net%=-1.201 H2 n=14 net%=-1.078 clear=False
+ADA+ETH+SOL+TRX+XRP+ZEC  g=10.0 s=3.0 h=720 mv=5.0 | H1 n=8 net%=-1.201 H2 n=14 net%=-1.078 clear=False
+SUI+TAO+XRP+ZEC          g=3.0 s=5.0 h=720 mv=5.0 | H1 n=12 net%=-1.292 H2 n=17 net%=-0.314 clear=False
+SUI+TAO+TRX+XRP+ZEC      g=3.0 s=5.0 h=720 mv=5.0 | H1 n=12 net%=-1.292 H2 n=17 net%=-0.314 clear=False
+BTC+SUI+TAO+XRP+ZEC      g=3.0 s=5.0 h=720 mv=5.0 | H1 n=12 net%=-1.292 H2 n=17 net%=-0.314 clear=False
+NEAR+TAO+ZEC             g=10.0 s=5.0 h=720 mv=5.0 | H1 n=12 net%=-1.295 H2 n=16 net%=+0.329 clear=False
+BTC+NEAR+TAO+ZEC         g=10.0 s=5.0 h=720 mv=5.0 | H1 n=12 net%=-1.295 H2 n=16 net%=+0.329 clear=False
+BTC+NEAR+TAO+TRX+ZEC     g=10.0 s=5.0 h=720 mv=5.0 | H1 n=12 net%=-1.295 H2 n=16 net%=+0.329 clear=False
+front: -1.123 1.3431

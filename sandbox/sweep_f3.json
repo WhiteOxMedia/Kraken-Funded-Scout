@@ -1,0 +1,95 @@
+{
+ "thrust 0.5%": {
+  "pass_n": 26,
+  "fail_n": 50,
+  "unfin_n": 108,
+  "tries": 184,
+  "trades": 7824,
+  "net": 3124.43,
+  "per_trade": 0.4,
+  "worst": -4.46,
+  "worst_dd": 116.26,
+  "med_days": 2.1,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    4,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    22,
+    58
+   ]
+  },
+  "label": "thrust 0.5%"
+ },
+ "thrust 1.0%": {
+  "pass_n": 15,
+  "fail_n": 2,
+  "unfin_n": 167,
+  "tries": 184,
+  "trades": 3297,
+  "net": 4561.32,
+  "per_trade": 1.38,
+  "worst": -4.33,
+  "worst_dd": 62.99,
+  "med_days": 4.41,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    0,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    15,
+    58
+   ]
+  },
+  "label": "thrust 1.0%"
+ },
+ "thrust 1.5%": {
+  "pass_n": 8,
+  "fail_n": 0,
+  "unfin_n": 176,
+  "tries": 184,
+  "trades": 1235,
+  "net": 2832.77,
+  "per_trade": 2.29,
+  "worst": -4.05,
+  "worst_dd": 30.6,
+  "med_days": 6.74,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    0,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    8,
+    58
+   ]
+  },
+  "label": "thrust 1.5%"
+ }
+}

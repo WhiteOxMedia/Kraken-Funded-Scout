@@ -1,0 +1,310 @@
+[
+ {
+  "window": "W6",
+  "variant": "a",
+  "coins": [
+   "XRPUSD",
+   "SOLUSD",
+   "HYPEUSD",
+   "SUIUSD",
+   "UNIUSD"
+  ],
+  "days_with_bars": [
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13"
+  ],
+  "days_without_bars": [],
+  "all": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "tune": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "unseen": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  }
+ },
+ {
+  "window": "W6",
+  "variant": "agoal",
+  "coins": [
+   "XRPUSD",
+   "SOLUSD",
+   "HYPEUSD",
+   "SUIUSD",
+   "UNIUSD"
+  ],
+  "days_with_bars": [
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13"
+  ],
+  "days_without_bars": [],
+  "all": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "tune": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "unseen": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  }
+ },
+ {
+  "window": "W6",
+  "variant": "b",
+  "coins": [
+   "XRPUSD",
+   "SOLUSD",
+   "HYPEUSD",
+   "SUIUSD",
+   "UNIUSD"
+  ],
+  "days_with_bars": [
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13"
+  ],
+  "days_without_bars": [],
+  "all": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "tune": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "unseen": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  }
+ },
+ {
+  "window": "W6",
+  "variant": "c",
+  "coins": [
+   "XRPUSD",
+   "SOLUSD",
+   "HYPEUSD",
+   "SUIUSD",
+   "UNIUSD"
+  ],
+  "days_with_bars": [
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13"
+  ],
+  "days_without_bars": [],
+  "all": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "tune": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "unseen": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  }
+ },
+ {
+  "window": "W6",
+  "variant": "d",
+  "coins": [
+   "XRPUSD",
+   "SOLUSD",
+   "HYPEUSD",
+   "SUIUSD",
+   "UNIUSD"
+  ],
+  "days_with_bars": [
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13"
+  ],
+  "days_without_bars": [],
+  "all": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "tune": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "unseen": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  }
+ },
+ {
+  "window": "W6",
+  "variant": "e",
+  "coins": [
+   "XRPUSD",
+   "SOLUSD",
+   "HYPEUSD",
+   "SUIUSD",
+   "UNIUSD"
+  ],
+  "days_with_bars": [
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13"
+  ],
+  "days_without_bars": [],
+  "all": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "tune": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "unseen": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  }
+ },
+ {
+  "window": "W6",
+  "variant": "f",
+  "coins": [
+   "XRPUSD",
+   "SOLUSD",
+   "HYPEUSD",
+   "SUIUSD",
+   "UNIUSD"
+  ],
+  "days_with_bars": [
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13"
+  ],
+  "days_without_bars": [],
+  "all": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "tune": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  },
+  "unseen": {
+   "trades": 0,
+   "net": 0.0,
+   "win_rate": 0.0,
+   "worst": 0.0,
+   "loss_run": 0,
+   "max_dd": 0.0,
+   "end": 1000.0
+  }
+ }
+]

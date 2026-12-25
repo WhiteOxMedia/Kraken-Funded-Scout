@@ -1,0 +1,188 @@
+{
+ "file": "race_bars_combined_2026_01_01_now.npz",
+ "created_at": "2026-12-23T01:56:54+00:00",
+ "source": "old test tape + new gap tape joined (overlap day 2026-09-20 skipped from gap)",
+ "old_tape": {
+  "file": "race_bars_back.npz",
+  "bytes": 162500050,
+  "mtime_ns": 1797348303731681200,
+  "sha256_16": "8f94c6b93c48b38d"
+ },
+ "gap_tape": {
+  "file": "race_bars_gap_2026_09_20.npz",
+  "bytes": 58137220,
+  "mtime_ns": 1797989463051178100,
+  "sha256_16": "057a21346976b9ef",
+  "skip_minutes": 1440,
+  "t0": 1789862400,
+  "end": 1797989400
+ },
+ "method": "1m bars; old tape for 2026-01-01..2026-09-20 23:59 UTC, then gap tape from 2026-09-21 00:00 UTC; old and gap files unchanged",
+ "t0": 1767225600,
+ "t0_iso": "2026-01-01T00:00:00+00:00",
+ "end": 1797989400,
+ "end_iso": "2026-12-23T01:30:00+00:00",
+ "last_bar_utc": "2026-12-23T01:29:00+00:00",
+ "minutes": 512730,
+ "coins": [
+  "ADAUSD",
+  "AVAXUSD",
+  "BTCUSD",
+  "ETHUSD",
+  "HYPEUSD",
+  "NEARUSD",
+  "SOLUSD",
+  "SUIUSD",
+  "TAOUSD",
+  "TRXUSD",
+  "UNIUSD",
+  "XRPUSD",
+  "ZECUSD"
+ ],
+ "coin_count": 13,
+ "keys": 117,
+ "dtypes": {
+  "AVAXUSD_O": "float32",
+  "AVAXUSD_V": "float32",
+  "AVAXUSD_OK": "bool"
+ },
+ "checks": {
+  "old_tape_minutes": 378720,
+  "gap_tape_minutes": 135450,
+  "gap_overlap_minutes_skipped": 1440,
+  "join_old_last_utc": "2026-09-20T23:59:00+00:00",
+  "join_first_gap_used_utc": "2026-09-21T00:00:00+00:00",
+  "step_seconds": 60,
+  "all_values_finite": true,
+  "old_tape_unchanged": true,
+  "gap_tape_unchanged": true
+ },
+ "overlap_day_2026_09_20": {
+  "ADAUSD": {
+   "minutes": 1440,
+   "old_real_bars": 1230,
+   "gap_real_bars": 1230,
+   "same_ok_minutes": 1440,
+   "max_abs_close_diff": 0.0
+  },
+  "AVAXUSD": {
+   "minutes": 1440,
+   "old_real_bars": 1395,
+   "gap_real_bars": 1395,
+   "same_ok_minutes": 1440,
+   "max_abs_close_diff": 0.0
+  },
+  "BTCUSD": {
+   "minutes": 1440,
+   "old_real_bars": 1440,
+   "gap_real_bars": 1440,
+   "same_ok_minutes": 1440,
+   "max_abs_close_diff": 0.0
+  },
+  "ETHUSD": {
+   "minutes": 1440,
+   "old_real_bars": 1440,
+   "gap_real_bars": 1440,
+   "same_ok_minutes": 1440,
+   "max_abs_close_diff": 0.0
+  },
+  "HYPEUSD": {
+   "minutes": 1440,
+   "old_real_bars": 1334,
+   "gap_real_bars": 1334,
+   "same_ok_minutes": 1440,
+   "max_abs_close_diff": 0.0
+  },
+  "NEARUSD": {
+   "minutes": 1440,
+   "old_real_bars": 1377,
+   "gap_real_bars": 1377,
+   "same_ok_minutes": 1440,
+   "max_abs_close_diff": 0.0
+  },
+  "SOLUSD": {
+   "minutes": 1440,
+   "old_real_bars": 1440,
+   "gap_real_bars": 1440,
+   "same_ok_minutes": 1440,
+   "max_abs_close_diff": 0.0
+  },
+  "SUIUSD": {
+   "minutes": 1440,
+   "old_real_bars": 1393,
+   "gap_real_bars": 1393,
+   "same_ok_minutes": 1440,
+   "max_abs_close_diff": 0.0
+  },
+  "TAOUSD": {
+   "minutes": 1440,
+   "old_real_bars": 1319,
+   "gap_real_bars": 1319,
+   "same_ok_minutes": 1440,
+   "max_abs_close_diff": 0.0
+  },
+  "TRXUSD": {
+   "minutes": 1440,
+   "old_real_bars": 1175,
+   "gap_real_bars": 1175,
+   "same_ok_minutes": 1440,
+   "max_abs_close_diff": 0.0
+  },
+  "UNIUSD": {
+   "minutes": 1440,
+   "old_real_bars": 1222,
+   "gap_real_bars": 1222,
+   "same_ok_minutes": 1440,
+   "max_abs_close_diff": 0.0
+  },
+  "XRPUSD": {
+   "minutes": 1440,
+   "old_real_bars": 1439,
+   "gap_real_bars": 1439,
+   "same_ok_minutes": 1440,
+   "max_abs_close_diff": 0.0
+  },
+  "ZECUSD": {
+   "minutes": 1440,
+   "old_real_bars": 1419,
+   "gap_real_bars": 1419,
+   "same_ok_minutes": 1440,
+   "max_abs_close_diff": 0.0
+  }
+ },
+ "avax_first_bar": {
+  "ts": 1767225600,
+  "ts_utc": "2026-01-01T00:00:00+00:00",
+  "o": 12.300000190734863,
+  "h": 12.300000190734863,
+  "l": 12.300000190734863,
+  "c": 12.300000190734863,
+  "v": 3.059580087661743,
+  "n": 2.0,
+  "real_bar": true
+ },
+ "avax_last_bar": {
+  "ts": 1797989340,
+  "ts_utc": "2026-12-23T01:29:00+00:00",
+  "o": 5.755000114440918,
+  "h": 5.755000114440918,
+  "l": 5.754000186920166,
+  "c": 5.754000186920166,
+  "v": 0.0,
+  "n": 0.0,
+  "real_bar": false
+ },
+ "avax_last_real_bar": {
+  "ts": 1797989160,
+  "ts_utc": "2026-12-23T01:26:00+00:00",
+  "o": 5.755000114440918,
+  "h": 5.755000114440918,
+  "l": 5.754000186920166,
+  "c": 5.754000186920166,
+  "v": 58.60832977294922,
+  "n": 2.0,
+  "real_bar": true
+ },
+ "combined_bytes": 219990340,
+ "combined_sha256_16": "5353f20698df4bd5"
+}
