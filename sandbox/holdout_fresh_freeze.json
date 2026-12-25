@@ -1,0 +1,69 @@
+{
+  "format": "scout_fresh_holdout_freeze_v1",
+  "frozen_at": "2026-12-25T02:05:53.813351+00:00",
+  "frozen_by": "collect_fresh_holdout.py",
+  "holdout_tape": "race_bars_holdout_2026_12_21.npz",
+  "holdout_t0": 1797811200,
+  "holdout_t0_iso": "2026-12-21T00:00:00+00:00",
+  "holdout_start": "2026-12-21 00:00 UTC (after old tape day 2026-12-20 23:59 UTC)",
+  "min_start_days": 31,
+  "setting": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.02601
+    },
+    "push_usd": 0.5,
+    "goal": 0.03022,
+    "stop": 0.02671,
+    "trail": null,
+    "hold": 1127,
+    "partial": "none",
+    "ladder": "none",
+    "risk_mode": "percent",
+    "risk_value": 0.05,
+    "gate": "none",
+    "floor_lock": "none",
+    "no_rotate": true,
+    "filters": {
+      "avg_1h": "above",
+      "trend_5m": "down",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14,
+      "hour_start": 0,
+      "hour_len": 24
+    }
+  },
+  "setting_sha256": "4ceb58119a59a6c7d97c7e3d31f6080c1c9aedd05b95e5ffdd3e79a2e7d6a52b",
+  "live_setting": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.02601
+    },
+    "push_usd": 0.5,
+    "goal": 0.03022,
+    "stop": 0.02671,
+    "trail": null,
+    "hold": 1127,
+    "partial": "none",
+    "ladder": "none",
+    "risk_mode": "percent",
+    "risk_value": 0.05,
+    "gate": "none",
+    "floor_lock": "none",
+    "no_rotate": true,
+    "filters": {
+      "avg_1h": "above",
+      "trend_5m": "down",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14,
+      "hour_start": 0,
+      "hour_len": 24
+    }
+  },
+  "live_setting_sha256": "4ceb58119a59a6c7d97c7e3d31f6080c1c9aedd05b95e5ffdd3e79a2e7d6a52b",
+  "live_setting_matches": true,
+  "scored": false,
+  "rule": "Do not score this holdout until the fresh tape has 31 start days."
+}

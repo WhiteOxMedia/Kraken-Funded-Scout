@@ -25,6 +25,9 @@ SEQUENCE_TESTS = [
     ("S8", "Shuffled control for the best sequence"),
 ]
 TIER_LABEL = {"1k": "$1,000", "10k": "$10,000", "25k": "$25,000", "100k": "$100,000"}
+OVERWATCH_RESULTS_FILE = "overwatch_results.json"
+FRESH_HOLDOUT_META = "race_tape_holdout_2026_12_21.json"
+FRESH_HOLDOUT_FREEZE = "holdout_fresh_freeze.json"
 AVAX_DIP_BOOK_KEY = "watchpath_avax_dip_w15_x2p5_p0p625_g12_s2_h90_cushion"
 AVAX_DIP_TALLY_FILE = f"paper_forward_{AVAX_DIP_BOOK_KEY}_tally.json"
 FAST_BOOK_KEY = "watchpath_fast_zec_sui_near_w24_x2p5_g1p5_s1_h180"
@@ -45,12 +48,24 @@ def _read_jsonl(name, n=10):
     if not p.exists():
         return []
     rows = []
-    for line in p.read_text(encoding="utf-8", errors="ignore").splitlines():
-        try:
-            rows.append(json.loads(line))
-        except Exception:
-            pass
-    return rows[-n:]
+    try:
+        size = p.stat().st_size
+        with p.open("r", encoding="utf-8", errors="ignore") as f:
+            if size > 1048576:
+                f.seek(size - 1048576)
+                data = f.read()
+                _head, sep, rest = data.partition("\n")
+                lines = rest.splitlines() if sep else data.splitlines()
+            else:
+                lines = f.read().splitlines()
+        for line in lines:
+            try:
+                rows.append(json.loads(line))
+            except Exception:
+                pass
+        return rows[-n:]
+    except Exception:
+        return []
 
 
 def _read_state():
@@ -502,6 +517,77 @@ def _sequence_status():
     return done, open_tests, bool(res)
 
 
+def _fresh_holdout_status(cfg=None):
+    """Read-only status of the fresh holdout tape started 2026-12-21."""
+    cfg = cfg if isinstance(cfg, dict) and cfg else _read_json("racer_config.json", {})
+    meta = _read_json(FRESH_HOLDOUT_META, {})
+    freeze = _read_json(FRESH_HOLDOUT_FREEZE, {})
+    holdout_cfg = cfg.get("holdout") or {}
+    saved = meta.get("start_days")
+    try:
+        saved_int = int(saved or 0)
+    except Exception:
+        saved_int = 0
+    try:
+        min_days = int(meta.get("min_start_days") or freeze.get("min_start_days") or 31)
+    except Exception:
+        min_days = 31
+    tape_name = meta.get("file") or "race_bars_holdout_2026_12_21.npz"
+    failed = bool(holdout_cfg.get("failed"))
+    fresh_flag = bool(holdout_cfg.get("fresh_holdout_available"))
+    return {
+        "ready": bool(meta),
+        "tape_file": (ROOT / tape_name).resolve().as_posix(),
+        "tape_name": tape_name,
+        "t0_iso": meta.get("t0_iso"),
+        "last_bar_utc": meta.get("last_bar_utc"),
+        "minutes": meta.get("minutes"),
+        "days_saved": meta.get("days_saved"),
+        "start_days": saved_int,
+        "min_start_days": min_days,
+        "start_days_remaining": max(0, min_days - saved_int),
+        "enough_start_days": bool(meta) and saved_int >= min_days,
+        "scored": bool(meta.get("scored")),
+        "scoring_rule": meta.get("scoring_rule") or freeze.get("rule"),
+        "freeze_file": FRESH_HOLDOUT_FREEZE,
+        "frozen_at": freeze.get("frozen_at"),
+        "frozen_setting_sha256": freeze.get("setting_sha256"),
+        "holdout_failed": failed,
+        "fresh_holdout_available": fresh_flag,
+        "gate_blocked": failed and not fresh_flag,
+    }
+
+
+def _overwatch_results(cfg=None):
+    """Results and decisions Overwatch reads from console state (read-only)."""
+    cfg = cfg if isinstance(cfg, dict) and cfg else _read_json("racer_config.json", {})
+    doc = _read_json(OVERWATCH_RESULTS_FILE, {})
+    if not isinstance(doc, dict) or not doc:
+        return None
+    out = dict(doc)
+    fresh = _fresh_holdout_status(cfg)
+    out["fresh_holdout"] = fresh
+    tiers = cfg.get("tiers") or {}
+    out["tier_sizing_live"] = {
+        t: {"size_frac": (tiers.get(t) or {}).get("size_frac"),
+            "slots": (tiers.get(t) or {}).get("slots"),
+            "slot_usd": (tiers.get(t) or {}).get("slot_usd")}
+        for t in TIERS if isinstance(tiers.get(t), dict)
+    }
+    out["holdout_gate"] = {
+        "holdout_failed": fresh["holdout_failed"],
+        "fresh_holdout_available": fresh["fresh_holdout_available"],
+        "gate_blocked": fresh["gate_blocked"],
+        "fresh_tape": fresh["tape_name"],
+        "fresh_start_days": fresh["start_days"],
+        "min_start_days": fresh["min_start_days"],
+        "days_saved": fresh["days_saved"],
+        "scoring_rule": fresh["scoring_rule"],
+    }
+    out["read_only"] = True
+    return out
+
+
 def _dream_report(st):
     """Weekly Overwatch dream report: progress, blockers, next test (read-only)."""
     dr = st.get("dreams") or {}
@@ -529,6 +615,8 @@ def _dream_report(st):
                          "status": d.get("status"), "now": line,
                          "next": d.get("next")})
     blockers = []
+    ores = st.get("overwatch_results") or _overwatch_results(cfg)
+    fresh = (ores or {}).get("fresh_holdout") or _fresh_holdout_status(cfg)
     if not audit_ok:
         blockers.append(
             f"Ledger audit is FAIL (closed {closed}, balance {_money(bal)}). "
@@ -561,10 +649,20 @@ def _dream_report(st):
     if seq_present:
         blockers.append("S8 shuffled control and live forward proof are still required "
                         "before any promotion.")
+    if fresh.get("holdout_failed") or fresh.get("gate_blocked"):
+        blockers.append(
+            f"Holdout gate is FAIL (diagnosis 3c88e4d): fresh holdout tape "
+            f"{fresh.get('tape_name')} has {fresh.get('start_days', 0)} of "
+            f"{fresh.get('min_start_days', 31)} start days saved "
+            f"({fresh.get('days_saved', 0)} days). No fresh holdout data and "
+            f"no promotion until it has {fresh.get('min_start_days', 31)} start days.")
     gates = []
     if lock.get("locked"):
         gates.append(f"Rule 71 is locked by {lock.get('by') or 'policy'}: "
                      "no new active setting until live forward proof.")
+    for g in ((ores or {}).get("overwatch_gates") or []):
+        if isinstance(g, str) and g and g not in gates:
+            gates.append(g)
     next_test = open_seq[0] if open_seq else None
     summary = (f"Week {week}: focus {focus.get('title') or 'none'}. "
                f"Balance {_money(bal)}, worst {_money(worst)}, closed {closed}. "
@@ -736,6 +834,7 @@ def state():
         "scout_record": _scout_record(),
         "back_tape": _back_tape(),
         "top_candidates": _top_candidates(10),
+        "overwatch_results": _overwatch_results(cfg),
         "tier_progress": cfg.get("tier_progress") or ow.get("tier_progress"),
         "console_read_at": ow.get("console_read_at"),
         "overwatch_dream_focus": ow.get("dream_focus"),
