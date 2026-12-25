@@ -1,0 +1,1067 @@
+# Scout own-path one-variable sweeps proof — selected config per coin — 2026-12-21T18:41:51+00:00
+# ETHUSD selected: push=$0.25 window=90m trail=rule conf_floor=30% tune=96.99 test=20.74 shuffle_max=153.19 survivor=False
+REJECT     ETHUSD signal_bar=2026-01-02T12:00:00+00:00 | console_conf=24.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-01-05T03:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-01-06T05:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=3222.45 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=37.7 conf_floor=30.0 | bar_reads=2
+MOVE       ETHUSD 2026-01-06T05:02:12+00:00 | live/push=3223.4618 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-01-06T05:02:12+00:00 profit_pnl_usd=$0.25 | bar_reads=2
+ENTRY      ETHUSD 2026-01-06T05:02:12+00:00 | push_ts=2026-01-06T05:02:12+00:00 push_price=3223.4618 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=2
+WATCH-LIST ETHUSD 2026-01-09T17:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=3130.21 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=52.0 conf_floor=30.0 | bar_reads=3
+MOVE       ETHUSD 2026-01-09T17:02:42+00:00 | live/push=3131.1928 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-01-09T17:02:42+00:00 profit_pnl_usd=$0.25 | bar_reads=3
+ENTRY      ETHUSD 2026-01-09T17:02:42+00:00 | push_ts=2026-01-09T17:02:42+00:00 push_price=3131.1928 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=3
+REJECT     ETHUSD signal_bar=2026-01-11T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-01-13T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-01-14T20:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=3366.74 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=46.0 conf_floor=30.0 | bar_reads=4
+MOVE       ETHUSD 2026-01-14T20:00:31+00:00 | live/push=3367.7971 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-01-14T20:00:31+00:00 profit_pnl_usd=$0.25 | bar_reads=4
+ENTRY      ETHUSD 2026-01-14T20:00:31+00:00 | push_ts=2026-01-14T20:00:31+00:00 push_price=3367.7971 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=4
+REJECT     ETHUSD signal_bar=2026-01-21T19:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-01-23T15:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-01-26T16:00:00+00:00 | console_conf=17.5 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-01-27T19:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2974.2 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=36.7 conf_floor=30.0 | bar_reads=5
+MOVE       ETHUSD 2026-01-27T19:03:13+00:00 | live/push=2975.1338 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-01-27T19:03:13+00:00 profit_pnl_usd=$0.25 | bar_reads=5
+ENTRY      ETHUSD 2026-01-27T19:03:13+00:00 | push_ts=2026-01-27T19:03:13+00:00 push_price=2975.1338 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=5
+REJECT     ETHUSD signal_bar=2026-02-02T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-02-06T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-02-07T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-02-08T20:00:00+00:00 | row added entry=2125.2 size=$1000.00 goal=2% window=90m push=$0.25 cost=0.0064% conf=44.3 | NO PUSH in 18 bars (max net $-2.72)
+WATCH-LIST ETHUSD 2026-02-09T23:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2114.2 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=35.2 conf_floor=30.0 | bar_reads=24
+MOVE       ETHUSD 2026-02-09T23:00:55+00:00 | live/push=2114.8638 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-02-09T23:00:55+00:00 profit_pnl_usd=$0.25 | bar_reads=24
+ENTRY      ETHUSD 2026-02-09T23:00:55+00:00 | push_ts=2026-02-09T23:00:55+00:00 push_price=2114.8638 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=24
+REJECT     ETHUSD signal_bar=2026-02-12T06:00:00+00:00 | console_conf=17.5 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-02-13T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-02-15T04:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-02-16T17:00:00+00:00 | console_conf=2.1 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-02-17T19:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1998.4399 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=31.0 conf_floor=30.0 | bar_reads=25
+MOVE       ETHUSD 2026-02-17T19:01:55+00:00 | live/push=1999.0675 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-02-17T19:01:55+00:00 profit_pnl_usd=$0.25 | bar_reads=25
+ENTRY      ETHUSD 2026-02-17T19:01:55+00:00 | push_ts=2026-02-17T19:01:55+00:00 push_price=1999.0675 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=25
+REJECT     ETHUSD signal_bar=2026-02-19T19:00:00+00:00 | console_conf=24.7 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-02-20T20:00:00+00:00 | console_conf=23.4 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-02-21T22:00:00+00:00 | console_conf=13.1 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-02-25T06:00:00+00:00 | console_conf=20.2 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-02-26T10:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2075.1699 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=44.0 conf_floor=30.0 | bar_reads=26
+MOVE       ETHUSD 2026-02-26T10:01:16+00:00 | live/push=2075.8215 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-02-26T10:01:16+00:00 profit_pnl_usd=$0.25 | bar_reads=26
+ENTRY      ETHUSD 2026-02-26T10:01:16+00:00 | push_ts=2026-02-26T10:01:16+00:00 push_price=2075.8215 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=26
+REJECT     ETHUSD signal_bar=2026-02-28T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-03-02T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-03-04T13:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-03-08T20:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1963.77 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=34.7 conf_floor=30.0 | bar_reads=27
+MOVE       ETHUSD 2026-03-08T20:00:00+00:00 | live/push=1965.08 move=0.0667% net=$0.60 >= push $0.25 | profit_ts=2026-03-08T20:00:00+00:00 profit_pnl_usd=$0.60 | bar_reads=27
+ENTRY      ETHUSD 2026-03-08T20:00:00+00:00 | push_ts=2026-03-08T20:00:00+00:00 push_price=1965.08 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=27
+REJECT     ETHUSD signal_bar=2026-03-09T20:00:00+00:00 | console_conf=20.2 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-03-10T22:00:00+00:00 | console_conf=29.7 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-03-12T00:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-03-13T01:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-03-15T14:00:00+00:00 | console_conf=14.9 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-03-16T16:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2274.3501 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=44.0 conf_floor=30.0 | bar_reads=28
+MOVE       ETHUSD 2026-03-16T16:01:33+00:00 | live/push=2275.0642 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-03-16T16:01:33+00:00 profit_pnl_usd=$0.25 | bar_reads=28
+ENTRY      ETHUSD 2026-03-16T16:01:33+00:00 | push_ts=2026-03-16T16:01:33+00:00 push_price=2275.0642 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=28
+REJECT     ETHUSD signal_bar=2026-03-17T16:00:00+00:00 | console_conf=20.8 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-03-20T12:00:00+00:00 | console_conf=11.2 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-03-23T11:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-03-24T15:00:00+00:00 | console_conf=21.6 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-03-25T16:00:00+00:00 | console_conf=12.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-03-28T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-03-30T02:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2008.48 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=38.6 conf_floor=30.0 | bar_reads=29
+MOVE       ETHUSD 2026-03-30T02:00:21+00:00 | live/push=2009.1106 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-03-30T02:00:21+00:00 profit_pnl_usd=$0.25 | bar_reads=29
+ENTRY      ETHUSD 2026-03-30T02:00:21+00:00 | push_ts=2026-03-30T02:00:21+00:00 push_price=2009.1106 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=29
+REJECT     ETHUSD signal_bar=2026-03-31T06:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-04-01T09:00:00+00:00 | console_conf=1.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-04-04T21:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-04-05T23:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-04-08T01:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-04-09T16:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2218.21 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=76.5 conf_floor=30.0 | bar_reads=30
+MOVE       ETHUSD 2026-04-09T16:00:21+00:00 | live/push=2218.9065 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-04-09T16:00:21+00:00 profit_pnl_usd=$0.25 | bar_reads=30
+ENTRY      ETHUSD 2026-04-09T16:00:21+00:00 | push_ts=2026-04-09T16:00:21+00:00 push_price=2218.9065 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=30
+REJECT     ETHUSD signal_bar=2026-04-10T16:00:00+00:00 | console_conf=16.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-04-11T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-04-13T17:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2226.98 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=56.2 conf_floor=30.0 | bar_reads=31
+MOVE       ETHUSD 2026-04-13T17:04:04+00:00 | live/push=2227.6793 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-04-13T17:04:04+00:00 profit_pnl_usd=$0.25 | bar_reads=31
+ENTRY      ETHUSD 2026-04-13T17:04:04+00:00 | push_ts=2026-04-13T17:04:04+00:00 push_price=2227.6793 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=31
+WATCH-LIST ETHUSD 2026-04-14T21:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2315.98 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=33.5 conf_floor=30.0 | bar_reads=32
+MOVE       ETHUSD 2026-04-14T21:00:14+00:00 | live/push=2316.7072 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-04-14T21:00:14+00:00 profit_pnl_usd=$0.25 | bar_reads=32
+ENTRY      ETHUSD 2026-04-14T21:00:14+00:00 | push_ts=2026-04-14T21:00:14+00:00 push_price=2316.7072 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=32
+WATCH-LIST ETHUSD 2026-04-15T23:00:00+00:00 | row added entry=2364.0701 size=$1000.00 goal=2% window=90m push=$0.25 cost=0.0064% conf=58.0 | NO PUSH in 18 bars (max net $-1.34)
+WATCH-LIST ETHUSD 2026-04-17T12:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2355.6101 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=32.9 conf_floor=30.0 | bar_reads=51
+MOVE       ETHUSD 2026-04-17T12:02:48+00:00 | live/push=2356.3498 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-04-17T12:02:48+00:00 profit_pnl_usd=$0.25 | bar_reads=51
+ENTRY      ETHUSD 2026-04-17T12:02:48+00:00 | push_ts=2026-04-17T12:02:48+00:00 push_price=2356.3498 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=51
+REJECT     ETHUSD signal_bar=2026-04-20T22:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-04-22T08:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-04-26T22:00:00+00:00 | console_conf=24.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-04-28T15:00:00+00:00 | console_conf=29.5 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-05-01T17:00:00+00:00 | console_conf=24.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-05-03T22:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-05-05T08:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2380.48 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=42.1 conf_floor=30.0 | bar_reads=53
+MOVE       ETHUSD 2026-05-05T08:07:00+00:00 | live/push=2381.2275 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-05-05T08:07:00+00:00 profit_pnl_usd=$0.25 | bar_reads=53
+ENTRY      ETHUSD 2026-05-05T08:07:00+00:00 | push_ts=2026-05-05T08:07:00+00:00 push_price=2381.2275 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=53
+REJECT     ETHUSD signal_bar=2026-05-10T21:00:00+00:00 | console_conf=11.6 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-05-14T21:00:00+00:00 | console_conf=17.5 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-05-19T03:00:00+00:00 | console_conf=6.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-05-20T16:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2134.6001 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=48.7 conf_floor=30.0 | bar_reads=54
+MOVE       ETHUSD 2026-05-20T16:00:44+00:00 | live/push=2135.2704 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-05-20T16:00:44+00:00 profit_pnl_usd=$0.25 | bar_reads=54
+ENTRY      ETHUSD 2026-05-20T16:00:44+00:00 | push_ts=2026-05-20T16:00:44+00:00 push_price=2135.2704 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=54
+REJECT     ETHUSD signal_bar=2026-05-21T19:00:00+00:00 | console_conf=14.3 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-05-23T23:00:00+00:00 | console_conf=16.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-05-25T21:00:00+00:00 | console_conf=14.9 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-05-29T03:00:00+00:00 | console_conf=19.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-05-30T05:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-06-06T19:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1555.77 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=40.4 conf_floor=30.0 | bar_reads=55
+MOVE       ETHUSD 2026-06-06T19:04:42+00:00 | live/push=1556.2585 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-06-06T19:04:42+00:00 profit_pnl_usd=$0.25 | bar_reads=55
+ENTRY      ETHUSD 2026-06-06T19:04:42+00:00 | push_ts=2026-06-06T19:04:42+00:00 push_price=1556.2585 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=55
+REJECT     ETHUSD signal_bar=2026-06-07T20:00:00+00:00 | console_conf=20.2 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-06-09T04:00:00+00:00 | console_conf=13.5 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-06-11T04:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1651.35 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=48.3 conf_floor=30.0 | bar_reads=56
+MOVE       ETHUSD 2026-06-11T04:01:26+00:00 | live/push=1651.8685 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-06-11T04:01:26+00:00 profit_pnl_usd=$0.25 | bar_reads=56
+ENTRY      ETHUSD 2026-06-11T04:01:26+00:00 | push_ts=2026-06-11T04:01:26+00:00 push_price=1651.8685 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=56
+REJECT     ETHUSD signal_bar=2026-06-12T07:00:00+00:00 | console_conf=11.8 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-06-14T23:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-06-16T00:00:00+00:00 | console_conf=20.2 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-06-17T02:00:00+00:00 | console_conf=11.5 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-06-19T18:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-06-21T13:00:00+00:00 | console_conf=22.1 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-06-22T20:00:00+00:00 | console_conf=14.1 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-06-26T16:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1578.3 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=34.9 conf_floor=30.0 | bar_reads=57
+MOVE       ETHUSD 2026-06-26T16:00:17+00:00 | live/push=1578.7956 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-06-26T16:00:17+00:00 profit_pnl_usd=$0.25 | bar_reads=57
+ENTRY      ETHUSD 2026-06-26T16:00:17+00:00 | push_ts=2026-06-26T16:00:17+00:00 push_price=1578.7956 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=57
+REJECT     ETHUSD signal_bar=2026-06-27T20:00:00+00:00 | console_conf=16.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-06-29T04:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1581.8101 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=50.1 conf_floor=30.0 | bar_reads=58
+MOVE       ETHUSD 2026-06-29T04:00:25+00:00 | live/push=1582.3067 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-06-29T04:00:25+00:00 profit_pnl_usd=$0.25 | bar_reads=58
+ENTRY      ETHUSD 2026-06-29T04:00:25+00:00 | push_ts=2026-06-29T04:00:25+00:00 push_price=1582.3067 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=58
+REJECT     ETHUSD signal_bar=2026-07-01T03:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-07-02T08:00:00+00:00 | console_conf=9.5 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-07-03T10:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-07-04T22:00:00+00:00 | row added entry=1787.86 size=$1000.00 goal=2% window=90m push=$0.25 cost=0.0064% conf=30.0 | NO PUSH in 18 bars (max net $-0.82)
+WATCH-LIST ETHUSD 2026-07-06T02:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1784.6801 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=32.0 conf_floor=30.0 | bar_reads=78
+MOVE       ETHUSD 2026-07-06T02:01:22+00:00 | live/push=1785.2404 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-07-06T02:01:22+00:00 profit_pnl_usd=$0.25 | bar_reads=78
+ENTRY      ETHUSD 2026-07-06T02:01:22+00:00 | push_ts=2026-07-06T02:01:22+00:00 push_price=1785.2404 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=78
+REJECT     ETHUSD signal_bar=2026-07-07T06:00:00+00:00 | console_conf=6.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-07-09T15:00:00+00:00 | console_conf=6.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-07-10T16:00:00+00:00 | console_conf=20.2 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-07-12T01:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-07-14T05:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1783.86 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=34.4 conf_floor=30.0 | bar_reads=79
+MOVE       ETHUSD 2026-07-14T05:02:45+00:00 | live/push=1784.4201 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-07-14T05:02:45+00:00 profit_pnl_usd=$0.25 | bar_reads=79
+ENTRY      ETHUSD 2026-07-14T05:02:45+00:00 | push_ts=2026-07-14T05:02:45+00:00 push_price=1784.4201 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=79
+REJECT     ETHUSD signal_bar=2026-07-15T08:00:00+00:00 | console_conf=20.2 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-07-16T10:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1882.63 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=69.0 conf_floor=30.0 | bar_reads=80
+MOVE       ETHUSD 2026-07-16T10:01:21+00:00 | live/push=1883.2212 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-07-16T10:01:21+00:00 profit_pnl_usd=$0.25 | bar_reads=80
+ENTRY      ETHUSD 2026-07-16T10:01:21+00:00 | push_ts=2026-07-16T10:01:21+00:00 push_price=1883.2212 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=80
+REJECT     ETHUSD signal_bar=2026-07-19T19:00:00+00:00 | console_conf=24.5 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-07-20T20:00:00+00:00 | console_conf=9.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-07-22T16:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1941.4301 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=62.3 conf_floor=30.0 | bar_reads=82
+MOVE       ETHUSD 2026-07-22T16:06:31+00:00 | live/push=1942.0397 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-07-22T16:06:31+00:00 profit_pnl_usd=$0.25 | bar_reads=82
+ENTRY      ETHUSD 2026-07-22T16:06:31+00:00 | push_ts=2026-07-22T16:06:31+00:00 push_price=1942.0397 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=82
+REJECT     ETHUSD signal_bar=2026-07-26T19:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-07-29T00:00:00+00:00 | console_conf=17.5 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-07-30T01:00:00+00:00 | console_conf=15.6 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-07-31T05:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1904.03 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=60.8 conf_floor=30.0 | bar_reads=83
+MOVE       ETHUSD 2026-07-31T05:01:16+00:00 | live/push=1904.6279 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-07-31T05:01:16+00:00 profit_pnl_usd=$0.25 | bar_reads=83
+ENTRY      ETHUSD 2026-07-31T05:01:16+00:00 | push_ts=2026-07-31T05:01:16+00:00 push_price=1904.6279 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=83
+REJECT     ETHUSD signal_bar=2026-08-04T08:00:00+00:00 | console_conf=18.6 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-08-05T14:00:00+00:00 | console_conf=27.5 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-08-07T15:00:00+00:00 | console_conf=9.9 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-08-10T02:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1923.24 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=47.9 conf_floor=30.0 | bar_reads=84
+MOVE       ETHUSD 2026-08-10T02:01:11+00:00 | live/push=1923.8439 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-08-10T02:01:11+00:00 profit_pnl_usd=$0.25 | bar_reads=84
+ENTRY      ETHUSD 2026-08-10T02:01:11+00:00 | push_ts=2026-08-10T02:01:11+00:00 push_price=1923.8439 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=84
+REJECT     ETHUSD signal_bar=2026-08-12T16:00:00+00:00 | console_conf=19.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-08-19T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-08-20T20:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2322.6201 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=54.0 conf_floor=30.0 | bar_reads=85
+MOVE       ETHUSD 2026-08-20T20:01:35+00:00 | live/push=2323.3494 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-08-20T20:01:35+00:00 profit_pnl_usd=$0.25 | bar_reads=85
+ENTRY      ETHUSD 2026-08-20T20:01:35+00:00 | push_ts=2026-08-20T20:01:35+00:00 push_price=2323.3494 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=85
+REJECT     ETHUSD signal_bar=2026-08-21T20:00:00+00:00 | console_conf=24.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-08-23T15:00:00+00:00 | console_conf=18.7 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-08-24T18:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-08-27T00:00:00+00:00 | console_conf=17.5 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-08-30T18:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-01T10:00:00+00:00 | console_conf=29.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-03T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-06T08:00:00+00:00 | console_conf=17.2 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-07T17:00:00+00:00 | console_conf=6.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-09-09T13:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2510.9299 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=42.6 conf_floor=30.0 | bar_reads=86
+MOVE       ETHUSD 2026-09-09T13:01:58+00:00 | live/push=2511.7184 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-09-09T13:01:58+00:00 profit_pnl_usd=$0.25 | bar_reads=86
+ENTRY      ETHUSD 2026-09-09T13:01:58+00:00 | push_ts=2026-09-09T13:01:58+00:00 push_price=2511.7184 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=86
+REJECT     ETHUSD signal_bar=2026-09-11T13:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-14T14:00:00+00:00 | console_conf=14.4 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-16T20:00:00+00:00 | console_conf=26.4 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-18T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-19T20:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-20T22:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-22T06:00:00+00:00 | console_conf=18.1 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-24T15:00:00+00:00 | console_conf=18.1 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-27T17:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-29T03:00:00+00:00 | console_conf=14.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-09-30T15:00:00+00:00 | console_conf=6.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-10-01T17:00:00+00:00 | console_conf=23.2 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-10-05T07:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2725.2 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=52.1 conf_floor=30.0 | bar_reads=87
+MOVE       ETHUSD 2026-10-05T07:01:55+00:00 | live/push=2726.0557 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-10-05T07:01:55+00:00 profit_pnl_usd=$0.25 | bar_reads=87
+ENTRY      ETHUSD 2026-10-05T07:01:55+00:00 | push_ts=2026-10-05T07:01:55+00:00 push_price=2726.0557 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=87
+REJECT     ETHUSD signal_bar=2026-10-09T15:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-10-11T20:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2534.1001 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=69.3 conf_floor=30.0 | bar_reads=88
+MOVE       ETHUSD 2026-10-11T20:01:24+00:00 | live/push=2534.8958 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-10-11T20:01:24+00:00 profit_pnl_usd=$0.25 | bar_reads=88
+ENTRY      ETHUSD 2026-10-11T20:01:24+00:00 | push_ts=2026-10-11T20:01:24+00:00 push_price=2534.8958 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=88
+REJECT     ETHUSD signal_bar=2026-10-14T11:00:00+00:00 | console_conf=19.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-10-15T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-10-17T18:00:00+00:00 | console_conf=21.7 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-10-18T23:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2392.9299 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=30.0 conf_floor=30.0 | bar_reads=89
+MOVE       ETHUSD 2026-10-18T23:04:32+00:00 | live/push=2393.6813 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-10-18T23:04:32+00:00 profit_pnl_usd=$0.25 | bar_reads=89
+ENTRY      ETHUSD 2026-10-18T23:04:32+00:00 | push_ts=2026-10-18T23:04:32+00:00 push_price=2393.6813 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=89
+WATCH-LIST ETHUSD 2026-10-20T17:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=2449.24 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=58.9 conf_floor=30.0 | bar_reads=91
+MOVE       ETHUSD 2026-10-20T17:06:47+00:00 | live/push=2450.0091 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-10-20T17:06:47+00:00 profit_pnl_usd=$0.25 | bar_reads=91
+ENTRY      ETHUSD 2026-10-20T17:06:47+00:00 | push_ts=2026-10-20T17:06:47+00:00 push_price=2450.0091 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=91
+REJECT     ETHUSD signal_bar=2026-10-21T20:00:00+00:00 | console_conf=20.2 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-10-23T15:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-10-26T09:00:00+00:00 | console_conf=15.8 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-10-27T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-10-28T21:00:00+00:00 | console_conf=27.5 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-11-03T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-11-04T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-11-09T21:00:00+00:00 | console_conf=13.3 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-11-11T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-11-15T22:00:00+00:00 | console_conf=17.5 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-11-17T01:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-11-19T14:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1811.59 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=35.1 conf_floor=30.0 | bar_reads=94
+MOVE       ETHUSD 2026-11-19T14:12:10+00:00 | live/push=1812.1588 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-11-19T14:12:10+00:00 profit_pnl_usd=$0.25 | bar_reads=94
+ENTRY      ETHUSD 2026-11-19T14:12:10+00:00 | push_ts=2026-11-19T14:12:10+00:00 push_price=1812.1588 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=94
+REJECT     ETHUSD signal_bar=2026-11-21T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-11-23T00:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1721.45 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=44.0 conf_floor=30.0 | bar_reads=95
+MOVE       ETHUSD 2026-11-23T00:01:04+00:00 | live/push=1721.9905 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-11-23T00:01:04+00:00 profit_pnl_usd=$0.25 | bar_reads=95
+ENTRY      ETHUSD 2026-11-23T00:01:04+00:00 | push_ts=2026-11-23T00:01:04+00:00 push_price=1721.9905 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=95
+WATCH-LIST ETHUSD 2026-11-25T19:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1678.64 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=56.9 conf_floor=30.0 | bar_reads=96
+MOVE       ETHUSD 2026-11-25T19:00:34+00:00 | live/push=1679.1671 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-11-25T19:00:34+00:00 profit_pnl_usd=$0.25 | bar_reads=96
+ENTRY      ETHUSD 2026-11-25T19:00:34+00:00 | push_ts=2026-11-25T19:00:34+00:00 push_price=1679.1671 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=96
+REJECT     ETHUSD signal_bar=2026-11-27T00:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-11-29T14:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1652.55 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=42.9 conf_floor=30.0 | bar_reads=97
+MOVE       ETHUSD 2026-11-29T14:04:21+00:00 | live/push=1653.0689 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-11-29T14:04:21+00:00 profit_pnl_usd=$0.25 | bar_reads=97
+ENTRY      ETHUSD 2026-11-29T14:04:21+00:00 | push_ts=2026-11-29T14:04:21+00:00 push_price=1653.0689 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=97
+REJECT     ETHUSD signal_bar=2026-11-30T21:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+WATCH-LIST ETHUSD 2026-12-02T02:00:00+00:00 | contest_watch.json[ETH/USD] row added: entry=1659.29 size=$1000.00 goal=2% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.25 cost=0.0064% console_conf=40.4 conf_floor=30.0 | bar_reads=98
+MOVE       ETHUSD 2026-12-02T02:00:51+00:00 | live/push=1659.8111 move=0.0314% net=$0.25 >= push $0.25 | profit_ts=2026-12-02T02:00:51+00:00 profit_pnl_usd=$0.25 | bar_reads=98
+ENTRY      ETHUSD 2026-12-02T02:00:51+00:00 | push_ts=2026-12-02T02:00:51+00:00 push_price=1659.8111 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 0.9%; first higher low; goal 2%; trail 2%; stop pullback low; hold 24h | bar_reads=98
+REJECT     ETHUSD signal_bar=2026-12-04T09:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-12-06T03:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-12-07T08:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-12-09T13:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-12-13T00:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     ETHUSD signal_bar=2026-12-14T03:00:00+00:00 | console_conf=29.0 < floor 30.0 -> no watch row
+# SOLUSD selected: push=$1.00 window=120m trail=rule conf_floor=40% tune=-21.83 test=66.24 shuffle_max=128.43 survivor=False
+REJECT     SOLUSD signal_bar=2026-01-02T13:00:00+00:00 | console_conf=30.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-01-04T02:00:00+00:00 | console_conf=24.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-01-05T03:00:00+00:00 | console_conf=24.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-01-06T08:00:00+00:00 | console_conf=14.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-01-08T15:00:00+00:00 | console_conf=18.5 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-01-09T16:00:00+00:00 | console_conf=21.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-01-11T16:00:00+00:00 | console_conf=11.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-01-12T22:00:00+00:00 | console_conf=19.8 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-01-14T01:00:00+00:00 | console_conf=16.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-01-15T05:00:00+00:00 | console_conf=6.4 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-01-16T17:00:00+00:00 | console_conf=21.1 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-01-20T01:00:00+00:00 | console_conf=26.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-01-21T15:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=129.45 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=65.1 conf_floor=40.0 | bar_reads=2
+MOVE       SOLUSD 2026-01-21T15:02:23+00:00 | live/push=129.59757 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-01-21T15:02:23+00:00 profit_pnl_usd=$1.00 | bar_reads=2
+ENTRY      SOLUSD 2026-01-21T15:02:23+00:00 | push_ts=2026-01-21T15:02:23+00:00 push_price=129.59757 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=2
+WATCH-LIST SOLUSD 2026-01-22T17:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=127.81 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=43.2 conf_floor=40.0 | bar_reads=3
+MOVE       SOLUSD 2026-01-22T17:03:31+00:00 | live/push=127.9557 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-01-22T17:03:31+00:00 profit_pnl_usd=$1.00 | bar_reads=3
+ENTRY      SOLUSD 2026-01-22T17:03:31+00:00 | push_ts=2026-01-22T17:03:31+00:00 push_price=127.9557 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=3
+REJECT     SOLUSD signal_bar=2026-01-26T18:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-01-27T19:00:00+00:00 | console_conf=38.8 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-01-30T20:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=118.07 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=50.1 conf_floor=40.0 | bar_reads=4
+MOVE       SOLUSD 2026-01-30T20:03:32+00:00 | live/push=118.2046 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-01-30T20:03:32+00:00 profit_pnl_usd=$1.00 | bar_reads=4
+ENTRY      SOLUSD 2026-01-30T20:03:32+00:00 | push_ts=2026-01-30T20:03:32+00:00 push_price=118.2046 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=4
+REJECT     SOLUSD signal_bar=2026-02-01T18:00:00+00:00 | console_conf=27.3 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-02-02T22:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=104.75 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=94.0 conf_floor=40.0 | bar_reads=5
+MOVE       SOLUSD 2026-02-02T22:02:43+00:00 | live/push=104.86941 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-02-02T22:02:43+00:00 profit_pnl_usd=$1.00 | bar_reads=5
+ENTRY      SOLUSD 2026-02-02T22:02:43+00:00 | push_ts=2026-02-02T22:02:43+00:00 push_price=104.86941 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=5
+REJECT     SOLUSD signal_bar=2026-02-06T16:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-02-07T18:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=87.610001 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=53.9 conf_floor=40.0 | bar_reads=7
+MOVE       SOLUSD 2026-02-07T18:07:02+00:00 | live/push=87.709876 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-02-07T18:07:02+00:00 profit_pnl_usd=$1.00 | bar_reads=7
+ENTRY      SOLUSD 2026-02-07T18:07:02+00:00 | push_ts=2026-02-07T18:07:02+00:00 push_price=87.709876 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=7
+REJECT     SOLUSD signal_bar=2026-02-08T19:00:00+00:00 | console_conf=21.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-02-09T21:00:00+00:00 | row added entry=87.889999 size=$1000.00 goal=3% window=120m push=$1.00 cost=0.0140% conf=57.6 | NO PUSH in 24 bars (max net $-3.55)
+REJECT     SOLUSD signal_bar=2026-02-12T14:00:00+00:00 | console_conf=17.5 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-02-13T15:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-02-14T23:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=88.470001 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=49.0 conf_floor=40.0 | bar_reads=32
+MOVE       SOLUSD 2026-02-14T23:03:16+00:00 | live/push=88.570857 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-02-14T23:03:16+00:00 profit_pnl_usd=$1.00 | bar_reads=32
+ENTRY      SOLUSD 2026-02-14T23:03:16+00:00 | push_ts=2026-02-14T23:03:16+00:00 push_price=88.570857 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=32
+REJECT     SOLUSD signal_bar=2026-02-17T03:00:00+00:00 | console_conf=10.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-02-19T19:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=81.940002 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=40.3 conf_floor=40.0 | bar_reads=33
+MOVE       SOLUSD 2026-02-19T19:04:38+00:00 | live/push=82.033414 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-02-19T19:04:38+00:00 profit_pnl_usd=$1.00 | bar_reads=33
+ENTRY      SOLUSD 2026-02-19T19:04:38+00:00 | push_ts=2026-02-19T19:04:38+00:00 push_price=82.033414 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=33
+REJECT     SOLUSD signal_bar=2026-02-20T19:00:00+00:00 | console_conf=1.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-02-21T21:00:00+00:00 | console_conf=20.2 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-02-24T20:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=78.379997 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=66.3 conf_floor=40.0 | bar_reads=34
+MOVE       SOLUSD 2026-02-24T20:01:28+00:00 | live/push=78.46935 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-02-24T20:01:28+00:00 profit_pnl_usd=$1.00 | bar_reads=34
+ENTRY      SOLUSD 2026-02-24T20:01:28+00:00 | push_ts=2026-02-24T20:01:28+00:00 push_price=78.46935 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=34
+REJECT     SOLUSD signal_bar=2026-02-25T20:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-02-27T09:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=87.589996 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=43.8 conf_floor=40.0 | bar_reads=36
+MOVE       SOLUSD 2026-02-27T09:07:30+00:00 | live/push=87.689849 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-02-27T09:07:30+00:00 profit_pnl_usd=$1.00 | bar_reads=36
+ENTRY      SOLUSD 2026-02-27T09:07:30+00:00 | push_ts=2026-02-27T09:07:30+00:00 push_price=87.689849 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=36
+REJECT     SOLUSD signal_bar=2026-02-28T20:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-03-02T00:00:00+00:00 | console_conf=14.6 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-03-03T01:00:00+00:00 | console_conf=20.2 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-03-04T02:00:00+00:00 | console_conf=19.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-03-05T04:00:00+00:00 | console_conf=10.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-03-09T04:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=83.150002 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=56.2 conf_floor=40.0 | bar_reads=37
+MOVE       SOLUSD 2026-03-09T04:01:51+00:00 | live/push=83.244793 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-03-09T04:01:51+00:00 profit_pnl_usd=$1.00 | bar_reads=37
+ENTRY      SOLUSD 2026-03-09T04:01:51+00:00 | push_ts=2026-03-09T04:01:51+00:00 push_price=83.244793 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=37
+REJECT     SOLUSD signal_bar=2026-03-10T05:00:00+00:00 | console_conf=39.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-03-11T18:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-03-13T04:00:00+00:00 | console_conf=9.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-03-15T04:00:00+00:00 | console_conf=36.1 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-03-16T05:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-03-17T06:00:00+00:00 | console_conf=17.2 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-03-20T12:00:00+00:00 | console_conf=29.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-03-21T16:00:00+00:00 | console_conf=22.1 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-03-23T11:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-03-25T08:00:00+00:00 | console_conf=19.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-03-28T16:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=83.760002 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=69.2 conf_floor=40.0 | bar_reads=42
+MOVE       SOLUSD 2026-03-28T16:23:52+00:00 | live/push=83.855489 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-03-28T16:23:52+00:00 profit_pnl_usd=$1.00 | bar_reads=42
+ENTRY      SOLUSD 2026-03-28T16:23:52+00:00 | push_ts=2026-03-28T16:23:52+00:00 push_price=83.855489 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=42
+WATCH-LIST SOLUSD 2026-03-30T02:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=82.620003 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=51.4 conf_floor=40.0 | bar_reads=43
+MOVE       SOLUSD 2026-03-30T02:01:47+00:00 | live/push=82.71419 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-03-30T02:01:47+00:00 profit_pnl_usd=$1.00 | bar_reads=43
+ENTRY      SOLUSD 2026-03-30T02:01:47+00:00 | push_ts=2026-03-30T02:01:47+00:00 push_price=82.71419 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=43
+REJECT     SOLUSD signal_bar=2026-03-31T19:00:00+00:00 | console_conf=25.2 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-04-03T03:00:00+00:00 | console_conf=10.8 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-04-04T18:00:00+00:00 | console_conf=26.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-04-05T23:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-04-08T01:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-04-09T15:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-04-10T17:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=84.849998 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=46.2 conf_floor=40.0 | bar_reads=59
+MOVE       SOLUSD 2026-04-10T18:16:03+00:00 | live/push=84.946727 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-04-10T18:16:03+00:00 profit_pnl_usd=$1.00 | bar_reads=59
+ENTRY      SOLUSD 2026-04-10T18:16:03+00:00 | push_ts=2026-04-10T18:16:03+00:00 push_price=84.946727 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=59
+REJECT     SOLUSD signal_bar=2026-04-11T21:00:00+00:00 | console_conf=33.4 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-04-13T01:00:00+00:00 | console_conf=2.6 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-04-14T02:00:00+00:00 | console_conf=24.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-04-15T22:00:00+00:00 | console_conf=38.7 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-04-17T04:00:00+00:00 | console_conf=20.2 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-04-20T09:00:00+00:00 | console_conf=27.4 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-04-21T13:00:00+00:00 | console_conf=10.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-04-22T17:00:00+00:00 | console_conf=20.2 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-05-01T16:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=84.419998 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=60.4 conf_floor=40.0 | bar_reads=60
+MOVE       SOLUSD 2026-05-01T16:03:05+00:00 | live/push=84.516237 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-05-01T16:03:05+00:00 profit_pnl_usd=$1.00 | bar_reads=60
+ENTRY      SOLUSD 2026-05-01T16:03:05+00:00 | push_ts=2026-05-01T16:03:05+00:00 push_price=84.516237 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=60
+REJECT     SOLUSD signal_bar=2026-05-02T23:00:00+00:00 | console_conf=17.5 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-05-04T02:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=84.730003 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=52.1 conf_floor=40.0 | bar_reads=61
+MOVE       SOLUSD 2026-05-04T02:00:54+00:00 | live/push=84.826596 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-05-04T02:00:54+00:00 profit_pnl_usd=$1.00 | bar_reads=61
+ENTRY      SOLUSD 2026-05-04T02:00:54+00:00 | push_ts=2026-05-04T02:00:54+00:00 push_price=84.826596 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=61
+WATCH-LIST SOLUSD 2026-05-05T16:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=85.510002 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=63.1 conf_floor=40.0 | bar_reads=63
+MOVE       SOLUSD 2026-05-05T16:07:03+00:00 | live/push=85.607484 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-05-05T16:07:03+00:00 profit_pnl_usd=$1.00 | bar_reads=63
+ENTRY      SOLUSD 2026-05-05T16:07:03+00:00 | push_ts=2026-05-05T16:07:03+00:00 push_price=85.607484 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=63
+REJECT     SOLUSD signal_bar=2026-05-06T16:00:00+00:00 | console_conf=30.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-05-08T16:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-05-09T17:00:00+00:00 | console_conf=15.1 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-05-10T21:00:00+00:00 | console_conf=20.2 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-05-11T22:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-05-14T18:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-05-19T03:00:00+00:00 | console_conf=10.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-05-20T14:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-05-21T20:00:00+00:00 | row added entry=87.75 size=$1000.00 goal=3% window=120m push=$1.00 cost=0.0140% conf=79.2 | NO PUSH in 24 bars (max net $0.66)
+WATCH-LIST SOLUSD 2026-05-24T00:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=85.660004 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=61.5 conf_floor=40.0 | bar_reads=94
+MOVE       SOLUSD 2026-05-24T00:33:22+00:00 | live/push=85.757656 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-05-24T00:33:22+00:00 profit_pnl_usd=$1.00 | bar_reads=94
+ENTRY      SOLUSD 2026-05-24T00:33:22+00:00 | push_ts=2026-05-24T00:33:22+00:00 push_price=85.757656 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=94
+REJECT     SOLUSD signal_bar=2026-05-27T18:00:00+00:00 | console_conf=21.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-05-29T03:00:00+00:00 | console_conf=14.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-05-30T05:00:00+00:00 | console_conf=10.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-06-07T03:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-06-08T06:00:00+00:00 | console_conf=20.2 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-06-11T05:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=65.129997 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=44.8 conf_floor=40.0 | bar_reads=110
+MOVE       SOLUSD 2026-06-11T06:19:43+00:00 | live/push=65.204245 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-06-11T06:19:43+00:00 profit_pnl_usd=$1.00 | bar_reads=110
+ENTRY      SOLUSD 2026-06-11T06:19:43+00:00 | push_ts=2026-06-11T06:19:43+00:00 push_price=65.204245 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=110
+REJECT     SOLUSD signal_bar=2026-06-12T07:00:00+00:00 | console_conf=11.1 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-06-13T17:00:00+00:00 | console_conf=35.2 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-06-14T23:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-06-16T00:00:00+00:00 | console_conf=20.2 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-06-17T04:00:00+00:00 | console_conf=10.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-06-19T18:00:00+00:00 | console_conf=10.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-06-20T19:00:00+00:00 | console_conf=20.2 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-06-22T00:00:00+00:00 | console_conf=10.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-06-25T17:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-06-26T18:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-06-28T11:00:00+00:00 | console_conf=26.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-06-29T13:00:00+00:00 | console_conf=24.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-01T02:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-02T03:00:00+00:00 | console_conf=24.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-03T04:00:00+00:00 | console_conf=23.2 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-04T08:00:00+00:00 | console_conf=10.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-06T01:00:00+00:00 | console_conf=17.5 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-07T15:00:00+00:00 | console_conf=22.7 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-09T12:00:00+00:00 | console_conf=6.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-10T15:00:00+00:00 | console_conf=33.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-11T17:00:00+00:00 | console_conf=17.5 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-12T23:00:00+00:00 | console_conf=34.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-14T15:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-15T17:00:00+00:00 | console_conf=21.6 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-19T19:00:00+00:00 | console_conf=13.2 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-20T20:00:00+00:00 | console_conf=24.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-27T02:00:00+00:00 | console_conf=24.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-07-29T00:00:00+00:00 | console_conf=6.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-08-05T02:00:00+00:00 | console_conf=37.7 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-08-07T16:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=73.849998 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=59.2 conf_floor=40.0 | bar_reads=113
+MOVE       SOLUSD 2026-08-07T16:07:27+00:00 | live/push=73.934187 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-08-07T16:07:27+00:00 profit_pnl_usd=$1.00 | bar_reads=113
+ENTRY      SOLUSD 2026-08-07T16:07:27+00:00 | push_ts=2026-08-07T16:07:27+00:00 push_price=73.934187 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=113
+REJECT     SOLUSD signal_bar=2026-08-10T01:00:00+00:00 | console_conf=14.6 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-08-12T16:00:00+00:00 | console_conf=38.8 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-08-13T18:00:00+00:00 | console_conf=21.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-08-17T09:00:00+00:00 | console_conf=10.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-08-19T18:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-08-20T19:00:00+00:00 | console_conf=20.2 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-08-21T21:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-08-22T23:00:00+00:00 | console_conf=19.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-08-24T04:00:00+00:00 | console_conf=14.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-08-25T05:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-08-27T00:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-08-28T04:00:00+00:00 | console_conf=23.2 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-08-30T16:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-09-03T03:00:00+00:00 | row added entry=101.06 size=$1000.00 goal=3% window=120m push=$1.00 cost=0.0140% conf=81.7 | NO PUSH in 24 bars (max net $0.35)
+REJECT     SOLUSD signal_bar=2026-09-04T03:00:00+00:00 | console_conf=20.2 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-09-05T21:00:00+00:00 | console_conf=17.5 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-09-07T00:00:00+00:00 | row added entry=106.54 size=$1000.00 goal=3% window=120m push=$1.00 cost=0.0140% conf=53.7 | NO PUSH in 24 bars (max net $-0.23)
+WATCH-LIST SOLUSD 2026-09-08T16:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=104.35 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=64.1 conf_floor=40.0 | bar_reads=169
+MOVE       SOLUSD 2026-09-08T16:38:37+00:00 | live/push=104.46896 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-09-08T16:38:37+00:00 profit_pnl_usd=$1.00 | bar_reads=169
+ENTRY      SOLUSD 2026-09-08T16:38:37+00:00 | push_ts=2026-09-08T16:38:37+00:00 push_price=104.46896 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=169
+REJECT     SOLUSD signal_bar=2026-09-11T13:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-09-14T14:00:00+00:00 | console_conf=35.5 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-09-16T20:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=98 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=52.4 conf_floor=40.0 | bar_reads=170
+MOVE       SOLUSD 2026-09-16T20:01:26+00:00 | live/push=98.11172 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-09-16T20:01:26+00:00 profit_pnl_usd=$1.00 | bar_reads=170
+ENTRY      SOLUSD 2026-09-16T20:01:26+00:00 | push_ts=2026-09-16T20:01:26+00:00 push_price=98.11172 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=170
+WATCH-LIST SOLUSD 2026-09-17T21:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=101.21 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=54.0 conf_floor=40.0 | bar_reads=171
+MOVE       SOLUSD 2026-09-17T21:03:46+00:00 | live/push=101.32538 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-09-17T21:03:46+00:00 profit_pnl_usd=$1.00 | bar_reads=171
+ENTRY      SOLUSD 2026-09-17T21:03:46+00:00 | push_ts=2026-09-17T21:03:46+00:00 push_price=101.32538 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=171
+REJECT     SOLUSD signal_bar=2026-09-19T07:00:00+00:00 | console_conf=23.2 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-09-20T23:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=111 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=77.9 conf_floor=40.0 | bar_reads=181
+MOVE       SOLUSD 2026-09-20T23:45:48+00:00 | live/push=111.12654 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-09-20T23:45:48+00:00 profit_pnl_usd=$1.00 | bar_reads=181
+ENTRY      SOLUSD 2026-09-20T23:45:48+00:00 | push_ts=2026-09-20T23:45:48+00:00 push_price=111.12654 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=181
+REJECT     SOLUSD signal_bar=2026-09-22T06:00:00+00:00 | console_conf=19.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-09-24T16:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=116.29 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=61.4 conf_floor=40.0 | bar_reads=185
+MOVE       SOLUSD 2026-09-24T16:15:27+00:00 | live/push=116.42257 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-09-24T16:15:27+00:00 profit_pnl_usd=$1.00 | bar_reads=185
+ENTRY      SOLUSD 2026-09-24T16:15:27+00:00 | push_ts=2026-09-24T16:15:27+00:00 push_price=116.42257 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=185
+REJECT     SOLUSD signal_bar=2026-09-25T16:00:00+00:00 | console_conf=24.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-09-26T21:00:00+00:00 | console_conf=16.4 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-09-27T23:00:00+00:00 | console_conf=12.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-09-29T19:00:00+00:00 | console_conf=6.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-10-01T20:00:00+00:00 | console_conf=10.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-10-05T01:00:00+00:00 | console_conf=14.6 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-10-06T18:00:00+00:00 | console_conf=10.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-10-09T15:00:00+00:00 | console_conf=21.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-10-11T20:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=111.24 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=45.3 conf_floor=40.0 | bar_reads=195
+MOVE       SOLUSD 2026-10-11T20:49:39+00:00 | live/push=111.36681 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-10-11T20:49:39+00:00 profit_pnl_usd=$1.00 | bar_reads=195
+ENTRY      SOLUSD 2026-10-11T20:49:39+00:00 | push_ts=2026-10-11T20:49:39+00:00 push_price=111.36681 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=195
+REJECT     SOLUSD signal_bar=2026-10-14T11:00:00+00:00 | console_conf=14.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-10-15T14:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-10-17T18:00:00+00:00 | console_conf=29.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-10-18T23:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=103.74 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=42.3 conf_floor=40.0 | bar_reads=196
+MOVE       SOLUSD 2026-10-18T23:02:45+00:00 | live/push=103.85826 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-10-18T23:02:45+00:00 profit_pnl_usd=$1.00 | bar_reads=196
+ENTRY      SOLUSD 2026-10-18T23:02:45+00:00 | push_ts=2026-10-18T23:02:45+00:00 push_price=103.85826 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=196
+REJECT     SOLUSD signal_bar=2026-10-20T03:00:00+00:00 | console_conf=32.9 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-10-21T11:00:00+00:00 | console_conf=17.5 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-10-23T15:00:00+00:00 | console_conf=13.1 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-10-26T09:00:00+00:00 | console_conf=18.7 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-10-28T10:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-11-03T15:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-11-04T21:00:00+00:00 | console_conf=20.2 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-11-06T16:00:00+00:00 | row added entry=90.639999 size=$1000.00 goal=3% window=120m push=$1.00 cost=0.0140% conf=45.3 | NO PUSH in 24 bars (max net $-0.36)
+WATCH-LIST SOLUSD 2026-11-11T17:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=84.82 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=69.3 conf_floor=40.0 | bar_reads=221
+MOVE       SOLUSD 2026-11-11T17:03:26+00:00 | live/push=84.916694 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-11-11T17:03:26+00:00 profit_pnl_usd=$1.00 | bar_reads=221
+ENTRY      SOLUSD 2026-11-11T17:03:26+00:00 | push_ts=2026-11-11T17:03:26+00:00 push_price=84.916694 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=221
+REJECT     SOLUSD signal_bar=2026-11-15T20:00:00+00:00 | console_conf=11.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-11-17T01:00:00+00:00 | console_conf=25.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-11-18T03:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-11-19T14:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=75.080002 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=40.0 conf_floor=40.0 | bar_reads=224
+MOVE       SOLUSD 2026-11-19T14:14:23+00:00 | live/push=75.165593 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-11-19T14:14:23+00:00 profit_pnl_usd=$1.00 | bar_reads=224
+ENTRY      SOLUSD 2026-11-19T14:14:23+00:00 | push_ts=2026-11-19T14:14:23+00:00 push_price=75.165593 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=224
+REJECT     SOLUSD signal_bar=2026-11-21T17:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-11-23T04:00:00+00:00 | contest_watch.json[SOL/USD] row added: entry=71.290001 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0140% console_conf=58.8 conf_floor=40.0 | bar_reads=229
+MOVE       SOLUSD 2026-11-23T04:22:41+00:00 | live/push=71.371272 move=0.1140% net=$1.00 >= push $1.00 | profit_ts=2026-11-23T04:22:41+00:00 profit_pnl_usd=$1.00 | bar_reads=229
+ENTRY      SOLUSD 2026-11-23T04:22:41+00:00 | push_ts=2026-11-23T04:22:41+00:00 push_price=71.371272 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h 1d up; dip 1%; first higher low; goal 3%; trail 2%; stop pullback low; hold 24h | bar_reads=229
+REJECT     SOLUSD signal_bar=2026-11-24T04:00:00+00:00 | console_conf=21.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-11-25T18:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-11-27T00:00:00+00:00 | console_conf=13.4 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-11-30T00:00:00+00:00 | console_conf=11.9 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-12-01T02:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-12-04T09:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-12-06T00:00:00+00:00 | console_conf=39.0 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-12-07T02:00:00+00:00 | console_conf=31.5 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-12-08T17:00:00+00:00 | console_conf=26.0 < floor 40.0 -> no watch row
+WATCH-LIST SOLUSD 2026-12-09T19:00:00+00:00 | row added entry=62.459999 size=$1000.00 goal=3% window=120m push=$1.00 cost=0.0140% conf=94.0 | NO PUSH in 24 bars (max net $-7.34)
+REJECT     SOLUSD signal_bar=2026-12-12T19:00:00+00:00 | console_conf=11.9 < floor 40.0 -> no watch row
+REJECT     SOLUSD signal_bar=2026-12-13T23:00:00+00:00 | console_conf=21.0 < floor 40.0 -> no watch row
+# UNIUSD selected: push=$1.00 window=180m trail=rule conf_floor=30% tune=28.18 test=115.17 shuffle_max=107.76 survivor=True
+REJECT     UNIUSD signal_bar=2026-01-01T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-01-02T16:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-01-05T21:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=5.9770002 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=33.7 conf_floor=30.0 | bar_reads=2
+MOVE       UNIUSD 2026-01-05T21:01:27+00:00 | live/push=5.9862496 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-01-05T21:01:27+00:00 profit_pnl_usd=$1.00 | bar_reads=2
+ENTRY      UNIUSD 2026-01-05T21:01:27+00:00 | push_ts=2026-01-05T21:01:27+00:00 push_price=5.9862496 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=2
+REJECT     UNIUSD signal_bar=2026-01-06T23:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-01-08T01:00:00+00:00 | console_conf=26.2 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-01-08T18:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=5.513 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=32.8 conf_floor=30.0 | bar_reads=9
+MOVE       UNIUSD 2026-01-08T18:34:37+00:00 | live/push=5.5215314 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-01-08T18:34:37+00:00 profit_pnl_usd=$1.00 | bar_reads=9
+ENTRY      UNIUSD 2026-01-08T18:34:37+00:00 | push_ts=2026-01-08T18:34:37+00:00 push_price=5.5215314 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=9
+WATCH-LIST UNIUSD 2026-01-09T11:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=5.46 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=30.5 conf_floor=30.0 | bar_reads=36
+MOVE       UNIUSD 2026-01-09T13:14:50+00:00 | live/push=5.4684494 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-01-09T13:14:50+00:00 profit_pnl_usd=$1.00 | bar_reads=36
+ENTRY      UNIUSD 2026-01-09T13:14:50+00:00 | push_ts=2026-01-09T13:14:50+00:00 push_price=5.4684494 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=36
+REJECT     UNIUSD signal_bar=2026-01-12T01:00:00+00:00 | console_conf=13.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-01-13T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-01-14T17:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=5.7909999 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=31.5 conf_floor=30.0 | bar_reads=37
+MOVE       UNIUSD 2026-01-14T17:04:59+00:00 | live/push=5.7999615 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-01-14T17:04:59+00:00 profit_pnl_usd=$1.00 | bar_reads=37
+ENTRY      UNIUSD 2026-01-14T17:04:59+00:00 | push_ts=2026-01-14T17:04:59+00:00 push_price=5.7999615 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=37
+REJECT     UNIUSD signal_bar=2026-01-19T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-01-21T14:00:00+00:00 | console_conf=26.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-01-23T19:00:00+00:00 | row added entry=4.9250002 size=$1000.00 goal=2% window=180m push=$1.00 cost=0.0548% conf=58.9 | NO PUSH in 36 bars (max net $-2.58)
+WATCH-LIST UNIUSD 2026-01-26T03:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=4.6220002 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=35.3 conf_floor=30.0 | bar_reads=74
+MOVE       UNIUSD 2026-01-26T03:03:41+00:00 | live/push=4.6291528 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-01-26T03:03:41+00:00 profit_pnl_usd=$1.00 | bar_reads=74
+ENTRY      UNIUSD 2026-01-26T03:03:41+00:00 | push_ts=2026-01-26T03:03:41+00:00 push_price=4.6291528 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=74
+WATCH-LIST UNIUSD 2026-01-26T17:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=4.7069998 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=34.4 conf_floor=30.0 | bar_reads=93
+MOVE       UNIUSD 2026-01-26T18:30:00+00:00 | live/push=4.7189999 move=0.2549% net=$2.00 >= push $1.00 | profit_ts=2026-01-26T18:30:00+00:00 profit_pnl_usd=$2.00 | bar_reads=93
+ENTRY      UNIUSD 2026-01-26T18:30:00+00:00 | push_ts=2026-01-26T18:30:00+00:00 push_price=4.7189999 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=93
+REJECT     UNIUSD signal_bar=2026-01-30T04:00:00+00:00 | console_conf=22.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-01-30T19:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=4.3249998 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=39.0 conf_floor=30.0 | bar_reads=94
+MOVE       UNIUSD 2026-01-30T19:04:32+00:00 | live/push=4.3316927 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-01-30T19:04:32+00:00 profit_pnl_usd=$1.00 | bar_reads=94
+ENTRY      UNIUSD 2026-01-30T19:04:32+00:00 | push_ts=2026-01-30T19:04:32+00:00 push_price=4.3316927 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=94
+REJECT     UNIUSD signal_bar=2026-01-31T20:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-01T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-03T21:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-04T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-05T22:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-06T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-07T15:00:00+00:00 | console_conf=5.5 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-09T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-11T21:00:00+00:00 | console_conf=20.2 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-13T01:00:00+00:00 | console_conf=26.3 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-13T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-14T11:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-16T00:00:00+00:00 | console_conf=28.7 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-16T23:00:00+00:00 | console_conf=16.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-17T18:00:00+00:00 | console_conf=10.3 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-02-19T19:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=3.375 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=35.2 conf_floor=30.0 | bar_reads=119
+MOVE       UNIUSD 2026-02-19T21:04:39+00:00 | live/push=3.3802228 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-02-19T21:04:39+00:00 profit_pnl_usd=$1.00 | bar_reads=119
+ENTRY      UNIUSD 2026-02-19T21:04:39+00:00 | push_ts=2026-02-19T21:04:39+00:00 push_price=3.3802228 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=119
+REJECT     UNIUSD signal_bar=2026-02-21T04:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-23T05:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-02-24T01:00:00+00:00 | row added entry=3.381 size=$1000.00 goal=2% window=180m push=$1.00 cost=0.0548% conf=34.7 | NO PUSH in 36 bars (max net $-0.25)
+WATCH-LIST UNIUSD 2026-02-24T16:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=3.3599999 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=33.6 conf_floor=30.0 | bar_reads=156
+MOVE       UNIUSD 2026-02-24T16:00:53+00:00 | live/push=3.3651995 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-02-24T16:00:53+00:00 profit_pnl_usd=$1.00 | bar_reads=156
+ENTRY      UNIUSD 2026-02-24T16:00:53+00:00 | push_ts=2026-02-24T16:00:53+00:00 push_price=3.3651995 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=156
+REJECT     UNIUSD signal_bar=2026-02-25T07:00:00+00:00 | console_conf=24.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-25T21:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-02-26T19:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-02-28T17:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=3.694 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=30.0 conf_floor=30.0 | bar_reads=169
+MOVE       UNIUSD 2026-02-28T18:04:24+00:00 | live/push=3.6997165 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-02-28T18:04:24+00:00 profit_pnl_usd=$1.00 | bar_reads=169
+ENTRY      UNIUSD 2026-02-28T18:04:24+00:00 | push_ts=2026-02-28T18:04:24+00:00 push_price=3.6997165 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=169
+REJECT     UNIUSD signal_bar=2026-03-02T00:00:00+00:00 | console_conf=16.1 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-03-03T16:00:00+00:00 | console_conf=14.8 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-03-04T07:00:00+00:00 | console_conf=9.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-03-05T06:00:00+00:00 | console_conf=17.5 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-03-09T00:00:00+00:00 | console_conf=27.7 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-03-10T02:00:00+00:00 | console_conf=16.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-03-13T03:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-03-15T23:00:00+00:00 | console_conf=24.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-03-16T16:00:00+00:00 | console_conf=9.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-03-23T13:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-03-25T12:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-03-30T00:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-03-31T17:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-04-02T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-04-13T16:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=3.086 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=59.0 conf_floor=30.0 | bar_reads=172
+MOVE       UNIUSD 2026-04-13T16:11:18+00:00 | live/push=3.0907756 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-04-13T16:11:18+00:00 profit_pnl_usd=$1.00 | bar_reads=172
+ENTRY      UNIUSD 2026-04-13T16:11:18+00:00 | push_ts=2026-04-13T16:11:18+00:00 push_price=3.0907756 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=172
+REJECT     UNIUSD signal_bar=2026-04-16T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-04-17T11:00:00+00:00 | console_conf=1.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-04-20T03:00:00+00:00 | console_conf=26.6 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-04-20T17:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-04-29T20:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-05-04T17:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-05-06T16:00:00+00:00 | console_conf=20.2 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-05-08T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-05-10T07:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-05-10T23:00:00+00:00 | console_conf=20.2 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-05-14T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-05-18T20:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=3.438 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=30.0 conf_floor=30.0 | bar_reads=173
+MOVE       UNIUSD 2026-05-18T20:00:00+00:00 | live/push=3.447 move=0.2618% net=$2.07 >= push $1.00 | profit_ts=2026-05-18T20:00:00+00:00 profit_pnl_usd=$2.07 | bar_reads=173
+ENTRY      UNIUSD 2026-05-18T20:00:00+00:00 | push_ts=2026-05-18T20:00:00+00:00 push_price=3.447 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=173
+REJECT     UNIUSD signal_bar=2026-05-20T09:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-05-21T19:00:00+00:00 | console_conf=17.9 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-05-23T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-05-28T16:00:00+00:00 | console_conf=27.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-02T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-06-03T09:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=2.8740001 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=44.7 conf_floor=30.0 | bar_reads=187
+MOVE       UNIUSD 2026-06-03T10:07:37+00:00 | live/push=2.8784476 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-06-03T10:07:37+00:00 profit_pnl_usd=$1.00 | bar_reads=187
+ENTRY      UNIUSD 2026-06-03T10:07:37+00:00 | push_ts=2026-06-03T10:07:37+00:00 push_price=2.8784476 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=187
+WATCH-LIST UNIUSD 2026-06-04T20:00:00+00:00 | row added entry=2.6800001 size=$1000.00 goal=2% window=180m push=$1.00 cost=0.0548% conf=36.2 | NO PUSH in 36 bars (max net $-3.50)
+REJECT     UNIUSD signal_bar=2026-06-05T08:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-06T08:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-07T05:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-08T00:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-08T14:00:00+00:00 | console_conf=19.5 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-09T06:00:00+00:00 | console_conf=6.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-11T07:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-12T17:00:00+00:00 | console_conf=17.5 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-14T23:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-15T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-16T05:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-16T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-17T07:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-18T08:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-18T22:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-19T11:00:00+00:00 | console_conf=24.5 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-20T12:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-21T09:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-23T10:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-24T20:00:00+00:00 | console_conf=26.1 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-26T06:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-29T01:00:00+00:00 | console_conf=18.6 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-06-29T16:00:00+00:00 | console_conf=10.8 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-07-01T18:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=2.8097999 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=30.0 conf_floor=30.0 | bar_reads=225
+MOVE       UNIUSD 2026-07-01T18:03:39+00:00 | live/push=2.8141481 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-07-01T18:03:39+00:00 profit_pnl_usd=$1.00 | bar_reads=225
+ENTRY      UNIUSD 2026-07-01T18:03:39+00:00 | push_ts=2026-07-01T18:03:39+00:00 push_price=2.8141481 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=225
+REJECT     UNIUSD signal_bar=2026-07-02T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-07-06T14:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-07-07T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-07-08T10:00:00+00:00 | console_conf=26.5 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-07-09T20:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-07-10T10:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-07-11T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-07-12T15:00:00+00:00 | console_conf=21.8 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-07-14T05:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=3.6166 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=74.7 conf_floor=30.0 | bar_reads=227
+MOVE       UNIUSD 2026-07-14T05:06:24+00:00 | live/push=3.6221967 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-07-14T05:06:24+00:00 profit_pnl_usd=$1.00 | bar_reads=227
+ENTRY      UNIUSD 2026-07-14T05:06:24+00:00 | push_ts=2026-07-14T05:06:24+00:00 push_price=3.6221967 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=227
+WATCH-LIST UNIUSD 2026-07-15T16:00:00+00:00 | row added entry=3.6805 size=$1000.00 goal=2% window=180m push=$1.00 cost=0.0548% conf=31.7 | NO PUSH in 36 bars (max net $-0.03)
+REJECT     UNIUSD signal_bar=2026-07-16T13:00:00+00:00 | console_conf=27.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-07-17T17:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=3.5367 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=30.0 conf_floor=30.0 | bar_reads=264
+MOVE       UNIUSD 2026-07-17T17:02:07+00:00 | live/push=3.5421731 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-07-17T17:02:07+00:00 profit_pnl_usd=$1.00 | bar_reads=264
+ENTRY      UNIUSD 2026-07-17T17:02:07+00:00 | push_ts=2026-07-17T17:02:07+00:00 push_price=3.5421731 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=264
+REJECT     UNIUSD signal_bar=2026-07-21T03:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-07-22T13:00:00+00:00 | console_conf=24.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-07-23T03:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=3.8208001 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=31.5 conf_floor=30.0 | bar_reads=293
+MOVE       UNIUSD 2026-07-23T05:24:55+00:00 | live/push=3.8267128 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-07-23T05:24:55+00:00 profit_pnl_usd=$1.00 | bar_reads=293
+ENTRY      UNIUSD 2026-07-23T05:24:55+00:00 | push_ts=2026-07-23T05:24:55+00:00 push_price=3.8267128 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=293
+REJECT     UNIUSD signal_bar=2026-07-24T18:00:00+00:00 | console_conf=22.8 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-07-26T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-07-28T12:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-07-29T09:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=3.8791001 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=34.0 conf_floor=30.0 | bar_reads=294
+MOVE       UNIUSD 2026-07-29T09:02:22+00:00 | live/push=3.885103 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-07-29T09:02:22+00:00 profit_pnl_usd=$1.00 | bar_reads=294
+ENTRY      UNIUSD 2026-07-29T09:02:22+00:00 | push_ts=2026-07-29T09:02:22+00:00 push_price=3.885103 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=294
+WATCH-LIST UNIUSD 2026-07-30T02:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=4.0242 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=61.5 conf_floor=30.0 | bar_reads=300
+MOVE       UNIUSD 2026-07-30T02:25:00+00:00 | live/push=4.0359001 move=0.2907% net=$2.36 >= push $1.00 | profit_ts=2026-07-30T02:25:00+00:00 profit_pnl_usd=$2.36 | bar_reads=300
+ENTRY      UNIUSD 2026-07-30T02:25:00+00:00 | push_ts=2026-07-30T02:25:00+00:00 push_price=4.0359001 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=300
+REJECT     UNIUSD signal_bar=2026-07-30T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-07-31T07:00:00+00:00 | row added entry=4.4991002 size=$1000.00 goal=2% window=180m push=$1.00 cost=0.0548% conf=30.0 | NO PUSH in 36 bars (max net $-10.57)
+REJECT     UNIUSD signal_bar=2026-07-31T20:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-02T04:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-04T16:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-08-05T06:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=3.9435999 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=57.5 conf_floor=30.0 | bar_reads=337
+MOVE       UNIUSD 2026-08-05T06:00:16+00:00 | live/push=3.9497027 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-08-05T06:00:16+00:00 profit_pnl_usd=$1.00 | bar_reads=337
+ENTRY      UNIUSD 2026-08-05T06:00:16+00:00 | push_ts=2026-08-05T06:00:16+00:00 push_price=3.9497027 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=337
+WATCH-LIST UNIUSD 2026-08-06T03:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=4.0931001 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=39.5 conf_floor=30.0 | bar_reads=342
+MOVE       UNIUSD 2026-08-06T03:22:47+00:00 | live/push=4.0994341 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-08-06T03:22:47+00:00 profit_pnl_usd=$1.00 | bar_reads=342
+ENTRY      UNIUSD 2026-08-06T03:22:47+00:00 | push_ts=2026-08-06T03:22:47+00:00 push_price=4.0994341 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=342
+REJECT     UNIUSD signal_bar=2026-08-07T08:00:00+00:00 | console_conf=6.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-12T18:00:00+00:00 | console_conf=29.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-17T10:00:00+00:00 | console_conf=13.4 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-19T11:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-20T00:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-20T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-21T06:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-08-21T21:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=4.0211 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=54.0 conf_floor=30.0 | bar_reads=343
+MOVE       UNIUSD 2026-08-21T21:01:48+00:00 | live/push=4.0273227 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-08-21T21:01:48+00:00 profit_pnl_usd=$1.00 | bar_reads=343
+ENTRY      UNIUSD 2026-08-21T21:01:48+00:00 | push_ts=2026-08-21T21:01:48+00:00 push_price=4.0273227 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=343
+REJECT     UNIUSD signal_bar=2026-08-22T12:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-23T07:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-23T21:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-08-25T02:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=4.3792 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=30.4 conf_floor=30.0 | bar_reads=344
+MOVE       UNIUSD 2026-08-25T02:02:36+00:00 | live/push=4.3859768 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-08-25T02:02:36+00:00 profit_pnl_usd=$1.00 | bar_reads=344
+ENTRY      UNIUSD 2026-08-25T02:02:36+00:00 | push_ts=2026-08-25T02:02:36+00:00 push_price=4.3859768 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=344
+REJECT     UNIUSD signal_bar=2026-08-26T00:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-26T21:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-27T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-28T14:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-29T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-30T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-31T07:00:00+00:00 | console_conf=18.2 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-08-31T21:00:00+00:00 | console_conf=9.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-01T10:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-02T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-02T16:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-03T11:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-04T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-04T15:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-05T04:00:00+00:00 | console_conf=13.1 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-05T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-06T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-09-07T11:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=7.0597 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=34.0 conf_floor=30.0 | bar_reads=348
+MOVE       UNIUSD 2026-09-07T11:18:37+00:00 | live/push=7.0706249 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-09-07T11:18:37+00:00 profit_pnl_usd=$1.00 | bar_reads=348
+ENTRY      UNIUSD 2026-09-07T11:18:37+00:00 | push_ts=2026-09-07T11:18:37+00:00 push_price=7.0706249 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=348
+WATCH-LIST UNIUSD 2026-09-08T01:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=6.8923998 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=31.5 conf_floor=30.0 | bar_reads=349
+MOVE       UNIUSD 2026-09-08T01:01:34+00:00 | live/push=6.9030658 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-09-08T01:01:34+00:00 profit_pnl_usd=$1.00 | bar_reads=349
+ENTRY      UNIUSD 2026-09-08T01:01:34+00:00 | push_ts=2026-09-08T01:01:34+00:00 push_price=6.9030658 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=349
+REJECT     UNIUSD signal_bar=2026-09-08T15:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-09T04:00:00+00:00 | console_conf=21.3 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-10T03:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-10T16:00:00+00:00 | console_conf=29.6 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-11T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-12T04:00:00+00:00 | console_conf=19.9 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-13T11:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-09-14T03:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=6.3371 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=37.4 conf_floor=30.0 | bar_reads=351
+MOVE       UNIUSD 2026-09-14T03:08:06+00:00 | live/push=6.3469067 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-09-14T03:08:06+00:00 profit_pnl_usd=$1.00 | bar_reads=351
+ENTRY      UNIUSD 2026-09-14T03:08:06+00:00 | push_ts=2026-09-14T03:08:06+00:00 push_price=6.3469067 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=351
+REJECT     UNIUSD signal_bar=2026-09-14T16:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-15T05:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-15T22:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-09-16T12:00:00+00:00 | row added entry=6.3755999 size=$1000.00 goal=2% window=180m push=$1.00 cost=0.0548% conf=30.0 | NO PUSH in 36 bars (max net $-1.30)
+REJECT     UNIUSD signal_bar=2026-09-17T00:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-17T13:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-18T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-09-18T16:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=8.7431002 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=30.0 conf_floor=30.0 | bar_reads=388
+MOVE       UNIUSD 2026-09-18T16:03:27+00:00 | live/push=8.7566301 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-09-18T16:03:27+00:00 profit_pnl_usd=$1.00 | bar_reads=388
+ENTRY      UNIUSD 2026-09-18T16:03:27+00:00 | push_ts=2026-09-18T16:03:27+00:00 push_price=8.7566301 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=388
+REJECT     UNIUSD signal_bar=2026-09-19T07:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-20T01:00:00+00:00 | console_conf=26.8 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-09-20T22:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=8.8141003 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=31.7 conf_floor=30.0 | bar_reads=389
+MOVE       UNIUSD 2026-09-20T22:00:00+00:00 | live/push=8.8312998 move=0.1951% net=$1.40 >= push $1.00 | profit_ts=2026-09-20T22:00:00+00:00 profit_pnl_usd=$1.40 | bar_reads=389
+ENTRY      UNIUSD 2026-09-20T22:00:00+00:00 | push_ts=2026-09-20T22:00:00+00:00 push_price=8.8312998 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=389
+REJECT     UNIUSD signal_bar=2026-09-21T10:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-22T01:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-22T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-09-24T02:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=9.3277998 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=38.4 conf_floor=30.0 | bar_reads=390
+MOVE       UNIUSD 2026-09-24T02:02:02+00:00 | live/push=9.3422346 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-09-24T02:02:02+00:00 profit_pnl_usd=$1.00 | bar_reads=390
+ENTRY      UNIUSD 2026-09-24T02:02:02+00:00 | push_ts=2026-09-24T02:02:02+00:00 push_price=9.3422346 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=390
+WATCH-LIST UNIUSD 2026-09-24T16:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=9.2389002 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=30.0 conf_floor=30.0 | bar_reads=394
+MOVE       UNIUSD 2026-09-24T16:17:41+00:00 | live/push=9.2531974 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-09-24T16:17:41+00:00 profit_pnl_usd=$1.00 | bar_reads=394
+ENTRY      UNIUSD 2026-09-24T16:17:41+00:00 | push_ts=2026-09-24T16:17:41+00:00 push_price=9.2531974 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=394
+REJECT     UNIUSD signal_bar=2026-09-25T11:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-27T00:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-09-28T11:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-09-29T06:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=8.6763 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=33.3 conf_floor=30.0 | bar_reads=395
+MOVE       UNIUSD 2026-09-29T06:04:55+00:00 | live/push=8.6897266 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-09-29T06:04:55+00:00 profit_pnl_usd=$1.00 | bar_reads=395
+ENTRY      UNIUSD 2026-09-29T06:04:55+00:00 | push_ts=2026-09-29T06:04:55+00:00 push_price=8.6897266 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=395
+REJECT     UNIUSD signal_bar=2026-09-30T12:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-10-01T12:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=9.0579996 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=35.0 conf_floor=30.0 | bar_reads=401
+MOVE       UNIUSD 2026-10-01T12:29:34+00:00 | live/push=9.0720169 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-10-01T12:29:34+00:00 profit_pnl_usd=$1.00 | bar_reads=401
+ENTRY      UNIUSD 2026-10-01T12:29:34+00:00 | push_ts=2026-10-01T12:29:34+00:00 push_price=9.0720169 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=401
+REJECT     UNIUSD signal_bar=2026-10-02T20:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-05T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-07T05:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-07T22:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-10-09T02:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=7.2912998 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=40.1 conf_floor=30.0 | bar_reads=402
+MOVE       UNIUSD 2026-10-09T02:04:42+00:00 | live/push=7.3025831 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-10-09T02:04:42+00:00 profit_pnl_usd=$1.00 | bar_reads=402
+ENTRY      UNIUSD 2026-10-09T02:04:42+00:00 | push_ts=2026-10-09T02:04:42+00:00 push_price=7.3025831 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=402
+REJECT     UNIUSD signal_bar=2026-10-11T11:00:00+00:00 | console_conf=14.1 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-13T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-13T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-15T04:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-10-16T06:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=7.4724998 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=31.5 conf_floor=30.0 | bar_reads=409
+MOVE       UNIUSD 2026-10-16T06:34:28+00:00 | live/push=7.4840635 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-10-16T06:34:28+00:00 profit_pnl_usd=$1.00 | bar_reads=409
+ENTRY      UNIUSD 2026-10-16T06:34:28+00:00 | push_ts=2026-10-16T06:34:28+00:00 push_price=7.4840635 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=409
+REJECT     UNIUSD signal_bar=2026-10-16T19:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-18T03:00:00+00:00 | console_conf=26.8 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-19T03:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-20T03:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-20T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-21T15:00:00+00:00 | console_conf=1.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-22T18:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-10-23T08:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=7.2388 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=76.8 conf_floor=30.0 | bar_reads=419
+MOVE       UNIUSD 2026-10-23T08:49:07+00:00 | live/push=7.2500021 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-10-23T08:49:07+00:00 profit_pnl_usd=$1.00 | bar_reads=419
+ENTRY      UNIUSD 2026-10-23T08:49:07+00:00 | push_ts=2026-10-23T08:49:07+00:00 push_price=7.2500021 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=419
+REJECT     UNIUSD signal_bar=2026-10-24T01:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-24T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-25T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-26T08:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-27T13:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-10-28T19:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=7.2086 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=36.1 conf_floor=30.0 | bar_reads=421
+MOVE       UNIUSD 2026-10-28T19:05:00+00:00 | live/push=7.2213998 move=0.1776% net=$1.23 >= push $1.00 | profit_ts=2026-10-28T19:05:00+00:00 profit_pnl_usd=$1.23 | bar_reads=421
+ENTRY      UNIUSD 2026-10-28T19:05:00+00:00 | push_ts=2026-10-28T19:05:00+00:00 push_price=7.2213998 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=421
+WATCH-LIST UNIUSD 2026-10-29T12:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=7.1796999 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=40.2 conf_floor=30.0 | bar_reads=425
+MOVE       UNIUSD 2026-10-29T12:19:59+00:00 | live/push=7.1908105 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-10-29T12:19:59+00:00 profit_pnl_usd=$1.00 | bar_reads=425
+ENTRY      UNIUSD 2026-10-29T12:19:59+00:00 | push_ts=2026-10-29T12:19:59+00:00 push_price=7.1908105 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=425
+REJECT     UNIUSD signal_bar=2026-10-30T00:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-30T14:00:00+00:00 | console_conf=29.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-10-31T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-01T23:00:00+00:00 | console_conf=8.5 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-02T21:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-03T13:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-04T07:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-04T22:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-05T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-09T01:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-11-09T15:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=6.9183998 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=34.9 conf_floor=30.0 | bar_reads=429
+MOVE       UNIUSD 2026-11-09T15:17:40+00:00 | live/push=6.929106 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-11-09T15:17:40+00:00 profit_pnl_usd=$1.00 | bar_reads=429
+ENTRY      UNIUSD 2026-11-09T15:17:40+00:00 | push_ts=2026-11-09T15:17:40+00:00 push_price=6.929106 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=429
+WATCH-LIST UNIUSD 2026-11-10T08:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=7.0534 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=36.6 conf_floor=30.0 | bar_reads=438
+MOVE       UNIUSD 2026-11-10T08:43:28+00:00 | live/push=7.0643152 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-11-10T08:43:28+00:00 profit_pnl_usd=$1.00 | bar_reads=438
+ENTRY      UNIUSD 2026-11-10T08:43:28+00:00 | push_ts=2026-11-10T08:43:28+00:00 push_price=7.0643152 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=438
+REJECT     UNIUSD signal_bar=2026-11-11T13:00:00+00:00 | console_conf=16.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-13T13:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-14T23:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-11-15T17:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=5.1634998 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=34.0 conf_floor=30.0 | bar_reads=464
+MOVE       UNIUSD 2026-11-15T19:09:14+00:00 | live/push=5.1714903 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-11-15T19:09:14+00:00 profit_pnl_usd=$1.00 | bar_reads=464
+ENTRY      UNIUSD 2026-11-15T19:09:14+00:00 | push_ts=2026-11-15T19:09:14+00:00 push_price=5.1714903 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=464
+WATCH-LIST UNIUSD 2026-11-16T07:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=5.1896 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=35.5 conf_floor=30.0 | bar_reads=465
+MOVE       UNIUSD 2026-11-16T07:04:05+00:00 | live/push=5.1976309 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-11-16T07:04:05+00:00 profit_pnl_usd=$1.00 | bar_reads=465
+ENTRY      UNIUSD 2026-11-16T07:04:05+00:00 | push_ts=2026-11-16T07:04:05+00:00 push_price=5.1976309 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=465
+REJECT     UNIUSD signal_bar=2026-11-16T19:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-19T03:00:00+00:00 | console_conf=21.7 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-20T23:00:00+00:00 | console_conf=16.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-21T13:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-22T08:00:00+00:00 | console_conf=13.3 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-23T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-25T16:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-26T18:00:00+00:00 | console_conf=26.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-27T17:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-30T02:00:00+00:00 | console_conf=7.7 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-11-30T20:00:00+00:00 | console_conf=0.8 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-12-01T19:00:00+00:00 | console_conf=20.2 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-12-03T14:00:00+00:00 | console_conf=28.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-12-04T10:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-12-05T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST UNIUSD 2026-12-05T17:00:00+00:00 | contest_watch.json[UNI/USD] row added: entry=3.674 size=$1000.00 goal=2% window=180m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0548% console_conf=40.3 conf_floor=30.0 | bar_reads=466
+MOVE       UNIUSD 2026-12-05T17:01:06+00:00 | live/push=3.6796855 move=0.1548% net=$1.00 >= push $1.00 | profit_ts=2026-12-05T17:01:06+00:00 profit_pnl_usd=$1.00 | bar_reads=466
+ENTRY      UNIUSD 2026-12-05T17:01:06+00:00 | push_ts=2026-12-05T17:01:06+00:00 push_price=3.6796855 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 0.9%; goal 2%; trail 0.5%; stop dip low; hold 12h | bar_reads=466
+REJECT     UNIUSD signal_bar=2026-12-06T10:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-12-07T01:00:00+00:00 | console_conf=20.2 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-12-09T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-12-10T06:00:00+00:00 | console_conf=28.9 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-12-11T17:00:00+00:00 | console_conf=25.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-12-13T04:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     UNIUSD signal_bar=2026-12-15T17:00:00+00:00 | console_conf=14.0 < floor 30.0 -> no watch row
+# SUIUSD selected: push=$1.00 window=60m trail=rule conf_floor=30% tune=0.0 test=5.28 shuffle_max=12.89 survivor=False
+REJECT     SUIUSD signal_bar=2026-01-05T22:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-01-21T00:00:00+00:00 | console_conf=27.4 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-01-31T21:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-02-02T01:00:00+00:00 | console_conf=26.2 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-02-06T02:00:00+00:00 | console_conf=21.8 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-02-06T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-03-23T13:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-04-08T01:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-04-16T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-05-10T19:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-05-21T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-06-05T09:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-06-06T00:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-06-24T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-06-25T16:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-08-22T01:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST SUIUSD 2026-09-11T15:00:00+00:00 | contest_watch.json[SUI/USD] row added: entry=0.74830002 size=$1000.00 goal=3% window=60m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$1.00 cost=0.0208% console_conf=35.1 conf_floor=30.0 | bar_reads=3
+MOVE       SUIUSD 2026-09-11T15:00:00+00:00 | live/push=0.7493 move=0.1336% net=$1.13 >= push $1.00 | profit_ts=2026-09-11T15:00:00+00:00 profit_pnl_usd=$1.13 | bar_reads=3
+ENTRY      SUIUSD 2026-09-11T15:00:00+00:00 | push_ts=2026-09-11T15:00:00+00:00 push_price=0.7493 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 2%; goal 3%; trail 0.5%; stop dip low; hold 12h | bar_reads=3
+REJECT     SUIUSD signal_bar=2026-09-20T20:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-09-21T11:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-09-24T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-09-25T10:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-09-30T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-10-15T04:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-11-09T01:00:00+00:00 | console_conf=28.7 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-11-15T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-11-21T09:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-12-03T20:00:00+00:00 | console_conf=19.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-12-05T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     SUIUSD signal_bar=2026-12-05T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+# ONDOUSD selected: push=$0.50 window=60m trail=rule conf_floor=40% tune=26.98 test=18.98 shuffle_max=15.73 survivor=True
+REJECT     ONDOUSD signal_bar=2026-05-18T19:05:00+00:00 | console_conf=25.3 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-05-18T21:20:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-05-21T08:50:00+00:00 | console_conf=39.5 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-05-21T17:25:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-05-22T08:55:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-06-01T09:50:00+00:00 | console_conf=28.5 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-06-02T17:10:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-06-02T18:15:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-06-02T19:55:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-06-02T21:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-06-03T04:05:00+00:00 | console_conf=20.2 < floor 40.0 -> no watch row
+WATCH-LIST ONDOUSD 2026-06-04T02:15:00+00:00 | contest_watch.json[ONDO/USD] row added: entry=0.393171 size=$1000.00 goal=3% window=60m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.50 cost=0.0066% console_conf=46.0 conf_floor=40.0 | bar_reads=2
+MOVE       ONDOUSD 2026-06-04T02:15:33+00:00 | live/push=0.39339334 move=0.0565% net=$0.50 >= push $0.50 | profit_ts=2026-06-04T02:15:33+00:00 profit_pnl_usd=$0.50 | bar_reads=2
+ENTRY      ONDOUSD 2026-06-04T02:15:33+00:00 | push_ts=2026-06-04T02:15:33+00:00 push_price=0.39339334 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=5m spike 2%; pullback 0.8%; goal 3%; no trail; stop pullback low; hold 60m | bar_reads=2
+REJECT     ONDOUSD signal_bar=2026-06-04T13:35:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-06-05T06:30:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-06-06T05:25:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-06-07T22:15:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-06-10T12:35:00+00:00 | console_conf=6.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-06-11T14:10:00+00:00 | console_conf=21.0 < floor 40.0 -> no watch row
+WATCH-LIST ONDOUSD 2026-06-20T15:00:00+00:00 | contest_watch.json[ONDO/USD] row added: entry=0.344963 size=$1000.00 goal=3% window=60m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.50 cost=0.0066% console_conf=69.4 conf_floor=40.0 | bar_reads=3
+MOVE       ONDOUSD 2026-06-20T15:00:39+00:00 | live/push=0.34515808 move=0.0565% net=$0.50 >= push $0.50 | profit_ts=2026-06-20T15:00:39+00:00 profit_pnl_usd=$0.50 | bar_reads=3
+ENTRY      ONDOUSD 2026-06-20T15:00:39+00:00 | push_ts=2026-06-20T15:00:39+00:00 push_price=0.34515808 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=5m spike 2%; pullback 0.8%; goal 3%; no trail; stop pullback low; hold 60m | bar_reads=3
+REJECT     ONDOUSD signal_bar=2026-06-25T14:35:00+00:00 | console_conf=34.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-07-22T10:20:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-08-19T15:30:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-08-22T05:50:00+00:00 | console_conf=23.2 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-08-22T06:55:00+00:00 | console_conf=23.2 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-09-17T13:00:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-09-20T19:55:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-09-24T12:05:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-09-24T13:20:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-09-24T14:25:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-09-28T00:05:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-09-28T05:45:00+00:00 | console_conf=9.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-09-28T07:55:00+00:00 | console_conf=37.5 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-09-28T17:15:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-10-13T11:25:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+REJECT     ONDOUSD signal_bar=2026-10-28T12:55:00+00:00 | console_conf=17.3 < floor 40.0 -> no watch row
+WATCH-LIST ONDOUSD 2026-11-08T22:10:00+00:00 | contest_watch.json[ONDO/USD] row added: entry=0.348943 size=$1000.00 goal=3% window=60m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.50 cost=0.0066% console_conf=61.0 conf_floor=40.0 | bar_reads=5
+MOVE       ONDOUSD 2026-11-08T22:10:19+00:00 | live/push=0.34914033 move=0.0565% net=$0.50 >= push $0.50 | profit_ts=2026-11-08T22:10:19+00:00 profit_pnl_usd=$0.50 | bar_reads=5
+ENTRY      ONDOUSD 2026-11-08T22:10:19+00:00 | push_ts=2026-11-08T22:10:19+00:00 push_price=0.34914033 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=5m spike 2%; pullback 0.8%; goal 3%; no trail; stop pullback low; hold 60m | bar_reads=5
+REJECT     ONDOUSD signal_bar=2026-11-09T15:25:00+00:00 | console_conf=0.0 < floor 40.0 -> no watch row
+# LDOUSD selected: push=$0.10 window=90m trail=rule conf_floor=30% tune=0.0 test=-46.21 shuffle_max=-4.78 survivor=False
+REJECT     LDOUSD signal_bar=2026-01-05T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-01-31T21:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-02-02T01:00:00+00:00 | console_conf=13.3 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-02-06T02:00:00+00:00 | console_conf=22.8 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-02-06T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-02-07T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-03-11T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-03-23T13:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-03-30T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-04-16T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-04-21T08:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-04-26T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-05-11T09:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-06-05T08:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-06-05T21:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-06-17T04:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST LDOUSD 2026-07-07T10:00:00+00:00 | contest_watch.json[LDO/USD] row added: entry=0.28707 size=$1000.00 goal=3% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.10 cost=0.5458% console_conf=51.1 conf_floor=30.0 | bar_reads=4
+MOVE       LDOUSD 2026-07-07T10:08:12+00:00 | live/push=0.28866554 move=0.5558% net=$0.10 >= push $0.10 | profit_ts=2026-07-07T10:08:12+00:00 profit_pnl_usd=$0.10 | bar_reads=4
+ENTRY      LDOUSD 2026-07-07T10:08:12+00:00 | push_ts=2026-07-07T10:08:12+00:00 push_price=0.28866554 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 2%; goal 3%; trail 1%; stop dip low; hold 12h | bar_reads=4
+REJECT     LDOUSD signal_bar=2026-07-07T22:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-07-08T12:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-07-11T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-07-16T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-08-19T19:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-08-21T10:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-08-22T00:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-08-23T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-08-26T21:00:00+00:00 | console_conf=16.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-09-06T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST LDOUSD 2026-09-11T15:00:00+00:00 | contest_watch.json[LDO/USD] row added: entry=0.38081 size=$1000.00 goal=3% window=90m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.10 cost=0.5458% console_conf=31.6 conf_floor=30.0 | bar_reads=11
+MOVE       LDOUSD 2026-09-11T15:32:14+00:00 | live/push=0.38292654 move=0.5558% net=$0.10 >= push $0.10 | profit_ts=2026-09-11T15:32:14+00:00 profit_pnl_usd=$0.10 | bar_reads=11
+ENTRY      LDOUSD 2026-09-11T15:32:14+00:00 | push_ts=2026-09-11T15:32:14+00:00 push_price=0.38292654 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=rule | rule=1h hump 2%; goal 3%; trail 1%; stop dip low; hold 12h | bar_reads=11
+REJECT     LDOUSD signal_bar=2026-09-16T20:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-09-24T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-09-25T11:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-09-29T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-09-30T11:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-10-07T22:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-10-15T04:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-10-20T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-11-05T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-11-14T23:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-11-21T09:00:00+00:00 | console_conf=16.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-12-05T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-12-05T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     LDOUSD signal_bar=2026-12-06T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+# WIFUSD selected: push=$0.10 window=60m trail=none conf_floor=30% tune=0.0 test=29.24 shuffle_max=46.53 survivor=False
+REJECT     WIFUSD signal_bar=2026-01-02T12:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-01-04T09:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-01-13T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-01-21T21:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-02-02T01:00:00+00:00 | console_conf=12.9 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-02-06T04:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-02-20T18:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-03-23T13:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-04-16T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-06-04T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-06-05T21:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-06-27T06:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-06-29T06:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-08-21T10:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-08-22T00:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-08-25T05:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-09-21T11:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-09-22T08:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-09-28T18:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+WATCH-LIST WIFUSD 2026-10-30T03:00:00+00:00 | contest_watch.json[WIF/USD] row added: entry=0.16534 size=$1000.00 goal=3% window=60m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.10 cost=0.0762% console_conf=34.6 conf_floor=30.0 | bar_reads=4
+MOVE       WIFUSD 2026-10-30T03:05:32+00:00 | live/push=0.16548261 move=0.0862% net=$0.10 >= push $0.10 | profit_ts=2026-10-30T03:05:32+00:00 profit_pnl_usd=$0.10 | bar_reads=4
+ENTRY      WIFUSD 2026-10-30T03:05:32+00:00 | push_ts=2026-10-30T03:05:32+00:00 push_price=0.16548261 BUY NOW at push price | watched=$1000.00 exit_notional=$1000.00 trail=none | rule=1h hump 2.3%; goal 3%; trail 2%; stop dip low; hold 12h | bar_reads=4
+REJECT     WIFUSD signal_bar=2026-11-14T23:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-11-21T09:00:00+00:00 | console_conf=22.6 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-12-05T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-12-05T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     WIFUSD signal_bar=2026-12-06T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+# AIXBTUSD selected: push=$0.10 window=120m trail=rule conf_floor=30% tune=-70.97 test=0.0 shuffle_max=15.91 survivor=False
+REJECT     AIXBTUSD signal_bar=2026-01-01T07:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-01-03T16:00:00+00:00 | console_conf=19.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-01-06T03:00:00+00:00 | console_conf=6.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-01-09T03:00:00+00:00 | console_conf=3.4 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-01-11T07:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-01-13T17:00:00+00:00 | row added entry=0.036841 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=65.6 | NO PUSH in 24 bars (max net $-13.07)
+WATCH-LIST AIXBTUSD 2026-01-16T06:00:00+00:00 | row added entry=0.034248 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=35.4 | NO PUSH in 24 bars (max net $-19.51)
+WATCH-LIST AIXBTUSD 2026-01-19T09:00:00+00:00 | row added entry=0.03021 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=55.3 | NO PUSH in 24 bars (max net $-19.97)
+REJECT     AIXBTUSD signal_bar=2026-01-21T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-01-23T18:00:00+00:00 | console_conf=6.0 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-01-26T14:00:00+00:00 | contest_watch.json[AIXBT/USD] row added: entry=0.030272 size=$1000.00 goal=3% window=120m source=green_light tombstone=True | console_state watch_on=True tier_label=$5,000 | contest_account tier=1000 push=$0.10 cost=2.1757% console_conf=56.0 conf_floor=30.0 | bar_reads=88
+MOVE       AIXBTUSD 2026-01-26T15:11:46+00:00 | live/push=0.03093367 move=2.1858% net=$0.10 >= push $0.10 | profit_ts=2026-01-26T15:11:46+00:00 profit_pnl_usd=$0.10 | bar_reads=88
+ENTRY      AIXBTUSD 2026-01-26T15:11:46+00:00 | push_ts=2026-01-26T15:11:46+00:00 push_price=0.03093367 BUY NOW at push price | watched=$1000.00 exit_notional=$963.65 trail=rule | rule=1h 4h up; dip 2%; first higher low; goal 3%; trail 3%; stop pullback low; hold 48h | bar_reads=88
+REJECT     AIXBTUSD signal_bar=2026-01-28T22:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-01-31T21:00:00+00:00 | row added entry=0.025117 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=43.6 | NO PUSH in 24 bars (max net $-11.92)
+REJECT     AIXBTUSD signal_bar=2026-02-03T20:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-02-06T01:00:00+00:00 | console_conf=19.2 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-02-09T19:00:00+00:00 | console_conf=16.8 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-02-12T00:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-02-14T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-02-17T15:00:00+00:00 | console_conf=6.0 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-02-19T18:00:00+00:00 | row added entry=0.019588 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=51.1 | NO PUSH in 24 bars (max net $-7.72)
+REJECT     AIXBTUSD signal_bar=2026-02-25T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-02-28T14:00:00+00:00 | console_conf=19.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-03-02T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-03-05T02:00:00+00:00 | console_conf=18.6 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-03-08T05:00:00+00:00 | console_conf=14.8 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-03-10T12:00:00+00:00 | row added entry=0.025888 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=50.5 | NO PUSH in 24 bars (max net $-22.41)
+REJECT     AIXBTUSD signal_bar=2026-03-12T15:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-03-15T14:00:00+00:00 | console_conf=18.1 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-03-18T19:00:00+00:00 | row added entry=0.024612 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=55.8 | NO PUSH in 24 bars (max net $-19.44)
+REJECT     AIXBTUSD signal_bar=2026-03-21T08:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-03-23T11:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-03-25T16:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-03-27T20:00:00+00:00 | console_conf=14.0 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-03-30T02:00:00+00:00 | row added entry=0.023443 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=36.2 | NO PUSH in 24 bars (max net $-9.09)
+REJECT     AIXBTUSD signal_bar=2026-04-08T02:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-04-11T22:00:00+00:00 | console_conf=12.8 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-04-14T14:00:00+00:00 | row added entry=0.024963 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=31.6 | NO PUSH in 24 bars (max net $-12.86)
+REJECT     AIXBTUSD signal_bar=2026-04-16T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-04-18T18:00:00+00:00 | row added entry=0.027571 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=41.4 | NO PUSH in 24 bars (max net $-27.92)
+REJECT     AIXBTUSD signal_bar=2026-04-22T05:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-04-24T06:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-04-30T04:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-05-02T06:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-05-04T17:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-05-06T19:00:00+00:00 | console_conf=19.0 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-05-09T03:00:00+00:00 | row added entry=0.035447 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=41.5 | NO PUSH in 24 bars (max net $-15.33)
+REJECT     AIXBTUSD signal_bar=2026-05-11T16:00:00+00:00 | console_conf=18.1 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-05-14T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-05-16T18:00:00+00:00 | console_conf=6.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-05-19T06:00:00+00:00 | console_conf=28.9 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-05-22T04:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-05-25T00:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-05-27T06:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-05-29T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-05-31T18:00:00+00:00 | console_conf=26.1 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-06-03T05:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-06-05T09:00:00+00:00 | console_conf=20.5 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-06-07T14:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-06-09T19:00:00+00:00 | row added entry=0.02199 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=36.9 | NO PUSH in 24 bars (max net $-17.12)
+REJECT     AIXBTUSD signal_bar=2026-06-12T08:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-06-14T09:00:00+00:00 | console_conf=6.6 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-06-17T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-06-20T09:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-06-23T12:00:00+00:00 | row added entry=0.021636 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=43.2 | NO PUSH in 24 bars (max net $-6.92)
+REJECT     AIXBTUSD signal_bar=2026-06-25T17:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-06-28T04:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-07-01T03:00:00+00:00 | row added entry=0.018633 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=55.5 | NO PUSH in 24 bars (max net $-7.54)
+REJECT     AIXBTUSD signal_bar=2026-07-05T23:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-07-08T22:00:00+00:00 | console_conf=10.8 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-07-11T03:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-07-13T05:00:00+00:00 | console_conf=21.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-07-17T03:00:00+00:00 | console_conf=14.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-07-20T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-07-28T14:00:00+00:00 | console_conf=27.3 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-07-31T15:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-08-03T14:00:00+00:00 | console_conf=10.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-08-07T00:00:00+00:00 | console_conf=27.8 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-08-09T19:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-08-12T22:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-08-20T00:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-08-23T07:00:00+00:00 | console_conf=23.9 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-08-25T23:00:00+00:00 | console_conf=15.1 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-09-02T02:00:00+00:00 | console_conf=21.6 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-09-04T16:00:00+00:00 | console_conf=11.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-09-07T02:00:00+00:00 | console_conf=23.3 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-09-11T12:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-09-13T20:00:00+00:00 | console_conf=17.5 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-09-16T20:00:00+00:00 | console_conf=1.6 < floor 30.0 -> no watch row
+REJECT     AIXBTUSD signal_bar=2026-09-21T03:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-09-23T05:00:00+00:00 | row added entry=0.024055 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=51.5 | NO PUSH in 24 bars (max net $-12.40)
+REJECT     AIXBTUSD signal_bar=2026-09-25T11:00:00+00:00 | console_conf=0.0 < floor 30.0 -> no watch row
+WATCH-LIST AIXBTUSD 2026-09-27T18:00:00+00:00 | row added entry=0.024268 size=$1000.00 goal=3% window=120m push=$0.10 cost=2.1757% conf=35.4 | NO PUSH in 24 bars (max net $-6.47)
+REJECT     AIXBTUSD signal_bar=2026-09-30T08:00:00+00:00 | console_conf=20.8 < floor 30.0 -> no watch row

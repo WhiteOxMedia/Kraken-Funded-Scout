@@ -1,0 +1,707 @@
+{
+  "setting": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.025
+    },
+    "push_usd": 0.1,
+    "goal": 0.005,
+    "stop": 0.0075,
+    "trail": null,
+    "hold": 240,
+    "partial": "half1",
+    "ladder": "3step",
+    "risk_mode": "last_shot",
+    "risk_value": 0.5,
+    "gate": "btc_trend",
+    "floor_lock": "none",
+    "no_rotate": true,
+    "coin_rule": "learned_leader"
+  },
+  "leader": "NEARUSD",
+  "second": "UNIUSD",
+  "combos": [
+    {
+      "name": "stop1.25_hold120",
+      "args": {
+        "stop_scale": 1.25,
+        "hold": 120
+      },
+      "unseen": {
+        "paths": 51,
+        "wins": 29,
+        "losses": 22,
+        "floor_hits": 22,
+        "unfinished": 30,
+        "trades": 1212,
+        "trade_wins": 971,
+        "trade_win_rate": 0.8012,
+        "path_win_rate": 0.5686,
+        "days_per_win_mean": 22.8699,
+        "days_per_win_median": 24.5465,
+        "days_per_win_best": 16.8729,
+        "worst_bal": 966.75
+      },
+      "learned": {
+        "paths": 3,
+        "wins": 1,
+        "losses": 2,
+        "floor_hits": 2,
+        "unfinished": 1,
+        "trades": 276,
+        "trade_wins": 210,
+        "trade_win_rate": 0.7609,
+        "path_win_rate": 0.3333,
+        "days_per_win_mean": 32.7382,
+        "days_per_win_median": 32.7382,
+        "days_per_win_best": 32.7382,
+        "worst_bal": 968.36
+      },
+      "accepted": true
+    },
+    {
+      "name": "stop1.25_hold120_switch3",
+      "args": {
+        "stop_scale": 1.25,
+        "hold": 120,
+        "switch_after_losses": 3,
+        "switch_coins": [
+          "NEARUSD",
+          "UNIUSD"
+        ]
+      },
+      "unseen": {
+        "paths": 60,
+        "wins": 29,
+        "losses": 31,
+        "floor_hits": 31,
+        "unfinished": 30,
+        "trades": 1341,
+        "trade_wins": 1042,
+        "trade_win_rate": 0.777,
+        "path_win_rate": 0.4833,
+        "days_per_win_mean": 22.8699,
+        "days_per_win_median": 24.5465,
+        "days_per_win_best": 16.8729,
+        "worst_bal": 966.75
+      },
+      "learned": {
+        "paths": 3,
+        "wins": 1,
+        "losses": 2,
+        "floor_hits": 2,
+        "unfinished": 1,
+        "trades": 276,
+        "trade_wins": 210,
+        "trade_win_rate": 0.7609,
+        "path_win_rate": 0.3333,
+        "days_per_win_mean": 32.7382,
+        "days_per_win_median": 32.7382,
+        "days_per_win_best": 32.7382,
+        "worst_bal": 968.36
+      },
+      "accepted": false
+    },
+    {
+      "name": "stop1.25_hold120_block3",
+      "args": {
+        "stop_scale": 1.25,
+        "hold": 120,
+        "block_hours": [
+          12,
+          17,
+          22
+        ]
+      },
+      "unseen": {
+        "paths": 38,
+        "wins": 24,
+        "losses": 14,
+        "floor_hits": 14,
+        "unfinished": 30,
+        "trades": 1028,
+        "trade_wins": 831,
+        "trade_win_rate": 0.8084,
+        "path_win_rate": 0.6316,
+        "days_per_win_mean": 30.4094,
+        "days_per_win_median": 28.66,
+        "days_per_win_best": 21.8729,
+        "worst_bal": 968.45
+      },
+      "learned": {
+        "paths": 1,
+        "wins": 1,
+        "losses": 0,
+        "floor_hits": 0,
+        "unfinished": 1,
+        "trades": 64,
+        "trade_wins": 56,
+        "trade_win_rate": 0.875,
+        "path_win_rate": 1.0,
+        "days_per_win_mean": 35.0083,
+        "days_per_win_median": 35.0083,
+        "days_per_win_best": 35.0083,
+        "worst_bal": 1000.0
+      },
+      "accepted": true
+    },
+    {
+      "name": "stop1.25_hold120_block2",
+      "args": {
+        "stop_scale": 1.25,
+        "hold": 120,
+        "block_hours": [
+          12,
+          17
+        ]
+      },
+      "unseen": {
+        "paths": 50,
+        "wins": 29,
+        "losses": 21,
+        "floor_hits": 21,
+        "unfinished": 30,
+        "trades": 1309,
+        "trade_wins": 1051,
+        "trade_win_rate": 0.8029,
+        "path_win_rate": 0.58,
+        "days_per_win_mean": 28.7762,
+        "days_per_win_median": 26.9368,
+        "days_per_win_best": 21.8729,
+        "worst_bal": 964.29
+      },
+      "learned": {
+        "paths": 1,
+        "wins": 1,
+        "losses": 0,
+        "floor_hits": 0,
+        "unfinished": 1,
+        "trades": 64,
+        "trade_wins": 56,
+        "trade_win_rate": 0.875,
+        "path_win_rate": 1.0,
+        "days_per_win_mean": 35.0083,
+        "days_per_win_median": 35.0083,
+        "days_per_win_best": 35.0083,
+        "worst_bal": 1000.0
+      },
+      "accepted": true
+    },
+    {
+      "name": "stop1.25_hold120_switch3_block3",
+      "args": {
+        "stop_scale": 1.25,
+        "hold": 120,
+        "switch_after_losses": 3,
+        "switch_coins": [
+          "NEARUSD",
+          "UNIUSD"
+        ],
+        "block_hours": [
+          12,
+          17,
+          22
+        ]
+      },
+      "unseen": {
+        "paths": 38,
+        "wins": 24,
+        "losses": 14,
+        "floor_hits": 14,
+        "unfinished": 30,
+        "trades": 1056,
+        "trade_wins": 852,
+        "trade_win_rate": 0.8068,
+        "path_win_rate": 0.6316,
+        "days_per_win_mean": 30.4094,
+        "days_per_win_median": 28.66,
+        "days_per_win_best": 21.8729,
+        "worst_bal": 968.5
+      },
+      "learned": {
+        "paths": 1,
+        "wins": 1,
+        "losses": 0,
+        "floor_hits": 0,
+        "unfinished": 1,
+        "trades": 64,
+        "trade_wins": 56,
+        "trade_win_rate": 0.875,
+        "path_win_rate": 1.0,
+        "days_per_win_mean": 35.0083,
+        "days_per_win_median": 35.0083,
+        "days_per_win_best": 35.0083,
+        "worst_bal": 1000.0
+      },
+      "accepted": true
+    },
+    {
+      "name": "hold120_switch3",
+      "args": {
+        "hold": 120,
+        "switch_after_losses": 3,
+        "switch_coins": [
+          "NEARUSD",
+          "UNIUSD"
+        ]
+      },
+      "unseen": {
+        "paths": 48,
+        "wins": 24,
+        "losses": 24,
+        "floor_hits": 24,
+        "unfinished": 30,
+        "trades": 1370,
+        "trade_wins": 1019,
+        "trade_win_rate": 0.7438,
+        "path_win_rate": 0.5,
+        "days_per_win_mean": 24.2327,
+        "days_per_win_median": 24.577,
+        "days_per_win_best": 18.434,
+        "worst_bal": 965.49
+      },
+      "learned": {
+        "paths": 4,
+        "wins": 2,
+        "losses": 2,
+        "floor_hits": 2,
+        "unfinished": 1,
+        "trades": 216,
+        "trade_wins": 173,
+        "trade_win_rate": 0.8009,
+        "path_win_rate": 0.5,
+        "days_per_win_mean": 20.0365,
+        "days_per_win_median": 20.0365,
+        "days_per_win_best": 10.5271,
+        "worst_bal": 966.41
+      },
+      "accepted": false
+    },
+    {
+      "name": "stop1.25_switch3",
+      "args": {
+        "stop_scale": 1.25,
+        "switch_after_losses": 3,
+        "switch_coins": [
+          "NEARUSD",
+          "UNIUSD"
+        ]
+      },
+      "unseen": {
+        "paths": 69,
+        "wins": 27,
+        "losses": 42,
+        "floor_hits": 42,
+        "unfinished": 30,
+        "trades": 1625,
+        "trade_wins": 1289,
+        "trade_win_rate": 0.7932,
+        "path_win_rate": 0.3913,
+        "days_per_win_mean": 25.3553,
+        "days_per_win_median": 25.4521,
+        "days_per_win_best": 17.0799,
+        "worst_bal": 967.33
+      },
+      "learned": {
+        "paths": 2,
+        "wins": 1,
+        "losses": 1,
+        "floor_hits": 1,
+        "unfinished": 1,
+        "trades": 268,
+        "trade_wins": 214,
+        "trade_win_rate": 0.7985,
+        "path_win_rate": 0.5,
+        "days_per_win_mean": 56.2861,
+        "days_per_win_median": 56.2861,
+        "days_per_win_best": 56.2861,
+        "worst_bal": 969.32
+      },
+      "accepted": false
+    },
+    {
+      "name": "stop1.25_hold120_size0.25",
+      "args": {
+        "stop_scale": 1.25,
+        "hold": 120,
+        "size_after_loss": 0.25
+      },
+      "unseen": {
+        "paths": 68,
+        "wins": 29,
+        "losses": 39,
+        "floor_hits": 39,
+        "unfinished": 30,
+        "trades": 2155,
+        "trade_wins": 1616,
+        "trade_win_rate": 0.7499,
+        "path_win_rate": 0.4265,
+        "days_per_win_mean": 25.4264,
+        "days_per_win_median": 25.391,
+        "days_per_win_best": 20.1319,
+        "worst_bal": 968.0
+      },
+      "learned": {
+        "paths": 2,
+        "wins": 1,
+        "losses": 1,
+        "floor_hits": 1,
+        "unfinished": 1,
+        "trades": 158,
+        "trade_wins": 121,
+        "trade_win_rate": 0.7658,
+        "path_win_rate": 0.5,
+        "days_per_win_mean": 34.8479,
+        "days_per_win_median": 34.8479,
+        "days_per_win_best": 34.8479,
+        "worst_bal": 969.12
+      },
+      "accepted": false
+    }
+  ],
+  "accepted": [
+    "stop1.25_hold120",
+    "stop1.25_hold120_block2",
+    "stop1.25_hold120_block3",
+    "stop1.25_hold120_switch3_block3"
+  ],
+  "best_combo": {
+    "name": "stop1.25_hold120",
+    "args": {
+      "stop_scale": 1.25,
+      "hold": 120
+    },
+    "unseen": {
+      "paths": 51,
+      "wins": 29,
+      "losses": 22,
+      "floor_hits": 22,
+      "unfinished": 30,
+      "trades": 1212,
+      "trade_wins": 971,
+      "trade_win_rate": 0.8012,
+      "path_win_rate": 0.5686,
+      "days_per_win_mean": 22.8699,
+      "days_per_win_median": 24.5465,
+      "days_per_win_best": 16.8729,
+      "worst_bal": 966.75
+    },
+    "learned": {
+      "paths": 3,
+      "wins": 1,
+      "losses": 2,
+      "floor_hits": 2,
+      "unfinished": 1,
+      "trades": 276,
+      "trade_wins": 210,
+      "trade_win_rate": 0.7609,
+      "path_win_rate": 0.3333,
+      "days_per_win_mean": 32.7382,
+      "days_per_win_median": 32.7382,
+      "days_per_win_best": 32.7382,
+      "worst_bal": 968.36
+    },
+    "accepted": true
+  },
+  "hold_tune": [
+    {
+      "hold": 60,
+      "unseen": {
+        "paths": 51,
+        "wins": 30,
+        "losses": 21,
+        "floor_hits": 21,
+        "unfinished": 30,
+        "trades": 1904,
+        "trade_wins": 1435,
+        "trade_win_rate": 0.7537,
+        "path_win_rate": 0.5882,
+        "days_per_win_mean": 28.4084,
+        "days_per_win_median": 28.743,
+        "days_per_win_best": 21.8729,
+        "worst_bal": 967.41
+      },
+      "learned": {
+        "paths": 1,
+        "wins": 1,
+        "losses": 0,
+        "floor_hits": 0,
+        "unfinished": 1,
+        "trades": 119,
+        "trade_wins": 97,
+        "trade_win_rate": 0.8151,
+        "path_win_rate": 1.0,
+        "days_per_win_mean": 38.6868,
+        "days_per_win_median": 38.6868,
+        "days_per_win_best": 38.6868,
+        "worst_bal": 991.01
+      }
+    },
+    {
+      "hold": 90,
+      "unseen": {
+        "paths": 52,
+        "wins": 30,
+        "losses": 22,
+        "floor_hits": 22,
+        "unfinished": 30,
+        "trades": 1585,
+        "trade_wins": 1272,
+        "trade_win_rate": 0.8025,
+        "path_win_rate": 0.5769,
+        "days_per_win_mean": 26.3598,
+        "days_per_win_median": 25.4951,
+        "days_per_win_best": 21.7514,
+        "worst_bal": 966.51
+      },
+      "learned": {
+        "paths": 0,
+        "wins": 0,
+        "losses": 0,
+        "floor_hits": 0,
+        "unfinished": 1,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_win_rate": 0.0,
+        "path_win_rate": 0.0,
+        "days_per_win_mean": null,
+        "days_per_win_median": null,
+        "days_per_win_best": null,
+        "worst_bal": 1000.0
+      }
+    },
+    {
+      "hold": 120,
+      "unseen": {
+        "paths": 51,
+        "wins": 29,
+        "losses": 22,
+        "floor_hits": 22,
+        "unfinished": 30,
+        "trades": 1212,
+        "trade_wins": 971,
+        "trade_win_rate": 0.8012,
+        "path_win_rate": 0.5686,
+        "days_per_win_mean": 22.8699,
+        "days_per_win_median": 24.5465,
+        "days_per_win_best": 16.8729,
+        "worst_bal": 966.75
+      },
+      "learned": {
+        "paths": 3,
+        "wins": 1,
+        "losses": 2,
+        "floor_hits": 2,
+        "unfinished": 1,
+        "trades": 276,
+        "trade_wins": 210,
+        "trade_win_rate": 0.7609,
+        "path_win_rate": 0.3333,
+        "days_per_win_mean": 32.7382,
+        "days_per_win_median": 32.7382,
+        "days_per_win_best": 32.7382,
+        "worst_bal": 968.36
+      }
+    },
+    {
+      "hold": 150,
+      "unseen": {
+        "paths": 52,
+        "wins": 29,
+        "losses": 23,
+        "floor_hits": 23,
+        "unfinished": 30,
+        "trades": 1255,
+        "trade_wins": 1052,
+        "trade_win_rate": 0.8382,
+        "path_win_rate": 0.5577,
+        "days_per_win_mean": 22.7619,
+        "days_per_win_median": 24.5465,
+        "days_per_win_best": 15.0799,
+        "worst_bal": 966.92
+      },
+      "learned": {
+        "paths": 1,
+        "wins": 1,
+        "losses": 0,
+        "floor_hits": 0,
+        "unfinished": 1,
+        "trades": 119,
+        "trade_wins": 101,
+        "trade_win_rate": 0.8487,
+        "path_win_rate": 1.0,
+        "days_per_win_mean": 38.6868,
+        "days_per_win_median": 38.6868,
+        "days_per_win_best": 38.6868,
+        "worst_bal": 991.01
+      }
+    },
+    {
+      "hold": 180,
+      "unseen": {
+        "paths": 45,
+        "wins": 27,
+        "losses": 18,
+        "floor_hits": 18,
+        "unfinished": 30,
+        "trades": 1183,
+        "trade_wins": 1015,
+        "trade_win_rate": 0.858,
+        "path_win_rate": 0.6,
+        "days_per_win_mean": 24.4009,
+        "days_per_win_median": 24.6278,
+        "days_per_win_best": 17.0799,
+        "worst_bal": 967.33
+      },
+      "learned": {
+        "paths": 2,
+        "wins": 1,
+        "losses": 1,
+        "floor_hits": 1,
+        "unfinished": 1,
+        "trades": 217,
+        "trade_wins": 175,
+        "trade_win_rate": 0.8065,
+        "path_win_rate": 0.5,
+        "days_per_win_mean": 46.5618,
+        "days_per_win_median": 46.5618,
+        "days_per_win_best": 46.5618,
+        "worst_bal": 968.49
+      }
+    },
+    {
+      "hold": 240,
+      "unseen": {
+        "paths": 47,
+        "wins": 27,
+        "losses": 20,
+        "floor_hits": 20,
+        "unfinished": 30,
+        "trades": 1201,
+        "trade_wins": 1039,
+        "trade_win_rate": 0.8651,
+        "path_win_rate": 0.5745,
+        "days_per_win_mean": 25.3553,
+        "days_per_win_median": 25.4521,
+        "days_per_win_best": 17.0799,
+        "worst_bal": 967.33
+      },
+      "learned": {
+        "paths": 2,
+        "wins": 1,
+        "losses": 1,
+        "floor_hits": 1,
+        "unfinished": 1,
+        "trades": 268,
+        "trade_wins": 214,
+        "trade_win_rate": 0.7985,
+        "path_win_rate": 0.5,
+        "days_per_win_mean": 56.2861,
+        "days_per_win_median": 56.2861,
+        "days_per_win_best": 56.2861,
+        "worst_bal": 969.32
+      }
+    },
+    {
+      "hold": 360,
+      "unseen": {
+        "paths": 51,
+        "wins": 29,
+        "losses": 22,
+        "floor_hits": 22,
+        "unfinished": 30,
+        "trades": 1330,
+        "trade_wins": 1140,
+        "trade_win_rate": 0.8571,
+        "path_win_rate": 0.5686,
+        "days_per_win_mean": 24.9363,
+        "days_per_win_median": 24.6278,
+        "days_per_win_best": 17.0799,
+        "worst_bal": 967.33
+      },
+      "learned": {
+        "paths": 2,
+        "wins": 1,
+        "losses": 1,
+        "floor_hits": 1,
+        "unfinished": 1,
+        "trades": 262,
+        "trade_wins": 215,
+        "trade_win_rate": 0.8206,
+        "path_win_rate": 0.5,
+        "days_per_win_mean": 55.8069,
+        "days_per_win_median": 55.8069,
+        "days_per_win_best": 55.8069,
+        "worst_bal": 969.42
+      }
+    },
+    {
+      "hold": 480,
+      "unseen": {
+        "paths": 52,
+        "wins": 30,
+        "losses": 22,
+        "floor_hits": 22,
+        "unfinished": 30,
+        "trades": 1471,
+        "trade_wins": 1272,
+        "trade_win_rate": 0.8647,
+        "path_win_rate": 0.5769,
+        "days_per_win_mean": 26.6119,
+        "days_per_win_median": 27.8191,
+        "days_per_win_best": 17.0799,
+        "worst_bal": 967.33
+      },
+      "learned": {
+        "paths": 1,
+        "wins": 0,
+        "losses": 1,
+        "floor_hits": 1,
+        "unfinished": 1,
+        "trades": 160,
+        "trade_wins": 126,
+        "trade_win_rate": 0.7875,
+        "path_win_rate": 0.0,
+        "days_per_win_mean": null,
+        "days_per_win_median": null,
+        "days_per_win_best": null,
+        "worst_bal": 966.2
+      }
+    }
+  ],
+  "best_hold": {
+    "hold": 150,
+    "unseen": {
+      "paths": 52,
+      "wins": 29,
+      "losses": 23,
+      "floor_hits": 23,
+      "unfinished": 30,
+      "trades": 1255,
+      "trade_wins": 1052,
+      "trade_win_rate": 0.8382,
+      "path_win_rate": 0.5577,
+      "days_per_win_mean": 22.7619,
+      "days_per_win_median": 24.5465,
+      "days_per_win_best": 15.0799,
+      "worst_bal": 966.92
+    },
+    "learned": {
+      "paths": 1,
+      "wins": 1,
+      "losses": 0,
+      "floor_hits": 0,
+      "unfinished": 1,
+      "trades": 119,
+      "trade_wins": 101,
+      "trade_win_rate": 0.8487,
+      "path_win_rate": 1.0,
+      "days_per_win_mean": 38.6868,
+      "days_per_win_median": 38.6868,
+      "days_per_win_best": 38.6868,
+      "worst_bal": 991.01
+    }
+  },
+  "rule": "unseen path win rate > 0.50, unseen trade win rate > 0.75, learned half wins"
+}

@@ -1,0 +1,172 @@
+{
+  "format": "scout_exit_sweep_spec_v1",
+  "job_id": "job_20261215T170707_group_speed",
+  "shard": 270,
+  "version_ids": [
+    "current_exit",
+    "single_g0p25_s0p28_h60",
+    "single_g0p25_s0p28_h180",
+    "single_g0p25_s0p40_h60",
+    "single_g0p25_s0p40_h180",
+    "single_g0p25_s0p55_h60",
+    "single_g0p25_s0p55_h180",
+    "single_g0p25_s0p75_h60",
+    "single_g0p25_s0p75_h180",
+    "single_g0p25_s1p00_h60",
+    "single_g0p25_s1p00_h180",
+    "single_g0p40_s0p28_h60",
+    "single_g0p40_s0p28_h180",
+    "single_g0p40_s0p40_h60"
+  ],
+  "versions": [
+    {
+      "version": "current_exit",
+      "style": "current",
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.005,
+        "stop": 0.0075,
+        "trail": null,
+        "hold": 180,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "last_shot",
+        "risk_value": 0.5,
+        "gate": "btc_trend",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "coin_rule": null,
+        "streak_pause_count": 3,
+        "streak_pause_hours": 8
+      }
+    },
+    {
+      "version": "single_g0p25_s0p28_h60",
+      "style": "single",
+      "goal": 0.0025,
+      "stop": 0.0028,
+      "trail": null,
+      "hold": 60
+    },
+    {
+      "version": "single_g0p25_s0p28_h180",
+      "style": "single",
+      "goal": 0.0025,
+      "stop": 0.0028,
+      "trail": null,
+      "hold": 180
+    },
+    {
+      "version": "single_g0p25_s0p40_h60",
+      "style": "single",
+      "goal": 0.0025,
+      "stop": 0.004,
+      "trail": null,
+      "hold": 60
+    },
+    {
+      "version": "single_g0p25_s0p40_h180",
+      "style": "single",
+      "goal": 0.0025,
+      "stop": 0.004,
+      "trail": null,
+      "hold": 180
+    },
+    {
+      "version": "single_g0p25_s0p55_h60",
+      "style": "single",
+      "goal": 0.0025,
+      "stop": 0.0055,
+      "trail": null,
+      "hold": 60
+    },
+    {
+      "version": "single_g0p25_s0p55_h180",
+      "style": "single",
+      "goal": 0.0025,
+      "stop": 0.0055,
+      "trail": null,
+      "hold": 180
+    },
+    {
+      "version": "single_g0p25_s0p75_h60",
+      "style": "single",
+      "goal": 0.0025,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 60
+    },
+    {
+      "version": "single_g0p25_s0p75_h180",
+      "style": "single",
+      "goal": 0.0025,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180
+    },
+    {
+      "version": "single_g0p25_s1p00_h60",
+      "style": "single",
+      "goal": 0.0025,
+      "stop": 0.01,
+      "trail": null,
+      "hold": 60
+    },
+    {
+      "version": "single_g0p25_s1p00_h180",
+      "style": "single",
+      "goal": 0.0025,
+      "stop": 0.01,
+      "trail": null,
+      "hold": 180
+    },
+    {
+      "version": "single_g0p40_s0p28_h60",
+      "style": "single",
+      "goal": 0.004,
+      "stop": 0.0028,
+      "trail": null,
+      "hold": 60
+    },
+    {
+      "version": "single_g0p40_s0p28_h180",
+      "style": "single",
+      "goal": 0.004,
+      "stop": 0.0028,
+      "trail": null,
+      "hold": 180
+    },
+    {
+      "version": "single_g0p40_s0p40_h60",
+      "style": "single",
+      "goal": 0.004,
+      "stop": 0.004,
+      "trail": null,
+      "hold": 60
+    }
+  ],
+  "window": "back_unseen",
+  "unseen_days": 224,
+  "read_days_92_122": false,
+  "entry": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.025
+    },
+    "push_usd": 0.1,
+    "gate": "btc_trend",
+    "coins": "all 13",
+    "timing": null
+  },
+  "include_audit_at_100": true
+}

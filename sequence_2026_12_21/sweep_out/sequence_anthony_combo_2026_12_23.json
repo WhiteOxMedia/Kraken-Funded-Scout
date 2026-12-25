@@ -1,0 +1,2268 @@
+{
+ "format": "scout_anthony_combo_v1",
+ "kind": "anthony_five_entries_combined_contest",
+ "created_at": "2026-12-23T05:09:28+00:00",
+ "worker": "Rocky",
+ "branch": "sandbox-results",
+ "paper_only": true,
+ "sent": false,
+ "phone_push": false,
+ "live_config_changed": false,
+ "live_jobs_touched": false,
+ "choices_before_run": {
+  "entries": {
+   "a_keeper_fast": "+2.5% 1m close move over 24m; watch row at signal close; push $0.10 net above watch price after coin spread within 180m; buy at push price (gap open). Setup signal = signal bar; entry = push bar.",
+   "b_resistance_flip": "15m candles; swing high 2 before/2 after; 2+ touches within 0.2% in last 200 candles; level=mean touch; flip close >0.1% above level with prev close <= level; retest low within 0.1% above level and close > level; buy break of retest high (gap open); close below level before retest/entry voids. Setup signal = retest candle start; entry = first 1m bar in 15m break bucket reaching retest high.",
+   "c_john_wick": "daily 50-day filter (completed UTC daily closes); 5m JW: body <=35% range, lower wick >=3x body, close below close 5 bars ago, low lowest of 5-candle stretch, close above low; arm; first later 5m bar same UTC day and NY date with high > JW high; buy JW high or gap open; close below JW low voids; expires at day change; no ATR skip because shared exit replaces tested target. Setup signal = JW candle start; entry = first 1m bar in 5m break bucket reaching JW high.",
+   "d_4_8_16": "SMA 15m; fresh 4-over-8/16 cross; first pullback candle low <=8x1.001, close>open, close>=8 sets trigger at its high; later break of high; stop=16 at entry bar close; exit on close below current 16; stop first on tie; no goal/time cap. Used only in row 5 with its own exit.",
+   "e_initial_balance": "1m; IB 9:30-10:30 ET; skip day if IB width > 20-day avg UTC daily H-L range (whole-tape history); breakdown close < IB low after 10:30 ET; steam-out two candles no new low below leg low with one lower wick >=0.5x body (new low resets; failed pair voids day); back above IB low; retest low within 0.1% of IB low and close above it; buy break of retest high (gap open); close below IB low before retest/entry voids; one setup per ET day. Setup signal = retest candle start; entry = 1m break bar."
+  },
+  "shared_exit": "goal +1.5%, stop -1.0%, hold 180 one-minute bars; exits scan next 180 1m bars after entry bar; stop first on tie; timeout at close of last valid bar; full $1,000 slot; own spread/depth; entry excess at entry bar high, exit excess at exit bar low; positions with no valid exit window skipped.",
+  "sequencing": "Rows 1-4 and single baselines: one position at a time, no swap; sort by entry minute, priority a,b,c,e, push timestamp, signal number; next entry must be at or after last exit minute (same-bar re-entry allowed as in the tested keeper path); start takes setups with setup signal minute >= start minute.",
+  "row2_filter": "At entry minute, last completed UTC daily close > 50-day simple average; fewer than 50 completed days -> skip.",
+  "row3_row4_agreement": "Uses setup signal minutes. Row 3: at least 2 distinct setups including own have setup signals in a 60-minute window containing own signal, all signals at or before entry minute. Row 4: all 4 shared setups a,b,c,e. No lookahead.",
+  "row5": "Row 1 plus 4/8/16 own trades running beside it; each sleeve one position at a time and own exit; each trade full $1,000 slot; overlap between sleeves allowed; net sum; worst checks realised balance plus sum of open worst marks (conservative); pass/floor at exits and entry marks.",
+  "split": "ZEC tune 2026-09-21->2026-11-16 (56d, 12 starts); test 2026-11-16->2026-12-23 (37.0625d, 8 starts); whole year 2026-01-01->2026-12-23 (356.0625d, 72 starts). Daily/IB history from whole tape. Best row 1-5 picked on tune by passes, net, fewer floor touches, fewer trades (tie -> lower row); runs on all 13 coins whole year.",
+  "keeper": "+2.5% 24m 1m close move, $0.10 push, wait 180m, goal +1.5%, stop -1.0%, hold 180m, own spread/depth, same starts."
+ },
+ "contest": {
+  "start_bal": 1000.0,
+  "target_bal": 1120.0,
+  "floor_bal": 970.0,
+  "slot_usd": 1000.0,
+  "slot_rule": "full $1,000 slot on every trade",
+  "floor_check": "worst open mark and realised close"
+ },
+ "split": {
+  "tune": {
+   "from_utc": "2026-09-21 00:00",
+   "to_utc": "2026-11-16 00:00",
+   "days": 56,
+   "starts": 12
+  },
+  "test": {
+   "from_utc": "2026-11-16 00:00",
+   "to_utc": "2026-12-23 01:30",
+   "days": 37.0625,
+   "starts": 8
+  },
+  "whole": {
+   "from_utc": "2026-01-01 00:00",
+   "to_utc": "2026-12-23 01:30",
+   "days": 356.0625,
+   "starts": 72
+  }
+ },
+ "zec": {
+  "tune": {
+   "rows": {
+    "1": {
+     "trades": 320,
+     "wins": 148,
+     "losses": 172,
+     "win_rate_pct": 46.25,
+     "avg_win_pct": 1.2348,
+     "avg_loss_pct": -1.0129,
+     "best_trade_pct": 1.4401,
+     "worst_trade_pct": -1.2223,
+     "net_usd": 85.25,
+     "worst_balance": 871.88,
+     "outcomes": {
+      "goal": 116,
+      "stop": 160,
+      "time": 44
+     },
+     "trades_by_setup": {
+      "resistance": 94,
+      "keeper": 98,
+      "johnwick": 122,
+      "ib": 6
+     },
+     "avg_hold_min": 66.6,
+     "starts": 12,
+     "passes": 3,
+     "median_days": 9.5882,
+     "best_days": 3.8972,
+     "worst_days": 12.1472,
+     "floor_touches": 8,
+     "no_target": 1,
+     "no_trades": 0,
+     "row_label": "1 Any setup (a, b, c, e)"
+    },
+    "2": {
+     "trades": 193,
+     "wins": 87,
+     "losses": 106,
+     "win_rate_pct": 45.08,
+     "avg_win_pct": 1.1417,
+     "avg_loss_pct": -0.9992,
+     "best_trade_pct": 1.4401,
+     "worst_trade_pct": -1.1152,
+     "net_usd": -65.92,
+     "worst_balance": 842.15,
+     "outcomes": {
+      "goal": 60,
+      "stop": 98,
+      "time": 35
+     },
+     "trades_by_setup": {
+      "resistance": 42,
+      "keeper": 27,
+      "johnwick": 122,
+      "ib": 2
+     },
+     "avg_hold_min": 79.29,
+     "starts": 12,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 7,
+     "no_target": 3,
+     "no_trades": 2,
+     "row_label": "2 Any setup + daily 50-day filter"
+    },
+    "3": {
+     "trades": 60,
+     "wins": 29,
+     "losses": 31,
+     "win_rate_pct": 48.33,
+     "avg_win_pct": 1.2953,
+     "avg_loss_pct": -1.0487,
+     "best_trade_pct": 1.4401,
+     "worst_trade_pct": -1.0599,
+     "net_usd": 50.53,
+     "worst_balance": 918.0,
+     "outcomes": {
+      "stop": 30,
+      "goal": 24,
+      "time": 6
+     },
+     "trades_by_setup": {
+      "keeper": 24,
+      "johnwick": 15,
+      "resistance": 20,
+      "ib": 1
+     },
+     "avg_hold_min": 58.77,
+     "starts": 12,
+     "passes": 1,
+     "median_days": 30.984,
+     "best_days": 30.984,
+     "worst_days": 30.984,
+     "floor_touches": 3,
+     "no_target": 8,
+     "no_trades": 0,
+     "row_label": "3 Two or more setups agree within 60m"
+    },
+    "4": {
+     "trades": 0,
+     "wins": 0,
+     "losses": 0,
+     "win_rate_pct": null,
+     "avg_win_pct": null,
+     "avg_loss_pct": null,
+     "best_trade_pct": null,
+     "worst_trade_pct": null,
+     "net_usd": 0,
+     "worst_balance": 1000.0,
+     "outcomes": {},
+     "trades_by_setup": {},
+     "avg_hold_min": null,
+     "starts": 12,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 0,
+     "no_target": 0,
+     "no_trades": 12,
+     "row_label": "4 All four setups agree within 60m"
+    },
+    "5": {
+     "trades": 411,
+     "wins": 169,
+     "losses": 242,
+     "win_rate_pct": 41.12,
+     "avg_win_pct": 1.3511,
+     "avg_loss_pct": -0.9118,
+     "best_trade_pct": 6.2025,
+     "worst_trade_pct": -2.1108,
+     "net_usd": 76.9,
+     "worst_balance": 897.04,
+     "outcomes": {
+      "goal": 116,
+      "stop": 206,
+      "time": 44,
+      "16_close": 45
+     },
+     "trades_by_setup": {
+      "resistance": 94,
+      "keeper": 98,
+      "johnwick": 122,
+      "ib": 6,
+      "four_eight_sixteen": 91
+     },
+     "avg_hold_min": 76.67,
+     "starts": 12,
+     "passes": 2,
+     "median_days": 7.1743,
+     "best_days": 4.7604,
+     "worst_days": 9.5882,
+     "floor_touches": 9,
+     "no_target": 1,
+     "no_trades": 0,
+     "row_label": "5 Row 1 + 4/8/16 own trades beside it"
+    }
+   },
+   "baselines": {
+    "single_keeper": {
+     "trades": 100,
+     "wins": 46,
+     "losses": 54,
+     "win_rate_pct": 46.0,
+     "avg_win_pct": 1.4396,
+     "avg_loss_pct": -1.0603,
+     "best_trade_pct": 1.4401,
+     "worst_trade_pct": -1.0814,
+     "net_usd": 89.63,
+     "worst_balance": 928.56,
+     "outcomes": {
+      "stop": 54,
+      "goal": 46
+     },
+     "trades_by_setup": {
+      "keeper": 100
+     },
+     "avg_hold_min": 24.82,
+     "starts": 12,
+     "passes": 5,
+     "median_days": 14.6236,
+     "best_days": 10.0347,
+     "worst_days": 24.5833,
+     "floor_touches": 6,
+     "no_target": 1,
+     "no_trades": 0,
+     "row_label": "a keeper fast alone"
+    },
+    "single_resistance": {
+     "trades": 112,
+     "wins": 56,
+     "losses": 56,
+     "win_rate_pct": 50.0,
+     "avg_win_pct": 1.1621,
+     "avg_loss_pct": -0.9901,
+     "best_trade_pct": 1.4401,
+     "worst_trade_pct": -1.2223,
+     "net_usd": 96.31,
+     "worst_balance": 959.12,
+     "outcomes": {
+      "goal": 41,
+      "stop": 49,
+      "time": 22
+     },
+     "trades_by_setup": {
+      "resistance": 112
+     },
+     "avg_hold_min": 80.52,
+     "starts": 12,
+     "passes": 4,
+     "median_days": 26.9243,
+     "best_days": 20.3556,
+     "worst_days": 32.8333,
+     "floor_touches": 5,
+     "no_target": 3,
+     "no_trades": 0,
+     "row_label": "b resistance flip alone"
+    },
+    "single_johnwick": {
+     "trades": 131,
+     "wins": 61,
+     "losses": 70,
+     "win_rate_pct": 46.56,
+     "avg_win_pct": 1.1169,
+     "avg_loss_pct": -0.9743,
+     "best_trade_pct": 1.4401,
+     "worst_trade_pct": -1.1152,
+     "net_usd": -0.66,
+     "worst_balance": 920.01,
+     "outcomes": {
+      "stop": 62,
+      "goal": 40,
+      "time": 29
+     },
+     "trades_by_setup": {
+      "johnwick": 131
+     },
+     "avg_hold_min": 92.09,
+     "starts": 12,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 7,
+     "no_target": 3,
+     "no_trades": 2,
+     "row_label": "c John Wick alone"
+    },
+    "single_ib": {
+     "trades": 6,
+     "wins": 5,
+     "losses": 1,
+     "win_rate_pct": 83.33,
+     "avg_win_pct": 1.4401,
+     "avg_loss_pct": -1.0599,
+     "best_trade_pct": 1.4401,
+     "worst_trade_pct": -1.0599,
+     "net_usd": 61.41,
+     "worst_balance": 995.9,
+     "outcomes": {
+      "goal": 5,
+      "stop": 1
+     },
+     "trades_by_setup": {
+      "ib": 6
+     },
+     "avg_hold_min": 33.83,
+     "starts": 12,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 0,
+     "no_target": 11,
+     "no_trades": 1,
+     "row_label": "e Initial Balance alone"
+    },
+    "four_eight_sixteen": {
+     "trades": 91,
+     "wins": 21,
+     "losses": 70,
+     "avg_win_pct": 2.1709,
+     "avg_loss_pct": -0.6632,
+     "best_trade_pct": 6.2025,
+     "worst_trade_pct": -2.1108,
+     "net_usd": -8.35,
+     "worst_balance": 979.62,
+     "outcomes": {
+      "stop": 46,
+      "16_close": 45
+     },
+     "avg_stop_pct": 0.7912,
+     "median_stop_pct": 0.6623,
+     "min_stop_pct": 0.1968,
+     "max_stop_pct": 2.4274,
+     "stop_sample": 91,
+     "avg_hold_hours": 1.8681,
+     "median_hold_hours": 1.25,
+     "depth_drag_pct_mean": 0.0,
+     "starts": 12,
+     "passes": 3,
+     "median_days": 18.75,
+     "best_days": 13.75,
+     "worst_days": 38.75,
+     "floor_touches": 8,
+     "no_target": 1,
+     "no_trades": 0,
+     "win_rate_pct": 23.08,
+     "trades_by_setup": {
+      "four_eight_sixteen": 91
+     },
+     "avg_hold_min": 112.09,
+     "row_label": "d 4/8/16 alone (own exit)"
+    }
+   },
+   "keeper": {
+    "trades": 100,
+    "wins": 46,
+    "losses": 54,
+    "avg_win_pct": 1.4396,
+    "avg_loss_pct": -1.0603,
+    "net_usd": 89.63,
+    "worst_balance": 928.56,
+    "outcomes": {
+     "stop": 54,
+     "goal": 46
+    },
+    "starts": 12,
+    "passes": 5,
+    "median_days": 14.6236,
+    "best_days": 10.0347,
+    "worst_days": 24.5833,
+    "floor_touches": 6,
+    "no_target": 1,
+    "raw_rows": 414
+   },
+   "diag": {
+    "raw_candidates": {
+     "keeper": 396,
+     "resistance": 149,
+     "johnwick": 181,
+     "ib": 6
+    },
+    "shared_trades_ready": 732,
+    "shared_ready_by_setup": {
+     "keeper": 396,
+     "resistance": 149,
+     "johnwick": 181,
+     "ib": 6
+    },
+    "signal_counts": {
+     "keeper": 396,
+     "resistance": 141,
+     "johnwick": 181,
+     "ib": 6
+    },
+    "agreement_clusters_2": 45,
+    "agreement_clusters_4": 0,
+    "row3_eligible_trades": 131,
+    "row4_eligible_trades": 0,
+    "four_eight_sixteen_trades": 91,
+    "funnels": {
+     "keeper": {
+      "raw_watch_rows": 414,
+      "push_entries": 396
+     },
+     "resistance": {
+      "tested_entries": 149,
+      "mapped_entries": 149,
+      "flips": 499,
+      "retests": 280
+     },
+     "johnwick": {
+      "jw_candles": 507,
+      "bias_long_at_jw": 251,
+      "mapped_entries": 181
+     },
+     "ib": {
+      "ib_days": 56,
+      "days_skipped_wide": 0,
+      "days_skipped_no_range": 0,
+      "eligible_days": 56,
+      "breakdown_days": 47,
+      "retest_days": 11,
+      "entry_days": 6,
+      "raw_entries": 6
+     }
+    }
+   }
+  },
+  "test": {
+   "rows": {
+    "1": {
+     "trades": 349,
+     "wins": 176,
+     "losses": 173,
+     "win_rate_pct": 50.43,
+     "avg_win_pct": 1.3958,
+     "avg_loss_pct": -1.0403,
+     "best_trade_pct": 1.5449,
+     "worst_trade_pct": -1.2212,
+     "net_usd": 656.87,
+     "worst_balance": 851.27,
+     "outcomes": {
+      "stop": 168,
+      "goal": 169,
+      "time": 12
+     },
+     "trades_by_setup": {
+      "keeper": 274,
+      "resistance": 70,
+      "ib": 5
+     },
+     "avg_hold_min": 22.48,
+     "starts": 8,
+     "passes": 5,
+     "median_days": 4.9285,
+     "best_days": 2.5896,
+     "worst_days": 11.8618,
+     "floor_touches": 3,
+     "no_target": 0,
+     "no_trades": 0,
+     "row_label": "1 Any setup (a, b, c, e)"
+    },
+    "2": {
+     "trades": 0,
+     "wins": 0,
+     "losses": 0,
+     "win_rate_pct": null,
+     "avg_win_pct": null,
+     "avg_loss_pct": null,
+     "best_trade_pct": null,
+     "worst_trade_pct": null,
+     "net_usd": 0,
+     "worst_balance": 1000.0,
+     "outcomes": {},
+     "trades_by_setup": {},
+     "avg_hold_min": null,
+     "starts": 8,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 0,
+     "no_target": 0,
+     "no_trades": 8,
+     "row_label": "2 Any setup + daily 50-day filter"
+    },
+    "3": {
+     "trades": 88,
+     "wins": 50,
+     "losses": 38,
+     "win_rate_pct": 56.82,
+     "avg_win_pct": 1.4087,
+     "avg_loss_pct": -1.0331,
+     "best_trade_pct": 1.4401,
+     "worst_trade_pct": -1.0599,
+     "net_usd": 311.78,
+     "worst_balance": 981.16,
+     "outcomes": {
+      "stop": 37,
+      "time": 3,
+      "goal": 48
+     },
+     "trades_by_setup": {
+      "keeper": 74,
+      "resistance": 13,
+      "ib": 1
+     },
+     "avg_hold_min": 16.99,
+     "starts": 8,
+     "passes": 4,
+     "median_days": 8.6441,
+     "best_days": 2.6111,
+     "worst_days": 17.6028,
+     "floor_touches": 1,
+     "no_target": 2,
+     "no_trades": 1,
+     "row_label": "3 Two or more setups agree within 60m"
+    },
+    "4": {
+     "trades": 0,
+     "wins": 0,
+     "losses": 0,
+     "win_rate_pct": null,
+     "avg_win_pct": null,
+     "avg_loss_pct": null,
+     "best_trade_pct": null,
+     "worst_trade_pct": null,
+     "net_usd": 0,
+     "worst_balance": 1000.0,
+     "outcomes": {},
+     "trades_by_setup": {},
+     "avg_hold_min": null,
+     "starts": 8,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 0,
+     "no_target": 0,
+     "no_trades": 8,
+     "row_label": "4 All four setups agree within 60m"
+    },
+    "5": {
+     "trades": 414,
+     "wins": 193,
+     "losses": 221,
+     "win_rate_pct": 46.62,
+     "avg_win_pct": 1.3909,
+     "avg_loss_pct": -0.9868,
+     "best_trade_pct": 6.0868,
+     "worst_trade_pct": -2.1556,
+     "net_usd": 503.66,
+     "worst_balance": 846.98,
+     "outcomes": {
+      "stop": 193,
+      "goal": 169,
+      "time": 12,
+      "16_close": 40
+     },
+     "trades_by_setup": {
+      "keeper": 274,
+      "resistance": 70,
+      "ib": 5,
+      "four_eight_sixteen": 65
+     },
+     "avg_hold_min": 39.27,
+     "starts": 8,
+     "passes": 3,
+     "median_days": 6.8806,
+     "best_days": 2.5854,
+     "worst_days": 7.5833,
+     "floor_touches": 5,
+     "no_target": 0,
+     "no_trades": 0,
+     "row_label": "5 Row 1 + 4/8/16 own trades beside it"
+    }
+   },
+   "baselines": {
+    "single_keeper": {
+     "trades": 276,
+     "wins": 141,
+     "losses": 135,
+     "win_rate_pct": 51.09,
+     "avg_win_pct": 1.4401,
+     "avg_loss_pct": -1.061,
+     "best_trade_pct": 1.4401,
+     "worst_trade_pct": -1.2212,
+     "net_usd": 598.17,
+     "worst_balance": 903.08,
+     "outcomes": {
+      "stop": 135,
+      "goal": 141
+     },
+     "trades_by_setup": {
+      "keeper": 276
+     },
+     "avg_hold_min": 10.81,
+     "starts": 8,
+     "passes": 3,
+     "median_days": 2.6021,
+     "best_days": 2.5896,
+     "worst_days": 7.5729,
+     "floor_touches": 5,
+     "no_target": 0,
+     "no_trades": 0,
+     "row_label": "a keeper fast alone"
+    },
+    "single_resistance": {
+     "trades": 79,
+     "wins": 37,
+     "losses": 42,
+     "win_rate_pct": 46.84,
+     "avg_win_pct": 1.261,
+     "avg_loss_pct": -0.9757,
+     "best_trade_pct": 1.5449,
+     "worst_trade_pct": -1.116,
+     "net_usd": 56.79,
+     "worst_balance": 933.46,
+     "outcomes": {
+      "time": 11,
+      "stop": 37,
+      "goal": 31
+     },
+     "trades_by_setup": {
+      "resistance": 79
+     },
+     "avg_hold_min": 63.18,
+     "starts": 8,
+     "passes": 1,
+     "median_days": 13.8576,
+     "best_days": 13.8576,
+     "worst_days": 13.8576,
+     "floor_touches": 3,
+     "no_target": 3,
+     "no_trades": 1,
+     "row_label": "b resistance flip alone"
+    },
+    "single_johnwick": {
+     "trades": 0,
+     "wins": 0,
+     "losses": 0,
+     "win_rate_pct": null,
+     "avg_win_pct": null,
+     "avg_loss_pct": null,
+     "best_trade_pct": null,
+     "worst_trade_pct": null,
+     "net_usd": 0,
+     "worst_balance": 1000.0,
+     "outcomes": {},
+     "trades_by_setup": {},
+     "avg_hold_min": null,
+     "starts": 8,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 0,
+     "no_target": 0,
+     "no_trades": 8,
+     "row_label": "c John Wick alone"
+    },
+    "single_ib": {
+     "trades": 5,
+     "wins": 2,
+     "losses": 3,
+     "win_rate_pct": 40.0,
+     "avg_win_pct": 0.8514,
+     "avg_loss_pct": -1.0598,
+     "best_trade_pct": 1.4401,
+     "worst_trade_pct": -1.0599,
+     "net_usd": -14.77,
+     "worst_balance": 977.17,
+     "outcomes": {
+      "stop": 3,
+      "goal": 1,
+      "time": 1
+     },
+     "trades_by_setup": {
+      "ib": 5
+     },
+     "avg_hold_min": 75.6,
+     "starts": 8,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 0,
+     "no_target": 6,
+     "no_trades": 2,
+     "row_label": "e Initial Balance alone"
+    },
+    "four_eight_sixteen": {
+     "trades": 65,
+     "wins": 17,
+     "losses": 48,
+     "avg_win_pct": 1.3402,
+     "avg_loss_pct": -0.7938,
+     "best_trade_pct": 6.0868,
+     "worst_trade_pct": -2.1556,
+     "net_usd": -153.21,
+     "worst_balance": 838.95,
+     "outcomes": {
+      "16_close": 40,
+      "stop": 25
+     },
+     "avg_stop_pct": 1.157,
+     "median_stop_pct": 0.9236,
+     "min_stop_pct": 0.1573,
+     "max_stop_pct": 5.9513,
+     "stop_sample": 65,
+     "avg_hold_hours": 2.1577,
+     "median_hold_hours": 1.75,
+     "depth_drag_pct_mean": 0.0,
+     "starts": 8,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 5,
+     "no_target": 3,
+     "no_trades": 0,
+     "win_rate_pct": 26.15,
+     "trades_by_setup": {
+      "four_eight_sixteen": 65
+     },
+     "avg_hold_min": 129.46,
+     "row_label": "d 4/8/16 alone (own exit)"
+    }
+   },
+   "keeper": {
+    "trades": 276,
+    "wins": 141,
+    "losses": 135,
+    "avg_win_pct": 1.4401,
+    "avg_loss_pct": -1.061,
+    "net_usd": 598.17,
+    "worst_balance": 903.08,
+    "outcomes": {
+     "stop": 135,
+     "goal": 141
+    },
+    "starts": 8,
+    "passes": 3,
+    "median_days": 2.6021,
+    "best_days": 2.5896,
+    "worst_days": 7.5729,
+    "floor_touches": 5,
+    "no_target": 0,
+    "raw_rows": 914
+   },
+   "diag": {
+    "raw_candidates": {
+     "keeper": 896,
+     "resistance": 95,
+     "johnwick": 0,
+     "ib": 5
+    },
+    "shared_trades_ready": 996,
+    "shared_ready_by_setup": {
+     "keeper": 896,
+     "resistance": 95,
+     "ib": 5
+    },
+    "signal_counts": {
+     "keeper": 896,
+     "resistance": 93,
+     "johnwick": 0,
+     "ib": 5
+    },
+    "agreement_clusters_2": 23,
+    "agreement_clusters_4": 0,
+    "row3_eligible_trades": 216,
+    "row4_eligible_trades": 0,
+    "four_eight_sixteen_trades": 65,
+    "funnels": {
+     "keeper": {
+      "raw_watch_rows": 914,
+      "push_entries": 896
+     },
+     "resistance": {
+      "tested_entries": 95,
+      "mapped_entries": 95,
+      "flips": 333,
+      "retests": 180
+     },
+     "johnwick": {
+      "jw_candles": 336,
+      "bias_long_at_jw": 0,
+      "mapped_entries": 0
+     },
+     "ib": {
+      "ib_days": 37,
+      "days_skipped_wide": 0,
+      "days_skipped_no_range": 0,
+      "eligible_days": 37,
+      "breakdown_days": 27,
+      "retest_days": 7,
+      "entry_days": 5,
+      "raw_entries": 5
+     }
+    }
+   }
+  },
+  "whole": {
+   "rows": {
+    "1": {
+     "trades": 2512,
+     "wins": 1180,
+     "losses": 1332,
+     "win_rate_pct": 46.97,
+     "avg_win_pct": 1.3217,
+     "avg_loss_pct": -1.0158,
+     "best_trade_pct": 1.5599,
+     "worst_trade_pct": -1.5262,
+     "net_usd": 2065.03,
+     "worst_balance": 640.38,
+     "outcomes": {
+      "time": 235,
+      "stop": 1236,
+      "goal": 1041
+     },
+     "trades_by_setup": {
+      "resistance": 616,
+      "keeper": 1216,
+      "johnwick": 666,
+      "ib": 14
+     },
+     "avg_hold_min": 49.39,
+     "starts": 72,
+     "passes": 21,
+     "median_days": 5.1007,
+     "best_days": 1.5896,
+     "worst_days": 16.9,
+     "floor_touches": 51,
+     "no_target": 0,
+     "no_trades": 0,
+     "row_label": "1 Any setup (a, b, c, e)"
+    },
+    "2": {
+     "trades": 1280,
+     "wins": 605,
+     "losses": 675,
+     "win_rate_pct": 47.27,
+     "avg_win_pct": 1.2596,
+     "avg_loss_pct": -1.002,
+     "best_trade_pct": 1.5599,
+     "worst_trade_pct": -1.2263,
+     "net_usd": 856.63,
+     "worst_balance": 893.93,
+     "outcomes": {
+      "stop": 615,
+      "goal": 495,
+      "time": 170
+     },
+     "trades_by_setup": {
+      "johnwick": 666,
+      "keeper": 362,
+      "resistance": 247,
+      "ib": 5
+     },
+     "avg_hold_min": 65.13,
+     "starts": 72,
+     "passes": 19,
+     "median_days": 9.4993,
+     "best_days": 1.9007,
+     "worst_days": 39.9292,
+     "floor_touches": 40,
+     "no_target": 4,
+     "no_trades": 9,
+     "row_label": "2 Any setup + daily 50-day filter"
+    },
+    "3": {
+     "trades": 456,
+     "wins": 228,
+     "losses": 228,
+     "win_rate_pct": 50.0,
+     "avg_win_pct": 1.3607,
+     "avg_loss_pct": -1.0307,
+     "best_trade_pct": 1.4681,
+     "worst_trade_pct": -1.3307,
+     "net_usd": 752.36,
+     "worst_balance": 939.8,
+     "outcomes": {
+      "stop": 217,
+      "goal": 210,
+      "time": 29
+     },
+     "trades_by_setup": {
+      "resistance": 119,
+      "keeper": 238,
+      "johnwick": 93,
+      "ib": 6
+     },
+     "avg_hold_min": 41.69,
+     "starts": 72,
+     "passes": 31,
+     "median_days": 30.6333,
+     "best_days": 1.6111,
+     "worst_days": 112.6389,
+     "floor_touches": 38,
+     "no_target": 2,
+     "no_trades": 1,
+     "row_label": "3 Two or more setups agree within 60m"
+    },
+    "4": {
+     "trades": 0,
+     "wins": 0,
+     "losses": 0,
+     "win_rate_pct": null,
+     "avg_win_pct": null,
+     "avg_loss_pct": null,
+     "best_trade_pct": null,
+     "worst_trade_pct": null,
+     "net_usd": 0,
+     "worst_balance": 1000.0,
+     "outcomes": {},
+     "trades_by_setup": {},
+     "avg_hold_min": null,
+     "starts": 72,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 0,
+     "no_target": 0,
+     "no_trades": 72,
+     "row_label": "4 All four setups agree within 60m"
+    },
+    "5": {
+     "trades": 3115,
+     "wins": 1346,
+     "losses": 1769,
+     "win_rate_pct": 43.21,
+     "avg_win_pct": 1.4723,
+     "avg_loss_pct": -0.944,
+     "best_trade_pct": 23.0302,
+     "worst_trade_pct": -3.6311,
+     "net_usd": 3117.49,
+     "worst_balance": 757.92,
+     "outcomes": {
+      "time": 235,
+      "stop": 1509,
+      "goal": 1041,
+      "16_close": 330
+     },
+     "trades_by_setup": {
+      "resistance": 616,
+      "keeper": 1216,
+      "johnwick": 666,
+      "ib": 14,
+      "four_eight_sixteen": 603
+     },
+     "avg_hold_min": 64.11,
+     "starts": 72,
+     "passes": 17,
+     "median_days": 2.7604,
+     "best_days": 0.45,
+     "worst_days": 10.8806,
+     "floor_touches": 55,
+     "no_target": 0,
+     "no_trades": 0,
+     "row_label": "5 Row 1 + 4/8/16 own trades beside it"
+    }
+   },
+   "baselines": {
+    "single_keeper": {
+     "trades": 1236,
+     "wins": 592,
+     "losses": 644,
+     "win_rate_pct": 47.9,
+     "avg_win_pct": 1.438,
+     "avg_loss_pct": -1.0602,
+     "best_trade_pct": 1.4401,
+     "worst_trade_pct": -1.5262,
+     "net_usd": 1684.86,
+     "worst_balance": 735.13,
+     "outcomes": {
+      "goal": 592,
+      "stop": 640,
+      "time": 4
+     },
+     "trades_by_setup": {
+      "keeper": 1236
+     },
+     "avg_hold_min": 14.82,
+     "starts": 72,
+     "passes": 35,
+     "median_days": 17.5889,
+     "best_days": 1.9062,
+     "worst_days": 52.584,
+     "floor_touches": 37,
+     "no_target": 0,
+     "no_trades": 0,
+     "row_label": "a keeper fast alone"
+    },
+    "single_resistance": {
+     "trades": 738,
+     "wins": 339,
+     "losses": 399,
+     "win_rate_pct": 45.93,
+     "avg_win_pct": 1.2265,
+     "avg_loss_pct": -0.9633,
+     "best_trade_pct": 1.5449,
+     "worst_trade_pct": -1.4229,
+     "net_usd": 314.17,
+     "worst_balance": 822.46,
+     "outcomes": {
+      "time": 133,
+      "stop": 337,
+      "goal": 268
+     },
+     "trades_by_setup": {
+      "resistance": 738
+     },
+     "avg_hold_min": 79.92,
+     "starts": 72,
+     "passes": 20,
+     "median_days": 25.1524,
+     "best_days": 8.1785,
+     "worst_days": 58.9243,
+     "floor_touches": 47,
+     "no_target": 4,
+     "no_trades": 1,
+     "row_label": "b resistance flip alone"
+    },
+    "single_johnwick": {
+     "trades": 726,
+     "wins": 330,
+     "losses": 396,
+     "win_rate_pct": 45.45,
+     "avg_win_pct": 1.1788,
+     "avg_loss_pct": -0.9912,
+     "best_trade_pct": 1.5599,
+     "worst_trade_pct": -1.2263,
+     "net_usd": -35.05,
+     "worst_balance": 798.62,
+     "outcomes": {
+      "stop": 352,
+      "goal": 243,
+      "time": 131
+     },
+     "trades_by_setup": {
+      "johnwick": 726
+     },
+     "avg_hold_min": 84.96,
+     "starts": 72,
+     "passes": 9,
+     "median_days": 25.3938,
+     "best_days": 5.3937,
+     "worst_days": 39.9896,
+     "floor_touches": 49,
+     "no_target": 5,
+     "no_trades": 9,
+     "row_label": "c John Wick alone"
+    },
+    "single_ib": {
+     "trades": 18,
+     "wins": 11,
+     "losses": 7,
+     "win_rate_pct": 61.11,
+     "avg_win_pct": 1.3331,
+     "avg_loss_pct": -1.0598,
+     "best_trade_pct": 1.4401,
+     "worst_trade_pct": -1.0599,
+     "net_usd": 72.45,
+     "worst_balance": 988.04,
+     "outcomes": {
+      "goal": 10,
+      "stop": 7,
+      "time": 1
+     },
+     "trades_by_setup": {
+      "ib": 18
+     },
+     "avg_hold_min": 57.78,
+     "starts": 72,
+     "passes": 0,
+     "median_days": null,
+     "best_days": null,
+     "worst_days": null,
+     "floor_touches": 2,
+     "no_target": 68,
+     "no_trades": 2,
+     "row_label": "e Initial Balance alone"
+    },
+    "four_eight_sixteen": {
+     "trades": 603,
+     "wins": 166,
+     "losses": 437,
+     "avg_win_pct": 2.5429,
+     "avg_loss_pct": -0.7251,
+     "best_trade_pct": 23.0302,
+     "worst_trade_pct": -3.6311,
+     "net_usd": 1052.45,
+     "worst_balance": 965.36,
+     "outcomes": {
+      "16_close": 330,
+      "stop": 273
+     },
+     "avg_stop_pct": 0.9514,
+     "median_stop_pct": 0.7368,
+     "min_stop_pct": 0.0615,
+     "max_stop_pct": 8.0942,
+     "stop_sample": 603,
+     "avg_hold_hours": 2.0908,
+     "median_hold_hours": 1.5,
+     "depth_drag_pct_mean": -0.0005,
+     "starts": 72,
+     "passes": 23,
+     "median_days": 11.75,
+     "best_days": 0.8646,
+     "worst_days": 47.4688,
+     "floor_touches": 47,
+     "no_target": 2,
+     "no_trades": 0,
+     "win_rate_pct": 27.53,
+     "trades_by_setup": {
+      "four_eight_sixteen": 603
+     },
+     "avg_hold_min": 125.45,
+     "row_label": "d 4/8/16 alone (own exit)"
+    }
+   },
+   "keeper": {
+    "trades": 1236,
+    "wins": 592,
+    "losses": 644,
+    "avg_win_pct": 1.438,
+    "avg_loss_pct": -1.0602,
+    "net_usd": 1684.86,
+    "worst_balance": 735.13,
+    "outcomes": {
+     "goal": 592,
+     "stop": 640,
+     "time": 4
+    },
+    "starts": 72,
+    "passes": 35,
+    "median_days": 17.5889,
+    "best_days": 1.9062,
+    "worst_days": 52.584,
+    "floor_touches": 37,
+    "no_target": 0,
+    "raw_rows": 4586
+   },
+   "diag": {
+    "raw_candidates": {
+     "keeper": 4446,
+     "resistance": 952,
+     "johnwick": 923,
+     "ib": 18
+    },
+    "shared_trades_ready": 6339,
+    "shared_ready_by_setup": {
+     "keeper": 4446,
+     "resistance": 952,
+     "johnwick": 923,
+     "ib": 18
+    },
+    "signal_counts": {
+     "keeper": 4446,
+     "resistance": 909,
+     "johnwick": 923,
+     "ib": 18
+    },
+    "agreement_clusters_2": 283,
+    "agreement_clusters_4": 0,
+    "row3_eligible_trades": 1207,
+    "row4_eligible_trades": 0,
+    "four_eight_sixteen_trades": 603,
+    "funnels": {
+     "keeper": {
+      "raw_watch_rows": 4586,
+      "push_entries": 4446
+     },
+     "resistance": {
+      "tested_entries": 952,
+      "mapped_entries": 952,
+      "flips": 3267,
+      "retests": 1741
+     },
+     "johnwick": {
+      "jw_candles": 2750,
+      "bias_long_at_jw": 1287,
+      "mapped_entries": 923
+     },
+     "ib": {
+      "ib_days": 356,
+      "days_skipped_wide": 0,
+      "days_skipped_no_range": 20,
+      "eligible_days": 336,
+      "breakdown_days": 247,
+      "retest_days": 32,
+      "entry_days": 18,
+      "raw_entries": 18
+     }
+    }
+   }
+  }
+ },
+ "best_row_on_tune": "1",
+ "best_row_label": "1 Any setup (a, b, c, e)",
+ "row4": {
+  "trades_by_segment": {
+   "tune": 0,
+   "test": 0,
+   "whole": 0
+  },
+  "eligible_trades_by_segment": {
+   "tune": 0,
+   "test": 0,
+   "whole": 0
+  },
+  "signal_clusters_by_segment": {
+   "tune": 0,
+   "test": 0,
+   "whole": 0
+  },
+  "ever_fires": false,
+  "any_all4_signals": false,
+  "all4_signal_clusters_13coins": 0
+ },
+ "verdict": {
+  "beats_keeper": {
+   "tune": false,
+   "test": true,
+   "whole": false
+  },
+  "beats_best_single": {
+   "tune": false,
+   "test": true,
+   "whole": false
+  },
+  "best_row_on_tune": "1",
+  "best_single_on_tune": "single_keeper",
+  "best_single_on_whole": "single_keeper",
+  "row1_whole": {
+   "passes": 21,
+   "net_usd": 2065.03,
+   "trades": 2512,
+   "floor_touches": 51
+  },
+  "row5_whole": {
+   "passes": 17,
+   "net_usd": 3117.49,
+   "trades": 3115,
+   "floor_touches": 55
+  },
+  "coins_13_beating_keeper": [
+   "ADAUSD",
+   "BTCUSD",
+   "SOLUSD",
+   "TAOUSD",
+   "TRXUSD",
+   "UNIUSD"
+  ],
+  "coins_13_beating_keeper_count": 6,
+  "coins_13_passes_and_net_improve": [
+   "ADAUSD",
+   "BTCUSD",
+   "UNIUSD"
+  ],
+  "coins_13_passes_and_net_improve_count": 3,
+  "rank_key": "passes, net, fewer floor touches, fewer trades"
+ },
+ "coins_13": [
+  {
+   "coin": "ADAUSD",
+   "spread_rt_pct": 0.05785,
+   "row": {
+    "trades": 1145,
+    "wins": 518,
+    "losses": 627,
+    "win_rate_pct": 45.24,
+    "avg_win_pct": 1.0326,
+    "avg_loss_pct": -0.8429,
+    "best_trade_pct": 1.4823,
+    "worst_trade_pct": -1.3782,
+    "net_usd": 63.51,
+    "worst_balance": 858.37,
+    "outcomes": {
+     "time": 418,
+     "goal": 308,
+     "stop": 419
+    },
+    "trades_by_setup": {
+     "resistance": 625,
+     "keeper": 161,
+     "ib": 21,
+     "johnwick": 338
+    },
+    "avg_hold_min": 107.65,
+    "starts": 72,
+    "passes": 11,
+    "median_days": 20.6507,
+    "best_days": 10.2174,
+    "worst_days": 41.1882,
+    "floor_touches": 58,
+    "no_target": 3,
+    "no_trades": 0,
+    "row_label": "1 Any setup (a, b, c, e)",
+    "beats_keeper": true
+   },
+   "keeper": {
+    "trades": 165,
+    "wins": 73,
+    "losses": 92,
+    "avg_win_pct": 1.3858,
+    "avg_loss_pct": -1.073,
+    "net_usd": 24.44,
+    "worst_balance": 904.91,
+    "outcomes": {
+     "goal": 69,
+     "stop": 92,
+     "time": 4
+    },
+    "starts": 72,
+    "passes": 11,
+    "median_days": 36.5931,
+    "best_days": 21.6014,
+    "worst_days": 155.0097,
+    "floor_touches": 55,
+    "no_target": 2,
+    "raw_rows": 850
+   },
+   "beats_keeper": true,
+   "diag": {
+    "raw_candidates": {
+     "keeper": 811,
+     "resistance": 952,
+     "johnwick": 532,
+     "ib": 23
+    },
+    "shared_trades_ready": 2318,
+    "agreement_clusters_4": 0,
+    "four_eight_sixteen_trades": 652
+   }
+  },
+  {
+   "coin": "AVAXUSD",
+   "spread_rt_pct": 0.03485,
+   "row": {
+    "trades": 994,
+    "wins": 453,
+    "losses": 541,
+    "win_rate_pct": 45.57,
+    "avg_win_pct": 0.9444,
+    "avg_loss_pct": -0.7805,
+    "best_trade_pct": 1.5624,
+    "worst_trade_pct": -1.3466,
+    "net_usd": 55.31,
+    "worst_balance": 748.49,
+    "outcomes": {
+     "time": 430,
+     "stop": 330,
+     "goal": 234
+    },
+    "trades_by_setup": {
+     "keeper": 127,
+     "resistance": 559,
+     "johnwick": 305,
+     "ib": 3
+    },
+    "avg_hold_min": 118.49,
+    "starts": 72,
+    "passes": 9,
+    "median_days": 16.5771,
+    "best_days": 2.0236,
+    "worst_days": 33.6826,
+    "floor_touches": 59,
+    "no_target": 4,
+    "no_trades": 0,
+    "row_label": "1 Any setup (a, b, c, e)",
+    "beats_keeper": false
+   },
+   "keeper": {
+    "trades": 131,
+    "wins": 67,
+    "losses": 64,
+    "avg_win_pct": 1.4329,
+    "avg_loss_pct": -1.024,
+    "net_usd": 304.65,
+    "worst_balance": 983.95,
+    "outcomes": {
+     "time": 5,
+     "stop": 60,
+     "goal": 66
+    },
+    "starts": 72,
+    "passes": 49,
+    "median_days": 134.4806,
+    "best_days": 46.6479,
+    "worst_days": 192.0278,
+    "floor_touches": 7,
+    "no_target": 16,
+    "raw_rows": 596
+   },
+   "beats_keeper": false,
+   "diag": {
+    "raw_candidates": {
+     "keeper": 573,
+     "resistance": 832,
+     "johnwick": 441,
+     "ib": 5
+    },
+    "shared_trades_ready": 1851,
+    "agreement_clusters_4": 0,
+    "four_eight_sixteen_trades": 665
+   }
+  },
+  {
+   "coin": "BTCUSD",
+   "spread_rt_pct": 0.0002,
+   "row": {
+    "trades": 1044,
+    "wins": 529,
+    "losses": 515,
+    "win_rate_pct": 50.67,
+    "avg_win_pct": 0.5307,
+    "avg_loss_pct": -0.5276,
+    "best_trade_pct": 1.4998,
+    "worst_trade_pct": -1.0002,
+    "net_usd": 90.38,
+    "worst_balance": 882.15,
+    "outcomes": {
+     "goal": 86,
+     "time": 781,
+     "stop": 177
+    },
+    "trades_by_setup": {
+     "resistance": 446,
+     "ib": 22,
+     "keeper": 50,
+     "johnwick": 526
+    },
+    "avg_hold_min": 155.85,
+    "starts": 72,
+    "passes": 21,
+    "median_days": 53.2715,
+    "best_days": 23.7646,
+    "worst_days": 136.0437,
+    "floor_touches": 47,
+    "no_target": 4,
+    "no_trades": 0,
+    "row_label": "1 Any setup (a, b, c, e)",
+    "beats_keeper": true
+   },
+   "keeper": {
+    "trades": 51,
+    "wins": 20,
+    "losses": 31,
+    "avg_win_pct": 1.3994,
+    "avg_loss_pct": -1.0002,
+    "net_usd": -30.18,
+    "worst_balance": 932.09,
+    "outcomes": {
+     "stop": 31,
+     "goal": 18,
+     "time": 2
+    },
+    "starts": 72,
+    "passes": 0,
+    "median_days": null,
+    "best_days": null,
+    "worst_days": null,
+    "floor_touches": 27,
+    "no_target": 45,
+    "raw_rows": 245
+   },
+   "beats_keeper": true,
+   "diag": {
+    "raw_candidates": {
+     "keeper": 245,
+     "resistance": 731,
+     "johnwick": 942,
+     "ib": 31
+    },
+    "shared_trades_ready": 1949,
+    "agreement_clusters_4": 0,
+    "four_eight_sixteen_trades": 829
+   }
+  },
+  {
+   "coin": "ETHUSD",
+   "spread_rt_pct": 0.0064,
+   "row": {
+    "trades": 1178,
+    "wins": 574,
+    "losses": 604,
+    "win_rate_pct": 48.73,
+    "avg_win_pct": 0.7496,
+    "avg_loss_pct": -0.6282,
+    "best_trade_pct": 1.4936,
+    "worst_trade_pct": -1.0931,
+    "net_usd": 508.76,
+    "worst_balance": 925.2,
+    "outcomes": {
+     "time": 703,
+     "goal": 184,
+     "stop": 291
+    },
+    "trades_by_setup": {
+     "resistance": 508,
+     "keeper": 119,
+     "ib": 24,
+     "johnwick": 527
+    },
+    "avg_hold_min": 137.13,
+    "starts": 72,
+    "passes": 19,
+    "median_days": 17.3681,
+    "best_days": 0.8806,
+    "worst_days": 41.6965,
+    "floor_touches": 50,
+    "no_target": 3,
+    "no_trades": 0,
+    "row_label": "1 Any setup (a, b, c, e)",
+    "beats_keeper": false
+   },
+   "keeper": {
+    "trades": 121,
+    "wins": 67,
+    "losses": 54,
+    "avg_win_pct": 1.4511,
+    "avg_loss_pct": -0.9601,
+    "net_usd": 453.78,
+    "worst_balance": 973.09,
+    "outcomes": {
+     "goal": 64,
+     "stop": 50,
+     "time": 7
+    },
+    "starts": 72,
+    "passes": 61,
+    "median_days": 75.8806,
+    "best_days": 0.8806,
+    "worst_days": 185.6417,
+    "floor_touches": 5,
+    "no_target": 6,
+    "raw_rows": 667
+   },
+   "beats_keeper": false,
+   "diag": {
+    "raw_candidates": {
+     "keeper": 658,
+     "resistance": 811,
+     "johnwick": 958,
+     "ib": 33
+    },
+    "shared_trades_ready": 2460,
+    "agreement_clusters_4": 0,
+    "four_eight_sixteen_trades": 804
+   }
+  },
+  {
+   "coin": "HYPEUSD",
+   "spread_rt_pct": 0.0226,
+   "row": {
+    "trades": 1510,
+    "wins": 704,
+    "losses": 806,
+    "win_rate_pct": 46.62,
+    "avg_win_pct": 1.1423,
+    "avg_loss_pct": -0.9009,
+    "best_trade_pct": 1.7281,
+    "worst_trade_pct": -1.5471,
+    "net_usd": 780.21,
+    "worst_balance": 945.98,
+    "outcomes": {
+     "stop": 644,
+     "goal": 470,
+     "time": 396
+    },
+    "trades_by_setup": {
+     "keeper": 334,
+     "resistance": 548,
+     "ib": 13,
+     "johnwick": 615
+    },
+    "avg_hold_min": 89.59,
+    "starts": 72,
+    "passes": 22,
+    "median_days": 12.385,
+    "best_days": 3.6375,
+    "worst_days": 33.1743,
+    "floor_touches": 46,
+    "no_target": 4,
+    "no_trades": 0,
+    "row_label": "1 Any setup (a, b, c, e)",
+    "beats_keeper": false
+   },
+   "keeper": {
+    "trades": 340,
+    "wins": 151,
+    "losses": 189,
+    "avg_win_pct": 1.4718,
+    "avg_loss_pct": -1.0314,
+    "net_usd": 273.13,
+    "worst_balance": 962.91,
+    "outcomes": {
+     "stop": 187,
+     "goal": 151,
+     "time": 2
+    },
+    "starts": 72,
+    "passes": 31,
+    "median_days": 96.5958,
+    "best_days": 11.591,
+    "worst_days": 296.5944,
+    "floor_touches": 36,
+    "no_target": 5,
+    "raw_rows": 1383
+   },
+   "beats_keeper": false,
+   "diag": {
+    "raw_candidates": {
+     "keeper": 1349,
+     "resistance": 889,
+     "johnwick": 872,
+     "ib": 20
+    },
+    "shared_trades_ready": 3130,
+    "agreement_clusters_4": 0,
+    "four_eight_sixteen_trades": 651
+   }
+  },
+  {
+   "coin": "NEARUSD",
+   "spread_rt_pct": 0.03825,
+   "row": {
+    "trades": 1934,
+    "wins": 836,
+    "losses": 1098,
+    "win_rate_pct": 43.23,
+    "avg_win_pct": 1.2968,
+    "avg_loss_pct": -0.9942,
+    "best_trade_pct": 1.735,
+    "worst_trade_pct": -1.622,
+    "net_usd": -74.98,
+    "worst_balance": 630.62,
+    "outcomes": {
+     "stop": 991,
+     "goal": 695,
+     "time": 248
+    },
+    "trades_by_setup": {
+     "resistance": 646,
+     "keeper": 643,
+     "johnwick": 633,
+     "ib": 12
+    },
+    "avg_hold_min": 60.22,
+    "starts": 72,
+    "passes": 12,
+    "median_days": 8.2562,
+    "best_days": 1.5465,
+    "worst_days": 39.1889,
+    "floor_touches": 59,
+    "no_target": 1,
+    "no_trades": 0,
+    "row_label": "1 Any setup (a, b, c, e)",
+    "beats_keeper": false
+   },
+   "keeper": {
+    "trades": 661,
+    "wins": 289,
+    "losses": 372,
+    "avg_win_pct": 1.4534,
+    "avg_loss_pct": -1.0526,
+    "net_usd": 284.49,
+    "worst_balance": 792.8,
+    "outcomes": {
+     "stop": 371,
+     "goal": 288,
+     "time": 2
+    },
+    "starts": 72,
+    "passes": 20,
+    "median_days": 30.2451,
+    "best_days": 1.6069,
+    "worst_days": 71.4382,
+    "floor_touches": 50,
+    "no_target": 2,
+    "raw_rows": 2879
+   },
+   "beats_keeper": false,
+   "diag": {
+    "raw_candidates": {
+     "keeper": 2806,
+     "resistance": 959,
+     "johnwick": 779,
+     "ib": 13
+    },
+    "shared_trades_ready": 4557,
+    "agreement_clusters_4": 0,
+    "four_eight_sixteen_trades": 608
+   }
+  },
+  {
+   "coin": "SOLUSD",
+   "spread_rt_pct": 0.014,
+   "row": {
+    "trades": 1158,
+    "wins": 545,
+    "losses": 613,
+    "win_rate_pct": 47.06,
+    "avg_win_pct": 0.7837,
+    "avg_loss_pct": -0.7047,
+    "best_trade_pct": 1.486,
+    "worst_trade_pct": -1.0789,
+    "net_usd": -48.6,
+    "worst_balance": 847.12,
+    "outcomes": {
+     "goal": 189,
+     "time": 636,
+     "stop": 333
+    },
+    "trades_by_setup": {
+     "resistance": 562,
+     "keeper": 123,
+     "ib": 30,
+     "johnwick": 443
+    },
+    "avg_hold_min": 133.09,
+    "starts": 72,
+    "passes": 8,
+    "median_days": 14.2139,
+    "best_days": 11.8812,
+    "worst_days": 38.5771,
+    "floor_touches": 62,
+    "no_target": 2,
+    "no_trades": 0,
+    "row_label": "1 Any setup (a, b, c, e)",
+    "beats_keeper": true
+   },
+   "keeper": {
+    "trades": 124,
+    "wins": 48,
+    "losses": 76,
+    "avg_win_pct": 1.4726,
+    "avg_loss_pct": -0.9393,
+    "net_usd": -6.99,
+    "worst_balance": 880.5,
+    "outcomes": {
+     "stop": 68,
+     "time": 9,
+     "goal": 47
+    },
+    "starts": 72,
+    "passes": 6,
+    "median_days": 178.3799,
+    "best_days": 141.6028,
+    "worst_days": 190.6444,
+    "floor_touches": 24,
+    "no_target": 42,
+    "raw_rows": 571
+   },
+   "beats_keeper": true,
+   "diag": {
+    "raw_candidates": {
+     "keeper": 558,
+     "resistance": 902,
+     "johnwick": 832,
+     "ib": 38
+    },
+    "shared_trades_ready": 2330,
+    "agreement_clusters_4": 0,
+    "four_eight_sixteen_trades": 759
+   }
+  },
+  {
+   "coin": "SUIUSD",
+   "spread_rt_pct": 0.0208,
+   "row": {
+    "trades": 1317,
+    "wins": 597,
+    "losses": 720,
+    "win_rate_pct": 45.33,
+    "avg_win_pct": 1.0989,
+    "avg_loss_pct": -0.877,
+    "best_trade_pct": 1.5671,
+    "worst_trade_pct": -1.313,
+    "net_usd": 245.42,
+    "worst_balance": 828.21,
+    "outcomes": {
+     "stop": 546,
+     "time": 399,
+     "goal": 372
+    },
+    "trades_by_setup": {
+     "resistance": 636,
+     "keeper": 282,
+     "johnwick": 384,
+     "ib": 15
+    },
+    "avg_hold_min": 94.39,
+    "starts": 72,
+    "passes": 24,
+    "median_days": 15.3045,
+    "best_days": 1.6007,
+    "worst_days": 63.0896,
+    "floor_touches": 47,
+    "no_target": 1,
+    "no_trades": 0,
+    "row_label": "1 Any setup (a, b, c, e)",
+    "beats_keeper": false
+   },
+   "keeper": {
+    "trades": 285,
+    "wins": 139,
+    "losses": 146,
+    "avg_win_pct": 1.4307,
+    "avg_loss_pct": -1.0046,
+    "net_usd": 522.01,
+    "worst_balance": 937.35,
+    "outcomes": {
+     "goal": 134,
+     "stop": 142,
+     "time": 9
+    },
+    "starts": 72,
+    "passes": 47,
+    "median_days": 48.1083,
+    "best_days": 4.7111,
+    "worst_days": 117.6993,
+    "floor_touches": 19,
+    "no_target": 5,
+    "raw_rows": 1286
+   },
+   "beats_keeper": false,
+   "diag": {
+    "raw_candidates": {
+     "keeper": 1251,
+     "resistance": 966,
+     "johnwick": 549,
+     "ib": 16
+    },
+    "shared_trades_ready": 2782,
+    "agreement_clusters_4": 0,
+    "four_eight_sixteen_trades": 668
+   }
+  },
+  {
+   "coin": "TAOUSD",
+   "spread_rt_pct": 0.05925,
+   "row": {
+    "trades": 1513,
+    "wins": 661,
+    "losses": 852,
+    "win_rate_pct": 43.69,
+    "avg_win_pct": 1.1734,
+    "avg_loss_pct": -0.9617,
+    "best_trade_pct": 1.4923,
+    "worst_trade_pct": -1.3839,
+    "net_usd": -437.7,
+    "worst_balance": 498.24,
+    "outcomes": {
+     "time": 323,
+     "stop": 710,
+     "goal": 480
+    },
+    "trades_by_setup": {
+     "resistance": 697,
+     "keeper": 327,
+     "ib": 11,
+     "johnwick": 478
+    },
+    "avg_hold_min": 80.55,
+    "starts": 72,
+    "passes": 11,
+    "median_days": 7.6257,
+    "best_days": 3.1368,
+    "worst_days": 20.6625,
+    "floor_touches": 59,
+    "no_target": 2,
+    "no_trades": 0,
+    "row_label": "1 Any setup (a, b, c, e)",
+    "beats_keeper": true
+   },
+   "keeper": {
+    "trades": 335,
+    "wins": 143,
+    "losses": 192,
+    "avg_win_pct": 1.4163,
+    "avg_loss_pct": -1.0672,
+    "net_usd": -23.75,
+    "worst_balance": 881.03,
+    "outcomes": {
+     "stop": 192,
+     "goal": 140,
+     "time": 3
+    },
+    "starts": 72,
+    "passes": 9,
+    "median_days": 48.7611,
+    "best_days": 16.6375,
+    "worst_days": 73.1368,
+    "floor_touches": 60,
+    "no_target": 2,
+    "raw_rows": 1417
+   },
+   "beats_keeper": true,
+   "diag": {
+    "raw_candidates": {
+     "keeper": 1350,
+     "resistance": 1059,
+     "johnwick": 665,
+     "ib": 13
+    },
+    "shared_trades_ready": 3087,
+    "agreement_clusters_4": 0,
+    "four_eight_sixteen_trades": 645
+   }
+  },
+  {
+   "coin": "TRXUSD",
+   "spread_rt_pct": 0.0109,
+   "row": {
+    "trades": 682,
+    "wins": 322,
+    "losses": 360,
+    "win_rate_pct": 47.21,
+    "avg_win_pct": 0.3264,
+    "avg_loss_pct": -0.3341,
+    "best_trade_pct": 1.507,
+    "worst_trade_pct": -1.2147,
+    "net_usd": -151.78,
+    "worst_balance": 840.63,
+    "outcomes": {
+     "time": 614,
+     "stop": 49,
+     "goal": 19
+    },
+    "trades_by_setup": {
+     "resistance": 205,
+     "ib": 12,
+     "johnwick": 430,
+     "keeper": 35
+    },
+    "avg_hold_min": 166.82,
+    "starts": 72,
+    "passes": 3,
+    "median_days": 128.4132,
+    "best_days": 118.4132,
+    "worst_days": 132.2146,
+    "floor_touches": 58,
+    "no_target": 10,
+    "no_trades": 1,
+    "row_label": "1 Any setup (a, b, c, e)",
+    "beats_keeper": true
+   },
+   "keeper": {
+    "trades": 35,
+    "wins": 12,
+    "losses": 23,
+    "avg_win_pct": 1.4891,
+    "avg_loss_pct": -0.9721,
+    "net_usd": -44.89,
+    "worst_balance": 940.24,
+    "outcomes": {
+     "time": 1,
+     "goal": 12,
+     "stop": 22
+    },
+    "starts": 72,
+    "passes": 0,
+    "median_days": null,
+    "best_days": null,
+    "worst_days": null,
+    "floor_touches": 61,
+    "no_target": 0,
+    "raw_rows": 57
+   },
+   "beats_keeper": true,
+   "diag": {
+    "raw_candidates": {
+     "keeper": 55,
+     "resistance": 275,
+     "johnwick": 667,
+     "ib": 17
+    },
+    "shared_trades_ready": 1014,
+    "agreement_clusters_4": 0,
+    "four_eight_sixteen_trades": 861
+   }
+  },
+  {
+   "coin": "UNIUSD",
+   "spread_rt_pct": 0.05475,
+   "row": {
+    "trades": 1350,
+    "wins": 620,
+    "losses": 730,
+    "win_rate_pct": 45.93,
+    "avg_win_pct": 1.1474,
+    "avg_loss_pct": -0.9516,
+    "best_trade_pct": 1.7645,
+    "worst_trade_pct": -1.6641,
+    "net_usd": 167.76,
+    "worst_balance": 565.85,
+    "outcomes": {
+     "time": 330,
+     "goal": 443,
+     "stop": 577
+    },
+    "trades_by_setup": {
+     "resistance": 679,
+     "keeper": 337,
+     "ib": 7,
+     "johnwick": 327
+    },
+    "avg_hold_min": 85.45,
+    "starts": 72,
+    "passes": 20,
+    "median_days": 15.1695,
+    "best_days": 5.3181,
+    "worst_days": 68.0271,
+    "floor_touches": 46,
+    "no_target": 6,
+    "no_trades": 0,
+    "row_label": "1 Any setup (a, b, c, e)",
+    "beats_keeper": true
+   },
+   "keeper": {
+    "trades": 343,
+    "wins": 152,
+    "losses": 191,
+    "avg_win_pct": 1.398,
+    "avg_loss_pct": -1.0801,
+    "net_usd": 61.93,
+    "worst_balance": 763.55,
+    "outcomes": {
+     "goal": 149,
+     "stop": 189,
+     "time": 5
+    },
+    "starts": 72,
+    "passes": 3,
+    "median_days": 5.1451,
+    "best_days": 4.5396,
+    "worst_days": 10.1556,
+    "floor_touches": 63,
+    "no_target": 6,
+    "raw_rows": 1348
+   },
+   "beats_keeper": true,
+   "diag": {
+    "raw_candidates": {
+     "keeper": 1279,
+     "resistance": 1004,
+     "johnwick": 448,
+     "ib": 9
+    },
+    "shared_trades_ready": 2740,
+    "agreement_clusters_4": 0,
+    "four_eight_sixteen_trades": 617
+   }
+  },
+  {
+   "coin": "XRPUSD",
+   "spread_rt_pct": 0.0073,
+   "row": {
+    "trades": 1068,
+    "wins": 463,
+    "losses": 605,
+    "win_rate_pct": 43.35,
+    "avg_win_pct": 0.8313,
+    "avg_loss_pct": -0.7168,
+    "best_trade_pct": 1.4927,
+    "worst_trade_pct": -1.0863,
+    "net_usd": -487.72,
+    "worst_balance": 477.08,
+    "outcomes": {
+     "time": 540,
+     "goal": 182,
+     "stop": 346
+    },
+    "trades_by_setup": {
+     "resistance": 568,
+     "keeper": 153,
+     "ib": 33,
+     "johnwick": 314
+    },
+    "avg_hold_min": 122.85,
+    "starts": 72,
+    "passes": 13,
+    "median_days": 42.3424,
+    "best_days": 3.2028,
+    "worst_days": 84.1299,
+    "floor_touches": 58,
+    "no_target": 1,
+    "no_trades": 0,
+    "row_label": "1 Any setup (a, b, c, e)",
+    "beats_keeper": false
+   },
+   "keeper": {
+    "trades": 154,
+    "wins": 57,
+    "losses": 97,
+    "avg_win_pct": 1.4771,
+    "avg_loss_pct": -0.9873,
+    "net_usd": -115.74,
+    "worst_balance": 843.47,
+    "outcomes": {
+     "stop": 95,
+     "time": 4,
+     "goal": 55
+    },
+    "starts": 72,
+    "passes": 19,
+    "median_days": 128.2097,
+    "best_days": 83.3104,
+    "worst_days": 173.2771,
+    "floor_touches": 27,
+    "no_target": 26,
+    "raw_rows": 715
+   },
+   "beats_keeper": false,
+   "diag": {
+    "raw_candidates": {
+     "keeper": 696,
+     "resistance": 889,
+     "johnwick": 562,
+     "ib": 42
+    },
+    "shared_trades_ready": 2189,
+    "agreement_clusters_4": 0,
+    "four_eight_sixteen_trades": 725
+   }
+  },
+  {
+   "coin": "ZECUSD",
+   "spread_rt_pct": 0.05985,
+   "row": {
+    "trades": 2512,
+    "wins": 1180,
+    "losses": 1332,
+    "win_rate_pct": 46.97,
+    "avg_win_pct": 1.3217,
+    "avg_loss_pct": -1.0158,
+    "best_trade_pct": 1.5599,
+    "worst_trade_pct": -1.5262,
+    "net_usd": 2065.03,
+    "worst_balance": 640.38,
+    "outcomes": {
+     "time": 235,
+     "stop": 1236,
+     "goal": 1041
+    },
+    "trades_by_setup": {
+     "resistance": 616,
+     "keeper": 1216,
+     "johnwick": 666,
+     "ib": 14
+    },
+    "avg_hold_min": 49.39,
+    "starts": 72,
+    "passes": 21,
+    "median_days": 5.1007,
+    "best_days": 1.5896,
+    "worst_days": 16.9,
+    "floor_touches": 51,
+    "no_target": 0,
+    "no_trades": 0,
+    "row_label": "1 Any setup (a, b, c, e)",
+    "beats_keeper": false
+   },
+   "keeper": {
+    "trades": 1236,
+    "wins": 592,
+    "losses": 644,
+    "avg_win_pct": 1.438,
+    "avg_loss_pct": -1.0602,
+    "net_usd": 1684.86,
+    "worst_balance": 735.13,
+    "outcomes": {
+     "goal": 592,
+     "stop": 640,
+     "time": 4
+    },
+    "starts": 72,
+    "passes": 35,
+    "median_days": 17.5889,
+    "best_days": 1.9062,
+    "worst_days": 52.584,
+    "floor_touches": 37,
+    "no_target": 0,
+    "raw_rows": 4586
+   },
+   "beats_keeper": false,
+   "diag": {
+    "raw_candidates": {
+     "keeper": 4446,
+     "resistance": 952,
+     "johnwick": 923,
+     "ib": 18
+    },
+    "shared_trades_ready": 6339,
+    "shared_ready_by_setup": {
+     "keeper": 4446,
+     "resistance": 952,
+     "johnwick": 923,
+     "ib": 18
+    },
+    "signal_counts": {
+     "keeper": 4446,
+     "resistance": 909,
+     "johnwick": 923,
+     "ib": 18
+    },
+    "agreement_clusters_2": 283,
+    "agreement_clusters_4": 0,
+    "row3_eligible_trades": 1207,
+    "row4_eligible_trades": 0,
+    "four_eight_sixteen_trades": 603,
+    "funnels": {
+     "keeper": {
+      "raw_watch_rows": 4586,
+      "push_entries": 4446
+     },
+     "resistance": {
+      "tested_entries": 952,
+      "mapped_entries": 952,
+      "flips": 3267,
+      "retests": 1741
+     },
+     "johnwick": {
+      "jw_candles": 2750,
+      "bias_long_at_jw": 1287,
+      "mapped_entries": 923
+     },
+     "ib": {
+      "ib_days": 356,
+      "days_skipped_wide": 0,
+      "days_skipped_no_range": 20,
+      "eligible_days": 336,
+      "breakdown_days": 247,
+      "retest_days": 32,
+      "entry_days": 18,
+      "raw_entries": 18
+     }
+    }
+   }
+  }
+ ],
+ "models_changed": false
+}

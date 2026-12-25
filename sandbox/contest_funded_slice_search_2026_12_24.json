@@ -1,0 +1,4771 @@
+{
+ "created_at": "2026-12-24T23:57:28+00:00",
+ "paper_only": true,
+ "read_only_live": true,
+ "live_rule_changed": false,
+ "config": {
+  "accounts_per_case": 10000,
+  "cap_trades": 20000,
+  "slices": [
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.5,
+   0.6
+  ],
+  "principal_base_usd": 1000.0,
+  "paycheck_frac_principal": 0.12,
+  "player_share": 0.8,
+  "depth_cap": "20% of coin 1-minute dollar volume = median_hourly_usd * 0.20 / 60",
+  "depth_cap_on": true,
+  "fee_rule": "fee on every contest attempt",
+  "seed_base": 20261224,
+  "observed_live_slice": 0.29525
+ },
+ "rule": {
+  "threshold": 0.02601,
+  "window_min": 24,
+  "avg_1h": "above",
+  "trend_5m": "down",
+  "hours": "all",
+  "spread_cap_pct": 2.5,
+  "cooldown_min": 14,
+  "goal": 0.03022,
+  "stop": 0.02671,
+  "hold_min": 1127,
+  "cost_round_trip_pct": 0.08
+ },
+ "data": {
+  "t_end_utc": "2026-12-24 22:16",
+  "t_end": 1798150560,
+  "depth_cap_coins": {
+   "ADAUSD": 268.5,
+   "AIXBTUSD": 0.36,
+   "AVAXUSD": 156.3,
+   "ETHUSD": 3991.58,
+   "HYPEUSD": 639.62,
+   "NEARUSD": 841.52,
+   "SOLUSD": 1668.91,
+   "SUIUSD": 421.85,
+   "SUSD": 3.91,
+   "TAOUSD": 320.9,
+   "TRXUSD": 83.55,
+   "UNIUSD": 162.13,
+   "XRPUSD": 1866.08,
+   "ZECUSD": 1678.17
+  }
+ },
+ "tier_source": {
+  "t1k": {
+   "contests_run": 88,
+   "contests_passed": 29,
+   "pass_rate_pct": 32.95
+  },
+  "t10k": {
+   "contests_run": 88,
+   "contests_passed": 25,
+   "pass_rate_pct": 28.41
+  },
+  "t25k": {
+   "contests_run": 88,
+   "contests_passed": 33,
+   "pass_rate_pct": 37.5
+  },
+  "t100k": {
+   "contests_run": 88,
+   "contests_passed": 23,
+   "pass_rate_pct": 26.14
+  }
+ },
+ "money_rows_by_key": [
+  {
+   "principal_usd": 1000.0,
+   "pass_rate_pct": 32.95
+  },
+  {
+   "principal_usd": 10000.0,
+   "pass_rate_pct": 28.41
+  },
+  {
+   "principal_usd": 25000.0,
+   "pass_rate_pct": 37.5
+  },
+  {
+   "principal_usd": 100000.0,
+   "pass_rate_pct": 26.14
+  }
+ ],
+ "live_sizing": {
+  "open_trade": {
+   "trade_id": "BUY:NEAR-1798150620",
+   "pair": "NEARUSD",
+   "coin": "NEAR",
+   "entry_price": 2.2355,
+   "notional_usd": 295.25,
+   "slot_usd": 1000.0,
+   "balance_at_entry_usd": 1031.47,
+   "share_of_1000_book_pct": 29.525,
+   "share_of_1000_book": 0.29525,
+   "share_of_balance_at_entry_pct": 28.624,
+   "tier_key": "1k",
+   "tide_size_mult": 0.5,
+   "champion_size_mult": 0.5905,
+   "risk_usd": 15.2271,
+   "opened_at": "2026-12-24T22:18:03.655355+00:00",
+   "setting_retained": {
+    "params": {
+     "mins": 24,
+     "mv": 0.025
+    },
+    "goal": 0.02,
+    "stop": 0.015,
+    "hold": 180,
+    "risk_mode": "percent",
+    "risk_value": 0.05,
+    "has_filters": false
+   },
+   "contest_account_recorded_size_usd": 295.25,
+   "derived_slot_times_tide_times_champion_usd": 295.25,
+   "derivation": "slot $1,000.00 x tide 0.5000 x champion 0.5905 = $295.25"
+  },
+  "active_setting": {
+   "risk_mode": "percent",
+   "risk_value": 0.05,
+   "risk_pct_of_balance": 5.0,
+   "stop_live": 0.02671,
+   "has_filters": true,
+   "rule": "filtered rank 1 live rule"
+  },
+  "base_sizing_by_tier_filtered_rule": {
+   "t1k": {
+    "start_usd": 1000.0,
+    "slot_usd": 1000.0,
+    "risk_dollars_at_start_usd": 50.0,
+    "risk_sized_notional_usd": 1871.96,
+    "filtered_base_notional_usd": 1000.0,
+    "filtered_base_share_of_start_pct": 100.0,
+    "filtered_base_share_of_start": 1.0
+   },
+   "t10k": {
+    "start_usd": 10000.0,
+    "slot_usd": 5000.0,
+    "risk_dollars_at_start_usd": 500.0,
+    "risk_sized_notional_usd": 18719.58,
+    "filtered_base_notional_usd": 5000.0,
+    "filtered_base_share_of_start_pct": 50.0,
+    "filtered_base_share_of_start": 0.5
+   },
+   "t25k": {
+    "start_usd": 25000.0,
+    "slot_usd": 5000.0,
+    "risk_dollars_at_start_usd": 1250.0,
+    "risk_sized_notional_usd": 46798.95,
+    "filtered_base_notional_usd": 5000.0,
+    "filtered_base_share_of_start_pct": 20.0,
+    "filtered_base_share_of_start": 0.2
+   },
+   "t100k": {
+    "start_usd": 100000.0,
+    "slot_usd": 5000.0,
+    "risk_dollars_at_start_usd": 5000.0,
+    "risk_sized_notional_usd": 187195.81,
+    "filtered_base_notional_usd": 5000.0,
+    "filtered_base_share_of_start_pct": 5.0,
+    "filtered_base_share_of_start": 0.05
+   }
+  },
+  "open_old_setting": {
+   "has_filters": false,
+   "stop": 0.015,
+   "stop_note": "Open NEAR retained the old unfiltered setting. New entries use the filtered rule."
+  },
+  "line_evidence": {
+   "config": {
+    "risk_mode_line": {
+     "line": 57,
+     "text": "\"risk_mode\": \"percent\","
+    },
+    "risk_value_line": {
+     "line": 58,
+     "text": "\"risk_value\": 0.05,"
+    },
+    "slot_usd_lines": [
+     {
+      "line": 12,
+      "text": "\"slot_usd\": 1000,"
+     },
+     {
+      "line": 21,
+      "text": "\"slot_usd\": 5000,"
+     },
+     {
+      "line": 30,
+      "text": "\"slot_usd\": 5000,"
+     },
+     {
+      "line": 39,
+      "text": "\"slot_usd\": 5000,"
+     }
+    ],
+    "filters_line": {
+     "line": 62,
+     "text": "\"filters\": {"
+    }
+   },
+   "racer_live": {
+    "tide_size_mult": {
+     "line": 61,
+     "text": "TIDE_SIZE_MULT = 0.50        # size multiplier for the OUT (unfavorable) state"
+    },
+    "risk_values_def": {
+     "line": 767,
+     "text": "def _risk_values(setting: dict, tier: dict, balance: float) -> tuple[float, float, float]:"
+    },
+    "risk_values_formula": {
+     "line": 775,
+     "text": "notional = min(base_slot, risk_d / stop) if stop > 0 else 0.0"
+    },
+    "tide_filtered_skip": {
+     "line": 1470,
+     "text": "if not _entry_filters(setting) and _tide_unfavorable():"
+    },
+    "champion_multiplier": {
+     "line": 1481,
+     "text": "champion_mult = max(0.5, min(1.5, float(_ow.size_multiplier() or 1.0)))"
+    },
+    "filtered_champion_off": {
+     "line": 1616,
+     "text": "champ = None if filtered_rule else _load_champion(ts_now)"
+    },
+    "one_position": {
+     "line": 1456,
+     "text": "if _entry_filters(setting) and len(state.get(\"open\") or []) >= 1:"
+    }
+   },
+   "overwatch_optimizer": {
+    "size_multiplier_def": {
+     "line": 1033,
+     "text": "def size_multiplier() -> float:"
+    }
+   }
+  }
+ },
+ "requested_results": [
+  {
+   "tier": "t1k",
+   "principal_usd": 1000.0,
+   "fee_usd": 20.0,
+   "slice": 0.25,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 9022,
+    "alive_accounts": 978,
+    "share_line_pct": 90.22,
+    "share_alive_pct": 9.78,
+    "mean_paychecks": 33.8619,
+    "median_paychecks": 10.0,
+    "best_paychecks": 157,
+    "paid_ge1": 5736,
+    "paid_ge2": 5653,
+    "paid_ge3": 5581,
+    "paid_ge5": 5407,
+    "paychecks_total": 338619,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 4264,
+      "share_pct": 42.64
+     },
+     {
+      "bucket": "1",
+      "accounts": 83,
+      "share_pct": 0.83
+     },
+     {
+      "bucket": "2",
+      "accounts": 72,
+      "share_pct": 0.72
+     },
+     {
+      "bucket": "3",
+      "accounts": 81,
+      "share_pct": 0.81
+     },
+     {
+      "bucket": "4",
+      "accounts": 93,
+      "share_pct": 0.93
+     },
+     {
+      "bucket": "5",
+      "accounts": 77,
+      "share_pct": 0.77
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 367,
+      "share_pct": 3.67
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 629,
+      "share_pct": 6.29
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 1486,
+      "share_pct": 14.86
+     },
+     {
+      "bucket": "51+",
+      "accounts": 2848,
+      "share_pct": 28.48
+     }
+    ],
+    "distribution_exact": {
+     "0": 4264,
+     "1": 83,
+     "2": 72,
+     "3": 81,
+     "4": 93,
+     "5": 77,
+     "6": 79,
+     "7": 84,
+     "8": 77,
+     "9": 69,
+     "10": 58,
+     "11": 66,
+     "12": 69,
+     "13": 63,
+     "14": 74,
+     "15": 66,
+     "16": 67,
+     "17": 56,
+     "18": 49,
+     "19": 63,
+     "20": 56,
+     "21": 60,
+     "22": 64,
+     "23": 52,
+     "24": 60,
+     "25": 54,
+     "26": 58,
+     "27": 62,
+     "28": 55,
+     "29": 67,
+     "30": 62,
+     "31": 53,
+     "32": 49,
+     "33": 55,
+     "34": 46,
+     "35": 42,
+     "36": 57,
+     "37": 50,
+     "38": 41,
+     "39": 49,
+     "40": 51,
+     "41": 47,
+     "42": 48,
+     "43": 34,
+     "44": 39,
+     "45": 39,
+     "46": 42,
+     "47": 53,
+     "48": 33,
+     "49": 35,
+     "50": 29,
+     "51": 45,
+     "52": 42,
+     "53": 31,
+     "54": 47,
+     "55": 40,
+     "56": 44,
+     "57": 35,
+     "58": 42,
+     "59": 37,
+     "60": 43,
+     "61": 39,
+     "62": 34,
+     "63": 31,
+     "64": 32,
+     "65": 38,
+     "66": 30,
+     "67": 29,
+     "68": 35,
+     "69": 25,
+     "70": 33,
+     "71": 29,
+     "72": 34,
+     "73": 23,
+     "74": 23,
+     "75": 31,
+     "76": 31,
+     "77": 30,
+     "78": 24,
+     "79": 24,
+     "80": 20,
+     "81": 27,
+     "82": 33,
+     "83": 27,
+     "84": 26,
+     "85": 27,
+     "86": 27,
+     "87": 24,
+     "88": 23,
+     "89": 28,
+     "90": 27,
+     "91": 15,
+     "92": 22,
+     "93": 32,
+     "94": 15,
+     "95": 21,
+     "96": 18,
+     "97": 16,
+     "98": 23,
+     "99": 30,
+     "100": 28,
+     "101": 20,
+     "102": 14,
+     "103": 26,
+     "104": 14,
+     "105": 20,
+     "106": 21,
+     "107": 22,
+     "108": 18,
+     "109": 26,
+     "110": 18,
+     "111": 33,
+     "112": 25,
+     "113": 35,
+     "114": 37,
+     "115": 25,
+     "116": 44,
+     "117": 30,
+     "118": 38,
+     "119": 48,
+     "120": 60,
+     "121": 52,
+     "122": 51,
+     "123": 45,
+     "124": 64,
+     "125": 47,
+     "126": 49,
+     "127": 32,
+     "128": 51,
+     "129": 44,
+     "130": 46,
+     "131": 34,
+     "132": 37,
+     "133": 28,
+     "134": 35,
+     "135": 22,
+     "136": 26,
+     "137": 25,
+     "138": 19,
+     "139": 12,
+     "140": 19,
+     "141": 8,
+     "142": 9,
+     "143": 9,
+     "144": 7,
+     "145": 2,
+     "146": 3,
+     "147": 4,
+     "151": 1,
+     "153": 1,
+     "155": 1,
+     "157": 1
+    },
+    "median_trades_to_line": 861.5,
+    "worst_trades_to_line": 20000,
+    "mean_trades_to_line": 3938.54,
+    "gross_paycheck_each_usd": 120.0,
+    "net_paycheck_each_usd": 96.0,
+    "expected_net_paycheck_per_funded_account_usd": 3250.74,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 42.64,
+    "share_hit_line_pct": 90.22,
+    "share_alive_at_cap_pct": 9.78,
+    "capped_trades": 10197534,
+    "total_trades": 55093470,
+    "share_trades_depth_capped_pct": 18.51,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t1k",
+    "principal_usd": 1000.0,
+    "fee_usd": 20.0,
+    "slice": 0.25,
+    "pass_rate": 0.32954545454545453,
+    "pass_rate_pct": 32.95,
+    "expected_net_per_funded_account_usd": 3250.74,
+    "fee_every_attempt_usd": 20.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 1051.27,
+    "expected_net_per_attempt_fee_lost_only_usd": 1057.86
+   },
+   "pass_rate": 0.32954545454545453,
+   "pass_rate_pct": 32.95,
+   "expected_net_per_funded_account_usd": 3250.74,
+   "fee_every_attempt_usd": 20.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 1051.27,
+   "expected_net_per_attempt_fee_lost_only_usd": 1057.86
+  },
+  {
+   "tier": "t1k",
+   "principal_usd": 1000.0,
+   "fee_usd": 20.0,
+   "slice": 0.3,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 9912,
+    "alive_accounts": 88,
+    "share_line_pct": 99.12,
+    "share_alive_pct": 0.88,
+    "mean_paychecks": 18.9185,
+    "median_paychecks": 1.0,
+    "best_paychecks": 185,
+    "paid_ge1": 5125,
+    "paid_ge2": 4980,
+    "paid_ge3": 4832,
+    "paid_ge5": 4570,
+    "paychecks_total": 189185,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 4875,
+      "share_pct": 48.75
+     },
+     {
+      "bucket": "1",
+      "accounts": 145,
+      "share_pct": 1.45
+     },
+     {
+      "bucket": "2",
+      "accounts": 148,
+      "share_pct": 1.48
+     },
+     {
+      "bucket": "3",
+      "accounts": 143,
+      "share_pct": 1.43
+     },
+     {
+      "bucket": "4",
+      "accounts": 119,
+      "share_pct": 1.19
+     },
+     {
+      "bucket": "5",
+      "accounts": 127,
+      "share_pct": 1.27
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 567,
+      "share_pct": 5.67
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 897,
+      "share_pct": 8.97
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 1633,
+      "share_pct": 16.33
+     },
+     {
+      "bucket": "51+",
+      "accounts": 1346,
+      "share_pct": 13.46
+     }
+    ],
+    "distribution_exact": {
+     "0": 4875,
+     "1": 145,
+     "2": 148,
+     "3": 143,
+     "4": 119,
+     "5": 127,
+     "6": 137,
+     "7": 116,
+     "8": 97,
+     "9": 130,
+     "10": 87,
+     "11": 87,
+     "12": 111,
+     "13": 112,
+     "14": 102,
+     "15": 94,
+     "16": 80,
+     "17": 85,
+     "18": 72,
+     "19": 87,
+     "20": 67,
+     "21": 70,
+     "22": 78,
+     "23": 76,
+     "24": 64,
+     "25": 87,
+     "26": 60,
+     "27": 63,
+     "28": 58,
+     "29": 71,
+     "30": 69,
+     "31": 78,
+     "32": 51,
+     "33": 65,
+     "34": 54,
+     "35": 56,
+     "36": 54,
+     "37": 46,
+     "38": 42,
+     "39": 51,
+     "40": 57,
+     "41": 34,
+     "42": 38,
+     "43": 45,
+     "44": 44,
+     "45": 38,
+     "46": 34,
+     "47": 49,
+     "48": 38,
+     "49": 30,
+     "50": 33,
+     "51": 32,
+     "52": 40,
+     "53": 33,
+     "54": 46,
+     "55": 35,
+     "56": 33,
+     "57": 31,
+     "58": 34,
+     "59": 37,
+     "60": 27,
+     "61": 32,
+     "62": 20,
+     "63": 24,
+     "64": 15,
+     "65": 21,
+     "66": 19,
+     "67": 31,
+     "68": 21,
+     "69": 23,
+     "70": 22,
+     "71": 18,
+     "72": 17,
+     "73": 21,
+     "74": 14,
+     "75": 17,
+     "76": 23,
+     "77": 17,
+     "78": 22,
+     "79": 17,
+     "80": 14,
+     "81": 19,
+     "82": 18,
+     "83": 15,
+     "84": 21,
+     "85": 12,
+     "86": 11,
+     "87": 5,
+     "88": 17,
+     "89": 14,
+     "90": 9,
+     "91": 12,
+     "92": 17,
+     "93": 6,
+     "94": 9,
+     "95": 10,
+     "96": 8,
+     "97": 13,
+     "98": 9,
+     "99": 8,
+     "100": 12,
+     "101": 11,
+     "102": 5,
+     "103": 11,
+     "104": 8,
+     "105": 7,
+     "106": 4,
+     "107": 7,
+     "108": 12,
+     "109": 9,
+     "110": 6,
+     "111": 5,
+     "112": 8,
+     "113": 5,
+     "114": 6,
+     "115": 4,
+     "116": 2,
+     "117": 2,
+     "118": 7,
+     "119": 9,
+     "120": 1,
+     "121": 5,
+     "123": 6,
+     "124": 6,
+     "125": 7,
+     "126": 7,
+     "127": 6,
+     "128": 9,
+     "129": 2,
+     "130": 3,
+     "131": 5,
+     "132": 5,
+     "133": 5,
+     "134": 4,
+     "135": 4,
+     "136": 3,
+     "137": 3,
+     "138": 8,
+     "139": 6,
+     "140": 6,
+     "141": 6,
+     "142": 3,
+     "143": 3,
+     "144": 7,
+     "145": 5,
+     "146": 1,
+     "147": 6,
+     "148": 2,
+     "149": 7,
+     "150": 4,
+     "151": 2,
+     "152": 4,
+     "153": 6,
+     "154": 9,
+     "155": 5,
+     "156": 5,
+     "157": 7,
+     "158": 4,
+     "159": 6,
+     "160": 3,
+     "161": 1,
+     "162": 6,
+     "163": 1,
+     "164": 2,
+     "165": 3,
+     "166": 1,
+     "167": 1,
+     "170": 1,
+     "171": 1,
+     "172": 1,
+     "173": 1,
+     "176": 1,
+     "185": 1
+    },
+    "median_trades_to_line": 359.0,
+    "worst_trades_to_line": 19865,
+    "mean_trades_to_line": 2424.66,
+    "gross_paycheck_each_usd": 120.0,
+    "net_paycheck_each_usd": 96.0,
+    "expected_net_paycheck_per_funded_account_usd": 1816.18,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 48.75,
+    "share_hit_line_pct": 99.12,
+    "share_alive_at_cap_pct": 0.88,
+    "capped_trades": 6467050,
+    "total_trades": 25793223,
+    "share_trades_depth_capped_pct": 25.07,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t1k",
+    "principal_usd": 1000.0,
+    "fee_usd": 20.0,
+    "slice": 0.3,
+    "pass_rate": 0.32954545454545453,
+    "pass_rate_pct": 32.95,
+    "expected_net_per_funded_account_usd": 1816.18,
+    "fee_every_attempt_usd": 20.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 578.51,
+    "expected_net_per_attempt_fee_lost_only_usd": 585.1
+   },
+   "pass_rate": 0.32954545454545453,
+   "pass_rate_pct": 32.95,
+   "expected_net_per_funded_account_usd": 1816.18,
+   "fee_every_attempt_usd": 20.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 578.51,
+   "expected_net_per_attempt_fee_lost_only_usd": 585.1
+  },
+  {
+   "tier": "t1k",
+   "principal_usd": 1000.0,
+   "fee_usd": 20.0,
+   "slice": 0.35,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 9997,
+    "alive_accounts": 3,
+    "share_line_pct": 99.97,
+    "share_alive_pct": 0.03,
+    "mean_paychecks": 11.8492,
+    "median_paychecks": 0.0,
+    "best_paychecks": 186,
+    "paid_ge1": 4651,
+    "paid_ge2": 4474,
+    "paid_ge3": 4300,
+    "paid_ge5": 3932,
+    "paychecks_total": 118492,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 5349,
+      "share_pct": 53.49
+     },
+     {
+      "bucket": "1",
+      "accounts": 177,
+      "share_pct": 1.77
+     },
+     {
+      "bucket": "2",
+      "accounts": 174,
+      "share_pct": 1.74
+     },
+     {
+      "bucket": "3",
+      "accounts": 201,
+      "share_pct": 2.01
+     },
+     {
+      "bucket": "4",
+      "accounts": 167,
+      "share_pct": 1.67
+     },
+     {
+      "bucket": "5",
+      "accounts": 137,
+      "share_pct": 1.37
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 715,
+      "share_pct": 7.15
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 1004,
+      "share_pct": 10.04
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 1441,
+      "share_pct": 14.41
+     },
+     {
+      "bucket": "51+",
+      "accounts": 635,
+      "share_pct": 6.35
+     }
+    ],
+    "distribution_exact": {
+     "0": 5349,
+     "1": 177,
+     "2": 174,
+     "3": 201,
+     "4": 167,
+     "5": 137,
+     "6": 146,
+     "7": 144,
+     "8": 153,
+     "9": 153,
+     "10": 119,
+     "11": 132,
+     "12": 101,
+     "13": 105,
+     "14": 105,
+     "15": 102,
+     "16": 104,
+     "17": 94,
+     "18": 89,
+     "19": 92,
+     "20": 80,
+     "21": 93,
+     "22": 82,
+     "23": 70,
+     "24": 67,
+     "25": 77,
+     "26": 67,
+     "27": 59,
+     "28": 50,
+     "29": 69,
+     "30": 56,
+     "31": 56,
+     "32": 57,
+     "33": 39,
+     "34": 38,
+     "35": 39,
+     "36": 50,
+     "37": 39,
+     "38": 44,
+     "39": 31,
+     "40": 37,
+     "41": 53,
+     "42": 31,
+     "43": 30,
+     "44": 31,
+     "45": 39,
+     "46": 20,
+     "47": 33,
+     "48": 26,
+     "49": 31,
+     "50": 27,
+     "51": 25,
+     "52": 23,
+     "53": 28,
+     "54": 19,
+     "55": 20,
+     "56": 22,
+     "57": 20,
+     "58": 15,
+     "59": 23,
+     "60": 20,
+     "61": 24,
+     "62": 14,
+     "63": 6,
+     "64": 13,
+     "65": 14,
+     "66": 10,
+     "67": 8,
+     "68": 13,
+     "69": 14,
+     "70": 7,
+     "71": 12,
+     "72": 9,
+     "73": 7,
+     "74": 6,
+     "75": 11,
+     "76": 11,
+     "77": 6,
+     "78": 10,
+     "79": 5,
+     "80": 10,
+     "81": 8,
+     "82": 9,
+     "83": 5,
+     "84": 4,
+     "85": 11,
+     "86": 3,
+     "87": 5,
+     "88": 8,
+     "89": 3,
+     "90": 13,
+     "91": 4,
+     "92": 7,
+     "93": 8,
+     "94": 7,
+     "95": 7,
+     "96": 6,
+     "97": 6,
+     "98": 3,
+     "99": 4,
+     "100": 5,
+     "101": 5,
+     "102": 4,
+     "103": 2,
+     "104": 1,
+     "105": 4,
+     "106": 2,
+     "107": 1,
+     "108": 5,
+     "109": 4,
+     "110": 5,
+     "111": 1,
+     "112": 2,
+     "113": 3,
+     "114": 1,
+     "115": 1,
+     "116": 1,
+     "117": 1,
+     "118": 2,
+     "119": 2,
+     "120": 1,
+     "121": 2,
+     "122": 2,
+     "127": 1,
+     "129": 2,
+     "130": 2,
+     "131": 1,
+     "132": 1,
+     "134": 2,
+     "135": 1,
+     "137": 1,
+     "140": 1,
+     "142": 2,
+     "143": 1,
+     "144": 2,
+     "149": 1,
+     "151": 1,
+     "152": 1,
+     "155": 1,
+     "156": 1,
+     "157": 1,
+     "158": 1,
+     "160": 2,
+     "166": 1,
+     "167": 1,
+     "168": 1,
+     "177": 1,
+     "180": 1,
+     "186": 1
+    },
+    "median_trades_to_line": 110.0,
+    "worst_trades_to_line": 19937,
+    "mean_trades_to_line": 1391.98,
+    "gross_paycheck_each_usd": 120.0,
+    "net_paycheck_each_usd": 96.0,
+    "expected_net_paycheck_per_funded_account_usd": 1137.52,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 53.49,
+    "share_hit_line_pct": 99.97,
+    "share_alive_at_cap_pct": 0.03,
+    "capped_trades": 3650530,
+    "total_trades": 13975632,
+    "share_trades_depth_capped_pct": 26.12,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t1k",
+    "principal_usd": 1000.0,
+    "fee_usd": 20.0,
+    "slice": 0.35,
+    "pass_rate": 0.32954545454545453,
+    "pass_rate_pct": 32.95,
+    "expected_net_per_funded_account_usd": 1137.52,
+    "fee_every_attempt_usd": 20.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 354.86,
+    "expected_net_per_attempt_fee_lost_only_usd": 361.46
+   },
+   "pass_rate": 0.32954545454545453,
+   "pass_rate_pct": 32.95,
+   "expected_net_per_funded_account_usd": 1137.52,
+   "fee_every_attempt_usd": 20.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 354.86,
+   "expected_net_per_attempt_fee_lost_only_usd": 361.46
+  },
+  {
+   "tier": "t1k",
+   "principal_usd": 1000.0,
+   "fee_usd": 20.0,
+   "slice": 0.4,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 10000,
+    "alive_accounts": 0,
+    "share_line_pct": 100.0,
+    "share_alive_pct": 0.0,
+    "mean_paychecks": 7.7737,
+    "median_paychecks": 0.0,
+    "best_paychecks": 140,
+    "paid_ge1": 4213,
+    "paid_ge2": 3995,
+    "paid_ge3": 3795,
+    "paid_ge5": 3387,
+    "paychecks_total": 77737,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 5787,
+      "share_pct": 57.87
+     },
+     {
+      "bucket": "1",
+      "accounts": 218,
+      "share_pct": 2.18
+     },
+     {
+      "bucket": "2",
+      "accounts": 200,
+      "share_pct": 2.0
+     },
+     {
+      "bucket": "3",
+      "accounts": 208,
+      "share_pct": 2.08
+     },
+     {
+      "bucket": "4",
+      "accounts": 200,
+      "share_pct": 2.0
+     },
+     {
+      "bucket": "5",
+      "accounts": 187,
+      "share_pct": 1.87
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 785,
+      "share_pct": 7.85
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 1017,
+      "share_pct": 10.17
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 1132,
+      "share_pct": 11.32
+     },
+     {
+      "bucket": "51+",
+      "accounts": 266,
+      "share_pct": 2.66
+     }
+    ],
+    "distribution_exact": {
+     "0": 5787,
+     "1": 218,
+     "2": 200,
+     "3": 208,
+     "4": 200,
+     "5": 187,
+     "6": 190,
+     "7": 162,
+     "8": 135,
+     "9": 149,
+     "10": 149,
+     "11": 122,
+     "12": 107,
+     "13": 118,
+     "14": 108,
+     "15": 95,
+     "16": 98,
+     "17": 110,
+     "18": 85,
+     "19": 96,
+     "20": 78,
+     "21": 60,
+     "22": 75,
+     "23": 66,
+     "24": 56,
+     "25": 80,
+     "26": 62,
+     "27": 46,
+     "28": 53,
+     "29": 55,
+     "30": 48,
+     "31": 47,
+     "32": 45,
+     "33": 30,
+     "34": 30,
+     "35": 33,
+     "36": 28,
+     "37": 43,
+     "38": 41,
+     "39": 28,
+     "40": 21,
+     "41": 20,
+     "42": 28,
+     "43": 18,
+     "44": 22,
+     "45": 23,
+     "46": 21,
+     "47": 15,
+     "48": 10,
+     "49": 14,
+     "50": 14,
+     "51": 16,
+     "52": 18,
+     "53": 15,
+     "54": 14,
+     "55": 14,
+     "56": 15,
+     "57": 16,
+     "58": 16,
+     "59": 10,
+     "60": 3,
+     "61": 5,
+     "62": 7,
+     "63": 5,
+     "64": 8,
+     "65": 7,
+     "66": 6,
+     "67": 4,
+     "68": 7,
+     "69": 6,
+     "70": 2,
+     "71": 5,
+     "72": 1,
+     "74": 2,
+     "75": 2,
+     "76": 4,
+     "77": 2,
+     "78": 6,
+     "79": 3,
+     "80": 6,
+     "81": 3,
+     "82": 2,
+     "83": 3,
+     "84": 4,
+     "87": 4,
+     "88": 1,
+     "89": 1,
+     "90": 1,
+     "91": 1,
+     "92": 3,
+     "93": 1,
+     "94": 1,
+     "96": 1,
+     "97": 2,
+     "98": 2,
+     "101": 1,
+     "104": 2,
+     "107": 1,
+     "108": 1,
+     "112": 1,
+     "114": 1,
+     "120": 2,
+     "137": 1,
+     "140": 1
+    },
+    "median_trades_to_line": 61.0,
+    "worst_trades_to_line": 13125,
+    "mean_trades_to_line": 802.11,
+    "gross_paycheck_each_usd": 120.0,
+    "net_paycheck_each_usd": 96.0,
+    "expected_net_paycheck_per_funded_account_usd": 746.28,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 57.87,
+    "share_hit_line_pct": 100.0,
+    "share_alive_at_cap_pct": 0.0,
+    "capped_trades": 2350956,
+    "total_trades": 8021148,
+    "share_trades_depth_capped_pct": 29.31,
+    "steps_run": 13125
+   },
+   "money": {
+    "tier": "t1k",
+    "principal_usd": 1000.0,
+    "fee_usd": 20.0,
+    "slice": 0.4,
+    "pass_rate": 0.32954545454545453,
+    "pass_rate_pct": 32.95,
+    "expected_net_per_funded_account_usd": 746.28,
+    "fee_every_attempt_usd": 20.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 225.93,
+    "expected_net_per_attempt_fee_lost_only_usd": 232.52
+   },
+   "pass_rate": 0.32954545454545453,
+   "pass_rate_pct": 32.95,
+   "expected_net_per_funded_account_usd": 746.28,
+   "fee_every_attempt_usd": 20.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 225.93,
+   "expected_net_per_attempt_fee_lost_only_usd": 232.52
+  },
+  {
+   "tier": "t1k",
+   "principal_usd": 1000.0,
+   "fee_usd": 20.0,
+   "slice": 0.5,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 10000,
+    "alive_accounts": 0,
+    "share_line_pct": 100.0,
+    "share_alive_pct": 0.0,
+    "mean_paychecks": 4.7038,
+    "median_paychecks": 0.0,
+    "best_paychecks": 103,
+    "paid_ge1": 3715,
+    "paid_ge2": 3418,
+    "paid_ge3": 3128,
+    "paid_ge5": 2660,
+    "paychecks_total": 47038,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 6285,
+      "share_pct": 62.85
+     },
+     {
+      "bucket": "1",
+      "accounts": 297,
+      "share_pct": 2.97
+     },
+     {
+      "bucket": "2",
+      "accounts": 290,
+      "share_pct": 2.9
+     },
+     {
+      "bucket": "3",
+      "accounts": 233,
+      "share_pct": 2.33
+     },
+     {
+      "bucket": "4",
+      "accounts": 235,
+      "share_pct": 2.35
+     },
+     {
+      "bucket": "5",
+      "accounts": 215,
+      "share_pct": 2.15
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 790,
+      "share_pct": 7.9
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 956,
+      "share_pct": 9.56
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 619,
+      "share_pct": 6.19
+     },
+     {
+      "bucket": "51+",
+      "accounts": 80,
+      "share_pct": 0.8
+     }
+    ],
+    "distribution_exact": {
+     "0": 6285,
+     "1": 297,
+     "2": 290,
+     "3": 233,
+     "4": 235,
+     "5": 215,
+     "6": 196,
+     "7": 176,
+     "8": 155,
+     "9": 137,
+     "10": 126,
+     "11": 140,
+     "12": 129,
+     "13": 115,
+     "14": 105,
+     "15": 86,
+     "16": 95,
+     "17": 87,
+     "18": 71,
+     "19": 63,
+     "20": 65,
+     "21": 67,
+     "22": 50,
+     "23": 47,
+     "24": 35,
+     "25": 48,
+     "26": 42,
+     "27": 31,
+     "28": 24,
+     "29": 27,
+     "30": 17,
+     "31": 25,
+     "32": 17,
+     "33": 26,
+     "34": 13,
+     "35": 20,
+     "36": 17,
+     "37": 20,
+     "38": 13,
+     "39": 10,
+     "40": 10,
+     "41": 9,
+     "42": 5,
+     "43": 9,
+     "44": 7,
+     "45": 5,
+     "46": 3,
+     "47": 7,
+     "48": 6,
+     "49": 3,
+     "50": 6,
+     "51": 5,
+     "52": 8,
+     "53": 2,
+     "54": 5,
+     "55": 3,
+     "56": 5,
+     "57": 5,
+     "58": 6,
+     "59": 2,
+     "60": 2,
+     "61": 3,
+     "62": 1,
+     "63": 4,
+     "64": 1,
+     "65": 1,
+     "66": 1,
+     "67": 5,
+     "68": 2,
+     "69": 2,
+     "72": 1,
+     "73": 4,
+     "74": 3,
+     "76": 2,
+     "80": 1,
+     "81": 1,
+     "82": 1,
+     "85": 1,
+     "87": 1,
+     "91": 1,
+     "103": 1
+    },
+    "median_trades_to_line": 29.0,
+    "worst_trades_to_line": 7592,
+    "mean_trades_to_line": 380.74,
+    "gross_paycheck_each_usd": 120.0,
+    "net_paycheck_each_usd": 96.0,
+    "expected_net_paycheck_per_funded_account_usd": 451.56,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 62.85,
+    "share_hit_line_pct": 100.0,
+    "share_alive_at_cap_pct": 0.0,
+    "capped_trades": 1131002,
+    "total_trades": 3807354,
+    "share_trades_depth_capped_pct": 29.71,
+    "steps_run": 7592
+   },
+   "money": {
+    "tier": "t1k",
+    "principal_usd": 1000.0,
+    "fee_usd": 20.0,
+    "slice": 0.5,
+    "pass_rate": 0.32954545454545453,
+    "pass_rate_pct": 32.95,
+    "expected_net_per_funded_account_usd": 451.56,
+    "fee_every_attempt_usd": 20.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 128.81,
+    "expected_net_per_attempt_fee_lost_only_usd": 135.4
+   },
+   "pass_rate": 0.32954545454545453,
+   "pass_rate_pct": 32.95,
+   "expected_net_per_funded_account_usd": 451.56,
+   "fee_every_attempt_usd": 20.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 128.81,
+   "expected_net_per_attempt_fee_lost_only_usd": 135.4
+  },
+  {
+   "tier": "t1k",
+   "principal_usd": 1000.0,
+   "fee_usd": 20.0,
+   "slice": 0.6,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 10000,
+    "alive_accounts": 0,
+    "share_line_pct": 100.0,
+    "share_alive_pct": 0.0,
+    "mean_paychecks": 3.1737,
+    "median_paychecks": 0.0,
+    "best_paychecks": 68,
+    "paid_ge1": 3300,
+    "paid_ge2": 2936,
+    "paid_ge3": 2644,
+    "paid_ge5": 2134,
+    "paychecks_total": 31737,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 6700,
+      "share_pct": 67.0
+     },
+     {
+      "bucket": "1",
+      "accounts": 364,
+      "share_pct": 3.64
+     },
+     {
+      "bucket": "2",
+      "accounts": 292,
+      "share_pct": 2.92
+     },
+     {
+      "bucket": "3",
+      "accounts": 253,
+      "share_pct": 2.53
+     },
+     {
+      "bucket": "4",
+      "accounts": 257,
+      "share_pct": 2.57
+     },
+     {
+      "bucket": "5",
+      "accounts": 236,
+      "share_pct": 2.36
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 824,
+      "share_pct": 8.24
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 700,
+      "share_pct": 7.0
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 364,
+      "share_pct": 3.64
+     },
+     {
+      "bucket": "51+",
+      "accounts": 10,
+      "share_pct": 0.1
+     }
+    ],
+    "distribution_exact": {
+     "0": 6700,
+     "1": 364,
+     "2": 292,
+     "3": 253,
+     "4": 257,
+     "5": 236,
+     "6": 203,
+     "7": 170,
+     "8": 171,
+     "9": 147,
+     "10": 133,
+     "11": 95,
+     "12": 104,
+     "13": 96,
+     "14": 73,
+     "15": 73,
+     "16": 75,
+     "17": 48,
+     "18": 52,
+     "19": 46,
+     "20": 38,
+     "21": 33,
+     "22": 33,
+     "23": 26,
+     "24": 21,
+     "25": 35,
+     "26": 15,
+     "27": 23,
+     "28": 12,
+     "29": 18,
+     "30": 14,
+     "31": 18,
+     "32": 14,
+     "33": 18,
+     "34": 11,
+     "35": 12,
+     "36": 13,
+     "37": 4,
+     "38": 4,
+     "39": 5,
+     "40": 7,
+     "41": 3,
+     "42": 4,
+     "43": 4,
+     "44": 3,
+     "45": 5,
+     "46": 2,
+     "47": 2,
+     "48": 3,
+     "49": 2,
+     "51": 1,
+     "52": 2,
+     "53": 1,
+     "54": 1,
+     "55": 1,
+     "62": 1,
+     "65": 1,
+     "67": 1,
+     "68": 1
+    },
+    "median_trades_to_line": 17.0,
+    "worst_trades_to_line": 4129,
+    "mean_trades_to_line": 212.34,
+    "gross_paycheck_each_usd": 120.0,
+    "net_paycheck_each_usd": 96.0,
+    "expected_net_paycheck_per_funded_account_usd": 304.68,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 67.0,
+    "share_hit_line_pct": 100.0,
+    "share_alive_at_cap_pct": 0.0,
+    "capped_trades": 791176,
+    "total_trades": 2123436,
+    "share_trades_depth_capped_pct": 37.26,
+    "steps_run": 4129
+   },
+   "money": {
+    "tier": "t1k",
+    "principal_usd": 1000.0,
+    "fee_usd": 20.0,
+    "slice": 0.6,
+    "pass_rate": 0.32954545454545453,
+    "pass_rate_pct": 32.95,
+    "expected_net_per_funded_account_usd": 304.68,
+    "fee_every_attempt_usd": 20.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 80.41,
+    "expected_net_per_attempt_fee_lost_only_usd": 87.0
+   },
+   "pass_rate": 0.32954545454545453,
+   "pass_rate_pct": 32.95,
+   "expected_net_per_funded_account_usd": 304.68,
+   "fee_every_attempt_usd": 20.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 80.41,
+   "expected_net_per_attempt_fee_lost_only_usd": 87.0
+  },
+  {
+   "tier": "t10k",
+   "principal_usd": 10000.0,
+   "fee_usd": 90.0,
+   "slice": 0.25,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 2132,
+    "alive_accounts": 7868,
+    "share_line_pct": 21.32,
+    "share_alive_pct": 78.68,
+    "mean_paychecks": 36.4278,
+    "median_paychecks": 45.0,
+    "best_paychecks": 60,
+    "paid_ge1": 7979,
+    "paid_ge2": 7976,
+    "paid_ge3": 7972,
+    "paid_ge5": 7964,
+    "paychecks_total": 364278,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 2021,
+      "share_pct": 20.21
+     },
+     {
+      "bucket": "1",
+      "accounts": 3,
+      "share_pct": 0.03
+     },
+     {
+      "bucket": "2",
+      "accounts": 4,
+      "share_pct": 0.04
+     },
+     {
+      "bucket": "3",
+      "accounts": 5,
+      "share_pct": 0.05
+     },
+     {
+      "bucket": "4",
+      "accounts": 3,
+      "share_pct": 0.03
+     },
+     {
+      "bucket": "5",
+      "accounts": 3,
+      "share_pct": 0.03
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 6,
+      "share_pct": 0.06
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 27,
+      "share_pct": 0.27
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 7020,
+      "share_pct": 70.2
+     },
+     {
+      "bucket": "51+",
+      "accounts": 908,
+      "share_pct": 9.08
+     }
+    ],
+    "distribution_exact": {
+     "0": 2021,
+     "1": 3,
+     "2": 4,
+     "3": 5,
+     "4": 3,
+     "5": 3,
+     "6": 2,
+     "8": 3,
+     "9": 1,
+     "11": 3,
+     "12": 2,
+     "14": 1,
+     "15": 4,
+     "16": 1,
+     "17": 3,
+     "18": 2,
+     "19": 3,
+     "20": 8,
+     "21": 3,
+     "22": 3,
+     "24": 4,
+     "25": 2,
+     "26": 4,
+     "27": 1,
+     "28": 1,
+     "29": 2,
+     "30": 2,
+     "31": 1,
+     "32": 4,
+     "33": 1,
+     "34": 7,
+     "35": 15,
+     "36": 32,
+     "37": 59,
+     "38": 80,
+     "39": 166,
+     "40": 237,
+     "41": 361,
+     "42": 460,
+     "43": 616,
+     "44": 732,
+     "45": 814,
+     "46": 821,
+     "47": 858,
+     "48": 719,
+     "49": 549,
+     "50": 466,
+     "51": 350,
+     "52": 219,
+     "53": 137,
+     "54": 79,
+     "55": 61,
+     "56": 34,
+     "57": 14,
+     "58": 8,
+     "59": 5,
+     "60": 1
+    },
+    "median_trades_to_line": 70.0,
+    "worst_trades_to_line": 19925,
+    "mean_trades_to_line": 655.89,
+    "gross_paycheck_each_usd": 1200.0,
+    "net_paycheck_each_usd": 960.0,
+    "expected_net_paycheck_per_funded_account_usd": 34970.69,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 20.21,
+    "share_hit_line_pct": 21.32,
+    "share_alive_at_cap_pct": 78.68,
+    "capped_trades": 156954234,
+    "total_trades": 158758347,
+    "share_trades_depth_capped_pct": 98.86,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t10k",
+    "principal_usd": 10000.0,
+    "fee_usd": 90.0,
+    "slice": 0.25,
+    "pass_rate": 0.2840909090909091,
+    "pass_rate_pct": 28.41,
+    "expected_net_per_funded_account_usd": 34970.69,
+    "fee_every_attempt_usd": 90.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 9844.86,
+    "expected_net_per_attempt_fee_lost_only_usd": 9870.42
+   },
+   "pass_rate": 0.2840909090909091,
+   "pass_rate_pct": 28.41,
+   "expected_net_per_funded_account_usd": 34970.69,
+   "fee_every_attempt_usd": 90.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 9844.86,
+   "expected_net_per_attempt_fee_lost_only_usd": 9870.42
+  },
+  {
+   "tier": "t10k",
+   "principal_usd": 10000.0,
+   "fee_usd": 90.0,
+   "slice": 0.3,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 2236,
+    "alive_accounts": 7764,
+    "share_line_pct": 22.36,
+    "share_alive_pct": 77.64,
+    "mean_paychecks": 36.6134,
+    "median_paychecks": 45.0,
+    "best_paychecks": 61,
+    "paid_ge1": 7894,
+    "paid_ge2": 7893,
+    "paid_ge3": 7889,
+    "paid_ge5": 7881,
+    "paychecks_total": 366134,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 2106,
+      "share_pct": 21.06
+     },
+     {
+      "bucket": "1",
+      "accounts": 1,
+      "share_pct": 0.01
+     },
+     {
+      "bucket": "2",
+      "accounts": 4,
+      "share_pct": 0.04
+     },
+     {
+      "bucket": "3",
+      "accounts": 4,
+      "share_pct": 0.04
+     },
+     {
+      "bucket": "4",
+      "accounts": 4,
+      "share_pct": 0.04
+     },
+     {
+      "bucket": "5",
+      "accounts": 5,
+      "share_pct": 0.05
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 13,
+      "share_pct": 0.13
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 37,
+      "share_pct": 0.37
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 6508,
+      "share_pct": 65.08
+     },
+     {
+      "bucket": "51+",
+      "accounts": 1318,
+      "share_pct": 13.18
+     }
+    ],
+    "distribution_exact": {
+     "0": 2106,
+     "1": 1,
+     "2": 4,
+     "3": 4,
+     "4": 4,
+     "5": 5,
+     "7": 1,
+     "8": 4,
+     "9": 5,
+     "10": 3,
+     "11": 4,
+     "12": 3,
+     "13": 5,
+     "14": 4,
+     "15": 4,
+     "17": 5,
+     "18": 5,
+     "19": 4,
+     "20": 3,
+     "21": 4,
+     "22": 2,
+     "23": 2,
+     "24": 2,
+     "25": 3,
+     "26": 5,
+     "27": 2,
+     "28": 1,
+     "29": 4,
+     "30": 3,
+     "31": 5,
+     "32": 1,
+     "33": 5,
+     "34": 5,
+     "35": 15,
+     "36": 16,
+     "37": 39,
+     "38": 64,
+     "39": 114,
+     "40": 190,
+     "41": 255,
+     "42": 370,
+     "43": 480,
+     "44": 652,
+     "45": 715,
+     "46": 734,
+     "47": 773,
+     "48": 762,
+     "49": 685,
+     "50": 600,
+     "51": 426,
+     "52": 339,
+     "53": 221,
+     "54": 135,
+     "55": 93,
+     "56": 52,
+     "57": 25,
+     "58": 17,
+     "59": 4,
+     "60": 4,
+     "61": 2
+    },
+    "median_trades_to_line": 70.0,
+    "worst_trades_to_line": 19897,
+    "mean_trades_to_line": 654.24,
+    "gross_paycheck_each_usd": 1200.0,
+    "net_paycheck_each_usd": 960.0,
+    "expected_net_paycheck_per_funded_account_usd": 35148.86,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 21.06,
+    "share_hit_line_pct": 22.36,
+    "share_alive_at_cap_pct": 77.64,
+    "capped_trades": 154961617,
+    "total_trades": 156742872,
+    "share_trades_depth_capped_pct": 98.86,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t10k",
+    "principal_usd": 10000.0,
+    "fee_usd": 90.0,
+    "slice": 0.3,
+    "pass_rate": 0.2840909090909091,
+    "pass_rate_pct": 28.41,
+    "expected_net_per_funded_account_usd": 35148.86,
+    "fee_every_attempt_usd": 90.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 9895.47,
+    "expected_net_per_attempt_fee_lost_only_usd": 9921.04
+   },
+   "pass_rate": 0.2840909090909091,
+   "pass_rate_pct": 28.41,
+   "expected_net_per_funded_account_usd": 35148.86,
+   "fee_every_attempt_usd": 90.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 9895.47,
+   "expected_net_per_attempt_fee_lost_only_usd": 9921.04
+  },
+  {
+   "tier": "t10k",
+   "principal_usd": 10000.0,
+   "fee_usd": 90.0,
+   "slice": 0.35,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 2199,
+    "alive_accounts": 7801,
+    "share_line_pct": 21.99,
+    "share_alive_pct": 78.01,
+    "mean_paychecks": 37.2901,
+    "median_paychecks": 46.0,
+    "best_paychecks": 62,
+    "paid_ge1": 7915,
+    "paid_ge2": 7912,
+    "paid_ge3": 7912,
+    "paid_ge5": 7911,
+    "paychecks_total": 372901,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 2085,
+      "share_pct": 20.85
+     },
+     {
+      "bucket": "1",
+      "accounts": 3,
+      "share_pct": 0.03
+     },
+     {
+      "bucket": "2",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "3",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "4",
+      "accounts": 1,
+      "share_pct": 0.01
+     },
+     {
+      "bucket": "5",
+      "accounts": 2,
+      "share_pct": 0.02
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 12,
+      "share_pct": 0.12
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 41,
+      "share_pct": 0.41
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 6152,
+      "share_pct": 61.52
+     },
+     {
+      "bucket": "51+",
+      "accounts": 1704,
+      "share_pct": 17.04
+     }
+    ],
+    "distribution_exact": {
+     "0": 2085,
+     "1": 3,
+     "4": 1,
+     "5": 2,
+     "6": 2,
+     "7": 2,
+     "8": 2,
+     "9": 4,
+     "10": 2,
+     "11": 5,
+     "12": 7,
+     "13": 4,
+     "14": 6,
+     "15": 2,
+     "16": 2,
+     "17": 5,
+     "18": 6,
+     "19": 2,
+     "20": 2,
+     "21": 1,
+     "22": 1,
+     "23": 3,
+     "24": 5,
+     "25": 7,
+     "26": 3,
+     "27": 1,
+     "28": 2,
+     "29": 3,
+     "30": 2,
+     "31": 3,
+     "32": 6,
+     "33": 3,
+     "34": 6,
+     "35": 8,
+     "36": 17,
+     "37": 21,
+     "38": 44,
+     "39": 65,
+     "40": 122,
+     "41": 218,
+     "42": 296,
+     "43": 408,
+     "44": 535,
+     "45": 655,
+     "46": 753,
+     "47": 786,
+     "48": 783,
+     "49": 753,
+     "50": 642,
+     "51": 525,
+     "52": 383,
+     "53": 288,
+     "54": 212,
+     "55": 127,
+     "56": 73,
+     "57": 46,
+     "58": 29,
+     "59": 14,
+     "60": 5,
+     "61": 1,
+     "62": 1
+    },
+    "median_trades_to_line": 68.0,
+    "worst_trades_to_line": 19103,
+    "mean_trades_to_line": 593.8,
+    "gross_paycheck_each_usd": 1200.0,
+    "net_paycheck_each_usd": 960.0,
+    "expected_net_paycheck_per_funded_account_usd": 35798.5,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 20.85,
+    "share_hit_line_pct": 21.99,
+    "share_alive_at_cap_pct": 78.01,
+    "capped_trades": 156737543,
+    "total_trades": 157325776,
+    "share_trades_depth_capped_pct": 99.63,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t10k",
+    "principal_usd": 10000.0,
+    "fee_usd": 90.0,
+    "slice": 0.35,
+    "pass_rate": 0.2840909090909091,
+    "pass_rate_pct": 28.41,
+    "expected_net_per_funded_account_usd": 35798.5,
+    "fee_every_attempt_usd": 90.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 10080.03,
+    "expected_net_per_attempt_fee_lost_only_usd": 10105.6
+   },
+   "pass_rate": 0.2840909090909091,
+   "pass_rate_pct": 28.41,
+   "expected_net_per_funded_account_usd": 35798.5,
+   "fee_every_attempt_usd": 90.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 10080.03,
+   "expected_net_per_attempt_fee_lost_only_usd": 10105.6
+  },
+  {
+   "tier": "t10k",
+   "principal_usd": 10000.0,
+   "fee_usd": 90.0,
+   "slice": 0.4,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 2278,
+    "alive_accounts": 7722,
+    "share_line_pct": 22.78,
+    "share_alive_pct": 77.22,
+    "mean_paychecks": 37.0638,
+    "median_paychecks": 46.0,
+    "best_paychecks": 61,
+    "paid_ge1": 7871,
+    "paid_ge2": 7865,
+    "paid_ge3": 7861,
+    "paid_ge5": 7857,
+    "paychecks_total": 370638,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 2129,
+      "share_pct": 21.29
+     },
+     {
+      "bucket": "1",
+      "accounts": 6,
+      "share_pct": 0.06
+     },
+     {
+      "bucket": "2",
+      "accounts": 4,
+      "share_pct": 0.04
+     },
+     {
+      "bucket": "3",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "4",
+      "accounts": 4,
+      "share_pct": 0.04
+     },
+     {
+      "bucket": "5",
+      "accounts": 4,
+      "share_pct": 0.04
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 12,
+      "share_pct": 0.12
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 36,
+      "share_pct": 0.36
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 6117,
+      "share_pct": 61.17
+     },
+     {
+      "bucket": "51+",
+      "accounts": 1688,
+      "share_pct": 16.88
+     }
+    ],
+    "distribution_exact": {
+     "0": 2129,
+     "1": 6,
+     "2": 4,
+     "4": 4,
+     "5": 4,
+     "6": 2,
+     "7": 3,
+     "8": 1,
+     "9": 3,
+     "10": 3,
+     "11": 2,
+     "12": 6,
+     "13": 4,
+     "14": 2,
+     "16": 6,
+     "17": 4,
+     "18": 4,
+     "19": 3,
+     "20": 5,
+     "21": 1,
+     "22": 2,
+     "23": 4,
+     "24": 3,
+     "25": 3,
+     "26": 6,
+     "27": 1,
+     "28": 4,
+     "29": 3,
+     "30": 1,
+     "31": 2,
+     "32": 2,
+     "33": 4,
+     "34": 6,
+     "35": 12,
+     "36": 16,
+     "37": 26,
+     "38": 49,
+     "39": 72,
+     "40": 128,
+     "41": 184,
+     "42": 284,
+     "43": 421,
+     "44": 498,
+     "45": 634,
+     "46": 759,
+     "47": 803,
+     "48": 824,
+     "49": 713,
+     "50": 652,
+     "51": 488,
+     "52": 404,
+     "53": 308,
+     "54": 182,
+     "55": 129,
+     "56": 76,
+     "57": 52,
+     "58": 27,
+     "59": 15,
+     "60": 5,
+     "61": 2
+    },
+    "median_trades_to_line": 70.0,
+    "worst_trades_to_line": 19930,
+    "mean_trades_to_line": 786.95,
+    "gross_paycheck_each_usd": 1200.0,
+    "net_paycheck_each_usd": 960.0,
+    "expected_net_paycheck_per_funded_account_usd": 35581.25,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 21.29,
+    "share_hit_line_pct": 22.78,
+    "share_alive_at_cap_pct": 77.22,
+    "capped_trades": 156229571,
+    "total_trades": 156232675,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t10k",
+    "principal_usd": 10000.0,
+    "fee_usd": 90.0,
+    "slice": 0.4,
+    "pass_rate": 0.2840909090909091,
+    "pass_rate_pct": 28.41,
+    "expected_net_per_funded_account_usd": 35581.25,
+    "fee_every_attempt_usd": 90.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 10018.31,
+    "expected_net_per_attempt_fee_lost_only_usd": 10043.88
+   },
+   "pass_rate": 0.2840909090909091,
+   "pass_rate_pct": 28.41,
+   "expected_net_per_funded_account_usd": 35581.25,
+   "fee_every_attempt_usd": 90.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 10018.31,
+   "expected_net_per_attempt_fee_lost_only_usd": 10043.88
+  },
+  {
+   "tier": "t10k",
+   "principal_usd": 10000.0,
+   "fee_usd": 90.0,
+   "slice": 0.5,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 2186,
+    "alive_accounts": 7814,
+    "share_line_pct": 21.86,
+    "share_alive_pct": 78.14,
+    "mean_paychecks": 37.4412,
+    "median_paychecks": 46.0,
+    "best_paychecks": 62,
+    "paid_ge1": 7948,
+    "paid_ge2": 7942,
+    "paid_ge3": 7941,
+    "paid_ge5": 7937,
+    "paychecks_total": 374412,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 2052,
+      "share_pct": 20.52
+     },
+     {
+      "bucket": "1",
+      "accounts": 6,
+      "share_pct": 0.06
+     },
+     {
+      "bucket": "2",
+      "accounts": 1,
+      "share_pct": 0.01
+     },
+     {
+      "bucket": "3",
+      "accounts": 2,
+      "share_pct": 0.02
+     },
+     {
+      "bucket": "4",
+      "accounts": 2,
+      "share_pct": 0.02
+     },
+     {
+      "bucket": "5",
+      "accounts": 2,
+      "share_pct": 0.02
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 16,
+      "share_pct": 0.16
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 33,
+      "share_pct": 0.33
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 6141,
+      "share_pct": 61.41
+     },
+     {
+      "bucket": "51+",
+      "accounts": 1745,
+      "share_pct": 17.45
+     }
+    ],
+    "distribution_exact": {
+     "0": 2052,
+     "1": 6,
+     "2": 1,
+     "3": 2,
+     "4": 2,
+     "5": 2,
+     "6": 3,
+     "7": 2,
+     "8": 6,
+     "9": 4,
+     "10": 1,
+     "11": 5,
+     "12": 4,
+     "13": 2,
+     "14": 2,
+     "15": 5,
+     "16": 3,
+     "17": 1,
+     "18": 5,
+     "19": 4,
+     "20": 2,
+     "21": 2,
+     "22": 4,
+     "23": 4,
+     "24": 2,
+     "25": 2,
+     "26": 3,
+     "27": 4,
+     "28": 1,
+     "29": 5,
+     "30": 2,
+     "31": 2,
+     "32": 3,
+     "33": 2,
+     "34": 6,
+     "35": 7,
+     "36": 10,
+     "37": 28,
+     "38": 40,
+     "39": 82,
+     "40": 119,
+     "41": 209,
+     "42": 332,
+     "43": 401,
+     "44": 528,
+     "45": 673,
+     "46": 734,
+     "47": 771,
+     "48": 796,
+     "49": 699,
+     "50": 670,
+     "51": 537,
+     "52": 389,
+     "53": 311,
+     "54": 198,
+     "55": 122,
+     "56": 83,
+     "57": 45,
+     "58": 36,
+     "59": 14,
+     "60": 7,
+     "61": 1,
+     "62": 2
+    },
+    "median_trades_to_line": 69.0,
+    "worst_trades_to_line": 19265,
+    "mean_trades_to_line": 717.91,
+    "gross_paycheck_each_usd": 1200.0,
+    "net_paycheck_each_usd": 960.0,
+    "expected_net_paycheck_per_funded_account_usd": 35943.55,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 20.52,
+    "share_hit_line_pct": 21.86,
+    "share_alive_at_cap_pct": 78.14,
+    "capped_trades": 157849357,
+    "total_trades": 157849357,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t10k",
+    "principal_usd": 10000.0,
+    "fee_usd": 90.0,
+    "slice": 0.5,
+    "pass_rate": 0.2840909090909091,
+    "pass_rate_pct": 28.41,
+    "expected_net_per_funded_account_usd": 35943.55,
+    "fee_every_attempt_usd": 90.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 10121.24,
+    "expected_net_per_attempt_fee_lost_only_usd": 10146.8
+   },
+   "pass_rate": 0.2840909090909091,
+   "pass_rate_pct": 28.41,
+   "expected_net_per_funded_account_usd": 35943.55,
+   "fee_every_attempt_usd": 90.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 10121.24,
+   "expected_net_per_attempt_fee_lost_only_usd": 10146.8
+  },
+  {
+   "tier": "t10k",
+   "principal_usd": 10000.0,
+   "fee_usd": 90.0,
+   "slice": 0.6,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 2186,
+    "alive_accounts": 7814,
+    "share_line_pct": 21.86,
+    "share_alive_pct": 78.14,
+    "mean_paychecks": 37.4412,
+    "median_paychecks": 46.0,
+    "best_paychecks": 62,
+    "paid_ge1": 7948,
+    "paid_ge2": 7942,
+    "paid_ge3": 7941,
+    "paid_ge5": 7937,
+    "paychecks_total": 374412,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 2052,
+      "share_pct": 20.52
+     },
+     {
+      "bucket": "1",
+      "accounts": 6,
+      "share_pct": 0.06
+     },
+     {
+      "bucket": "2",
+      "accounts": 1,
+      "share_pct": 0.01
+     },
+     {
+      "bucket": "3",
+      "accounts": 2,
+      "share_pct": 0.02
+     },
+     {
+      "bucket": "4",
+      "accounts": 2,
+      "share_pct": 0.02
+     },
+     {
+      "bucket": "5",
+      "accounts": 2,
+      "share_pct": 0.02
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 16,
+      "share_pct": 0.16
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 33,
+      "share_pct": 0.33
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 6141,
+      "share_pct": 61.41
+     },
+     {
+      "bucket": "51+",
+      "accounts": 1745,
+      "share_pct": 17.45
+     }
+    ],
+    "distribution_exact": {
+     "0": 2052,
+     "1": 6,
+     "2": 1,
+     "3": 2,
+     "4": 2,
+     "5": 2,
+     "6": 3,
+     "7": 2,
+     "8": 6,
+     "9": 4,
+     "10": 1,
+     "11": 5,
+     "12": 4,
+     "13": 2,
+     "14": 2,
+     "15": 5,
+     "16": 3,
+     "17": 1,
+     "18": 5,
+     "19": 4,
+     "20": 2,
+     "21": 2,
+     "22": 4,
+     "23": 4,
+     "24": 2,
+     "25": 2,
+     "26": 3,
+     "27": 4,
+     "28": 1,
+     "29": 5,
+     "30": 2,
+     "31": 2,
+     "32": 3,
+     "33": 2,
+     "34": 6,
+     "35": 7,
+     "36": 10,
+     "37": 28,
+     "38": 40,
+     "39": 82,
+     "40": 119,
+     "41": 209,
+     "42": 332,
+     "43": 401,
+     "44": 528,
+     "45": 673,
+     "46": 734,
+     "47": 771,
+     "48": 796,
+     "49": 699,
+     "50": 670,
+     "51": 537,
+     "52": 389,
+     "53": 311,
+     "54": 198,
+     "55": 122,
+     "56": 83,
+     "57": 45,
+     "58": 36,
+     "59": 14,
+     "60": 7,
+     "61": 1,
+     "62": 2
+    },
+    "median_trades_to_line": 69.0,
+    "worst_trades_to_line": 19265,
+    "mean_trades_to_line": 717.91,
+    "gross_paycheck_each_usd": 1200.0,
+    "net_paycheck_each_usd": 960.0,
+    "expected_net_paycheck_per_funded_account_usd": 35943.55,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 20.52,
+    "share_hit_line_pct": 21.86,
+    "share_alive_at_cap_pct": 78.14,
+    "capped_trades": 157849357,
+    "total_trades": 157849357,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t10k",
+    "principal_usd": 10000.0,
+    "fee_usd": 90.0,
+    "slice": 0.6,
+    "pass_rate": 0.2840909090909091,
+    "pass_rate_pct": 28.41,
+    "expected_net_per_funded_account_usd": 35943.55,
+    "fee_every_attempt_usd": 90.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 10121.24,
+    "expected_net_per_attempt_fee_lost_only_usd": 10146.8
+   },
+   "pass_rate": 0.2840909090909091,
+   "pass_rate_pct": 28.41,
+   "expected_net_per_funded_account_usd": 35943.55,
+   "fee_every_attempt_usd": 90.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 10121.24,
+   "expected_net_per_attempt_fee_lost_only_usd": 10146.8
+  },
+  {
+   "tier": "t25k",
+   "principal_usd": 25000.0,
+   "fee_usd": 250.0,
+   "slice": 0.25,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 193,
+    "alive_accounts": 9807,
+    "share_line_pct": 1.93,
+    "share_alive_pct": 98.07,
+    "mean_paychecks": 17.691,
+    "median_paychecks": 18.0,
+    "best_paychecks": 24,
+    "paid_ge1": 9807,
+    "paid_ge2": 9807,
+    "paid_ge3": 9807,
+    "paid_ge5": 9807,
+    "paychecks_total": 176910,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 193,
+      "share_pct": 1.93
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "3",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "4",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "5",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 9212,
+      "share_pct": 92.12
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 595,
+      "share_pct": 5.95
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "0": 193,
+     "12": 1,
+     "13": 14,
+     "14": 110,
+     "15": 406,
+     "16": 1056,
+     "17": 2010,
+     "18": 2440,
+     "19": 2042,
+     "20": 1133,
+     "21": 467,
+     "22": 110,
+     "23": 17,
+     "24": 1
+    },
+    "median_trades_to_line": 187.0,
+    "worst_trades_to_line": 1154,
+    "mean_trades_to_line": 241.37,
+    "gross_paycheck_each_usd": 3000.0,
+    "net_paycheck_each_usd": 2400.0,
+    "expected_net_paycheck_per_funded_account_usd": 42458.4,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 1.93,
+    "share_hit_line_pct": 1.93,
+    "share_alive_at_cap_pct": 98.07,
+    "capped_trades": 196186585,
+    "total_trades": 196186585,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t25k",
+    "principal_usd": 25000.0,
+    "fee_usd": 250.0,
+    "slice": 0.25,
+    "pass_rate": 0.375,
+    "pass_rate_pct": 37.5,
+    "expected_net_per_funded_account_usd": 42458.4,
+    "fee_every_attempt_usd": 250.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+    "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+   },
+   "pass_rate": 0.375,
+   "pass_rate_pct": 37.5,
+   "expected_net_per_funded_account_usd": 42458.4,
+   "fee_every_attempt_usd": 250.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+   "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+  },
+  {
+   "tier": "t25k",
+   "principal_usd": 25000.0,
+   "fee_usd": 250.0,
+   "slice": 0.3,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 193,
+    "alive_accounts": 9807,
+    "share_line_pct": 1.93,
+    "share_alive_pct": 98.07,
+    "mean_paychecks": 17.691,
+    "median_paychecks": 18.0,
+    "best_paychecks": 24,
+    "paid_ge1": 9807,
+    "paid_ge2": 9807,
+    "paid_ge3": 9807,
+    "paid_ge5": 9807,
+    "paychecks_total": 176910,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 193,
+      "share_pct": 1.93
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "3",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "4",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "5",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 9212,
+      "share_pct": 92.12
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 595,
+      "share_pct": 5.95
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "0": 193,
+     "12": 1,
+     "13": 14,
+     "14": 110,
+     "15": 406,
+     "16": 1056,
+     "17": 2010,
+     "18": 2440,
+     "19": 2042,
+     "20": 1133,
+     "21": 467,
+     "22": 110,
+     "23": 17,
+     "24": 1
+    },
+    "median_trades_to_line": 187.0,
+    "worst_trades_to_line": 1154,
+    "mean_trades_to_line": 241.37,
+    "gross_paycheck_each_usd": 3000.0,
+    "net_paycheck_each_usd": 2400.0,
+    "expected_net_paycheck_per_funded_account_usd": 42458.4,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 1.93,
+    "share_hit_line_pct": 1.93,
+    "share_alive_at_cap_pct": 98.07,
+    "capped_trades": 196186585,
+    "total_trades": 196186585,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t25k",
+    "principal_usd": 25000.0,
+    "fee_usd": 250.0,
+    "slice": 0.3,
+    "pass_rate": 0.375,
+    "pass_rate_pct": 37.5,
+    "expected_net_per_funded_account_usd": 42458.4,
+    "fee_every_attempt_usd": 250.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+    "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+   },
+   "pass_rate": 0.375,
+   "pass_rate_pct": 37.5,
+   "expected_net_per_funded_account_usd": 42458.4,
+   "fee_every_attempt_usd": 250.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+   "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+  },
+  {
+   "tier": "t25k",
+   "principal_usd": 25000.0,
+   "fee_usd": 250.0,
+   "slice": 0.35,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 193,
+    "alive_accounts": 9807,
+    "share_line_pct": 1.93,
+    "share_alive_pct": 98.07,
+    "mean_paychecks": 17.691,
+    "median_paychecks": 18.0,
+    "best_paychecks": 24,
+    "paid_ge1": 9807,
+    "paid_ge2": 9807,
+    "paid_ge3": 9807,
+    "paid_ge5": 9807,
+    "paychecks_total": 176910,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 193,
+      "share_pct": 1.93
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "3",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "4",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "5",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 9212,
+      "share_pct": 92.12
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 595,
+      "share_pct": 5.95
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "0": 193,
+     "12": 1,
+     "13": 14,
+     "14": 110,
+     "15": 406,
+     "16": 1056,
+     "17": 2010,
+     "18": 2440,
+     "19": 2042,
+     "20": 1133,
+     "21": 467,
+     "22": 110,
+     "23": 17,
+     "24": 1
+    },
+    "median_trades_to_line": 187.0,
+    "worst_trades_to_line": 1154,
+    "mean_trades_to_line": 241.37,
+    "gross_paycheck_each_usd": 3000.0,
+    "net_paycheck_each_usd": 2400.0,
+    "expected_net_paycheck_per_funded_account_usd": 42458.4,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 1.93,
+    "share_hit_line_pct": 1.93,
+    "share_alive_at_cap_pct": 98.07,
+    "capped_trades": 196186585,
+    "total_trades": 196186585,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t25k",
+    "principal_usd": 25000.0,
+    "fee_usd": 250.0,
+    "slice": 0.35,
+    "pass_rate": 0.375,
+    "pass_rate_pct": 37.5,
+    "expected_net_per_funded_account_usd": 42458.4,
+    "fee_every_attempt_usd": 250.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+    "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+   },
+   "pass_rate": 0.375,
+   "pass_rate_pct": 37.5,
+   "expected_net_per_funded_account_usd": 42458.4,
+   "fee_every_attempt_usd": 250.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+   "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+  },
+  {
+   "tier": "t25k",
+   "principal_usd": 25000.0,
+   "fee_usd": 250.0,
+   "slice": 0.4,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 193,
+    "alive_accounts": 9807,
+    "share_line_pct": 1.93,
+    "share_alive_pct": 98.07,
+    "mean_paychecks": 17.691,
+    "median_paychecks": 18.0,
+    "best_paychecks": 24,
+    "paid_ge1": 9807,
+    "paid_ge2": 9807,
+    "paid_ge3": 9807,
+    "paid_ge5": 9807,
+    "paychecks_total": 176910,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 193,
+      "share_pct": 1.93
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "3",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "4",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "5",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 9212,
+      "share_pct": 92.12
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 595,
+      "share_pct": 5.95
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "0": 193,
+     "12": 1,
+     "13": 14,
+     "14": 110,
+     "15": 406,
+     "16": 1056,
+     "17": 2010,
+     "18": 2440,
+     "19": 2042,
+     "20": 1133,
+     "21": 467,
+     "22": 110,
+     "23": 17,
+     "24": 1
+    },
+    "median_trades_to_line": 187.0,
+    "worst_trades_to_line": 1154,
+    "mean_trades_to_line": 241.37,
+    "gross_paycheck_each_usd": 3000.0,
+    "net_paycheck_each_usd": 2400.0,
+    "expected_net_paycheck_per_funded_account_usd": 42458.4,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 1.93,
+    "share_hit_line_pct": 1.93,
+    "share_alive_at_cap_pct": 98.07,
+    "capped_trades": 196186585,
+    "total_trades": 196186585,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t25k",
+    "principal_usd": 25000.0,
+    "fee_usd": 250.0,
+    "slice": 0.4,
+    "pass_rate": 0.375,
+    "pass_rate_pct": 37.5,
+    "expected_net_per_funded_account_usd": 42458.4,
+    "fee_every_attempt_usd": 250.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+    "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+   },
+   "pass_rate": 0.375,
+   "pass_rate_pct": 37.5,
+   "expected_net_per_funded_account_usd": 42458.4,
+   "fee_every_attempt_usd": 250.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+   "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+  },
+  {
+   "tier": "t25k",
+   "principal_usd": 25000.0,
+   "fee_usd": 250.0,
+   "slice": 0.5,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 193,
+    "alive_accounts": 9807,
+    "share_line_pct": 1.93,
+    "share_alive_pct": 98.07,
+    "mean_paychecks": 17.691,
+    "median_paychecks": 18.0,
+    "best_paychecks": 24,
+    "paid_ge1": 9807,
+    "paid_ge2": 9807,
+    "paid_ge3": 9807,
+    "paid_ge5": 9807,
+    "paychecks_total": 176910,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 193,
+      "share_pct": 1.93
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "3",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "4",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "5",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 9212,
+      "share_pct": 92.12
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 595,
+      "share_pct": 5.95
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "0": 193,
+     "12": 1,
+     "13": 14,
+     "14": 110,
+     "15": 406,
+     "16": 1056,
+     "17": 2010,
+     "18": 2440,
+     "19": 2042,
+     "20": 1133,
+     "21": 467,
+     "22": 110,
+     "23": 17,
+     "24": 1
+    },
+    "median_trades_to_line": 187.0,
+    "worst_trades_to_line": 1154,
+    "mean_trades_to_line": 241.37,
+    "gross_paycheck_each_usd": 3000.0,
+    "net_paycheck_each_usd": 2400.0,
+    "expected_net_paycheck_per_funded_account_usd": 42458.4,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 1.93,
+    "share_hit_line_pct": 1.93,
+    "share_alive_at_cap_pct": 98.07,
+    "capped_trades": 196186585,
+    "total_trades": 196186585,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t25k",
+    "principal_usd": 25000.0,
+    "fee_usd": 250.0,
+    "slice": 0.5,
+    "pass_rate": 0.375,
+    "pass_rate_pct": 37.5,
+    "expected_net_per_funded_account_usd": 42458.4,
+    "fee_every_attempt_usd": 250.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+    "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+   },
+   "pass_rate": 0.375,
+   "pass_rate_pct": 37.5,
+   "expected_net_per_funded_account_usd": 42458.4,
+   "fee_every_attempt_usd": 250.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+   "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+  },
+  {
+   "tier": "t25k",
+   "principal_usd": 25000.0,
+   "fee_usd": 250.0,
+   "slice": 0.6,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 193,
+    "alive_accounts": 9807,
+    "share_line_pct": 1.93,
+    "share_alive_pct": 98.07,
+    "mean_paychecks": 17.691,
+    "median_paychecks": 18.0,
+    "best_paychecks": 24,
+    "paid_ge1": 9807,
+    "paid_ge2": 9807,
+    "paid_ge3": 9807,
+    "paid_ge5": 9807,
+    "paychecks_total": 176910,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 193,
+      "share_pct": 1.93
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "3",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "4",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "5",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 9212,
+      "share_pct": 92.12
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 595,
+      "share_pct": 5.95
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "0": 193,
+     "12": 1,
+     "13": 14,
+     "14": 110,
+     "15": 406,
+     "16": 1056,
+     "17": 2010,
+     "18": 2440,
+     "19": 2042,
+     "20": 1133,
+     "21": 467,
+     "22": 110,
+     "23": 17,
+     "24": 1
+    },
+    "median_trades_to_line": 187.0,
+    "worst_trades_to_line": 1154,
+    "mean_trades_to_line": 241.37,
+    "gross_paycheck_each_usd": 3000.0,
+    "net_paycheck_each_usd": 2400.0,
+    "expected_net_paycheck_per_funded_account_usd": 42458.4,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 1.93,
+    "share_hit_line_pct": 1.93,
+    "share_alive_at_cap_pct": 98.07,
+    "capped_trades": 196186585,
+    "total_trades": 196186585,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t25k",
+    "principal_usd": 25000.0,
+    "fee_usd": 250.0,
+    "slice": 0.6,
+    "pass_rate": 0.375,
+    "pass_rate_pct": 37.5,
+    "expected_net_per_funded_account_usd": 42458.4,
+    "fee_every_attempt_usd": 250.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+    "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+   },
+   "pass_rate": 0.375,
+   "pass_rate_pct": 37.5,
+   "expected_net_per_funded_account_usd": 42458.4,
+   "fee_every_attempt_usd": 250.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+   "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+  },
+  {
+   "tier": "t100k",
+   "principal_usd": 100000.0,
+   "fee_usd": 1000.0,
+   "slice": 0.25,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 0,
+    "alive_accounts": 10000,
+    "share_line_pct": 0.0,
+    "share_alive_pct": 100.0,
+    "mean_paychecks": 3.382,
+    "median_paychecks": 3.0,
+    "best_paychecks": 5,
+    "paid_ge1": 10000,
+    "paid_ge2": 10000,
+    "paid_ge3": 9870,
+    "paid_ge5": 17,
+    "paychecks_total": 33820,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 130,
+      "share_pct": 1.3
+     },
+     {
+      "bucket": "3",
+      "accounts": 5937,
+      "share_pct": 59.37
+     },
+     {
+      "bucket": "4",
+      "accounts": 3916,
+      "share_pct": 39.16
+     },
+     {
+      "bucket": "5",
+      "accounts": 17,
+      "share_pct": 0.17
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "2": 130,
+     "3": 5937,
+     "4": 3916,
+     "5": 17
+    },
+    "median_trades_to_line": null,
+    "worst_trades_to_line": null,
+    "mean_trades_to_line": null,
+    "gross_paycheck_each_usd": 12000.0,
+    "net_paycheck_each_usd": 9600.0,
+    "expected_net_paycheck_per_funded_account_usd": 32467.2,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 0.0,
+    "share_hit_line_pct": 0.0,
+    "share_alive_at_cap_pct": 100.0,
+    "capped_trades": 200000000,
+    "total_trades": 200000000,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t100k",
+    "principal_usd": 100000.0,
+    "fee_usd": 1000.0,
+    "slice": 0.25,
+    "pass_rate": 0.26136363636363635,
+    "pass_rate_pct": 26.14,
+    "expected_net_per_funded_account_usd": 32467.2,
+    "fee_every_attempt_usd": 1000.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+    "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+   },
+   "pass_rate": 0.26136363636363635,
+   "pass_rate_pct": 26.14,
+   "expected_net_per_funded_account_usd": 32467.2,
+   "fee_every_attempt_usd": 1000.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+   "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+  },
+  {
+   "tier": "t100k",
+   "principal_usd": 100000.0,
+   "fee_usd": 1000.0,
+   "slice": 0.3,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 0,
+    "alive_accounts": 10000,
+    "share_line_pct": 0.0,
+    "share_alive_pct": 100.0,
+    "mean_paychecks": 3.382,
+    "median_paychecks": 3.0,
+    "best_paychecks": 5,
+    "paid_ge1": 10000,
+    "paid_ge2": 10000,
+    "paid_ge3": 9870,
+    "paid_ge5": 17,
+    "paychecks_total": 33820,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 130,
+      "share_pct": 1.3
+     },
+     {
+      "bucket": "3",
+      "accounts": 5937,
+      "share_pct": 59.37
+     },
+     {
+      "bucket": "4",
+      "accounts": 3916,
+      "share_pct": 39.16
+     },
+     {
+      "bucket": "5",
+      "accounts": 17,
+      "share_pct": 0.17
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "2": 130,
+     "3": 5937,
+     "4": 3916,
+     "5": 17
+    },
+    "median_trades_to_line": null,
+    "worst_trades_to_line": null,
+    "mean_trades_to_line": null,
+    "gross_paycheck_each_usd": 12000.0,
+    "net_paycheck_each_usd": 9600.0,
+    "expected_net_paycheck_per_funded_account_usd": 32467.2,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 0.0,
+    "share_hit_line_pct": 0.0,
+    "share_alive_at_cap_pct": 100.0,
+    "capped_trades": 200000000,
+    "total_trades": 200000000,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t100k",
+    "principal_usd": 100000.0,
+    "fee_usd": 1000.0,
+    "slice": 0.3,
+    "pass_rate": 0.26136363636363635,
+    "pass_rate_pct": 26.14,
+    "expected_net_per_funded_account_usd": 32467.2,
+    "fee_every_attempt_usd": 1000.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+    "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+   },
+   "pass_rate": 0.26136363636363635,
+   "pass_rate_pct": 26.14,
+   "expected_net_per_funded_account_usd": 32467.2,
+   "fee_every_attempt_usd": 1000.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+   "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+  },
+  {
+   "tier": "t100k",
+   "principal_usd": 100000.0,
+   "fee_usd": 1000.0,
+   "slice": 0.35,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 0,
+    "alive_accounts": 10000,
+    "share_line_pct": 0.0,
+    "share_alive_pct": 100.0,
+    "mean_paychecks": 3.382,
+    "median_paychecks": 3.0,
+    "best_paychecks": 5,
+    "paid_ge1": 10000,
+    "paid_ge2": 10000,
+    "paid_ge3": 9870,
+    "paid_ge5": 17,
+    "paychecks_total": 33820,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 130,
+      "share_pct": 1.3
+     },
+     {
+      "bucket": "3",
+      "accounts": 5937,
+      "share_pct": 59.37
+     },
+     {
+      "bucket": "4",
+      "accounts": 3916,
+      "share_pct": 39.16
+     },
+     {
+      "bucket": "5",
+      "accounts": 17,
+      "share_pct": 0.17
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "2": 130,
+     "3": 5937,
+     "4": 3916,
+     "5": 17
+    },
+    "median_trades_to_line": null,
+    "worst_trades_to_line": null,
+    "mean_trades_to_line": null,
+    "gross_paycheck_each_usd": 12000.0,
+    "net_paycheck_each_usd": 9600.0,
+    "expected_net_paycheck_per_funded_account_usd": 32467.2,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 0.0,
+    "share_hit_line_pct": 0.0,
+    "share_alive_at_cap_pct": 100.0,
+    "capped_trades": 200000000,
+    "total_trades": 200000000,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t100k",
+    "principal_usd": 100000.0,
+    "fee_usd": 1000.0,
+    "slice": 0.35,
+    "pass_rate": 0.26136363636363635,
+    "pass_rate_pct": 26.14,
+    "expected_net_per_funded_account_usd": 32467.2,
+    "fee_every_attempt_usd": 1000.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+    "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+   },
+   "pass_rate": 0.26136363636363635,
+   "pass_rate_pct": 26.14,
+   "expected_net_per_funded_account_usd": 32467.2,
+   "fee_every_attempt_usd": 1000.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+   "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+  },
+  {
+   "tier": "t100k",
+   "principal_usd": 100000.0,
+   "fee_usd": 1000.0,
+   "slice": 0.4,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 0,
+    "alive_accounts": 10000,
+    "share_line_pct": 0.0,
+    "share_alive_pct": 100.0,
+    "mean_paychecks": 3.382,
+    "median_paychecks": 3.0,
+    "best_paychecks": 5,
+    "paid_ge1": 10000,
+    "paid_ge2": 10000,
+    "paid_ge3": 9870,
+    "paid_ge5": 17,
+    "paychecks_total": 33820,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 130,
+      "share_pct": 1.3
+     },
+     {
+      "bucket": "3",
+      "accounts": 5937,
+      "share_pct": 59.37
+     },
+     {
+      "bucket": "4",
+      "accounts": 3916,
+      "share_pct": 39.16
+     },
+     {
+      "bucket": "5",
+      "accounts": 17,
+      "share_pct": 0.17
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "2": 130,
+     "3": 5937,
+     "4": 3916,
+     "5": 17
+    },
+    "median_trades_to_line": null,
+    "worst_trades_to_line": null,
+    "mean_trades_to_line": null,
+    "gross_paycheck_each_usd": 12000.0,
+    "net_paycheck_each_usd": 9600.0,
+    "expected_net_paycheck_per_funded_account_usd": 32467.2,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 0.0,
+    "share_hit_line_pct": 0.0,
+    "share_alive_at_cap_pct": 100.0,
+    "capped_trades": 200000000,
+    "total_trades": 200000000,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t100k",
+    "principal_usd": 100000.0,
+    "fee_usd": 1000.0,
+    "slice": 0.4,
+    "pass_rate": 0.26136363636363635,
+    "pass_rate_pct": 26.14,
+    "expected_net_per_funded_account_usd": 32467.2,
+    "fee_every_attempt_usd": 1000.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+    "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+   },
+   "pass_rate": 0.26136363636363635,
+   "pass_rate_pct": 26.14,
+   "expected_net_per_funded_account_usd": 32467.2,
+   "fee_every_attempt_usd": 1000.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+   "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+  },
+  {
+   "tier": "t100k",
+   "principal_usd": 100000.0,
+   "fee_usd": 1000.0,
+   "slice": 0.5,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 0,
+    "alive_accounts": 10000,
+    "share_line_pct": 0.0,
+    "share_alive_pct": 100.0,
+    "mean_paychecks": 3.382,
+    "median_paychecks": 3.0,
+    "best_paychecks": 5,
+    "paid_ge1": 10000,
+    "paid_ge2": 10000,
+    "paid_ge3": 9870,
+    "paid_ge5": 17,
+    "paychecks_total": 33820,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 130,
+      "share_pct": 1.3
+     },
+     {
+      "bucket": "3",
+      "accounts": 5937,
+      "share_pct": 59.37
+     },
+     {
+      "bucket": "4",
+      "accounts": 3916,
+      "share_pct": 39.16
+     },
+     {
+      "bucket": "5",
+      "accounts": 17,
+      "share_pct": 0.17
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "2": 130,
+     "3": 5937,
+     "4": 3916,
+     "5": 17
+    },
+    "median_trades_to_line": null,
+    "worst_trades_to_line": null,
+    "mean_trades_to_line": null,
+    "gross_paycheck_each_usd": 12000.0,
+    "net_paycheck_each_usd": 9600.0,
+    "expected_net_paycheck_per_funded_account_usd": 32467.2,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 0.0,
+    "share_hit_line_pct": 0.0,
+    "share_alive_at_cap_pct": 100.0,
+    "capped_trades": 200000000,
+    "total_trades": 200000000,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t100k",
+    "principal_usd": 100000.0,
+    "fee_usd": 1000.0,
+    "slice": 0.5,
+    "pass_rate": 0.26136363636363635,
+    "pass_rate_pct": 26.14,
+    "expected_net_per_funded_account_usd": 32467.2,
+    "fee_every_attempt_usd": 1000.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+    "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+   },
+   "pass_rate": 0.26136363636363635,
+   "pass_rate_pct": 26.14,
+   "expected_net_per_funded_account_usd": 32467.2,
+   "fee_every_attempt_usd": 1000.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+   "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+  },
+  {
+   "tier": "t100k",
+   "principal_usd": 100000.0,
+   "fee_usd": 1000.0,
+   "slice": 0.6,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 0,
+    "alive_accounts": 10000,
+    "share_line_pct": 0.0,
+    "share_alive_pct": 100.0,
+    "mean_paychecks": 3.382,
+    "median_paychecks": 3.0,
+    "best_paychecks": 5,
+    "paid_ge1": 10000,
+    "paid_ge2": 10000,
+    "paid_ge3": 9870,
+    "paid_ge5": 17,
+    "paychecks_total": 33820,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 130,
+      "share_pct": 1.3
+     },
+     {
+      "bucket": "3",
+      "accounts": 5937,
+      "share_pct": 59.37
+     },
+     {
+      "bucket": "4",
+      "accounts": 3916,
+      "share_pct": 39.16
+     },
+     {
+      "bucket": "5",
+      "accounts": 17,
+      "share_pct": 0.17
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "2": 130,
+     "3": 5937,
+     "4": 3916,
+     "5": 17
+    },
+    "median_trades_to_line": null,
+    "worst_trades_to_line": null,
+    "mean_trades_to_line": null,
+    "gross_paycheck_each_usd": 12000.0,
+    "net_paycheck_each_usd": 9600.0,
+    "expected_net_paycheck_per_funded_account_usd": 32467.2,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 0.0,
+    "share_hit_line_pct": 0.0,
+    "share_alive_at_cap_pct": 100.0,
+    "capped_trades": 200000000,
+    "total_trades": 200000000,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t100k",
+    "principal_usd": 100000.0,
+    "fee_usd": 1000.0,
+    "slice": 0.6,
+    "pass_rate": 0.26136363636363635,
+    "pass_rate_pct": 26.14,
+    "expected_net_per_funded_account_usd": 32467.2,
+    "fee_every_attempt_usd": 1000.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+    "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+   },
+   "pass_rate": 0.26136363636363635,
+   "pass_rate_pct": 26.14,
+   "expected_net_per_funded_account_usd": 32467.2,
+   "fee_every_attempt_usd": 1000.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+   "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+  }
+ ],
+ "best_by_tier": [
+  {
+   "tier": "t1k",
+   "principal_usd": 1000.0,
+   "slice": 0.25,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 9022,
+    "alive_accounts": 978,
+    "share_line_pct": 90.22,
+    "share_alive_pct": 9.78,
+    "mean_paychecks": 33.8619,
+    "median_paychecks": 10.0,
+    "best_paychecks": 157,
+    "paid_ge1": 5736,
+    "paid_ge2": 5653,
+    "paid_ge3": 5581,
+    "paid_ge5": 5407,
+    "paychecks_total": 338619,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 4264,
+      "share_pct": 42.64
+     },
+     {
+      "bucket": "1",
+      "accounts": 83,
+      "share_pct": 0.83
+     },
+     {
+      "bucket": "2",
+      "accounts": 72,
+      "share_pct": 0.72
+     },
+     {
+      "bucket": "3",
+      "accounts": 81,
+      "share_pct": 0.81
+     },
+     {
+      "bucket": "4",
+      "accounts": 93,
+      "share_pct": 0.93
+     },
+     {
+      "bucket": "5",
+      "accounts": 77,
+      "share_pct": 0.77
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 367,
+      "share_pct": 3.67
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 629,
+      "share_pct": 6.29
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 1486,
+      "share_pct": 14.86
+     },
+     {
+      "bucket": "51+",
+      "accounts": 2848,
+      "share_pct": 28.48
+     }
+    ],
+    "distribution_exact": {
+     "0": 4264,
+     "1": 83,
+     "2": 72,
+     "3": 81,
+     "4": 93,
+     "5": 77,
+     "6": 79,
+     "7": 84,
+     "8": 77,
+     "9": 69,
+     "10": 58,
+     "11": 66,
+     "12": 69,
+     "13": 63,
+     "14": 74,
+     "15": 66,
+     "16": 67,
+     "17": 56,
+     "18": 49,
+     "19": 63,
+     "20": 56,
+     "21": 60,
+     "22": 64,
+     "23": 52,
+     "24": 60,
+     "25": 54,
+     "26": 58,
+     "27": 62,
+     "28": 55,
+     "29": 67,
+     "30": 62,
+     "31": 53,
+     "32": 49,
+     "33": 55,
+     "34": 46,
+     "35": 42,
+     "36": 57,
+     "37": 50,
+     "38": 41,
+     "39": 49,
+     "40": 51,
+     "41": 47,
+     "42": 48,
+     "43": 34,
+     "44": 39,
+     "45": 39,
+     "46": 42,
+     "47": 53,
+     "48": 33,
+     "49": 35,
+     "50": 29,
+     "51": 45,
+     "52": 42,
+     "53": 31,
+     "54": 47,
+     "55": 40,
+     "56": 44,
+     "57": 35,
+     "58": 42,
+     "59": 37,
+     "60": 43,
+     "61": 39,
+     "62": 34,
+     "63": 31,
+     "64": 32,
+     "65": 38,
+     "66": 30,
+     "67": 29,
+     "68": 35,
+     "69": 25,
+     "70": 33,
+     "71": 29,
+     "72": 34,
+     "73": 23,
+     "74": 23,
+     "75": 31,
+     "76": 31,
+     "77": 30,
+     "78": 24,
+     "79": 24,
+     "80": 20,
+     "81": 27,
+     "82": 33,
+     "83": 27,
+     "84": 26,
+     "85": 27,
+     "86": 27,
+     "87": 24,
+     "88": 23,
+     "89": 28,
+     "90": 27,
+     "91": 15,
+     "92": 22,
+     "93": 32,
+     "94": 15,
+     "95": 21,
+     "96": 18,
+     "97": 16,
+     "98": 23,
+     "99": 30,
+     "100": 28,
+     "101": 20,
+     "102": 14,
+     "103": 26,
+     "104": 14,
+     "105": 20,
+     "106": 21,
+     "107": 22,
+     "108": 18,
+     "109": 26,
+     "110": 18,
+     "111": 33,
+     "112": 25,
+     "113": 35,
+     "114": 37,
+     "115": 25,
+     "116": 44,
+     "117": 30,
+     "118": 38,
+     "119": 48,
+     "120": 60,
+     "121": 52,
+     "122": 51,
+     "123": 45,
+     "124": 64,
+     "125": 47,
+     "126": 49,
+     "127": 32,
+     "128": 51,
+     "129": 44,
+     "130": 46,
+     "131": 34,
+     "132": 37,
+     "133": 28,
+     "134": 35,
+     "135": 22,
+     "136": 26,
+     "137": 25,
+     "138": 19,
+     "139": 12,
+     "140": 19,
+     "141": 8,
+     "142": 9,
+     "143": 9,
+     "144": 7,
+     "145": 2,
+     "146": 3,
+     "147": 4,
+     "151": 1,
+     "153": 1,
+     "155": 1,
+     "157": 1
+    },
+    "median_trades_to_line": 861.5,
+    "worst_trades_to_line": 20000,
+    "mean_trades_to_line": 3938.54,
+    "gross_paycheck_each_usd": 120.0,
+    "net_paycheck_each_usd": 96.0,
+    "expected_net_paycheck_per_funded_account_usd": 3250.74,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 42.64,
+    "share_hit_line_pct": 90.22,
+    "share_alive_at_cap_pct": 9.78,
+    "capped_trades": 10197534,
+    "total_trades": 55093470,
+    "share_trades_depth_capped_pct": 18.51,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t1k",
+    "principal_usd": 1000.0,
+    "fee_usd": 20.0,
+    "slice": 0.25,
+    "pass_rate": 0.32954545454545453,
+    "pass_rate_pct": 32.95,
+    "expected_net_per_funded_account_usd": 3250.74,
+    "fee_every_attempt_usd": 20.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 1051.27,
+    "expected_net_per_attempt_fee_lost_only_usd": 1057.86
+   },
+   "tied_best_slices": [
+    0.25
+   ],
+   "fee_usd": 20.0,
+   "pass_rate": 0.32954545454545453,
+   "pass_rate_pct": 32.95,
+   "expected_net_per_funded_account_usd": 3250.74,
+   "fee_every_attempt_usd": 20.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 1051.27,
+   "expected_net_per_attempt_fee_lost_only_usd": 1057.86
+  },
+  {
+   "tier": "t10k",
+   "principal_usd": 10000.0,
+   "slice": 0.5,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 2186,
+    "alive_accounts": 7814,
+    "share_line_pct": 21.86,
+    "share_alive_pct": 78.14,
+    "mean_paychecks": 37.4412,
+    "median_paychecks": 46.0,
+    "best_paychecks": 62,
+    "paid_ge1": 7948,
+    "paid_ge2": 7942,
+    "paid_ge3": 7941,
+    "paid_ge5": 7937,
+    "paychecks_total": 374412,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 2052,
+      "share_pct": 20.52
+     },
+     {
+      "bucket": "1",
+      "accounts": 6,
+      "share_pct": 0.06
+     },
+     {
+      "bucket": "2",
+      "accounts": 1,
+      "share_pct": 0.01
+     },
+     {
+      "bucket": "3",
+      "accounts": 2,
+      "share_pct": 0.02
+     },
+     {
+      "bucket": "4",
+      "accounts": 2,
+      "share_pct": 0.02
+     },
+     {
+      "bucket": "5",
+      "accounts": 2,
+      "share_pct": 0.02
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 16,
+      "share_pct": 0.16
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 33,
+      "share_pct": 0.33
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 6141,
+      "share_pct": 61.41
+     },
+     {
+      "bucket": "51+",
+      "accounts": 1745,
+      "share_pct": 17.45
+     }
+    ],
+    "distribution_exact": {
+     "0": 2052,
+     "1": 6,
+     "2": 1,
+     "3": 2,
+     "4": 2,
+     "5": 2,
+     "6": 3,
+     "7": 2,
+     "8": 6,
+     "9": 4,
+     "10": 1,
+     "11": 5,
+     "12": 4,
+     "13": 2,
+     "14": 2,
+     "15": 5,
+     "16": 3,
+     "17": 1,
+     "18": 5,
+     "19": 4,
+     "20": 2,
+     "21": 2,
+     "22": 4,
+     "23": 4,
+     "24": 2,
+     "25": 2,
+     "26": 3,
+     "27": 4,
+     "28": 1,
+     "29": 5,
+     "30": 2,
+     "31": 2,
+     "32": 3,
+     "33": 2,
+     "34": 6,
+     "35": 7,
+     "36": 10,
+     "37": 28,
+     "38": 40,
+     "39": 82,
+     "40": 119,
+     "41": 209,
+     "42": 332,
+     "43": 401,
+     "44": 528,
+     "45": 673,
+     "46": 734,
+     "47": 771,
+     "48": 796,
+     "49": 699,
+     "50": 670,
+     "51": 537,
+     "52": 389,
+     "53": 311,
+     "54": 198,
+     "55": 122,
+     "56": 83,
+     "57": 45,
+     "58": 36,
+     "59": 14,
+     "60": 7,
+     "61": 1,
+     "62": 2
+    },
+    "median_trades_to_line": 69.0,
+    "worst_trades_to_line": 19265,
+    "mean_trades_to_line": 717.91,
+    "gross_paycheck_each_usd": 1200.0,
+    "net_paycheck_each_usd": 960.0,
+    "expected_net_paycheck_per_funded_account_usd": 35943.55,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 20.52,
+    "share_hit_line_pct": 21.86,
+    "share_alive_at_cap_pct": 78.14,
+    "capped_trades": 157849357,
+    "total_trades": 157849357,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t10k",
+    "principal_usd": 10000.0,
+    "fee_usd": 90.0,
+    "slice": 0.5,
+    "pass_rate": 0.2840909090909091,
+    "pass_rate_pct": 28.41,
+    "expected_net_per_funded_account_usd": 35943.55,
+    "fee_every_attempt_usd": 90.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 10121.24,
+    "expected_net_per_attempt_fee_lost_only_usd": 10146.8
+   },
+   "tied_best_slices": [
+    0.5,
+    0.6
+   ],
+   "fee_usd": 90.0,
+   "pass_rate": 0.2840909090909091,
+   "pass_rate_pct": 28.41,
+   "expected_net_per_funded_account_usd": 35943.55,
+   "fee_every_attempt_usd": 90.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 10121.24,
+   "expected_net_per_attempt_fee_lost_only_usd": 10146.8
+  },
+  {
+   "tier": "t25k",
+   "principal_usd": 25000.0,
+   "slice": 0.25,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 193,
+    "alive_accounts": 9807,
+    "share_line_pct": 1.93,
+    "share_alive_pct": 98.07,
+    "mean_paychecks": 17.691,
+    "median_paychecks": 18.0,
+    "best_paychecks": 24,
+    "paid_ge1": 9807,
+    "paid_ge2": 9807,
+    "paid_ge3": 9807,
+    "paid_ge5": 9807,
+    "paychecks_total": 176910,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 193,
+      "share_pct": 1.93
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "3",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "4",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "5",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 9212,
+      "share_pct": 92.12
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 595,
+      "share_pct": 5.95
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "0": 193,
+     "12": 1,
+     "13": 14,
+     "14": 110,
+     "15": 406,
+     "16": 1056,
+     "17": 2010,
+     "18": 2440,
+     "19": 2042,
+     "20": 1133,
+     "21": 467,
+     "22": 110,
+     "23": 17,
+     "24": 1
+    },
+    "median_trades_to_line": 187.0,
+    "worst_trades_to_line": 1154,
+    "mean_trades_to_line": 241.37,
+    "gross_paycheck_each_usd": 3000.0,
+    "net_paycheck_each_usd": 2400.0,
+    "expected_net_paycheck_per_funded_account_usd": 42458.4,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 1.93,
+    "share_hit_line_pct": 1.93,
+    "share_alive_at_cap_pct": 98.07,
+    "capped_trades": 196186585,
+    "total_trades": 196186585,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t25k",
+    "principal_usd": 25000.0,
+    "fee_usd": 250.0,
+    "slice": 0.25,
+    "pass_rate": 0.375,
+    "pass_rate_pct": 37.5,
+    "expected_net_per_funded_account_usd": 42458.4,
+    "fee_every_attempt_usd": 250.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+    "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+   },
+   "tied_best_slices": [
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fee_usd": 250.0,
+   "pass_rate": 0.375,
+   "pass_rate_pct": 37.5,
+   "expected_net_per_funded_account_usd": 42458.4,
+   "fee_every_attempt_usd": 250.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 15671.9,
+   "expected_net_per_attempt_fee_lost_only_usd": 15765.65
+  },
+  {
+   "tier": "t100k",
+   "principal_usd": 100000.0,
+   "slice": 0.25,
+   "mc": {
+    "accounts": 10000,
+    "line_accounts": 0,
+    "alive_accounts": 10000,
+    "share_line_pct": 0.0,
+    "share_alive_pct": 100.0,
+    "mean_paychecks": 3.382,
+    "median_paychecks": 3.0,
+    "best_paychecks": 5,
+    "paid_ge1": 10000,
+    "paid_ge2": 10000,
+    "paid_ge3": 9870,
+    "paid_ge5": 17,
+    "paychecks_total": 33820,
+    "distribution": [
+     {
+      "bucket": "0",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "1",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "2",
+      "accounts": 130,
+      "share_pct": 1.3
+     },
+     {
+      "bucket": "3",
+      "accounts": 5937,
+      "share_pct": 59.37
+     },
+     {
+      "bucket": "4",
+      "accounts": 3916,
+      "share_pct": 39.16
+     },
+     {
+      "bucket": "5",
+      "accounts": 17,
+      "share_pct": 0.17
+     },
+     {
+      "bucket": "6-10",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "11-20",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "21-50",
+      "accounts": 0,
+      "share_pct": 0.0
+     },
+     {
+      "bucket": "51+",
+      "accounts": 0,
+      "share_pct": 0.0
+     }
+    ],
+    "distribution_exact": {
+     "2": 130,
+     "3": 5937,
+     "4": 3916,
+     "5": 17
+    },
+    "median_trades_to_line": null,
+    "worst_trades_to_line": null,
+    "mean_trades_to_line": null,
+    "gross_paycheck_each_usd": 12000.0,
+    "net_paycheck_each_usd": 9600.0,
+    "expected_net_paycheck_per_funded_account_usd": 32467.2,
+    "trades_to_line_note": "Only accounts that hit the loss line; alive accounts are at the trade cap.",
+    "share_pay_nothing_pct": 0.0,
+    "share_hit_line_pct": 0.0,
+    "share_alive_at_cap_pct": 100.0,
+    "capped_trades": 200000000,
+    "total_trades": 200000000,
+    "share_trades_depth_capped_pct": 100.0,
+    "steps_run": 20000
+   },
+   "money": {
+    "tier": "t100k",
+    "principal_usd": 100000.0,
+    "fee_usd": 1000.0,
+    "slice": 0.25,
+    "pass_rate": 0.26136363636363635,
+    "pass_rate_pct": 26.14,
+    "expected_net_per_funded_account_usd": 32467.2,
+    "fee_every_attempt_usd": 1000.0,
+    "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+    "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+   },
+   "tied_best_slices": [
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fee_usd": 1000.0,
+   "pass_rate": 0.26136363636363635,
+   "pass_rate_pct": 26.14,
+   "expected_net_per_funded_account_usd": 32467.2,
+   "fee_every_attempt_usd": 1000.0,
+   "expected_net_per_attempt_fee_every_attempt_usd": 7485.75,
+   "expected_net_per_attempt_fee_lost_only_usd": 7747.11
+  }
+ ],
+ "best_vs_live": [
+  {
+   "tier": "t1k",
+   "principal_usd": 1000.0,
+   "best_slice": 0.25,
+   "best_net_attempt_usd": 1051.27,
+   "observed_live_slice": 0.29525,
+   "observed_live_slice_pct": 29.525,
+   "observed_live_net_attempt_usd": 618.96,
+   "best_minus_observed_live_usd": 432.31,
+   "filtered_live_slice": 1.0,
+   "filtered_live_slice_pct": 100.0,
+   "filtered_live_net_attempt_usd": 19.99,
+   "best_minus_filtered_live_usd": 1031.28,
+   "needs_change_vs_filtered_live": true
+  },
+  {
+   "tier": "t10k",
+   "principal_usd": 10000.0,
+   "best_slice": 0.5,
+   "best_net_attempt_usd": 10121.24,
+   "observed_live_slice": 0.29525,
+   "observed_live_slice_pct": 29.525,
+   "observed_live_net_attempt_usd": 9945.44,
+   "best_minus_observed_live_usd": 175.8,
+   "filtered_live_slice": 0.5,
+   "filtered_live_slice_pct": 50.0,
+   "filtered_live_net_attempt_usd": 10121.24,
+   "best_minus_filtered_live_usd": 0.0,
+   "needs_change_vs_filtered_live": false
+  },
+  {
+   "tier": "t25k",
+   "principal_usd": 25000.0,
+   "best_slice": 0.25,
+   "best_net_attempt_usd": 15671.9,
+   "observed_live_slice": 0.29525,
+   "observed_live_slice_pct": 29.525,
+   "observed_live_net_attempt_usd": 15671.9,
+   "best_minus_observed_live_usd": 0.0,
+   "filtered_live_slice": 0.2,
+   "filtered_live_slice_pct": 20.0,
+   "filtered_live_net_attempt_usd": 15671.9,
+   "best_minus_filtered_live_usd": 0.0,
+   "needs_change_vs_filtered_live": false
+  },
+  {
+   "tier": "t100k",
+   "principal_usd": 100000.0,
+   "best_slice": 0.25,
+   "best_net_attempt_usd": 7485.75,
+   "observed_live_slice": 0.29525,
+   "observed_live_slice_pct": 29.525,
+   "observed_live_net_attempt_usd": 7485.75,
+   "best_minus_observed_live_usd": 0.0,
+   "filtered_live_slice": 0.05,
+   "filtered_live_slice_pct": 5.0,
+   "filtered_live_net_attempt_usd": 7485.75,
+   "best_minus_filtered_live_usd": 0.0,
+   "needs_change_vs_filtered_live": false
+  }
+ ],
+ "verdict_lines": [
+  "$1,000.00 -> 25% (clear best).",
+  "$10,000.00 -> 50% (tied best: 50%, 60%; keep live 50.000% -- same net per attempt because the depth cap binds).",
+  "$25,000.00 -> 25% (tied best: 25%, 30%, 35%, 40%, 50%, 60%; keep live 20.000% -- same net per attempt because the depth cap binds).",
+  "$100,000.00 -> 25% (tied best: 25%, 30%, 35%, 40%, 50%, 60%; keep live 5.000% -- same net per attempt because the depth cap binds).",
+  "Against the filtered live base slot, change size: $1,000.00 cut from 100.000% to 25% and gain $1,031.28 per attempt.",
+  "No change needed against the filtered live base: $10,000.00 live filtered 50.000% (same net, cap binds); $25,000.00 live filtered 20.000% (same net, cap binds); $100,000.00 live filtered 5.000% (same net, cap binds).",
+  "Higher-tier slices are ties because the depth cap is the real position limit; changing the slice percentage there does not change the dollars traded."
+ ]
+}

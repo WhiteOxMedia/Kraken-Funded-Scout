@@ -1,0 +1,491 @@
+{
+  "format": "scout_sequence_avaxdip_cushion_guard_result_v1",
+  "kind": "sequence_avaxdip_cushion_guard_watchpath_contest",
+  "created_at": "2026-12-23T01:06:05+00:00",
+  "batch": "rambo",
+  "worker": "Rambo",
+  "paper_only": true,
+  "sent": false,
+  "phone_push": false,
+  "live_config_changed": false,
+  "live_jobs_touched": false,
+  "coin": "AVAXUSD",
+  "tape_days": 263,
+  "start_days_used": 263,
+  "rule": {
+    "window_min": 15,
+    "dip_pct": 2.5,
+    "pullback_pct": 0.625,
+    "push_usd": 0.1,
+    "wait_cap_min": 90,
+    "goal_pct": 12.0,
+    "stop_pct": 2.0,
+    "hold_min": 90
+  },
+  "cushion": {
+    "line_balance_usd": 990.0,
+    "slot_above_line_usd": 1000.0,
+    "slot_at_or_below_line_usd": 500.0,
+    "why": "Floor is $970; a full $1,000 stop at -2% plus spread loses about $20.35, so $990 is the round line about one full stop loss above the floor."
+  },
+  "old_goal5_record": {
+    "label": "Old record: goal +5% control (not rerun)",
+    "goal_pct": 5.0,
+    "slot": "full $1,000",
+    "summary": {
+      "passes": 170,
+      "starts": 263,
+      "pass_pct": 64.6388,
+      "median_days": 75.2649,
+      "worst_days": 137.0507,
+      "floor_touches": 6,
+      "net_usd_full": 428.9475,
+      "mean_net_usd": 117.9985,
+      "trades": 39
+    },
+    "unseen": {
+      "net_usd": 100.04,
+      "trades": 6,
+      "starts8_passes": 0,
+      "starts8_starts": 8,
+      "starts8_floors": 0,
+      "starts_all39_passes": 0,
+      "starts_all39_starts": 39,
+      "starts_all39_floors": 0,
+      "worst_balance": 992.7657
+    },
+    "source": "f467c7a / 876d76c"
+  },
+  "results": {
+    "control": {
+      "key": "control",
+      "label": "Control: full $1,000 slot always",
+      "mode": "control",
+      "summary": {
+        "starts": 263,
+        "passes": 170,
+        "pass_pct": 64.6388,
+        "median_days": 55.7542,
+        "best_days": 2.2542,
+        "worst_days": 123.15,
+        "best_net_usd": 167.2657,
+        "worst_net_usd": -20.3485,
+        "median_net_usd": 127.1092,
+        "mean_net_usd": 119.5245,
+        "total_net_usd": 31434.95,
+        "floor_touches": 6,
+        "trades_total_all_starts": 2204,
+        "trades_median_per_start": 9.0,
+        "trades_mean_per_start": 8.3802,
+        "trades_min_per_start": 1,
+        "trades_max_per_start": 17,
+        "result_counts": {
+          "PASS": 170,
+          "FAIL_floor": 6,
+          "FAIL_no_target": 87
+        },
+        "days_all_median": 52.7542
+      },
+      "full_tape": {
+        "trades": 39,
+        "outcomes": {
+          "time": 34,
+          "stop": 5
+        },
+        "order_counts": {
+          "full": 39
+        },
+        "trades_by_entry_month": {
+          "2026-01": 7,
+          "2026-02": 10,
+          "2026-03": 1,
+          "2026-04": 1,
+          "2026-05": 2,
+          "2026-06": 9,
+          "2026-08": 5,
+          "2026-09": 4
+        },
+        "net_usd": 445.9266,
+        "final_balance": 1445.9266,
+        "worst_balance": 997.2477
+      },
+      "unseen": {
+        "full_tape": {
+          "trades": 6,
+          "outcomes": {
+            "time": 6
+          },
+          "net_usd": 100.04,
+          "final_balance": 1100.04,
+          "worst_balance": 992.7657
+        },
+        "starts8": {
+          "starts": 8,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days": null,
+          "best_days": null,
+          "worst_days": null,
+          "best_net_usd": 100.04,
+          "worst_net_usd": 59.5709,
+          "median_net_usd": 59.5709,
+          "mean_net_usd": 69.8004,
+          "total_net_usd": 558.4033,
+          "floor_touches": 0,
+          "trades_total_all_starts": 35,
+          "trades_median_per_start": 4.0,
+          "trades_mean_per_start": 4.375,
+          "trades_min_per_start": 3,
+          "trades_max_per_start": 6,
+          "result_counts": {
+            "FAIL_no_target": 8
+          },
+          "days_all_median": null
+        },
+        "starts_all39": {
+          "starts": 39,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days": null,
+          "best_days": null,
+          "worst_days": null,
+          "best_net_usd": 100.04,
+          "worst_net_usd": 39.0509,
+          "median_net_usd": 59.5709,
+          "mean_net_usd": 69.1007,
+          "total_net_usd": 2694.9261,
+          "floor_touches": 0,
+          "trades_total_all_starts": 169,
+          "trades_median_per_start": 4.0,
+          "trades_mean_per_start": 4.3333,
+          "trades_min_per_start": 2,
+          "trades_max_per_start": 6,
+          "result_counts": {
+            "FAIL_no_target": 39
+          },
+          "days_all_median": null
+        }
+      }
+    },
+    "cushion": {
+      "key": "cushion",
+      "label": "Cushion guard: half slot at $990 or below",
+      "mode": "cushion",
+      "summary": {
+        "starts": 263,
+        "passes": 171,
+        "pass_pct": 65.019,
+        "median_days": 56.2542,
+        "best_days": 2.2542,
+        "worst_days": 123.15,
+        "best_net_usd": 167.2657,
+        "worst_net_usd": -28.0627,
+        "median_net_usd": 127.1092,
+        "mean_net_usd": 120.0061,
+        "total_net_usd": 31561.6021,
+        "floor_touches": 5,
+        "trades_total_all_starts": 2221,
+        "trades_median_per_start": 9.0,
+        "trades_mean_per_start": 8.4449,
+        "trades_min_per_start": 1,
+        "trades_max_per_start": 17,
+        "result_counts": {
+          "PASS": 171,
+          "FAIL_floor": 5,
+          "FAIL_no_target": 87
+        },
+        "days_all_median": 53.7542
+      },
+      "full_tape": {
+        "trades": 39,
+        "outcomes": {
+          "time": 34,
+          "stop": 5
+        },
+        "order_counts": {
+          "full": 39
+        },
+        "trades_by_entry_month": {
+          "2026-01": 7,
+          "2026-02": 10,
+          "2026-03": 1,
+          "2026-04": 1,
+          "2026-05": 2,
+          "2026-06": 9,
+          "2026-08": 5,
+          "2026-09": 4
+        },
+        "net_usd": 445.9266,
+        "final_balance": 1445.9266,
+        "worst_balance": 997.2477
+      },
+      "unseen": {
+        "full_tape": {
+          "trades": 6,
+          "outcomes": {
+            "time": 6
+          },
+          "net_usd": 100.04,
+          "final_balance": 1100.04,
+          "worst_balance": 992.7657
+        },
+        "starts8": {
+          "starts": 8,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days": null,
+          "best_days": null,
+          "worst_days": null,
+          "best_net_usd": 100.04,
+          "worst_net_usd": 59.5709,
+          "median_net_usd": 59.5709,
+          "mean_net_usd": 69.8004,
+          "total_net_usd": 558.4033,
+          "floor_touches": 0,
+          "trades_total_all_starts": 35,
+          "trades_median_per_start": 4.0,
+          "trades_mean_per_start": 4.375,
+          "trades_min_per_start": 3,
+          "trades_max_per_start": 6,
+          "result_counts": {
+            "FAIL_no_target": 8
+          },
+          "days_all_median": null
+        },
+        "starts_all39": {
+          "starts": 39,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days": null,
+          "best_days": null,
+          "worst_days": null,
+          "best_net_usd": 100.04,
+          "worst_net_usd": 39.0509,
+          "median_net_usd": 59.5709,
+          "mean_net_usd": 69.1007,
+          "total_net_usd": 2694.9261,
+          "floor_touches": 0,
+          "trades_total_all_starts": 169,
+          "trades_median_per_start": 4.0,
+          "trades_mean_per_start": 4.3333,
+          "trades_min_per_start": 2,
+          "trades_max_per_start": 6,
+          "result_counts": {
+            "FAIL_no_target": 39
+          },
+          "days_all_median": null
+        }
+      }
+    },
+    "half": {
+      "key": "half",
+      "label": "Half slot always ($500) - reference",
+      "mode": "half",
+      "summary": {
+        "starts": 263,
+        "passes": 156,
+        "pass_pct": 59.3156,
+        "median_days": 138.317,
+        "best_days": 104.2799,
+        "worst_days": 196.2799,
+        "best_net_usd": 136.2992,
+        "worst_net_usd": 19.5255,
+        "median_net_usd": 123.7879,
+        "mean_net_usd": 94.9502,
+        "total_net_usd": 24971.8943,
+        "floor_touches": 0,
+        "trades_total_all_starts": 3754,
+        "trades_median_per_start": 16.0,
+        "trades_mean_per_start": 14.2738,
+        "trades_min_per_start": 2,
+        "trades_max_per_start": 25,
+        "result_counts": {
+          "PASS": 156,
+          "FAIL_no_target": 107
+        },
+        "days_all_median": 138.317
+      },
+      "full_tape": {
+        "trades": 39,
+        "outcomes": {
+          "time": 34,
+          "stop": 5
+        },
+        "order_counts": {
+          "half": 39
+        },
+        "trades_by_entry_month": {
+          "2026-01": 7,
+          "2026-02": 10,
+          "2026-03": 1,
+          "2026-04": 1,
+          "2026-05": 2,
+          "2026-06": 9,
+          "2026-08": 5,
+          "2026-09": 4
+        },
+        "net_usd": 222.9633,
+        "final_balance": 1222.9633,
+        "worst_balance": 998.6238
+      },
+      "unseen": {
+        "full_tape": {
+          "trades": 6,
+          "outcomes": {
+            "time": 6
+          },
+          "net_usd": 50.02,
+          "final_balance": 1050.02,
+          "worst_balance": 996.3829
+        },
+        "starts8": {
+          "starts": 8,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days": null,
+          "best_days": null,
+          "worst_days": null,
+          "best_net_usd": 50.02,
+          "worst_net_usd": 29.7854,
+          "median_net_usd": 29.7854,
+          "mean_net_usd": 34.9002,
+          "total_net_usd": 279.2014,
+          "floor_touches": 0,
+          "trades_total_all_starts": 35,
+          "trades_median_per_start": 4.0,
+          "trades_mean_per_start": 4.375,
+          "trades_min_per_start": 3,
+          "trades_max_per_start": 6,
+          "result_counts": {
+            "FAIL_no_target": 8
+          },
+          "days_all_median": null
+        },
+        "starts_all39": {
+          "starts": 39,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days": null,
+          "best_days": null,
+          "worst_days": null,
+          "best_net_usd": 50.02,
+          "worst_net_usd": 19.5255,
+          "median_net_usd": 29.7854,
+          "mean_net_usd": 34.5503,
+          "total_net_usd": 1347.4619,
+          "floor_touches": 0,
+          "trades_total_all_starts": 169,
+          "trades_median_per_start": 4.0,
+          "trades_mean_per_start": 4.3333,
+          "trades_min_per_start": 2,
+          "trades_max_per_start": 6,
+          "result_counts": {
+            "FAIL_no_target": 39
+          },
+          "days_all_median": null
+        }
+      }
+    }
+  },
+  "cushion_changed_starts": [
+    {
+      "start_day": 33,
+      "start_date": "2026-02-03",
+      "control": {
+        "pass": false,
+        "result": "FAIL_floor",
+        "floor": true,
+        "trades": 2,
+        "net_usd": -20.3485,
+        "worst_balance": 962.9889
+      },
+      "cushion": {
+        "pass": false,
+        "result": "FAIL_floor",
+        "floor": true,
+        "trades": 4,
+        "net_usd": -28.0627,
+        "worst_balance": 963.9972
+      }
+    },
+    {
+      "start_day": 34,
+      "start_date": "2026-02-04",
+      "control": {
+        "pass": false,
+        "result": "FAIL_floor",
+        "floor": true,
+        "trades": 2,
+        "net_usd": -20.3485,
+        "worst_balance": 962.9889
+      },
+      "cushion": {
+        "pass": false,
+        "result": "FAIL_floor",
+        "floor": true,
+        "trades": 4,
+        "net_usd": -28.0627,
+        "worst_balance": 963.9972
+      }
+    },
+    {
+      "start_day": 35,
+      "start_date": "2026-02-05",
+      "control": {
+        "pass": false,
+        "result": "FAIL_floor",
+        "floor": true,
+        "trades": 2,
+        "net_usd": -20.3485,
+        "worst_balance": 962.9889
+      },
+      "cushion": {
+        "pass": false,
+        "result": "FAIL_floor",
+        "floor": true,
+        "trades": 4,
+        "net_usd": -28.0627,
+        "worst_balance": 963.9972
+      }
+    },
+    {
+      "start_day": 156,
+      "start_date": "2026-06-06",
+      "control": {
+        "pass": false,
+        "result": "FAIL_floor",
+        "floor": true,
+        "trades": 2,
+        "net_usd": -20.3485,
+        "worst_balance": 969.4398
+      },
+      "cushion": {
+        "pass": true,
+        "result": "PASS",
+        "floor": false,
+        "trades": 13,
+        "net_usd": 129.4462,
+        "worst_balance": 974.5457
+      }
+    }
+  ],
+  "verdicts": {
+    "cushion": {
+      "verdict": "better",
+      "passes_delta": 1,
+      "pass_pct_delta": 0.3802,
+      "floor_delta": -1,
+      "full_net_delta": 0.0,
+      "mean_net_delta": 0.4816,
+      "changed_starts_count": 4
+    }
+  },
+  "controls": [
+    "AVAXUSD only; real watch-row path; own spread 0.0348%; one position; no swap. Current rule: frozen entry, goal +12%, stop -2%, hold 90m.",
+    "Frozen entry: 15m drop 2.5%, pullback 0.625%, push $0.10, wait cap 90m. All 263 start days on the continuous tape (2026-01-01..2026-09-20).",
+    "Cushion guard: full $1,000 slot while balance > $990; half slot ($500) when balance is $990 or below. Half-slot reference: $500 at all times. Control: full $1,000 at all times.",
+    "Why $990: floor is $970; a full $1,000 stop at -2% plus spread loses about $20.35, so $990 is the round line about one full stop loss above the floor.",
+    "Contest path: start $1,000, target +12%, floor -3%; floor checked on worst open mark and realised close; pass = target before any floor touch. Tape end before target/floor = FAIL_no_target.",
+    "Old goal +5% row is prior record only (f467c7a / 876d76c), not rerun. Unseen half is the old 39-day slice loaded alone: full-tape unseen net/trades/worst, 8 sample starts and all 39 unseen start days."
+  ]
+}

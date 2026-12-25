@@ -1,0 +1,82 @@
+{
+ "generated_at_utc": "2026-12-23T13:24:53+00:00",
+ "source_progress": {
+  "file": "progress_new_coins_2026_12_22.json",
+  "updated": "2026-12-23T13:24:45+00:00",
+  "days_of_tape": 132.6,
+  "calls_per_second": 0.77
+ },
+ "source_pair_order": "pairs40.json minus OLD_43; starts after DOLOUSD",
+ "excluded": {
+  "done_pairs": [
+   "ADXUSD",
+   "BADGERUSD",
+   "C98USD",
+   "COPMUSD",
+   "CORNUSD",
+   "FRNTUSD",
+   "NODEUSD",
+   "SN53USD",
+   "SUNUSD",
+   "TBTCUSD",
+   "XLAUSD",
+   "XU3O8USD"
+  ],
+  "active_pair": [
+   "DOLOUSD"
+  ]
+ },
+ "remaining_pairs": 525,
+ "remaining_pair_days": 54256.5,
+ "minute_tape_days": 132.6,
+ "shards": {
+  "rainforest": {
+   "count": 176,
+   "pair_days": 18125.4,
+   "share_pct": 33.41,
+   "first": "DOSUSD",
+   "last": "PAXGUSD",
+   "est_calls_remaining": 12068,
+   "est_hours_at_measured_rate": 4.35
+  },
+  "rocky": {
+   "count": 171,
+   "pair_days": 18015.6,
+   "share_pct": 33.2,
+   "first": "PEAQUSD",
+   "last": "WINGSUSD",
+   "est_calls_remaining": 12932,
+   "est_hours_at_measured_rate": 4.67
+  },
+  "rambo": {
+   "count": 178,
+   "pair_days": 18115.4,
+   "share_pct": 33.39,
+   "first": "WINUSD",
+   "last": "DOGUSD",
+   "est_calls_remaining": 24207,
+   "est_hours_at_measured_rate": 8.73
+  }
+ },
+ "outputs": {
+  "rainforest": {
+   "tag": "new_coins_2026_12_22",
+   "db": "sandbox/sandbox_new_coins_2026_12_22.db",
+   "progress": "sandbox/progress_new_coins_2026_12_22.json",
+   "log": "sandbox/logs/backfill_new_coins_2026_12_22.log",
+   "action": "leave pid 27580 unchanged; do not write"
+  },
+  "rocky": {
+   "tag": "new_coins_2026_12_23_rocky",
+   "db": "sandbox/sandbox_new_coins_2026_12_23_rocky.db",
+   "progress": "sandbox/progress_new_coins_2026_12_23_rocky.json",
+   "log": "sandbox/logs/backfill_new_coins_2026_12_23_rocky.log"
+  },
+  "rambo": {
+   "tag": "new_coins_2026_12_23_rambo",
+   "db": "sandbox/sandbox_new_coins_2026_12_23_rambo.db",
+   "progress": "sandbox/progress_new_coins_2026_12_23_rambo.json",
+   "log": "sandbox/logs/backfill_new_coins_2026_12_23_rambo.log"
+  }
+ }
+}

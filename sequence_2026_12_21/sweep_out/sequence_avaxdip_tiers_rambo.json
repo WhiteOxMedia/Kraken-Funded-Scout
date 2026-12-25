@@ -1,0 +1,408 @@
+{
+  "format": "scout_sequence_avaxdip_tiers_result_v1",
+  "kind": "sequence_avaxdip_tiers_depth_entry_quarters",
+  "created_at": "2026-12-21T20:04:26.151445+00:00",
+  "batch": "rambo",
+  "worker": "Rambo",
+  "paper_only": true,
+  "live_config_changed": false,
+  "book_started": false,
+  "tape": {
+    "file": "race_bars_back.npz",
+    "start": "2026-01-01",
+    "end": "2026-08-12",
+    "unseen_days": 224,
+    "tune_days": 112,
+    "test_days": 112,
+    "read_days_92_122": false
+  },
+  "setup": {
+    "coin": "AVAXUSD",
+    "pattern": "dip",
+    "window_min": 15,
+    "entry_move_pct": 2.5,
+    "pullback_frac": 0.25,
+    "pullback_pct": 0.625,
+    "stop_pct": 2.5,
+    "goal_pct": 5.0,
+    "hold_min": 60,
+    "cost_rt": 0.0008,
+    "min_trades_per_half": 10,
+    "shuffle_runs": 20,
+    "shuffle_seed_base": 20261221
+  },
+  "volume_data": {
+    "bars_ok": 170924,
+    "volume_nonzero_bars": 170924,
+    "base_vol_median": 13.290292,
+    "dollar_vol_median": 112.89,
+    "dollar_vol_p90": 3747.08,
+    "dollar_vol_p99": 39587.19,
+    "frac_bars_usd_ge_5k": 0.0799,
+    "frac_bars_usd_ge_25k": 0.0164,
+    "frac_bars_usd_ge_100k": 0.0027,
+    "source": "race_bars_back.npz AVAXUSD_V/BV/SV/N/OK, built from Kraken public prints_back.db by sandbox/race_build_back.py",
+    "sandbox_race_depth_crosscheck": {
+      "file": "sandbox/race_depth.json",
+      "window": "2026-08-13..2026-12-31 (outside this tape window)",
+      "med_usd": 393.9865491836301,
+      "p10_usd": 14.784801499692001,
+      "frac_min_usd_5k": 0.1572615551402474,
+      "frac_min_usd_25k": 0.03239403574346901
+    }
+  },
+  "depth_data_statement": "The saved tape does contain AVAX volume: AVAXUSD_V (base AVAX units per minute), AVAXUSD_BV, AVAXUSD_SV, AVAXUSD_N and OK. Used AVAXUSD_V and AVAXUSD_C from race_bars_back.npz. The sandbox depth files (race_depth.json, depth_summary.json, depth_monthly.csv) cover Sep-Dec 2026 and are outside this Jan-Aug tape window, so they were not used for fills.",
+  "tiers": [
+    {
+      "quarters_pay": 4,
+      "quarters_total": 4,
+      "tier": "10k",
+      "start_usd": 10000.0,
+      "slots": 2,
+      "slot_usd": 5000.0,
+      "order_usd": 5000.0,
+      "push_usd_config": 0.5,
+      "depth_usd_config": 25000.0,
+      "fee_rt": 0.0008,
+      "fill": "plain_open_fill",
+      "fill_detail": "entry at next 1m bar open; exit at goal/stop level or hold-close; no depth cap",
+      "tune_trades": 29,
+      "tune_net_pct": 0.729138,
+      "test_trades": 19,
+      "test_net_pct": 1.117533,
+      "all_trades": 48,
+      "all_mean_net_pct": 0.882877,
+      "quarters": [
+        {
+          "quarter": "Q1",
+          "start_day": 0,
+          "end_day": 55,
+          "trades": 25,
+          "mean_net_pct": 0.760135,
+          "sum_net_pct": 19.003377,
+          "pays": true
+        },
+        {
+          "quarter": "Q2",
+          "start_day": 56,
+          "end_day": 111,
+          "trades": 4,
+          "mean_net_pct": 0.535405,
+          "sum_net_pct": 2.141621,
+          "pays": true
+        },
+        {
+          "quarter": "Q3",
+          "start_day": 112,
+          "end_day": 167,
+          "trades": 9,
+          "mean_net_pct": 1.453762,
+          "sum_net_pct": 13.083862,
+          "pays": true
+        },
+        {
+          "quarter": "Q4",
+          "start_day": 168,
+          "end_day": 223,
+          "trades": 10,
+          "mean_net_pct": 0.814926,
+          "sum_net_pct": 8.149256,
+          "pays": true
+        }
+      ],
+      "shuffle_runs": 20,
+      "shuffle_max_pct": 0.887055,
+      "shuffle_median_pct": 0.842726,
+      "beats_shuffle": true,
+      "reasons": [],
+      "pass": true
+    },
+    {
+      "quarters_pay": 4,
+      "quarters_total": 4,
+      "tier": "25k",
+      "start_usd": 25000.0,
+      "slots": 5,
+      "slot_usd": 5000.0,
+      "order_usd": 5000.0,
+      "push_usd_config": 1.25,
+      "depth_usd_config": 25000.0,
+      "fee_rt": 0.0008,
+      "fill": "depth_fill",
+      "fill_detail": "order qty = order_usd/entry_open; part up to bar volume at open/exit price, excess at entry bar high / exit bar low",
+      "tune_trades": 29,
+      "tune_net_pct": 0.679901,
+      "test_trades": 19,
+      "test_net_pct": 1.041494,
+      "all_trades": 48,
+      "all_mean_net_pct": 0.823031,
+      "quarters": [
+        {
+          "quarter": "Q1",
+          "start_day": 0,
+          "end_day": 55,
+          "trades": 25,
+          "mean_net_pct": 0.7253,
+          "sum_net_pct": 18.132492,
+          "pays": true
+        },
+        {
+          "quarter": "Q2",
+          "start_day": 56,
+          "end_day": 111,
+          "trades": 4,
+          "mean_net_pct": 0.396158,
+          "sum_net_pct": 1.584633,
+          "pays": true
+        },
+        {
+          "quarter": "Q3",
+          "start_day": 112,
+          "end_day": 167,
+          "trades": 9,
+          "mean_net_pct": 1.318765,
+          "sum_net_pct": 11.868889,
+          "pays": true
+        },
+        {
+          "quarter": "Q4",
+          "start_day": 168,
+          "end_day": 223,
+          "trades": 10,
+          "mean_net_pct": 0.79195,
+          "sum_net_pct": 7.919498,
+          "pays": true
+        }
+      ],
+      "shuffle_runs": 20,
+      "shuffle_max_pct": 0.808142,
+      "shuffle_median_pct": 0.761985,
+      "beats_shuffle": true,
+      "reasons": [],
+      "pass": true
+    },
+    {
+      "quarters_pay": 4,
+      "quarters_total": 4,
+      "tier": "100k",
+      "start_usd": 100000.0,
+      "slots": 20,
+      "slot_usd": 5000.0,
+      "order_usd": 5000.0,
+      "push_usd_config": 5.0,
+      "depth_usd_config": 25000.0,
+      "fee_rt": 0.0008,
+      "fill": "depth_fill",
+      "fill_detail": "order qty = order_usd/entry_open; part up to bar volume at open/exit price, excess at entry bar high / exit bar low",
+      "tune_trades": 29,
+      "tune_net_pct": 0.679901,
+      "test_trades": 19,
+      "test_net_pct": 1.041494,
+      "all_trades": 48,
+      "all_mean_net_pct": 0.823031,
+      "quarters": [
+        {
+          "quarter": "Q1",
+          "start_day": 0,
+          "end_day": 55,
+          "trades": 25,
+          "mean_net_pct": 0.7253,
+          "sum_net_pct": 18.132492,
+          "pays": true
+        },
+        {
+          "quarter": "Q2",
+          "start_day": 56,
+          "end_day": 111,
+          "trades": 4,
+          "mean_net_pct": 0.396158,
+          "sum_net_pct": 1.584633,
+          "pays": true
+        },
+        {
+          "quarter": "Q3",
+          "start_day": 112,
+          "end_day": 167,
+          "trades": 9,
+          "mean_net_pct": 1.318765,
+          "sum_net_pct": 11.868889,
+          "pays": true
+        },
+        {
+          "quarter": "Q4",
+          "start_day": 168,
+          "end_day": 223,
+          "trades": 10,
+          "mean_net_pct": 0.79195,
+          "sum_net_pct": 7.919498,
+          "pays": true
+        }
+      ],
+      "shuffle_runs": 20,
+      "shuffle_max_pct": 0.808142,
+      "shuffle_median_pct": 0.761985,
+      "beats_shuffle": true,
+      "reasons": [],
+      "pass": true
+    }
+  ],
+  "entry_time": {
+    "1m_entry": {
+      "label": "1-minute entry bar (current setup)",
+      "definition": "1-minute bars: W=15 bars, signal on 1m close, entry next 1m open, exits on 1m bars",
+      "tune_trades": 29,
+      "tune_net_pct": 0.729138,
+      "test_trades": 19,
+      "test_net_pct": 1.117533,
+      "all_trades": 48,
+      "all_mean_net_pct": 0.882877,
+      "shuffle_max_pct": 0.887055,
+      "beats_shuffle": true,
+      "quarters": [
+        {
+          "quarter": "Q1",
+          "start_day": 0,
+          "end_day": 55,
+          "trades": 25,
+          "mean_net_pct": 0.760135,
+          "sum_net_pct": 19.003377,
+          "pays": true
+        },
+        {
+          "quarter": "Q2",
+          "start_day": 56,
+          "end_day": 111,
+          "trades": 4,
+          "mean_net_pct": 0.535405,
+          "sum_net_pct": 2.141621,
+          "pays": true
+        },
+        {
+          "quarter": "Q3",
+          "start_day": 112,
+          "end_day": 167,
+          "trades": 9,
+          "mean_net_pct": 1.453762,
+          "sum_net_pct": 13.083862,
+          "pays": true
+        },
+        {
+          "quarter": "Q4",
+          "start_day": 168,
+          "end_day": 223,
+          "trades": 10,
+          "mean_net_pct": 0.814926,
+          "sum_net_pct": 8.149256,
+          "pays": true
+        }
+      ]
+    },
+    "5m_entry": {
+      "label": "5-minute entry bar (5m bars for signal, entry, exits)",
+      "definition": "5-minute bars resampled from the same tape: W=3 bars (15m), signal on 5m close, entry next 5m open, exits on 5m bars, hold 12 bars (60m)",
+      "tune_trades": 15,
+      "tune_net_pct": 0.193709,
+      "test_trades": 11,
+      "test_net_pct": 1.114357,
+      "all_trades": 26,
+      "all_mean_net_pct": 0.583214,
+      "shuffle_max_pct": 1.114357,
+      "beats_shuffle": false,
+      "quarters": [
+        {
+          "quarter": "Q1",
+          "start_day": 0,
+          "end_day": 55,
+          "trades": 12,
+          "mean_net_pct": 0.300528,
+          "sum_net_pct": 3.606331,
+          "pays": true
+        },
+        {
+          "quarter": "Q2",
+          "start_day": 56,
+          "end_day": 111,
+          "trades": 3,
+          "mean_net_pct": -0.233565,
+          "sum_net_pct": -0.700696,
+          "pays": false
+        },
+        {
+          "quarter": "Q3",
+          "start_day": 112,
+          "end_day": 167,
+          "trades": 5,
+          "mean_net_pct": 2.564241,
+          "sum_net_pct": 12.821207,
+          "pays": true
+        },
+        {
+          "quarter": "Q4",
+          "start_day": 168,
+          "end_day": 223,
+          "trades": 6,
+          "mean_net_pct": -0.09388,
+          "sum_net_pct": -0.563283,
+          "pays": false
+        }
+      ]
+    },
+    "5m_delayed_entry": {
+      "label": "5-minute delayed entry (1m signal and 1m exits, entry at next 5-minute bar open)",
+      "definition": "same 1m signals/exits; entry moves from next 1m open to open of next 5m bar boundary",
+      "tune_trades": 29,
+      "tune_net_pct": 0.837726,
+      "test_trades": 19,
+      "test_net_pct": 1.576125,
+      "all_trades": 48,
+      "all_mean_net_pct": 1.130009,
+      "shuffle_max_pct": 1.210208,
+      "beats_shuffle": true
+    }
+  },
+  "quarterly_original_setting": {
+    "tier": "1k (percent trade, plain fill)",
+    "quarters": [
+      {
+        "quarter": "Q1",
+        "start_day": 0,
+        "end_day": 55,
+        "trades": 25,
+        "mean_net_pct": 0.760135,
+        "sum_net_pct": 19.003377,
+        "pays": true
+      },
+      {
+        "quarter": "Q2",
+        "start_day": 56,
+        "end_day": 111,
+        "trades": 4,
+        "mean_net_pct": 0.535405,
+        "sum_net_pct": 2.141621,
+        "pays": true
+      },
+      {
+        "quarter": "Q3",
+        "start_day": 112,
+        "end_day": 167,
+        "trades": 9,
+        "mean_net_pct": 1.453762,
+        "sum_net_pct": 13.083862,
+        "pays": true
+      },
+      {
+        "quarter": "Q4",
+        "start_day": 168,
+        "end_day": 223,
+        "trades": 10,
+        "mean_net_pct": 0.814926,
+        "sum_net_pct": 8.149256,
+        "pays": true
+      }
+    ],
+    "quarters_pay": 4,
+    "quarters_total": 4,
+    "fee_first_3of4_rule": true
+  },
+  "elapsed_s": 2.52
+}

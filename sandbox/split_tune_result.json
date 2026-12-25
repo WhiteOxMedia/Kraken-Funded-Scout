@@ -1,0 +1,278 @@
+{
+  "generated_at": "2026-12-16T01:20:51.874148+00:00",
+  "mode": "cycle",
+  "tape_split": {
+    "learned_days": "0-61",
+    "tune_days": "62-91",
+    "holdout_days": "92-122",
+    "learned_minutes": [
+      0,
+      89280
+    ],
+    "tune_minutes": [
+      89280,
+      132480
+    ],
+    "holdout_minutes": [
+      132480,
+      null
+    ]
+  },
+  "candidate_rule": "candidate only if tune window 62-91 passes: wins > 0 at +12% before floor; holdout 92-122 is never used to choose",
+  "active_before": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.025
+    },
+    "push_usd": 0.1,
+    "goal": 0.005,
+    "stop": 0.0075,
+    "trail": null,
+    "hold": 180,
+    "partial": "half1",
+    "ladder": "3step",
+    "risk_mode": "last_shot",
+    "risk_value": 0.5,
+    "gate": "btc_trend",
+    "floor_lock": "none",
+    "no_rotate": true,
+    "coin_rule": "learned_leader",
+    "streak_pause_count": 3,
+    "streak_pause_hours": 8
+  },
+  "active_split": {
+    "learned": {
+      "wins": 2,
+      "losses": 1,
+      "attempts": 3,
+      "reached_12pct": true,
+      "first_win_attempt": 1,
+      "first_win_days": 29.5472,
+      "best_days": 18.3694,
+      "median_days": 23.9583,
+      "worst_bal_all": 963.69,
+      "worst_winning_path": 994.19,
+      "trades": 244,
+      "trade_wins": 197,
+      "trade_losses": 47,
+      "win_rate": 0.8074,
+      "leader": "NEARUSD"
+    },
+    "unseen": {
+      "wins": 0,
+      "losses": 1,
+      "attempts": 1,
+      "reached_12pct": false,
+      "first_win_attempt": null,
+      "first_win_days": null,
+      "best_days": null,
+      "median_days": null,
+      "worst_bal_all": 969.45,
+      "worst_winning_path": null,
+      "trades": 21,
+      "trade_wins": 12,
+      "trade_losses": 9,
+      "win_rate": 0.5714,
+      "leader": "NEARUSD"
+    },
+    "window": {
+      "learned": [
+        0,
+        89280
+      ],
+      "tune": [
+        89280,
+        132480
+      ],
+      "holdout": [
+        132480,
+        null
+      ]
+    }
+  },
+  "checked_now": 0,
+  "cache_size": 66,
+  "unseen_pass_count": 2,
+  "unseen_pass_wr75_count": 0,
+  "best_candidate": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.025
+    },
+    "push_usd": 0.1,
+    "goal": 0.005,
+    "stop": 0.0075,
+    "trail": null,
+    "hold": 180,
+    "partial": "half1",
+    "ladder": "3step",
+    "risk_mode": "last_shot",
+    "risk_value": 0.5,
+    "gate": "btc_trend",
+    "floor_lock": "none",
+    "no_rotate": true,
+    "streak_pause_count": 3,
+    "streak_pause_hours": 8
+  },
+  "best_split": {
+    "learned": {
+      "wins": 3,
+      "losses": 6,
+      "attempts": 9,
+      "reached_12pct": true,
+      "first_win_attempt": 2,
+      "first_win_days": 0.6292,
+      "best_days": 0.6292,
+      "median_days": 12.6458,
+      "worst_bal_all": 967.89,
+      "worst_winning_path": 982.15,
+      "trades": 515,
+      "trade_wins": 382,
+      "trade_losses": 133,
+      "win_rate": 0.7417
+    },
+    "unseen": {
+      "wins": 1,
+      "losses": 2,
+      "attempts": 3,
+      "reached_12pct": true,
+      "first_win_attempt": 2,
+      "first_win_days": 10.4778,
+      "best_days": 10.4778,
+      "median_days": 10.4778,
+      "worst_bal_all": 967.38,
+      "worst_winning_path": 992.59,
+      "trades": 89,
+      "trade_wins": 66,
+      "trade_losses": 23,
+      "win_rate": 0.7416
+    },
+    "window": {
+      "learned": [
+        0,
+        89280
+      ],
+      "tune": [
+        89280,
+        132480
+      ],
+      "holdout": [
+        132480,
+        null
+      ]
+    }
+  },
+  "top": [
+    {
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.005,
+        "stop": 0.0075,
+        "trail": null,
+        "hold": 180,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "last_shot",
+        "risk_value": 0.5,
+        "gate": "btc_trend",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "streak_pause_count": 3,
+        "streak_pause_hours": 8
+      },
+      "learned": {
+        "wins": 3,
+        "losses": 6,
+        "attempts": 9,
+        "reached_12pct": true,
+        "first_win_attempt": 2,
+        "first_win_days": 0.6292,
+        "best_days": 0.6292,
+        "median_days": 12.6458,
+        "worst_bal_all": 967.89,
+        "worst_winning_path": 982.15,
+        "trades": 515,
+        "trade_wins": 382,
+        "trade_losses": 133,
+        "win_rate": 0.7417
+      },
+      "unseen": {
+        "wins": 1,
+        "losses": 2,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 2,
+        "first_win_days": 10.4778,
+        "best_days": 10.4778,
+        "median_days": 10.4778,
+        "worst_bal_all": 967.38,
+        "worst_winning_path": 992.59,
+        "trades": 89,
+        "trade_wins": 66,
+        "trade_losses": 23,
+        "win_rate": 0.7416
+      }
+    },
+    {
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.025
+        },
+        "push_usd": 0.1,
+        "goal": 0.005,
+        "stop": 0.0075,
+        "trail": null,
+        "hold": 180,
+        "partial": "half1",
+        "ladder": "3step",
+        "risk_mode": "last_shot",
+        "risk_value": 0.5,
+        "gate": "btc_trend",
+        "floor_lock": "none",
+        "no_rotate": true
+      },
+      "learned": {
+        "wins": 3,
+        "losses": 9,
+        "attempts": 12,
+        "reached_12pct": true,
+        "first_win_attempt": 4,
+        "first_win_days": 11.6312,
+        "best_days": 11.3743,
+        "median_days": 11.6312,
+        "worst_bal_all": 958.79,
+        "worst_winning_path": 970.93,
+        "trades": 590,
+        "trade_wins": 438,
+        "trade_losses": 152,
+        "win_rate": 0.7424
+      },
+      "unseen": {
+        "wins": 1,
+        "losses": 3,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 2,
+        "first_win_days": 10.5153,
+        "best_days": 10.5153,
+        "median_days": 10.5153,
+        "worst_bal_all": 967.38,
+        "worst_winning_path": 992.59,
+        "trades": 115,
+        "trade_wins": 79,
+        "trade_losses": 36,
+        "win_rate": 0.687
+      }
+    }
+  ],
+  "elapsed_s": 0.01
+}

@@ -1,0 +1,58 @@
+{
+ "generated_at": "2026-12-21T22:05:01+00:00",
+ "db": "C:\\Users\\birds\\Workspace\\kraken_scout\\ohlcv_cache.db",
+ "start": "2026-10-13T00:00:00+00:00",
+ "end": "2026-12-21T22:02:00+00:00",
+ "pairs": {
+  "SUSD": {
+   "pair": "SUSD",
+   "end_ts": 1797890520,
+   "dense_minutes": 100683,
+   "trade_minutes": 18923,
+   "flat_minutes": 81760,
+   "1m_rows_in_db_range": 100683,
+   "1m_min_ts": 1791849600,
+   "1m_max_ts": 1797890520,
+   "5m_rows": 20136,
+   "5m_rows_in_db_range": 20136,
+   "5m_min_ts": 1791849600,
+   "5m_max_ts": 1797890100,
+   "1m_min_iso": "2026-10-13T00:00:00+00:00",
+   "1m_max_iso": "2026-12-21T22:02:00+00:00",
+   "5m_min_iso": "2026-10-13T00:00:00+00:00",
+   "5m_max_iso": "2026-12-21T21:55:00+00:00"
+  },
+  "AIXBTUSD": {
+   "pair": "AIXBTUSD",
+   "end_ts": 1797890520,
+   "dense_minutes": 100683,
+   "trade_minutes": 1868,
+   "flat_minutes": 98815,
+   "1m_rows_in_db_range": 100683,
+   "1m_min_ts": 1791849600,
+   "1m_max_ts": 1797890520,
+   "5m_rows": 20136,
+   "5m_rows_in_db_range": 20136,
+   "5m_min_ts": 1791849600,
+   "5m_max_ts": 1797890100,
+   "1m_min_iso": "2026-10-13T00:00:00+00:00",
+   "1m_max_iso": "2026-12-21T22:02:00+00:00",
+   "5m_min_iso": "2026-10-13T00:00:00+00:00",
+   "5m_max_iso": "2026-12-21T21:55:00+00:00"
+  }
+ },
+ "state": {
+  "SUSD": {
+   "since_ns": 1797888695021212354,
+   "last_id": 512886,
+   "done": true,
+   "calls": 66
+  },
+  "AIXBTUSD": {
+   "since_ns": 1797888159995506128,
+   "last_id": 135953,
+   "done": true,
+   "calls": 3
+  }
+ }
+}

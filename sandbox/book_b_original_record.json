@@ -1,0 +1,134 @@
+[
+ {
+  "trade_id": "ARB-1788653820",
+  "pair": "ARBUSD",
+  "cause": "target",
+  "entry": 0.1848,
+  "exit": 0.192192,
+  "net": 37.92,
+  "pushed": true,
+  "peak_net": 46.62,
+  "at": "2026-12-11T15:08:16.262141-07:00"
+ },
+ {
+  "trade_id": "ARB-1788659040",
+  "pair": "ARBUSD",
+  "cause": "stop",
+  "entry": 0.1956,
+  "exit": 0.194622,
+  "net": -7.35,
+  "pushed": true,
+  "peak_net": 12.7,
+  "at": "2026-12-11T15:08:18.376299-07:00"
+ },
+ {
+  "trade_id": "MOODENG-1789620240",
+  "pair": "MOODENGUSD",
+  "cause": "stop",
+  "entry": 0.04332,
+  "exit": 0.0431034,
+  "net": -9.23,
+  "pushed": true,
+  "peak_net": 10.44,
+  "at": "2026-12-11T15:16:20.719304-07:00"
+ },
+ {
+  "trade_id": "OP-1789702200",
+  "pair": "OPUSD",
+  "cause": "stop",
+  "entry": 0.1149,
+  "exit": 0.1143255,
+  "net": -6.1,
+  "pushed": false,
+  "peak_net": 0.78,
+  "at": "2026-12-11T15:16:58.011424-07:00"
+ },
+ {
+  "trade_id": "WIF-1790063880",
+  "pair": "WIFUSD",
+  "cause": "target",
+  "entry": 0.2467,
+  "exit": 0.256568,
+  "net": 37.07,
+  "pushed": true,
+  "peak_net": 37.61,
+  "at": "2026-12-11T15:20:20.392833-07:00"
+ },
+ {
+  "trade_id": "PYTH-1790085780",
+  "pair": "PYTHUSD",
+  "cause": "stop",
+  "entry": 0.06977,
+  "exit": 0.06942115,
+  "net": -7.8,
+  "pushed": false,
+  "peak_net": -7.82,
+  "at": "2026-12-11T15:20:30.829766-07:00"
+ },
+ {
+  "trade_id": "ONDO-1790251320",
+  "pair": "ONDOUSD",
+  "cause": "stop",
+  "entry": 0.45363,
+  "exit": 0.45136184999999995,
+  "net": -6.96,
+  "pushed": false,
+  "peak_net": 0.7,
+  "at": "2026-12-11T15:22:02.881949-07:00"
+ },
+ {
+  "trade_id": "NEAR-1790278140",
+  "pair": "NEARUSD",
+  "cause": "stop",
+  "entry": 4.7927,
+  "exit": 4.7687365,
+  "net": -6.17,
+  "pushed": false,
+  "peak_net": 2.57,
+  "at": "2026-12-11T15:22:17.474978-07:00"
+ },
+ {
+  "trade_id": "FARTCOIN-1790335440",
+  "pair": "FARTCOINUSD",
+  "cause": "stop",
+  "entry": 0.196,
+  "exit": 0.19502,
+  "net": -7.02,
+  "pushed": true,
+  "peak_net": 14.98,
+  "at": "2026-12-11T15:22:49.979010-07:00"
+ },
+ {
+  "trade_id": "LDO-1790362260",
+  "pair": "LDOUSD",
+  "cause": "stop",
+  "entry": 0.494,
+  "exit": 0.49152999999999997,
+  "net": -8.4,
+  "pushed": false,
+  "peak_net": -1.21,
+  "at": "2026-12-11T15:23:03.645466-07:00"
+ },
+ {
+  "trade_id": "GRASS-1790544660",
+  "pair": "GRASSUSD",
+  "cause": "stop",
+  "entry": 0.6665,
+  "exit": 0.6631675,
+  "net": -9.38,
+  "pushed": true,
+  "peak_net": 32.13,
+  "at": "2026-12-11T15:24:44.242579-07:00"
+ },
+ {
+  "trade_id": "HBAR-1790584680",
+  "pair": "HBARUSD",
+  "cause": "target",
+  "entry": 0.104,
+  "exit": 0.10815999999999999,
+  "net": 38.96,
+  "pushed": true,
+  "peak_net": 39.35,
+  "at": "2026-12-11T15:25:05.495689-07:00"
+ }
+]

@@ -1,0 +1,23 @@
+leader NEARUSD  second UNIUSD
+baseline unseen: paths 49 wins 24 floor 25 trade_wr 0.7625 path_wr 0.4898 days 25.556
+baseline learned: paths 3 wins 2 floor 1 trade_wr 0.8074 path_wr 0.6667 days 23.9583
+
+variant                      U paths U wins U floor  U trade  U path  U days L wins  L trade  ok
+daily_loss_limit_0.01             73     22      51   0.7504  0.3014  30.039      1   0.8525  no
+daily_loss_limit_0.015            60     24      36   0.7242  0.4000   27.72      1   0.8361  no
+daily_loss_limit_0.02             61     24      37   0.7255  0.3934 27.4963      2   0.7958  no
+daily_loss_limit_0.03             49     24      25   0.7625  0.4898  25.556      2   0.8086  no
+size_after_loss_0.5               51     22      29   0.7261  0.4314 27.4482      1   0.7314  no
+size_after_loss_0.25              27     19       8   0.8692  0.7037 27.6953      0   0.6750  no
+stop_scale_1.25                   47     27      20   0.8651  0.5745 25.3553      1   0.7985 YES
+stop_scale_1.5                    71     27      44   0.8223  0.3803 25.1571      2   0.8486  no
+hold_120                          40     24      16   0.7837  0.6000 24.3109      2   0.8009 YES
+hold_60                           39     24      15   0.7561  0.6154 29.6102      1   0.7571 YES
+hold_30                           27     22       5   0.6888  0.8148 38.4044      2   0.7658  no
+switch_after_2_to_UNIUSD          40     15      25   0.7490  0.3750 22.8578      2   0.7950  no
+switch_after_3_to_UNIUSD          47     24      23   0.8008  0.5106 25.2736      2   0.8074 YES
+block_top_1_hours                 67     30      37   0.7383  0.4478  28.035      1   0.7761  no
+block_top_2_hours                 55     30      25   0.7887  0.5455 30.0484      1   0.7707 YES
+block_top_3_hours                 41     22      19   0.8255  0.5366 32.3933      1   0.7846 YES
+
+accepted: stop_scale_1.25, hold_120, hold_60, switch_after_3_to_UNIUSD, block_top_2_hours, block_top_3_hours

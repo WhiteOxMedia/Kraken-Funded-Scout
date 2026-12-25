@@ -1,0 +1,25 @@
+{
+  "grid": "Round 12 restart full Cartesian grid",
+  "strategy_rows": 538480410624,
+  "tier_rows": 2153921642496,
+  "contest_attempts": 264932362027008,
+  "axes": {
+    "entry_variants": 1156,
+    "push_usd": 4,
+    "goals": 12,
+    "stops": 12,
+    "trails": 8,
+    "holds": 9,
+    "partials": 4,
+    "ladders": 4,
+    "risks": 13,
+    "filters_gates": 9,
+    "floor_ratchets": 6,
+    "tiers": 4,
+    "start_days": 123
+  },
+  "method": "One mixed-radix row index spans every axis value. Four tiers are evaluated together for each row. Parallel workers take shard slices; every row is saved in race_grid_results.jsonl including failures and dense-entry skips.",
+  "measured_rate_rows_per_second": 0.9,
+  "estimated_full_sweep_days_at_14_cores": 6930,
+  "note": "Full Cartesian grid cannot run in wall-clock time. The executed table is the first parallel shard slice (contiguous sample rows 0..335). Weekly job reruns a fresh shard seed on latest data."
+}

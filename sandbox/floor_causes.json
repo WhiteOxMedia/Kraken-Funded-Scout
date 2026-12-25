@@ -1,0 +1,1534 @@
+{
+  "setting": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.025
+    },
+    "push_usd": 0.1,
+    "goal": 0.005,
+    "stop": 0.0075,
+    "trail": null,
+    "hold": 240,
+    "partial": "half1",
+    "ladder": "3step",
+    "risk_mode": "last_shot",
+    "risk_value": 0.5,
+    "gate": "btc_trend",
+    "floor_lock": "none",
+    "no_rotate": true,
+    "coin_rule": "learned_leader"
+  },
+  "leader": "NEARUSD",
+  "starts": 30,
+  "floor_hits": 25,
+  "causes": {
+    "many_small_closed_losses": {
+      "count": 25,
+      "total_loss": -679.99,
+      "avg_loss": -27.2,
+      "avg_trades": 29.68,
+      "avg_days": 9.25,
+      "avg_loss_per_trade": -8.46
+    }
+  },
+  "coins": {
+    "NEARUSD": {
+      "count": 25,
+      "total_loss": -679.99,
+      "avg_loss": -27.2,
+      "avg_trades": 29.68,
+      "avg_days": 9.25,
+      "avg_loss_per_trade": -8.46
+    }
+  },
+  "hours": {
+    "22": {
+      "count": 4,
+      "total_loss": -108.38,
+      "avg_loss": -27.09,
+      "avg_trades": 21.5,
+      "avg_days": 10.35,
+      "avg_loss_per_trade": -8.89
+    },
+    "7": {
+      "count": 2,
+      "total_loss": -53.24,
+      "avg_loss": -26.62,
+      "avg_trades": 16,
+      "avg_days": 7.85,
+      "avg_loss_per_trade": -7.46
+    },
+    "1": {
+      "count": 1,
+      "total_loss": -29.36,
+      "avg_loss": -29.36,
+      "avg_trades": 13,
+      "avg_days": 5.76,
+      "avg_loss_per_trade": -6.54
+    },
+    "21": {
+      "count": 3,
+      "total_loss": -59.04,
+      "avg_loss": -19.68,
+      "avg_trades": 10.33,
+      "avg_days": 3.11,
+      "avg_loss_per_trade": -7.8
+    },
+    "17": {
+      "count": 4,
+      "total_loss": -112.18,
+      "avg_loss": -28.04,
+      "avg_trades": 10.5,
+      "avg_days": 5.29,
+      "avg_loss_per_trade": -8.11
+    },
+    "12": {
+      "count": 9,
+      "total_loss": -260.55,
+      "avg_loss": -28.95,
+      "avg_trades": 54,
+      "avg_days": 14.14,
+      "avg_loss_per_trade": -9.09
+    },
+    "13": {
+      "count": 2,
+      "total_loss": -57.24,
+      "avg_loss": -28.62,
+      "avg_trades": 26,
+      "avg_days": 5.29,
+      "avg_loss_per_trade": -8.41
+    }
+  },
+  "origins": {
+    "62": {
+      "count": 1,
+      "total_loss": -27.79,
+      "avg_loss": -27.79,
+      "avg_trades": 21,
+      "avg_days": 10.76,
+      "avg_loss_per_trade": -9.22
+    },
+    "63": {
+      "count": 1,
+      "total_loss": -27.79,
+      "avg_loss": -27.79,
+      "avg_trades": 21,
+      "avg_days": 9.76,
+      "avg_loss_per_trade": -9.22
+    },
+    "64": {
+      "count": 1,
+      "total_loss": -27.77,
+      "avg_loss": -27.77,
+      "avg_trades": 16,
+      "avg_days": 8.76,
+      "avg_loss_per_trade": -8.07
+    },
+    "65": {
+      "count": 1,
+      "total_loss": -26.4,
+      "avg_loss": -26.4,
+      "avg_trades": 22,
+      "avg_days": 10.94,
+      "avg_loss_per_trade": -8.55
+    },
+    "66": {
+      "count": 1,
+      "total_loss": -26.4,
+      "avg_loss": -26.4,
+      "avg_trades": 22,
+      "avg_days": 9.94,
+      "avg_loss_per_trade": -8.55
+    },
+    "67": {
+      "count": 1,
+      "total_loss": -29.36,
+      "avg_loss": -29.36,
+      "avg_trades": 13,
+      "avg_days": 5.76,
+      "avg_loss_per_trade": -6.54
+    },
+    "68": {
+      "count": 1,
+      "total_loss": -25.18,
+      "avg_loss": -25.18,
+      "avg_trades": 19,
+      "avg_days": 7.94,
+      "avg_loss_per_trade": -8.35
+    },
+    "69": {
+      "count": 1,
+      "total_loss": -25.47,
+      "avg_loss": -25.47,
+      "avg_trades": 16,
+      "avg_days": 6.94,
+      "avg_loss_per_trade": -6.85
+    },
+    "70": {
+      "count": 2,
+      "total_loss": -57.6,
+      "avg_loss": -28.8,
+      "avg_trades": 33,
+      "avg_days": 10.47,
+      "avg_loss_per_trade": -8.52
+    },
+    "71": {
+      "count": 2,
+      "total_loss": -57.6,
+      "avg_loss": -28.8,
+      "avg_trades": 33,
+      "avg_days": 9.97,
+      "avg_loss_per_trade": -8.52
+    },
+    "72": {
+      "count": 1,
+      "total_loss": -27.34,
+      "avg_loss": -27.34,
+      "avg_trades": 10,
+      "avg_days": 4.79,
+      "avg_loss_per_trade": -8.29
+    },
+    "73": {
+      "count": 1,
+      "total_loss": -27.54,
+      "avg_loss": -27.54,
+      "avg_trades": 8,
+      "avg_days": 3.79,
+      "avg_loss_per_trade": -8.26
+    },
+    "77": {
+      "count": 1,
+      "total_loss": -28.95,
+      "avg_loss": -28.95,
+      "avg_trades": 54,
+      "avg_days": 14.14,
+      "avg_loss_per_trade": -9.09
+    },
+    "78": {
+      "count": 1,
+      "total_loss": -28.95,
+      "avg_loss": -28.95,
+      "avg_trades": 54,
+      "avg_days": 14.14,
+      "avg_loss_per_trade": -9.09
+    },
+    "79": {
+      "count": 1,
+      "total_loss": -28.95,
+      "avg_loss": -28.95,
+      "avg_trades": 54,
+      "avg_days": 14.14,
+      "avg_loss_per_trade": -9.09
+    },
+    "80": {
+      "count": 1,
+      "total_loss": -28.95,
+      "avg_loss": -28.95,
+      "avg_trades": 54,
+      "avg_days": 14.14,
+      "avg_loss_per_trade": -9.09
+    },
+    "81": {
+      "count": 1,
+      "total_loss": -28.95,
+      "avg_loss": -28.95,
+      "avg_trades": 54,
+      "avg_days": 14.14,
+      "avg_loss_per_trade": -9.09
+    },
+    "82": {
+      "count": 1,
+      "total_loss": -28.95,
+      "avg_loss": -28.95,
+      "avg_trades": 54,
+      "avg_days": 14.14,
+      "avg_loss_per_trade": -9.09
+    },
+    "83": {
+      "count": 1,
+      "total_loss": -28.95,
+      "avg_loss": -28.95,
+      "avg_trades": 54,
+      "avg_days": 14.14,
+      "avg_loss_per_trade": -9.09
+    },
+    "84": {
+      "count": 2,
+      "total_loss": -45.55,
+      "avg_loss": -22.77,
+      "avg_trades": 16,
+      "avg_days": 2.99,
+      "avg_loss_per_trade": -7.97
+    },
+    "85": {
+      "count": 2,
+      "total_loss": -45.55,
+      "avg_loss": -22.77,
+      "avg_trades": 16,
+      "avg_days": 2.99,
+      "avg_loss_per_trade": -7.97
+    }
+  },
+  "biggest_cause": {
+    "name": "many_small_closed_losses",
+    "count": 25,
+    "total_loss": -679.99,
+    "avg_loss": -27.2,
+    "avg_trades": 29.68,
+    "avg_days": 9.25,
+    "avg_loss_per_trade": -8.46
+  },
+  "rows": [
+    {
+      "origin_day": 62,
+      "attempt": 1,
+      "start_day": 62,
+      "days_to_floor": 10.7625,
+      "trades": 21,
+      "closed_trades": 21,
+      "rotation_trades": 0,
+      "losing_trades": 9,
+      "winning_trades": 12,
+      "closed_loss": -82.94,
+      "closed_gain": 55.15,
+      "open_mark_loss": -2.76,
+      "total_loss": -27.79,
+      "avg_loss_per_losing_trade": -9.22,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 22,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 68.54,
+      "coins": {
+        "NEARUSD": 21
+      },
+      "entry_hours": {
+        "4": 2,
+        "16": 4,
+        "17": 2,
+        "18": 2,
+        "11": 1,
+        "2": 2,
+        "22": 2,
+        "21": 2,
+        "1": 1,
+        "7": 2,
+        "8": 1
+      },
+      "floor_event": {
+        "at": 104778,
+        "balance": 972.21,
+        "worst_bal": 969.45,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 104778,
+            "notional": 1000.0,
+            "mark_pnl": -2.7601
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 63,
+      "attempt": 1,
+      "start_day": 63,
+      "days_to_floor": 9.7625,
+      "trades": 21,
+      "closed_trades": 21,
+      "rotation_trades": 0,
+      "losing_trades": 9,
+      "winning_trades": 12,
+      "closed_loss": -82.94,
+      "closed_gain": 55.15,
+      "open_mark_loss": -2.76,
+      "total_loss": -27.79,
+      "avg_loss_per_losing_trade": -9.22,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 22,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 68.54,
+      "coins": {
+        "NEARUSD": 21
+      },
+      "entry_hours": {
+        "4": 2,
+        "16": 4,
+        "17": 2,
+        "18": 2,
+        "11": 1,
+        "2": 2,
+        "22": 2,
+        "21": 2,
+        "1": 1,
+        "7": 2,
+        "8": 1
+      },
+      "floor_event": {
+        "at": 104778,
+        "balance": 972.21,
+        "worst_bal": 969.45,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 104778,
+            "notional": 1000.0,
+            "mark_pnl": -2.7601
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 64,
+      "attempt": 1,
+      "start_day": 64,
+      "days_to_floor": 8.7625,
+      "trades": 16,
+      "closed_trades": 16,
+      "rotation_trades": 0,
+      "losing_trades": 8,
+      "winning_trades": 8,
+      "closed_loss": -64.54,
+      "closed_gain": 36.76,
+      "open_mark_loss": -2.76,
+      "total_loss": -27.77,
+      "avg_loss_per_losing_trade": -8.07,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 7,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 50.13,
+      "coins": {
+        "NEARUSD": 16
+      },
+      "entry_hours": {
+        "11": 1,
+        "2": 2,
+        "22": 2,
+        "16": 3,
+        "21": 2,
+        "1": 1,
+        "7": 2,
+        "8": 1,
+        "17": 1,
+        "18": 1
+      },
+      "floor_event": {
+        "at": 104778,
+        "balance": 972.23,
+        "worst_bal": 969.47,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 104778,
+            "notional": 1000.0,
+            "mark_pnl": -2.7601
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 65,
+      "attempt": 1,
+      "start_day": 65,
+      "days_to_floor": 10.9389,
+      "trades": 22,
+      "closed_trades": 22,
+      "rotation_trades": 0,
+      "losing_trades": 10,
+      "winning_trades": 12,
+      "closed_loss": -85.55,
+      "closed_gain": 59.15,
+      "open_mark_loss": -5.43,
+      "total_loss": -26.4,
+      "avg_loss_per_losing_trade": -8.55,
+      "biggest_loss": -10.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 22,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 75.14,
+      "coins": {
+        "NEARUSD": 22
+      },
+      "entry_hours": {
+        "2": 2,
+        "22": 4,
+        "16": 4,
+        "21": 2,
+        "1": 1,
+        "7": 2,
+        "8": 1,
+        "17": 3,
+        "18": 1,
+        "12": 1,
+        "11": 1
+      },
+      "floor_event": {
+        "at": 109352,
+        "balance": 973.6,
+        "worst_bal": 968.17,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 109352,
+            "notional": 1000.0,
+            "mark_pnl": -5.4341
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 66,
+      "attempt": 1,
+      "start_day": 66,
+      "days_to_floor": 9.9389,
+      "trades": 22,
+      "closed_trades": 22,
+      "rotation_trades": 0,
+      "losing_trades": 10,
+      "winning_trades": 12,
+      "closed_loss": -85.55,
+      "closed_gain": 59.15,
+      "open_mark_loss": -5.43,
+      "total_loss": -26.4,
+      "avg_loss_per_losing_trade": -8.55,
+      "biggest_loss": -10.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 22,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 75.14,
+      "coins": {
+        "NEARUSD": 22
+      },
+      "entry_hours": {
+        "2": 2,
+        "22": 4,
+        "16": 4,
+        "21": 2,
+        "1": 1,
+        "7": 2,
+        "8": 1,
+        "17": 3,
+        "18": 1,
+        "12": 1,
+        "11": 1
+      },
+      "floor_event": {
+        "at": 109352,
+        "balance": 973.6,
+        "worst_bal": 968.17,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 109352,
+            "notional": 1000.0,
+            "mark_pnl": -5.4341
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 67,
+      "attempt": 1,
+      "start_day": 67,
+      "days_to_floor": 5.7625,
+      "trades": 13,
+      "closed_trades": 13,
+      "rotation_trades": 0,
+      "losing_trades": 8,
+      "winning_trades": 5,
+      "closed_loss": -52.34,
+      "closed_gain": 22.98,
+      "open_mark_loss": -2.76,
+      "total_loss": -29.36,
+      "avg_loss_per_losing_trade": -6.54,
+      "biggest_loss": -10.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 1,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 41.93,
+      "coins": {
+        "NEARUSD": 13
+      },
+      "entry_hours": {
+        "22": 1,
+        "16": 3,
+        "21": 2,
+        "1": 1,
+        "7": 2,
+        "8": 1,
+        "2": 1,
+        "17": 1,
+        "18": 1
+      },
+      "floor_event": {
+        "at": 104778,
+        "balance": 970.64,
+        "worst_bal": 967.88,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 104778,
+            "notional": 1000.0,
+            "mark_pnl": -2.7601
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 68,
+      "attempt": 1,
+      "start_day": 68,
+      "days_to_floor": 7.9389,
+      "trades": 19,
+      "closed_trades": 19,
+      "rotation_trades": 0,
+      "losing_trades": 9,
+      "winning_trades": 10,
+      "closed_loss": -75.14,
+      "closed_gain": 49.96,
+      "open_mark_loss": -5.43,
+      "total_loss": -25.18,
+      "avg_loss_per_losing_trade": -8.35,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 21,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 60.74,
+      "coins": {
+        "NEARUSD": 19
+      },
+      "entry_hours": {
+        "16": 4,
+        "21": 2,
+        "1": 1,
+        "7": 2,
+        "8": 1,
+        "2": 1,
+        "17": 3,
+        "18": 1,
+        "12": 1,
+        "22": 2,
+        "11": 1
+      },
+      "floor_event": {
+        "at": 109352,
+        "balance": 974.82,
+        "worst_bal": 969.38,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 109352,
+            "notional": 1000.0,
+            "mark_pnl": -5.4341
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 69,
+      "attempt": 1,
+      "start_day": 69,
+      "days_to_floor": 6.9389,
+      "trades": 16,
+      "closed_trades": 16,
+      "rotation_trades": 0,
+      "losing_trades": 9,
+      "winning_trades": 7,
+      "closed_loss": -61.64,
+      "closed_gain": 36.17,
+      "open_mark_loss": -5.43,
+      "total_loss": -25.47,
+      "avg_loss_per_losing_trade": -6.85,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 7,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 47.24,
+      "coins": {
+        "NEARUSD": 16
+      },
+      "entry_hours": {
+        "1": 1,
+        "7": 2,
+        "8": 1,
+        "16": 2,
+        "21": 1,
+        "2": 1,
+        "17": 3,
+        "18": 1,
+        "12": 1,
+        "22": 2,
+        "11": 1
+      },
+      "floor_event": {
+        "at": 109352,
+        "balance": 974.53,
+        "worst_bal": 969.09,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 109352,
+            "notional": 1000.0,
+            "mark_pnl": -5.4341
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 70,
+      "attempt": 1,
+      "start_day": 70,
+      "days_to_floor": 6.7951,
+      "trades": 12,
+      "closed_trades": 12,
+      "rotation_trades": 0,
+      "losing_trades": 7,
+      "winning_trades": 5,
+      "closed_loss": -55.63,
+      "closed_gain": 26.98,
+      "open_mark_loss": -5.43,
+      "total_loss": -28.65,
+      "avg_loss_per_losing_trade": -7.95,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 17,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 41.23,
+      "coins": {
+        "NEARUSD": 12
+      },
+      "entry_hours": {
+        "2": 1,
+        "17": 3,
+        "18": 1,
+        "12": 1,
+        "22": 3,
+        "11": 1,
+        "16": 1,
+        "19": 1
+      },
+      "floor_event": {
+        "at": 110585,
+        "balance": 971.35,
+        "worst_bal": 965.92,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 110585,
+            "notional": 1000.0,
+            "mark_pnl": -5.4251
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 70,
+      "attempt": 3,
+      "start_day": 104,
+      "days_to_floor": 14.1424,
+      "trades": 54,
+      "closed_trades": 54,
+      "rotation_trades": 0,
+      "losing_trades": 22,
+      "winning_trades": 32,
+      "closed_loss": -200.01,
+      "closed_gain": 171.06,
+      "open_mark_loss": -4.83,
+      "total_loss": -28.95,
+      "avg_loss_per_losing_trade": -9.09,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 12,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 185.6,
+      "coins": {
+        "NEARUSD": 54
+      },
+      "entry_hours": {
+        "17": 11,
+        "20": 5,
+        "21": 10,
+        "1": 1,
+        "13": 5,
+        "18": 3,
+        "23": 1,
+        "22": 5,
+        "2": 5,
+        "12": 2,
+        "0": 1,
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "11": 2
+      },
+      "floor_event": {
+        "at": 171180,
+        "balance": 971.05,
+        "worst_bal": 966.22,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 171180,
+            "notional": 1000.0,
+            "mark_pnl": -4.8319
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 71,
+      "attempt": 1,
+      "start_day": 71,
+      "days_to_floor": 5.7951,
+      "trades": 12,
+      "closed_trades": 12,
+      "rotation_trades": 0,
+      "losing_trades": 7,
+      "winning_trades": 5,
+      "closed_loss": -55.63,
+      "closed_gain": 26.98,
+      "open_mark_loss": -5.43,
+      "total_loss": -28.65,
+      "avg_loss_per_losing_trade": -7.95,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 17,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 41.23,
+      "coins": {
+        "NEARUSD": 12
+      },
+      "entry_hours": {
+        "2": 1,
+        "17": 3,
+        "18": 1,
+        "12": 1,
+        "22": 3,
+        "11": 1,
+        "16": 1,
+        "19": 1
+      },
+      "floor_event": {
+        "at": 110585,
+        "balance": 971.35,
+        "worst_bal": 965.92,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 110585,
+            "notional": 1000.0,
+            "mark_pnl": -5.4251
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 71,
+      "attempt": 3,
+      "start_day": 104,
+      "days_to_floor": 14.1424,
+      "trades": 54,
+      "closed_trades": 54,
+      "rotation_trades": 0,
+      "losing_trades": 22,
+      "winning_trades": 32,
+      "closed_loss": -200.01,
+      "closed_gain": 171.06,
+      "open_mark_loss": -4.83,
+      "total_loss": -28.95,
+      "avg_loss_per_losing_trade": -9.09,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 12,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 185.6,
+      "coins": {
+        "NEARUSD": 54
+      },
+      "entry_hours": {
+        "17": 11,
+        "20": 5,
+        "21": 10,
+        "1": 1,
+        "13": 5,
+        "18": 3,
+        "23": 1,
+        "22": 5,
+        "2": 5,
+        "12": 2,
+        "0": 1,
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "11": 2
+      },
+      "floor_event": {
+        "at": 171180,
+        "balance": 971.05,
+        "worst_bal": 966.22,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 171180,
+            "notional": 1000.0,
+            "mark_pnl": -4.8319
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 72,
+      "attempt": 1,
+      "start_day": 72,
+      "days_to_floor": 4.7931,
+      "trades": 10,
+      "closed_trades": 10,
+      "rotation_trades": 0,
+      "losing_trades": 6,
+      "winning_trades": 4,
+      "closed_loss": -49.73,
+      "closed_gain": 22.38,
+      "open_mark_loss": -2.71,
+      "total_loss": -27.34,
+      "avg_loss_per_losing_trade": -8.29,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 17,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 35.32,
+      "coins": {
+        "NEARUSD": 10
+      },
+      "entry_hours": {
+        "17": 3,
+        "18": 1,
+        "12": 1,
+        "22": 3,
+        "11": 1,
+        "16": 1
+      },
+      "floor_event": {
+        "at": 110582,
+        "balance": 972.66,
+        "worst_bal": 969.94,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 110582,
+            "notional": 1000.0,
+            "mark_pnl": -2.7144
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 73,
+      "attempt": 1,
+      "start_day": 73,
+      "days_to_floor": 3.7931,
+      "trades": 8,
+      "closed_trades": 8,
+      "rotation_trades": 0,
+      "losing_trades": 5,
+      "winning_trades": 3,
+      "closed_loss": -41.32,
+      "closed_gain": 13.79,
+      "open_mark_loss": -2.71,
+      "total_loss": -27.54,
+      "avg_loss_per_losing_trade": -8.26,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 17,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 26.92,
+      "coins": {
+        "NEARUSD": 8
+      },
+      "entry_hours": {
+        "12": 1,
+        "17": 2,
+        "22": 3,
+        "11": 1,
+        "16": 1
+      },
+      "floor_event": {
+        "at": 110582,
+        "balance": 972.46,
+        "worst_bal": 969.75,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 110582,
+            "notional": 1000.0,
+            "mark_pnl": -2.7144
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 77,
+      "attempt": 2,
+      "start_day": 104,
+      "days_to_floor": 14.1424,
+      "trades": 54,
+      "closed_trades": 54,
+      "rotation_trades": 0,
+      "losing_trades": 22,
+      "winning_trades": 32,
+      "closed_loss": -200.01,
+      "closed_gain": 171.06,
+      "open_mark_loss": -4.83,
+      "total_loss": -28.95,
+      "avg_loss_per_losing_trade": -9.09,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 12,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 185.6,
+      "coins": {
+        "NEARUSD": 54
+      },
+      "entry_hours": {
+        "17": 11,
+        "20": 5,
+        "21": 10,
+        "1": 1,
+        "13": 5,
+        "18": 3,
+        "23": 1,
+        "22": 5,
+        "2": 5,
+        "12": 2,
+        "0": 1,
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "11": 2
+      },
+      "floor_event": {
+        "at": 171180,
+        "balance": 971.05,
+        "worst_bal": 966.22,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 171180,
+            "notional": 1000.0,
+            "mark_pnl": -4.8319
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 78,
+      "attempt": 2,
+      "start_day": 104,
+      "days_to_floor": 14.1424,
+      "trades": 54,
+      "closed_trades": 54,
+      "rotation_trades": 0,
+      "losing_trades": 22,
+      "winning_trades": 32,
+      "closed_loss": -200.01,
+      "closed_gain": 171.06,
+      "open_mark_loss": -4.83,
+      "total_loss": -28.95,
+      "avg_loss_per_losing_trade": -9.09,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 12,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 185.6,
+      "coins": {
+        "NEARUSD": 54
+      },
+      "entry_hours": {
+        "17": 11,
+        "20": 5,
+        "21": 10,
+        "1": 1,
+        "13": 5,
+        "18": 3,
+        "23": 1,
+        "22": 5,
+        "2": 5,
+        "12": 2,
+        "0": 1,
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "11": 2
+      },
+      "floor_event": {
+        "at": 171180,
+        "balance": 971.05,
+        "worst_bal": 966.22,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 171180,
+            "notional": 1000.0,
+            "mark_pnl": -4.8319
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 79,
+      "attempt": 2,
+      "start_day": 104,
+      "days_to_floor": 14.1424,
+      "trades": 54,
+      "closed_trades": 54,
+      "rotation_trades": 0,
+      "losing_trades": 22,
+      "winning_trades": 32,
+      "closed_loss": -200.01,
+      "closed_gain": 171.06,
+      "open_mark_loss": -4.83,
+      "total_loss": -28.95,
+      "avg_loss_per_losing_trade": -9.09,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 12,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 185.6,
+      "coins": {
+        "NEARUSD": 54
+      },
+      "entry_hours": {
+        "17": 11,
+        "20": 5,
+        "21": 10,
+        "1": 1,
+        "13": 5,
+        "18": 3,
+        "23": 1,
+        "22": 5,
+        "2": 5,
+        "12": 2,
+        "0": 1,
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "11": 2
+      },
+      "floor_event": {
+        "at": 171180,
+        "balance": 971.05,
+        "worst_bal": 966.22,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 171180,
+            "notional": 1000.0,
+            "mark_pnl": -4.8319
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 80,
+      "attempt": 2,
+      "start_day": 104,
+      "days_to_floor": 14.1424,
+      "trades": 54,
+      "closed_trades": 54,
+      "rotation_trades": 0,
+      "losing_trades": 22,
+      "winning_trades": 32,
+      "closed_loss": -200.01,
+      "closed_gain": 171.06,
+      "open_mark_loss": -4.83,
+      "total_loss": -28.95,
+      "avg_loss_per_losing_trade": -9.09,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 12,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 185.6,
+      "coins": {
+        "NEARUSD": 54
+      },
+      "entry_hours": {
+        "17": 11,
+        "20": 5,
+        "21": 10,
+        "1": 1,
+        "13": 5,
+        "18": 3,
+        "23": 1,
+        "22": 5,
+        "2": 5,
+        "12": 2,
+        "0": 1,
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "11": 2
+      },
+      "floor_event": {
+        "at": 171180,
+        "balance": 971.05,
+        "worst_bal": 966.22,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 171180,
+            "notional": 1000.0,
+            "mark_pnl": -4.8319
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 81,
+      "attempt": 2,
+      "start_day": 104,
+      "days_to_floor": 14.1424,
+      "trades": 54,
+      "closed_trades": 54,
+      "rotation_trades": 0,
+      "losing_trades": 22,
+      "winning_trades": 32,
+      "closed_loss": -200.01,
+      "closed_gain": 171.06,
+      "open_mark_loss": -4.83,
+      "total_loss": -28.95,
+      "avg_loss_per_losing_trade": -9.09,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 12,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 185.6,
+      "coins": {
+        "NEARUSD": 54
+      },
+      "entry_hours": {
+        "17": 11,
+        "20": 5,
+        "21": 10,
+        "1": 1,
+        "13": 5,
+        "18": 3,
+        "23": 1,
+        "22": 5,
+        "2": 5,
+        "12": 2,
+        "0": 1,
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "11": 2
+      },
+      "floor_event": {
+        "at": 171180,
+        "balance": 971.05,
+        "worst_bal": 966.22,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 171180,
+            "notional": 1000.0,
+            "mark_pnl": -4.8319
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 82,
+      "attempt": 2,
+      "start_day": 104,
+      "days_to_floor": 14.1424,
+      "trades": 54,
+      "closed_trades": 54,
+      "rotation_trades": 0,
+      "losing_trades": 22,
+      "winning_trades": 32,
+      "closed_loss": -200.01,
+      "closed_gain": 171.06,
+      "open_mark_loss": -4.83,
+      "total_loss": -28.95,
+      "avg_loss_per_losing_trade": -9.09,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 12,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 185.6,
+      "coins": {
+        "NEARUSD": 54
+      },
+      "entry_hours": {
+        "17": 11,
+        "20": 5,
+        "21": 10,
+        "1": 1,
+        "13": 5,
+        "18": 3,
+        "23": 1,
+        "22": 5,
+        "2": 5,
+        "12": 2,
+        "0": 1,
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "11": 2
+      },
+      "floor_event": {
+        "at": 171180,
+        "balance": 971.05,
+        "worst_bal": 966.22,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 171180,
+            "notional": 1000.0,
+            "mark_pnl": -4.8319
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 83,
+      "attempt": 2,
+      "start_day": 104,
+      "days_to_floor": 14.1424,
+      "trades": 54,
+      "closed_trades": 54,
+      "rotation_trades": 0,
+      "losing_trades": 22,
+      "winning_trades": 32,
+      "closed_loss": -200.01,
+      "closed_gain": 171.06,
+      "open_mark_loss": -4.83,
+      "total_loss": -28.95,
+      "avg_loss_per_losing_trade": -9.09,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 12,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 185.6,
+      "coins": {
+        "NEARUSD": 54
+      },
+      "entry_hours": {
+        "17": 11,
+        "20": 5,
+        "21": 10,
+        "1": 1,
+        "13": 5,
+        "18": 3,
+        "23": 1,
+        "22": 5,
+        "2": 5,
+        "12": 2,
+        "0": 1,
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "11": 2
+      },
+      "floor_event": {
+        "at": 171180,
+        "balance": 971.05,
+        "worst_bal": 966.22,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 171180,
+            "notional": 1000.0,
+            "mark_pnl": -4.8319
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 84,
+      "attempt": 2,
+      "start_day": 112,
+      "days_to_floor": 0.6882,
+      "trades": 6,
+      "closed_trades": 6,
+      "rotation_trades": 0,
+      "losing_trades": 4,
+      "winning_trades": 2,
+      "closed_loss": -30.12,
+      "closed_gain": 13.19,
+      "open_mark_loss": -13.64,
+      "total_loss": -16.93,
+      "avg_loss_per_losing_trade": -7.53,
+      "biggest_loss": -10.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 21,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 19.71,
+      "coins": {
+        "NEARUSD": 6
+      },
+      "entry_hours": {
+        "21": 3,
+        "22": 1,
+        "0": 1,
+        "13": 1
+      },
+      "floor_event": {
+        "at": 163556,
+        "balance": 983.07,
+        "worst_bal": 969.44,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 163556,
+            "notional": 1000.0,
+            "mark_pnl": -13.6364
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 84,
+      "attempt": 3,
+      "start_day": 113,
+      "days_to_floor": 5.2944,
+      "trades": 26,
+      "closed_trades": 26,
+      "rotation_trades": 0,
+      "losing_trades": 12,
+      "winning_trades": 14,
+      "closed_loss": -100.95,
+      "closed_gain": 72.34,
+      "open_mark_loss": -4.83,
+      "total_loss": -28.62,
+      "avg_loss_per_losing_trade": -8.41,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 13,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 86.55,
+      "coins": {
+        "NEARUSD": 26
+      },
+      "entry_hours": {
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "17": 10,
+        "18": 2,
+        "21": 3,
+        "22": 2,
+        "11": 2,
+        "12": 1,
+        "13": 3
+      },
+      "floor_event": {
+        "at": 171180,
+        "balance": 971.38,
+        "worst_bal": 966.55,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 171180,
+            "notional": 1000.0,
+            "mark_pnl": -4.8319
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 85,
+      "attempt": 2,
+      "start_day": 112,
+      "days_to_floor": 0.6882,
+      "trades": 6,
+      "closed_trades": 6,
+      "rotation_trades": 0,
+      "losing_trades": 4,
+      "winning_trades": 2,
+      "closed_loss": -30.12,
+      "closed_gain": 13.19,
+      "open_mark_loss": -13.64,
+      "total_loss": -16.93,
+      "avg_loss_per_losing_trade": -7.53,
+      "biggest_loss": -10.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 21,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 19.71,
+      "coins": {
+        "NEARUSD": 6
+      },
+      "entry_hours": {
+        "21": 3,
+        "22": 1,
+        "0": 1,
+        "13": 1
+      },
+      "floor_event": {
+        "at": 163556,
+        "balance": 983.07,
+        "worst_bal": 969.44,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 163556,
+            "notional": 1000.0,
+            "mark_pnl": -13.6364
+          }
+        ]
+      }
+    },
+    {
+      "origin_day": 85,
+      "attempt": 3,
+      "start_day": 113,
+      "days_to_floor": 5.2944,
+      "trades": 26,
+      "closed_trades": 26,
+      "rotation_trades": 0,
+      "losing_trades": 12,
+      "winning_trades": 14,
+      "closed_loss": -100.95,
+      "closed_gain": 72.34,
+      "open_mark_loss": -4.83,
+      "total_loss": -28.62,
+      "avg_loss_per_losing_trade": -8.41,
+      "biggest_loss": -14.4,
+      "biggest_coin": "NEARUSD",
+      "biggest_entry_hour": 13,
+      "cause": "many_small_closed_losses",
+      "cause_amount": 86.55,
+      "coins": {
+        "NEARUSD": 26
+      },
+      "entry_hours": {
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "17": 10,
+        "18": 2,
+        "21": 3,
+        "22": 2,
+        "11": 2,
+        "12": 1,
+        "13": 3
+      },
+      "floor_event": {
+        "at": 171180,
+        "balance": 971.38,
+        "worst_bal": 966.55,
+        "open": [
+          {
+            "coin": "NEARUSD",
+            "entry_t": 171180,
+            "notional": 1000.0,
+            "mark_pnl": -4.8319
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,4808 @@
+{
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 1,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5472,
+        "best_days": 18.3694,
+        "median_days": 23.9583,
+        "worst_bal_all": 963.69,
+        "worst_winning_path": 994.19,
+        "trades": 244,
+        "trade_wins": 197,
+        "trade_losses": 47,
+        "win_rate": 0.8074,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.003,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.003,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 965.43,
+        "worst_winning_path": null,
+        "trades": 161,
+        "trade_wins": 130,
+        "trade_losses": 31,
+        "win_rate": 0.8075,
+        "leader": "UNIUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 967.16,
+        "worst_winning_path": null,
+        "trades": 9,
+        "trade_wins": 5,
+        "trade_losses": 4,
+        "win_rate": 0.5556,
+        "leader": "UNIUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.004,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.004,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 4,
+        "attempts": 5,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 20.1882,
+        "best_days": 20.1882,
+        "median_days": 20.1882,
+        "worst_bal_all": 966.7,
+        "worst_winning_path": 997.82,
+        "trades": 153,
+        "trade_wins": 112,
+        "trade_losses": 41,
+        "win_rate": 0.732,
+        "leader": "UNIUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 966.65,
+        "worst_winning_path": null,
+        "trades": 7,
+        "trade_wins": 3,
+        "trade_losses": 4,
+        "win_rate": 0.4286,
+        "leader": "UNIUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.006,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.006,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 1,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5458,
+        "best_days": 10.4125,
+        "median_days": 19.9792,
+        "worst_bal_all": 961.98,
+        "worst_winning_path": 989.59,
+        "trades": 181,
+        "trade_wins": 142,
+        "trade_losses": 39,
+        "win_rate": 0.7845,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 967.55,
+        "worst_winning_path": null,
+        "trades": 20,
+        "trade_wins": 8,
+        "trade_losses": 12,
+        "win_rate": 0.4,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.008,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.008,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 2,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 37.091,
+        "best_days": 19.6424,
+        "median_days": 28.3667,
+        "worst_bal_all": 961.12,
+        "worst_winning_path": 990.73,
+        "trades": 220,
+        "trade_wins": 156,
+        "trade_losses": 64,
+        "win_rate": 0.7091,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 967.03,
+        "worst_winning_path": null,
+        "trades": 26,
+        "trade_wins": 11,
+        "trade_losses": 15,
+        "win_rate": 0.4231,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.01,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.01,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 3,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 37.1069,
+        "best_days": 37.1069,
+        "median_days": 37.1069,
+        "worst_bal_all": 965.65,
+        "worst_winning_path": 973.71,
+        "trades": 137,
+        "trade_wins": 83,
+        "trade_losses": 54,
+        "win_rate": 0.6058,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 968.46,
+        "worst_winning_path": null,
+        "trades": 25,
+        "trade_wins": 9,
+        "trade_losses": 16,
+        "win_rate": 0.36,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.015,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.015,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 2,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 2,
+        "first_win_days": 7.175,
+        "best_days": 7.175,
+        "median_days": 11.0094,
+        "worst_bal_all": 969.43,
+        "worst_winning_path": 977.02,
+        "trades": 133,
+        "trade_wins": 94,
+        "trade_losses": 39,
+        "win_rate": 0.7068,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 967.88,
+        "worst_winning_path": null,
+        "trades": 22,
+        "trade_wins": 7,
+        "trade_losses": 15,
+        "win_rate": 0.3182,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.02,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.02,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 1,
+        "attempts": 2,
+        "reached_12pct": true,
+        "first_win_attempt": 2,
+        "first_win_days": 22.6146,
+        "best_days": 22.6146,
+        "median_days": 22.6146,
+        "worst_bal_all": 969.16,
+        "worst_winning_path": 972.91,
+        "trades": 114,
+        "trade_wins": 76,
+        "trade_losses": 38,
+        "win_rate": 0.6667,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.44,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 7,
+        "trade_losses": 14,
+        "win_rate": 0.3333,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0028,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0028,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 3,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 20.1882,
+        "best_days": 20.1882,
+        "median_days": 20.1882,
+        "worst_bal_all": 967.6,
+        "worst_winning_path": 998.82,
+        "trades": 132,
+        "trade_wins": 95,
+        "trade_losses": 37,
+        "win_rate": 0.7197,
+        "leader": "UNIUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 968.65,
+        "worst_winning_path": null,
+        "trades": 7,
+        "trade_wins": 3,
+        "trade_losses": 4,
+        "win_rate": 0.4286,
+        "leader": "UNIUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.004,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.004,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 3,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 20.1882,
+        "best_days": 20.1882,
+        "median_days": 20.1882,
+        "worst_bal_all": 967.6,
+        "worst_winning_path": 998.82,
+        "trades": 132,
+        "trade_wins": 95,
+        "trade_losses": 37,
+        "win_rate": 0.7197,
+        "leader": "UNIUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 968.65,
+        "worst_winning_path": null,
+        "trades": 7,
+        "trade_wins": 3,
+        "trade_losses": 4,
+        "win_rate": 0.4286,
+        "leader": "UNIUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0055,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0055,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 3,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 20.1882,
+        "best_days": 20.1882,
+        "median_days": 20.1882,
+        "worst_bal_all": 967.6,
+        "worst_winning_path": 998.82,
+        "trades": 132,
+        "trade_wins": 95,
+        "trade_losses": 37,
+        "win_rate": 0.7197,
+        "leader": "UNIUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 968.65,
+        "worst_winning_path": null,
+        "trades": 7,
+        "trade_wins": 3,
+        "trade_losses": 4,
+        "win_rate": 0.4286,
+        "leader": "UNIUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.01,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.01,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 3,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 20.1882,
+        "best_days": 20.1882,
+        "median_days": 20.1882,
+        "worst_bal_all": 967.6,
+        "worst_winning_path": 998.82,
+        "trades": 132,
+        "trade_wins": 95,
+        "trade_losses": 37,
+        "win_rate": 0.7197,
+        "leader": "UNIUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 968.65,
+        "worst_winning_path": null,
+        "trades": 7,
+        "trade_wins": 3,
+        "trade_losses": 4,
+        "win_rate": 0.4286,
+        "leader": "UNIUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.014,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.014,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 1,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5472,
+        "best_days": 18.3694,
+        "median_days": 23.9583,
+        "worst_bal_all": 963.69,
+        "worst_winning_path": 994.19,
+        "trades": 244,
+        "trade_wins": 197,
+        "trade_losses": 47,
+        "win_rate": 0.8074,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.019,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.019,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 1,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5472,
+        "best_days": 18.3694,
+        "median_days": 23.9583,
+        "worst_bal_all": 963.69,
+        "worst_winning_path": 994.19,
+        "trades": 244,
+        "trade_wins": 197,
+        "trade_losses": 47,
+        "win_rate": 0.8074,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":30,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 30,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 2,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 38.5333,
+        "best_days": 7.8875,
+        "median_days": 23.2104,
+        "worst_bal_all": 968.13,
+        "worst_winning_path": 994.19,
+        "trades": 222,
+        "trade_wins": 170,
+        "trade_losses": 52,
+        "win_rate": 0.7658,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":60,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 60,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 1,
+        "attempts": 2,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 38.6868,
+        "best_days": 38.6868,
+        "median_days": 38.6868,
+        "worst_bal_all": 967.02,
+        "worst_winning_path": 994.19,
+        "trades": 177,
+        "trade_wins": 134,
+        "trade_losses": 43,
+        "win_rate": 0.7571,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":120,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 120,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 2,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5458,
+        "best_days": 10.5271,
+        "median_days": 20.0365,
+        "worst_bal_all": 967.65,
+        "worst_winning_path": 983.77,
+        "trades": 216,
+        "trade_wins": 173,
+        "trade_losses": 43,
+        "win_rate": 0.8009,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 968.35,
+        "worst_winning_path": null,
+        "trades": 28,
+        "trade_wins": 16,
+        "trade_losses": 12,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":240,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 240,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 1,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5472,
+        "best_days": 18.3694,
+        "median_days": 23.9583,
+        "worst_bal_all": 963.69,
+        "worst_winning_path": 994.19,
+        "trades": 244,
+        "trade_wins": 197,
+        "trade_losses": 47,
+        "win_rate": 0.8074,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":1440,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 1440,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 1,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5472,
+        "best_days": 23.4597,
+        "median_days": 26.5035,
+        "worst_bal_all": 963.69,
+        "worst_winning_path": 994.19,
+        "trades": 266,
+        "trade_wins": 217,
+        "trade_losses": 49,
+        "win_rate": 0.8158,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"none\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "none",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 1,
+        "attempts": 2,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 53.309,
+        "best_days": 53.309,
+        "median_days": 53.309,
+        "worst_bal_all": 968.46,
+        "worst_winning_path": 994.19,
+        "trades": 263,
+        "trade_wins": 209,
+        "trade_losses": 54,
+        "win_rate": 0.7947,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half2\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half2",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 0,
+        "attempts": 1,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 53.2875,
+        "best_days": 53.2875,
+        "median_days": 53.2875,
+        "worst_bal_all": 994.19,
+        "worst_winning_path": 994.19,
+        "trades": 246,
+        "trade_wins": 200,
+        "trade_losses": 46,
+        "win_rate": 0.813,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half3\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half3",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 1,
+        "attempts": 2,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 53.309,
+        "best_days": 53.309,
+        "median_days": 53.309,
+        "worst_bal_all": 968.46,
+        "worst_winning_path": 994.19,
+        "trades": 263,
+        "trade_wins": 209,
+        "trade_losses": 54,
+        "win_rate": 0.7947,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"none\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "none",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 2,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5715,
+        "best_days": 18.5354,
+        "median_days": 24.0535,
+        "worst_bal_all": 967.45,
+        "worst_winning_path": 983.77,
+        "trades": 273,
+        "trade_wins": 213,
+        "trade_losses": 60,
+        "win_rate": 0.7802,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"trail2\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "trail2",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 2,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5715,
+        "best_days": 18.5354,
+        "median_days": 24.0535,
+        "worst_bal_all": 967.45,
+        "worst_winning_path": 983.77,
+        "trades": 273,
+        "trade_wins": 213,
+        "trade_losses": 60,
+        "win_rate": 0.7802,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"2step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "2step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 2,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5715,
+        "best_days": 18.5354,
+        "median_days": 24.0535,
+        "worst_bal_all": 967.45,
+        "worst_winning_path": 983.77,
+        "trades": 273,
+        "trade_wins": 213,
+        "trade_losses": 60,
+        "win_rate": 0.7802,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"dollar\",\"risk_value\":20.0,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "dollar",
+      "risk_value": 20.0,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 1,
+        "attempts": 2,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 38.6882,
+        "best_days": 38.6882,
+        "median_days": 38.6882,
+        "worst_bal_all": 969.06,
+        "worst_winning_path": 994.19,
+        "trades": 180,
+        "trade_wins": 117,
+        "trade_losses": 63,
+        "win_rate": 0.65,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"percent\",\"risk_value\":0.02,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "percent",
+      "risk_value": 0.02,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 1,
+        "attempts": 2,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 38.6882,
+        "best_days": 38.6882,
+        "median_days": 38.6882,
+        "worst_bal_all": 969.06,
+        "worst_winning_path": 994.19,
+        "trades": 180,
+        "trade_wins": 117,
+        "trade_losses": 63,
+        "win_rate": 0.65,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"percent\",\"risk_value\":0.01,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "percent",
+      "risk_value": 0.01,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 1,
+        "attempts": 2,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 38.6882,
+        "best_days": 38.6882,
+        "median_days": 38.6882,
+        "worst_bal_all": 969.06,
+        "worst_winning_path": 994.19,
+        "trades": 180,
+        "trade_wins": 117,
+        "trade_losses": 63,
+        "win_rate": 0.65,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"cushion\",\"risk_value\":0.25,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "cushion",
+      "risk_value": 0.25,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 2,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5472,
+        "best_days": 29.5472,
+        "median_days": 29.5472,
+        "worst_bal_all": 966.98,
+        "worst_winning_path": 994.19,
+        "trades": 248,
+        "trade_wins": 164,
+        "trade_losses": 84,
+        "win_rate": 0.6613,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"cushion\",\"risk_value\":0.4,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "cushion",
+      "risk_value": 0.4,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 967.35,
+        "worst_winning_path": null,
+        "trades": 164,
+        "trade_wins": 127,
+        "trade_losses": 37,
+        "win_rate": 0.7744,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 967.9,
+        "worst_winning_path": null,
+        "trades": 23,
+        "trade_wins": 12,
+        "trade_losses": 11,
+        "win_rate": 0.5217,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":false,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": false
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 26,
+        "attempts": 27,
+        "reached_12pct": true,
+        "first_win_attempt": 8,
+        "first_win_days": 9.8438,
+        "best_days": 9.8438,
+        "median_days": 9.8438,
+        "worst_bal_all": 956.14,
+        "worst_winning_path": 982.92,
+        "trades": 1604,
+        "trade_wins": 669,
+        "trade_losses": 935,
+        "win_rate": 0.4171
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 8,
+        "attempts": 8,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 965.68,
+        "worst_winning_path": null,
+        "trades": 290,
+        "trade_wins": 102,
+        "trade_losses": 188,
+        "win_rate": 0.3517
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":false,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": false,
+      "coin_rule": "learned_leader"
+    },
+    "result": {
+      "learned": {
+        "wins": 0,
+        "losses": 10,
+        "attempts": 10,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 966.21,
+        "worst_winning_path": null,
+        "trades": 506,
+        "trade_wins": 249,
+        "trade_losses": 257,
+        "win_rate": 0.4921,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 3,
+        "attempts": 3,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 966.3,
+        "worst_winning_path": null,
+        "trades": 57,
+        "trade_wins": 23,
+        "trade_losses": 34,
+        "win_rate": 0.4035,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true
+    },
+    "result": {
+      "learned": {
+        "wins": 3,
+        "losses": 9,
+        "attempts": 12,
+        "reached_12pct": true,
+        "first_win_attempt": 4,
+        "first_win_days": 11.6312,
+        "best_days": 11.3743,
+        "median_days": 11.6312,
+        "worst_bal_all": 958.79,
+        "worst_winning_path": 970.93,
+        "trades": 590,
+        "trade_wins": 438,
+        "trade_losses": 152,
+        "win_rate": 0.7424
+      },
+      "unseen": {
+        "wins": 1,
+        "losses": 3,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 2,
+        "first_win_days": 10.5153,
+        "best_days": 10.5153,
+        "median_days": 10.5153,
+        "worst_bal_all": 967.38,
+        "worst_winning_path": 992.59,
+        "trades": 115,
+        "trade_wins": 79,
+        "trade_losses": 36,
+        "win_rate": 0.687
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 1,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5472,
+        "best_days": 18.3694,
+        "median_days": 23.9583,
+        "worst_bal_all": 963.69,
+        "worst_winning_path": 994.19,
+        "trades": 244,
+        "trade_wins": 197,
+        "trade_losses": 47,
+        "win_rate": 0.8074,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.003,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.003,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 965.43,
+        "worst_winning_path": null,
+        "trades": 161,
+        "trade_wins": 130,
+        "trade_losses": 31,
+        "win_rate": 0.8075,
+        "leader": "UNIUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 967.16,
+        "worst_winning_path": null,
+        "trades": 9,
+        "trade_wins": 5,
+        "trade_losses": 4,
+        "win_rate": 0.5556,
+        "leader": "UNIUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.004,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.004,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 2,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 20.1882,
+        "best_days": 20.1882,
+        "median_days": 20.1882,
+        "worst_bal_all": 965.51,
+        "worst_winning_path": 997.82,
+        "trades": 145,
+        "trade_wins": 109,
+        "trade_losses": 36,
+        "win_rate": 0.7517,
+        "leader": "UNIUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 966.65,
+        "worst_winning_path": null,
+        "trades": 7,
+        "trade_wins": 3,
+        "trade_losses": 4,
+        "win_rate": 0.4286,
+        "leader": "UNIUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.006,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.006,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 1,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5458,
+        "best_days": 10.4125,
+        "median_days": 19.9792,
+        "worst_bal_all": 961.98,
+        "worst_winning_path": 989.59,
+        "trades": 181,
+        "trade_wins": 142,
+        "trade_losses": 39,
+        "win_rate": 0.7845,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 968.52,
+        "worst_winning_path": null,
+        "trades": 25,
+        "trade_wins": 10,
+        "trade_losses": 15,
+        "win_rate": 0.4,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.008,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.008,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 2,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 37.091,
+        "best_days": 17.8868,
+        "median_days": 27.4889,
+        "worst_bal_all": 965.74,
+        "worst_winning_path": 983.15,
+        "trades": 201,
+        "trade_wins": 140,
+        "trade_losses": 61,
+        "win_rate": 0.6965,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.5,
+        "worst_winning_path": null,
+        "trades": 26,
+        "trade_wins": 11,
+        "trade_losses": 15,
+        "win_rate": 0.4231,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.01,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.01,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 3,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 38.6785,
+        "best_days": 38.6785,
+        "median_days": 38.6785,
+        "worst_bal_all": 966.9,
+        "worst_winning_path": 973.71,
+        "trades": 192,
+        "trade_wins": 111,
+        "trade_losses": 81,
+        "win_rate": 0.5781,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 967.1,
+        "worst_winning_path": null,
+        "trades": 22,
+        "trade_wins": 8,
+        "trade_losses": 14,
+        "win_rate": 0.3636,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.015,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.015,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 4,
+        "attempts": 5,
+        "reached_12pct": true,
+        "first_win_attempt": 2,
+        "first_win_days": 7.175,
+        "best_days": 7.175,
+        "median_days": 7.175,
+        "worst_bal_all": 966.55,
+        "worst_winning_path": 1000.0,
+        "trades": 136,
+        "trade_wins": 80,
+        "trade_losses": 56,
+        "win_rate": 0.5882,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 966.93,
+        "worst_winning_path": null,
+        "trades": 22,
+        "trade_wins": 7,
+        "trade_losses": 15,
+        "win_rate": 0.3182,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.02,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.02,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 3,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 3,
+        "first_win_days": 8.8167,
+        "best_days": 8.8167,
+        "median_days": 8.8167,
+        "worst_bal_all": 968.37,
+        "worst_winning_path": 991.71,
+        "trades": 128,
+        "trade_wins": 81,
+        "trade_losses": 47,
+        "win_rate": 0.6328,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 967.05,
+        "worst_winning_path": null,
+        "trades": 20,
+        "trade_wins": 7,
+        "trade_losses": 13,
+        "win_rate": 0.35,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0028,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0028,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 3,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 20.1882,
+        "best_days": 20.1882,
+        "median_days": 20.1882,
+        "worst_bal_all": 965.36,
+        "worst_winning_path": 998.82,
+        "trades": 132,
+        "trade_wins": 95,
+        "trade_losses": 37,
+        "win_rate": 0.7197,
+        "leader": "UNIUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 968.65,
+        "worst_winning_path": null,
+        "trades": 7,
+        "trade_wins": 3,
+        "trade_losses": 4,
+        "win_rate": 0.4286,
+        "leader": "UNIUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.004,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.004,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 3,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 20.1882,
+        "best_days": 20.1882,
+        "median_days": 20.1882,
+        "worst_bal_all": 965.36,
+        "worst_winning_path": 998.82,
+        "trades": 132,
+        "trade_wins": 95,
+        "trade_losses": 37,
+        "win_rate": 0.7197,
+        "leader": "UNIUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 968.65,
+        "worst_winning_path": null,
+        "trades": 7,
+        "trade_wins": 3,
+        "trade_losses": 4,
+        "win_rate": 0.4286,
+        "leader": "UNIUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0055,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0055,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 3,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 20.1882,
+        "best_days": 20.1882,
+        "median_days": 20.1882,
+        "worst_bal_all": 965.36,
+        "worst_winning_path": 998.82,
+        "trades": 132,
+        "trade_wins": 95,
+        "trade_losses": 37,
+        "win_rate": 0.7197,
+        "leader": "UNIUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 968.65,
+        "worst_winning_path": null,
+        "trades": 7,
+        "trade_wins": 3,
+        "trade_losses": 4,
+        "win_rate": 0.4286,
+        "leader": "UNIUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.01,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.01,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 3,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 20.1882,
+        "best_days": 20.1882,
+        "median_days": 20.1882,
+        "worst_bal_all": 965.36,
+        "worst_winning_path": 998.82,
+        "trades": 132,
+        "trade_wins": 95,
+        "trade_losses": 37,
+        "win_rate": 0.7197,
+        "leader": "UNIUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 968.65,
+        "worst_winning_path": null,
+        "trades": 7,
+        "trade_wins": 3,
+        "trade_losses": 4,
+        "win_rate": 0.4286,
+        "leader": "UNIUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.014,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.014,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 1,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5472,
+        "best_days": 18.3694,
+        "median_days": 23.9583,
+        "worst_bal_all": 963.69,
+        "worst_winning_path": 994.19,
+        "trades": 244,
+        "trade_wins": 197,
+        "trade_losses": 47,
+        "win_rate": 0.8074,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.019,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.019,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 1,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5472,
+        "best_days": 18.3694,
+        "median_days": 23.9583,
+        "worst_bal_all": 963.69,
+        "worst_winning_path": 994.19,
+        "trades": 244,
+        "trade_wins": 197,
+        "trade_losses": 47,
+        "win_rate": 0.8074,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":30,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 30,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 2,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 38.5333,
+        "best_days": 38.5333,
+        "median_days": 38.5333,
+        "worst_bal_all": 965.56,
+        "worst_winning_path": 994.19,
+        "trades": 201,
+        "trade_wins": 143,
+        "trade_losses": 58,
+        "win_rate": 0.7114,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":60,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 60,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 0,
+        "attempts": 1,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 38.6868,
+        "best_days": 38.6868,
+        "median_days": 38.6868,
+        "worst_bal_all": 994.19,
+        "worst_winning_path": 994.19,
+        "trades": 120,
+        "trade_wins": 97,
+        "trade_losses": 23,
+        "win_rate": 0.8083,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":120,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 120,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 1,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5458,
+        "best_days": 10.5271,
+        "median_days": 20.0365,
+        "worst_bal_all": 967.65,
+        "worst_winning_path": 983.77,
+        "trades": 196,
+        "trade_wins": 162,
+        "trade_losses": 34,
+        "win_rate": 0.8265,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 968.35,
+        "worst_winning_path": null,
+        "trades": 28,
+        "trade_wins": 16,
+        "trade_losses": 12,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":240,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 240,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 1,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5472,
+        "best_days": 18.3694,
+        "median_days": 23.9583,
+        "worst_bal_all": 963.69,
+        "worst_winning_path": 994.19,
+        "trades": 244,
+        "trade_wins": 197,
+        "trade_losses": 47,
+        "win_rate": 0.8074,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":1440,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 1440,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 1,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5472,
+        "best_days": 23.4597,
+        "median_days": 26.5035,
+        "worst_bal_all": 963.69,
+        "worst_winning_path": 994.19,
+        "trades": 266,
+        "trade_wins": 217,
+        "trade_losses": 49,
+        "win_rate": 0.8158,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"none\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "none",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 1,
+        "attempts": 2,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 53.309,
+        "best_days": 53.309,
+        "median_days": 53.309,
+        "worst_bal_all": 969.76,
+        "worst_winning_path": 994.19,
+        "trades": 259,
+        "trade_wins": 207,
+        "trade_losses": 52,
+        "win_rate": 0.7992,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half2\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half2",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 0,
+        "attempts": 1,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 53.2875,
+        "best_days": 53.2875,
+        "median_days": 53.2875,
+        "worst_bal_all": 994.19,
+        "worst_winning_path": 994.19,
+        "trades": 246,
+        "trade_wins": 200,
+        "trade_losses": 46,
+        "win_rate": 0.813,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half3\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half3",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 1,
+        "attempts": 2,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 53.309,
+        "best_days": 53.309,
+        "median_days": 53.309,
+        "worst_bal_all": 969.76,
+        "worst_winning_path": 994.19,
+        "trades": 259,
+        "trade_wins": 207,
+        "trade_losses": 52,
+        "win_rate": 0.7992,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"none\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "none",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 2,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5715,
+        "best_days": 18.5354,
+        "median_days": 24.0535,
+        "worst_bal_all": 967.45,
+        "worst_winning_path": 983.77,
+        "trades": 273,
+        "trade_wins": 213,
+        "trade_losses": 60,
+        "win_rate": 0.7802,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"trail2\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "trail2",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 2,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5715,
+        "best_days": 18.5354,
+        "median_days": 24.0535,
+        "worst_bal_all": 967.45,
+        "worst_winning_path": 983.77,
+        "trades": 273,
+        "trade_wins": 213,
+        "trade_losses": 60,
+        "win_rate": 0.7802,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"2step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "2step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 2,
+        "losses": 2,
+        "attempts": 4,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5715,
+        "best_days": 18.5354,
+        "median_days": 24.0535,
+        "worst_bal_all": 967.45,
+        "worst_winning_path": 983.77,
+        "trades": 273,
+        "trade_wins": 213,
+        "trade_losses": 60,
+        "win_rate": 0.7802,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"dollar\",\"risk_value\":20.0,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "dollar",
+      "risk_value": 20.0,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"percent\",\"risk_value\":0.02,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "percent",
+      "risk_value": 0.02,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"percent\",\"risk_value\":0.01,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "percent",
+      "risk_value": 0.01,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"cushion\",\"risk_value\":0.25,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "cushion",
+      "risk_value": 0.25,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 1,
+        "losses": 2,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 1,
+        "first_win_days": 29.5472,
+        "best_days": 29.5472,
+        "median_days": 29.5472,
+        "worst_bal_all": 967.83,
+        "worst_winning_path": 994.19,
+        "trades": 210,
+        "trade_wins": 134,
+        "trade_losses": 76,
+        "win_rate": 0.6381,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"cushion\",\"risk_value\":0.4,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "cushion",
+      "risk_value": 0.4,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 967.56,
+        "worst_winning_path": null,
+        "trades": 164,
+        "trade_wins": 127,
+        "trade_losses": 37,
+        "win_rate": 0.7744,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 967.9,
+        "worst_winning_path": null,
+        "trades": 23,
+        "trade_wins": 12,
+        "trade_losses": 11,
+        "win_rate": 0.5217,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":false,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": false,
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 3,
+        "losses": 5,
+        "attempts": 8,
+        "reached_12pct": true,
+        "first_win_attempt": 3,
+        "first_win_days": 7.2486,
+        "best_days": 7.2486,
+        "median_days": 8.5549,
+        "worst_bal_all": 967.62,
+        "worst_winning_path": 974.27,
+        "trades": 715,
+        "trade_wins": 384,
+        "trade_losses": 331,
+        "win_rate": 0.5371
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 3,
+        "attempts": 3,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 967.85,
+        "worst_winning_path": null,
+        "trades": 153,
+        "trade_wins": 73,
+        "trade_losses": 80,
+        "win_rate": 0.4771
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"coin_rule\":\"learned_leader\",\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":false,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": false,
+      "coin_rule": "learned_leader",
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 0,
+        "losses": 5,
+        "attempts": 5,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 966.31,
+        "worst_winning_path": null,
+        "trades": 292,
+        "trade_wins": 145,
+        "trade_losses": 147,
+        "win_rate": 0.4966,
+        "leader": "NEARUSD"
+      },
+      "unseen": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 968.58,
+        "worst_winning_path": null,
+        "trades": 44,
+        "trade_wins": 17,
+        "trade_losses": 27,
+        "win_rate": 0.3864,
+        "leader": "NEARUSD"
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  },
+  "{\"family\":\"thrust\",\"floor_lock\":\"none\",\"gate\":\"btc_trend\",\"goal\":0.005,\"hold\":180,\"ladder\":\"3step\",\"no_rotate\":true,\"params\":{\"mins\":24,\"mv\":0.025},\"partial\":\"half1\",\"push_usd\":0.1,\"risk_mode\":\"last_shot\",\"risk_value\":0.5,\"stop\":0.0075,\"streak_pause_count\":3,\"streak_pause_hours\":8,\"trail\":null}": {
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.025
+      },
+      "push_usd": 0.1,
+      "goal": 0.005,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180,
+      "partial": "half1",
+      "ladder": "3step",
+      "risk_mode": "last_shot",
+      "risk_value": 0.5,
+      "gate": "btc_trend",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "streak_pause_count": 3,
+      "streak_pause_hours": 8
+    },
+    "result": {
+      "learned": {
+        "wins": 3,
+        "losses": 6,
+        "attempts": 9,
+        "reached_12pct": true,
+        "first_win_attempt": 2,
+        "first_win_days": 0.6292,
+        "best_days": 0.6292,
+        "median_days": 12.6458,
+        "worst_bal_all": 967.89,
+        "worst_winning_path": 982.15,
+        "trades": 515,
+        "trade_wins": 382,
+        "trade_losses": 133,
+        "win_rate": 0.7417
+      },
+      "unseen": {
+        "wins": 1,
+        "losses": 2,
+        "attempts": 3,
+        "reached_12pct": true,
+        "first_win_attempt": 2,
+        "first_win_days": 10.4778,
+        "best_days": 10.4778,
+        "median_days": 10.4778,
+        "worst_bal_all": 967.38,
+        "worst_winning_path": 992.59,
+        "trades": 89,
+        "trade_wins": 66,
+        "trade_losses": 23,
+        "win_rate": 0.7416
+      },
+      "window": {
+        "learned": [
+          0,
+          89280
+        ],
+        "tune": [
+          89280,
+          132480
+        ],
+        "holdout": [
+          132480,
+          null
+        ]
+      }
+    }
+  }
+}

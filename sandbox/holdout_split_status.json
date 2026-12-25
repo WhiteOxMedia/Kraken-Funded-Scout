@@ -1,0 +1,13 @@
+{
+  "current_split": {
+    "learn_days": "0-61",
+    "tune_days": "62-91",
+    "holdout_days": "92-122"
+  },
+  "holdout_status": "FAIL",
+  "holdout_spent": true,
+  "fresh_holdout_available": false,
+  "why_no_fresh_holdout": "race_bars.npz covers days 0-122 only. Days 0-61 were learned, 62-91 tuned, and 92-122 just spent as the failed holdout. No unused days remain on this tape.",
+  "rule": "Do not tune on days 92-122. The next fresh holdout must come from new data after day 122 (a new tape). Until then Overwatch may tune only on days 62-91 and must not promote a setting without a fresh holdout score.",
+  "generated_at": "2026-12-15T14:05:55Z"
+}

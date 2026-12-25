@@ -1,0 +1,42 @@
+{
+  "file": "race_bars_gap_uni_2026_09_21.npz",
+  "source": "Kraken public Trades (https://api.kraken.com/0/public/Trades)",
+  "method": "1m bars rebuilt from prints; missing minutes flat-filled with prior close, volume 0",
+  "t0": 1789948800,
+  "t0_iso": "2026-09-21T00:00:00+00:00",
+  "end": 1797989400,
+  "end_iso": "2026-12-23T01:30:00+00:00",
+  "last_bar_utc": "2026-12-23T01:29:00+00:00",
+  "minutes": 134010,
+  "coins": [
+    "UNIUSD"
+  ],
+  "coin_count": 1,
+  "gaps_file": "gap_uni_2026_09_21_report.json",
+  "work_db": "ohlcv1m_uni_gap_2026_09_21.db",
+  "gap_after_old_tape": "2026-09-20 23:59 UTC (day 262)",
+  "overlap_day_check": null,
+  "coverage": {
+    "UNIUSD": {
+      "first_utc": "2026-09-21T00:00:00+00:00",
+      "last_utc": "2026-12-23T01:27:00+00:00",
+      "first_ts": 1789948800,
+      "last_ts": 1797989220,
+      "bars": 100393,
+      "expected_minutes": 134010,
+      "missing_minutes": 33617,
+      "gap_count": 20032,
+      "gaps_ge_5m": 777,
+      "gaps_ge_60m": 0,
+      "longest_gap": {
+        "start_utc": "2026-10-30T02:23:00+00:00",
+        "end_utc": "2026-10-30T03:14:00+00:00",
+        "minutes": 52
+      },
+      "zero_bar_hours": 0,
+      "zero_bar_hour_list": [],
+      "gaps_ge_60m_list": [],
+      "dense_zero_missing_minutes": true
+    }
+  }
+}
