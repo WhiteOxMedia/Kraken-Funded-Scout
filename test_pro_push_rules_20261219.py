@@ -116,16 +116,19 @@ def title_of(req):
 
 
 def main():
-    # 1. Contest list is exactly the 13 coins named by Anthony.
-    want = ["XRP", "SOL", "ETH", "BTC", "ADA", "HYPE", "SUI", "AVAX",
-            "UNI", "NEAR", "TAO", "TRX", "ZEC"]
-    check("1.1 contest coin list is the 13 coins",
-          set(sp.CONTEST_COINS) == set(want) and len(sp.CONTEST_COINS) == 13,
-          sp.CONTEST_COINS)
+    # 1. Contest list is the 54-pair Kraken Funded contest list in config.py.
+    from config import TradingConfig
+    cfg_pairs = list(TradingConfig().trading_pairs)
+    check("1.1 contest coin list is the config 54-pair list",
+          list(sp.CONTEST_PAIRS) == cfg_pairs and len(cfg_pairs) == 54
+          and len(sp.CONTEST_COINS) == 54
+          and set(sp.CONTEST_COINS) == {sp.coin_name(p) for p in cfg_pairs},
+          (len(sp.CONTEST_PAIRS), len(sp.CONTEST_COINS)))
     check("1.2 helper accepts pair and coin forms",
           sp.is_contest_coin("SOL/USD") and sp.is_contest_coin("SOLUSD")
-          and not sp.is_contest_coin("LTC/USD")
-          and not sp.is_contest_coin("ARBUSD"))
+          and sp.is_contest_coin("PENGU/USD") and sp.is_contest_coin("ARBUSD")
+          and not sp.is_contest_coin("PEPE/USD")
+          and not sp.is_contest_coin("PEPEUSD"))
 
     # 2. Live contest buy push sends through Scout Pro.
     reset()
@@ -155,7 +158,7 @@ def main():
 
     # 4. Non-contest live buy sends NO phone push.
     reset()
-    res = b._push_to_phone("Buy LTC Now", title="Scout Pro", signal_side="buy")
+    res = b._push_to_phone("Buy PEPE Now", title="Scout Pro", signal_side="buy")
     check("4.1 non-contest live buy sends no phone push", len(CALLS) == 0, len(CALLS))
     check("4.2 non-contest live buy returns not_contest_coin",
           isinstance(res, dict) and res.get("skipped") == "not_contest_coin", res)
@@ -169,9 +172,12 @@ def main():
     reset()
     b._trade_open_load()
     b.TRADE_OPEN_FILE = str(TD / "trade_ids.json")
-    b._TRADE_OPEN["BUY:LTC"] = {"id": "LTC-LIVE-1", "ts": 0.0, "pushed": True}
+    import time as _time
+    b._TRADE_OPEN["BUY:PEPE"] = {"id": "PEPE-LIVE-1", "ts": _time.time() - 60, "pushed": True,
+                                  "pushed_id": "PEPE-LIVE-1",
+                                  "pushed_at": "2026-12-24T00:00:00-07:00"}
     b._TRADE_OPEN_LOADED["done"] = True
-    res = b._push_to_phone("GET OUT NOW — Sell LTC!\nWHY: test stop",
+    res = b._push_to_phone("GET OUT NOW — Sell PEPE!\nWHY: test stop",
                            title="Scout Pro", signal_side="exit")
     check("5.1 non-contest live exit sends no phone push", len(CALLS) == 0, len(CALLS))
     r = rows()[-1]
@@ -219,7 +225,7 @@ def main():
 
     # 8. Paper non-contest coin also sends NO phone push.
     reset()
-    pb.push("Buy LTC Now", "Scout Paper F", trade_id="LTC-P1", pnl=0.25,
+    pb.push("Buy PEPE Now", "Scout Paper F", trade_id="PEPE-P1", pnl=0.25,
             phone=True)
     check("8.1 non-contest paper buy sends no phone push",
           len(CALLS) == 0 and len(CHARTER_CALLS) == 0, len(CALLS))
@@ -228,7 +234,7 @@ def main():
           r["phone_skipped"] == "paper_not_pushed" and r["mode"] == "paper"
           and r["book"] == "Scout Paper F" and r["title"] == "Scout Pro"
           and r["sent"] is False, r)
-    pb.push("Sell LTC Now", "Scout Paper F", trade_id="LTC-P1", pnl=-0.10,
+    pb.push("Sell PEPE Now", "Scout Paper F", trade_id="PEPE-P1", pnl=-0.10,
             phone=True)
     check("8.3 non-contest paper exit sends no phone push",
           len(CALLS) == 0 and len(CHARTER_CALLS) == 0, len(CALLS))

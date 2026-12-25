@@ -29,10 +29,26 @@ DB_PATH = ROOT / "ohlcv_cache.db"
 SPREAD_PATH = ROOT / "spread_table.json"
 MST = ZoneInfo("America/Denver")
 
-COINS = [
-    "ADAUSD", "AVAXUSD", "BTCUSD", "ETHUSD", "HYPEUSD", "NEARUSD",
-    "SOLUSD", "SUIUSD", "TAOUSD", "TRXUSD", "UNIUSD", "XRPUSD", "ZECUSD",
-]
+# Kraken's database symbol for Dogecoin is XDGUSD, while the contest list and
+# display pair use DOGE/USD.  Map both directions so the 54-pair list actually
+# scans and labels Dogecoin as DOGE.
+_DB_ALIASES = {"DOGEUSD": "XDGUSD"}
+_DISPLAY_PAIRS = {"XDGUSD": "DOGE/USD"}
+
+
+def _contest_db_coins() -> list[str]:
+    """The 54 Kraken Funded contest pairs from config.py, as DB symbols."""
+    from config import TradingConfig
+    out: list[str] = []
+    for pair in TradingConfig().trading_pairs:
+        sym = str(pair).strip().upper().replace("/", "")
+        sym = _DB_ALIASES.get(sym, sym)
+        if sym and sym not in out:
+            out.append(sym)
+    return out
+
+
+COINS = _contest_db_coins()
 PUSH_BUFFER = 0.0007
 SCAN_INTERVAL_S = 15.0
 # ITEM 4 (stalled_exit_wired, default OFF): one fixed-age stall tighten.
@@ -273,7 +289,17 @@ def _pct(x: float) -> str:
 
 
 def _coin_short(pair: str) -> str:
-    return str(pair).replace("/", "").replace("USD", "").upper()
+    c = str(pair).replace("/", "").replace("USD", "").upper()
+    return "DOGE" if c == "XDG" else c
+
+
+def _pair_display(pair: str | None) -> str:
+    """Display/contest pair form; Dogecoin DB XDGUSD -> DOGE/USD."""
+    raw = str(pair or "").strip()
+    p = raw.upper().replace("/", "")
+    if p in _DISPLAY_PAIRS:
+        return _DISPLAY_PAIRS[p]
+    return raw
 
 
 def _tier_key(cfg: dict, account: dict | None) -> str:
@@ -365,10 +391,72 @@ def _spread_pct(spreads: dict, pair: str) -> float:
         return 0.08
 
 
+def _entry_filters(setting: dict) -> dict:
+    """The optional entry filters of a live rule setting."""
+    filt = (setting or {}).get("filters") if isinstance(setting, dict) else None
+    return filt if isinstance(filt, dict) else {}
+
+
+def _filter_summary(setting: dict) -> str:
+    f = _entry_filters(setting)
+    if not f:
+        return ""
+    bits: list[str] = []
+    if str(f.get("avg_1h") or "").lower() == "above":
+        bits.append("price above 1h avg")
+    trend = str(f.get("trend_5m") or "").lower()
+    if trend:
+        bits.append(f"5m trend {trend}")
+    try:
+        hl = int(f.get("hour_len") if f.get("hour_len") is not None else 24)
+        hs = int(f.get("hour_start") or 0)
+    except (TypeError, ValueError):
+        hl, hs = 24, 0
+    if 0 < hl < 24:
+        bits.append(f"hours {hs:02d}-{(hs + hl) % 24:02d} UTC")
+    else:
+        bits.append("all hours")
+    if f.get("spread_cap_pct") is not None:
+        try:
+            bits.append(f"spread <= {float(f['spread_cap_pct']):g}%")
+        except (TypeError, ValueError):
+            pass
+    if f.get("cooldown_min") is not None:
+        try:
+            bits.append(f"cooldown {int(f['cooldown_min'])}m")
+        except (TypeError, ValueError):
+            pass
+    return "; ".join(bits)
+
+
+def _cooldown_ok(state: dict, pair: str, ts_b: int, setting: dict) -> bool:
+    f = _entry_filters(setting)
+    try:
+        cd_min = int(f.get("cooldown_min") or 0)
+    except (TypeError, ValueError):
+        cd_min = 0
+    if cd_min <= 0:
+        return True
+    last = int((state.get("coin_last_entry") or {}).get(_pair_db(pair)) or 0)
+    return last <= 0 or int(ts_b) - last >= cd_min * 60
+
+
 def _setting_hash(setting: dict) -> str:
     import hashlib
     raw = json.dumps(setting or {}, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
+
+
+def _pos_setting(pos: dict, fallback: dict | None = None) -> dict:
+    """Exit setting for one open position: the setting it was opened with.
+
+    A live rule change applies to new pushes only, so an open push keeps its
+    own goal, stop and hold.  Legacy positions without a snapshot use fallback.
+    """
+    snap = pos.get("setting") if isinstance(pos, dict) else None
+    if isinstance(snap, dict) and snap:
+        return snap
+    return fallback or {}
 
 
 def _load_config() -> dict:
@@ -452,16 +540,48 @@ def _nearest_price(con: sqlite3.Connection, pair: str, ts: int):
     return int(row[0]), float(row[1])
 
 
+def _avg_1h_price(con: sqlite3.Connection, pair: str, ts_b: int,
+                  px: float):
+    """Mean of the last 60 one-minute closes, forward-filled, ending at ts_b."""
+    ts_b = int(ts_b)
+    start = ts_b - 59 * 60
+    rows = con.execute(
+        "SELECT ts, close FROM ohlcv1m WHERE pair=? AND ts>=? AND ts<=? "
+        "AND close>0 ORDER BY ts",
+        (pair, start - 3600, ts_b),
+    ).fetchall()
+    if not rows:
+        return None
+    prices: list[float] = []
+    j = 0
+    last = None
+    for minute in range(start, ts_b + 1, 60):
+        while j < len(rows) and int(rows[j][0]) <= minute:
+            last = float(rows[j][1])
+            j += 1
+        if last is None or last <= 0.0:
+            return None
+        prices.append(last)
+    if len(prices) < 60:
+        return None
+    if px and px > 0.0:
+        prices[-1] = float(px)
+    return sum(prices) / len(prices)
+
+
 def signal_strength(con: sqlite3.Connection, pair: str, ts_b: int,
-                    bar: tuple, mins: int):
-    """Evaluate the 24m thrust without dropping a valid signal on a
+                    bar: tuple, mins: int, filters: dict | None = None,
+                    spreads: dict | None = None):
+    """Evaluate the thrust signal without dropping a valid signal on a
     missing or zero-volume minute.
 
-    - A real-volume bar is used as-is; green means close > open.
-    - A zero-volume/missing minute uses the last known trade price and the
-      last real trade bar's green/red state.
+    - A real-volume bar is used as-is; old rules require green (close > open).
+    - A zero-volume/missing minute uses the last known trade price.
     - The 24m-ago price uses the nearest available bar at or before the
       target time, not an exact timestamp lookup.
+    - When filters are given (the approved rank 1 live rule), apply the
+      entry filters: price above 1h average, 5m trend, optional hours and
+      spread cap.  The momentum condition itself is close vs the window ago.
     """
     ts_b = int(ts_b)
     _ts, op, _hi, _lo, cl, vol = bar
@@ -482,7 +602,38 @@ def signal_strength(con: sqlite3.Connection, pair: str, ts_b: int,
         row_op = float(row[1]) if row[1] is not None else 0.0
         green = px > row_op if row_op > 0.0 else True
         used = "last_trade"
-    if not green:
+    filt = filters if isinstance(filters, dict) else {}
+    if filt:
+        if str(filt.get("avg_1h") or "").lower() == "above":
+            avg = _avg_1h_price(con, pair, ts_b, px)
+            if avg is None or px <= avg:
+                return None
+        trend = str(filt.get("trend_5m") or "").lower()
+        if trend in ("down", "up"):
+            _p5_ts, prev5 = _nearest_price(con, pair, ts_b - 5 * 60)
+            if prev5 is None or prev5 <= 0.0:
+                return None
+            if trend == "down" and not (px < prev5):
+                return None
+            if trend == "up" and not (px > prev5):
+                return None
+        try:
+            hl = int(filt.get("hour_len") if filt.get("hour_len") is not None else 24)
+            hs = int(filt.get("hour_start") or 0)
+        except (TypeError, ValueError):
+            hl, hs = 24, 0
+        if 0 < hl < 24:
+            hour = (ts_b // 3600) % 24
+            if ((hour - hs) % 24) >= hl:
+                return None
+        if filt.get("spread_cap_pct") is not None:
+            try:
+                cap = float(filt.get("spread_cap_pct"))
+                if _spread_pct(spreads or {}, pair) > cap:
+                    return None
+            except (TypeError, ValueError):
+                return None
+    elif not green:
         return None
     target = ts_b - int(mins) * 60
     prev_ts, prev_px = _nearest_price(con, pair, target)
@@ -614,7 +765,11 @@ def plan_steps(setting: dict) -> list[dict]:
 
 
 def _risk_values(setting: dict, tier: dict, balance: float) -> tuple[float, float, float]:
-    """Return (risk_dollars, notional, stop_fraction)."""
+    """Return (risk_dollars, notional, stop_fraction).
+
+    An optional tier size_frac caps the notional at that share of balance.
+    Tier 1k uses 0.25 (25% of book per entry, from the depth-capped search).
+    """
     stop = float(setting.get("stop") or 0.05)
     rv = float(setting.get("risk_value") or 0.05)
     mode = str(setting.get("risk_mode") or "percent")
@@ -628,6 +783,12 @@ def _risk_values(setting: dict, tier: dict, balance: float) -> tuple[float, floa
     else:
         risk_d = rv * max(0.0, float(balance))
         notional = base_slot
+    try:
+        size_frac = float(tier.get("size_frac") or 0.0)
+    except (TypeError, ValueError):
+        size_frac = 0.0
+    if size_frac > 0:
+        notional = min(notional, max(0.0, float(balance)) * size_frac)
     return risk_d, notional, stop
 
 
@@ -638,6 +799,10 @@ def _entry_rule_text(setting: dict) -> str:
         return (f"Hump — +{_pct(th)} rise from the swing low on any of the 13 coins")
     mins = int(params.get("mins") or 24)
     mv = float(params.get("mv") or 0.025)
+    fs = _filter_summary(setting)
+    if fs:
+        return (f"Thrust — +{_pct(mv)} move over {mins} min; {fs}; "
+                f"any of the {len(COINS)} contest coins")
     return (f"Thrust — +{_pct(mv)} move over {mins} min on any of the 13 coins")
 
 
@@ -745,6 +910,12 @@ def _spread_reason(pair: str, strength: float, setting: dict, notional: float,
                 f"spread {spct:.3f}% (about {_usd(notional * spct / 100.0)} on this size)")
     mins = int(params.get("mins") or 24)
     mv = float(params.get("mv") or 0.025)
+    fs = _filter_summary(setting)
+    if fs:
+        return (f"THRUST — +{_pct(strength)} move over {mins} min "
+                f"(rule +{_pct(mv)}) on any of the {len(COINS)} contest coins · "
+                f"{fs} · spread {spct:.3f}% "
+                f"(about {_usd(notional * spct / 100.0)} on this size)")
     return (f"THRUST — +{_pct(strength)} move over {mins} min "
             f"(rule +{_pct(mv)}) on any of the 13 coins · "
             f"spread {spct:.3f}% (about {_usd(notional * spct / 100.0)} on this size)")
@@ -875,17 +1046,20 @@ def flush_pushes(state: dict, send_fn=None, now: float | None = None) -> int:
 
 def _ensure_state(state: dict, con: sqlite3.Connection, cutoff: int,
                   rule_hash: str, now: float) -> dict:
+    kept_open: list = []
     if (isinstance(state, dict) and state.get("open")
             and state.get("rule_hash")
             and state.get("rule_hash") != rule_hash):
-        pairs = sorted({str(p.get("pair") or "?")
-                        for p in (state.get("open") or [])})
-        raise RuleChangeBlocked(
-            "RULE CHANGE REFUSED — open position(s) " + ", ".join(pairs)
-            + f"; active rule hash {str(state.get('rule_hash'))[:12]} -> "
-            + f"{rule_hash[:12]} while a position is open. State and position "
-            + "kept unchanged; close the position before changing the live rule."
-        )
+        # A rule change applies to new pushes only: open positions keep their
+        # own exit levels (each position stores its entry-time setting) and
+        # are carried into the new rule's state unchanged.
+        kept_open = list(state.get("open") or [])
+        logger.warning(
+            "racer live RULE CHANGE — open position(s) %s keep their own "
+            "goal, stop and hold; new entries use the new rule (hash %s -> %s)",
+            ", ".join(sorted({str(p.get("pair") or "?")
+                               for p in kept_open})),
+            str(state.get("rule_hash"))[:12], str(rule_hash)[:12])
     fresh = (not state or int(state.get("version") or 0) != STATE_VERSION
              or state.get("rule_hash") != rule_hash)
     if fresh:
@@ -894,14 +1068,22 @@ def _ensure_state(state: dict, con: sqlite3.Connection, cutoff: int,
             if isinstance(state, dict) else {}
         if not old_cursor:
             old_cursor = dict(_load_cursor().get("coin_cursor") or {})
+        old_last: dict[str, int] = {}
+        if isinstance(state, dict) and isinstance(state.get("coin_last_entry"), dict):
+            for k, v in state["coin_last_entry"].items():
+                try:
+                    old_last[str(k)] = int(v)
+                except (TypeError, ValueError):
+                    continue
         state = {
             "version": STATE_VERSION,
             "rule_hash": rule_hash,
             "started_at": _now_iso(now),
             "plan_announced": False,
             "coin_cursor": {},
+            "coin_last_entry": old_last,
             "pending_signals": [],
-            "open": [],
+            "open": kept_open,
             "push_queue": old_q if isinstance(old_q, list) else [],
             "missed_signals": [],
         }
@@ -914,10 +1096,20 @@ def _ensure_state(state: dict, con: sqlite3.Connection, cutoff: int,
                 state["coin_cursor"][pair] = max(
                     0, latest - CATCHUP_MAX_MIN * 60)
     state.setdefault("coin_cursor", {})
+    state.setdefault("coin_last_entry", {})
     state.setdefault("pending_signals", [])
     state.setdefault("open", [])
     state.setdefault("push_queue", [])
     state.setdefault("missed_signals", [])
+    for pos in state.get("open") or []:
+        _p = _pair_db(pos.get("pair"))
+        if _p:
+            try:
+                _ets = int(pos.get("entry_ts") or 0)
+            except (TypeError, ValueError):
+                _ets = 0
+            if _ets > int(state["coin_last_entry"].get(_p) or 0):
+                state["coin_last_entry"][_p] = _ets
     for pair in COINS:
         if pair not in state["coin_cursor"]:
             latest = _latest_closed_ts(con, pair, cutoff)
@@ -1077,6 +1269,47 @@ def _queue_buy_push(state: dict, pos: dict, setting: dict, now: float,
                 pos.get("trade_id"), _usd(net_usd), _usd(figure))
 
 
+DATA_GAP_KEEP = 200
+DATA_GAP_LOG_EVERY_S = 300.0
+
+
+def _pair_db(pair: str | None) -> str:
+    p = str(pair or "").strip().upper().replace("/", "")
+    return _DB_ALIASES.get(p, p)
+
+
+def _note_data_gap(state: dict, pos: dict, ts_bar: int, now: float,
+                   reason: str) -> None:
+    """Record and log a missing bar for a held coin; the trade stays open."""
+    pair = _pair_db(pos.get("pair"))
+    if not pair:
+        return
+    ts_val = int(ts_bar or 0)
+    last_bar = int(pos.get("last_bar_ts") or 0)
+    gaps = state.setdefault("data_gaps", [])
+    if not any(g.get("pair") == pair and int(g.get("ts") or 0) == ts_val
+               for g in gaps[-DATA_GAP_KEEP:]):
+        gaps.append({
+            "pair": pair, "trade_id": pos.get("trade_id"), "ts": ts_val,
+            "last_bar_ts": last_bar, "reason": str(reason),
+            "logged_at": _now_iso(now),
+        })
+        if len(gaps) > DATA_GAP_KEEP:
+            del gaps[:-DATA_GAP_KEEP]
+    last_log = state.setdefault("data_gap_last_log", {})
+    try:
+        prev = float((last_log.get(pair) or {}).get("now") or 0.0)
+    except (TypeError, ValueError):
+        prev = 0.0
+    if pair not in last_log or float(now) - prev >= DATA_GAP_LOG_EVERY_S:
+        logger.warning(
+            "racer live DATA GAP %s held trade %s — no bar at %s (%s; "
+            "last bar %s) — staying open and retrying",
+            pair, pos.get("trade_id") or "?", _utc(ts_val),
+            reason, _utc(last_bar))
+        last_log[pair] = {"ts": ts_val, "now": float(now)}
+
+
 def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                   now: float, push_figure: float | None = None):
     """Check one minute's bar for every open position; queue sell pushes.
@@ -1087,15 +1320,20 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
     is sent (never half + ladder + goal together). remaining_frac is updated
     before every close push so the dollar amount is never the original size.
     """
-    stop = float(setting.get("stop") or 0.05)
-    hold_min = int(setting.get("hold") or 720)
-    goal = setting.get("goal")
-    goal = None if goal is None else float(goal)
     keep_open = []
     for pos in state.get("open") or []:
+        # Each open push keeps the goal, stop and hold it was opened with.
+        pset = _pos_setting(pos, setting)
+        stop = float(pset.get("stop") or 0.05)
+        hold_min = int(pset.get("hold") or 720)
+        goal = pset.get("goal")
+        goal = None if goal is None else float(goal)
         pair = pos.get("pair")
         bar = bars_by_pair.get(pair)
         if bar is None:
+            bar = bars_by_pair.get(_pair_db(pair))
+        if bar is None:
+            _note_data_gap(state, pos, ts, now, "no bar at scan timestamp")
             keep_open.append(pos)
             continue
         ts_bar, op, hi, lo, cl, _vol = [float(x) if i else int(x) for i, x in enumerate(bar)]
@@ -1110,9 +1348,9 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
             net_hi = _net_pnl_at(entry, max(float(hi), entry),
                                  float(pos.get("notional") or 0.0), pair)
             if net_hi >= fig:
-                _queue_buy_push(state, pos, setting, now, net_hi, fig)
+                _queue_buy_push(state, pos, pset, now, net_hi, fig)
         done = set(pos.get("steps_done") or [])
-        steps = pos.get("plan") or plan_steps(setting)
+        steps = pos.get("plan") or plan_steps(pset)
         rem = float(pos.get("remaining_frac") if pos.get("remaining_frac") is not None else 1.0)
         rem = max(0.0, min(1.0, rem))
         stop_px = float(pos.get("stop_px") or (entry * (1.0 - stop)))
@@ -1147,7 +1385,7 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                 eff_stop = (stop_px / entry - 1.0) if pos.get("stop_px") else stop
             _record_exit_leg(pos, rem, stop_px, "stop", now)
             _queue_sell_close(state, pos, "stop", cl, now, "stop",
-                              setting=setting, stop_override=eff_stop)
+                              setting=pset, stop_override=eff_stop)
             rem = 0.0
             closed = True
             close_kind = "stop"
@@ -1155,14 +1393,14 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
             pos["remaining_frac"] = rem
             _record_exit_leg(pos, rem, goal_px, "goal", now)
             _queue_sell_close(state, pos, "goal", cl, now, "goal",
-                              goal=goal, setting=setting)
+                              goal=goal, setting=pset)
             rem = 0.0
             closed = True
             close_kind = "goal"
         elif rem > 1e-9 and time_hit:
             pos["remaining_frac"] = rem
             _record_exit_leg(pos, rem, cl, "time", now)
-            _queue_sell_close(state, pos, "time", cl, now, "time", setting=setting)
+            _queue_sell_close(state, pos, "time", cl, now, "time", setting=pset)
             rem = 0.0
             closed = True
             close_kind = "time"
@@ -1199,7 +1437,7 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
             pos["closed_at"] = _now_iso(now)
             pos["close_kind"] = close_kind
             try:
-                _record_contest_close(pos, setting, now, close_kind or "close")
+                _record_contest_close(pos, pset, now, close_kind or "close")
             except Exception as exc:
                 logger.error("racer live CONTEST LEDGER EXIT WRITE FAILED %s: %s",
                              pair, exc)
@@ -1223,18 +1461,23 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
                    setting: dict, tier_key: str, tier: dict,
                    account: dict, spreads: dict, now: float) -> bool:
     pair = pending["pair"]
+    display_pair = _pair_display(pair)
     slots = int(tier.get("slots") or tier.get("n_slots") or 1)
+    if _entry_filters(setting) and len(state.get("open") or []) >= 1:
+        return False  # rank 1 rule: one position at a time
     if len(state.get("open") or []) >= slots:
         return False  # no_rotate: skip new signal while all slots are full
     ts_bar, op, hi, lo, cl, _vol = bar
-    entry = max(float(op), float(pending["trigger_px"]))
+    entry = (float(pending["signal_px"]) if pending.get("entry_at_close")
+             else max(float(op), float(pending["trigger_px"])))
     balance = float(account.get("current_balance") or tier.get("start") or 0.0)
     if balance <= 0:
         return False
     risk_d, notional, _stop = _risk_values(setting, tier, balance)
-    # ITEM 5: unfavorable current tide cuts size into 0.5-1.0 (dial OFF by default)
+    # ITEM 5: unfavorable current tide cuts size into 0.5-1.0 (dial OFF by
+    # default).  A filtered live rule is exact: no extra tide bar/size step.
     tide_mult = 1.0
-    if _tide_unfavorable():
+    if not _entry_filters(setting) and _tide_unfavorable():
         tide_mult = TIDE_SIZE_MULT
         notional = float(notional) * tide_mult
         risk_d = float(risk_d) * tide_mult
@@ -1251,11 +1494,22 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         if champion_mult != 1.0:
             notional = float(notional) * champion_mult
             risk_d = float(risk_d) * champion_mult
+    # A tier size_frac is a hard cap on new size, after any multipliers.
+    try:
+        _size_frac = float(tier.get("size_frac") or 0.0)
+    except (TypeError, ValueError):
+        _size_frac = 0.0
+    if _size_frac > 0 and notional > 0:
+        _cap = max(0.0, float(balance)) * _size_frac
+        if notional > _cap:
+            _ratio = _cap / float(notional)
+            notional = _cap
+            risk_d = float(risk_d) * _ratio
     if notional <= 0:
         return False
     steps = plan_steps(setting)
     pos = {
-        "pair": pair,
+        "pair": display_pair,
         "coin": _coin_short(pair),
         "entry_ts": int(ts_bar),
         "entry_price": float(entry),
@@ -1270,12 +1524,13 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         "exit_legs": [],
         "trade_id": f"BUY:{_coin_short(pair)}-{int(ts_bar)}",
         "plan": steps,
+        "setting": json.loads(json.dumps(setting)),
         "opened_at": _now_iso(now),
         "tide_size_mult": float(tide_mult),
         "tide_state": ("OUT" if tide_mult < 1.0 else None),
     }
     full_plan = not bool(state.get("plan_announced"))
-    reasons = _spread_reason(pair, pos["strength"], setting, notional, spreads)
+    reasons = _spread_reason(display_pair, pos["strength"], setting, notional, spreads)
     if champ:
         champ_txt = (f"CHAMPION ({str(champ.get('source') or 'MOMENTUM')}) "
                      f"{champ.get('pair') or pair} "
@@ -1287,10 +1542,14 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         "buy_reason": reasons,
         "tier_key": str(tier_key),
         "slot_usd": float(tier.get("slot_usd") or tier.get("start") or notional),
+        "size_frac": float(tier.get("size_frac") or 0.0),
         "champion_reason": (dict(champ) if champ else None),
         "champion_size_mult": float(champion_mult),
     })
     state.setdefault("open", []).append(pos)
+    if _entry_filters(setting):
+        state.setdefault("coin_last_entry", {})[_pair_db(pair)] = int(
+            pending.get("signal_ts") or ts_bar)
     try:
         _record_contest_entry(pos, setting)
     except Exception as exc:
@@ -1300,10 +1559,10 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         raise
     try:
         import background_scanner as bs
-        bs.racer_trade_open(pair, pos["trade_id"], entry, ts=float(ts_bar))
+        bs.racer_trade_open(display_pair, pos["trade_id"], entry, ts=float(ts_bar))
         goal = setting.get("goal")
         bs.racer_watch_open(
-            pair, entry, notional,
+            display_pair, entry, notional,
             (float(goal) * 100.0 if goal is not None else 0.0),
             int(setting.get("hold") or 720),
             pos["trade_id"],
@@ -1367,9 +1626,16 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                     _last_rule_block_log.update(ts=ts_now, key=msg)
                 return _load_state()
             # Chosen champion from the scanner tournament: an additional entry
-            # reason.  It may live outside the racer's 13 coins, so add its DB
-            # pair to this scan when it is fresh and buying.
-            champ = _load_champion(ts_now)
+            # reason for the old unfiltered rule.  A filtered live rule (the
+            # approved rank 1 setting) admits only its own filtered signals on
+            # the 54 contest pairs, so the champion shortcut is off there.
+            filt = _entry_filters(setting)
+            filtered_rule = bool(filt)
+            if filtered_rule:
+                # A filtered rule enters only at its own signal close, never
+                # from an old pending trigger or a champion shortcut.
+                state["pending_signals"] = []
+            champ = None if filtered_rule else _load_champion(ts_now)
             pvp = None
             pvp_state = None
             try:
@@ -1380,10 +1646,27 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 logger.debug("racer live pick_vs_pick init skipped: %s", _pvp_exc)
             champ_db = ""
             scan_pairs = list(COINS)
+            entry_pairs = set(COINS)
+            # Exits get bars for every held coin, even one outside the 13.
+            # Entry signals stay on the normal watch list (plus champion).
+            for pos in state.get("open") or []:
+                opair = _pair_db(pos.get("pair"))
+                if not opair:
+                    continue
+                if opair not in scan_pairs:
+                    scan_pairs.append(opair)
+                if opair not in (state.get("coin_cursor") or {}):
+                    start = int(pos.get("last_bar_ts") or pos.get("entry_ts") or 0)
+                    if start <= 0:
+                        latest = _latest_closed_ts(con, opair, cutoff)
+                        start = max(0, latest - CATCHUP_MAX_MIN * 60)
+                    state.setdefault("coin_cursor", {})[opair] = max(0, start)
             if champ:
                 champ_db = str(champ.get("pair") or "").replace("/", "")
                 if champ_db and champ_db not in scan_pairs:
                     scan_pairs.append(champ_db)
+                if champ_db:
+                    entry_pairs.add(champ_db)
                 if champ_db and champ_db not in (state.get("coin_cursor") or {}):
                     latest = _latest_closed_ts(con, champ_db, cutoff)
                     state.setdefault("coin_cursor", {})[champ_db] = max(
@@ -1396,6 +1679,14 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 new_by_pair[pair] = rows
                 if rows:
                     max_ts_by_pair[pair] = int(rows[-1][0])
+            for pos in state.get("open") or []:
+                opair = _pair_db(pos.get("pair"))
+                if not opair or new_by_pair.get(opair):
+                    continue
+                anchor = int(pos.get("last_bar_ts") or pos.get("entry_ts") or 0)
+                if cutoff >= anchor + 60:
+                    _note_data_gap(state, pos, cutoff, ts_now,
+                                   "no bar returned for held coin")
             by_ts: dict[int, dict[str, tuple]] = {}
             for pair, rows in new_by_pair.items():
                 for row in rows:
@@ -1408,8 +1699,9 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
             else:
                 mins = int(params.get("mins") or 24)
                 mv = float(params.get("mv") or 0.025)
-                # ITEM 5: unfavorable current tide raises the entry bar one step
-                tide_unfav = _tide_unfavorable()
+                # ITEM 5: unfavorable current tide raises the entry bar one
+                # step.  A filtered live rule keeps its approved threshold.
+                tide_unfav = False if filtered_rule else _tide_unfavorable()
                 mv_eff = (mv + TIDE_BAR_STEP) if tide_unfav else mv
             push_usd = float(setting.get("push_usd") or 0.1)
             slot_usd = float(tier.get("slot_usd") or tier.get("start") or 1000.0)
@@ -1444,8 +1736,11 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                               push_figure=push_figure)
                 if pvp_state is not None:
                     try:
-                        pvp.advance(pvp_state, bars_here, ts_bar,
-                                    setting=setting, size=pvp_size, now=ts_now)
+                        pvp_bars = {p: b for p, b in bars_here.items()
+                                    if p in entry_pairs}
+                        if pvp_bars:
+                            pvp.advance(pvp_state, pvp_bars, ts_bar,
+                                        setting=setting, size=pvp_size, now=ts_now)
                     except Exception as _pvp_exc:
                         logger.warning("racer live pick_vs_pick advance failed: %s",
                                        _pvp_exc)
@@ -1492,6 +1787,8 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                         remaining_pend.append(p)
                 # 4) new signals from this closed bar (thrust or hump)
                 for pair, bar in bars_here.items():
+                    if pair not in entry_pairs:
+                        continue
                     if susp is not None:
                         continue
                     ts_b, op, hi, lo, cl, vol = bar
@@ -1500,7 +1797,8 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                             continue
                         sig = hump_signal_strength(con, pair, int(ts_b), mv)
                     else:
-                        sig = signal_strength(con, pair, int(ts_b), bar, mins)
+                        sig = signal_strength(con, pair, int(ts_b), bar, mins,
+                                              filters=filt, spreads=spreads)
                     if sig is None:
                         continue
                     strength = float(sig["strength"])
@@ -1531,12 +1829,16 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                             "text": msg,
                         })
                         continue
+                    if filtered_rule and not _cooldown_ok(state, pair, int(ts_b), setting):
+                        continue
+                    trigger_sig_px = (float(sig["px"]) if filtered_rule
+                                      else float(sig["px"]) * (1.0 + frac))
                     if pvp_state is not None:
                         try:
                             pvp.arm_racer(
                                 pvp_state, pair, signal_ts=int(ts_b),
                                 signal_px=float(sig["px"]),
-                                trigger_px=float(sig["px"]) * (1.0 + frac),
+                                trigger_px=trigger_sig_px,
                                 strength=strength,
                                 expires_ts=int(ts_b) + 60 * 60,
                                 now=ts_now,
@@ -1545,6 +1847,24 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                         except Exception as _pvp_exc:
                             logger.warning("racer live pick_vs_pick arm failed: %s",
                                            _pvp_exc)
+                    if filtered_rule:
+                        # The approved rank 1 rule enters at the signal minute
+                        # close, with no extra trigger buffer.  One position at
+                        # a time; same-coin cooldown is measured from this
+                        # signal minute.
+                        _pend = {
+                            "pair": pair,
+                            "signal_ts": int(ts_b),
+                            "signal_px": float(sig["px"]),
+                            "strength": strength,
+                            "trigger_px": float(sig["px"]),
+                            "expires_ts": int(ts_b),
+                            "entry_at_close": True,
+                        }
+                        if _open_position(state, _pend, bar, cfg, setting, tier_key,
+                                          tier, account, spreads, ts_now):
+                            counters["entered"] += 1
+                        continue
                     _pend = {
                         "pair": pair,
                         "signal_ts": int(ts_b),

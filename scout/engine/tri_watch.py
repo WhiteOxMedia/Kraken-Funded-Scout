@@ -56,6 +56,59 @@ GOALMOD_FLOOR = 0.35     # GoalMod clamp (the goal can bend far, never
 GOALMOD_CAP = 2.0
 TRENDMOD_FLOOR = 0.5     # TrendMod clamp
 TRENDMOD_CAP = 2.0
+# The stated ZEC keeper benchmark (funded summary 2026-12-23): 36/72 passes,
+# 17.76 median days.  A coin's own best tested setup (coin_setup.best_setup)
+# scales the trend read against that benchmark: higher pass rate and faster
+# median days read stronger, weaker setups read weaker.
+KEEPER_PASS_RATE = 36.0 / 72.0
+KEEPER_MEDIAN_DAYS = 17.76
+SETUP_MOD_FLOOR = 0.5
+SETUP_MOD_CAP = 2.0
+
+
+def setup_trend_mod(setup: dict | None, trend: str | None = None) -> tuple[float, dict]:
+    """Trend multiplier from the coin's own best tested setup numbers.
+
+    Uses the setup's pass rate, median days and best-entry mode.  Fail
+    neutral 1.0 when there is no tested setup (the keeper candle-only
+    trend stands)."""
+    if not isinstance(setup, dict):
+        return 1.0, {}
+    try:
+        passes = float(setup.get("passes") or 0.0)
+        starts = float(setup.get("starts") or 0.0)
+        pass_rate = (passes / starts) if starts > 0 else 0.0
+        rate_mult = 0.5 + min(1.0, pass_rate / KEEPER_PASS_RATE)
+        md = setup.get("median_days")
+        if isinstance(md, (int, float)) and md > 0:
+            speed_mult = max(0.75, min(1.25, KEEPER_MEDIAN_DAYS / float(md)))
+        else:
+            speed_mult = 1.0
+        entry = setup.get("best_entry") if isinstance(setup.get("best_entry"), dict) else {}
+        mode = str(entry.get("mode") or "pattern")
+        entry_ok = None
+        entry_mult = 1.0
+        if trend:
+            if mode == "momentum":
+                entry_ok = str(trend).lower() == "uptrend"
+                if not entry_ok:
+                    entry_mult = 0.85
+            else:
+                entry_ok = True
+        mod = max(SETUP_MOD_FLOOR, min(SETUP_MOD_CAP,
+                                      rate_mult * speed_mult * entry_mult))
+        return round(mod, 3), {
+            "pass_rate": round(pass_rate, 4),
+            "passes": int(passes), "starts": int(starts),
+            "median_days": md,
+            "rate_mult": round(rate_mult, 3),
+            "speed_mult": round(speed_mult, 3),
+            "entry_mode": mode,
+            "entry_ok": entry_ok,
+            "entry_mult": round(entry_mult, 3),
+        }
+    except Exception:
+        return 1.0, {}
 
 
 def _state() -> dict:
@@ -92,6 +145,12 @@ def trend_read(pair: str, when: datetime | None = None) -> dict:
     out = {"pair": pair, "slope": None, "curvature": None, "health": None,
            "exhaustion": None, "acceleration": None, "reversal": None,
            "trend_mod": 1.0, "readable": False}
+    setup = None
+    try:
+        import coin_setup as _cs
+        setup = _cs.best_setup(pair)
+    except Exception:
+        setup = None
     try:
         import meta_layers as _ml
         df = _ml._candles(pair, 60)          # one truth: the ohlcv cache
@@ -201,10 +260,22 @@ def trend_read(pair: str, when: datetime | None = None) -> dict:
             if t is not None:
                 prod *= t
                 any_part = True
-        tm = max(TRENDMOD_FLOOR, min(TRENDMOD_CAP, prod)) if any_part else 1.0
+        product = prod
+        tm = max(TRENDMOD_FLOOR, min(TRENDMOD_CAP, product)) if any_part else 1.0
+        out["trend"] = tr.get("trend")
+        # THE COIN'S OWN BEST TESTED SETUP: the trend decision uses its best
+        # entry, pass rate and median days (coin_setup reads edge_only_note
+        # entries too).  No tested setup -> setup_mod 1.0, keeper read stands.
+        if setup is not None:
+            sm, sdec = setup_trend_mod(setup, out.get("trend"))
+            out["setup"] = setup
+            out["setup_mod"] = sm
+            out["setup_decision"] = sdec
+            if any_part:
+                tm = max(TRENDMOD_FLOOR,
+                         min(TRENDMOD_CAP, product * sm))
         out["trend_mod"] = round(tm, 3)
         out["readable"] = any_part
-        out["trend"] = tr.get("trend")
         return out
     except Exception:
         return out
@@ -292,6 +363,17 @@ def exit_state(pair: str, gf: float | None,
         # remaining span. A fully healthy trend can never invent exit
         # pressure; a maxed reversal+exhaustion with zero health reads 1.0.
         em = max(0.0, min(1.0, (em - 0.5) / 1.5))
+        setup = tr.get("setup") if isinstance(tr.get("setup"), dict) else None
+        setup_mod = tr.get("setup_mod")
+        if setup is not None and isinstance(setup_mod, (int, float)):
+            # The coin's best tested setup scales exit pressure: a stronger
+            # setup (mod > 1) needs more trend damage to force an exit; a
+            # weaker setup exits sooner.  Bounded so no setup can erase the gate.
+            _adj = max(0.75, min(1.25, 1.0 / float(setup_mod or 1.0)))
+            em = max(0.0, min(1.0, em * _adj))
+            out["setup"] = setup
+            out["setup_mod"] = float(setup_mod)
+            out["setup_exit_adj"] = round(_adj, 3)
         out["exit_mod"] = round(em, 3)
         out["readable"] = True
         out["decay_mult"] = round(1.0 + em, 3)
@@ -306,7 +388,9 @@ def exit_state(pair: str, gf: float | None,
                 f"{EXITMOD_FORCE}) — this move is done, get out")
         out["trend"] = {k: tr.get(k) for k in
                         ("slope", "curvature", "health", "exhaustion",
-                         "acceleration", "reversal", "trend")}
+                        "acceleration", "reversal", "trend")}
+        out["trend"].update({"setup": setup,
+                             "setup_mod": tr.get("setup_mod")})
         return out
     except Exception:
         return out

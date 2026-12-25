@@ -329,7 +329,8 @@ def record_push(*, side: str, pair=None, push_id: str | None = None,
                 context: dict | None = None, delivery: str = "unknown",
                 dry_run: bool = False, size_usd: float | None = None,
                 ledger_file=None, fee_rate: float = FEE_RATE,
-                extra: dict | None = None) -> dict:
+                extra: dict | None = None,
+                phone_skipped: str | None = None) -> dict:
     """Append one push row (buy or exit). Idempotent per push/trade side.
 
     Never raises for missing price/config: those are recorded honestly as
@@ -504,6 +505,16 @@ def record_push(*, side: str, pair=None, push_id: str | None = None,
             balance_after = round(balance_before + result, 2)
             worst = round(min(prior_worst, balance_after), 2)
             held = _days_between(entry.get("time"), time_iso)
+            _buy_age = None
+            try:
+                _ets = entry.get("ts")
+                if _ets is None:
+                    _edt = _parse_iso(entry.get("time"))
+                    _ets = _edt.timestamp() if _edt is not None else None
+                if _ets is not None:
+                    _buy_age = round(max(0.0, (float(ts) - float(_ets)) / 60.0), 2)
+            except Exception:
+                _buy_age = None
             base_row.update({
                 "entry_push_id": entry.get("push_id"),
                 "exit_push_id": push_id,
@@ -521,6 +532,8 @@ def record_push(*, side: str, pair=None, push_id: str | None = None,
                 "exit_time": time_iso,
                 "held_minutes": (round(held * 24.0 * 60.0, 2)
                                  if held is not None else None),
+                "buy_push_age_min": _buy_age,
+                "phone_skipped": (str(phone_skipped) if phone_skipped else None),
                 "status": "closed",
                 "open_reason": None,
                 "balance_before": balance_before,
@@ -546,6 +559,8 @@ def record_push(*, side: str, pair=None, push_id: str | None = None,
                 "entry_time": None,
                 "exit_time": time_iso,
                 "held_minutes": None,
+                "buy_push_age_min": None,
+                "phone_skipped": (str(phone_skipped) if phone_skipped else None),
                 "status": "orphan_exit",
                 "orphan": True,
                 "note": "no matching buy push - no trade, no loss, no fee inferred",

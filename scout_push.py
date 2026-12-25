@@ -12,15 +12,10 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+from config import TradingConfig
+
 MST = ZoneInfo("America/Denver")
 
-# THE CONTEST COINS (Dec 19): only these coins may send a phone push.
-# Every other coin goes to the trading bot with no phone push.
-CONTEST_COINS = (
-    "XRP", "SOL", "ETH", "BTC", "ADA", "HYPE", "SUI", "AVAX",
-    "UNI", "NEAR", "TAO", "TRX", "ZEC",
-)
-CONTEST_COIN_SET = frozenset(CONTEST_COINS)
 
 
 def coin_name(pair_or_coin) -> str:
@@ -35,8 +30,29 @@ def coin_name(pair_or_coin) -> str:
     return s
 
 
+# THE CONTEST COINS (Dec 24): ONE shared source of truth, built from the
+# 54-pair Kraken Funded contest list in config.TradingConfig.trading_pairs.
+# Only these coins may send a phone push; every other coin goes to the
+# trading bot with no phone push. The 13-coin fast lane in collect_1m.py
+# is a separate scanning priority and is not this list.
+CONTEST_PAIRS = tuple(str(p) for p in TradingConfig().trading_pairs)
+
+
+def _coins_from_pairs(pairs) -> tuple:
+    out = []
+    for p in pairs:
+        c = coin_name(p)
+        if c and c not in out:
+            out.append(c)
+    return tuple(out)
+
+
+CONTEST_COINS = _coins_from_pairs(CONTEST_PAIRS)
+CONTEST_COIN_SET = frozenset(CONTEST_COINS)
+
+
 def is_contest_coin(pair_or_coin) -> bool:
-    """True only for the 13 contest coins."""
+    """True for every coin in the 54-pair Kraken Funded contest list."""
     return coin_name(pair_or_coin) in CONTEST_COIN_SET
 
 

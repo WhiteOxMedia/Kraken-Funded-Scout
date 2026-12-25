@@ -42,7 +42,16 @@ tmp_sandbox.mkdir()
 (tmp_sandbox / "watch_list_paper_books.py").write_text(
     'BOOKS = {"watchpath_ondo_p050_w60_c40": {}}\n', encoding="utf-8")
 (tmp_sandbox / "watch_list_avax_dip_forward.py").write_text(
-    'BOOK_KEY = "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h90"\n',
+    'BOOK_KEY = "watchpath_avax_dip_w15_x2p5_p0p625_g12_s2_h90_cushion"\n',
+    encoding="utf-8")
+(tmp_sandbox / "watch_list_fast_zec_sui_near_forward.py").write_text(
+    'BOOK_KEY = "watchpath_fast_zec_sui_near_w24_x2p5_g1p5_s1_h180"\n',
+    encoding="utf-8")
+(tmp_sandbox / "watch_list_fast_zec_forward.py").write_text(
+    'BOOK_KEY = "watchpath_fast_zec_w24_x2p5_g1p5_s1_h180"\n',
+    encoding="utf-8")
+(tmp_sandbox / "watch_list_funded100k_forward.py").write_text(
+    'BOOK_KEY = "watchpath_funded100k_10slot_13coin_w24_x2p5_g5_s1_h180"\n',
     encoding="utf-8")
 (tmp_sandbox / "wide_forward_books.json").write_text(
     json.dumps({"wide_fake_book": {}}), encoding="utf-8")
@@ -132,17 +141,24 @@ check("1.10 daily_health_check is in the Scout job list and enabled",
 # 2. AVAX matrix entry carries the exact discovery numbers.
 matrix_path = BASE.parent / "scout_sandbox" / "coin_prediction_models.json"
 matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
-avax = (matrix.get("models") or {}).get("AVAXUSD") or []
-check("2.1 AVAXUSD model exists in the prediction matrix", len(avax) == 1,
-      len(avax))
+avax_all = (matrix.get("models") or {}).get("AVAXUSD") or []
+if isinstance(avax_all, dict):
+    avax_all = [avax_all]
+avax = [m for m in avax_all
+        if m.get("status") == "proven_contest_setup"]
+check("2.1 AVAXUSD proven model exists in the prediction matrix",
+      len(avax) == 1, len(avax_all))
 if avax:
     a = avax[0]
     par = a.get("params") or {}
-    check("2.2 AVAX has W15 X2.5% pullback 0.25X goal 5% hold 90m",
+    check("2.2 AVAX has W15 X2.5% pullback 0.25X goal 12% hold 90m + cushion",
           par.get("window_min") == 15 and par.get("entry_move_pct") == 2.5
           and par.get("pullback_frac") == 0.25
-          and par.get("goal_pct") == 5.0 and par.get("hold_min") == 90
-          and a.get("goal_pct") == 5.0, par)
+          and par.get("goal_pct") == 12.0 and par.get("hold_min") == 90
+          and a.get("goal_pct") == 12.0
+          and a.get("cushion_line_usd") == 990.0
+          and a.get("full_slot_usd") == 1000.0
+          and a.get("half_slot_usd") == 500.0, par)
     check("2.3 AVAX records tune 0.73%, test 1.12% on 19 trades",
           abs((a.get("source_tune") or {}).get("net_pct", 0) - 0.7291) < 1e-6
           and (a.get("source_tune") or {}).get("n") == 29
@@ -166,9 +182,9 @@ bs._matrix_goal_cache.update(key=None, goals={})
 g_avax = bs._operative_goal_pct(None, "AVAX/USD")
 g_eth = bs._operative_goal_pct(None, "ETH/USD")
 g_btc = bs._operative_goal_pct(None, "BTC/USD")
-check("3.1 goal watch reads AVAX goal 5.0 from matrix",
-      abs(g_avax - 5.0) < 1e-9, g_avax)
-check("3.2 goal watch reads each coin (ETH 2.0, BTC 12.0)",
+check("3.1 active proven goal outranks edge note: AVAX 12.0",
+      abs(g_avax - 12.0) < 1e-9, g_avax)
+check("3.2 active goal outranks edge note: ETH 2.0, BTC 12.0",
       abs(g_eth - 2.0) < 1e-9 and abs(g_btc - 12.0) < 1e-9,
       (g_eth, g_btc))
 check("3.3 matrix goal path is rotation-aware and matrix-backed",
@@ -180,8 +196,20 @@ check("3.4 open/unknown coin keeps the rotation engine fallback",
       bs._window_goal_pct("NOSUCH/USD") is not None
       and 1.0 <= bs._window_goal_pct("NOSUCH/USD") <= 3.0,
       bs._window_goal_pct("NOSUCH/USD"))
+check("3.5 edge-note fallback goals: ZEC 1.5, HYPE 1.5, TRX 3.0; SUI active 3.0",
+      abs(bs._operative_goal_pct(None, "ZEC/USD") - 1.5) < 1e-9
+      and abs(bs._operative_goal_pct(None, "SUI/USD") - 3.0) < 1e-9
+      and abs(bs._operative_goal_pct(None, "HYPE/USD") - 1.5) < 1e-9
+      and abs(bs._operative_goal_pct(None, "TRX/USD") - 3.0) < 1e-9,
+      (bs._operative_goal_pct(None, "ZEC/USD"),
+       bs._operative_goal_pct(None, "SUI/USD"),
+       bs._operative_goal_pct(None, "HYPE/USD"),
+       bs._operative_goal_pct(None, "TRX/USD")))
+check("3.6 coin with no tested setup keeps the keeper active model goal",
+      abs(bs._operative_goal_pct(None, "ONDO/USD") - 3.0) < 1e-9,
+      bs._operative_goal_pct(None, "ONDO/USD"))
 
-# 4. Console panel helpers read the result file and all 11 tallies.
+# 4. Console panel helpers read the result file and all 17 tallies.
 src = (BASE / "app.py").read_text(encoding="utf-8")
 tree = ast.parse(src)
 wanted = {"_daily_health_result_path", "_daily_health_check_lines",
@@ -198,9 +226,9 @@ check("4.1 health panel reads the result file",
       and any("process:scanner" in ln for ln in health_lines),
       health_lines[:3])
 book_lines = ns["_paper_books_lines"]()
-check("4.2 paper panel reads all 13 paper book tallies",
-      book_lines and "13 paper forward books" in book_lines[0]
-      and sum(1 for x in book_lines if "<b>" in x) == 13,
+check("4.2 paper panel reads all 17 paper book tallies",
+      book_lines and "17 paper forward books" in book_lines[0]
+      and sum(1 for x in book_lines if "<b>" in x) == 17,
       book_lines[0] if book_lines else "")
 check("4.3 paper panel includes key, coin, settings, balance, trades, WR, "
       "open and pass status",
@@ -213,6 +241,20 @@ check("4.3 paper panel includes key, coin, settings, balance, trades, WR, "
 check("4.4 both panels are wired into the console MASTER render",
       "_render_daily_health_check()" in src
       and "_render_paper_books()" in src)
+check("4.5 fast ZEC/SUI/NEAR book is in the paper panel with its coins",
+      any("watchpath_fast_zec_sui_near_w24_x2p5_g1p5_s1_h180" in x
+          and "ZECUSD" in x for x in book_lines),
+      [x for x in book_lines
+       if "watchpath_fast_zec_sui_near" in x][:1])
+check("4.6 fast ZEC-alone book is in the paper panel with ZECUSD",
+      any("watchpath_fast_zec_w24_x2p5_g1p5_s1_h180" in x
+          and "ZECUSD" in x for x in book_lines),
+      [x for x in book_lines
+       if "watchpath_fast_zec_w" in x][:1])
+check("4.7 funded $100k 10-slot book is in the paper panel with its coins",
+      any("watchpath_funded100k_10slot_13coin_w24_x2p5_g5_s1_h180" in x
+          and "ZECUSD" in x for x in book_lines),
+      [x for x in book_lines if "funded100k" in x][:1])
 
 # 5. Tide bar files are fresh.
 import time
