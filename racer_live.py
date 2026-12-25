@@ -1494,6 +1494,17 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         if champion_mult != 1.0:
             notional = float(notional) * champion_mult
             risk_d = float(risk_d) * champion_mult
+    # A tier size_frac is a hard cap on new size, after any multipliers.
+    try:
+        _size_frac = float(tier.get("size_frac") or 0.0)
+    except (TypeError, ValueError):
+        _size_frac = 0.0
+    if _size_frac > 0 and notional > 0:
+        _cap = max(0.0, float(balance)) * _size_frac
+        if notional > _cap:
+            _ratio = _cap / float(notional)
+            notional = _cap
+            risk_d = float(risk_d) * _ratio
     if notional <= 0:
         return False
     steps = plan_steps(setting)

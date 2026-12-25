@@ -293,6 +293,30 @@ def test_one_k_entry_is_25pct_of_book():
     assert abs(float(pos["notional"]) - 0.25 * 1031.5) < 1e-9, pos["notional"]
     assert abs(float(called["size"]) - 0.25 * 1031.5) < 1e-9, called
     assert pos.get("size_frac") == 0.25, pos.get("size_frac")
+    # The 25% cap stays on after a champion size multiplier.
+    import overwatch_optimizer as ow
+    state2 = {"open": [], "coin_last_entry": {}}
+    pending2 = dict(pending, champion={"source": "BOUNCE", "pair": "AKE/USD",
+                                       "confidence": 90.0})
+    old_mult = ow.size_multiplier
+    ow.size_multiplier = lambda: 1.5
+    ca.record_racer_entry = rec_entry
+    bs.racer_trade_open = lambda *a, **kw: None
+    bs.racer_watch_open = lambda *a, **kw: None
+    try:
+        ok2 = rl._open_position(
+            state2, pending2, bar, {}, s, "1k", tier,
+            {"current_balance": 1031.5}, {"AKE": {"avg_pct": 0.5}},
+            1_800_000_060)
+    finally:
+        ow.size_multiplier = old_mult
+        ca.record_racer_entry = orig_entry
+        bs.racer_trade_open = orig_t_open
+        bs.racer_watch_open = orig_w_open
+    assert ok2 and state2["open"], state2
+    pos2 = state2["open"][0]
+    assert abs(float(pos2["notional"]) - 0.25 * 1031.5) < 1e-9, pos2["notional"]
+    assert abs(float(pos2["risk_usd"]) - 0.05 * 1031.5) < 1e-9, pos2["risk_usd"]
 
 
 def main():
