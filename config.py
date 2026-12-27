@@ -90,6 +90,14 @@ class TradingConfig:
     # min(contest_size_frac * balance, guard cap, book carry, weakened size).
     contest_size_frac: float = 0.09
 
+    # ── The phone push move (Dec 27, Anthony) ──────────────────────────
+    # A picked coin's local pop-up fires on the pick; the phone push fires
+    # when the coin's price is +push_move_pct% above the pick price, and
+    # that push time and push price become the contest entry. The live
+    # value comes from the console dial (console_state.json push_move_pct)
+    # or env SCOUT_PUSH_MOVE_PCT; this is the default.
+    push_move_pct: float = 0.25
+
     # ── Entry timing as a decision (Nov 15) ────────────────────────────
     # DEFAULT OFF, and deliberately so: the bracket records a shadow verdict on
     # every fire (what the ranking WOULD do, in the journal's `entry_timing`),

@@ -57,6 +57,8 @@ RECORD_PATH = OUT_DIR / "timing_record.jsonl"
 TALLY_PATH = OUT_DIR / "timing_tally.json"
 BARS_DB = SCOUT / "ohlcv_cache.db"
 RACER_TRADES = SCOUT / "contest_trades.jsonl"
+ALERT_TIMES_PATH = Path(os.environ.get("SCOUT_ALERT_TIMES_FILE")
+                        or (SCOUT / "scout_alert_times.jsonl"))
 
 ENTRY_LOOKBACK_MIN = 24
 ENTRY_PEAK_MIN = 30
@@ -88,6 +90,68 @@ def bar_pair(pair: str) -> str:
 
 def dt_utc(ts: float) -> str:
     return datetime.fromtimestamp(ts, timezone.utc).isoformat()
+
+
+def read_alert_times(path: Path):
+    """Scout's pick journal (Dec 27): one row per pick — pop-up time, push
+    time at +push_move_pct and the gap, or an unfilled pick with its peak."""
+    rows = []
+    try:
+        with Path(path).open("r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    doc = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(doc, dict):
+                    rows.append(doc)
+    except OSError:
+        pass
+    return rows
+
+
+def popup_to_push_stats(rows):
+    """Per coin, the pop-up -> push gap in seconds (and unfilled picks).
+    Fed into the same per-coin tally; no new rule reads it."""
+    raw = {}
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        c = str(r.get("coin") or coin_of(str(r.get("pair") or ""))).upper()
+        if not c:
+            continue
+        d = raw.setdefault(c, {"picks": 0, "pushed": 0, "unfilled": 0,
+                               "gaps": [], "unfilled_peak": []})
+        d["picks"] += 1
+        if r.get("outcome") == "pushed" and r.get("popup_to_push_s") is not None:
+            d["pushed"] += 1
+            try:
+                d["gaps"].append(float(r["popup_to_push_s"]))
+            except (TypeError, ValueError):
+                pass
+        elif r.get("outcome") == "unfilled":
+            d["unfilled"] += 1
+            try:
+                d["unfilled_peak"].append(float(r.get("max_move_pct") or 0.0))
+            except (TypeError, ValueError):
+                pass
+    out = {}
+    for c, d in raw.items():
+        gaps = sorted(d["gaps"])
+        out[c] = {
+            "picks": d["picks"], "pushed": d["pushed"], "unfilled": d["unfilled"],
+            "gap_s_mean": round(statistics.mean(gaps), 1) if gaps else None,
+            "gap_s_median": round(statistics.median(gaps), 1) if gaps else None,
+            "gap_s_min": round(gaps[0], 1) if gaps else None,
+            "gap_s_max": round(gaps[-1], 1) if gaps else None,
+            "gap_s_last": round(d["gaps"][-1], 1) if d["gaps"] else None,
+            "unfilled_peak_pct_mean": (round(statistics.mean(d["unfilled_peak"]), 3)
+                                       if d["unfilled_peak"] else None),
+        }
+    return out
 
 
 def iso_local(ts: float, offset_minutes: int = -420) -> str:
@@ -518,6 +582,16 @@ def main():
         tally["best_timing"] = best_timing_for_coin(coin, tally, paces[coin], median_speed)
         by_coin[coin] = tally
 
+    # ── POP-UP -> PUSH GAP (Dec 27): per coin, from Scout's pick journal
+    # (scout_alert_times.jsonl: pop-up time, push time at +push_move_pct
+    # and the gap, or an unfilled pick with its peak move). It feeds the
+    # same per-coin timing tally; nothing gates on it.
+    alert_rows = read_alert_times(ALERT_TIMES_PATH)
+    popup_to_push_by_coin = popup_to_push_stats(alert_rows)
+    for _c, _stat in popup_to_push_by_coin.items():
+        if _c in by_coin:
+            by_coin[_c]["popup_to_push"] = _stat
+
     unjudged_reasons = Counter(r.get("reason") or "unknown"
                                for r in records if not r.get("judged"))
     tally_doc = {
@@ -530,6 +604,7 @@ def main():
             "exit_lookahead_min": EXIT_LOOKAHEAD_MIN,
             "flat_band_pct": FLAT_BAND_PCT,
             "note": "Read-only on bot code and DB; the scanner reads this tally for per-coin entry and exit timing.",
+            "popup_to_push": "gap_s = push time - pop-up time (seconds) per coin, from scout_alert_times.jsonl; informational, no gate uses it.",
         },
         "sources": {
             "trading_bot": {
@@ -546,6 +621,11 @@ def main():
         "judged": sum(1 for r in records if r.get("judged")),
         "unjudged": sum(1 for r in records if not r.get("judged")),
         "unjudged_reasons": dict(unjudged_reasons),
+        "scout_picks": {
+                "record": str(ALERT_TIMES_PATH),
+                "rows": len(alert_rows),
+            },
+        "popup_to_push_by_coin": popup_to_push_by_coin,
         "by_coin": by_coin,
     }
     _atomic_write_text(TALLY_PATH, json.dumps(tally_doc, indent=2))

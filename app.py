@@ -11053,6 +11053,21 @@ def render_auto_watch(cfg: TradingConfig, kraken):
     # live in the old third settings column — the long line forced the
     # row wide and pushed every section below it sideways on the phone.
     # Full width now: it wraps, and the sections render across the page.
+    # THE BUY-PUSH MOVE DIAL (Dec 27): the picked coin's phone push fires
+    # when its price is +N% above the pick price — that push is the contest
+    # entry. The scanner reads push_move_pct live from console_state.json.
+    _pm_key = "push_move_pct"
+    if _pm_key not in st.session_state:
+        st.session_state[_pm_key] = float(_cs.get(_pm_key, 0.25))
+    push_move_pct = st.number_input(
+        "📲 Buy push move % above the pick", min_value=0.05, max_value=10.0,
+        step=0.05, format="%.2f", key=_pm_key,
+        help="The local pop-up fires on the pick. The phone push fires when "
+             "the coin is +this % above the pick price; the push time and "
+             "price become the contest entry.")
+    if abs(float(push_move_pct) - float(_cs.get(_pm_key, 0.25))) > 1e-9:
+        _cs[_pm_key] = round(float(push_move_pct), 3)
+        _save_console_state(_cs)
     st.caption("🔔 AUTO-WATCH · 🎯 GOAL CALL · 🔊 HER VOICE — always on "
                "(critical to the system; the switches are retired)")
     interval_s = interval   # the widget stores SECONDS directly

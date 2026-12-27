@@ -5709,6 +5709,114 @@ def _popup_box(title: str, message: str) -> None:
         logger.debug("popup box failed: %s", exc)
 
 
+# ── THE POP-UP / PUSH SPLIT (Dec 27, Anthony) ────────────────────────
+# The local pop-up fires when the watchdog picks the coin. The phone push
+# waits until the picked coin trades +PUSH_MOVE_PCT above the pick price —
+# the push time and the push price ARE the contest entry. A pick that
+# never reaches the move is an UNFILLED PICK: never pushed, never counted.
+PUSH_MOVE_PCT_DEFAULT = 0.25
+
+
+def _alert_times_path() -> str:
+    """scout_alert_times.jsonl — the pick timing journal (next to the holds
+    file so a test that redirects the holds file redirects this too)."""
+    p = os.environ.get("SCOUT_ALERT_TIMES_FILE")
+    if p:
+        return p
+    try:
+        return os.path.join(
+            os.path.dirname(os.path.abspath(_PENDING_BUY_STATE_FILE)),
+            "scout_alert_times.jsonl")
+    except Exception:
+        return os.path.join(_RUNTIME_DIR, "scout_alert_times.jsonl")
+
+
+def _scout_push_move_pct() -> float:
+    """The push move %, live: env SCOUT_PUSH_MOVE_PCT > console_state.json
+    push_move_pct (the console dial) > config TradingConfig.push_move_pct
+    (default 0.25). Never raises."""
+    raw = os.environ.get("SCOUT_PUSH_MOVE_PCT")
+    if raw not in (None, ""):
+        try:
+            _v = float(raw)
+            if _v > 0:
+                return _v
+        except (TypeError, ValueError):
+            pass
+    try:
+        with open(os.path.join(_RUNTIME_DIR, "console_state.json"),
+                  "r", encoding="utf-8") as _fh:
+            _v = float(json.load(_fh).get("push_move_pct"))
+        if _v > 0:
+            return _v
+    except Exception:
+        pass
+    try:
+        from config import TradingConfig as _TC
+        _v = float(getattr(_TC, "push_move_pct", PUSH_MOVE_PCT_DEFAULT))
+        if _v > 0:
+            return _v
+    except Exception:
+        pass
+    return PUSH_MOVE_PCT_DEFAULT
+
+
+def _pending_move_pct(pend: dict, live) -> float | None:
+    """How far the coin is above the pick price, in percent."""
+    try:
+        ref = float(pend.get("ref_price") or 0.0)
+        px = float(live)
+    except (TypeError, ValueError):
+        return None
+    if ref <= 0 or px <= 0:
+        return None
+    return (px / ref - 1.0) * 100.0
+
+
+def _alert_times_record(row: dict) -> None:
+    """One line per pick: pop-up time, push time (or unfilled) and the gap."""
+    try:
+        with open(_alert_times_path(), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except Exception as exc:
+        logger.debug("alert-times journal write failed: %s", exc)
+
+
+def _unfilled_fields(pair: str, pend: dict, why: str = "") -> dict:
+    need = _scout_push_move_pct()
+    max_pct = round(float(pend.get("max_pct") or 0.0), 4)
+    popup_ts = pend.get("popup_ts") or pend.get("ts")
+    now = _now_mst()
+    age_s = None
+    try:
+        age_s = round((now - datetime.fromisoformat(
+            str(popup_ts))).total_seconds(), 1)
+    except (TypeError, ValueError):
+        pass
+    return {
+        "outcome": "unfilled", "pair": pair,
+        "coin": str(pair).split("/")[0].upper(),
+        "popup_ts": popup_ts, "unfilled_ts": now.isoformat(),
+        "popup_to_unfilled_s": age_s, "max_move_pct": max_pct,
+        "needed_pct": need, "pick_price": pend.get("ref_price"),
+        "reason": why,
+    }
+
+
+def _log_unfilled_pick(pair: str, pend: dict, why: str = "") -> dict:
+    """A pick that never reached the push move: logged with how far it got.
+    Never pushed, never counted in the contest book."""
+    row = _unfilled_fields(pair, pend, why)
+    mins = (row.get("popup_to_unfilled_s") or 0.0) / 60.0
+    logger.info(
+        "🕳 UNFILLED PICK: %s — never reached +%.2f%% (peak %+.2f%%, %.1f min "
+        "after the pop-up) — no push, not counted in the contest book%s",
+        pair, row["needed_pct"], row["max_move_pct"], mins,
+        f" — {why}" if why else "")
+    _alert_times_record(row)
+    return row
+
+
 def _hold_buy_popup(pair: str, title: str, message: str, spoken,
                     ref_price=None, size=None, estimate_text: str = "",
                     rules=None, bridge_payload=None) -> bool:
@@ -5726,18 +5834,14 @@ def _hold_buy_popup(pair: str, title: str, message: str, spoken,
     now = time.time()
     for _p in [p for p, v in _PENDING_BUY_POPUPS.items()
                if now - float(v.get("epoch") or 0) > _PENDING_BUY_TTL_S]:
-        _PENDING_BUY_POPUPS.pop(_p, None)
-        _PENDING_BUY_HISTORY.append({"pair": _p, "fired": False,
-                                     "dropped_at": _now_mst().isoformat(),
-                                     "why": "hold expired before +$1.00"})
+        _drop_held_buy(_p, "hold expired before the push move", force=True)
+        _remove_pick_row(_p)
         logger.info("BUY popup hold expired un-priced: %s", _p)
     if len(_PENDING_BUY_POPUPS) >= _PENDING_BUY_MAX:
         _old = min(_PENDING_BUY_POPUPS,
                    key=lambda p: float(_PENDING_BUY_POPUPS[p].get("epoch") or 0))
-        _PENDING_BUY_POPUPS.pop(_old, None)
-        _PENDING_BUY_HISTORY.append({"pair": _old, "fired": False,
-                                     "dropped_at": _now_mst().isoformat(),
-                                     "why": "hold queue full"})
+        _drop_held_buy(_old, "hold queue full", force=True)
+        _remove_pick_row(_old)
         logger.warning("BUY popup hold queue full — dropped %s", _old)
     # THE TRADE'S BUY-PUSH RECORD (Dec 12): the trade exists from now and has
     # NOT sent its buy push yet. The exit gate reads this flag — no buy push,
@@ -5755,9 +5859,24 @@ def _hold_buy_popup(pair: str, title: str, message: str, spoken,
         "rules": [str(r)[:200] for r in (rules or [])][:4],
         # The bridge payload is written ONLY after the buy push confirms.
         "bridge_payload": dict(bridge_payload) if isinstance(bridge_payload, dict) else None,
+        # THE POP-UP / PUSH SPLIT (Dec 27): popup_ts is the pick's local
+        # pop-up time; the push waits for +push_move_pct above ref_price.
+        "popup_ts": _now_mst().isoformat(), "pick_price": ref_price,
+        "max_pct": 0.0, "push_move_pct": _scout_push_move_pct(),
     }
     _pending_buy_save()
+    # THE LOCAL POP-UP FIRES NOW, ON THE PICK (watchdog path). No push here.
+    try:
+        _popup_box(title, message)
+    except Exception as _pb_exc:
+        logger.debug("pick pop-up failed: %s", _pb_exc)
+    try:
+        popup_journal("BUY", title, message)
+    except Exception as _pj_exc:
+        logger.debug("pick pop-up journal failed: %s", _pj_exc)
     logger.info("⏳ BUY NOW HELD for +$%.2f: %s", _scout_push_usd(), pair)
+    logger.info("🔔 BUY PICK pop-up shown (no phone push): %s — push waits "
+                "for +%.2f%% above the pick", pair, _scout_push_move_pct())
     return True
 
 
@@ -5888,14 +6007,20 @@ def _write_confirmed_buy_bridge(pair: str, payload: dict | None,
 
 
 def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
-    """Deliver the one BUY push earned at the tier figure. The message is
-    Buy X Now, with the entry, the size, the stop and the rule that fired."""
-    pend = _PENDING_BUY_POPUPS.pop(pair, None)
-    logger.info("🎯 %s trigger: %s — signal %s -> profit %s",
+    """Deliver the one BUY push when the picked coin reaches the push move.
+
+    The push time and the push price ARE the contest entry (Dec 27): the
+    row's entry/added move to the push the moment it confirms, so the
+    contest PnL, the tier PnL trigger and the contest book count only from
+    the push. No pop-up here — the local pop-up already fired on the pick.
+    """
+    if not isinstance(stamp, dict):
+        stamp = {}
+    pend = _PENDING_BUY_POPUPS.get(pair)
+    logger.info("🎯 %s trigger: %s — pick %s -> push %s",
                 SCOUT_PRO_TITLE, pair, w.get("added"), stamp.get("profit_ts"))
     if not pend:
         return
-    now = _now_mst()
     push_price = None
     try:
         push_price = float(live) if live is not None else None
@@ -5908,19 +6033,11 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
             push_price = None
     if push_price is not None:
         w["push_price"] = round(push_price, 10)
-    w["signal_entry"] = w.get("signal_entry") or w.get("entry")
+    w["signal_entry"] = (w.get("signal_entry") or pend.get("pick_price")
+                         or w.get("entry"))
     w["entry_source"] = "signal_simulation"
     w.setdefault("real_entry", None)
     asset = pair.split("/")[0]
-    est = str(pend.get("estimate_text") or "").strip()
-    popup = f"Buy {asset} Now"
-    if est:
-        popup += chr(10) + est
-    if push_price is not None:
-        popup += (chr(10) + "Push " + now.isoformat() + " at " + f"{push_price:.8g}" +
-                  ". Your real entry is separate.")
-    _popup_box(pend["title"], popup)
-    popup_journal("BUY", pend["title"], popup)
     _pt_kw = {"title": SCOUT_PRO_TITLE}
     try:
         import inspect as _insp
@@ -5943,12 +6060,68 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
     _confirmed = bool(_push_res.get("ok") and _push_res.get("confirmed"))
     _pt = _push_res.get("push_ts") if _confirmed else None
     _tkey = _push_res.get("trade_key")
+    _delivery = str(_push_res.get("delivery") or _push_res.get("skipped") or "")
+    _popup_ts = pend.get("popup_ts") or pend.get("ts")
+    _max_mv = round(float(pend.get("max_pct") or 0.0), 4)
+    _need = _scout_push_move_pct()
+    _gap_s = None
     if _confirmed and _pt:
+        try:
+            _gap_s = round(max(0.0,
+                (datetime.fromisoformat(str(_pt))
+                 - datetime.fromisoformat(str(_popup_ts))).total_seconds()), 1)
+        except (TypeError, ValueError):
+            _gap_s = None
+    if _confirmed and _pt:
+        _PENDING_BUY_POPUPS.pop(pair, None)
         w["push_ts"] = _pt
+        w["popup_ts"] = _popup_ts
+        w["popup_push_gap_s"] = _gap_s
+        w["pick_price"] = pend.get("pick_price")
+        w["pick_ts"] = _popup_ts
+        w.pop("pick_pending", None)
+        _mv_now = _pending_move_pct(pend, push_price)
+        if _mv_now is not None:
+            w["push_move_pct"] = round(_mv_now, 4)
+        # THE PUSH IS THE CONTEST ENTRY (Dec 27): entry = push price, the
+        # contest clock starts at the push time, the peak resets to it.
+        if push_price is not None and push_price > 0:
+            w["entry"] = round(push_price, 10)
+            w["added"] = _pt
+            w["high"] = round(push_price, 10)
+            w["high_ts"] = _pt
+            w.pop("profit_ts", None)
+            w.pop("profit_pnl_usd", None)
+            w.pop("profit_min", None)
         # ONE PATH: the bridge BUY row exists only now, after the push lands.
         _write_confirmed_buy_bridge(pair, pend.get("bridge_payload"),
                                     _pt, _tkey)
         quiet_notice("TRADE OPEN", f"Trade opened — BUY {asset} confirmed")
+        _alert_times_record({
+            "outcome": "pushed", "pair": pair,
+            "coin": str(pair).split("/")[0].upper(),
+            "popup_ts": _popup_ts, "push_ts": _pt,
+            "popup_to_push_s": _gap_s,
+            "pick_price": pend.get("pick_price"), "push_price": push_price,
+            "push_move_pct": w.get("push_move_pct"), "needed_pct": _need,
+        })
+        logger.info("📲 BUY PUSH at +%.2f%% above the pick: %s — entry %s, "
+                    "pop-up to push %.1f s",
+                    float(w.get("push_move_pct") or 0.0), pair,
+                    w.get("entry"), _gap_s or 0.0)
+    elif _delivery == "retry_queued":
+        # first send failed; the retry queue sends ~60s later. Keep the pick
+        # pending: still no exits and no book count until the retry lands.
+        pend = dict(pend)
+        pend["push_attempted"] = True
+        _PENDING_BUY_POPUPS[pair] = pend
+        w["pick_pending"] = True
+    else:
+        # the push did not go out and will not (gate skip): unfilled pick.
+        _drop_held_buy(pair, f"push not sent ({_delivery or 'skipped'})",
+                       force=True)
+        _remove_pick_row(pair)
+        w.pop("pick_pending", None)
     _PENDING_BUY_HISTORY.append({
         "pair": pair, "fired": bool(_confirmed), "armed_at": pend.get("armed_at"),
         "ref_price": pend.get("ref_price"), "size": pend.get("size"),
@@ -5956,6 +6129,8 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
         "profit_ts": stamp.get("profit_ts"), "real_entry": w.get("real_entry"),
         "trade_key": _tkey,
         "delivery": _push_res.get("delivery") or _push_res.get("skipped"),
+        "popup_ts": _popup_ts, "popup_to_push_s": _gap_s,
+        "max_move_pct": _max_mv, "needed_pct": _need,
     })
     _pending_buy_save()
 
@@ -5986,10 +6161,14 @@ def _drop_held_buy(pair: str, why: str, force: bool = False) -> bool:
         _drec["buy_dropped"] = str(why)[:200]
         _TRADE_OPEN[_dpk] = _drec
         _trade_open_save()
+    _log_unfilled_pick(pair, pend, why)
     _PENDING_BUY_POPUPS.pop(pair, None)
     _PENDING_BUY_HISTORY.append({"pair": pair, "fired": False,
                                  "dropped_at": _now_mst().isoformat(),
-                                 "why": why, "armed_at": pend.get("armed_at")})
+                                 "why": why, "armed_at": pend.get("armed_at"),
+                                 "popup_ts": pend.get("popup_ts") or pend.get("ts"),
+                                 "max_move_pct": round(float(pend.get("max_pct") or 0.0), 4),
+                                 "needed_pct": _scout_push_move_pct()})
     _pending_buy_save()
     logger.info("BUY popup DROPPED CLOSED: %s — %s; it never fired", pair, why)
     return True
@@ -6004,6 +6183,50 @@ def _reconcile_held_buys(watch) -> None:
         if _p not in (watch or {}):
             _drop_held_buy(_p, "its watch row is gone from the book (closed "
                                "outside this cycle — SOLD, tombstone or wipe)")
+
+
+def _remove_pick_row(pair: str) -> None:
+    """Remove an unpushed pick's watch row (tombstone): it was never a trade,
+    so it must not be priced, closed or counted in the contest book."""
+    try:
+        _save_contest_watch({pair: None})
+        logger.info("UNFILLED PICK ROW REMOVED: %s — not counted in the "
+                    "contest book", pair)
+    except Exception as exc:
+        logger.warning("unfilled pick row remove failed for %s: %s", pair, exc)
+
+
+def _pending_pick_tick(pair: str, w: dict, live) -> str | None:
+    """One watchdog tick for a picked coin whose push has not fired yet.
+
+    Watches the move above the pick price every tick. The phone push fires
+    the first tick the coin is at/above +push_move_pct. A pick still short
+    of the move after the existing hold TTL is an UNFILLED PICK: dropped,
+    logged with how far it got, never pushed, never counted in the contest
+    book. Returns "push" (fired or queued), "wait", "expired"; None when
+    the pair has nothing pending.
+    """
+    pend = _PENDING_BUY_POPUPS.get(pair)
+    if not pend:
+        return None
+    need = _scout_push_move_pct()
+    mv = _pending_move_pct(pend, live)
+    if mv is not None and mv > float(pend.get("max_pct") or 0.0):
+        pend["max_pct"] = round(mv, 4)
+        _pending_buy_save()
+    if mv is not None and mv >= need and not pend.get("push_attempted"):
+        _fire_pending_buy(pair, w, {}, live)
+        return "push"
+    if time.time() - float(pend.get("epoch") or 0) > _PENDING_BUY_TTL_S:
+        _drop_held_buy(
+            pair, f"no +{need:.2f}% move in {int(_PENDING_BUY_TTL_S // 60)} "
+                  f"min (peak {float(pend.get('max_pct') or 0.0):+.2f}%)",
+            force=True)
+        _remove_pick_row(pair)
+        return "expired"
+    if pend.get("push_attempted"):
+        w["pick_pending"] = True
+    return "wait"
 
 
 def _push_to_phone_sided(text: str, signal_side: str | None = None, **kwargs):
@@ -6768,7 +6991,42 @@ def _process_push_retries():
             # confirms. Use the confirmed retry time and the same trade_key.
             _rts = _now_mst().isoformat()
             if isinstance(_r.get("watch_row"), dict):
-                _r["watch_row"]["push_ts"] = _rts
+                _rw = _r["watch_row"]
+                _rw["push_ts"] = _rts
+                _rw.pop("pick_pending", None)
+                # THE RETRY IS THE PUSH (Dec 27): the contest entry moves to
+                # the confirmed retry time and the push price.
+                _rp_pend = _PENDING_BUY_POPUPS.pop(_r.get("pair"), None)
+                _rpx = _rw.get("push_price")
+                if _rpx:
+                    _rw["entry"] = round(float(_rpx), 10)
+                    _rw["added"] = _rts
+                    _rw["high"] = round(float(_rpx), 10)
+                    _rw["high_ts"] = _rts
+                    _rw.pop("profit_ts", None)
+                    _rw.pop("profit_pnl_usd", None)
+                    _rw.pop("profit_min", None)
+                if _rp_pend:
+                    _rw["popup_ts"] = _rp_pend.get("popup_ts") or _rp_pend.get("ts")
+                    _rw["pick_price"] = _rp_pend.get("pick_price")
+                    try:
+                        _rw["popup_push_gap_s"] = round(max(0.0,
+                            (datetime.fromisoformat(_rts)
+                             - datetime.fromisoformat(str(_rw["popup_ts"]))
+                             ).total_seconds()), 1)
+                    except (TypeError, ValueError):
+                        pass
+                    _alert_times_record({
+                        "outcome": "pushed", "pair": _r.get("pair"),
+                        "coin": str(_r.get("pair") or "").split("/")[0].upper(),
+                        "popup_ts": _rw.get("popup_ts"), "push_ts": _rts,
+                        "popup_to_push_s": _rw.get("popup_push_gap_s"),
+                        "pick_price": _rw.get("pick_price"),
+                        "push_price": _rw.get("push_price"),
+                        "needed_pct": _scout_push_move_pct(),
+                        "delivery": "retry",
+                    })
+                    _pending_buy_save()
             if _r.get("pair") and _r.get("bridge_payload"):
                 _write_confirmed_buy_bridge(_r.get("pair"),
                                             _r.get("bridge_payload"),
@@ -8131,6 +8389,16 @@ def _timing_fields(w, entry, pair=None) -> dict:
             out["profit_ts"] = w.get("profit_ts")
             out["min_to_profit"] = w.get("profit_min")
             out["profit_pnl_usd"] = w.get("profit_pnl_usd")
+        # THE POP-UP / PUSH TIMES (Dec 27): pop-up time, push time (the
+        # contest entry) and the gap in seconds ride every closed row.
+        if w.get("popup_ts"):
+            out["popup_ts"] = w.get("popup_ts")
+        if w.get("push_ts"):
+            out["push_ts"] = w.get("push_ts")
+        if w.get("popup_push_gap_s") is not None:
+            out["popup_to_push_s"] = w.get("popup_push_gap_s")
+        if w.get("pick_price") is not None:
+            out["pick_price"] = w.get("pick_price")
         peak = float(w.get("high") or 0.0)
         e = float(entry or 0.0)
         if peak > 0 and e > 0:
@@ -9763,6 +10031,27 @@ def contest_light(exchange, cfg):
             # without a per-cycle price archive.
             w["high_ts"] = _now_mst().isoformat()
             dirty = True
+
+        # ── THE PICK'S WATCH (Dec 27, Anthony): between the pop-up and the
+        #    +push_move_pct push the watchdog keeps watching the picked coin
+        #    on every tick. No exits and no book count until the push lands:
+        #    the push time and push price ARE the contest entry. A pick that
+        #    never reaches the move expires as an UNFILLED PICK.
+        if pair in _PENDING_BUY_POPUPS or w.get("pick_pending"):
+            try:
+                _pk_act = _pending_pick_tick(pair, w, live)
+            except Exception as _pk_exc:
+                logger.warning("pending pick tick failed for %s: %s",
+                               pair, _pk_exc)
+                _pk_act = "wait"
+            if _pk_act is not None:
+                dirty = True
+                if _pk_act == "expired":
+                    watch[pair] = None
+                continue
+            if w.get("pick_pending"):
+                # push queued for retry (first send failed): no exit yet
+                continue
 
         # ── THE SCOUT PRO +$1.00 STAMP (user rule, Nov 25): the first tick
         # this row's REAL net PnL reaches +$1.00 is the entry time the
