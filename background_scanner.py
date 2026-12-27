@@ -5933,6 +5933,75 @@ def _pick_timing_note(pair: str, plan: dict) -> None:
                     plan.get("gap_s_mean"), plan.get("gap_s_median"))
 
 
+# ── OVERWATCH PER-COIN SPLIT + COOLDOWN (Dec 27, SHADOW ONLY) ─────────
+# The per-coin split push dial (anchor 0.05%, clamp 0.03-0.08%) and per-coin
+# cooldown (anchor 60 min, clamp 30-120 min) are computed by
+# overwatch_percoin.py from the coin's own history + the Overwatch regime and
+# RECORDED here for the console. They are never applied to live execution
+# while OVERWATCH_PERCOIN_SHADOW is True (shadow is the default).
+OVERWATCH_PERCOIN_SHADOW = True
+
+
+def _overwatch_percoin_state_path() -> str:
+    p = os.environ.get("SCOUT_OVERWATCH_PERCOIN_STATE")
+    if p:
+        return p
+    return os.path.join(_RUNTIME_DIR, "scout_overwatch_percoin_state.json")
+
+
+def _overwatch_percoin_for(pair: str) -> dict:
+    """Overwatch-suggested per-coin push move + cooldown (SHADOW ONLY).
+    Reads the coin's own matrix history and the Overwatch regime; fail-open
+    to {} and never touches the live push move or cooldown."""
+    try:
+        import overwatch_percoin as _op
+        regime = _op.current_regime()
+        closed = None
+        try:
+            _tl_path = os.path.join(_RUNTIME_DIR, "timing_live_state.json")
+            if os.path.exists(_tl_path):
+                with open(_tl_path, "r", encoding="utf-8") as _fh:
+                    closed = (json.load(_fh) or {}).get("closed") or []
+        except Exception:
+            closed = None
+        stats = _op.stats_for_coin(pair, closed_trades=closed, regime=regime)
+        sug = _op.suggest(pair, stats, regime=regime, shadow=True,
+                          live_push_move_pct=_scout_push_move_pct(),
+                          live_cooldown_min=_op.COOLDOWN_ANCHOR_MIN)
+        sug["shadow_wired"] = bool(OVERWATCH_PERCOIN_SHADOW)
+        return sug
+    except Exception as exc:
+        logger.debug("overwatch per-coin shadow read failed for %s: %s", pair, exc)
+        return {}
+
+
+def _overwatch_percoin_note(pair: str, suggestion: dict | None = None) -> dict:
+    """Record the Overwatch-suggested per-coin push_move_pct and cooldown_min
+    in the shadow state file + the scanner log. Shadow is the ONLY wired mode:
+    live execution keeps its own push move and cooldown."""
+    sug = (suggestion if isinstance(suggestion, dict) and suggestion
+           else _overwatch_percoin_for(pair))
+    if not sug:
+        return {}
+    try:
+        import overwatch_percoin as _op
+        rec = _op.note(pair, sug, path=_overwatch_percoin_state_path())
+    except Exception as exc:
+        logger.debug("overwatch per-coin shadow write failed for %s: %s", pair, exc)
+        return {}
+    try:
+        logger.info("👁 OVERWATCH PER-COIN SHADOW %s: push %.3f%% (live %.3f%%), "
+                    "cooldown %d min (live %d min) — %s; NOT applied (shadow only)",
+                    pair, float(sug.get("push_move_pct") or 0.0),
+                    float(sug.get("effective_push_move_pct") or 0.0),
+                    int(sug.get("cooldown_min") or 0),
+                    int(sug.get("effective_cooldown_min") or 0),
+                    sug.get("reason") or "no sample")
+    except Exception:
+        pass
+    return rec
+
+
 def _show_deferred_pick_popup(pair: str, pend: dict) -> bool:
     """Show the local pick pop-up once the coin's learned wait has passed.
     A hold from before the pick timing lesson (no popup_shown key) already
@@ -6066,6 +6135,9 @@ def _hold_buy_popup(pair: str, title: str, message: str, spoken,
     }
     _pending_buy_save()
     _pick_timing_note(pair, _pt_plan)
+    # SHADOW ONLY: record the Overwatch per-coin split dial + cooldown
+    # suggestion for this coin. Live push move / cooldown stay unchanged.
+    _overwatch_percoin_note(pair)
     if _pt_wait <= 0:
         # THE LOCAL POP-UP FIRES NOW, ON THE PICK (watchdog path). No push here.
         try:

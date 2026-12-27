@@ -11094,6 +11094,35 @@ def render_auto_watch(cfg: TradingConfig, kraken):
                             f"{'picker early' if _r.get('picker_early') else 'fills reliably'}")
     except Exception:
         pass
+    # 👁 THE OVERWATCH PER-COIN SPLIT + COOLDOWN (Dec 27, SHADOW ONLY): the
+    # scanner records each coin's suggested push move (anchor 0.05%, clamp
+    # 0.03-0.08%) and cooldown (anchor 60 min, clamp 30-120 min). Live
+    # execution does not change until Anthony approves.
+    try:
+        _ow_file = Path(os.environ.get("SCOUT_OVERWATCH_PERCOIN_STATE")
+                        or os.path.join(str(Path(__file__).resolve().parent),
+                                        "scout_overwatch_percoin_state.json"))
+        if _ow_file.exists():
+            _ow_doc = json.loads(_ow_file.read_text(encoding="utf-8"))
+            _ow_rows = _ow_doc.get("by_coin") or {}
+            if _ow_rows:
+                with st.expander("👁 Overwatch per-coin split + cooldown (SHADOW — not applied)"):
+                    st.caption(
+                        f"Shadow default: recorded suggestions only. Anchor push "
+                        f"0.05% (clamp 0.03-0.08%), anchor cooldown 60 min "
+                        f"(clamp 30-120 min). Live execution unchanged until "
+                        f"Anthony approves. Updated {_ow_doc.get('updated_ts') or 'n/a'}.")
+                    for _c in sorted(_ow_rows):
+                        _r = _ow_rows[_c] or {}
+                        st.caption(
+                            f"{_c}: push {_r.get('push_move_pct')}% "
+                            f"(live {_r.get('effective_push_move_pct')}%) · "
+                            f"cooldown {_r.get('cooldown_min')} min "
+                            f"(live {_r.get('effective_cooldown_min')} min) · "
+                            f"samples {_r.get('samples')} · "
+                            f"regime {_r.get('regime')} · {_r.get('reason')}")
+    except Exception:
+        pass
     st.caption("🔔 AUTO-WATCH · 🎯 GOAL CALL · 🔊 HER VOICE — always on "
                "(critical to the system; the switches are retired)")
     interval_s = interval   # the widget stores SECONDS directly
