@@ -31,6 +31,12 @@ def path(tmp_path):
     return tmp_path / "survival_guard_state.json"
 
 
+@pytest.fixture(autouse=True)
+def _isolated_owner_high(monkeypatch):
+    """Do not read a live/ambient contest_account.json during guard tests."""
+    monkeypatch.setattr(sg, "_owner_high", lambda: (0.0, None))
+
+
 @pytest.fixture()
 def cfg():
     return TradingConfig()
@@ -171,7 +177,7 @@ def test_drawdown_from_peak_trips_after_a_win(path, cfg):
     gate = g.assess(START + 100.0, START, now=T0 + timedelta(minutes=1))
     assert gate["blocked"] is False
     assert gate["peak_balance"] == pytest.approx(START + 100.0)
-    # 0.9% of START below the peak = $9; balance 1090.0 is still +9% over start
+    # 0.9% of START below the peak = $9; balance 1100-9=1091 is still +9.1% over start
     dd_usd = START * cfg.survival_guard_dd_trip_pct / 100.0
     g.on_trade(-dd_usd, START + 100.0 - dd_usd, START, now=T0 + timedelta(minutes=2))
     gate = g.assess(START + 100.0 - dd_usd, START, now=T0 + timedelta(minutes=3))
