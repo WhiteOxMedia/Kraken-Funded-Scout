@@ -192,6 +192,7 @@ def _run_goal_stay_close(pair: str):
             assert f"GOAL HIT (Stay Close) — {pair[:-3]} +2.5%" in htxt, htxt
             assert "(+2.0% goal reached)" in htxt, htxt
             assert "Scout holds" in htxt and "Stop stays live" in htxt, htxt
+            assert "the trend sends \"Get Out Now\" when it turns" in htxt, htxt
             assert "SELL " not in htxt.upper(), htxt
             assert not any("SELL " in x.upper() for x in sent), sent
             # The contest book stays open: no close row yet, balance untouched.
@@ -232,9 +233,119 @@ def _run_goal_stay_close(pair: str):
             con.close()
 
 
+def _run_goal_trend_exit(pair: str):
+    """Goal bar -> stay-close hold; next bar the shared scanner trend-turn
+    rule fires -> racer sells GET OUT NOW and closes the contest book.
+    Runs for PENGU (outside the old 13-coin list) and a listed coin."""
+    import types
+    import strategy as _strategy
+
+    class FakeTrendEx:
+        def __init__(self):
+            self.calls = []
+
+        def fetch_ohlcv(self, pair_arg, timeframe="1h", limit=200):
+            self.calls.append((pair_arg, timeframe, limit))
+            base = 1.0
+            rows = []
+            for i in range(60):
+                op = base
+                cl = base * 0.999
+                rows.append([i * 3_600_000, op, op * 1.001, cl * 0.999,
+                             cl, 1000.0])
+                base = cl
+            return rows
+
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        cfg_p = _cfg(d)
+        st_p = d / "state.json"
+        st_p.write_text(json.dumps(_state(pair)), encoding="utf-8")
+        db_p = d / "bars.db"
+        con = sqlite3.connect(db_p)
+        con.execute("CREATE TABLE ohlcv1m (pair text, ts integer, open real, "
+                    "high real, low real, close real, volume real, "
+                    "primary key (pair, ts))")
+        con.execute("INSERT INTO ohlcv1m VALUES (?,?,?,?,?,?,?)",
+                    (pair, T + 60, 1.0, 1.025, 0.999, 1.02, 10.0))
+        con.commit()
+        sent = []
+
+        def fake_send(text, prio, attempt, **kw):
+            sent.append(text)
+            return True
+
+        old_champ = rl._load_champion
+        old_eval = _strategy.evaluate_strategy
+        rl._load_champion = lambda now=None: None
+        _strategy.evaluate_strategy = lambda df, cfg: types.SimpleNamespace(
+            action="sell", confidence=80, reasons=["test bearish"])
+        import background_scanner as _bs
+        _bs.racer_watch_open(pair, 1.0, 1000.0, 2.0, 180,
+                             f"BUY:{pair[:-3]}-{T}",
+                             why="TEST racer paper entry", added=rl._now_iso(T))
+        trades_p = _TD / "contest_trades.jsonl"
+        # Fresh push-sent file: the earlier case used the same trade id.
+        (_TD / "push_sent.json").unlink(missing_ok=True)
+        fx = FakeTrendEx()
+        try:
+            closes_before = len([x for x in trades_p.read_text(encoding="utf-8")
+                                 .splitlines() if x.strip()]) \
+                if trades_p.exists() else 0
+            st = rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db_p,
+                              now=T + 60 + 61, send_fn=fake_send,
+                              trend_exchange=fx)
+            assert len(st["open"]) == 1 and st["open"][0].get("stay_close") is True, st
+            hold = [x for x in sent if "GOAL HIT (Stay Close)" in x]
+            assert len(hold) == 1, sent
+            assert "the trend sends \"Get Out Now\" when it turns" in hold[0], hold[0]
+            assert not any("SELL " in x.upper() for x in sent), sent
+            assert not fx.calls, fx.calls   # no trend sell on the goal bar
+            # Watcher stays on the coin through the hold (same row, no gap).
+            watch = json.loads((_TD / "contest_watch.json").read_text(encoding="utf-8"))
+            wkey = pair[:-3] + "/USD"
+            wrow = watch.get(wkey)
+            assert isinstance(wrow, dict) and wrow.get("stay_close") is True, watch
+            assert wrow.get("source") == "racer", wrow
+            assert wrow.get("racer_trade_id") == f"BUY:{pair[:-3]}-{T}", wrow
+            # Next bar: no stop hit, trend turns -> shared scanner rule sells.
+            con.execute("INSERT INTO ohlcv1m VALUES (?,?,?,?,?,?,?)",
+                        (pair, T + 120, 1.0, 1.021, 0.999, 1.005, 10.0))
+            con.commit()
+            sent.clear()
+            st2 = rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db_p,
+                               now=T + 120 + 61, send_fn=fake_send,
+                               trend_exchange=fx)
+            assert not st2["open"], st2
+            assert fx.calls == [(pair[:-3] + "/USD", "1h", 200)], fx.calls
+            trend_pushes = [x for x in sent if "GET OUT NOW" in x.upper()]
+            assert len(trend_pushes) == 1, sent
+            ttxt = trend_pushes[0]
+            assert f"GET OUT NOW — SELL {pair[:-3]}: TREND BROKE" in ttxt, ttxt
+            assert "TREND BROKE — 80% bearish, past the 50% bar" in ttxt, ttxt
+            assert "Sell 100% of what is left = $1,000.00" in ttxt, ttxt
+            td_rows = [json.loads(x) for x in
+                       trades_p.read_text(encoding="utf-8").splitlines()
+                       if x.strip()]
+            assert len(td_rows) == closes_before + 1, td_rows
+            row = td_rows[-1]
+            assert row["closed_by"] == "racer_trend", row
+            assert abs(row["exit"] - 1.005) < 1e-9, row
+            watch2 = json.loads((_TD / "contest_watch.json").read_text(encoding="utf-8"))
+            assert watch2.get(wkey) is None, watch2
+            print(f"PASS {pair}: goal hit -> stay_close hold (watcher kept, no gap); "
+                  f"trend turn -> GET OUT NOW sell via shared scanner rule")
+            return row
+        finally:
+            rl._load_champion = old_champ
+            _strategy.evaluate_strategy = old_eval
+            con.close()
+
+
 def test_outside_held_coin_exits():
     # Goal hit: stay-close hold, no sell; stop still exits.
     _run_goal_stay_close("PENGUUSD")
+    _run_goal_trend_exit("PENGUUSD")
     # Stop: low breaks -1.5%, high below goal.
     row = _run_case("PENGUUSD", [_bar("PENGUUSD", 60, 1.001, 0.98, 0.99)],
                     "stop", "STOP HIT")
@@ -249,6 +360,7 @@ def test_outside_held_coin_exits():
 
 def test_inside_13_coin_unchanged():
     _run_goal_stay_close("SOLUSD")
+    _run_goal_trend_exit("SOLUSD")
     row = _run_case("SOLUSD", [_bar("SOLUSD", 60, 1.001, 0.98, 0.99)],
                     "stop", "STOP HIT")
     assert abs(row["exit"] - 0.985) < 1e-9, row

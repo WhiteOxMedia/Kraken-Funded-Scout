@@ -166,7 +166,7 @@ def test_zec_replay():
         assert "GOAL HIT (Stay Close) — ZEC" in hold, hold
         assert "(+0.8% goal reached)" in hold, hold
         assert "Scout holds" in hold and "Stop stays live" in hold, hold
-        assert "no trend exit rule" in hold, hold
+        assert "the trend sends \"Get Out Now\" when it turns" in hold, hold
         assert "SELL" not in hold.upper(), hold
         for forbidden in ("HALF AT +1%", "LADDER STEP", "STOP HIT"):
             assert forbidden not in hold, hold

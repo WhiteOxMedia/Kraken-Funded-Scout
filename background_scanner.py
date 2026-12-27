@@ -7941,6 +7941,61 @@ def racer_watch_stay_close(pair: str, trade_id: str | None, pct: float,
         return False
 
 
+# ── THE ONE TREND-TURN EXIT (Dec 27) ───────────────────────────────────
+# scanner contest_light gate 2 and racer_live's stay-close hold both call
+# THIS function. Inputs are the scanner's own rule inputs:
+#   - exchange.fetch_ohlcv(pair, timeframe="1h", limit=200)
+#   - the last 1h candle seeded with the live price
+#   - cfg = TradingConfig() defaults (the scanner's cfg)
+#   - sell action with confidence >= CONTEST_SELL_BAR (50), or the
+#     existing exhaustion reason
+# Returns {"reason", "confidence", "action"} when the trend exit fires,
+# else None. No copied rule, no new rule.
+def trend_turn_exit(exchange, pair: str, live: float, cfg=None):
+    """THE shared trend-turn exit used by the scanner and the racer."""
+    try:
+        from strategy import evaluate_strategy
+        if cfg is None:
+            from config import TradingConfig
+            cfg = TradingConfig()
+        ohlcv = exchange.fetch_ohlcv(pair, timeframe="1h", limit=200)
+        if not ohlcv or len(ohlcv) < 30:
+            return None
+        import pandas as pd
+        df = pd.DataFrame(ohlcv, columns=["timestamp", "open", "high",
+                                          "low", "close", "volume"])
+        df["timestamp"] = pd.to_datetime(df["timestamp"], unit="ms")
+        df.set_index("timestamp", inplace=True)
+        # REAL-TIME (Sep 3): seed the in-progress candle with the live price
+        # so the sell bar reacts to the move happening now.
+        _idx = df.index[-1]
+        df.loc[_idx, "close"] = live
+        df.loc[_idx, "high"] = max(float(df.loc[_idx, "high"]), live)
+        df.loc[_idx, "low"] = min(float(df.loc[_idx, "low"]), live)
+        sig = evaluate_strategy(df, cfg)
+        if sig.action == "sell" and sig.confidence >= CONTEST_SELL_BAR:
+            return {
+                "reason": (f"TREND BROKE — {sig.confidence:.0f}% bearish, "
+                           f"past the {CONTEST_SELL_BAR}% bar"),
+                "confidence": float(sig.confidence),
+                "action": "sell",
+            }
+        if (any("exhaustion" in str(r).lower() for r in (sig.reasons or []))
+                and sig.action != "buy"):
+            return {
+                "reason": "Climax candle — this move looks done",
+                "confidence": float(sig.confidence),
+                "action": str(sig.action),
+            }
+    except Exception as exc:
+        # the strategy's say went unread — visible, so a stuck hold is
+        # explainable; the exit falls to the remaining gates. The stop is
+        # checked before this helper on both sides, so it stays live.
+        logger.warning("exit-strategy read failed for %s (%s) — "
+                       "this cycle exits on the other gates only", pair, exc)
+    return None
+
+
 # THE AA-BOX WATERMARK WATCH (Oct 3): grace past the watermark's
 # advancement boundary before a silent box heartbeat counts as dead.
 # The stamp advances within one ~30s pass of each 4h boundary; the
@@ -10698,33 +10753,14 @@ def contest_light(exchange, cfg):
                 reason = ""
 
         # ── 2. strategy sell bar (contest profile: 50%) ────────────────
+        # THE ONE TREND-TURN EXIT (Dec 27): trend_turn_exit is shared with
+        # racer_live's stay-close hold — same 1h bars, same live-seeded
+        # frame, same TradingConfig, same CONTEST_SELL_BAR rule.
         if not should_exit and not _edge_row:
-            try:
-                ohlcv = exchange.fetch_ohlcv(pair, timeframe="1h", limit=200)
-                if ohlcv and len(ohlcv) >= 30:
-                    df = pd.DataFrame(ohlcv, columns=["timestamp", "open", "high", "low", "close", "volume"])
-                    df["timestamp"] = pd.to_datetime(df["timestamp"], unit="ms")
-                    df.set_index("timestamp", inplace=True)
-                    # REAL-TIME (Sep 3): seed the in-progress candle with the
-                    # live price so the sell bar reacts to the move happening
-                    # now — the voice and the console must agree.
-                    _idx = df.index[-1]
-                    df.loc[_idx, "close"] = live
-                    df.loc[_idx, "high"] = max(float(df.loc[_idx, "high"]), live)
-                    df.loc[_idx, "low"] = min(float(df.loc[_idx, "low"]), live)
-                    sig = evaluate_strategy(df, cfg)
-                    if sig.action == "sell" and sig.confidence >= CONTEST_SELL_BAR:
-                        should_exit = True
-                        reason = f"TREND BROKE — {sig.confidence:.0f}% bearish, past the {CONTEST_SELL_BAR}% bar"
-                    elif any("exhaustion" in r.lower() for r in sig.reasons) and sig.action != "buy":
-                        should_exit = True
-                        reason = "Climax candle — this move looks done"
-            except Exception as exc:
-                # the strategy's say went unread this cycle — the exit
-                # decision falls to the remaining gates; visible, so a
-                # stuck hold is explainable
-                logger.warning("exit-strategy read failed for %s (%s) — "
-                               "this cycle exits on the other gates only", pair, exc)
+            _tt = trend_turn_exit(exchange, pair, live, cfg=cfg)
+            if _tt:
+                should_exit = True
+                reason = _tt["reason"]
 
         # ── 3. THE EXIT WATCH'S FORCE GATE (user spec, Sep 23) — the
         # LAST gate: the profit guard's trail, the hard stop and the

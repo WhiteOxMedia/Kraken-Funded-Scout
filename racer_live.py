@@ -302,6 +302,14 @@ def _pair_display(pair: str | None) -> str:
     return raw
 
 
+def _pair_exchange(pair: str | None) -> str:
+    """CCXT/exchange pair form (SOL/USD) from a DB or display symbol."""
+    p = str(pair or "").strip().upper()
+    if "/" not in p and p.endswith("USD") and len(p) > 3:
+        p = p[:-3] + "/USD"
+    return _pair_display(p)
+
+
 def _tier_key(cfg: dict, account: dict | None) -> str:
     tiers = cfg.get("tiers") or {}
     acct = account or {}
@@ -871,15 +879,18 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
     rem_usd = notional * max(0.0, remaining_before)
     stop_frac = float(stop if stop is not None else 0.05)
     hold_min = int(hold if hold is not None else 720)
-    if kind in ("stop", "time"):
+    if kind in ("stop", "time", "trend"):
         if kind == "stop":
             if stop_frac < 0:
                 word = f"STOP HIT (entry +{_pct(-stop_frac)})"
             else:
                 word = f"STOP HIT (-{_pct(stop_frac)})"
-        else:
+        elif kind == "time":
             word = f"HOLD LIMIT {hold_min / 60:g}H ({hold_min} min)"
-        head = f"SELL {c} NOW — {word}"
+        else:
+            word = "TREND BROKE"
+        head = (f"GET OUT NOW — SELL {c}: {word}" if kind == "trend"
+                else f"SELL {c} NOW — {word}")
         lines = [head, f"Sell 100% of what is left = {_usd(rem_usd)}",
                  f"100% of your remaining position ({_usd(rem_usd)})"]
         if last_px:
@@ -905,17 +916,17 @@ def format_stay_close_push(pair: str, pct: float, goal_pct: float,
                            stop: float | None = None) -> str:
     """The racer's GOAL HIT (Stay Close) hold push — no sell order.
 
-    pct and goal_pct are percent points. Truthful to the racer code: the
-    racer has no trend exit rule of its own (the scanner's exit gates skip
-    racer rows), so this hold ends on the racer's existing stop only.
+    pct and goal_pct are percent points. The hold exits on the scanner's
+    own trend-turn rule (shared helper) or the stop.
     """
     c = _coin_short(pair)
     lines = [
         f"GOAL HIT (Stay Close) — {c} {float(pct):+.1f}% "
         f"(+{float(goal_pct):.1f}% goal reached)",
-        "HOLD — the Scout holds and stays close; no order. Stop stays live.",
-        "why: goal reached — racer holds (no trend exit rule on the racer "
-        "path; this hold ends on the stop)",
+        "HOLD — the Scout holds and stays close. It keeps watching the "
+        "bars; the trend sends \"Get Out Now\" when it turns. Stop stays live.",
+        "why: goal reached — racer holds; the trend exit is the scanner's "
+        "own rule",
     ]
     if last_px:
         lines.append(f"last {sp.px(last_px)}")
@@ -1178,7 +1189,8 @@ def _queue_sell_step(state: dict, pos: dict, st: dict, remaining_before: float,
 def _queue_sell_close(state: dict, pos: dict, why: str, last_px: float,
                       now: float, kind: str, goal: float | None = None,
                       setting: dict | None = None,
-                      stop_override: float | None = None):
+                      stop_override: float | None = None,
+                      reason: str | None = None):
     pair = pos["pair"]
     rem = float(pos.get("remaining_frac") or 0.0)
     stop_frac = float(stop_override if stop_override is not None
@@ -1189,6 +1201,8 @@ def _queue_sell_close(state: dict, pos: dict, why: str, last_px: float,
             why_txt = f"the entry +{_pct(-stop_frac)} stall stop was hit"
         else:
             why_txt = f"the -{_pct(stop_frac)} stop was hit"
+    elif kind == "trend":
+        why_txt = reason or ("the trend turned — the scanner's trend exit")
     else:
         why_txt = f"the {hold_min} min hold limit was reached"
     text = format_sell_step_push(
@@ -1354,8 +1368,42 @@ def _note_data_gap(state: dict, pos: dict, ts_bar: int, now: float,
         last_log[pair] = {"ts": ts_val, "now": float(now)}
 
 
+_TREND_EXCHANGE = {"ex": None}
+
+
+def _trend_exchange():
+    """Public Kraken OHLCV exchange — the scanner's own OHLCV source."""
+    if _TREND_EXCHANGE["ex"] is None:
+        import ccxt
+        _TREND_EXCHANGE["ex"] = ccxt.kraken({"enableRateLimit": True,
+                                             "timeout": 15000})
+    return _TREND_EXCHANGE["ex"]
+
+
+def _stay_close_trend_exit(pos: dict, live: float, trend_exchange=None):
+    """THE scanner's trend-turn exit, called for a stay-close racer trade.
+
+    Same helper the scanner's contest_light calls
+    (background_scanner.trend_turn_exit): same 1h bars (limit 200) from
+    the exchange, same last-candle live seed, same TradingConfig defaults,
+    same CONTEST_SELL_BAR rule. No copied rule here.
+    """
+    pair = _pair_exchange(pos.get("pair"))
+    try:
+        import background_scanner as bs
+    except Exception as exc:
+        logger.warning("racer live trend exit helper unavailable for %s: %s",
+                       pair, exc)
+        return None
+    ex = trend_exchange if trend_exchange is not None else _trend_exchange()
+    if ex is None:
+        return None
+    return bs.trend_turn_exit(ex, pair, live, cfg=None)
+
+
 def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
-                  now: float, push_figure: float | None = None):
+                  now: float, push_figure: float | None = None,
+                  trend_exchange=None):
     """Check one minute's bar for every open position; queue sell pushes.
 
     Safer order: a stop closes the remainder first; then the hold limit;
@@ -1363,11 +1411,11 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
     GOAL HIT = STAY CLOSE (Dec 27): reaching the goal sells nothing and
     closes nothing. The position is marked stay_close, ONE hold push is
     queued, and the trade stays open. The old goal sell close is removed.
-    A stay_close position skips the profit ladder and the hold clock: the
-    racer has no trend exit rule, so its only exit in the hold is the
-    stop (the stop is checked first and stays live). remaining_frac is
-    updated before every close push so the dollar amount is never the
-    original size.
+    A stay_close position skips the profit ladder and the hold clock; it
+    exits on the stop (checked first, stays live) or on the scanner's own
+    trend-turn rule via the shared helper (same bars, same settings, same
+    push wording GET OUT NOW). remaining_frac is updated before every
+    close push so the dollar amount is never the original size.
     """
     keep_open = []
     for pos in state.get("open") or []:
@@ -1438,7 +1486,8 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
             rem = 0.0
             closed = True
             close_kind = "stop"
-        elif rem > 1e-9 and goal is not None and hi >= goal_px:
+        elif (rem > 1e-9 and not pos.get("stay_close")
+              and goal is not None and hi >= goal_px):
             # GOAL HIT = STAY CLOSE. No sell, no exit leg, no close row:
             # mark the position and its existing watch row, queue ONE hold
             # push. PnL and the contest book stay open until the real exit.
@@ -1463,15 +1512,25 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                     logger.warning("racer live stay-close watch mark failed "
                                    "for %s: %s", pair, exc)
             # STAY CLOSE: the ladder and the hold clock do not sell it; the
-            # stop above stays live and is the exit on the racer path.
-        elif rem > 1e-9 and time_hit and not pos.get("stay_close"):
+            # stop above and the shared trend-turn exit below are the exits.
+        elif rem > 1e-9 and pos.get("stay_close"):
+            _tt = _stay_close_trend_exit(pos, cl, trend_exchange)
+            if _tt:
+                pos["remaining_frac"] = rem
+                _record_exit_leg(pos, rem, cl, "trend", now)
+                _queue_sell_close(state, pos, "trend", cl, now, "trend",
+                                  setting=pset, reason=_tt.get("reason"))
+                rem = 0.0
+                closed = True
+                close_kind = "trend"
+        elif rem > 1e-9 and time_hit:
             pos["remaining_frac"] = rem
             _record_exit_leg(pos, rem, cl, "time", now)
             _queue_sell_close(state, pos, "time", cl, now, "time", setting=pset)
             rem = 0.0
             closed = True
             close_kind = "time"
-        elif not pos.get("stay_close"):
+        else:
             for st in steps:
                 if st["key"] in done or rem <= 1e-9:
                     continue
@@ -1647,7 +1706,7 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
 
 def scan_once(config_path: Path | None = None, state_path: Path | None = None,
               db_path: Path | None = None, now: float | None = None,
-              send_fn=None) -> dict:
+              send_fn=None, trend_exchange=None) -> dict:
     """One live-rule scan: entries, exits and pending push delivery."""
     ts_now = time.time() if now is None else float(now)
     old_cfg = os.environ.get("SCOUT_RACER_CONFIG")
@@ -1800,7 +1859,8 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 past = int(ts_bar) < int(cutoff)
                 # 1) exits first (risk management still runs on missed bars)
                 _advance_open(state, setting, bars_here, ts_bar, ts_now,
-                              push_figure=push_figure)
+                              push_figure=push_figure,
+                              trend_exchange=trend_exchange)
                 if pvp_state is not None:
                     try:
                         pvp_bars = {p: b for p, b in bars_here.items()
