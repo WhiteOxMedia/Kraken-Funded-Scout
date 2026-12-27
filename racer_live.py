@@ -479,7 +479,12 @@ def _cooldown_ok(state: dict, pair: str, ts_b: int, setting: dict) -> bool:
     if cd_min <= 0:
         return True
     last = int((state.get("coin_last_entry") or {}).get(_pair_db(pair)) or 0)
-    return last <= 0 or int(ts_b) - last >= cd_min * 60
+    elapsed_s = int(ts_b) - last
+    if last > 0 and elapsed_s < cd_min * 60:
+        logger.info("racer cooldown skip: %s — %.1f min since last entry, needs %d min",
+                    pair, max(0.0, elapsed_s / 60.0), cd_min)
+        return False
+    return True
 
 
 def _setting_hash(setting: dict) -> str:

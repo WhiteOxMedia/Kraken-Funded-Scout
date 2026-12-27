@@ -5643,6 +5643,12 @@ def _scout_push_usd() -> float:
 _PENDING_BUY_POPUPS: dict = {}   # pair -> the BUY popup held for the bar
 _PENDING_BUY_MAX = 50
 _PENDING_BUY_TTL_S = 6 * 3600    # a held call nobody ever priced is not news
+# EXIT-CHECK 30-MINUTE COOLDOWN (Dec 27): after a buy fills, the dashboard
+# exit check skips the coin for 30 minutes. The live default keeps the old
+# behaviour: skip the trailing stop AND the strategy sell inside the window.
+# Set False to keep only the trailing-stop check live inside the window
+# (stops always live). Not enabled live without the owner's OK.
+EXIT_CHECK_COOLDOWN_SKIP_TRAILING = True
 _PENDING_BUY_GRACE_S = 120        # hold -> track is two steps; let them land
 
 _PENDING_BUY_STATE_FILE = os.environ.get("SCOUT_PENDING_BUYS_FILE") or os.path.join(
@@ -15577,14 +15583,21 @@ def main():
 
                     # COOLDOWN: Don't exit-check an asset for 30 minutes after buying it
                     executed_at = s.get("executed_at", "")
+                    _in_exit_cd = False
                     if executed_at:
                         try:
-                            from datetime import datetime as _dt
-                            exec_time = _dt.fromisoformat(executed_at)
-                            minutes_since_buy = (now.replace(tzinfo=None) - exec_time.replace(tzinfo=None)).total_seconds() / 60
+                            from datetime import datetime as _dt, timezone as _tz
+                            exec_time = _dt.fromisoformat(str(executed_at).replace("Z", "+00:00"))
+                            if exec_time.tzinfo is None:
+                                exec_time = exec_time.replace(tzinfo=_tz.utc)
+                            _now_cd = now if now.tzinfo is not None else now.replace(tzinfo=_tz.utc)
+                            minutes_since_buy = (_now_cd - exec_time).total_seconds() / 60
                             if minutes_since_buy < 30:
-                                logger.debug("  %s bought %.0f min ago — exit check on cooldown (30 min)", pair.split("/")[0], minutes_since_buy)
-                                continue
+                                if EXIT_CHECK_COOLDOWN_SKIP_TRAILING:
+                                    logger.debug("  %s bought %.0f min ago — exit check on cooldown (30 min)", pair.split("/")[0], minutes_since_buy)
+                                    continue
+                                _in_exit_cd = True
+                                logger.info("  %s bought %.0f min ago — strategy sell on cooldown (30 min); trailing stop still checked", pair.split("/")[0], minutes_since_buy)
                         except (ValueError, TypeError):
                             pass  # why: unreadable executed_at falls through to a normal exit check
 
@@ -15703,6 +15716,16 @@ def main():
                                             pair.split("/")[0], high, live_price, drop_pct)
                         except Exception as exc:
                             logger.debug("Trailing stop check failed for %s: %s", pair, exc)
+
+                        if _in_exit_cd:
+                            # Inside the 30-min buy cooldown only the trailing
+                            # stop may exit; strategy sell + thesis wait.
+                            if should_exit:
+                                from signal_bridge import write_exit_signal
+                                write_exit_signal(pair, exit_reason)
+                                alerted_recently[pair] = now.timestamp()
+                                logger.info("📤 Exit signal written: SELL %s — %s", pair.split("/")[0], exit_reason)
+                            continue
 
                         # ── THE SYNTHESIS, BOT RULES ONLY (user rules, Sep 4:
                         # "every decision should now be based on the real
@@ -16009,7 +16032,8 @@ def main():
             import survival_guard as _sg_cycle
             _guard_cycle = _sg_cycle.entry_gate()
             if _guard_cycle.get("blocked"):
-                logger.warning("  SURVIVABILITY GUARD: PAUSED — %s (no fire may be raised)",
+                logger.warning("  SURVIVABILITY GUARD: PAUSED — %s "
+                               "(ADVISORY: a fire still lands at 10% size; the popup is not blocked)",
                                _guard_cycle.get("reason"))
         except Exception as _sg_cycle_exc:
             _guard_cycle = {}
