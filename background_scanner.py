@@ -7203,7 +7203,8 @@ def _process_push_retries():
                          topic_override=_r.get("topic_override"),
                          urlopen_fn=_r.get("urlopen_fn"))
         # a retry that lands is the buy push going out — the exit gate must see it
-        if _ok and _r.get("pk") and not _r.get("sell") and _r.get("mode") != "paper":
+        if (_ok and _r.get("pk") and not _r.get("sell")
+                and not _r.get("hold") and _r.get("mode") != "paper"):
             _mark_trade_pushed(_r["pk"], _r.get("trade_key"))
             # ONE PATH: a buy bridge row lands only after the retry push
             # confirms. Use the confirmed retry time and the same trade_key.
@@ -7561,11 +7562,16 @@ def _push_to_phone(text: str, wav_path: str | None = None,
     # "get out by 18:05" is still a BUY. The old text fallback stays only
     # for legacy text-only callers/tests.
     _side = str(signal_side or "").strip().lower()
+    _is_hold = _side in ("hold", "stay_close", "stay-close")
     if _side in ("buy", "entry", "long"):
         is_sell = False
         is_buy = True
     elif _side in ("exit", "sell", "get_out"):
         is_sell = True
+        is_buy = False
+    elif _is_hold:
+        # GOAL HIT (Stay Close): a HOLD notice — not a sell and not a buy.
+        is_sell = False
         is_buy = False
     else:
         if _t.startswith("warning"):
@@ -7578,7 +7584,7 @@ def _push_to_phone(text: str, wav_path: str | None = None,
         is_buy = (not is_sell) and (bool(_PUSH_BUY_RE.search(_t))
                                     or bool(_PUSH_GO_BIG_RE.search(_t))
                                     or _t.startswith("go!"))
-    if not (is_buy or is_sell):
+    if not (is_buy or is_sell or _is_hold):
         return {"ok": False, "confirmed": False, "push_ts": None,
                 "trade_key": None, "skipped": "not a buy/sell push"}
     now = time.time()
@@ -7588,12 +7594,20 @@ def _push_to_phone(text: str, wav_path: str | None = None,
     # names the pair it muted. READ-ONLY here (Nov 26): the window is
     # committed at the bottom, once every gate has passed, so a muted or
     # unsent alert never spends the pair's ten minutes.
-    _pk = _push_pair_key(str(text), is_sell)
+    _pk = None if _is_hold else _push_pair_key(str(text), is_sell)
     _coin = (_pk.split(":", 1)[1] if _pk else "")
+    if _is_hold and not _coin:
+        # A hold notice says "GOAL HIT (Stay Close) — SOL": no buy/sell verb
+        # for _push_pair_key, so the coin comes from the pair or the text.
+        _coin = str(pair or "").split("/")[0].strip().upper()
+        if not _coin:
+            _m_hc = re.search(r"\)\s*[\u2014\-:]\s*([A-Za-z0-9]{2,12})",
+                              str(text))
+            _coin = (_m_hc.group(1).upper() if _m_hc else "")
     if paper and _pk:
         _side_tag, _sym = _pk.split(":", 1)
         _pk = f"{_side_tag}:PAPER/{_book or 'book'}/{_sym}"
-    if pair_window and not paper:
+    if pair_window and not paper and not _is_hold:
         _pp = _PUSH_PAIR_STATE.get(_pk) if _pk else None
         if _pp and (now - _pp) < PUSH_PAIR_WINDOW_S:
             logger.info("📵 PUSH DEDUPE: %s %s suppressed — the last phone push "
@@ -7606,7 +7620,7 @@ def _push_to_phone(text: str, wav_path: str | None = None,
         if _push_t == _push_state["text"] and (now - _push_state["ts"]) < 300:
             return {"ok": False, "confirmed": False, "push_ts": None,
                     "trade_key": None, "skipped": "same text recent"}
-    if not paper:
+    if not paper and not _is_hold:
         _push_state["text"] = _push_t
         _push_state["ts"] = now
     # ntfy is the primary phone leg. The native charter push is a fallback
@@ -7614,7 +7628,9 @@ def _push_to_phone(text: str, wav_path: str | None = None,
     prio = "urgent" if is_sell else "high"
     # WHICH CALL IS IT (Dec 11): the entry and each of the three exits get
     # their own record name, so push_results.jsonl says which one fired.
-    if is_sell:
+    if _is_hold:
+        _kind = STAY_CLOSE_KIND
+    elif is_sell:
         _up = str(text).upper()
         if "BREAKOUT REACHED" in _up:
             _kind = "exit-breakout"
@@ -7632,7 +7648,7 @@ def _push_to_phone(text: str, wav_path: str | None = None,
     # own trade key so its buy and sell pushes pair in the ledger.
     if trade_key:
         _tkey = str(trade_key)
-        if not is_sell:
+        if is_buy and not _is_hold:
             _trade_open_load()
             _rec = dict(_TRADE_OPEN.get(_pk) or {}) if _pk else {}
             if _rec.get("id") != _tkey:
@@ -7644,6 +7660,8 @@ def _push_to_phone(text: str, wav_path: str | None = None,
             if _pk:
                 _TRADE_OPEN[_pk] = _rec
                 _trade_open_save()
+    elif _is_hold:
+        _tkey = _trade_key_for(_pk, True, now, _kind)
     else:
         _tkey = _trade_key_for(_pk, is_sell, now, _kind)
     _rec_kw["trade_id"] = (paper_trade_id
@@ -7736,16 +7754,17 @@ def _push_to_phone(text: str, wav_path: str | None = None,
                            exc, str(text)[:90])
             _record_push_result(_kind, False, None, exc, "try 1", title,
                                 trade_key=_tkey, text=text, **_rec_kw)
-    if not ntfy_ok and not _dry and not paper:
+    if not ntfy_ok and not _dry and not paper and not _is_hold:
         native_ok = _charter_push("signal_exit" if is_sell else "signal_buy")
     _confirmed = bool((ntfy_ok or native_ok) and not _dry)
     _push_ts = _now_mst().isoformat() if _confirmed else None
     if ntfy_ok or native_ok:
         _delivery = "sent" if not _dry else "dry_run"
-        if not is_sell:
+        if is_buy and not _is_hold:
             # the buy push landed: this trade's exit may now reach the phone
             _mark_trade_pushed(_pk, _tkey)
-        _push_arm_pair(_pk, is_sell, now)
+        if not _is_hold:
+            _push_arm_pair(_pk, is_sell, now)
     else:
         _push_unarm(_pk)
         if topic:
@@ -7754,6 +7773,7 @@ def _push_to_phone(text: str, wav_path: str | None = None,
                                   "due": now + 60.0, "why": now,
                                   "attach": wav_path, "title": title,
                                   "kind": _kind, "pk": _pk, "sell": is_sell,
+                                  "hold": _is_hold,
                                   "trade_key": _tkey, "pair": pair,
                                   "bridge_payload": bridge_payload,
                                   "watch_row": watch_row,
@@ -7800,7 +7820,7 @@ def _push_to_phone(text: str, wav_path: str | None = None,
             _ledger_price_src = ("racer_live_push_price" if keep_text
                                  else "kraken_ohlcv1m_close")
         _ctx = _ld.live_context()
-        if record_ledger:
+        if record_ledger and not _is_hold:
             _ld.record_push(
                 side="exit" if is_sell else "buy",
                 pair=((_coin if paper and _coin else
@@ -7830,6 +7850,95 @@ def _push_to_phone(text: str, wav_path: str | None = None,
             "push_ts": _push_ts, "trade_key": _tkey,
             "delivery": _delivery, "dry_run": _dry, "kind": _kind,
             "mode": _mode}
+
+
+# ── GOAL HIT = STAY CLOSE (Dec 27, Anthony's stay-close hold) ──────────
+# Reaching the goal sells nothing and clears nothing. The trade is marked
+# stay_close, ONE hold push goes out, and the trade stays open; the
+# existing exits own the close from here (scanner: trend sell bar /
+# exit-watch force / trail / hard stop / profit guard / death floor).
+# The old goal sell branch is REMOVED, not dormant behind a flag.
+STAY_CLOSE_KIND = "goal-stay-close"
+STAY_CLOSE_JOURNAL_KIND = "STAY CLOSE"
+
+
+def stay_close_text(asset: str, pct: float, goal_pct: float) -> str:
+    """The ONE scanner hold push text. pct and goal_pct are percent points."""
+    return (
+        f"GOAL HIT (Stay Close) — {asset} {float(pct):+.1f}% "
+        f"(+{float(goal_pct):.1f}% goal reached)\n"
+        "HOLD — the Scout holds and stays close. It keeps watching the "
+        "bars; the trend sends \"Get Out Now\" when it turns. The stop "
+        "stays live.")
+
+
+def stay_close_mark(pair: str, w: dict, live: float, pct: float,
+                    goal_pct: float) -> bool:
+    """Mark one watch row stay_close and fire ONE hold push (no sell)."""
+    if not isinstance(w, dict) or w.get("stay_close"):
+        return False
+    asset = str(pair).split("/")[0].upper()
+    w["stay_close"] = True
+    w["stay_close_ts"] = _now_mst().isoformat()
+    w["stay_close_pct"] = round(float(pct), 2)
+    w["stay_close_goal_pct"] = round(float(goal_pct), 4)
+    w["stay_close_px"] = round(float(live), 10) if live else None
+    text = stay_close_text(asset, pct, goal_pct)
+    try:
+        _tid = str(w.get("trade_id") or w.get("racer_trade_id") or "")
+        _key = f"{_tid}|{STAY_CLOSE_KIND}" if _tid else None
+        _res = _push_to_phone(
+            text, title=SCOUT_PRO_TITLE, pair=pair, signal_side="hold",
+            keep_text=True, trade_key=_key,
+            journal_kind=STAY_CLOSE_JOURNAL_KIND,
+            record_ledger=False, pair_window=False)
+        logger.info("  GOAL HIT (Stay Close): %s %+.1f%% vs +%.1f%% goal — "
+                    "holding, staying close (push %s)", asset, float(pct),
+                    float(goal_pct), (_res or {}).get("delivery") or "skipped")
+    except Exception as exc:
+        logger.warning("stay-close push failed for %s: %s", pair, exc)
+    return True
+
+
+def stay_close_watch_row(pair: str, w: dict, pct: float, goal_pct: float) -> bool:
+    """Racer path: mark the scanner's racer watch row stay_close so the
+    console shows the hold. The same watcher row stays through the hold —
+    no gap, no close — until the racer's real exit removes it."""
+    if not isinstance(w, dict):
+        return False
+    w["stay_close"] = True
+    w["stay_close_ts"] = _now_mst().isoformat()
+    w["stay_close_pct"] = round(float(pct), 2)
+    w["stay_close_goal_pct"] = round(float(goal_pct), 4)
+    return True
+
+
+def racer_watch_stay_close(pair: str, trade_id: str | None, pct: float,
+                           goal_pct: float) -> bool:
+    """Mark the racer's existing watch row stay_close (no row added or
+    removed: one watcher keeps pricing the open trade through the hold)."""
+    try:
+        pair = _racer_watch_pair(pair)
+        watch = _load_contest_watch()
+        row = watch.get(pair)
+        if not isinstance(row, dict):
+            return False
+        if str(row.get("source") or "") != RACER_WATCH_SOURCE:
+            return False
+        rid = row.get("racer_trade_id")
+        if trade_id and rid and str(rid) != str(trade_id):
+            return False
+        if row.get("stay_close"):
+            return False
+        stay_close_watch_row(pair, row, pct, goal_pct)
+        _save_contest_watch(watch)
+        logger.info("RACER WATCH: %s marked STAY CLOSE (%s) — the same watcher "
+                    "stays on the coin", pair, trade_id or rid or "?")
+        return True
+    except Exception as exc:
+        logger.warning("racer stay-close watch mark failed for %s: %s",
+                       pair, exc)
+        return False
 
 
 # THE AA-BOX WATERMARK WATCH (Oct 3): grace past the watermark's
@@ -10674,33 +10783,32 @@ def contest_light(exchange, cfg):
                 logger.debug("exit-watch force gate read skipped for %s: %s",
                              pair, _exc)
 
-        # ── 4. TAKE IT = GET OUT (Nov 12, user rule: "take it gets wired
-        # to get out — they should act the same way; cleared and waiting
-        # for a setup to re-enter"). The goal line is a BANK, not a perch:
-        # reaching it enters the same popup → push → auto-close → clear
-        # path as GET OUT, so the row cannot linger and block the next
-        # clean setup. The old STAY CLOSE goal branch is retired below.
+        # ── 4. GOAL HIT = STAY CLOSE (Dec 27, Anthony's rule). The old
+        #    TAKE IT = GET OUT branch (goal reached -> sell -> auto-close)
+        #    is REMOVED, not dormant behind a flag. Reaching the goal now
+        #    marks the row stay_close and sends ONE "GOAL HIT (Stay Close)"
+        #    push; the trade stays open and the existing exits (trend sell
+        #    bar, exit-watch force, trail, hard stop, profit guard, death
+        #    floor) close it later. No sell and no clear here.
         if not should_exit and not _edge_row and entry > 0 and live > 0:
             try:
                 _goal_take = (float(w.get("goal_pct") or 0)
                               or _window_goal_pct(pair))
                 _pct_take = (live / entry - 1.0) * 100.0
-                if _goal_take > 0 and _pct_take >= _goal_take:
-                    should_exit = True
-                    reason = (
-                        f"BREAKOUT REACHED — the +{_goal_take:.1f}% goal is paid "
-                        f"({_pct_take:+.1f}%). Bank it, clear the watch, "
-                        "and wait for the next clean setup to re-enter.")
-                    _save_take_payout(
-                        pair, round(_pct_take / 100.0 * size))
+                if (_goal_take > 0 and _pct_take >= _goal_take
+                        and stay_close_mark(pair, w, live, _pct_take,
+                                            _goal_take)):
+                    dirty = True
             except Exception as _take_exc:
-                logger.debug("TAKE IT goal gate skipped for %s: %s",
+                logger.debug("STAY CLOSE goal gate skipped for %s: %s",
                              pair, _take_exc)
 
         # ── 4b. TIME EXPIRED — the expected breakout did not happen (Dec 11).
         #    The clock may not end an ENTRY; this is the approved third EXIT.
         #    It does not wait for the trend to break.
-        if not should_exit and not _edge_row:
+        #    (Dec 27) A stay-close row already hit its goal: the clock does
+        #    not sell it — only the trend exit or the stop closes it.
+        if not should_exit and not _edge_row and not w.get("stay_close"):
             try:
                 _goal_tx = (float(w.get("goal_pct") or 0) or _window_goal_pct(pair))
                 _tx = time_expired_exit(w, live, _goal_tx)
@@ -10743,15 +10851,14 @@ def contest_light(exchange, cfg):
             except Exception as _psx_exc:
                 logger.debug("plan-spent gate skipped for %s: %s", pair, _psx_exc)
 
-        # ── THE DOLLAR GOAL TAKE (Nov 10, user rule: "the goal when reached
-        #    will trigger an exit check when the dollar goal is reached (the
-        #    dollar goal is set by the entry logic, QC); this will replace
-        #    the current way it is set up"). The row carries the dollars it
-        #    must make — floored at its own 1R and capped by its plan — and
-        #    reaching them IS the exit, not an announcement. A row with no
-        #    stamp (an old row, a failed read) keeps the incumbent %-goal
-        #    behaviour, so this can never make an unmeasured row exit blind.
-        if (not should_exit and not _edge_row
+        # ── THE DOLLAR GOAL (Nov 10 dial, Dec 27 stay-close rule): the row
+        #    carries the dollars it must make — floored at its own 1R and
+        #    capped by its plan. Reaching them now marks the row stay_close
+        #    and sends ONE "GOAL HIT (Stay Close)" push; it sells nothing
+        #    and closes nothing (the old DOLLAR GOAL TAKEN exit is removed).
+        #    A row with no stamp (an old row, a failed read) keeps the
+        #    incumbent %-goal behaviour, so an unmeasured row is never blind.
+        if (not should_exit and not _edge_row and not w.get("stay_close")
                 and _dollar_goal_armed() and not w.get("go_big")):
             try:
                 _dg_goal = float(w.get("goal_usd") or 0.0)
@@ -10759,15 +10866,15 @@ def contest_light(exchange, cfg):
                 _dg_usd = ((float(live) / float(entry)) - 1.0) * _dg_size \
                     if float(entry or 0.0) > 0 else 0.0
                 if _dg_goal > 0.0 and _dg_usd >= _dg_goal:
-                    should_exit = True
-                    reason = (
-                        f"DOLLAR GOAL TAKEN — +${_dg_usd:,.2f} on a "
-                        f"${_dg_size:,.0f} row reached the ${_dg_goal:,.2f} the "
-                        f"entry logic set ({_dg_usd / _dg_size * 100.0:.2f}% of "
-                        f"the row, plan goal +{_close_goal_pct(w, pair):.2f}%). "
-                        f"The take is booked in dollars, not by a move target.")
-                    logger.info("  DOLLAR GOAL: %s took $%.2f of $%.2f",
-                                pair, _dg_usd, _dg_goal)
+                    _dg_pct = ((float(live) / float(entry)) - 1.0) * 100.0 \
+                        if float(entry or 0.0) > 0 else 0.0
+                    _dg_pc = _close_goal_pct(w, pair)
+                    if stay_close_mark(pair, w, live, _dg_pct,
+                                       _dg_pc or _dg_goal):
+                        dirty = True
+                        logger.info("  DOLLAR GOAL (Stay Close): %s at "
+                                    "$%.2f of $%.2f — holding", pair,
+                                    _dg_usd, _dg_goal)
             except Exception as _dg_exc:
                 logger.debug("dollar goal gate skipped for %s: %s",
                              pair, _dg_exc)

@@ -2500,7 +2500,7 @@ def _pick_card(cfg: TradingConfig, kraken):
                     f"GOAL <span class='dim'>.............</span> +{goal:.1f}% "
                     f"= <span style='color:#4be38a;'>${_goal_usd_c:,.2f}</span> "
                     f"on this ${size:,.0f} row — now ${usd:+,.2f} "
-                    + ("<span style='color:#4be38a;'>· REACHED — TAKE IT: the watch clears</span>"
+                    + ("<span style='color:#4be38a;'>· REACHED — STAY CLOSE: holding; the trend exit sends GET OUT NOW</span>"
                        if _left_c <= 0 else f"· ${_left_c:,.2f} to go"))
             if overdue:
                 rows.append(f"<span style='color:#ff6b5e;'>HOW LONG <span class='dim'>.........</span> "
@@ -10185,9 +10185,9 @@ def _light_check(kraken, cfg: TradingConfig, sb, held: dict, interval_s: int) ->
                     asset = _asset(pair)
                     try:
                         if glevel == 1:
-                            st.toast(f"🎯 TAKE IT — {asset} up {pct:.1f}% "
-                                     f"(goal {goal:.1f}%) — banked; the watch "
-                                     f"clears and waits for the next setup",
+                            st.toast(f"🎯 GOAL HIT (Stay Close) — {asset} up "
+                                     f"{pct:.1f}% (goal {goal:.1f}%) — holding; "
+                                     f"the trend sends Get Out Now when it turns",
                                      icon="🎯", duration=15)
                         else:
                             st.toast(f"🎯 {glevel}× GOAL — {asset} up {pct:.1f}%",
@@ -10908,12 +10908,13 @@ def _render_light_panel(interval: str):
                                             now=_now_mst()) or 0.75)
                     _rem = max(2.0 * _eta * 60.0, 45.0) - _elapsed
                 _goal = float(rec.get("goal_pct") or 0.0)
-                _take_now = bool(_goal > 0 and pnl >= _goal)
                 _near = (_rem <= 15.0) or (_goal > 0 and pnl >= _goal * 0.75)
-                clock_html = (f' · <span style="color:{"#ffc36b" if _near else "#8d8271"};">'
+                _stay_close = bool(rec.get("stay_close"))
+                clock_html = (f' · <span style="color:{"#ffc36b" if (_near or _stay_close) else "#8d8271"};">'
                               f'~{max(_rem, 0):.0f}m left'
-                              + (" · TAKE IT — clears" if _take_now
-                                 else " · STAY CLOSE" if _near
+                              + (" · 🎯 STAY CLOSE — goal hit, holding"
+                                 if _stay_close else
+                                 " · STAY CLOSE" if _near
                                  else " · walk around")
                               + '</span>')
             except Exception as exc:
@@ -11731,12 +11732,12 @@ def render_exit_check(cfg: TradingConfig, kraken):
     # (Sep 21 audit) NO _window_expired term: the clock never exits. The
     # window's end is display-only (STAY CLOSE) — the exit gates below
     # are all real data: trail, trend sell bar, exhaustion, rider, stop.
-    # TAKE IT = GET OUT: a paid goal is an exit, not a stay-close perch.
-    # The scanner owns the actual close/clear; this check mirrors it so
-    # the console never tells the trader to keep riding a paid goal.
+    # GOAL HIT = STAY CLOSE (Dec 27): a paid goal is NOT an exit. The
+    # scanner holds the trade and marks it stay_close; only the trend
+    # exit or the stop closes it. This check mirrors that: no exit here.
     _take_hit = bool(_w_goal and _goal_mult >= 1)
     should_exit = trail_hit or strategy_sell or exhaustion or rider_exit \
-        or _hard_stop_hit or _take_hit
+        or _hard_stop_hit
     reasons = []
     if trail_hit and high:
         reasons.append(f"down {(high-live)/high*100:.1f}% from the top")
@@ -11748,9 +11749,7 @@ def render_exit_check(cfg: TradingConfig, kraken):
         reasons.append("out of steam")
     if _hard_stop_hit:
         reasons.append(f"stopped out — down ${abs(_pnl_usd):,.0f} (stop is -${_stop_usd:,.0f})")
-    if _take_hit:
-        reasons.append("goal paid — TAKE IT: the watch clears and waits "
-                       "for the next clean setup")
+    # goal hit is not a SELL reason any more — it reads as STAY CLOSE below.
 
     # DCA-style dip signal (advisory display only)
     if entry and sig.action == "buy":
@@ -11867,9 +11866,9 @@ def render_exit_check(cfg: TradingConfig, kraken):
             verdict_lines.append(f"  ✕ {r}")
     elif _goal_mult >= 1:
         verdict_lines.append(
-            f'<span style="color:#ffb347;">TAKE IT — {_goal_mult}× the goal pays '
+            f'<span style="color:#4be38a;">GOAL HIT (Stay Close) — {_goal_mult}× the goal pays '
             f'{_fmt_price(_goal_px)}' + (f" (${_pnl_usd:+,.0f} on ${_w_size:,.0f})" if _pnl_usd is not None else "")
-            + " — the watch clears and waits for the next setup</span>")
+            + " — holding; the trend exit sends GET OUT NOW when it turns; the stop stays live</span>")
     else:
         verdict_lines.append('<span style="color:#4be38a;">HOLD</span>')
 
@@ -11912,28 +11911,21 @@ def render_exit_check(cfg: TradingConfig, kraken):
     # Windows desktop alerts are BUY-NOW calls only (never a sell popup).
     if should_exit:
         try:
-            if _take_hit:
-                st.toast(f"🎯 TAKE IT — {asset}: goal paid. Clearing; "
-                         f"waiting for the next setup.", icon="🎯", duration=20)
-                _play_sound("ding")
-                _speak(f"Take it! {asset} paid the goal! "
-                       f"Cleared — waiting for the next setup!")
-            else:
-                st.toast(f"🚨 GET OUT NOW — SELL {asset}: {reasons[0]}", icon="🚨", duration=20)
-                _play_sound("alarm")
-                _speak(f"Get out now! Sell {asset}! Get out now!")
+            st.toast(f"🚨 GET OUT NOW — SELL {asset}: {reasons[0]}", icon="🚨", duration=20)
+            _play_sound("alarm")
+            _speak(f"Get out now! Sell {asset}! Get out now!")
         except Exception as exc:
             logger.debug("get-out toast/voice failed: %s", exc)
     else:
         # HOLD — she answers the real question: how long to the goal?
-        # (when the goal is REACHED the answer is TAKE IT — the same
-        # close/clear path as GET OUT, then wait for the next setup)
+        # (GOAL HIT = STAY CLOSE: holding; the trend exit sends GET OUT
+        # NOW when it turns — the goal no longer clears the trade)
         try:
             if _goal_mult >= 1:
                 _play_sound("ding")
-                _speak(f"Take it! {asset} is up {_pct:.1f} percent — "
-                       f"{_goal_mult} times the goal! Cleared — waiting "
-                       f"for the next setup!")
+                _speak(f"Goal hit! {asset} is up {_pct:.1f} percent — "
+                       f"{_goal_mult} times the goal! Stay close: the Scout "
+                       f"holds! The trend will send get out now when it turns!")
             else:
                 _pnl_txt = ""
                 if entry:

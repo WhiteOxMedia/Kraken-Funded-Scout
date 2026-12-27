@@ -138,41 +138,71 @@ def test_zec_replay():
         pos = st["open"][0]
         assert pos.get("buy_push_queued") is False, pos
         assert abs(float(pos["entry_price"]) - 626.520816) < 1e-6, pos
-        assert abs(float(pos["notional"]) - 498.23) < 0.01, pos
+        # Current sizing (slot cap $1,000, 5% risk, 5% stop, $996.46 book):
+        # full $996.46 notional.
+        assert abs(float(pos["notional"]) - 996.46) < 0.01, pos
         # The 18:52 bar also formed a new pending signal in this reduced DB;
         # clear it to represent the hours between 11:53 and 12:29.
         st["pending_signals"] = []
         st_p.write_text(json.dumps(st), encoding="utf-8")
 
         # 12:29:10 MST = 19:29:10 UTC, cutoff 19:28 UTC (the +1% / goal bar).
+        # GOAL HIT = STAY CLOSE (Dec 27): BUY push + ONE hold push, NO sell.
         sent.clear()
         rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db,
                      now=ts_utc(19, 29) + 10, send_fn=fake_send)
-        exit_pushes = list(sent)
+        goal_pushes = list(sent)
 
         print("  ZEC 12:29 pushes now:")
-        for t in exit_pushes:
+        for t in goal_pushes:
             for ln in t.splitlines():
                 print("    | " + ln)
 
-        assert len(exit_pushes) == 2, f"expected BUY + only goal close, got {len(exit_pushes)}: {exit_pushes}"
-        buy = exit_pushes[0]
+        assert len(goal_pushes) == 2, f"expected BUY + only stay-close hold, got {len(goal_pushes)}: {goal_pushes}"
+        buy = goal_pushes[0]
         assert buy.splitlines()[0].startswith("Buy ZEC Now"), buy
-        assert "$498.23" in buy and "FULL PLAN" in buy, buy
-        sell = exit_pushes[1]
-        assert "SELL ZEC NOW — GOAL HIT (+0.8%)" in sell, sell
-        assert "Sell 100% of what is left = $498.23" in sell, sell
-        for forbidden in ("HALF AT +1%", "LADDER STEP"):
-            assert forbidden not in sell, sell
-        amounts = [float(x.replace(",", "")) for x in re.findall(r"Sell .*?= \$([\d,]+\.\d\d)", sell)]
-        assert amounts == [498.23], amounts
-        assert abs(sum(amounts) - 498.23) < 0.005 and sum(amounts) <= 498.23 + 1e-9
+        assert "$996.46" in buy and "FULL PLAN" in buy, buy
+        hold = goal_pushes[1]
+        assert "GOAL HIT (Stay Close) — ZEC" in hold, hold
+        assert "(+0.8% goal reached)" in hold, hold
+        assert "Scout holds" in hold and "Stop stays live" in hold, hold
+        assert "no trend exit rule" in hold, hold
+        assert "SELL" not in hold.upper(), hold
+        for forbidden in ("HALF AT +1%", "LADDER STEP", "STOP HIT"):
+            assert forbidden not in hold, hold
         st2 = json.loads(st_p.read_text(encoding="utf-8"))
-        assert not st2["open"], st2
-        print(f"  sell dollars: {amounts} sum=${sum(amounts):.2f} position=${float(pos['notional']):.2f}")
-        ok("ZEC 11:53/12:29 replay: entry + only goal close, dollars sum == position size")
+        assert len(st2["open"]) == 1, st2
+        pos2 = st2["open"][0]
+        assert pos2.get("stay_close") is True, pos2
+        assert abs(float(pos2["remaining_frac"]) - 1.0) < 1e-9, pos2
+        assert not pos2.get("exit_legs") and not pos2.get("steps_done"), pos2
+        assert pos2["trade_id"] == pos["trade_id"], pos2
+        ok("ZEC 11:53/12:29 replay: entry + ONE GOAL HIT (Stay Close) push, no sell, trade open")
 
-        # Contest ledger received the ZEC close from racer_live itself.
+        # Contest book stays open: no close row and the position is still open.
+        rows = [json.loads(l) for l in ca.TRADES_FILE.read_text(encoding="utf-8").splitlines() if l.strip()]
+        assert len(rows) == 0, rows
+        acc = json.loads(ca.STATE_FILE.read_text(encoding="utf-8"))
+        assert float(acc["current_balance"]) == 996.462966861435, acc["current_balance"]
+        assert pos["trade_id"] in (acc.get("racer_open_trades") or {}), acc.get("racer_open_trades")
+        ok("ZEC stay-close keeps the contest book open (no close row, balance unchanged)")
+
+        # Stop stays live: a later bar through the -5% stop still exits.
+        con = sqlite3.connect(db)
+        con.execute("INSERT INTO ohlcv1m VALUES (?,?,?,?,?,?,?)",
+                    ("ZECUSD", ts_utc(19, 30), 620.0, 630.0, 590.0, 600.0, 10.0))
+        con.commit()
+        con.close()
+        st2["pending_signals"] = []
+        st_p.write_text(json.dumps(st2), encoding="utf-8")
+        sent.clear()
+        rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db,
+                     now=ts_utc(19, 31) + 10, send_fn=fake_send)
+        stop_pushes = list(sent)
+        assert any("SELL ZEC NOW — STOP HIT (-5%)" in x for x in stop_pushes), stop_pushes
+        assert not any("GOAL HIT" in x and "SELL" in x.upper() for x in stop_pushes), stop_pushes
+        st3 = json.loads(st_p.read_text(encoding="utf-8"))
+        assert not st3["open"], st3
         rows = [json.loads(l) for l in ca.TRADES_FILE.read_text(encoding="utf-8").splitlines() if l.strip()]
         assert len(rows) == 1, rows
         row = rows[0]
@@ -180,15 +210,16 @@ def test_zec_replay():
         assert row["price_source"] == "push_price", row
         assert "push prices" in row["note"], row
         assert row["applied"] is True, row
+        assert row["closed_by"] == "racer_stop", row
         acc = json.loads(ca.STATE_FILE.read_text(encoding="utf-8"))
-        assert float(acc["current_balance"]) > 996.462966861435, acc["current_balance"]
+        assert float(acc["current_balance"]) < 996.462966861435, acc["current_balance"]
         assert not (acc.get("racer_open_trades") or {}), acc.get("racer_open_trades")
         print(f"  replay contest row: exit={row['exit']:.6f} pnl_net={row['pnl_net']} balance={acc['current_balance']:.4f}")
-        ok("ZEC replay wrote contest ledger close row and moved contest balance")
+        ok("ZEC stay-close stop exit wrote contest close row and moved contest balance")
 
 
 def test_remaining_frac_before_close():
-    """Item 1: a goal/stop/time close uses remaining_frac, never full size."""
+    """Item 1: a stop/time close uses remaining_frac, never full size."""
     reset_contest()
     setting = dict(ZEC_SETTING)
     now = time.time()
@@ -199,7 +230,7 @@ def test_remaining_frac_before_close():
         "opened_at": rl._now_iso(now - 600), "plan": rl.plan_steps(setting),
     }
     state = {"open": [pos], "push_queue": []}
-    bar = (int(now), 100.0, 102.0, 99.5, 101.0, 1.0)
+    bar = (int(now), 100.0, 100.5, 94.0, 94.5, 1.0)  # -5% stop hit
     rl._advance_open(state, setting, {"ZECUSD": bar}, int(now), now)
     assert not state["open"], state
     assert len(state["push_queue"]) == 1, state["push_queue"]

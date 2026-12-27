@@ -144,11 +144,97 @@ def _bar(pair: str, dt: int, hi: float, lo: float, close: float, open_: float = 
     return (pair, T + dt, open_, hi, lo, close)
 
 
+def _run_goal_stay_close(pair: str):
+    """Goal bar -> stay_close hold push, no sell, book open; then a stop bar
+    still exits the held trade and closes the contest book."""
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        cfg_p = _cfg(d)
+        st_p = d / "state.json"
+        st_p.write_text(json.dumps(_state(pair)), encoding="utf-8")
+        db_p = d / "bars.db"
+        con = sqlite3.connect(db_p)
+        con.execute("CREATE TABLE ohlcv1m (pair text, ts integer, open real, "
+                    "high real, low real, close real, volume real, "
+                    "primary key (pair, ts))")
+        con.execute("INSERT INTO ohlcv1m VALUES (?,?,?,?,?,?,?)",
+                    (pair, T + 60, 1.0, 1.025, 0.999, 1.02, 10.0))
+        con.commit()
+        sent = []
+
+        def fake_send(text, prio, attempt, **kw):
+            sent.append(text)
+            return True
+
+        old_champ = rl._load_champion
+        rl._load_champion = lambda now=None: None
+        # Real entries open the racer's watch row at entry; seed it here.
+        import background_scanner as _bs
+        _bs.racer_watch_open(pair, 1.0, 1000.0, 2.0, 180,
+                             f"BUY:{pair[:-3]}-{T}",
+                             why="TEST racer paper entry", added=rl._now_iso(T))
+        trades_p = _TD / "contest_trades.jsonl"
+        try:
+            closes_before = len([x for x in trades_p.read_text(encoding="utf-8")
+                                 .splitlines() if x.strip()]) \
+                if trades_p.exists() else 0
+            st = rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db_p,
+                              now=T + 60 + 61, send_fn=fake_send)
+            assert len(st["open"]) == 1, st
+            pos = st["open"][0]
+            assert pos.get("stay_close") is True, pos
+            assert abs(float(pos.get("remaining_frac") or 0.0) - 1.0) < 1e-9, pos
+            assert not pos.get("exit_legs"), pos
+            assert not pos.get("steps_done"), pos
+            hold = [x for x in sent if "GOAL HIT (Stay Close)" in x]
+            assert len(hold) == 1, sent
+            htxt = hold[0]
+            assert f"GOAL HIT (Stay Close) — {pair[:-3]} +2.5%" in htxt, htxt
+            assert "(+2.0% goal reached)" in htxt, htxt
+            assert "Scout holds" in htxt and "Stop stays live" in htxt, htxt
+            assert "SELL " not in htxt.upper(), htxt
+            assert not any("SELL " in x.upper() for x in sent), sent
+            # The contest book stays open: no close row yet, balance untouched.
+            td_rows = [json.loads(x) for x in
+                       trades_p.read_text(encoding="utf-8").splitlines()
+                       if x.strip()] if trades_p.exists() else []
+            assert len(td_rows) == closes_before, td_rows
+            acc = json.loads((_TD / "contest_account.json").read_text(encoding="utf-8"))
+            assert not (acc.get("racer_open_trades") or {}), acc
+            # One watcher row stays on the coin, marked stay_close (no gap).
+            watch = json.loads((_TD / "contest_watch.json").read_text(encoding="utf-8"))
+            wrow = watch.get(pair[:-3] + "/USD") or watch.get(pair)
+            assert isinstance(wrow, dict) and wrow.get("stay_close") is True, watch
+            assert wrow.get("source") == "racer", wrow
+            # Stop stays live during the stay-close hold.
+            con.execute("INSERT INTO ohlcv1m VALUES (?,?,?,?,?,?,?)",
+                        (pair, T + 120, 1.0, 1.001, 0.98, 0.99, 10.0))
+            con.commit()
+            sent.clear()
+            st2 = rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db_p,
+                               now=T + 120 + 61, send_fn=fake_send)
+            assert not st2["open"], st2
+            assert any("SELL " in x.upper() and "STOP HIT" in x for x in sent), sent
+            td_rows2 = [json.loads(x) for x in
+                        trades_p.read_text(encoding="utf-8").splitlines()
+                        if x.strip()]
+            assert len(td_rows2) == closes_before + 1, td_rows2
+            row = td_rows2[-1]
+            assert row["closed_by"] == "racer_stop", row
+            assert abs(row["exit"] - 0.985) < 1e-9, row
+            watch2 = json.loads((_TD / "contest_watch.json").read_text(encoding="utf-8"))
+            assert watch2.get(pair[:-3] + "/USD") is None, watch2
+            print(f"PASS {pair}: goal hit -> stay_close hold push, no sell, book open; "
+                  f"stop still exits and closes the book")
+            return row
+        finally:
+            rl._load_champion = old_champ
+            con.close()
+
+
 def test_outside_held_coin_exits():
-    # Goal: +2% high, low holds above -1.5% stop.
-    row = _run_case("PENGUUSD", [_bar("PENGUUSD", 60, 1.025, 0.999, 1.02)],
-                    "goal", "GOAL HIT")
-    assert abs(row["exit"] - 1.02) < 1e-9, row
+    # Goal hit: stay-close hold, no sell; stop still exits.
+    _run_goal_stay_close("PENGUUSD")
     # Stop: low breaks -1.5%, high below goal.
     row = _run_case("PENGUUSD", [_bar("PENGUUSD", 60, 1.001, 0.98, 0.99)],
                     "stop", "STOP HIT")
@@ -162,9 +248,7 @@ def test_outside_held_coin_exits():
 
 
 def test_inside_13_coin_unchanged():
-    row = _run_case("SOLUSD", [_bar("SOLUSD", 60, 1.025, 0.999, 1.02)],
-                    "goal", "GOAL HIT")
-    assert abs(row["exit"] - 1.02) < 1e-9, row
+    _run_goal_stay_close("SOLUSD")
     row = _run_case("SOLUSD", [_bar("SOLUSD", 60, 1.001, 0.98, 0.99)],
                     "stop", "STOP HIT")
     assert abs(row["exit"] - 0.985) < 1e-9, row
@@ -209,7 +293,7 @@ def test_outside_held_coin_no_bar_logs_gap_and_stays_open():
             assert any("DATA GAP" in x and "PENGUUSD" in x for x in logs), logs
             # Keep trying: a later bar now closes the same open trade.
             con.execute("INSERT INTO ohlcv1m VALUES (?,?,?,?,?,?,?)",
-                        ("PENGUUSD", T + 120, 1.0, 1.03, 0.999, 1.02, 10.0))
+                        ("PENGUUSD", T + 120, 1.0, 1.001, 0.98, 0.99, 10.0))
             con.commit()
             st2 = rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db_p,
                                now=T + 181, send_fn=lambda *a, **k: True)

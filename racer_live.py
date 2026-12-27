@@ -863,21 +863,22 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
                           goal: float | None = None,
                           stop: float | None = None,
                           hold: int | None = None) -> str:
-    """A hand-copyable sell push for one step, goal, stop or hold expiry."""
+    """A hand-copyable sell push for one step, stop or hold expiry.
+
+    GOAL HIT is not a sell any more (Dec 27): see format_stay_close_push.
+    """
     c = _coin_short(pair)
     rem_usd = notional * max(0.0, remaining_before)
     stop_frac = float(stop if stop is not None else 0.05)
     hold_min = int(hold if hold is not None else 720)
-    if kind in ("stop", "time", "goal"):
+    if kind in ("stop", "time"):
         if kind == "stop":
             if stop_frac < 0:
                 word = f"STOP HIT (entry +{_pct(-stop_frac)})"
             else:
                 word = f"STOP HIT (-{_pct(stop_frac)})"
-        elif kind == "time":
-            word = f"HOLD LIMIT {hold_min / 60:g}H ({hold_min} min)"
         else:
-            word = f"GOAL HIT (+{_pct(float(goal or 0.0))})"
+            word = f"HOLD LIMIT {hold_min / 60:g}H ({hold_min} min)"
         head = f"SELL {c} NOW — {word}"
         lines = [head, f"Sell 100% of what is left = {_usd(rem_usd)}",
                  f"100% of your remaining position ({_usd(rem_usd)})"]
@@ -896,6 +897,30 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
                  + f" · after this {_usd(notional * rem_after)} left"]
     if reason:
         lines.append(f"why: {reason}")
+    return "\n".join(lines)
+
+
+def format_stay_close_push(pair: str, pct: float, goal_pct: float,
+                           last_px: float | None = None,
+                           stop: float | None = None) -> str:
+    """The racer's GOAL HIT (Stay Close) hold push — no sell order.
+
+    pct and goal_pct are percent points. Truthful to the racer code: the
+    racer has no trend exit rule of its own (the scanner's exit gates skip
+    racer rows), so this hold ends on the racer's existing stop only.
+    """
+    c = _coin_short(pair)
+    lines = [
+        f"GOAL HIT (Stay Close) — {c} {float(pct):+.1f}% "
+        f"(+{float(goal_pct):.1f}% goal reached)",
+        "HOLD — the Scout holds and stays close; no order. Stop stays live.",
+        "why: goal reached — racer holds (no trend exit rule on the racer "
+        "path; this hold ends on the stop)",
+    ]
+    if last_px:
+        lines.append(f"last {sp.px(last_px)}")
+    if stop is not None:
+        lines.append(f"stop -{_pct(float(stop))}")
     return "\n".join(lines)
 
 
@@ -940,8 +965,11 @@ def _default_send(text: str, prio: str, attempt: str, **kw) -> bool:
         ledger_price=kw.get("ledger_price"),
         ledger_price_source=kw.get("ledger_price_source"),
         record_ledger=bool(kw.get("record_ledger", True)),
-        journal_kind=kw.get("journal_kind") or ("BUY" if side == "buy" else "GET OUT"),
+        journal_kind=kw.get("journal_kind") or (
+            "STAY CLOSE" if side == "hold" else
+            "BUY" if side == "buy" else "GET OUT"),
         pair_window=False,
+        pair=kw.get("pair"),
     )
     if not isinstance(res, dict):
         return False
@@ -957,7 +985,8 @@ def _queue_push(state: dict, text: str, kind: str, prio: str,
                 ledger_price: float | None = None,
                 ledger_price_source: str | None = None,
                 record_ledger: bool = True,
-                journal_kind: str | None = None):
+                journal_kind: str | None = None,
+                pair: str | None = None):
     ts = time.time() if now is None else float(now)
     item = {
         "id": f"{trade_key}-{kind}-{int(ts * 1000)}",
@@ -974,6 +1003,7 @@ def _queue_push(state: dict, text: str, kind: str, prio: str,
         "ledger_price_source": ledger_price_source,
         "record_ledger": bool(record_ledger),
         "journal_kind": journal_kind,
+        "pair": pair,
     }
     state.setdefault("push_queue", []).append(item)
 
@@ -1017,7 +1047,8 @@ def flush_pushes(state: dict, send_fn=None, now: float | None = None) -> int:
                          ledger_price=item.get("ledger_price"),
                          ledger_price_source=item.get("ledger_price_source"),
                          record_ledger=item.get("record_ledger", True),
-                         journal_kind=item.get("journal_kind")))
+                         journal_kind=item.get("journal_kind"),
+                         pair=item.get("pair")))
         except Exception as exc:
             logger.warning("racer live push error (%s): %s", item.get("trade_key"), exc)
         if ok:
@@ -1158,10 +1189,8 @@ def _queue_sell_close(state: dict, pos: dict, why: str, last_px: float,
             why_txt = f"the entry +{_pct(-stop_frac)} stall stop was hit"
         else:
             why_txt = f"the -{_pct(stop_frac)} stop was hit"
-    elif kind == "time":
-        why_txt = f"the {hold_min} min hold limit was reached"
     else:
-        why_txt = f"the +{_pct(float(goal or 0.0))} goal was hit"
+        why_txt = f"the {hold_min} min hold limit was reached"
     text = format_sell_step_push(
         pair, float(pos["entry_price"]), float(pos["notional"]),
         kind, None, rem, last_px=last_px, reason=why_txt, goal=goal,
@@ -1171,6 +1200,21 @@ def _queue_sell_close(state: dict, pos: dict, why: str, last_px: float,
                 signal_side="exit", ledger_price=_weighted_exit_px(pos),
                 ledger_price_source="racer_live_push_price",
                 record_ledger=True, journal_kind="GET OUT")
+
+
+def _queue_stay_close_push(state: dict, pos: dict, pct: float, goal_pct: float,
+                           last_px: float, now: float,
+                           setting: dict | None = None):
+    """Queue ONE GOAL HIT (Stay Close) hold push: no exit leg, no ledger
+    close, no sell. The old goal sell close is removed."""
+    pair = pos["pair"]
+    text = format_stay_close_push(
+        pair, pct, goal_pct, last_px=last_px,
+        stop=float((setting or {}).get("stop") or 0.05))
+    key = f"BUY:{_coin_short(pair)}-{int(pos['entry_ts'])}|goal-stay-close"
+    _queue_push(state, text, "goal-stay-close", "high", key, now=now,
+                signal_side="hold", record_ledger=False,
+                journal_kind="STAY CLOSE", pair=pair)
 
 
 def _record_exit_leg(pos: dict, frac: float, price: float, kind: str,
@@ -1314,11 +1358,16 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                   now: float, push_figure: float | None = None):
     """Check one minute's bar for every open position; queue sell pushes.
 
-    Safer order: a stop closes the remainder first; then the +goal full exit;
-    then the hold limit; only when no full exit is hit do profit steps fire.
-    If the goal and a profit step are hit on the same bar, ONLY the goal close
-    is sent (never half + ladder + goal together). remaining_frac is updated
-    before every close push so the dollar amount is never the original size.
+    Safer order: a stop closes the remainder first; then the hold limit;
+    only when no full exit is hit do profit steps fire.
+    GOAL HIT = STAY CLOSE (Dec 27): reaching the goal sells nothing and
+    closes nothing. The position is marked stay_close, ONE hold push is
+    queued, and the trade stays open. The old goal sell close is removed.
+    A stay_close position skips the profit ladder and the hold clock: the
+    racer has no trend exit rule, so its only exit in the hold is the
+    stop (the stop is checked first and stays live). remaining_frac is
+    updated before every close push so the dollar amount is never the
+    original size.
     """
     keep_open = []
     for pos in state.get("open") or []:
@@ -1390,21 +1439,39 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
             closed = True
             close_kind = "stop"
         elif rem > 1e-9 and goal is not None and hi >= goal_px:
-            pos["remaining_frac"] = rem
-            _record_exit_leg(pos, rem, goal_px, "goal", now)
-            _queue_sell_close(state, pos, "goal", cl, now, "goal",
-                              goal=goal, setting=pset)
-            rem = 0.0
-            closed = True
-            close_kind = "goal"
-        elif rem > 1e-9 and time_hit:
+            # GOAL HIT = STAY CLOSE. No sell, no exit leg, no close row:
+            # mark the position and its existing watch row, queue ONE hold
+            # push. PnL and the contest book stay open until the real exit.
+            if not pos.get("stay_close"):
+                pos["stay_close"] = True
+                pos["stay_close_ts"] = _now_iso(now)
+                pos["stay_close_px"] = float(hi)
+                _pct_now = (((float(hi) / entry) - 1.0) * 100.0
+                            if entry > 0 else 0.0)
+                pos["stay_close_pct"] = round(_pct_now, 2)
+                pos["stay_close_goal_pct"] = round(goal * 100.0, 4)
+                logger.info("racer live GOAL HIT (Stay Close) %s %+.1f%% vs "
+                            "+%.1f%% goal — holding, no sell", pair,
+                            _pct_now, goal * 100.0)
+                _queue_stay_close_push(state, pos, _pct_now, goal * 100.0,
+                                       cl, now, setting=pset)
+                try:
+                    import background_scanner as _bs_sc
+                    _bs_sc.racer_watch_stay_close(
+                        pair, pos.get("trade_id"), _pct_now, goal * 100.0)
+                except Exception as exc:
+                    logger.warning("racer live stay-close watch mark failed "
+                                   "for %s: %s", pair, exc)
+            # STAY CLOSE: the ladder and the hold clock do not sell it; the
+            # stop above stays live and is the exit on the racer path.
+        elif rem > 1e-9 and time_hit and not pos.get("stay_close"):
             pos["remaining_frac"] = rem
             _record_exit_leg(pos, rem, cl, "time", now)
             _queue_sell_close(state, pos, "time", cl, now, "time", setting=pset)
             rem = 0.0
             closed = True
             close_kind = "time"
-        else:
+        elif not pos.get("stay_close"):
             for st in steps:
                 if st["key"] in done or rem <= 1e-9:
                     continue
