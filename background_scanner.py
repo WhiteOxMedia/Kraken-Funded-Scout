@@ -5773,6 +5773,186 @@ def _pending_move_pct(pend: dict, live) -> float | None:
     return (px / ref - 1.0) * 100.0
 
 
+# ── THE PICK TIMING LESSON (Dec 27, Anthony) ─────────────────────────
+# The pop-up is the pick; the push at +push_move_pct is the entry; the gap
+# between them is the lesson. Per coin, from scout_alert_times.jsonl via
+# timing_audit/timing_tally.py (pick_timing_by_coin): a coin whose picks
+# often stay UNFILLED was picked EARLY — it waits longer before its pop-up
+# and must move a little more before its push. A coin that fills reliably
+# gets a slightly easier push move. Bounded (wait 0..120 s, move x0.80..
+# x1.20), neutral below 5 decided picks, the global dial stays the base.
+PICK_TIMING_MIN_PICKS = 5
+PICK_WAIT_MAX_S = 120
+PICK_MOVE_NUDGE = 0.20
+
+
+def _pick_timing_tally_path() -> str:
+    p = os.environ.get("SCOUT_PICK_TIMING_TALLY")
+    if p:
+        return p
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "timing_audit", "timing_tally.json")
+
+
+def _pick_timing_state_path() -> str:
+    """scout_pick_timing_state.json — the applied per-coin pick timing the
+    console shows next to the push move dial."""
+    p = os.environ.get("SCOUT_PICK_TIMING_STATE")
+    if p:
+        return p
+    return os.path.join(_RUNTIME_DIR, "scout_pick_timing_state.json")
+
+
+_PICK_TIMING_TALLY_CACHE = {"mtime": None, "doc": {}}
+
+
+def _pick_timing_tally() -> dict:
+    path = _pick_timing_tally_path()
+    try:
+        mt = os.stat(path).st_mtime
+    except OSError:
+        return {}
+    if _PICK_TIMING_TALLY_CACHE["mtime"] == mt and _PICK_TIMING_TALLY_CACHE["doc"]:
+        return _PICK_TIMING_TALLY_CACHE["doc"]
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            doc = json.load(fh)
+        if not isinstance(doc, dict):
+            doc = {}
+    except Exception:
+        return {}
+    _PICK_TIMING_TALLY_CACHE["mtime"] = mt
+    _PICK_TIMING_TALLY_CACHE["doc"] = doc
+    return doc
+
+
+def _pick_timing_for(pair: str) -> dict:
+    """Applied per-coin pick timing: the base dial nudged by the coin's
+    learned score (bounded). Fail-open to the base dial."""
+    base = _scout_push_move_pct()
+    coin = str(pair or "").split("/")[0].strip().upper()
+    plan = {"coin": coin, "picks": 0, "pushed": 0, "unfilled": 0,
+            "unfilled_share": None, "gap_s_mean": None, "gap_s_median": None,
+            "gap_s_p25": None, "gap_s_p75": None, "picker_early": False,
+            "neutral": True, "move_mult": 1.0, "pick_wait_s": 0,
+            "base_push_move_pct": round(base, 4),
+            "push_move_pct": round(base, 4),
+            "reason": "no pick timing sample"}
+    try:
+        doc = _pick_timing_tally()
+        src = (doc.get("pick_timing_by_coin") or {}).get(coin)
+        if not isinstance(src, dict):
+            src = ((doc.get("by_coin") or {}).get(coin) or {}).get("pick_timing")
+        if not isinstance(src, dict):
+            return plan
+        neutral = bool(src.get("neutral", True))
+        try:
+            mult = float(src.get("move_mult") or 1.0)
+        except (TypeError, ValueError):
+            mult = 1.0
+        try:
+            wait_s = int(src.get("pick_wait_s") or 0)
+        except (TypeError, ValueError):
+            wait_s = 0
+        mult = max(1.0 - PICK_MOVE_NUDGE, min(1.0 + PICK_MOVE_NUDGE, mult))
+        wait_s = max(0, min(PICK_WAIT_MAX_S, wait_s))
+        if neutral:
+            mult, wait_s = 1.0, 0
+        applied = max(0.05, min(10.0, round(base * mult, 4)))
+        plan.update({
+            "picks": int(src.get("picks") or 0),
+            "pushed": int(src.get("pushed") or 0),
+            "unfilled": int(src.get("unfilled") or 0),
+            "unfilled_share": src.get("unfilled_share"),
+            "gap_s_mean": src.get("gap_s_mean"),
+            "gap_s_median": src.get("gap_s_median"),
+            "gap_s_p25": src.get("gap_s_p25"),
+            "gap_s_p75": src.get("gap_s_p75"),
+            "picker_early": bool(src.get("picker_early")),
+            "neutral": neutral, "move_mult": round(mult, 3),
+            "pick_wait_s": wait_s, "push_move_pct": applied,
+            "reason": str(src.get("reason") or ""),
+        })
+    except Exception as exc:
+        logger.debug("pick timing plan read failed for %s: %s", pair, exc)
+    return plan
+
+
+def _pick_timing_note(pair: str, plan: dict) -> None:
+    """Write the applied per-coin pick timing to the state file + the log."""
+    if not isinstance(plan, dict):
+        return
+    coin = str(plan.get("coin") or "")
+    if not coin:
+        return
+    try:
+        path = _pick_timing_state_path()
+        try:
+            with open(path, "r", encoding="utf-8") as fh:
+                state = json.load(fh)
+            if not isinstance(state, dict):
+                state = {}
+        except Exception:
+            state = {}
+        by_coin = state.get("by_coin")
+        if not isinstance(by_coin, dict):
+            by_coin = {}
+        rec = dict(plan)
+        rec["applied_ts"] = _now_mst().isoformat()
+        by_coin[coin] = rec
+        state["updated_ts"] = rec["applied_ts"]
+        state["by_coin"] = by_coin
+        tmp = f"{path}.tmp.{os.getpid()}"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(state, fh, indent=2)
+        os.replace(tmp, path)
+    except Exception as exc:
+        logger.debug("pick timing state write failed: %s", exc)
+    if plan.get("neutral"):
+        logger.info("⏱ PICK TIMING %s: base (%.2f%% push move, no pop-up wait) — %s",
+                    pair, float(plan.get("push_move_pct") or 0.0),
+                    plan.get("reason") or "neutral")
+    else:
+        _share = plan.get("unfilled_share")
+        logger.info("⏱ PICK TIMING %s: push move %.2f%% -> %.2f%% (x%.2f), "
+                    "pop-up wait %ss — %s; unfilled %s/%s (%s), gap mean %ss "
+                    "median %ss", pair,
+                    float(plan.get("base_push_move_pct") or 0.0),
+                    float(plan.get("push_move_pct") or 0.0),
+                    float(plan.get("move_mult") or 1.0),
+                    int(plan.get("pick_wait_s") or 0),
+                    "picker early" if plan.get("picker_early") else "fills reliably",
+                    plan.get("unfilled"), plan.get("picks"),
+                    (f"{float(_share) * 100:.0f}%" if _share is not None else "n/a"),
+                    plan.get("gap_s_mean"), plan.get("gap_s_median"))
+
+
+def _show_deferred_pick_popup(pair: str, pend: dict) -> bool:
+    """Show the local pick pop-up once the coin's learned wait has passed."""
+    if pend.get("popup_shown"):
+        return True
+    if time.time() < float(pend.get("popup_due_ts") or 0.0):
+        return False
+    pend["popup_shown"] = True
+    pend["popup_ts"] = _now_mst().isoformat()
+    _pending_buy_save()
+    _t = pend.get("title") or "BUY"
+    _m = pend.get("message") or ""
+    try:
+        _popup_box(_t, _m)
+    except Exception as _pb_exc:
+        logger.debug("pick pop-up failed: %s", _pb_exc)
+    try:
+        popup_journal("BUY", _t, _m)
+    except Exception as _pj_exc:
+        logger.debug("pick pop-up journal failed: %s", _pj_exc)
+    logger.info("🔔 BUY PICK pop-up shown (no phone push): %s — waited %ss "
+                "for the early-pick lesson; push waits for +%.2f%% above the pick",
+                pair, int(pend.get("popup_wait_s") or 0),
+                float(pend.get("push_move_pct") or _scout_push_move_pct()))
+    return True
+
+
 def _alert_times_record(row: dict) -> None:
     """One line per pick: pop-up time, push time (or unfilled) and the gap."""
     try:
@@ -5783,7 +5963,7 @@ def _alert_times_record(row: dict) -> None:
 
 
 def _unfilled_fields(pair: str, pend: dict, why: str = "") -> dict:
-    need = _scout_push_move_pct()
+    need = float(pend.get("push_move_pct") or _scout_push_move_pct())
     max_pct = round(float(pend.get("max_pct") or 0.0), 4)
     popup_ts = pend.get("popup_ts") or pend.get("ts")
     now = _now_mst()
@@ -5851,9 +6031,12 @@ def _hold_buy_popup(pair: str, title: str, message: str, spoken,
     _TRADE_OPEN[_bpk] = {"id": f"{_bpk}-{int(now)}", "ts": now,
                          "pushed": False}
     _trade_open_save()
+    _pt_plan = _pick_timing_for(pair)
+    _pt_wait = int(_pt_plan.get("pick_wait_s") or 0)
+    _pt_now = _now_mst().isoformat()
     _PENDING_BUY_POPUPS[pair] = {
         "title": title, "message": message, "spoken": spoken, "epoch": now,
-        "ts": _now_mst().isoformat(), "armed_at": _now_mst().isoformat(),
+        "ts": _pt_now, "armed_at": _pt_now,
         "ref_price": ref_price, "size": size,
         "estimate_text": str(estimate_text or ""), "fired": False,
         "rules": [str(r)[:200] for r in (rules or [])][:4],
@@ -5861,22 +6044,40 @@ def _hold_buy_popup(pair: str, title: str, message: str, spoken,
         "bridge_payload": dict(bridge_payload) if isinstance(bridge_payload, dict) else None,
         # THE POP-UP / PUSH SPLIT (Dec 27): popup_ts is the pick's local
         # pop-up time; the push waits for +push_move_pct above ref_price.
-        "popup_ts": _now_mst().isoformat(), "pick_price": ref_price,
-        "max_pct": 0.0, "push_move_pct": _scout_push_move_pct(),
+        "popup_ts": _pt_now, "pick_price": ref_price,
+        "max_pct": 0.0,
+        "push_move_pct": float(_pt_plan.get("push_move_pct")
+                               or _scout_push_move_pct()),
+        # THE PICK TIMING LESSON (Dec 27): a coin that is picked early waits
+        # its learned pick_wait_s before the pop-up shows (bounded 0..120 s);
+        # the watchdog shows it and the push still waits for push_move_pct.
+        "pick_timing": _pt_plan,
+        "popup_wait_s": _pt_wait,
+        "popup_due_ts": now + _pt_wait,
+        "popup_shown": _pt_wait <= 0,
     }
     _pending_buy_save()
-    # THE LOCAL POP-UP FIRES NOW, ON THE PICK (watchdog path). No push here.
-    try:
-        _popup_box(title, message)
-    except Exception as _pb_exc:
-        logger.debug("pick pop-up failed: %s", _pb_exc)
-    try:
-        popup_journal("BUY", title, message)
-    except Exception as _pj_exc:
-        logger.debug("pick pop-up journal failed: %s", _pj_exc)
-    logger.info("⏳ BUY NOW HELD for +$%.2f: %s", _scout_push_usd(), pair)
-    logger.info("🔔 BUY PICK pop-up shown (no phone push): %s — push waits "
-                "for +%.2f%% above the pick", pair, _scout_push_move_pct())
+    _pick_timing_note(pair, _pt_plan)
+    if _pt_wait <= 0:
+        # THE LOCAL POP-UP FIRES NOW, ON THE PICK (watchdog path). No push here.
+        try:
+            _popup_box(title, message)
+        except Exception as _pb_exc:
+            logger.debug("pick pop-up failed: %s", _pb_exc)
+        try:
+            popup_journal("BUY", title, message)
+        except Exception as _pj_exc:
+            logger.debug("pick pop-up journal failed: %s", _pj_exc)
+        logger.info("⏳ BUY NOW HELD for +$%.2f: %s", _scout_push_usd(), pair)
+        logger.info("🔔 BUY PICK pop-up shown (no phone push): %s — push waits "
+                    "for +%.2f%% above the pick", pair,
+                    float(_pt_plan.get("push_move_pct") or _scout_push_move_pct()))
+    else:
+        logger.info("⏳ BUY NOW HELD for +$%.2f: %s", _scout_push_usd(), pair)
+        logger.info("⏳ BUY PICK pop-up waits %ss (%s) — %s; push needs "
+                    "+%.2f%% above the pick", _pt_wait, pair.split("/")[0],
+                    _pt_plan.get("reason") or "learned pick timing",
+                    float(_pt_plan.get("push_move_pct") or 0.0))
     return True
 
 
@@ -6063,7 +6264,7 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
     _delivery = str(_push_res.get("delivery") or _push_res.get("skipped") or "")
     _popup_ts = pend.get("popup_ts") or pend.get("ts")
     _max_mv = round(float(pend.get("max_pct") or 0.0), 4)
-    _need = _scout_push_move_pct()
+    _need = float(pend.get("push_move_pct") or _scout_push_move_pct())
     _gap_s = None
     if _confirmed and _pt:
         try:
@@ -6168,7 +6369,8 @@ def _drop_held_buy(pair: str, why: str, force: bool = False) -> bool:
                                  "why": why, "armed_at": pend.get("armed_at"),
                                  "popup_ts": pend.get("popup_ts") or pend.get("ts"),
                                  "max_move_pct": round(float(pend.get("max_pct") or 0.0), 4),
-                                 "needed_pct": _scout_push_move_pct()})
+                                 "needed_pct": float(pend.get("push_move_pct")
+                                                    or _scout_push_move_pct())})
     _pending_buy_save()
     logger.info("BUY popup DROPPED CLOSED: %s — %s; it never fired", pair, why)
     return True
@@ -6209,11 +6411,24 @@ def _pending_pick_tick(pair: str, w: dict, live) -> str | None:
     pend = _PENDING_BUY_POPUPS.get(pair)
     if not pend:
         return None
-    need = _scout_push_move_pct()
+    need = float(pend.get("push_move_pct") or _scout_push_move_pct())
+    if not pend.get("popup_shown"):
+        _show_deferred_pick_popup(pair, pend)
     mv = _pending_move_pct(pend, live)
     if mv is not None and mv > float(pend.get("max_pct") or 0.0):
         pend["max_pct"] = round(mv, 4)
         _pending_buy_save()
+    if not pend.get("popup_shown"):
+        # THE PICK TIMING LESSON (Dec 27): the coin's pop-up waits its learned
+        # pick_wait_s; no push fires before the pop-up has shown.
+        if time.time() - float(pend.get("epoch") or 0) > _PENDING_BUY_TTL_S:
+            _drop_held_buy(
+                pair, f"no +{need:.2f}% move in {int(_PENDING_BUY_TTL_S // 60)} "
+                      f"min (peak {float(pend.get('max_pct') or 0.0):+.2f}%)",
+                force=True)
+            _remove_pick_row(pair)
+            return "expired"
+        return "wait"
     if mv is not None and mv >= need and not pend.get("push_attempted"):
         _fire_pending_buy(pair, w, {}, live)
         return "push"

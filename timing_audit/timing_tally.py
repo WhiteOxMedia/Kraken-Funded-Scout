@@ -143,14 +143,104 @@ def popup_to_push_stats(rows):
         gaps = sorted(d["gaps"])
         out[c] = {
             "picks": d["picks"], "pushed": d["pushed"], "unfilled": d["unfilled"],
+            "unfilled_share": (round(d["unfilled"] / d["picks"], 3)
+                               if d["picks"] else None),
             "gap_s_mean": round(statistics.mean(gaps), 1) if gaps else None,
             "gap_s_median": round(statistics.median(gaps), 1) if gaps else None,
+            "gap_s_p25": _quantile(gaps, 0.25),
+            "gap_s_p75": _quantile(gaps, 0.75),
             "gap_s_min": round(gaps[0], 1) if gaps else None,
             "gap_s_max": round(gaps[-1], 1) if gaps else None,
             "gap_s_last": round(d["gaps"][-1], 1) if d["gaps"] else None,
             "unfilled_peak_pct_mean": (round(statistics.mean(d["unfilled_peak"]), 3)
                                        if d["unfilled_peak"] else None),
         }
+    return out
+
+
+# ── THE PICK TIMING LESSON (Dec 27): per-coin twist from the pick journal.
+# Unfilled picks count as "picker was early" — never a contest loss (no PnL,
+# no fee). Bounded and reversible: pop-up wait 0..120 s, push move multiplier
+# 0.80..1.20; fewer than 5 decided picks -> neutral (the base dial wins).
+PICK_TIMING_MIN_PICKS = 5
+PICK_WAIT_MAX_S = 120
+PICK_MOVE_NUDGE = 0.20
+PICK_SLOW_GAP_FACTOR = 1.5
+
+
+def _clamp(v, lo, hi):
+    return max(lo, min(hi, v))
+
+
+def _quantile(vals, q):
+    if not vals:
+        return None
+    if len(vals) == 1:
+        return round(vals[0], 1)
+    idx = (len(vals) - 1) * q
+    lo = int(idx)
+    hi = min(lo + 1, len(vals) - 1)
+    frac = idx - lo
+    return round(vals[lo] + (vals[hi] - vals[lo]) * frac, 1)
+
+
+def pick_timing_plan(stats: dict) -> dict:
+    """Per-coin pick timing twist, learned from the pushed gaps and the
+    unfilled picks in scout_alert_times.jsonl (via popup_to_push_stats).
+
+    severity = clamp((unfilled_share - 0.5) / 0.5, -1, 1), halved on the
+    early side for a slow coin (its median gap is > 1.5x the global median
+    gap). Then:
+      pick_wait_s = round(max(0, severity) * 120)   (0..120 s, early only)
+      move_mult   = 1 + 0.20 * severity             (0.80..1.20)
+    Decided = pushed + unfilled; under PICK_TIMING_MIN_PICKS -> neutral.
+    """
+    gaps_all = [d.get("gap_s_median") for d in stats.values()
+                if (d.get("pushed") or 0) > 0
+                and d.get("gap_s_median") is not None]
+    global_gap = statistics.median(gaps_all) if gaps_all else None
+    out = {}
+    for c, d in stats.items():
+        pushed = int(d.get("pushed") or 0)
+        unfilled = int(d.get("unfilled") or 0)
+        decided = pushed + unfilled
+        share = d.get("unfilled_share")
+        if share is None and decided:
+            share = round(unfilled / decided, 3)
+        rec = {
+            "picks": d.get("picks"), "pushed": pushed, "unfilled": unfilled,
+            "unfilled_share": share,
+            "gap_s_mean": d.get("gap_s_mean"),
+            "gap_s_median": d.get("gap_s_median"),
+            "gap_s_p25": d.get("gap_s_p25"),
+            "gap_s_p75": d.get("gap_s_p75"),
+            "gap_s_min": d.get("gap_s_min"),
+            "gap_s_max": d.get("gap_s_max"),
+            "picker_early": bool(share is not None and share > 0.5),
+            "neutral": True, "pick_wait_s": 0, "move_mult": 1.0,
+            "reason": (f"only {decided} decided picks "
+                       f"(needs {PICK_TIMING_MIN_PICKS}) — base dial"),
+        }
+        if decided >= PICK_TIMING_MIN_PICKS and share is not None:
+            raw = _clamp((float(share) - 0.5) / 0.5, -1.0, 1.0)
+            slow = bool(global_gap and d.get("gap_s_median") is not None
+                        and float(d["gap_s_median"])
+                        > PICK_SLOW_GAP_FACTOR * float(global_gap))
+            sev = raw * 0.5 if (slow and raw > 0) else raw
+            wait_s = int(round(max(0.0, sev) * PICK_WAIT_MAX_S))
+            mult = round(1.0 + PICK_MOVE_NUDGE * sev, 3)
+            rec.update({
+                "neutral": False, "pick_wait_s": wait_s, "move_mult": mult,
+                "severity": round(sev, 3), "slow_coin": slow,
+                "reason": (
+                    f"{'picker early' if rec['picker_early'] else 'fills reliably'}: "
+                    f"{unfilled}/{decided} picks unfilled ({float(share) * 100:.0f}%), "
+                    f"gap median {d.get('gap_s_median')}s"
+                    + ("; slow coin (long gap) — early penalty halved"
+                       if slow and raw > 0 else "")
+                    + f" -> push move x{mult:.2f}, pop-up wait {wait_s}s"),
+            })
+        out[c] = rec
     return out
 
 
@@ -588,9 +678,11 @@ def main():
     # same per-coin timing tally; nothing gates on it.
     alert_rows = read_alert_times(ALERT_TIMES_PATH)
     popup_to_push_by_coin = popup_to_push_stats(alert_rows)
+    pick_timing_by_coin = pick_timing_plan(popup_to_push_by_coin)
     for _c, _stat in popup_to_push_by_coin.items():
         if _c in by_coin:
             by_coin[_c]["popup_to_push"] = _stat
+            by_coin[_c]["pick_timing"] = pick_timing_by_coin.get(_c)
 
     unjudged_reasons = Counter(r.get("reason") or "unknown"
                                for r in records if not r.get("judged"))
@@ -604,7 +696,7 @@ def main():
             "exit_lookahead_min": EXIT_LOOKAHEAD_MIN,
             "flat_band_pct": FLAT_BAND_PCT,
             "note": "Read-only on bot code and DB; the scanner reads this tally for per-coin entry and exit timing.",
-            "popup_to_push": "gap_s = push time - pop-up time (seconds) per coin, from scout_alert_times.jsonl; informational, no gate uses it.",
+            "popup_to_push": "gap_s = push time - pop-up time (seconds) per coin, from scout_alert_times.jsonl; feeds the per-coin pick timing twist (pop-up wait 0..120 s, push move x0.80..x1.20, neutral below 5 decided picks). Unfilled picks count as picker-early, never a contest loss.",
         },
         "sources": {
             "trading_bot": {
@@ -626,6 +718,7 @@ def main():
                 "rows": len(alert_rows),
             },
         "popup_to_push_by_coin": popup_to_push_by_coin,
+        "pick_timing_by_coin": pick_timing_by_coin,
         "by_coin": by_coin,
     }
     _atomic_write_text(TALLY_PATH, json.dumps(tally_doc, indent=2))

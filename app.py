@@ -11068,6 +11068,31 @@ def render_auto_watch(cfg: TradingConfig, kraken):
     if abs(float(push_move_pct) - float(_cs.get(_pm_key, 0.25))) > 1e-9:
         _cs[_pm_key] = round(float(push_move_pct), 3)
         _save_console_state(_cs)
+    # ⏱ THE PICK TIMING LESSON (Dec 27): the applied per-coin pick timing the
+    # scanner learned from the pop-up -> push gaps and unfilled picks (a coin
+    # picked early waits longer before its pop-up and needs a larger move
+    # before the push; bounded, neutral below 5 decided picks).
+    try:
+        _pt_file = Path(os.environ.get("SCOUT_PICK_TIMING_STATE")
+                        or os.path.join(str(Path(__file__).resolve().parent),
+                                        "scout_pick_timing_state.json"))
+        if _pt_file.exists():
+            _pt_doc = json.loads(_pt_file.read_text(encoding="utf-8"))
+            _pt_rows = _pt_doc.get("by_coin") or {}
+            if _pt_rows:
+                with st.expander("⏱ Per-coin pick timing (learned)"):
+                    for _c in sorted(_pt_rows):
+                        _r = _pt_rows[_c] or {}
+                        st.caption(
+                            f"{_c}: push move {_r.get('base_push_move_pct')}% → "
+                            f"{_r.get('push_move_pct')}% (x{_r.get('move_mult')}), "
+                            f"pop-up wait {_r.get('pick_wait_s')}s · unfilled "
+                            f"{_r.get('unfilled')}/{_r.get('picks')} · "
+                            f"gap mean {_r.get('gap_s_mean')}s median "
+                            f"{_r.get('gap_s_median')}s · "
+                            f"{'picker early' if _r.get('picker_early') else 'fills reliably'}")
+    except Exception:
+        pass
     st.caption("🔔 AUTO-WATCH · 🎯 GOAL CALL · 🔊 HER VOICE — always on "
                "(critical to the system; the switches are retired)")
     interval_s = interval   # the widget stores SECONDS directly
