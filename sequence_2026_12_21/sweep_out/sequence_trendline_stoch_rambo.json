@@ -1,0 +1,695 @@
+{
+ "created": "2026-12-23T05:17:56+00:00",
+ "paper_only": true,
+ "sent": false,
+ "phone_push": false,
+ "live_config_changed": false,
+ "coin": "ZECUSD",
+ "cost_rt": 0.0005985,
+ "params": {
+  "stochastic": {
+   "length": 14,
+   "k_smooth": 3,
+   "d_smooth": 3,
+   "oversold": 20.0,
+   "overbought": 80.0
+  },
+  "trendline": {
+   "swing_k": 2,
+   "max_swings": 30,
+   "zone_pct": 0.2,
+   "direction": "up only"
+  },
+  "keeper_entry": {
+   "move_pct": 2.5,
+   "window_min": 24,
+   "push_usd": 0.1,
+   "wait_min": 180
+  },
+  "partA_rows": {
+   "r1": "1) keeper exit: goal +1.5%, stop -1.0%, hold 180m",
+   "r2": "2) sell on stochastic >80 and %K cross below %D",
+   "r3": "3) sell on 5m close below uptrend line",
+   "r4": "4) sell on whichever of 2 or 3 comes first",
+   "r5": "5) row 4 plus -1.0% stop and 180m cap"
+  },
+  "partA_signal_rows_no_stop": "r2, r3, r4",
+  "partA_row5": "row 4 plus -1.0% stop and 180m cap; no +1.5% goal",
+  "partB": {
+   "entry": "zone touch -> %K < 20 -> %K cross above %D; buy stop at cross candle high, next bar only",
+   "stop_under_swing_pct": 0.3,
+   "target_r": 2.0
+  }
+ },
+ "trendline_stats": {
+  "tune": {
+   "bars": 16128,
+   "swing_lows": 2211,
+   "bars_with_line": 12640,
+   "line_breaks": 801,
+   "seconds": 0.89
+  },
+  "test": {
+   "bars": 10674,
+   "swing_lows": 1471,
+   "bars_with_line": 8030,
+   "line_breaks": 555,
+   "seconds": 0.64
+  },
+  "whole": {
+   "bars": 102546,
+   "swing_lows": 13573,
+   "bars_with_line": 79958,
+   "line_breaks": 4757,
+   "seconds": 6.1
+  }
+ },
+ "partA": {
+  "tune": {
+   "r1": {
+    "trades": 94,
+    "wins": 44,
+    "losses": 50,
+    "win_rate": 0.4681,
+    "avg_win_usd": 14.38,
+    "avg_loss_usd": -10.6,
+    "net_usd": 102.62,
+    "worst_balance_full": 928.56,
+    "outcomes": {
+     "stop": 50,
+     "goal": 43,
+     "time": 1
+    },
+    "starts": 12,
+    "passes": 5,
+    "pass_pct": 41.67,
+    "median_days_to_pass": 23.8972,
+    "best_days_to_pass": 15.5201,
+    "worst_days_to_pass": 28.6472,
+    "floor_touches": 4,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 960.79,
+    "avg_time_trade_min": 26.04,
+    "median_time_trade_min": 13.0,
+    "payoff": 1.357
+   },
+   "r2": {
+    "trades": 65,
+    "wins": 32,
+    "losses": 33,
+    "win_rate": 0.4923,
+    "avg_win_usd": 11.76,
+    "avg_loss_usd": -11.46,
+    "net_usd": -1.73,
+    "worst_balance_full": 894.33,
+    "outcomes": {
+     "stoch_exit": 65
+    },
+    "starts": 12,
+    "passes": 1,
+    "pass_pct": 8.33,
+    "median_days_to_pass": 24.5896,
+    "best_days_to_pass": 24.5896,
+    "worst_days_to_pass": 24.5896,
+    "floor_touches": 10,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 878.19,
+    "avg_time_trade_min": 72.97,
+    "median_time_trade_min": 18.0,
+    "payoff": 1.026
+   },
+   "r3": {
+    "trades": 45,
+    "wins": 19,
+    "losses": 26,
+    "win_rate": 0.4222,
+    "avg_win_usd": 22.72,
+    "avg_loss_usd": -11.76,
+    "net_usd": 125.83,
+    "worst_balance_full": 873.64,
+    "outcomes": {
+     "line_break": 45
+    },
+    "starts": 12,
+    "passes": 3,
+    "pass_pct": 25.0,
+    "median_days_to_pass": 18.0132,
+    "best_days_to_pass": 9.659,
+    "worst_days_to_pass": 30.1417,
+    "floor_touches": 6,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 953.77,
+    "avg_time_trade_min": 166.91,
+    "median_time_trade_min": 125.0,
+    "payoff": 1.932
+   },
+   "r4": {
+    "trades": 68,
+    "wins": 31,
+    "losses": 37,
+    "win_rate": 0.4559,
+    "avg_win_usd": 11.42,
+    "avg_loss_usd": -7.53,
+    "net_usd": 75.3,
+    "worst_balance_full": 973.07,
+    "outcomes": {
+     "stoch_exit": 55,
+     "line_break": 12,
+     "stoch_and_line": 1
+    },
+    "starts": 12,
+    "passes": 0,
+    "pass_pct": 0.0,
+    "median_days_to_pass": null,
+    "best_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "floor_touches": 5,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 941.34,
+    "avg_time_trade_min": 35.66,
+    "median_time_trade_min": 18.0,
+    "payoff": 1.517
+   },
+   "r5": {
+    "trades": 75,
+    "wins": 30,
+    "losses": 45,
+    "win_rate": 0.4,
+    "avg_win_usd": 11.29,
+    "avg_loss_usd": -6.74,
+    "net_usd": 35.39,
+    "worst_balance_full": 972.64,
+    "outcomes": {
+     "stoch_exit": 50,
+     "stop": 19,
+     "line_break": 5,
+     "stoch_and_line": 1
+    },
+    "starts": 12,
+    "passes": 0,
+    "pass_pct": 0.0,
+    "median_days_to_pass": null,
+    "best_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "floor_touches": 6,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 960.55,
+    "avg_time_trade_min": 18.4,
+    "median_time_trade_min": 14.0,
+    "payoff": 1.675
+   }
+  },
+  "test": {
+   "r1": {
+    "trades": 234,
+    "wins": 106,
+    "losses": 128,
+    "win_rate": 0.453,
+    "avg_win_usd": 14.4,
+    "avg_loss_usd": -10.6,
+    "net_usd": 169.95,
+    "worst_balance_full": 862.23,
+    "outcomes": {
+     "stop": 128,
+     "goal": 106
+    },
+    "starts": 8,
+    "passes": 2,
+    "pass_pct": 25.0,
+    "median_days_to_pass": 5.0812,
+    "best_days_to_pass": 2.5903,
+    "worst_days_to_pass": 7.5722,
+    "floor_touches": 6,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 962.15,
+    "avg_time_trade_min": 10.06,
+    "median_time_trade_min": 3.0,
+    "payoff": 1.358
+   },
+   "r2": {
+    "trades": 87,
+    "wins": 48,
+    "losses": 39,
+    "win_rate": 0.5517,
+    "avg_win_usd": 18.26,
+    "avg_loss_usd": -20.43,
+    "net_usd": 80.12,
+    "worst_balance_full": 905.75,
+    "outcomes": {
+     "stoch_exit": 86,
+     "end": 1
+    },
+    "starts": 8,
+    "passes": 2,
+    "pass_pct": 25.0,
+    "median_days_to_pass": 5.0931,
+    "best_days_to_pass": 2.5931,
+    "worst_days_to_pass": 7.5931,
+    "floor_touches": 6,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 920.85,
+    "avg_time_trade_min": 108.29,
+    "median_time_trade_min": 22.0,
+    "payoff": 0.894
+   },
+   "r3": {
+    "trades": 57,
+    "wins": 20,
+    "losses": 37,
+    "win_rate": 0.3509,
+    "avg_win_usd": 49.15,
+    "avg_loss_usd": -20.49,
+    "net_usd": 224.93,
+    "worst_balance_full": 853.78,
+    "outcomes": {
+     "line_break": 56,
+     "end": 1
+    },
+    "starts": 8,
+    "passes": 3,
+    "pass_pct": 37.5,
+    "median_days_to_pass": 5.1417,
+    "best_days_to_pass": 2.0618,
+    "worst_days_to_pass": 5.2597,
+    "floor_touches": 5,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 936.23,
+    "avg_time_trade_min": 149.84,
+    "median_time_trade_min": 80.0,
+    "payoff": 2.399
+   },
+   "r4": {
+    "trades": 100,
+    "wins": 48,
+    "losses": 52,
+    "win_rate": 0.48,
+    "avg_win_usd": 19.52,
+    "avg_loss_usd": -15.47,
+    "net_usd": 132.4,
+    "worst_balance_full": 926.48,
+    "outcomes": {
+     "stoch_exit": 70,
+     "line_break": 28,
+     "stoch_and_line": 1,
+     "end": 1
+    },
+    "starts": 8,
+    "passes": 2,
+    "pass_pct": 25.0,
+    "median_days_to_pass": 5.1226,
+    "best_days_to_pass": 2.5931,
+    "worst_days_to_pass": 7.6521,
+    "floor_touches": 6,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 946.01,
+    "avg_time_trade_min": 46.18,
+    "median_time_trade_min": 20.5,
+    "payoff": 1.262
+   },
+   "r5": {
+    "trades": 133,
+    "wins": 47,
+    "losses": 86,
+    "win_rate": 0.3534,
+    "avg_win_usd": 18.32,
+    "avg_loss_usd": -9.42,
+    "net_usd": 51.13,
+    "worst_balance_full": 886.58,
+    "outcomes": {
+     "stoch_exit": 59,
+     "stop": 69,
+     "time": 1,
+     "line_break": 3,
+     "stoch_and_line": 1
+    },
+    "starts": 8,
+    "passes": 2,
+    "pass_pct": 25.0,
+    "median_days_to_pass": 7.1469,
+    "best_days_to_pass": 6.7007,
+    "worst_days_to_pass": 7.5931,
+    "floor_touches": 6,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 963.01,
+    "avg_time_trade_min": 14.84,
+    "median_time_trade_min": 8.0,
+    "payoff": 1.945
+   }
+  },
+  "whole": {
+   "r1": {
+    "trades": 1078,
+    "wins": 494,
+    "losses": 584,
+    "win_rate": 0.4583,
+    "avg_win_usd": 14.4,
+    "avg_loss_usd": -10.57,
+    "net_usd": 939.22,
+    "worst_balance_full": 751.04,
+    "outcomes": {
+     "goal": 493,
+     "stop": 581,
+     "time": 4
+    },
+    "starts": 72,
+    "passes": 36,
+    "pass_pct": 50.0,
+    "median_days_to_pass": 17.7608,
+    "best_days_to_pass": 2.8458,
+    "worst_days_to_pass": 52.5882,
+    "floor_touches": 36,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 957.37,
+    "avg_time_trade_min": 15.28,
+    "median_time_trade_min": 6.0,
+    "payoff": 1.362
+   },
+   "r2": {
+    "trades": 526,
+    "wins": 266,
+    "losses": 260,
+    "win_rate": 0.5057,
+    "avg_win_usd": 15.39,
+    "avg_loss_usd": -15.96,
+    "net_usd": -56.02,
+    "worst_balance_full": 194.48,
+    "outcomes": {
+     "stoch_exit": 525,
+     "end": 1
+    },
+    "starts": 72,
+    "passes": 14,
+    "pass_pct": 19.44,
+    "median_days_to_pass": 14.409,
+    "best_days_to_pass": 3.2319,
+    "worst_days_to_pass": 62.3188,
+    "floor_touches": 58,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 549.53,
+    "avg_time_trade_min": 99.72,
+    "median_time_trade_min": 21.0,
+    "payoff": 0.964
+   },
+   "r3": {
+    "trades": 325,
+    "wins": 117,
+    "losses": 208,
+    "win_rate": 0.36,
+    "avg_win_usd": 40.65,
+    "avg_loss_usd": -18.19,
+    "net_usd": 971.56,
+    "worst_balance_full": 544.79,
+    "outcomes": {
+     "line_break": 324,
+     "end": 1
+    },
+    "starts": 72,
+    "passes": 16,
+    "pass_pct": 22.22,
+    "median_days_to_pass": 8.6052,
+    "best_days_to_pass": 1.0618,
+    "worst_days_to_pass": 53.2736,
+    "floor_touches": 56,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 844.09,
+    "avg_time_trade_min": 208.18,
+    "median_time_trade_min": 132.0,
+    "payoff": 2.235
+   },
+   "r4": {
+    "trades": 583,
+    "wins": 270,
+    "losses": 313,
+    "win_rate": 0.4631,
+    "avg_win_usd": 15.81,
+    "avg_loss_usd": -13.46,
+    "net_usd": 54.92,
+    "worst_balance_full": 396.23,
+    "outcomes": {
+     "stoch_exit": 446,
+     "line_break": 132,
+     "stoch_and_line": 4,
+     "end": 1
+    },
+    "starts": 72,
+    "passes": 14,
+    "pass_pct": 19.44,
+    "median_days_to_pass": 14.409,
+    "best_days_to_pass": 3.2319,
+    "worst_days_to_pass": 67.8535,
+    "floor_touches": 58,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 844.09,
+    "avg_time_trade_min": 50.84,
+    "median_time_trade_min": 20.0,
+    "payoff": 1.175
+   },
+   "r5": {
+    "trades": 719,
+    "wins": 250,
+    "losses": 469,
+    "win_rate": 0.3477,
+    "avg_win_usd": 15.32,
+    "avg_loss_usd": -8.51,
+    "net_usd": -159.71,
+    "worst_balance_full": 675.74,
+    "outcomes": {
+     "stoch_exit": 373,
+     "stop": 317,
+     "line_break": 21,
+     "stoch_and_line": 4,
+     "time": 4
+    },
+    "starts": 72,
+    "passes": 10,
+    "pass_pct": 13.89,
+    "median_days_to_pass": 19.916,
+    "best_days_to_pass": 4.8778,
+    "worst_days_to_pass": 68.0896,
+    "floor_touches": 62,
+    "no_trade_starts": 0,
+    "worst_balance_starts": 955.49,
+    "avg_time_trade_min": 18.15,
+    "median_time_trade_min": 12.0,
+    "payoff": 1.8
+   }
+  }
+ },
+ "partA_beats_keeper": {
+  "r1": {
+   "beats_tune": false,
+   "beats_test": false,
+   "beats_both_halves": false
+  },
+  "r2": {
+   "beats_tune": false,
+   "beats_test": false,
+   "beats_both_halves": false
+  },
+  "r3": {
+   "beats_tune": false,
+   "beats_test": true,
+   "beats_both_halves": false
+  },
+  "r4": {
+   "beats_tune": false,
+   "beats_test": false,
+   "beats_both_halves": false
+  },
+  "r5": {
+   "beats_tune": false,
+   "beats_test": false,
+   "beats_both_halves": false
+  }
+ },
+ "partA_verdict": "No exit row beats the keeper on both halves. ",
+ "partB": {
+  "tune": {
+   "trades": 132,
+   "wins": 44,
+   "losses": 88,
+   "win_rate": 0.3333,
+   "avg_win_usd": 14.9,
+   "avg_loss_usd": -9.22,
+   "net_usd": -156.22,
+   "worst_balance_full": 762.82,
+   "outcomes": {
+    "target": 43,
+    "stop": 88,
+    "end": 1
+   },
+   "starts": 12,
+   "passes": 0,
+   "pass_pct": 0.0,
+   "median_days_to_pass": null,
+   "best_days_to_pass": null,
+   "worst_days_to_pass": null,
+   "floor_touches": 11,
+   "no_trade_starts": 0,
+   "worst_balance_starts": 939.88,
+   "avg_time_trade_min": 113.37,
+   "median_time_trade_min": 50.0,
+   "payoff": 1.616
+  },
+  "test": {
+   "trades": 89,
+   "wins": 21,
+   "losses": 68,
+   "win_rate": 0.236,
+   "avg_win_usd": 23.71,
+   "avg_loss_usd": -9.47,
+   "net_usd": -145.7,
+   "worst_balance_full": 853.47,
+   "outcomes": {
+    "stop": 67,
+    "target": 22
+   },
+   "starts": 8,
+   "passes": 1,
+   "pass_pct": 12.5,
+   "median_days_to_pass": 7.5833,
+   "best_days_to_pass": 7.5833,
+   "worst_days_to_pass": 7.5833,
+   "floor_touches": 6,
+   "no_trade_starts": 0,
+   "worst_balance_starts": 952.37,
+   "avg_time_trade_min": 115.06,
+   "median_time_trade_min": 35.0,
+   "payoff": 2.504
+  },
+  "whole": {
+   "trades": 766,
+   "wins": 258,
+   "losses": 508,
+   "win_rate": 0.3368,
+   "avg_win_usd": 16.27,
+   "avg_loss_usd": -9.21,
+   "net_usd": -482.77,
+   "worst_balance_full": 516.4,
+   "outcomes": {
+    "target": 259,
+    "stop": 507
+   },
+   "starts": 72,
+   "passes": 6,
+   "pass_pct": 8.33,
+   "median_days_to_pass": 15.2812,
+   "best_days_to_pass": 3.4028,
+   "worst_days_to_pass": 34.4306,
+   "floor_touches": 65,
+   "no_trade_starts": 0,
+   "worst_balance_starts": 905.13,
+   "avg_time_trade_min": 114.3,
+   "median_time_trade_min": 50.0,
+   "payoff": 1.767
+  }
+ },
+ "partB_entry_stats": {
+  "tune": {
+   "setups_zone_touch": 1028,
+   "crosses_up": 279,
+   "entries": 170,
+   "missed_or_cancelled": 109
+  },
+  "test": {
+   "setups_zone_touch": 678,
+   "crosses_up": 189,
+   "entries": 114,
+   "missed_or_cancelled": 75
+  },
+  "whole": {
+   "setups_zone_touch": 6027,
+   "crosses_up": 1623,
+   "entries": 956,
+   "missed_or_cancelled": 667
+  }
+ },
+ "partB_beats_keeper": {
+  "tune": false,
+  "test": false,
+  "whole": false
+ },
+ "partB_verdict": "Part B does not come near the keeper on passes and net in tune, test or whole year.",
+ "keeper": {
+  "tune": {
+   "trades": 94,
+   "wins": 44,
+   "losses": 50,
+   "win_rate": 0.4681,
+   "avg_win_usd": 14.38,
+   "avg_loss_usd": -10.6,
+   "net_usd": 102.62,
+   "worst_balance_full": 928.56,
+   "outcomes": {
+    "stop": 50,
+    "goal": 43,
+    "time": 1
+   },
+   "starts": 12,
+   "passes": 5,
+   "pass_pct": 41.67,
+   "median_days_to_pass": 23.8972,
+   "best_days_to_pass": 15.5201,
+   "worst_days_to_pass": 28.6472,
+   "floor_touches": 4,
+   "no_trade_starts": 0,
+   "worst_balance_starts": 960.79,
+   "avg_time_trade_min": 26.04,
+   "median_time_trade_min": 13.0,
+   "payoff": 1.357
+  },
+  "test": {
+   "trades": 234,
+   "wins": 106,
+   "losses": 128,
+   "win_rate": 0.453,
+   "avg_win_usd": 14.4,
+   "avg_loss_usd": -10.6,
+   "net_usd": 169.95,
+   "worst_balance_full": 862.23,
+   "outcomes": {
+    "stop": 128,
+    "goal": 106
+   },
+   "starts": 8,
+   "passes": 2,
+   "pass_pct": 25.0,
+   "median_days_to_pass": 5.0812,
+   "best_days_to_pass": 2.5903,
+   "worst_days_to_pass": 7.5722,
+   "floor_touches": 6,
+   "no_trade_starts": 0,
+   "worst_balance_starts": 962.15,
+   "avg_time_trade_min": 10.06,
+   "median_time_trade_min": 3.0,
+   "payoff": 1.358
+  },
+  "whole": {
+   "trades": 1078,
+   "wins": 494,
+   "losses": 584,
+   "win_rate": 0.4583,
+   "avg_win_usd": 14.4,
+   "avg_loss_usd": -10.57,
+   "net_usd": 939.22,
+   "worst_balance_full": 751.04,
+   "outcomes": {
+    "goal": 493,
+    "stop": 581,
+    "time": 4
+   },
+   "starts": 72,
+   "passes": 36,
+   "pass_pct": 50.0,
+   "median_days_to_pass": 17.7608,
+   "best_days_to_pass": 2.8458,
+   "worst_days_to_pass": 52.5882,
+   "floor_touches": 36,
+   "no_trade_starts": 0,
+   "worst_balance_starts": 957.37,
+   "avg_time_trade_min": 15.28,
+   "median_time_trade_min": 6.0,
+   "payoff": 1.362
+  }
+ }
+}

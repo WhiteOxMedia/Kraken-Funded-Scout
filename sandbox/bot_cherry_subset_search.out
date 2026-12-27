@@ -1,0 +1,129 @@
+rows 4386
+
+== coin x hour: 184 groups, positive-net both halves: 0 ==
+-- top 10 by min-half GROSS (coin x hour) --
+('ZECUSD', 15)               H1 n=  38 net=-0.079% gross=+1.575% | H2 n=  63 net=-1.322% gross=+0.320%
+('ZECUSD', 20)               H1 n=  34 net=-1.522% gross=+0.119% | H2 n=  88 net=-0.426% gross=+1.224%
+('TAOUSD', 14)               H1 n=  44 net=-1.706% gross=-0.034% | H2 n=  20 net=-1.085% gross=+0.592%
+('ZECUSD', 19)               H1 n=  40 net=-1.762% gross=-0.123% | H2 n=  45 net=-1.391% gross=+0.251%
+('ZECUSD', 16)               H1 n=  71 net=-1.784% gross=-0.145% | H2 n=  44 net=-1.826% gross=-0.187%
+('NEARUSD', 15)              H1 n=  28 net=-1.865% gross=-0.227% | H2 n=  48 net=-1.335% gross=+0.308%
+('UNIUSD', 1)                H1 n=  29 net=-1.956% gross=-0.309% | H2 n=  24 net=-1.255% gross=+0.397%
+('ZECUSD', 21)               H1 n=  69 net=-0.662% gross=+0.986% | H2 n= 116 net=-2.004% gross=-0.367%
+('ZECUSD', 14)               H1 n=  35 net=-2.088% gross=-0.452% | H2 n=  48 net=-1.847% gross=-0.209%
+('ZECUSD', 17)               H1 n=  55 net=-0.427% gross=+1.223% | H2 n=  70 net=-2.273% gross=-0.639%
+
+== coin x move bucket: 69 groups, positive-net both halves: 0 ==
+-- top 10 by min-half GROSS (coin x move bucket) --
+('SUIUSD', 3)                H1 n=  65 net=-1.353% gross=+0.271% | H2 n=  76 net=-0.971% gross=+0.656%
+('ZECUSD', 5)                H1 n=  30 net=-0.444% gross=+1.206% | H2 n=  85 net=-1.422% gross=+0.220%
+('TAOUSD', 2)                H1 n= 237 net=-1.590% gross=+0.082% | H2 n=  85 net=-1.202% gross=+0.473%
+('TAOUSD', 3)                H1 n= 140 net=-1.584% gross=+0.088% | H2 n=  48 net=-1.612% gross=+0.060%
+('ZECUSD', 4)                H1 n=  80 net=-1.652% gross=-0.013% | H2 n= 170 net=-1.696% gross=-0.057%
+('SUIUSD', 2)                H1 n=  61 net=-1.681% gross=-0.060% | H2 n=  92 net=-0.954% gross=+0.673%
+('NEARUSD', 3)               H1 n=  62 net=-1.705% gross=-0.065% | H2 n= 178 net=-1.679% gross=-0.039%
+('ZECUSD', 2)                H1 n= 319 net=-1.199% gross=+0.444% | H2 n= 347 net=-1.731% gross=-0.092%
+('ZECUSD', 3)                H1 n= 245 net=-1.556% gross=+0.084% | H2 n= 289 net=-1.819% gross=-0.180%
+('NEARUSD', 2)               H1 n=  73 net=-1.839% gross=-0.201% | H2 n= 267 net=-1.752% gross=-0.112%
+
+== coin x r5 bucket: 84 groups, positive-net both halves: 0 ==
+-- top 10 by min-half GROSS (coin x r5 bucket) --
+('SUIUSD', 1)                H1 n=  32 net=-1.283% gross=+0.342% | H2 n=  37 net=-1.024% gross=+0.603%
+('SUIUSD', 0)                H1 n=  60 net=-1.371% gross=+0.252% | H2 n= 119 net=-1.082% gross=+0.544%
+('TAOUSD', 1)                H1 n= 116 net=-1.650% gross=+0.022% | H2 n=  34 net=-1.284% gross=+0.391%
+('TAOUSD', 0)                H1 n= 250 net=-1.529% gross=+0.144% | H2 n=  79 net=-1.690% gross=-0.019%
+('ZECUSD', 1)                H1 n= 162 net=-1.242% gross=+0.401% | H2 n= 244 net=-1.662% gross=-0.022%
+('NEARUSD', 0)               H1 n=  83 net=-1.587% gross=+0.054% | H2 n= 270 net=-1.689% gross=-0.050%
+('ZECUSD', 0)                H1 n= 303 net=-1.280% gross=+0.363% | H2 n= 397 net=-1.757% gross=-0.118%
+('ZECUSD', -1)               H1 n= 126 net=-1.261% gross=+0.382% | H2 n= 170 net=-1.771% gross=-0.132%
+('NEARUSD', -1)              H1 n=  30 net=-1.570% gross=+0.071% | H2 n=  72 net=-1.913% gross=-0.275%
+('TAOUSD', -1)               H1 n=  45 net=-1.965% gross=-0.296% | H2 n=  26 net=-0.944% gross=+0.734%
+
+== coin x volratio bucket: 54 groups, positive-net both halves: 0 ==
+-- top 10 by min-half GROSS (coin x volratio bucket) --
+('AVAXUSD', 0)               H1 n=  28 net=-0.771% gross=+0.881% | H2 n=  60 net=-0.830% gross=+0.821%
+('ZECUSD', 1)                H1 n= 111 net=-1.404% gross=+0.238% | H2 n= 170 net=-1.573% gross=+0.067%
+('SUIUSD', 0)                H1 n=  92 net=-1.563% gross=+0.060% | H2 n= 123 net=-0.935% gross=+0.692%
+('TAOUSD', 0)                H1 n= 266 net=-1.649% gross=+0.022% | H2 n= 104 net=-1.442% gross=+0.231%
+('ZECUSD', 0)                H1 n= 429 net=-1.376% gross=+0.266% | H2 n= 610 net=-1.669% gross=-0.030%
+('TAOUSD', 1)                H1 n=  67 net=-1.702% gross=-0.031% | H2 n=  23 net=-1.169% gross=+0.507%
+('HYPEUSD', 0)               H1 n= 245 net=-1.732% gross=-0.108% | H2 n=  53 net=-1.516% gross=+0.110%
+('NEARUSD', 0)               H1 n= 112 net=-1.645% gross=-0.005% | H2 n= 309 net=-1.815% gross=-0.176%
+('ZECUSD', 4)                H1 n=  99 net=-1.432% gross=+0.210% | H2 n=  89 net=-1.898% gross=-0.261%
+('ZECUSD', 2)                H1 n=  49 net=-1.118% gross=+0.527% | H2 n=  62 net=-2.012% gross=-0.375%
+
+== hour x move bucket: 140 groups, positive-net both halves: 0 ==
+-- top 10 by min-half GROSS (hour x move bucket) --
+(15, 2)                      H1 n=  65 net=-0.443% gross=+1.206% | H2 n= 109 net=-1.078% gross=+0.567%
+(18, 2)                      H1 n=  51 net=-0.777% gross=+0.871% | H2 n=  54 net=-1.231% gross=+0.412%
+(17, 2)                      H1 n=  51 net=-1.121% gross=+0.525% | H2 n=  55 net=-1.261% gross=+0.374%
+(1, 3)                       H1 n=  58 net=-0.801% gross=+0.855% | H2 n=  42 net=-1.369% gross=+0.271%
+(19, 2)                      H1 n=  56 net=-0.991% gross=+0.659% | H2 n=  38 net=-1.397% gross=+0.243%
+(1, 2)                       H1 n=  50 net=-0.805% gross=+0.853% | H2 n=  43 net=-1.466% gross=+0.177%
+(20, 3)                      H1 n=  64 net=-1.306% gross=+0.332% | H2 n=  35 net=-1.492% gross=+0.149%
+(19, 3)                      H1 n=  43 net=-1.552% gross=+0.076% | H2 n=  22 net=-1.193% gross=+0.451%
+(15, 3)                      H1 n=  82 net=-1.149% gross=+0.494% | H2 n=  55 net=-1.583% gross=+0.059%
+(18, 3)                      H1 n=  45 net=-1.242% gross=+0.399% | H2 n=  37 net=-1.627% gross=+0.012%
+
+== hour x r5 bucket: 173 groups, positive-net both halves: 0 ==
+-- top 10 by min-half GROSS (hour x r5 bucket) --
+(20, 1)                      H1 n=  33 net=-0.818% gross=+0.822% | H2 n=  39 net=-0.411% gross=+1.239%
+(15, 1)                      H1 n=  41 net=-1.170% gross=+0.468% | H2 n=  45 net=-0.929% gross=+0.712%
+(1, -1)                      H1 n=  20 net=-1.180% gross=+0.463% | H2 n=  20 net=-0.873% gross=+0.774%
+(1, 0)                       H1 n=  66 net=-1.125% gross=+0.528% | H2 n=  42 net=-1.192% gross=+0.450%
+(7, 0)                       H1 n=  22 net=-1.214% gross=+0.426% | H2 n=  37 net=-0.857% gross=+0.799%
+(20, 0)                      H1 n=  52 net=-1.298% gross=+0.338% | H2 n=  54 net=-1.239% gross=+0.406%
+(18, 0)                      H1 n=  65 net=-1.364% gross=+0.276% | H2 n=  49 net=-1.211% gross=+0.429%
+(15, 0)                      H1 n=  69 net=-0.731% gross=+0.920% | H2 n= 113 net=-1.400% gross=+0.245%
+(18, 1)                      H1 n=  37 net=-0.664% gross=+0.987% | H2 n=  31 net=-1.544% gross=+0.102%
+(15, -1)                     H1 n=  35 net=-1.007% gross=+0.635% | H2 n=  34 net=-1.568% gross=+0.074%
+
+== coin x n_cand: 32 groups, positive-net both halves: 0 ==
+-- top 10 by min-half GROSS (coin x n_cand) --
+('AVAXUSD', 1)               H1 n=  24 net=-0.786% gross=+0.865% | H2 n=  65 net=-0.761% gross=+0.891%
+('TAOUSD', 1)                H1 n= 370 net=-1.669% gross=+0.003% | H2 n= 134 net=-1.258% gross=+0.417%
+('ZECUSD', 1)                H1 n= 641 net=-1.325% gross=+0.318% | H2 n= 810 net=-1.711% gross=-0.071%
+('SUIUSD', 1)                H1 n=  82 net=-1.761% gross=-0.140% | H2 n= 152 net=-0.962% gross=+0.665%
+('ZECUSD', 3)                H1 n=  24 net=-1.304% gross=+0.339% | H2 n=  57 net=-1.780% gross=-0.141%
+('NEARUSD', 1)               H1 n=  91 net=-1.272% gross=+0.371% | H2 n= 409 net=-1.825% gross=-0.187%
+('HYPEUSD', 1)               H1 n= 283 net=-1.892% gross=-0.269% | H2 n=  71 net=-1.429% gross=+0.198%
+('ZECUSD', 2)                H1 n=  46 net=-2.011% gross=-0.374% | H2 n= 101 net=-1.708% gross=-0.068%
+('UNIUSD', 1)                H1 n=  86 net=-2.124% gross=-0.478% | H2 n= 144 net=-1.683% gross=-0.034%
+('NEARUSD', 3)               H1 n=  46 net=-2.205% gross=-0.569% | H2 n=  32 net=-1.645% gross=-0.005%
+
+== coin x spread bucket: 11 groups, positive-net both halves: 0 ==
+-- top 10 by min-half GROSS (coin x spread bucket) --
+('AVAXUSD', 0.04)            H1 n=  36 net=-0.802% gross=+0.849% | H2 n=  69 net=-0.806% gross=+0.845%
+('SUIUSD', 0.02)             H1 n= 133 net=-1.569% gross=+0.053% | H2 n= 183 net=-1.106% gross=+0.520%
+('TAOUSD', 0.07)             H1 n= 437 net=-1.645% gross=+0.027% | H2 n= 154 net=-1.414% gross=+0.260%
+('ZECUSD', 0.04)             H1 n= 711 net=-1.369% gross=+0.274% | H2 n= 968 net=-1.714% gross=-0.075%
+('NEARUSD', 0.04)            H1 n= 150 net=-1.670% gross=-0.030% | H2 n= 480 net=-1.783% gross=-0.144%
+('HYPEUSD', 0.03)            H1 n= 360 net=-1.816% gross=-0.193% | H2 n=  84 net=-1.533% gross=+0.093%
+('UNIUSD', 0.05)             H1 n= 136 net=-2.088% gross=-0.443% | H2 n= 151 net=-1.662% gross=-0.013%
+('ADAUSD', 0.04)             H1 n=  59 net=-2.360% gross=-0.726% | H2 n= 102 net=-1.405% gross=+0.237%
+
+== coin x hour with move>=3% ==
+
+== coin x hour (move>=3): 147 groups, positive-net both halves: 0 ==
+-- top 10 by min-half GROSS (coin x hour (move>=3)) --
+('ZECUSD', 21)               H1 n=  51 net=-0.868% gross=+0.778% | H2 n=  83 net=-2.030% gross=-0.393%
+('ZECUSD', 18)               H1 n=  83 net=-1.223% gross=+0.420% | H2 n=  20 net=-2.290% gross=-0.656%
+('ZECUSD', 17)               H1 n=  23 net=-0.483% gross=+1.167% | H2 n=  46 net=-2.735% gross=-1.104%
+('ZECUSD', 22)               H1 n=  25 net=-0.949% gross=+0.697% | H2 n=  41 net=-2.947% gross=-1.318%
+
+== coin x hour with move>=4% ==
+
+== coin x hour (move>=4): 83 groups, positive-net both halves: 0 ==
+-- top 10 by min-half GROSS (coin x hour (move>=4)) --
+('ZECUSD', 21)               H1 n=  34 net=-0.672% gross=+0.976% | H2 n=  64 net=-1.999% gross=-0.362%
+
+== coin x hour with r5>=1% ==
+
+== coin x hour (r5>=1): 158 groups, positive-net both halves: 0 ==
+-- top 10 by min-half GROSS (coin x hour (r5>=1)) --
+('ZECUSD', 21)               H1 n=  33 net=-1.021% gross=+0.624% | H2 n=  44 net=-2.097% gross=-0.461%
+
+== coin x hour with vr>=2 ==
+
+== coin x hour (vr>=2): 159 groups, positive-net both halves: 0 ==
+-- top 10 by min-half GROSS (coin x hour (vr>=2)) --

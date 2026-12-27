@@ -1,0 +1,844 @@
+{
+  "at": "2026-12-15T12:52:10.558845+00:00",
+  "setting": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.025
+    },
+    "push_usd": 0.1,
+    "goal": 0.1,
+    "stop": 0.0028,
+    "trail": null,
+    "hold": 120,
+    "partial": "half1",
+    "ladder": "trail2",
+    "risk_mode": "cushion",
+    "risk_value": 0.4,
+    "gate": "btc_trend",
+    "floor_lock": "none"
+  },
+  "note": "One-coin tier-1 contest on the same tape. Entries are push fills for that coin.",
+  "coins": {
+    "ADAUSD": {
+      "values_used": {
+        "entry_hours_allowed": 21,
+        "entry_hours": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "entry_hours_cut": [
+          2,
+          14,
+          15
+        ],
+        "thrust_mins": 7,
+        "thrust_move": 0.012068,
+        "wait_before_entry_min": 25,
+        "trail_width": 0.11092,
+        "trail_kind": "dollar"
+      },
+      "result_without_coin_timing": {
+        "entries": 213,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 966.57,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 975.84
+      },
+      "result_with_coin_timing": {
+        "entries": 229,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 903.29,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 978.26
+      },
+      "change": {
+        "entries": 16,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": -63.28,
+        "mean_final": 2.42
+      }
+    },
+    "AVAXUSD": {
+      "values_used": {
+        "entry_hours_allowed": 21,
+        "entry_hours": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "entry_hours_cut": [
+          2,
+          14,
+          15
+        ],
+        "thrust_mins": 7,
+        "thrust_move": 0.012068,
+        "wait_before_entry_min": 25,
+        "trail_width": 0.11092,
+        "trail_kind": "dollar"
+      },
+      "result_without_coin_timing": {
+        "entries": 213,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 966.21,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 974.55
+      },
+      "result_with_coin_timing": {
+        "entries": 230,
+        "passes": 60,
+        "best_days": 31.0056,
+        "worst_bal": 965.59,
+        "worst_passing_bal": 972.36,
+        "first_pass_attempt": 1,
+        "mean_final": 1066.24
+      },
+      "change": {
+        "entries": 17,
+        "passes": 60,
+        "best_days": null,
+        "worst_bal": -0.62,
+        "mean_final": 91.69
+      }
+    },
+    "BTCUSD": {
+      "values_used": {
+        "entry_hours_allowed": 21,
+        "entry_hours": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "entry_hours_cut": [
+          2,
+          14,
+          15
+        ],
+        "thrust_mins": 7,
+        "thrust_move": 0.012068,
+        "wait_before_entry_min": 25,
+        "trail_width": 0.11092,
+        "trail_kind": "dollar"
+      },
+      "result_without_coin_timing": {
+        "entries": 99,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 961.61,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 975.17
+      },
+      "result_with_coin_timing": {
+        "entries": 70,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 964.63,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 974.71
+      },
+      "change": {
+        "entries": -29,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 3.02,
+        "mean_final": -0.46
+      }
+    },
+    "ETHUSD": {
+      "values_used": {
+        "entry_hours_allowed": 21,
+        "entry_hours": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "entry_hours_cut": [
+          2,
+          14,
+          15
+        ],
+        "thrust_mins": 7,
+        "thrust_move": 0.012068,
+        "wait_before_entry_min": 25,
+        "trail_width": 0.11092,
+        "trail_kind": "dollar"
+      },
+      "result_without_coin_timing": {
+        "entries": 168,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 966.18,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 976.25
+      },
+      "result_with_coin_timing": {
+        "entries": 94,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 963.98,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 974.43
+      },
+      "change": {
+        "entries": -74,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": -2.2,
+        "mean_final": -1.82
+      }
+    },
+    "HYPEUSD": {
+      "values_used": {
+        "entry_hours_allowed": 21,
+        "entry_hours": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23
+        ],
+        "entry_hours_cut": [
+          2,
+          14,
+          21
+        ],
+        "thrust_mins": 7,
+        "thrust_move": 0.012068,
+        "wait_before_entry_min": 25,
+        "trail_width": 0.11092,
+        "trail_kind": "dollar"
+      },
+      "result_without_coin_timing": {
+        "entries": 335,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 966.68,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 979.16
+      },
+      "result_with_coin_timing": {
+        "entries": 323,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 961.05,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 979.35
+      },
+      "change": {
+        "entries": -12,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": -5.63,
+        "mean_final": 0.19
+      }
+    },
+    "NEARUSD": {
+      "values_used": {
+        "entry_hours_allowed": 21,
+        "entry_hours": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "entry_hours_cut": [
+          3,
+          14,
+          15
+        ],
+        "thrust_mins": 7,
+        "thrust_move": 0.012068,
+        "wait_before_entry_min": 25,
+        "trail_width": 0.11092,
+        "trail_kind": "dollar"
+      },
+      "result_without_coin_timing": {
+        "entries": 1032,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 953.45,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 975.82
+      },
+      "result_with_coin_timing": {
+        "entries": 1186,
+        "passes": 44,
+        "best_days": 5.5146,
+        "worst_bal": 956.96,
+        "worst_passing_bal": 970.8,
+        "first_pass_attempt": 1,
+        "mean_final": 1029.1
+      },
+      "change": {
+        "entries": 154,
+        "passes": 44,
+        "best_days": null,
+        "worst_bal": 3.51,
+        "mean_final": 53.28
+      }
+    },
+    "SOLUSD": {
+      "values_used": {
+        "entry_hours_allowed": 21,
+        "entry_hours": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "entry_hours_cut": [
+          2,
+          3,
+          14
+        ],
+        "thrust_mins": 7,
+        "thrust_move": 0.012068,
+        "wait_before_entry_min": 25,
+        "trail_width": 0.11092,
+        "trail_kind": "dollar"
+      },
+      "result_without_coin_timing": {
+        "entries": 149,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 965.44,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 973.79
+      },
+      "result_with_coin_timing": {
+        "entries": 161,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 967.03,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 974.09
+      },
+      "change": {
+        "entries": 12,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 1.59,
+        "mean_final": 0.3
+      }
+    },
+    "SUIUSD": {
+      "values_used": {
+        "entry_hours_allowed": 21,
+        "entry_hours": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "entry_hours_cut": [
+          0,
+          14,
+          15
+        ],
+        "thrust_mins": 7,
+        "thrust_move": 0.012068,
+        "wait_before_entry_min": 25,
+        "trail_width": 0.11092,
+        "trail_kind": "dollar"
+      },
+      "result_without_coin_timing": {
+        "entries": 359,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 960.82,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 988.81
+      },
+      "result_with_coin_timing": {
+        "entries": 366,
+        "passes": 7,
+        "best_days": 56.9062,
+        "worst_bal": 944.1,
+        "worst_passing_bal": 984.28,
+        "first_pass_attempt": 50,
+        "mean_final": 1005.05
+      },
+      "change": {
+        "entries": 7,
+        "passes": 7,
+        "best_days": null,
+        "worst_bal": -16.72,
+        "mean_final": 16.24
+      }
+    },
+    "TAOUSD": {
+      "values_used": {
+        "entry_hours_allowed": 21,
+        "entry_hours": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "entry_hours_cut": [
+          14,
+          15,
+          16
+        ],
+        "thrust_mins": 7,
+        "thrust_move": 0.012068,
+        "wait_before_entry_min": 25,
+        "trail_width": 0.11092,
+        "trail_kind": "dollar"
+      },
+      "result_without_coin_timing": {
+        "entries": 278,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 965.12,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 973.53
+      },
+      "result_with_coin_timing": {
+        "entries": 318,
+        "passes": 16,
+        "best_days": 0.8535,
+        "worst_bal": 964.3,
+        "worst_passing_bal": 971.25,
+        "first_pass_attempt": 29,
+        "mean_final": 1011.98
+      },
+      "change": {
+        "entries": 40,
+        "passes": 16,
+        "best_days": null,
+        "worst_bal": -0.82,
+        "mean_final": 38.45
+      }
+    },
+    "TRXUSD": {
+      "values_used": {
+        "entry_hours_allowed": 21,
+        "entry_hours": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          23
+        ],
+        "entry_hours_cut": [
+          0,
+          21,
+          22
+        ],
+        "thrust_mins": 7,
+        "thrust_move": 0.012068,
+        "wait_before_entry_min": 25,
+        "trail_width": 0.11092,
+        "trail_kind": "dollar"
+      },
+      "result_without_coin_timing": {
+        "entries": 34,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 1000.0,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 1000.0
+      },
+      "result_with_coin_timing": {
+        "entries": 22,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 967.78,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 991.06
+      },
+      "change": {
+        "entries": -12,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": -32.22,
+        "mean_final": -8.94
+      }
+    },
+    "UNIUSD": {
+      "values_used": {
+        "entry_hours_allowed": 21,
+        "entry_hours": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "entry_hours_cut": [
+          2,
+          14,
+          15
+        ],
+        "thrust_mins": 7,
+        "thrust_move": 0.012068,
+        "wait_before_entry_min": 25,
+        "trail_width": 0.11092,
+        "trail_kind": "dollar"
+      },
+      "result_without_coin_timing": {
+        "entries": 631,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 947.18,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 975.86
+      },
+      "result_with_coin_timing": {
+        "entries": 571,
+        "passes": 10,
+        "best_days": 3.1889,
+        "worst_bal": 965.1,
+        "worst_passing_bal": 979.65,
+        "first_pass_attempt": 11,
+        "mean_final": 986.63
+      },
+      "change": {
+        "entries": -60,
+        "passes": 10,
+        "best_days": null,
+        "worst_bal": 17.92,
+        "mean_final": 10.77
+      }
+    },
+    "XRPUSD": {
+      "values_used": {
+        "entry_hours_allowed": 21,
+        "entry_hours": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23
+        ],
+        "entry_hours_cut": [
+          12,
+          14,
+          21
+        ],
+        "thrust_mins": 7,
+        "thrust_move": 0.012068,
+        "wait_before_entry_min": 25,
+        "trail_width": 0.11092,
+        "trail_kind": "dollar"
+      },
+      "result_without_coin_timing": {
+        "entries": 241,
+        "passes": 0,
+        "best_days": null,
+        "worst_bal": 967.19,
+        "worst_passing_bal": null,
+        "first_pass_attempt": null,
+        "mean_final": 974.76
+      },
+      "result_with_coin_timing": {
+        "entries": 235,
+        "passes": 8,
+        "best_days": 2.1056,
+        "worst_bal": 960.17,
+        "worst_passing_bal": 984.6,
+        "first_pass_attempt": 1,
+        "mean_final": 984.77
+      },
+      "change": {
+        "entries": -6,
+        "passes": 8,
+        "best_days": null,
+        "worst_bal": -7.02,
+        "mean_final": 10.01
+      }
+    },
+    "ZECUSD": {
+      "values_used": {
+        "entry_hours_allowed": 21,
+        "entry_hours": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          18,
+          20,
+          21,
+          22,
+          23
+        ],
+        "entry_hours_cut": [
+          14,
+          16,
+          19
+        ],
+        "thrust_mins": 7,
+        "thrust_move": 0.012068,
+        "wait_before_entry_min": 25,
+        "trail_width": 0.11092,
+        "trail_kind": "dollar"
+      },
+      "result_without_coin_timing": {
+        "entries": 1103,
+        "passes": 28,
+        "best_days": 4.6431,
+        "worst_bal": 960.58,
+        "worst_passing_bal": 970.98,
+        "first_pass_attempt": 46,
+        "mean_final": 1011.76
+      },
+      "result_with_coin_timing": {
+        "entries": 1013,
+        "passes": 29,
+        "best_days": 1.084,
+        "worst_bal": 918.88,
+        "worst_passing_bal": 970.71,
+        "first_pass_attempt": 9,
+        "mean_final": 1018.52
+      },
+      "change": {
+        "entries": -90,
+        "passes": 1,
+        "best_days": -3.5591,
+        "worst_bal": -41.7,
+        "mean_final": 6.76
+      }
+    }
+  },
+  "elapsed_s": 3.12
+}

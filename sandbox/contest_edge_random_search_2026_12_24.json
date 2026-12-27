@@ -1,0 +1,3430 @@
+{
+ "created_at": "2026-12-24T21:27:47+00:00",
+ "paper_only": true,
+ "read_only_live": true,
+ "search": {
+  "n_random": 8000,
+  "seed": 20261224,
+  "rule": {
+   "cost_rt": 0.0008,
+   "ticket_usd": 1000.0,
+   "long_only": true,
+   "one_position": true,
+   "min_trades_unseen_half": 40,
+   "unseen_half": "second half (H2) of each tape; every one of four halves must have positive mean net per trade"
+  },
+  "momentum_windows": [
+   5,
+   12,
+   24,
+   60,
+   120
+  ],
+  "spike_windows": [
+   12,
+   24,
+   60,
+   120
+  ],
+  "wick_windows": [
+   12,
+   24,
+   60,
+   120
+  ],
+  "wick_thresholds": [
+   0.005,
+   0.01,
+   0.02
+  ],
+  "holds": [
+   30,
+   45,
+   60,
+   90,
+   120,
+   180,
+   240,
+   360,
+   480,
+   720,
+   1080,
+   1440
+  ],
+  "spread_caps_pct": [
+   0.03,
+   0.06,
+   0.1,
+   0.2,
+   0.5,
+   1.0,
+   2.5
+  ],
+  "hour_lens": [
+   0,
+   4,
+   6,
+   8,
+   12
+  ]
+ },
+ "data": {
+  "t_end_utc": "2026-12-24 21:24",
+  "t_end": 1798147440,
+  "tapes": {
+   "A": {
+    "n": 515365,
+    "ncoins": 13,
+    "coins": [
+     "BTCUSD",
+     "ETHUSD",
+     "AVAXUSD",
+     "ADAUSD",
+     "NEARUSD",
+     "SOLUSD",
+     "UNIUSD",
+     "XRPUSD",
+     "SUIUSD",
+     "TAOUSD",
+     "TRXUSD",
+     "HYPEUSD",
+     "ZECUSD"
+    ],
+    "minutes": 515365,
+    "mid": 257682,
+    "t_start": 1767225600
+   },
+   "B": {
+    "n": 104965,
+    "ncoins": 15,
+    "coins": [
+     "BTCUSD",
+     "ETHUSD",
+     "AVAXUSD",
+     "ADAUSD",
+     "NEARUSD",
+     "SOLUSD",
+     "UNIUSD",
+     "XRPUSD",
+     "SUIUSD",
+     "TAOUSD",
+     "TRXUSD",
+     "HYPEUSD",
+     "ZECUSD",
+     "SUSD",
+     "AIXBTUSD"
+    ],
+    "minutes": 104965,
+    "mid": 52482,
+    "t_start": 1791849600
+   }
+  },
+  "tables": {
+   "A": {
+    "mom_w5": {
+     "rows": 153962,
+     "kind": "momentum",
+     "W": 5
+    },
+    "mom_w12": {
+     "rows": 335514,
+     "kind": "momentum",
+     "W": 12
+    },
+    "mom_w24": {
+     "rows": 538421,
+     "kind": "momentum",
+     "W": 24
+    },
+    "mom_w60": {
+     "rows": 858607,
+     "kind": "momentum",
+     "W": 60
+    },
+    "mom_w120": {
+     "rows": 1111078,
+     "kind": "momentum",
+     "W": 120
+    },
+    "spike_w12": {
+     "rows": 37595,
+     "kind": "spike",
+     "W": 12
+    },
+    "spike_w24": {
+     "rows": 92564,
+     "kind": "spike",
+     "W": 24
+    },
+    "spike_w60": {
+     "rows": 239843,
+     "kind": "spike",
+     "W": 60
+    },
+    "spike_w120": {
+     "rows": 418678,
+     "kind": "spike",
+     "W": 120
+    },
+    "wick_w12_t5": {
+     "rows": 7847,
+     "kind": "wick",
+     "W": 12
+    },
+    "wick_w12_t10": {
+     "rows": 890,
+     "kind": "wick",
+     "W": 12
+    },
+    "wick_w12_t20": {
+     "rows": 40,
+     "kind": "wick",
+     "W": 12
+    },
+    "wick_w24_t5": {
+     "rows": 14267,
+     "kind": "wick",
+     "W": 24
+    },
+    "wick_w24_t10": {
+     "rows": 1649,
+     "kind": "wick",
+     "W": 24
+    },
+    "wick_w24_t20": {
+     "rows": 67,
+     "kind": "wick",
+     "W": 24
+    },
+    "wick_w60_t5": {
+     "rows": 28497,
+     "kind": "wick",
+     "W": 60
+    },
+    "wick_w60_t10": {
+     "rows": 3474,
+     "kind": "wick",
+     "W": 60
+    },
+    "wick_w60_t20": {
+     "rows": 154,
+     "kind": "wick",
+     "W": 60
+    },
+    "wick_w120_t5": {
+     "rows": 45777,
+     "kind": "wick",
+     "W": 120
+    },
+    "wick_w120_t10": {
+     "rows": 6055,
+     "kind": "wick",
+     "W": 120
+    },
+    "wick_w120_t20": {
+     "rows": 302,
+     "kind": "wick",
+     "W": 120
+    }
+   },
+   "B": {
+    "mom_w5": {
+     "rows": 47677,
+     "kind": "momentum",
+     "W": 5
+    },
+    "mom_w12": {
+     "rows": 104621,
+     "kind": "momentum",
+     "W": 12
+    },
+    "mom_w24": {
+     "rows": 166827,
+     "kind": "momentum",
+     "W": 24
+    },
+    "mom_w60": {
+     "rows": 266287,
+     "kind": "momentum",
+     "W": 60
+    },
+    "mom_w120": {
+     "rows": 343594,
+     "kind": "momentum",
+     "W": 120
+    },
+    "spike_w12": {
+     "rows": 10393,
+     "kind": "spike",
+     "W": 12
+    },
+    "spike_w24": {
+     "rows": 25617,
+     "kind": "spike",
+     "W": 24
+    },
+    "spike_w60": {
+     "rows": 66565,
+     "kind": "spike",
+     "W": 60
+    },
+    "spike_w120": {
+     "rows": 117441,
+     "kind": "spike",
+     "W": 120
+    },
+    "wick_w12_t5": {
+     "rows": 2304,
+     "kind": "wick",
+     "W": 12
+    },
+    "wick_w12_t10": {
+     "rows": 306,
+     "kind": "wick",
+     "W": 12
+    },
+    "wick_w12_t20": {
+     "rows": 22,
+     "kind": "wick",
+     "W": 12
+    },
+    "wick_w24_t5": {
+     "rows": 4020,
+     "kind": "wick",
+     "W": 24
+    },
+    "wick_w24_t10": {
+     "rows": 544,
+     "kind": "wick",
+     "W": 24
+    },
+    "wick_w24_t20": {
+     "rows": 32,
+     "kind": "wick",
+     "W": 24
+    },
+    "wick_w60_t5": {
+     "rows": 7757,
+     "kind": "wick",
+     "W": 60
+    },
+    "wick_w60_t10": {
+     "rows": 1157,
+     "kind": "wick",
+     "W": 60
+    },
+    "wick_w60_t20": {
+     "rows": 87,
+     "kind": "wick",
+     "W": 60
+    },
+    "wick_w120_t5": {
+     "rows": 12587,
+     "kind": "wick",
+     "W": 120
+    },
+    "wick_w120_t10": {
+     "rows": 2061,
+     "kind": "wick",
+     "W": 120
+    },
+    "wick_w120_t20": {
+     "rows": 177,
+     "kind": "wick",
+     "W": 120
+    }
+   }
+  }
+ },
+ "qualified_count": 6,
+ "positive_half_counts": {
+  "0": 4795,
+  "1": 1491,
+  "2": 1048,
+  "3": 533,
+  "4": 133
+ },
+ "top20": [
+  {
+   "id": 1334,
+   "settings": {
+    "id": 1334,
+    "entry": {
+     "type": "momentum",
+     "window": 24,
+     "threshold": 0.02422
+    },
+    "table": "mom_w24",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "any",
+     "trend_5m": "down",
+     "trend_15m": "any",
+     "hour_start": 9,
+     "hour_len": 12,
+     "spread_cap_pct": 2.5,
+     "cooldown_min": 15
+    },
+    "exit": {
+     "goal": 0.0453,
+     "stop": 0.03098,
+     "hold_min": 1440
+    }
+   },
+   "halves": {
+    "A_H1": {
+     "trades": 133,
+     "mean_net_pct": 0.34884,
+     "win_rate_pct": 46.62,
+     "net_usd": 463.96,
+     "worst_loss_usd": -32.7,
+     "worst_run": 5,
+     "coins": {
+      "SUIUSD": {
+       "trades": 6,
+       "net_usd": 135.39
+      },
+      "SOLUSD": {
+       "trades": 1,
+       "net_usd": -31.78
+      },
+      "ZECUSD": {
+       "trades": 57,
+       "net_usd": 347.48
+      },
+      "TAOUSD": {
+       "trades": 15,
+       "net_usd": -55.91
+      },
+      "ADAUSD": {
+       "trades": 3,
+       "net_usd": -75.39
+      },
+      "HYPEUSD": {
+       "trades": 18,
+       "net_usd": 66.34
+      },
+      "XRPUSD": {
+       "trades": 4,
+       "net_usd": 25.44
+      },
+      "ETHUSD": {
+       "trades": 1,
+       "net_usd": -31.78
+      },
+      "UNIUSD": {
+       "trades": 6,
+       "net_usd": -20.98
+      },
+      "NEARUSD": {
+       "trades": 21,
+       "net_usd": 96.42
+      },
+      "AVAXUSD": {
+       "trades": 1,
+       "net_usd": 8.73
+      }
+     }
+    },
+    "A_H2": {
+     "trades": 128,
+     "mean_net_pct": 0.38718,
+     "win_rate_pct": 46.88,
+     "net_usd": 495.58,
+     "worst_loss_usd": -32.22,
+     "worst_run": 7,
+     "coins": {
+      "SOLUSD": {
+       "trades": 1,
+       "net_usd": -31.78
+      },
+      "ZECUSD": {
+       "trades": 48,
+       "net_usd": 325.14
+      },
+      "ADAUSD": {
+       "trades": 4,
+       "net_usd": 25.44
+      },
+      "HYPEUSD": {
+       "trades": 10,
+       "net_usd": 63.6
+      },
+      "UNIUSD": {
+       "trades": 15,
+       "net_usd": -18.51
+      },
+      "XRPUSD": {
+       "trades": 4,
+       "net_usd": 25.44
+      },
+      "NEARUSD": {
+       "trades": 33,
+       "net_usd": 40.18
+      },
+      "TAOUSD": {
+       "trades": 4,
+       "net_usd": 25.44
+      },
+      "SUIUSD": {
+       "trades": 5,
+       "net_usd": -61.09
+      },
+      "AVAXUSD": {
+       "trades": 3,
+       "net_usd": 133.5
+      },
+      "ETHUSD": {
+       "trades": 1,
+       "net_usd": -31.78
+      }
+     }
+    },
+    "B_H1": {
+     "trades": 31,
+     "mean_net_pct": 0.12075,
+     "win_rate_pct": 41.94,
+     "net_usd": 37.43,
+     "worst_loss_usd": -32.77,
+     "worst_run": 7,
+     "coins": {
+      "SUSD": {
+       "trades": 7,
+       "net_usd": 158.55
+      },
+      "UNIUSD": {
+       "trades": 2,
+       "net_usd": -63.56
+      },
+      "NEARUSD": {
+       "trades": 7,
+       "net_usd": 27.38
+      },
+      "ZECUSD": {
+       "trades": 11,
+       "net_usd": -186.66
+      },
+      "HYPEUSD": {
+       "trades": 3,
+       "net_usd": 57.22
+      },
+      "AVAXUSD": {
+       "trades": 1,
+       "net_usd": 44.5
+      }
+     }
+    },
+    "B_H2": {
+     "trades": 44,
+     "mean_net_pct": 0.97082,
+     "win_rate_pct": 54.55,
+     "net_usd": 427.16,
+     "worst_loss_usd": -58.27,
+     "worst_run": 4,
+     "coins": {
+      "HYPEUSD": {
+       "trades": 4,
+       "net_usd": 25.44
+      },
+      "ZECUSD": {
+       "trades": 20,
+       "net_usd": 356.4
+      },
+      "UNIUSD": {
+       "trades": 2,
+       "net_usd": 12.72
+      },
+      "SUSD": {
+       "trades": 7,
+       "net_usd": 94.8
+      },
+      "NEARUSD": {
+       "trades": 7,
+       "net_usd": 6.38
+      },
+      "SUIUSD": {
+       "trades": 1,
+       "net_usd": -31.78
+      },
+      "ETHUSD": {
+       "trades": 1,
+       "net_usd": -31.78
+      },
+      "AIXBTUSD": {
+       "trades": 2,
+       "net_usd": -5.02
+      }
+     }
+    }
+   },
+   "trades_total": 336,
+   "mean_net_pct": 0.42385,
+   "min_half_mean_net_pct": 0.12075,
+   "min_half_trades": 31,
+   "net_usd_total": 1424.13,
+   "worst_loss_usd": -58.27,
+   "worst_run": 7,
+   "qualifies": true,
+   "coins": {
+    "SUIUSD": {
+     "trades": 12,
+     "net_usd": 42.52
+    },
+    "SOLUSD": {
+     "trades": 2,
+     "net_usd": -63.56
+    },
+    "ZECUSD": {
+     "trades": 136,
+     "net_usd": 842.36
+    },
+    "TAOUSD": {
+     "trades": 19,
+     "net_usd": -30.47
+    },
+    "ADAUSD": {
+     "trades": 7,
+     "net_usd": -49.95
+    },
+    "HYPEUSD": {
+     "trades": 35,
+     "net_usd": 212.6
+    },
+    "XRPUSD": {
+     "trades": 8,
+     "net_usd": 50.88
+    },
+    "ETHUSD": {
+     "trades": 3,
+     "net_usd": -95.34
+    },
+    "UNIUSD": {
+     "trades": 25,
+     "net_usd": -90.33
+    },
+    "NEARUSD": {
+     "trades": 68,
+     "net_usd": 170.36
+    },
+    "AVAXUSD": {
+     "trades": 5,
+     "net_usd": 186.73
+    },
+    "SUSD": {
+     "trades": 14,
+     "net_usd": 253.35
+    },
+    "AIXBTUSD": {
+     "trades": 2,
+     "net_usd": -5.02
+    }
+   }
+  },
+  {
+   "id": 6772,
+   "settings": {
+    "id": 6772,
+    "entry": {
+     "type": "spike_dip",
+     "window": 12,
+     "spike_pct": 0.01849,
+     "pullback_pct": 0.00298
+    },
+    "table": "spike_w12",
+    "filters": {
+     "avg_1h": "any",
+     "avg_4h": "above",
+     "trend_5m": "up",
+     "trend_15m": "up",
+     "hour_start": 13,
+     "hour_len": 8,
+     "spread_cap_pct": 0.5,
+     "cooldown_min": 60
+    },
+    "exit": {
+     "goal": 0.01519,
+     "stop": 0.03321,
+     "hold_min": 180
+    }
+   },
+   "halves": {
+    "A_H1": {
+     "trades": 218,
+     "mean_net_pct": 0.21502,
+     "win_rate_pct": 68.35,
+     "net_usd": 468.74,
+     "worst_loss_usd": -34.01,
+     "worst_run": 4,
+     "coins": {
+      "AVAXUSD": {
+       "trades": 6,
+       "net_usd": -35.86
+      },
+      "SUIUSD": {
+       "trades": 18,
+       "net_usd": 45.53
+      },
+      "ADAUSD": {
+       "trades": 9,
+       "net_usd": -46.12
+      },
+      "ZECUSD": {
+       "trades": 64,
+       "net_usd": 96.35
+      },
+      "TAOUSD": {
+       "trades": 34,
+       "net_usd": 70.21
+      },
+      "ETHUSD": {
+       "trades": 10,
+       "net_usd": -25.24
+      },
+      "BTCUSD": {
+       "trades": 1,
+       "net_usd": -26.94
+      },
+      "HYPEUSD": {
+       "trades": 26,
+       "net_usd": 232.92
+      },
+      "XRPUSD": {
+       "trades": 6,
+       "net_usd": 24.32
+      },
+      "UNIUSD": {
+       "trades": 11,
+       "net_usd": 48.56
+      },
+      "NEARUSD": {
+       "trades": 30,
+       "net_usd": 66.81
+      },
+      "SOLUSD": {
+       "trades": 3,
+       "net_usd": 18.22
+      }
+     }
+    },
+    "A_H2": {
+     "trades": 204,
+     "mean_net_pct": 0.08083,
+     "win_rate_pct": 64.71,
+     "net_usd": 164.89,
+     "worst_loss_usd": -34.01,
+     "worst_run": 5,
+     "coins": {
+      "SOLUSD": {
+       "trades": 3,
+       "net_usd": 18.73
+      },
+      "ADAUSD": {
+       "trades": 11,
+       "net_usd": -19.56
+      },
+      "UNIUSD": {
+       "trades": 16,
+       "net_usd": -37.56
+      },
+      "ZECUSD": {
+       "trades": 81,
+       "net_usd": 72.09
+      },
+      "HYPEUSD": {
+       "trades": 15,
+       "net_usd": 83.03
+      },
+      "AVAXUSD": {
+       "trades": 9,
+       "net_usd": 110.92
+      },
+      "ETHUSD": {
+       "trades": 10,
+       "net_usd": 10.16
+      },
+      "TAOUSD": {
+       "trades": 8,
+       "net_usd": 50.15
+      },
+      "XRPUSD": {
+       "trades": 6,
+       "net_usd": -50.41
+      },
+      "NEARUSD": {
+       "trades": 31,
+       "net_usd": -155.25
+      },
+      "SUIUSD": {
+       "trades": 10,
+       "net_usd": 25.04
+      },
+      "BTCUSD": {
+       "trades": 4,
+       "net_usd": 57.56
+      }
+     }
+    },
+    "B_H1": {
+     "trades": 35,
+     "mean_net_pct": 0.22272,
+     "win_rate_pct": 65.71,
+     "net_usd": 77.95,
+     "worst_loss_usd": -34.01,
+     "worst_run": 4,
+     "coins": {
+      "SUSD": {
+       "trades": 5,
+       "net_usd": 3.37
+      },
+      "ZECUSD": {
+       "trades": 15,
+       "net_usd": 73.31
+      },
+      "SUIUSD": {
+       "trades": 2,
+       "net_usd": 6.72
+      },
+      "NEARUSD": {
+       "trades": 5,
+       "net_usd": -17.24
+      },
+      "UNIUSD": {
+       "trades": 1,
+       "net_usd": 0.27
+      },
+      "HYPEUSD": {
+       "trades": 3,
+       "net_usd": 12.03
+      },
+      "ADAUSD": {
+       "trades": 1,
+       "net_usd": 14.39
+      },
+      "AVAXUSD": {
+       "trades": 2,
+       "net_usd": -13.77
+      },
+      "TAOUSD": {
+       "trades": 1,
+       "net_usd": -1.13
+      }
+     }
+    },
+    "B_H2": {
+     "trades": 60,
+     "mean_net_pct": 0.22644,
+     "win_rate_pct": 68.33,
+     "net_usd": 135.86,
+     "worst_loss_usd": -34.01,
+     "worst_run": 2,
+     "coins": {
+      "ZECUSD": {
+       "trades": 28,
+       "net_usd": 52.03
+      },
+      "ETHUSD": {
+       "trades": 5,
+       "net_usd": -13.35
+      },
+      "SUIUSD": {
+       "trades": 1,
+       "net_usd": 14.39
+      },
+      "NEARUSD": {
+       "trades": 6,
+       "net_usd": -82.16
+      },
+      "SOLUSD": {
+       "trades": 1,
+       "net_usd": 8.44
+      },
+      "HYPEUSD": {
+       "trades": 6,
+       "net_usd": 37.94
+      },
+      "UNIUSD": {
+       "trades": 1,
+       "net_usd": -4.05
+      },
+      "TAOUSD": {
+       "trades": 2,
+       "net_usd": 28.78
+      },
+      "BTCUSD": {
+       "trades": 4,
+       "net_usd": 57.56
+      },
+      "ADAUSD": {
+       "trades": 1,
+       "net_usd": -8.73
+      },
+      "SUSD": {
+       "trades": 4,
+       "net_usd": 44.41
+      },
+      "XRPUSD": {
+       "trades": 1,
+       "net_usd": 0.6
+      }
+     }
+    }
+   },
+   "trades_total": 517,
+   "mean_net_pct": 0.16392,
+   "min_half_mean_net_pct": 0.08083,
+   "min_half_trades": 35,
+   "net_usd_total": 847.44,
+   "worst_loss_usd": -34.01,
+   "worst_run": 5,
+   "qualifies": true,
+   "coins": {
+    "AVAXUSD": {
+     "trades": 17,
+     "net_usd": 61.29
+    },
+    "SUIUSD": {
+     "trades": 31,
+     "net_usd": 91.68
+    },
+    "ADAUSD": {
+     "trades": 22,
+     "net_usd": -60.02
+    },
+    "ZECUSD": {
+     "trades": 188,
+     "net_usd": 293.78
+    },
+    "TAOUSD": {
+     "trades": 45,
+     "net_usd": 148.01
+    },
+    "ETHUSD": {
+     "trades": 25,
+     "net_usd": -28.43
+    },
+    "BTCUSD": {
+     "trades": 9,
+     "net_usd": 88.18
+    },
+    "HYPEUSD": {
+     "trades": 50,
+     "net_usd": 365.92
+    },
+    "XRPUSD": {
+     "trades": 13,
+     "net_usd": -25.49
+    },
+    "UNIUSD": {
+     "trades": 29,
+     "net_usd": 7.22
+    },
+    "NEARUSD": {
+     "trades": 72,
+     "net_usd": -187.84
+    },
+    "SOLUSD": {
+     "trades": 7,
+     "net_usd": 45.39
+    },
+    "SUSD": {
+     "trades": 9,
+     "net_usd": 47.78
+    }
+   }
+  },
+  {
+   "id": 3367,
+   "settings": {
+    "id": 3367,
+    "entry": {
+     "type": "momentum",
+     "window": 60,
+     "threshold": 0.0188
+    },
+    "table": "mom_w60",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "any",
+     "trend_5m": "down",
+     "trend_15m": "down",
+     "hour_start": 16,
+     "hour_len": 12,
+     "spread_cap_pct": 0.03,
+     "cooldown_min": 30
+    },
+    "exit": {
+     "goal": 0.06316,
+     "stop": 0.02777,
+     "hold_min": 90
+    }
+   },
+   "halves": {
+    "A_H1": {
+     "trades": 152,
+     "mean_net_pct": 0.06419,
+     "win_rate_pct": 48.03,
+     "net_usd": 97.57,
+     "worst_loss_usd": -29.47,
+     "worst_run": 8,
+     "coins": {
+      "SUIUSD": {
+       "trades": 38,
+       "net_usd": 132.63
+      },
+      "ETHUSD": {
+       "trades": 12,
+       "net_usd": 68.68
+      },
+      "XRPUSD": {
+       "trades": 14,
+       "net_usd": -37.18
+      },
+      "SOLUSD": {
+       "trades": 14,
+       "net_usd": -18.69
+      },
+      "HYPEUSD": {
+       "trades": 73,
+       "net_usd": -45.06
+      },
+      "BTCUSD": {
+       "trades": 1,
+       "net_usd": -2.81
+      }
+     }
+    },
+    "A_H2": {
+     "trades": 109,
+     "mean_net_pct": 0.19501,
+     "win_rate_pct": 48.62,
+     "net_usd": 212.56,
+     "worst_loss_usd": -28.57,
+     "worst_run": 6,
+     "coins": {
+      "SOLUSD": {
+       "trades": 9,
+       "net_usd": 45.37
+      },
+      "HYPEUSD": {
+       "trades": 34,
+       "net_usd": 93.25
+      },
+      "BTCUSD": {
+       "trades": 3,
+       "net_usd": -21.58
+      },
+      "XRPUSD": {
+       "trades": 17,
+       "net_usd": 79.76
+      },
+      "SUIUSD": {
+       "trades": 37,
+       "net_usd": -48.91
+      },
+      "ETHUSD": {
+       "trades": 6,
+       "net_usd": -31.47
+      },
+      "TRXUSD": {
+       "trades": 3,
+       "net_usd": 96.15
+      }
+     }
+    },
+    "B_H1": {
+     "trades": 12,
+     "mean_net_pct": 1.04046,
+     "win_rate_pct": 66.67,
+     "net_usd": 124.86,
+     "worst_loss_usd": -28.57,
+     "worst_run": 1,
+     "coins": {
+      "SUIUSD": {
+       "trades": 3,
+       "net_usd": 11.44
+      },
+      "XRPUSD": {
+       "trades": 1,
+       "net_usd": 7.44
+      },
+      "HYPEUSD": {
+       "trades": 5,
+       "net_usd": 9.82
+      },
+      "TRXUSD": {
+       "trades": 3,
+       "net_usd": 96.15
+      }
+     }
+    },
+    "B_H2": {
+     "trades": 42,
+     "mean_net_pct": 0.18764,
+     "win_rate_pct": 52.38,
+     "net_usd": 78.81,
+     "worst_loss_usd": -28.57,
+     "worst_run": 3,
+     "coins": {
+      "SUIUSD": {
+       "trades": 7,
+       "net_usd": -4.16
+      },
+      "HYPEUSD": {
+       "trades": 19,
+       "net_usd": 80.68
+      },
+      "XRPUSD": {
+       "trades": 4,
+       "net_usd": 3.83
+      },
+      "ETHUSD": {
+       "trades": 5,
+       "net_usd": -12.75
+      },
+      "SOLUSD": {
+       "trades": 5,
+       "net_usd": 31.97
+      },
+      "BTCUSD": {
+       "trades": 2,
+       "net_usd": -20.76
+      }
+     }
+    }
+   },
+   "trades_total": 315,
+   "mean_net_pct": 0.16311,
+   "min_half_mean_net_pct": 0.06419,
+   "min_half_trades": 12,
+   "net_usd_total": 513.8,
+   "worst_loss_usd": -29.47,
+   "worst_run": 8,
+   "qualifies": true,
+   "coins": {
+    "SUIUSD": {
+     "trades": 85,
+     "net_usd": 91.0
+    },
+    "ETHUSD": {
+     "trades": 23,
+     "net_usd": 24.46
+    },
+    "XRPUSD": {
+     "trades": 36,
+     "net_usd": 53.85
+    },
+    "SOLUSD": {
+     "trades": 28,
+     "net_usd": 58.65
+    },
+    "HYPEUSD": {
+     "trades": 131,
+     "net_usd": 138.69
+    },
+    "BTCUSD": {
+     "trades": 6,
+     "net_usd": -45.15
+    },
+    "TRXUSD": {
+     "trades": 6,
+     "net_usd": 192.3
+    }
+   }
+  },
+  {
+   "id": 868,
+   "settings": {
+    "id": 868,
+    "entry": {
+     "type": "spike_dip",
+     "window": 120,
+     "spike_pct": 0.05079,
+     "pullback_pct": 0.00528
+    },
+    "table": "spike_w120",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "above",
+     "trend_5m": "any",
+     "trend_15m": "down",
+     "hour_start": 7,
+     "hour_len": 12,
+     "spread_cap_pct": 2.5,
+     "cooldown_min": 15
+    },
+    "exit": {
+     "goal": 0.0422,
+     "stop": 0.00509,
+     "hold_min": 45
+    }
+   },
+   "halves": {
+    "A_H1": {
+     "trades": 200,
+     "mean_net_pct": 0.00128,
+     "win_rate_pct": 27.0,
+     "net_usd": 2.56,
+     "worst_loss_usd": -9.5,
+     "worst_run": 18,
+     "coins": {
+      "ADAUSD": {
+       "trades": 5,
+       "net_usd": 24.47
+      },
+      "SUIUSD": {
+       "trades": 14,
+       "net_usd": -8.41
+      },
+      "ZECUSD": {
+       "trades": 67,
+       "net_usd": -26.01
+      },
+      "TAOUSD": {
+       "trades": 31,
+       "net_usd": -33.9
+      },
+      "HYPEUSD": {
+       "trades": 25,
+       "net_usd": 51.08
+      },
+      "NEARUSD": {
+       "trades": 31,
+       "net_usd": 9.39
+      },
+      "XRPUSD": {
+       "trades": 9,
+       "net_usd": 18.98
+      },
+      "ETHUSD": {
+       "trades": 4,
+       "net_usd": -23.7
+      },
+      "UNIUSD": {
+       "trades": 10,
+       "net_usd": -34.73
+      },
+      "SOLUSD": {
+       "trades": 2,
+       "net_usd": 37.4
+      },
+      "AVAXUSD": {
+       "trades": 2,
+       "net_usd": -11.99
+      }
+     }
+    },
+    "A_H2": {
+     "trades": 214,
+     "mean_net_pct": 0.06766,
+     "win_rate_pct": 28.04,
+     "net_usd": 144.79,
+     "worst_loss_usd": -14.37,
+     "worst_run": 17,
+     "coins": {
+      "ZECUSD": {
+       "trades": 57,
+       "net_usd": -66.97
+      },
+      "UNIUSD": {
+       "trades": 35,
+       "net_usd": -53.16
+      },
+      "ADAUSD": {
+       "trades": 9,
+       "net_usd": 19.13
+      },
+      "NEARUSD": {
+       "trades": 55,
+       "net_usd": 194.28
+      },
+      "XRPUSD": {
+       "trades": 9,
+       "net_usd": -31.21
+      },
+      "HYPEUSD": {
+       "trades": 11,
+       "net_usd": 58.19
+      },
+      "TAOUSD": {
+       "trades": 8,
+       "net_usd": -17.16
+      },
+      "AVAXUSD": {
+       "trades": 14,
+       "net_usd": 115.54
+      },
+      "SUIUSD": {
+       "trades": 10,
+       "net_usd": -53.35
+      },
+      "ETHUSD": {
+       "trades": 2,
+       "net_usd": -7.86
+      },
+      "BTCUSD": {
+       "trades": 2,
+       "net_usd": -11.78
+      },
+      "SOLUSD": {
+       "trades": 2,
+       "net_usd": -0.87
+      }
+     }
+    },
+    "B_H1": {
+     "trades": 40,
+     "mean_net_pct": 0.14161,
+     "win_rate_pct": 27.5,
+     "net_usd": 56.64,
+     "worst_loss_usd": -6.55,
+     "worst_run": 8,
+     "coins": {
+      "SUSD": {
+       "trades": 5,
+       "net_usd": 17.84
+      },
+      "UNIUSD": {
+       "trades": 3,
+       "net_usd": -1.97
+      },
+      "AVAXUSD": {
+       "trades": 4,
+       "net_usd": 43.82
+      },
+      "NEARUSD": {
+       "trades": 9,
+       "net_usd": -35.89
+      },
+      "ZECUSD": {
+       "trades": 12,
+       "net_usd": -11.68
+      },
+      "HYPEUSD": {
+       "trades": 5,
+       "net_usd": 56.52
+      },
+      "ADAUSD": {
+       "trades": 1,
+       "net_usd": -5.89
+      },
+      "SUIUSD": {
+       "trades": 1,
+       "net_usd": -6.1
+      }
+     }
+    },
+    "B_H2": {
+     "trades": 41,
+     "mean_net_pct": 0.1894,
+     "win_rate_pct": 29.27,
+     "net_usd": 77.65,
+     "worst_loss_usd": -14.37,
+     "worst_run": 9,
+     "coins": {
+      "ETHUSD": {
+       "trades": 2,
+       "net_usd": -7.86
+      },
+      "ZECUSD": {
+       "trades": 15,
+       "net_usd": 36.14
+      },
+      "NEARUSD": {
+       "trades": 8,
+       "net_usd": 51.38
+      },
+      "UNIUSD": {
+       "trades": 1,
+       "net_usd": -5.89
+      },
+      "ADAUSD": {
+       "trades": 1,
+       "net_usd": -0.38
+      },
+      "HYPEUSD": {
+       "trades": 5,
+       "net_usd": 49.83
+      },
+      "TAOUSD": {
+       "trades": 2,
+       "net_usd": -12.77
+      },
+      "SUSD": {
+       "trades": 3,
+       "net_usd": -20.15
+      },
+      "BTCUSD": {
+       "trades": 2,
+       "net_usd": -11.78
+      },
+      "SOLUSD": {
+       "trades": 2,
+       "net_usd": -0.87
+      }
+     }
+    }
+   },
+   "trades_total": 495,
+   "mean_net_pct": 0.0569,
+   "min_half_mean_net_pct": 0.00128,
+   "min_half_trades": 40,
+   "net_usd_total": 281.64,
+   "worst_loss_usd": -14.37,
+   "worst_run": 18,
+   "qualifies": true,
+   "coins": {
+    "ADAUSD": {
+     "trades": 16,
+     "net_usd": 37.33
+    },
+    "SUIUSD": {
+     "trades": 25,
+     "net_usd": -67.86
+    },
+    "ZECUSD": {
+     "trades": 151,
+     "net_usd": -68.52
+    },
+    "TAOUSD": {
+     "trades": 41,
+     "net_usd": -63.83
+    },
+    "HYPEUSD": {
+     "trades": 46,
+     "net_usd": 215.62
+    },
+    "NEARUSD": {
+     "trades": 103,
+     "net_usd": 219.16
+    },
+    "XRPUSD": {
+     "trades": 18,
+     "net_usd": -12.23
+    },
+    "ETHUSD": {
+     "trades": 8,
+     "net_usd": -39.42
+    },
+    "UNIUSD": {
+     "trades": 49,
+     "net_usd": -95.75
+    },
+    "SOLUSD": {
+     "trades": 6,
+     "net_usd": 35.66
+    },
+    "AVAXUSD": {
+     "trades": 20,
+     "net_usd": 147.37
+    },
+    "BTCUSD": {
+     "trades": 4,
+     "net_usd": -23.56
+    },
+    "SUSD": {
+     "trades": 8,
+     "net_usd": -2.31
+    }
+   }
+  },
+  {
+   "id": 1930,
+   "settings": {
+    "id": 1930,
+    "entry": {
+     "type": "spike_dip",
+     "window": 24,
+     "spike_pct": 0.01393,
+     "pullback_pct": 0.01065
+    },
+    "table": "spike_w24",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "above",
+     "trend_5m": "any",
+     "trend_15m": "any",
+     "hour_start": 13,
+     "hour_len": 8,
+     "spread_cap_pct": 0.2,
+     "cooldown_min": 30
+    },
+    "exit": {
+     "goal": 0.02016,
+     "stop": 0.00468,
+     "hold_min": 90
+    }
+   },
+   "halves": {
+    "A_H1": {
+     "trades": 331,
+     "mean_net_pct": 0.01522,
+     "win_rate_pct": 25.08,
+     "net_usd": 50.37,
+     "worst_loss_usd": -20.52,
+     "worst_run": 18,
+     "coins": {
+      "AVAXUSD": {
+       "trades": 6,
+       "net_usd": 15.12
+      },
+      "ADAUSD": {
+       "trades": 13,
+       "net_usd": -22.24
+      },
+      "SUIUSD": {
+       "trades": 26,
+       "net_usd": -0.19
+      },
+      "XRPUSD": {
+       "trades": 9,
+       "net_usd": 39.05
+      },
+      "ZECUSD": {
+       "trades": 109,
+       "net_usd": 1.4
+      },
+      "TAOUSD": {
+       "trades": 42,
+       "net_usd": 40.78
+      },
+      "UNIUSD": {
+       "trades": 11,
+       "net_usd": -39.8
+      },
+      "ETHUSD": {
+       "trades": 11,
+       "net_usd": -10.32
+      },
+      "BTCUSD": {
+       "trades": 3,
+       "net_usd": -16.44
+      },
+      "HYPEUSD": {
+       "trades": 48,
+       "net_usd": 23.84
+      },
+      "SOLUSD": {
+       "trades": 8,
+       "net_usd": 5.84
+      },
+      "NEARUSD": {
+       "trades": 45,
+       "net_usd": 13.32
+      }
+     }
+    },
+    "A_H2": {
+     "trades": 345,
+     "mean_net_pct": 0.04831,
+     "win_rate_pct": 26.38,
+     "net_usd": 166.67,
+     "worst_loss_usd": -7.0,
+     "worst_run": 10,
+     "coins": {
+      "SOLUSD": {
+       "trades": 10,
+       "net_usd": 9.38
+      },
+      "ADAUSD": {
+       "trades": 19,
+       "net_usd": 75.03
+      },
+      "ZECUSD": {
+       "trades": 122,
+       "net_usd": 159.44
+      },
+      "NEARUSD": {
+       "trades": 79,
+       "net_usd": -12.81
+      },
+      "UNIUSD": {
+       "trades": 29,
+       "net_usd": -38.19
+      },
+      "TAOUSD": {
+       "trades": 18,
+       "net_usd": -16.28
+      },
+      "HYPEUSD": {
+       "trades": 16,
+       "net_usd": 11.87
+      },
+      "ETHUSD": {
+       "trades": 7,
+       "net_usd": 11.32
+      },
+      "XRPUSD": {
+       "trades": 8,
+       "net_usd": -19.0
+      },
+      "SUIUSD": {
+       "trades": 14,
+       "net_usd": 22.64
+      },
+      "AVAXUSD": {
+       "trades": 19,
+       "net_usd": -30.5
+      },
+      "BTCUSD": {
+       "trades": 4,
+       "net_usd": -6.23
+      }
+     }
+    },
+    "B_H1": {
+     "trades": 54,
+     "mean_net_pct": 0.19445,
+     "win_rate_pct": 33.33,
+     "net_usd": 105.0,
+     "worst_loss_usd": -7.0,
+     "worst_run": 8,
+     "coins": {
+      "UNIUSD": {
+       "trades": 2,
+       "net_usd": -12.48
+      },
+      "NEARUSD": {
+       "trades": 16,
+       "net_usd": 11.57
+      },
+      "ZECUSD": {
+       "trades": 20,
+       "net_usd": 87.73
+      },
+      "HYPEUSD": {
+       "trades": 6,
+       "net_usd": 41.83
+      },
+      "TAOUSD": {
+       "trades": 2,
+       "net_usd": -11.3
+      },
+      "AVAXUSD": {
+       "trades": 6,
+       "net_usd": -8.04
+      },
+      "SOLUSD": {
+       "trades": 1,
+       "net_usd": 1.17
+      },
+      "ADAUSD": {
+       "trades": 1,
+       "net_usd": -5.48
+      }
+     }
+    },
+    "B_H2": {
+     "trades": 82,
+     "mean_net_pct": 0.13335,
+     "win_rate_pct": 29.27,
+     "net_usd": 109.34,
+     "worst_loss_usd": -6.61,
+     "worst_run": 7,
+     "coins": {
+      "ZECUSD": {
+       "trades": 40,
+       "net_usd": 44.69
+      },
+      "NEARUSD": {
+       "trades": 17,
+       "net_usd": 4.68
+      },
+      "XRPUSD": {
+       "trades": 2,
+       "net_usd": 13.88
+      },
+      "HYPEUSD": {
+       "trades": 3,
+       "net_usd": -16.44
+      },
+      "UNIUSD": {
+       "trades": 3,
+       "net_usd": 9.19
+      },
+      "SOLUSD": {
+       "trades": 2,
+       "net_usd": -4.02
+      },
+      "BTCUSD": {
+       "trades": 4,
+       "net_usd": -6.23
+      },
+      "ADAUSD": {
+       "trades": 3,
+       "net_usd": 8.4
+      },
+      "ETHUSD": {
+       "trades": 4,
+       "net_usd": 27.76
+      },
+      "TAOUSD": {
+       "trades": 2,
+       "net_usd": 13.55
+      },
+      "SUIUSD": {
+       "trades": 2,
+       "net_usd": 13.88
+      }
+     }
+    }
+   },
+   "trades_total": 812,
+   "mean_net_pct": 0.05313,
+   "min_half_mean_net_pct": 0.01522,
+   "min_half_trades": 54,
+   "net_usd_total": 431.38,
+   "worst_loss_usd": -20.52,
+   "worst_run": 18,
+   "qualifies": true,
+   "coins": {
+    "AVAXUSD": {
+     "trades": 31,
+     "net_usd": -23.42
+    },
+    "ADAUSD": {
+     "trades": 36,
+     "net_usd": 55.71
+    },
+    "SUIUSD": {
+     "trades": 42,
+     "net_usd": 36.33
+    },
+    "XRPUSD": {
+     "trades": 19,
+     "net_usd": 33.93
+    },
+    "ZECUSD": {
+     "trades": 291,
+     "net_usd": 293.26
+    },
+    "TAOUSD": {
+     "trades": 64,
+     "net_usd": 26.75
+    },
+    "UNIUSD": {
+     "trades": 45,
+     "net_usd": -81.28
+    },
+    "ETHUSD": {
+     "trades": 22,
+     "net_usd": 28.76
+    },
+    "BTCUSD": {
+     "trades": 11,
+     "net_usd": -28.9
+    },
+    "HYPEUSD": {
+     "trades": 73,
+     "net_usd": 61.1
+    },
+    "SOLUSD": {
+     "trades": 21,
+     "net_usd": 12.37
+    },
+    "NEARUSD": {
+     "trades": 157,
+     "net_usd": 16.76
+    }
+   }
+  },
+  {
+   "id": 4854,
+   "settings": {
+    "id": 4854,
+    "entry": {
+     "type": "momentum",
+     "window": 12,
+     "threshold": 0.00843
+    },
+    "table": "mom_w12",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "any",
+     "trend_5m": "down",
+     "trend_15m": "up",
+     "hour_start": 18,
+     "hour_len": 12,
+     "spread_cap_pct": 0.06,
+     "cooldown_min": 120
+    },
+    "exit": {
+     "goal": 0.03563,
+     "stop": 0.00768,
+     "hold_min": 1440
+    }
+   },
+   "halves": {
+    "A_H1": {
+     "trades": 496,
+     "mean_net_pct": 0.0202,
+     "win_rate_pct": 20.36,
+     "net_usd": 100.18,
+     "worst_loss_usd": -12.21,
+     "worst_run": 19,
+     "coins": {
+      "AVAXUSD": {
+       "trades": 5,
+       "net_usd": 0.91
+      },
+      "TAOUSD": {
+       "trades": 92,
+       "net_usd": 32.42
+      },
+      "ZECUSD": {
+       "trades": 149,
+       "net_usd": 143.81
+      },
+      "SUIUSD": {
+       "trades": 26,
+       "net_usd": -50.8
+      },
+      "XRPUSD": {
+       "trades": 9,
+       "net_usd": 10.3
+      },
+      "ADAUSD": {
+       "trades": 26,
+       "net_usd": -94.12
+      },
+      "ETHUSD": {
+       "trades": 14,
+       "net_usd": -75.41
+      },
+      "BTCUSD": {
+       "trades": 1,
+       "net_usd": -8.48
+      },
+      "SOLUSD": {
+       "trades": 15,
+       "net_usd": 132.66
+      },
+      "HYPEUSD": {
+       "trades": 72,
+       "net_usd": -102.31
+      },
+      "UNIUSD": {
+       "trades": 14,
+       "net_usd": 49.82
+      },
+      "NEARUSD": {
+       "trades": 73,
+       "net_usd": 61.37
+      }
+     }
+    },
+    "A_H2": {
+     "trades": 462,
+     "mean_net_pct": 0.00287,
+     "win_rate_pct": 19.91,
+     "net_usd": 13.24,
+     "worst_loss_usd": -10.47,
+     "worst_run": 33,
+     "coins": {
+      "AVAXUSD": {
+       "trades": 24,
+       "net_usd": 11.79
+      },
+      "ZECUSD": {
+       "trades": 130,
+       "net_usd": 120.1
+      },
+      "NEARUSD": {
+       "trades": 112,
+       "net_usd": 172.85
+      },
+      "ADAUSD": {
+       "trades": 25,
+       "net_usd": -41.41
+      },
+      "HYPEUSD": {
+       "trades": 32,
+       "net_usd": -186.93
+      },
+      "SUIUSD": {
+       "trades": 22,
+       "net_usd": -100.71
+      },
+      "ETHUSD": {
+       "trades": 6,
+       "net_usd": 35.74
+      },
+      "UNIUSD": {
+       "trades": 53,
+       "net_usd": 63.22
+      },
+      "TAOUSD": {
+       "trades": 34,
+       "net_usd": -74.44
+      },
+      "SOLUSD": {
+       "trades": 11,
+       "net_usd": -6.66
+      },
+      "XRPUSD": {
+       "trades": 5,
+       "net_usd": 0.91
+      },
+      "TRXUSD": {
+       "trades": 2,
+       "net_usd": 26.35
+      },
+      "BTCUSD": {
+       "trades": 6,
+       "net_usd": -7.57
+      }
+     }
+    },
+    "B_H1": {
+     "trades": 91,
+     "mean_net_pct": 0.00382,
+     "win_rate_pct": 19.78,
+     "net_usd": 3.48,
+     "worst_loss_usd": -10.23,
+     "worst_run": 26,
+     "coins": {
+      "ZECUSD": {
+       "trades": 40,
+       "net_usd": 93.61
+      },
+      "UNIUSD": {
+       "trades": 9,
+       "net_usd": 95.85
+      },
+      "NEARUSD": {
+       "trades": 25,
+       "net_usd": -126.32
+      },
+      "AVAXUSD": {
+       "trades": 3,
+       "net_usd": 17.62
+      },
+      "HYPEUSD": {
+       "trades": 8,
+       "net_usd": -67.97
+      },
+      "TRXUSD": {
+       "trades": 2,
+       "net_usd": 26.35
+      },
+      "ADAUSD": {
+       "trades": 1,
+       "net_usd": -8.48
+      },
+      "TAOUSD": {
+       "trades": 2,
+       "net_usd": -18.71
+      },
+      "SOLUSD": {
+       "trades": 1,
+       "net_usd": -8.48
+      }
+     }
+    },
+    "B_H2": {
+     "trades": 107,
+     "mean_net_pct": 0.01014,
+     "win_rate_pct": 20.56,
+     "net_usd": 10.85,
+     "worst_loss_usd": -9.44,
+     "worst_run": 11,
+     "coins": {
+      "NEARUSD": {
+       "trades": 20,
+       "net_usd": 45.15
+      },
+      "HYPEUSD": {
+       "trades": 12,
+       "net_usd": -59.39
+      },
+      "ZECUSD": {
+       "trades": 39,
+       "net_usd": 28.27
+      },
+      "TAOUSD": {
+       "trades": 8,
+       "net_usd": 62.21
+      },
+      "BTCUSD": {
+       "trades": 6,
+       "net_usd": -7.57
+      },
+      "SOLUSD": {
+       "trades": 3,
+       "net_usd": -25.44
+      },
+      "UNIUSD": {
+       "trades": 8,
+       "net_usd": -25.44
+      },
+      "XRPUSD": {
+       "trades": 2,
+       "net_usd": -16.96
+      },
+      "SUIUSD": {
+       "trades": 3,
+       "net_usd": -25.71
+      },
+      "ETHUSD": {
+       "trades": 4,
+       "net_usd": 52.7
+      },
+      "AVAXUSD": {
+       "trades": 1,
+       "net_usd": -8.48
+      },
+      "ADAUSD": {
+       "trades": 1,
+       "net_usd": -8.48
+      }
+     }
+    }
+   },
+   "trades_total": 1156,
+   "mean_net_pct": 0.01105,
+   "min_half_mean_net_pct": 0.00287,
+   "min_half_trades": 91,
+   "net_usd_total": 127.75,
+   "worst_loss_usd": -12.21,
+   "worst_run": 33,
+   "qualifies": true,
+   "coins": {
+    "AVAXUSD": {
+     "trades": 33,
+     "net_usd": 21.84
+    },
+    "TAOUSD": {
+     "trades": 136,
+     "net_usd": 1.48
+    },
+    "ZECUSD": {
+     "trades": 358,
+     "net_usd": 385.79
+    },
+    "SUIUSD": {
+     "trades": 51,
+     "net_usd": -177.22
+    },
+    "XRPUSD": {
+     "trades": 16,
+     "net_usd": -5.75
+    },
+    "ADAUSD": {
+     "trades": 53,
+     "net_usd": -152.49
+    },
+    "ETHUSD": {
+     "trades": 24,
+     "net_usd": 13.03
+    },
+    "BTCUSD": {
+     "trades": 13,
+     "net_usd": -23.62
+    },
+    "SOLUSD": {
+     "trades": 30,
+     "net_usd": 92.08
+    },
+    "HYPEUSD": {
+     "trades": 124,
+     "net_usd": -416.6
+    },
+    "UNIUSD": {
+     "trades": 84,
+     "net_usd": 183.45
+    },
+    "NEARUSD": {
+     "trades": 230,
+     "net_usd": 153.05
+    },
+    "TRXUSD": {
+     "trades": 4,
+     "net_usd": 52.7
+    }
+   }
+  }
+ ],
+ "closest5": [
+  {
+   "id": 1334,
+   "settings": {
+    "id": 1334,
+    "entry": {
+     "type": "momentum",
+     "window": 24,
+     "threshold": 0.02422
+    },
+    "table": "mom_w24",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "any",
+     "trend_5m": "down",
+     "trend_15m": "any",
+     "hour_start": 9,
+     "hour_len": 12,
+     "spread_cap_pct": 2.5,
+     "cooldown_min": 15
+    },
+    "exit": {
+     "goal": 0.0453,
+     "stop": 0.03098,
+     "hold_min": 1440
+    }
+   },
+   "halves": {
+    "A_H1": {
+     "trades": 133,
+     "mean_net_pct": 0.34884,
+     "win_rate_pct": 46.62,
+     "net_usd": 463.96,
+     "worst_loss_usd": -32.7,
+     "worst_run": 5,
+     "coins": {
+      "SUIUSD": {
+       "trades": 6,
+       "net_usd": 135.39
+      },
+      "SOLUSD": {
+       "trades": 1,
+       "net_usd": -31.78
+      },
+      "ZECUSD": {
+       "trades": 57,
+       "net_usd": 347.48
+      },
+      "TAOUSD": {
+       "trades": 15,
+       "net_usd": -55.91
+      },
+      "ADAUSD": {
+       "trades": 3,
+       "net_usd": -75.39
+      },
+      "HYPEUSD": {
+       "trades": 18,
+       "net_usd": 66.34
+      },
+      "XRPUSD": {
+       "trades": 4,
+       "net_usd": 25.44
+      },
+      "ETHUSD": {
+       "trades": 1,
+       "net_usd": -31.78
+      },
+      "UNIUSD": {
+       "trades": 6,
+       "net_usd": -20.98
+      },
+      "NEARUSD": {
+       "trades": 21,
+       "net_usd": 96.42
+      },
+      "AVAXUSD": {
+       "trades": 1,
+       "net_usd": 8.73
+      }
+     }
+    },
+    "A_H2": {
+     "trades": 128,
+     "mean_net_pct": 0.38718,
+     "win_rate_pct": 46.88,
+     "net_usd": 495.58,
+     "worst_loss_usd": -32.22,
+     "worst_run": 7,
+     "coins": {
+      "SOLUSD": {
+       "trades": 1,
+       "net_usd": -31.78
+      },
+      "ZECUSD": {
+       "trades": 48,
+       "net_usd": 325.14
+      },
+      "ADAUSD": {
+       "trades": 4,
+       "net_usd": 25.44
+      },
+      "HYPEUSD": {
+       "trades": 10,
+       "net_usd": 63.6
+      },
+      "UNIUSD": {
+       "trades": 15,
+       "net_usd": -18.51
+      },
+      "XRPUSD": {
+       "trades": 4,
+       "net_usd": 25.44
+      },
+      "NEARUSD": {
+       "trades": 33,
+       "net_usd": 40.18
+      },
+      "TAOUSD": {
+       "trades": 4,
+       "net_usd": 25.44
+      },
+      "SUIUSD": {
+       "trades": 5,
+       "net_usd": -61.09
+      },
+      "AVAXUSD": {
+       "trades": 3,
+       "net_usd": 133.5
+      },
+      "ETHUSD": {
+       "trades": 1,
+       "net_usd": -31.78
+      }
+     }
+    },
+    "B_H1": {
+     "trades": 31,
+     "mean_net_pct": 0.12075,
+     "win_rate_pct": 41.94,
+     "net_usd": 37.43,
+     "worst_loss_usd": -32.77,
+     "worst_run": 7,
+     "coins": {
+      "SUSD": {
+       "trades": 7,
+       "net_usd": 158.55
+      },
+      "UNIUSD": {
+       "trades": 2,
+       "net_usd": -63.56
+      },
+      "NEARUSD": {
+       "trades": 7,
+       "net_usd": 27.38
+      },
+      "ZECUSD": {
+       "trades": 11,
+       "net_usd": -186.66
+      },
+      "HYPEUSD": {
+       "trades": 3,
+       "net_usd": 57.22
+      },
+      "AVAXUSD": {
+       "trades": 1,
+       "net_usd": 44.5
+      }
+     }
+    },
+    "B_H2": {
+     "trades": 44,
+     "mean_net_pct": 0.97082,
+     "win_rate_pct": 54.55,
+     "net_usd": 427.16,
+     "worst_loss_usd": -58.27,
+     "worst_run": 4,
+     "coins": {
+      "HYPEUSD": {
+       "trades": 4,
+       "net_usd": 25.44
+      },
+      "ZECUSD": {
+       "trades": 20,
+       "net_usd": 356.4
+      },
+      "UNIUSD": {
+       "trades": 2,
+       "net_usd": 12.72
+      },
+      "SUSD": {
+       "trades": 7,
+       "net_usd": 94.8
+      },
+      "NEARUSD": {
+       "trades": 7,
+       "net_usd": 6.38
+      },
+      "SUIUSD": {
+       "trades": 1,
+       "net_usd": -31.78
+      },
+      "ETHUSD": {
+       "trades": 1,
+       "net_usd": -31.78
+      },
+      "AIXBTUSD": {
+       "trades": 2,
+       "net_usd": -5.02
+      }
+     }
+    }
+   },
+   "trades_total": 336,
+   "mean_net_pct": 0.42385,
+   "min_half_mean_net_pct": 0.12075,
+   "min_half_trades": 31,
+   "net_usd_total": 1424.13,
+   "worst_loss_usd": -58.27,
+   "worst_run": 7,
+   "qualifies": true,
+   "coins": {
+    "SUIUSD": {
+     "trades": 12,
+     "net_usd": 42.52
+    },
+    "SOLUSD": {
+     "trades": 2,
+     "net_usd": -63.56
+    },
+    "ZECUSD": {
+     "trades": 136,
+     "net_usd": 842.36
+    },
+    "TAOUSD": {
+     "trades": 19,
+     "net_usd": -30.47
+    },
+    "ADAUSD": {
+     "trades": 7,
+     "net_usd": -49.95
+    },
+    "HYPEUSD": {
+     "trades": 35,
+     "net_usd": 212.6
+    },
+    "XRPUSD": {
+     "trades": 8,
+     "net_usd": 50.88
+    },
+    "ETHUSD": {
+     "trades": 3,
+     "net_usd": -95.34
+    },
+    "UNIUSD": {
+     "trades": 25,
+     "net_usd": -90.33
+    },
+    "NEARUSD": {
+     "trades": 68,
+     "net_usd": 170.36
+    },
+    "AVAXUSD": {
+     "trades": 5,
+     "net_usd": 186.73
+    },
+    "SUSD": {
+     "trades": 14,
+     "net_usd": 253.35
+    },
+    "AIXBTUSD": {
+     "trades": 2,
+     "net_usd": -5.02
+    }
+   }
+  },
+  {
+   "id": 6772,
+   "settings": {
+    "id": 6772,
+    "entry": {
+     "type": "spike_dip",
+     "window": 12,
+     "spike_pct": 0.01849,
+     "pullback_pct": 0.00298
+    },
+    "table": "spike_w12",
+    "filters": {
+     "avg_1h": "any",
+     "avg_4h": "above",
+     "trend_5m": "up",
+     "trend_15m": "up",
+     "hour_start": 13,
+     "hour_len": 8,
+     "spread_cap_pct": 0.5,
+     "cooldown_min": 60
+    },
+    "exit": {
+     "goal": 0.01519,
+     "stop": 0.03321,
+     "hold_min": 180
+    }
+   },
+   "halves": {
+    "A_H1": {
+     "trades": 218,
+     "mean_net_pct": 0.21502,
+     "win_rate_pct": 68.35,
+     "net_usd": 468.74,
+     "worst_loss_usd": -34.01,
+     "worst_run": 4,
+     "coins": {
+      "AVAXUSD": {
+       "trades": 6,
+       "net_usd": -35.86
+      },
+      "SUIUSD": {
+       "trades": 18,
+       "net_usd": 45.53
+      },
+      "ADAUSD": {
+       "trades": 9,
+       "net_usd": -46.12
+      },
+      "ZECUSD": {
+       "trades": 64,
+       "net_usd": 96.35
+      },
+      "TAOUSD": {
+       "trades": 34,
+       "net_usd": 70.21
+      },
+      "ETHUSD": {
+       "trades": 10,
+       "net_usd": -25.24
+      },
+      "BTCUSD": {
+       "trades": 1,
+       "net_usd": -26.94
+      },
+      "HYPEUSD": {
+       "trades": 26,
+       "net_usd": 232.92
+      },
+      "XRPUSD": {
+       "trades": 6,
+       "net_usd": 24.32
+      },
+      "UNIUSD": {
+       "trades": 11,
+       "net_usd": 48.56
+      },
+      "NEARUSD": {
+       "trades": 30,
+       "net_usd": 66.81
+      },
+      "SOLUSD": {
+       "trades": 3,
+       "net_usd": 18.22
+      }
+     }
+    },
+    "A_H2": {
+     "trades": 204,
+     "mean_net_pct": 0.08083,
+     "win_rate_pct": 64.71,
+     "net_usd": 164.89,
+     "worst_loss_usd": -34.01,
+     "worst_run": 5,
+     "coins": {
+      "SOLUSD": {
+       "trades": 3,
+       "net_usd": 18.73
+      },
+      "ADAUSD": {
+       "trades": 11,
+       "net_usd": -19.56
+      },
+      "UNIUSD": {
+       "trades": 16,
+       "net_usd": -37.56
+      },
+      "ZECUSD": {
+       "trades": 81,
+       "net_usd": 72.09
+      },
+      "HYPEUSD": {
+       "trades": 15,
+       "net_usd": 83.03
+      },
+      "AVAXUSD": {
+       "trades": 9,
+       "net_usd": 110.92
+      },
+      "ETHUSD": {
+       "trades": 10,
+       "net_usd": 10.16
+      },
+      "TAOUSD": {
+       "trades": 8,
+       "net_usd": 50.15
+      },
+      "XRPUSD": {
+       "trades": 6,
+       "net_usd": -50.41
+      },
+      "NEARUSD": {
+       "trades": 31,
+       "net_usd": -155.25
+      },
+      "SUIUSD": {
+       "trades": 10,
+       "net_usd": 25.04
+      },
+      "BTCUSD": {
+       "trades": 4,
+       "net_usd": 57.56
+      }
+     }
+    },
+    "B_H1": {
+     "trades": 35,
+     "mean_net_pct": 0.22272,
+     "win_rate_pct": 65.71,
+     "net_usd": 77.95,
+     "worst_loss_usd": -34.01,
+     "worst_run": 4,
+     "coins": {
+      "SUSD": {
+       "trades": 5,
+       "net_usd": 3.37
+      },
+      "ZECUSD": {
+       "trades": 15,
+       "net_usd": 73.31
+      },
+      "SUIUSD": {
+       "trades": 2,
+       "net_usd": 6.72
+      },
+      "NEARUSD": {
+       "trades": 5,
+       "net_usd": -17.24
+      },
+      "UNIUSD": {
+       "trades": 1,
+       "net_usd": 0.27
+      },
+      "HYPEUSD": {
+       "trades": 3,
+       "net_usd": 12.03
+      },
+      "ADAUSD": {
+       "trades": 1,
+       "net_usd": 14.39
+      },
+      "AVAXUSD": {
+       "trades": 2,
+       "net_usd": -13.77
+      },
+      "TAOUSD": {
+       "trades": 1,
+       "net_usd": -1.13
+      }
+     }
+    },
+    "B_H2": {
+     "trades": 60,
+     "mean_net_pct": 0.22644,
+     "win_rate_pct": 68.33,
+     "net_usd": 135.86,
+     "worst_loss_usd": -34.01,
+     "worst_run": 2,
+     "coins": {
+      "ZECUSD": {
+       "trades": 28,
+       "net_usd": 52.03
+      },
+      "ETHUSD": {
+       "trades": 5,
+       "net_usd": -13.35
+      },
+      "SUIUSD": {
+       "trades": 1,
+       "net_usd": 14.39
+      },
+      "NEARUSD": {
+       "trades": 6,
+       "net_usd": -82.16
+      },
+      "SOLUSD": {
+       "trades": 1,
+       "net_usd": 8.44
+      },
+      "HYPEUSD": {
+       "trades": 6,
+       "net_usd": 37.94
+      },
+      "UNIUSD": {
+       "trades": 1,
+       "net_usd": -4.05
+      },
+      "TAOUSD": {
+       "trades": 2,
+       "net_usd": 28.78
+      },
+      "BTCUSD": {
+       "trades": 4,
+       "net_usd": 57.56
+      },
+      "ADAUSD": {
+       "trades": 1,
+       "net_usd": -8.73
+      },
+      "SUSD": {
+       "trades": 4,
+       "net_usd": 44.41
+      },
+      "XRPUSD": {
+       "trades": 1,
+       "net_usd": 0.6
+      }
+     }
+    }
+   },
+   "trades_total": 517,
+   "mean_net_pct": 0.16392,
+   "min_half_mean_net_pct": 0.08083,
+   "min_half_trades": 35,
+   "net_usd_total": 847.44,
+   "worst_loss_usd": -34.01,
+   "worst_run": 5,
+   "qualifies": true,
+   "coins": {
+    "AVAXUSD": {
+     "trades": 17,
+     "net_usd": 61.29
+    },
+    "SUIUSD": {
+     "trades": 31,
+     "net_usd": 91.68
+    },
+    "ADAUSD": {
+     "trades": 22,
+     "net_usd": -60.02
+    },
+    "ZECUSD": {
+     "trades": 188,
+     "net_usd": 293.78
+    },
+    "TAOUSD": {
+     "trades": 45,
+     "net_usd": 148.01
+    },
+    "ETHUSD": {
+     "trades": 25,
+     "net_usd": -28.43
+    },
+    "BTCUSD": {
+     "trades": 9,
+     "net_usd": 88.18
+    },
+    "HYPEUSD": {
+     "trades": 50,
+     "net_usd": 365.92
+    },
+    "XRPUSD": {
+     "trades": 13,
+     "net_usd": -25.49
+    },
+    "UNIUSD": {
+     "trades": 29,
+     "net_usd": 7.22
+    },
+    "NEARUSD": {
+     "trades": 72,
+     "net_usd": -187.84
+    },
+    "SOLUSD": {
+     "trades": 7,
+     "net_usd": 45.39
+    },
+    "SUSD": {
+     "trades": 9,
+     "net_usd": 47.78
+    }
+   }
+  },
+  {
+   "id": 3367,
+   "settings": {
+    "id": 3367,
+    "entry": {
+     "type": "momentum",
+     "window": 60,
+     "threshold": 0.0188
+    },
+    "table": "mom_w60",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "any",
+     "trend_5m": "down",
+     "trend_15m": "down",
+     "hour_start": 16,
+     "hour_len": 12,
+     "spread_cap_pct": 0.03,
+     "cooldown_min": 30
+    },
+    "exit": {
+     "goal": 0.06316,
+     "stop": 0.02777,
+     "hold_min": 90
+    }
+   },
+   "halves": {
+    "A_H1": {
+     "trades": 152,
+     "mean_net_pct": 0.06419,
+     "win_rate_pct": 48.03,
+     "net_usd": 97.57,
+     "worst_loss_usd": -29.47,
+     "worst_run": 8,
+     "coins": {
+      "SUIUSD": {
+       "trades": 38,
+       "net_usd": 132.63
+      },
+      "ETHUSD": {
+       "trades": 12,
+       "net_usd": 68.68
+      },
+      "XRPUSD": {
+       "trades": 14,
+       "net_usd": -37.18
+      },
+      "SOLUSD": {
+       "trades": 14,
+       "net_usd": -18.69
+      },
+      "HYPEUSD": {
+       "trades": 73,
+       "net_usd": -45.06
+      },
+      "BTCUSD": {
+       "trades": 1,
+       "net_usd": -2.81
+      }
+     }
+    },
+    "A_H2": {
+     "trades": 109,
+     "mean_net_pct": 0.19501,
+     "win_rate_pct": 48.62,
+     "net_usd": 212.56,
+     "worst_loss_usd": -28.57,
+     "worst_run": 6,
+     "coins": {
+      "SOLUSD": {
+       "trades": 9,
+       "net_usd": 45.37
+      },
+      "HYPEUSD": {
+       "trades": 34,
+       "net_usd": 93.25
+      },
+      "BTCUSD": {
+       "trades": 3,
+       "net_usd": -21.58
+      },
+      "XRPUSD": {
+       "trades": 17,
+       "net_usd": 79.76
+      },
+      "SUIUSD": {
+       "trades": 37,
+       "net_usd": -48.91
+      },
+      "ETHUSD": {
+       "trades": 6,
+       "net_usd": -31.47
+      },
+      "TRXUSD": {
+       "trades": 3,
+       "net_usd": 96.15
+      }
+     }
+    },
+    "B_H1": {
+     "trades": 12,
+     "mean_net_pct": 1.04046,
+     "win_rate_pct": 66.67,
+     "net_usd": 124.86,
+     "worst_loss_usd": -28.57,
+     "worst_run": 1,
+     "coins": {
+      "SUIUSD": {
+       "trades": 3,
+       "net_usd": 11.44
+      },
+      "XRPUSD": {
+       "trades": 1,
+       "net_usd": 7.44
+      },
+      "HYPEUSD": {
+       "trades": 5,
+       "net_usd": 9.82
+      },
+      "TRXUSD": {
+       "trades": 3,
+       "net_usd": 96.15
+      }
+     }
+    },
+    "B_H2": {
+     "trades": 42,
+     "mean_net_pct": 0.18764,
+     "win_rate_pct": 52.38,
+     "net_usd": 78.81,
+     "worst_loss_usd": -28.57,
+     "worst_run": 3,
+     "coins": {
+      "SUIUSD": {
+       "trades": 7,
+       "net_usd": -4.16
+      },
+      "HYPEUSD": {
+       "trades": 19,
+       "net_usd": 80.68
+      },
+      "XRPUSD": {
+       "trades": 4,
+       "net_usd": 3.83
+      },
+      "ETHUSD": {
+       "trades": 5,
+       "net_usd": -12.75
+      },
+      "SOLUSD": {
+       "trades": 5,
+       "net_usd": 31.97
+      },
+      "BTCUSD": {
+       "trades": 2,
+       "net_usd": -20.76
+      }
+     }
+    }
+   },
+   "trades_total": 315,
+   "mean_net_pct": 0.16311,
+   "min_half_mean_net_pct": 0.06419,
+   "min_half_trades": 12,
+   "net_usd_total": 513.8,
+   "worst_loss_usd": -29.47,
+   "worst_run": 8,
+   "qualifies": true,
+   "coins": {
+    "SUIUSD": {
+     "trades": 85,
+     "net_usd": 91.0
+    },
+    "ETHUSD": {
+     "trades": 23,
+     "net_usd": 24.46
+    },
+    "XRPUSD": {
+     "trades": 36,
+     "net_usd": 53.85
+    },
+    "SOLUSD": {
+     "trades": 28,
+     "net_usd": 58.65
+    },
+    "HYPEUSD": {
+     "trades": 131,
+     "net_usd": 138.69
+    },
+    "BTCUSD": {
+     "trades": 6,
+     "net_usd": -45.15
+    },
+    "TRXUSD": {
+     "trades": 6,
+     "net_usd": 192.3
+    }
+   }
+  },
+  {
+   "id": 868,
+   "settings": {
+    "id": 868,
+    "entry": {
+     "type": "spike_dip",
+     "window": 120,
+     "spike_pct": 0.05079,
+     "pullback_pct": 0.00528
+    },
+    "table": "spike_w120",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "above",
+     "trend_5m": "any",
+     "trend_15m": "down",
+     "hour_start": 7,
+     "hour_len": 12,
+     "spread_cap_pct": 2.5,
+     "cooldown_min": 15
+    },
+    "exit": {
+     "goal": 0.0422,
+     "stop": 0.00509,
+     "hold_min": 45
+    }
+   },
+   "halves": {
+    "A_H1": {
+     "trades": 200,
+     "mean_net_pct": 0.00128,
+     "win_rate_pct": 27.0,
+     "net_usd": 2.56,
+     "worst_loss_usd": -9.5,
+     "worst_run": 18,
+     "coins": {
+      "ADAUSD": {
+       "trades": 5,
+       "net_usd": 24.47
+      },
+      "SUIUSD": {
+       "trades": 14,
+       "net_usd": -8.41
+      },
+      "ZECUSD": {
+       "trades": 67,
+       "net_usd": -26.01
+      },
+      "TAOUSD": {
+       "trades": 31,
+       "net_usd": -33.9
+      },
+      "HYPEUSD": {
+       "trades": 25,
+       "net_usd": 51.08
+      },
+      "NEARUSD": {
+       "trades": 31,
+       "net_usd": 9.39
+      },
+      "XRPUSD": {
+       "trades": 9,
+       "net_usd": 18.98
+      },
+      "ETHUSD": {
+       "trades": 4,
+       "net_usd": -23.7
+      },
+      "UNIUSD": {
+       "trades": 10,
+       "net_usd": -34.73
+      },
+      "SOLUSD": {
+       "trades": 2,
+       "net_usd": 37.4
+      },
+      "AVAXUSD": {
+       "trades": 2,
+       "net_usd": -11.99
+      }
+     }
+    },
+    "A_H2": {
+     "trades": 214,
+     "mean_net_pct": 0.06766,
+     "win_rate_pct": 28.04,
+     "net_usd": 144.79,
+     "worst_loss_usd": -14.37,
+     "worst_run": 17,
+     "coins": {
+      "ZECUSD": {
+       "trades": 57,
+       "net_usd": -66.97
+      },
+      "UNIUSD": {
+       "trades": 35,
+       "net_usd": -53.16
+      },
+      "ADAUSD": {
+       "trades": 9,
+       "net_usd": 19.13
+      },
+      "NEARUSD": {
+       "trades": 55,
+       "net_usd": 194.28
+      },
+      "XRPUSD": {
+       "trades": 9,
+       "net_usd": -31.21
+      },
+      "HYPEUSD": {
+       "trades": 11,
+       "net_usd": 58.19
+      },
+      "TAOUSD": {
+       "trades": 8,
+       "net_usd": -17.16
+      },
+      "AVAXUSD": {
+       "trades": 14,
+       "net_usd": 115.54
+      },
+      "SUIUSD": {
+       "trades": 10,
+       "net_usd": -53.35
+      },
+      "ETHUSD": {
+       "trades": 2,
+       "net_usd": -7.86
+      },
+      "BTCUSD": {
+       "trades": 2,
+       "net_usd": -11.78
+      },
+      "SOLUSD": {
+       "trades": 2,
+       "net_usd": -0.87
+      }
+     }
+    },
+    "B_H1": {
+     "trades": 40,
+     "mean_net_pct": 0.14161,
+     "win_rate_pct": 27.5,
+     "net_usd": 56.64,
+     "worst_loss_usd": -6.55,
+     "worst_run": 8,
+     "coins": {
+      "SUSD": {
+       "trades": 5,
+       "net_usd": 17.84
+      },
+      "UNIUSD": {
+       "trades": 3,
+       "net_usd": -1.97
+      },
+      "AVAXUSD": {
+       "trades": 4,
+       "net_usd": 43.82
+      },
+      "NEARUSD": {
+       "trades": 9,
+       "net_usd": -35.89
+      },
+      "ZECUSD": {
+       "trades": 12,
+       "net_usd": -11.68
+      },
+      "HYPEUSD": {
+       "trades": 5,
+       "net_usd": 56.52
+      },
+      "ADAUSD": {
+       "trades": 1,
+       "net_usd": -5.89
+      },
+      "SUIUSD": {
+       "trades": 1,
+       "net_usd": -6.1
+      }
+     }
+    },
+    "B_H2": {
+     "trades": 41,
+     "mean_net_pct": 0.1894,
+     "win_rate_pct": 29.27,
+     "net_usd": 77.65,
+     "worst_loss_usd": -14.37,
+     "worst_run": 9,
+     "coins": {
+      "ETHUSD": {
+       "trades": 2,
+       "net_usd": -7.86
+      },
+      "ZECUSD": {
+       "trades": 15,
+       "net_usd": 36.14
+      },
+      "NEARUSD": {
+       "trades": 8,
+       "net_usd": 51.38
+      },
+      "UNIUSD": {
+       "trades": 1,
+       "net_usd": -5.89
+      },
+      "ADAUSD": {
+       "trades": 1,
+       "net_usd": -0.38
+      },
+      "HYPEUSD": {
+       "trades": 5,
+       "net_usd": 49.83
+      },
+      "TAOUSD": {
+       "trades": 2,
+       "net_usd": -12.77
+      },
+      "SUSD": {
+       "trades": 3,
+       "net_usd": -20.15
+      },
+      "BTCUSD": {
+       "trades": 2,
+       "net_usd": -11.78
+      },
+      "SOLUSD": {
+       "trades": 2,
+       "net_usd": -0.87
+      }
+     }
+    }
+   },
+   "trades_total": 495,
+   "mean_net_pct": 0.0569,
+   "min_half_mean_net_pct": 0.00128,
+   "min_half_trades": 40,
+   "net_usd_total": 281.64,
+   "worst_loss_usd": -14.37,
+   "worst_run": 18,
+   "qualifies": true,
+   "coins": {
+    "ADAUSD": {
+     "trades": 16,
+     "net_usd": 37.33
+    },
+    "SUIUSD": {
+     "trades": 25,
+     "net_usd": -67.86
+    },
+    "ZECUSD": {
+     "trades": 151,
+     "net_usd": -68.52
+    },
+    "TAOUSD": {
+     "trades": 41,
+     "net_usd": -63.83
+    },
+    "HYPEUSD": {
+     "trades": 46,
+     "net_usd": 215.62
+    },
+    "NEARUSD": {
+     "trades": 103,
+     "net_usd": 219.16
+    },
+    "XRPUSD": {
+     "trades": 18,
+     "net_usd": -12.23
+    },
+    "ETHUSD": {
+     "trades": 8,
+     "net_usd": -39.42
+    },
+    "UNIUSD": {
+     "trades": 49,
+     "net_usd": -95.75
+    },
+    "SOLUSD": {
+     "trades": 6,
+     "net_usd": 35.66
+    },
+    "AVAXUSD": {
+     "trades": 20,
+     "net_usd": 147.37
+    },
+    "BTCUSD": {
+     "trades": 4,
+     "net_usd": -23.56
+    },
+    "SUSD": {
+     "trades": 8,
+     "net_usd": -2.31
+    }
+   }
+  },
+  {
+   "id": 1930,
+   "settings": {
+    "id": 1930,
+    "entry": {
+     "type": "spike_dip",
+     "window": 24,
+     "spike_pct": 0.01393,
+     "pullback_pct": 0.01065
+    },
+    "table": "spike_w24",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "above",
+     "trend_5m": "any",
+     "trend_15m": "any",
+     "hour_start": 13,
+     "hour_len": 8,
+     "spread_cap_pct": 0.2,
+     "cooldown_min": 30
+    },
+    "exit": {
+     "goal": 0.02016,
+     "stop": 0.00468,
+     "hold_min": 90
+    }
+   },
+   "halves": {
+    "A_H1": {
+     "trades": 331,
+     "mean_net_pct": 0.01522,
+     "win_rate_pct": 25.08,
+     "net_usd": 50.37,
+     "worst_loss_usd": -20.52,
+     "worst_run": 18,
+     "coins": {
+      "AVAXUSD": {
+       "trades": 6,
+       "net_usd": 15.12
+      },
+      "ADAUSD": {
+       "trades": 13,
+       "net_usd": -22.24
+      },
+      "SUIUSD": {
+       "trades": 26,
+       "net_usd": -0.19
+      },
+      "XRPUSD": {
+       "trades": 9,
+       "net_usd": 39.05
+      },
+      "ZECUSD": {
+       "trades": 109,
+       "net_usd": 1.4
+      },
+      "TAOUSD": {
+       "trades": 42,
+       "net_usd": 40.78
+      },
+      "UNIUSD": {
+       "trades": 11,
+       "net_usd": -39.8
+      },
+      "ETHUSD": {
+       "trades": 11,
+       "net_usd": -10.32
+      },
+      "BTCUSD": {
+       "trades": 3,
+       "net_usd": -16.44
+      },
+      "HYPEUSD": {
+       "trades": 48,
+       "net_usd": 23.84
+      },
+      "SOLUSD": {
+       "trades": 8,
+       "net_usd": 5.84
+      },
+      "NEARUSD": {
+       "trades": 45,
+       "net_usd": 13.32
+      }
+     }
+    },
+    "A_H2": {
+     "trades": 345,
+     "mean_net_pct": 0.04831,
+     "win_rate_pct": 26.38,
+     "net_usd": 166.67,
+     "worst_loss_usd": -7.0,
+     "worst_run": 10,
+     "coins": {
+      "SOLUSD": {
+       "trades": 10,
+       "net_usd": 9.38
+      },
+      "ADAUSD": {
+       "trades": 19,
+       "net_usd": 75.03
+      },
+      "ZECUSD": {
+       "trades": 122,
+       "net_usd": 159.44
+      },
+      "NEARUSD": {
+       "trades": 79,
+       "net_usd": -12.81
+      },
+      "UNIUSD": {
+       "trades": 29,
+       "net_usd": -38.19
+      },
+      "TAOUSD": {
+       "trades": 18,
+       "net_usd": -16.28
+      },
+      "HYPEUSD": {
+       "trades": 16,
+       "net_usd": 11.87
+      },
+      "ETHUSD": {
+       "trades": 7,
+       "net_usd": 11.32
+      },
+      "XRPUSD": {
+       "trades": 8,
+       "net_usd": -19.0
+      },
+      "SUIUSD": {
+       "trades": 14,
+       "net_usd": 22.64
+      },
+      "AVAXUSD": {
+       "trades": 19,
+       "net_usd": -30.5
+      },
+      "BTCUSD": {
+       "trades": 4,
+       "net_usd": -6.23
+      }
+     }
+    },
+    "B_H1": {
+     "trades": 54,
+     "mean_net_pct": 0.19445,
+     "win_rate_pct": 33.33,
+     "net_usd": 105.0,
+     "worst_loss_usd": -7.0,
+     "worst_run": 8,
+     "coins": {
+      "UNIUSD": {
+       "trades": 2,
+       "net_usd": -12.48
+      },
+      "NEARUSD": {
+       "trades": 16,
+       "net_usd": 11.57
+      },
+      "ZECUSD": {
+       "trades": 20,
+       "net_usd": 87.73
+      },
+      "HYPEUSD": {
+       "trades": 6,
+       "net_usd": 41.83
+      },
+      "TAOUSD": {
+       "trades": 2,
+       "net_usd": -11.3
+      },
+      "AVAXUSD": {
+       "trades": 6,
+       "net_usd": -8.04
+      },
+      "SOLUSD": {
+       "trades": 1,
+       "net_usd": 1.17
+      },
+      "ADAUSD": {
+       "trades": 1,
+       "net_usd": -5.48
+      }
+     }
+    },
+    "B_H2": {
+     "trades": 82,
+     "mean_net_pct": 0.13335,
+     "win_rate_pct": 29.27,
+     "net_usd": 109.34,
+     "worst_loss_usd": -6.61,
+     "worst_run": 7,
+     "coins": {
+      "ZECUSD": {
+       "trades": 40,
+       "net_usd": 44.69
+      },
+      "NEARUSD": {
+       "trades": 17,
+       "net_usd": 4.68
+      },
+      "XRPUSD": {
+       "trades": 2,
+       "net_usd": 13.88
+      },
+      "HYPEUSD": {
+       "trades": 3,
+       "net_usd": -16.44
+      },
+      "UNIUSD": {
+       "trades": 3,
+       "net_usd": 9.19
+      },
+      "SOLUSD": {
+       "trades": 2,
+       "net_usd": -4.02
+      },
+      "BTCUSD": {
+       "trades": 4,
+       "net_usd": -6.23
+      },
+      "ADAUSD": {
+       "trades": 3,
+       "net_usd": 8.4
+      },
+      "ETHUSD": {
+       "trades": 4,
+       "net_usd": 27.76
+      },
+      "TAOUSD": {
+       "trades": 2,
+       "net_usd": 13.55
+      },
+      "SUIUSD": {
+       "trades": 2,
+       "net_usd": 13.88
+      }
+     }
+    }
+   },
+   "trades_total": 812,
+   "mean_net_pct": 0.05313,
+   "min_half_mean_net_pct": 0.01522,
+   "min_half_trades": 54,
+   "net_usd_total": 431.38,
+   "worst_loss_usd": -20.52,
+   "worst_run": 18,
+   "qualifies": true,
+   "coins": {
+    "AVAXUSD": {
+     "trades": 31,
+     "net_usd": -23.42
+    },
+    "ADAUSD": {
+     "trades": 36,
+     "net_usd": 55.71
+    },
+    "SUIUSD": {
+     "trades": 42,
+     "net_usd": 36.33
+    },
+    "XRPUSD": {
+     "trades": 19,
+     "net_usd": 33.93
+    },
+    "ZECUSD": {
+     "trades": 291,
+     "net_usd": 293.26
+    },
+    "TAOUSD": {
+     "trades": 64,
+     "net_usd": 26.75
+    },
+    "UNIUSD": {
+     "trades": 45,
+     "net_usd": -81.28
+    },
+    "ETHUSD": {
+     "trades": 22,
+     "net_usd": 28.76
+    },
+    "BTCUSD": {
+     "trades": 11,
+     "net_usd": -28.9
+    },
+    "HYPEUSD": {
+     "trades": 73,
+     "net_usd": 61.1
+    },
+    "SOLUSD": {
+     "trades": 21,
+     "net_usd": 12.37
+    },
+    "NEARUSD": {
+     "trades": 157,
+     "net_usd": 16.76
+    }
+   }
+  }
+ ]
+}

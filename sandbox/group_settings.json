@@ -1,0 +1,1006 @@
+{
+  "format": "scout_group_settings_v1",
+  "created_at": "2026-12-15T16:48:59Z",
+  "window": {
+    "learned_days": [
+      0,
+      61
+    ],
+    "tier": "1k",
+    "read_days_62_91": false,
+    "read_days_92_122": false
+  },
+  "trigger_mins_fixed": 24,
+  "groups": {
+    "fast": {
+      "coins": [
+        "NEARUSD",
+        "UNIUSD",
+        "ZECUSD",
+        "SUIUSD",
+        "TAOUSD"
+      ],
+      "n_candidates": 72
+    },
+    "middle": {
+      "coins": [
+        "ADAUSD",
+        "AVAXUSD",
+        "HYPEUSD",
+        "XRPUSD",
+        "TRXUSD"
+      ],
+      "n_candidates": 72
+    },
+    "slow": {
+      "coins": [
+        "SOLUSD",
+        "ETHUSD",
+        "BTCUSD"
+      ],
+      "n_candidates": 72
+    }
+  },
+  "best": {
+    "fast": {
+      "coins": [
+        "NEARUSD",
+        "UNIUSD",
+        "ZECUSD",
+        "SUIUSD",
+        "TAOUSD"
+      ],
+      "settings": {
+        "mins": 24,
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 120,
+        "trail": null
+      },
+      "learned_summary": {
+        "wins": 16,
+        "losses": 19,
+        "attempts": 35,
+        "trades": 1668,
+        "trade_wins": 1253,
+        "trade_win_rate": 0.7512,
+        "path_win_rate": 0.4571,
+        "best_days": 0.3299,
+        "median_days": 1.8684,
+        "worst_bal": 961.66
+      }
+    },
+    "middle": {
+      "coins": [
+        "ADAUSD",
+        "AVAXUSD",
+        "HYPEUSD",
+        "XRPUSD",
+        "TRXUSD"
+      ],
+      "settings": {
+        "mins": 24,
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 240,
+        "trail": null
+      },
+      "learned_summary": {
+        "wins": 7,
+        "losses": 13,
+        "attempts": 20,
+        "trades": 746,
+        "trade_wins": 534,
+        "trade_win_rate": 0.7158,
+        "path_win_rate": 0.35,
+        "best_days": 0.141,
+        "median_days": 1.1639,
+        "worst_bal": 956.69
+      }
+    },
+    "slow": {
+      "coins": [
+        "SOLUSD",
+        "ETHUSD",
+        "BTCUSD"
+      ],
+      "settings": {
+        "mins": 24,
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 240,
+        "trail": 0.025
+      },
+      "learned_summary": {
+        "wins": 4,
+        "losses": 1,
+        "attempts": 5,
+        "trades": 251,
+        "trade_wins": 195,
+        "trade_win_rate": 0.7769,
+        "path_win_rate": 0.8,
+        "best_days": 2.316,
+        "median_days": 6.651,
+        "worst_bal": 968.63
+      }
+    }
+  },
+  "top": {
+    "fast": [
+      {
+        "group": "fast",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 120,
+        "trail": null,
+        "summary": {
+          "wins": 16,
+          "losses": 19,
+          "attempts": 35,
+          "trades": 1668,
+          "trade_wins": 1253,
+          "trade_win_rate": 0.7512,
+          "path_win_rate": 0.4571,
+          "best_days": 0.3299,
+          "median_days": 1.8684,
+          "worst_bal": 961.66
+        },
+        "rank": [
+          1,
+          16,
+          1,
+          0.7512,
+          0.4571,
+          -0.3299,
+          961.66,
+          1668
+        ]
+      },
+      {
+        "group": "fast",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 120,
+        "trail": 0.025,
+        "summary": {
+          "wins": 14,
+          "losses": 16,
+          "attempts": 30,
+          "trades": 1528,
+          "trade_wins": 1158,
+          "trade_win_rate": 0.7579,
+          "path_win_rate": 0.4667,
+          "best_days": 0.3056,
+          "median_days": 2.017,
+          "worst_bal": 961.66
+        },
+        "rank": [
+          1,
+          14,
+          1,
+          0.7579,
+          0.4667,
+          -0.3056,
+          961.66,
+          1528
+        ]
+      },
+      {
+        "group": "fast",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 240,
+        "trail": null,
+        "summary": {
+          "wins": 14,
+          "losses": 21,
+          "attempts": 35,
+          "trades": 1404,
+          "trade_wins": 1055,
+          "trade_win_rate": 0.7514,
+          "path_win_rate": 0.4,
+          "best_days": 0.3917,
+          "median_days": 2.0795,
+          "worst_bal": 959.39
+        },
+        "rank": [
+          1,
+          14,
+          1,
+          0.7514,
+          0.4,
+          -0.3917,
+          959.39,
+          1404
+        ]
+      },
+      {
+        "group": "fast",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 180,
+        "trail": null,
+        "summary": {
+          "wins": 14,
+          "losses": 19,
+          "attempts": 33,
+          "trades": 1481,
+          "trade_wins": 1111,
+          "trade_win_rate": 0.7502,
+          "path_win_rate": 0.4242,
+          "best_days": 0.5979,
+          "median_days": 2.0302,
+          "worst_bal": 964.46
+        },
+        "rank": [
+          1,
+          14,
+          1,
+          0.7502,
+          0.4242,
+          -0.5979,
+          964.46,
+          1481
+        ]
+      },
+      {
+        "group": "fast",
+        "mv": 0.015,
+        "wait": 0,
+        "hold": 120,
+        "trail": null,
+        "summary": {
+          "wins": 13,
+          "losses": 14,
+          "attempts": 27,
+          "trades": 1142,
+          "trade_wins": 895,
+          "trade_win_rate": 0.7837,
+          "path_win_rate": 0.4815,
+          "best_days": 0.8354,
+          "median_days": 2.5944,
+          "worst_bal": 965.46
+        },
+        "rank": [
+          1,
+          13,
+          1,
+          0.7837,
+          0.4815,
+          -0.8354,
+          965.46,
+          1142
+        ]
+      },
+      {
+        "group": "fast",
+        "mv": 0.015,
+        "wait": 0,
+        "hold": 180,
+        "trail": 0.025,
+        "summary": {
+          "wins": 12,
+          "losses": 11,
+          "attempts": 23,
+          "trades": 1111,
+          "trade_wins": 877,
+          "trade_win_rate": 0.7894,
+          "path_win_rate": 0.5217,
+          "best_days": 0.9431,
+          "median_days": 3.0281,
+          "worst_bal": 959.09
+        },
+        "rank": [
+          1,
+          12,
+          1,
+          0.7894,
+          0.5217,
+          -0.9431,
+          959.09,
+          1111
+        ]
+      },
+      {
+        "group": "fast",
+        "mv": 0.015,
+        "wait": 0,
+        "hold": 240,
+        "trail": null,
+        "summary": {
+          "wins": 12,
+          "losses": 12,
+          "attempts": 24,
+          "trades": 1066,
+          "trade_wins": 838,
+          "trade_win_rate": 0.7861,
+          "path_win_rate": 0.5,
+          "best_days": 0.9083,
+          "median_days": 3.4646,
+          "worst_bal": 967.44
+        },
+        "rank": [
+          1,
+          12,
+          1,
+          0.7861,
+          0.5,
+          -0.9083,
+          967.44,
+          1066
+        ]
+      },
+      {
+        "group": "fast",
+        "mv": 0.015,
+        "wait": 0,
+        "hold": 180,
+        "trail": null,
+        "summary": {
+          "wins": 12,
+          "losses": 14,
+          "attempts": 26,
+          "trades": 1085,
+          "trade_wins": 844,
+          "trade_win_rate": 0.7779,
+          "path_win_rate": 0.4615,
+          "best_days": 0.9083,
+          "median_days": 3.026,
+          "worst_bal": 959.09
+        },
+        "rank": [
+          1,
+          12,
+          1,
+          0.7779,
+          0.4615,
+          -0.9083,
+          959.09,
+          1085
+        ]
+      },
+      {
+        "group": "fast",
+        "mv": 0.015,
+        "wait": 0,
+        "hold": 120,
+        "trail": 0.025,
+        "summary": {
+          "wins": 12,
+          "losses": 13,
+          "attempts": 25,
+          "trades": 1100,
+          "trade_wins": 855,
+          "trade_win_rate": 0.7773,
+          "path_win_rate": 0.48,
+          "best_days": 0.8701,
+          "median_days": 2.9823,
+          "worst_bal": 965.28
+        },
+        "rank": [
+          1,
+          12,
+          1,
+          0.7773,
+          0.48,
+          -0.8701,
+          965.28,
+          1100
+        ]
+      },
+      {
+        "group": "fast",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 180,
+        "trail": 0.025,
+        "summary": {
+          "wins": 12,
+          "losses": 13,
+          "attempts": 25,
+          "trades": 1569,
+          "trade_wins": 1193,
+          "trade_win_rate": 0.7604,
+          "path_win_rate": 0.48,
+          "best_days": 0.5715,
+          "median_days": 2.1139,
+          "worst_bal": 960.1
+        },
+        "rank": [
+          1,
+          12,
+          1,
+          0.7604,
+          0.48,
+          -0.5715,
+          960.1,
+          1569
+        ]
+      }
+    ],
+    "middle": [
+      {
+        "group": "middle",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 240,
+        "trail": null,
+        "summary": {
+          "wins": 7,
+          "losses": 13,
+          "attempts": 20,
+          "trades": 746,
+          "trade_wins": 534,
+          "trade_win_rate": 0.7158,
+          "path_win_rate": 0.35,
+          "best_days": 0.141,
+          "median_days": 1.1639,
+          "worst_bal": 956.69
+        },
+        "rank": [
+          1,
+          7,
+          0,
+          0.7158,
+          0.35,
+          -0.141,
+          956.69,
+          746
+        ]
+      },
+      {
+        "group": "middle",
+        "mv": 0.008,
+        "wait": 5,
+        "hold": 180,
+        "trail": null,
+        "summary": {
+          "wins": 5,
+          "losses": 7,
+          "attempts": 12,
+          "trades": 613,
+          "trade_wins": 445,
+          "trade_win_rate": 0.7259,
+          "path_win_rate": 0.4167,
+          "best_days": 0.8889,
+          "median_days": 2.1458,
+          "worst_bal": 967.52
+        },
+        "rank": [
+          1,
+          5,
+          0,
+          0.7259,
+          0.4167,
+          -0.8889,
+          967.52,
+          613
+        ]
+      },
+      {
+        "group": "middle",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 180,
+        "trail": null,
+        "summary": {
+          "wins": 5,
+          "losses": 10,
+          "attempts": 15,
+          "trades": 713,
+          "trade_wins": 511,
+          "trade_win_rate": 0.7167,
+          "path_win_rate": 0.3333,
+          "best_days": 0.141,
+          "median_days": 1.1639,
+          "worst_bal": 956.69
+        },
+        "rank": [
+          1,
+          5,
+          0,
+          0.7167,
+          0.3333,
+          -0.141,
+          956.69,
+          713
+        ]
+      },
+      {
+        "group": "middle",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 120,
+        "trail": null,
+        "summary": {
+          "wins": 5,
+          "losses": 9,
+          "attempts": 14,
+          "trades": 722,
+          "trade_wins": 508,
+          "trade_win_rate": 0.7036,
+          "path_win_rate": 0.3571,
+          "best_days": 0.141,
+          "median_days": 3.1375,
+          "worst_bal": 956.69
+        },
+        "rank": [
+          1,
+          5,
+          0,
+          0.7036,
+          0.3571,
+          -0.141,
+          956.69,
+          722
+        ]
+      },
+      {
+        "group": "middle",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 240,
+        "trail": 0.025,
+        "summary": {
+          "wins": 5,
+          "losses": 13,
+          "attempts": 18,
+          "trades": 710,
+          "trade_wins": 497,
+          "trade_win_rate": 0.7,
+          "path_win_rate": 0.2778,
+          "best_days": 1.0722,
+          "median_days": 1.4722,
+          "worst_bal": 960.05
+        },
+        "rank": [
+          1,
+          5,
+          0,
+          0.7,
+          0.2778,
+          -1.0722,
+          960.05,
+          710
+        ]
+      },
+      {
+        "group": "middle",
+        "mv": 0.015,
+        "wait": 0,
+        "hold": 240,
+        "trail": 0.025,
+        "summary": {
+          "wins": 4,
+          "losses": 3,
+          "attempts": 7,
+          "trades": 358,
+          "trade_wins": 280,
+          "trade_win_rate": 0.7821,
+          "path_win_rate": 0.5714,
+          "best_days": 1.4118,
+          "median_days": 5.1056,
+          "worst_bal": 962.63
+        },
+        "rank": [
+          1,
+          4,
+          1,
+          0.7821,
+          0.5714,
+          -1.4118,
+          962.63,
+          358
+        ]
+      },
+      {
+        "group": "middle",
+        "mv": 0.015,
+        "wait": 0,
+        "hold": 240,
+        "trail": null,
+        "summary": {
+          "wins": 4,
+          "losses": 4,
+          "attempts": 8,
+          "trades": 366,
+          "trade_wins": 282,
+          "trade_win_rate": 0.7705,
+          "path_win_rate": 0.5,
+          "best_days": 1.4639,
+          "median_days": 5.1073,
+          "worst_bal": 962.8
+        },
+        "rank": [
+          1,
+          4,
+          1,
+          0.7705,
+          0.5,
+          -1.4639,
+          962.8,
+          366
+        ]
+      },
+      {
+        "group": "middle",
+        "mv": 0.015,
+        "wait": 0,
+        "hold": 180,
+        "trail": null,
+        "summary": {
+          "wins": 4,
+          "losses": 4,
+          "attempts": 8,
+          "trades": 368,
+          "trade_wins": 282,
+          "trade_win_rate": 0.7663,
+          "path_win_rate": 0.5,
+          "best_days": 1.4639,
+          "median_days": 5.1076,
+          "worst_bal": 962.8
+        },
+        "rank": [
+          1,
+          4,
+          1,
+          0.7663,
+          0.5,
+          -1.4639,
+          962.8,
+          368
+        ]
+      },
+      {
+        "group": "middle",
+        "mv": 0.015,
+        "wait": 0,
+        "hold": 180,
+        "trail": 0.025,
+        "summary": {
+          "wins": 4,
+          "losses": 4,
+          "attempts": 8,
+          "trades": 357,
+          "trade_wins": 273,
+          "trade_win_rate": 0.7647,
+          "path_win_rate": 0.5,
+          "best_days": 1.4118,
+          "median_days": 5.1056,
+          "worst_bal": 962.8
+        },
+        "rank": [
+          1,
+          4,
+          1,
+          0.7647,
+          0.5,
+          -1.4118,
+          962.8,
+          357
+        ]
+      },
+      {
+        "group": "middle",
+        "mv": 0.015,
+        "wait": 0,
+        "hold": 120,
+        "trail": 0.025,
+        "summary": {
+          "wins": 4,
+          "losses": 5,
+          "attempts": 9,
+          "trades": 353,
+          "trade_wins": 267,
+          "trade_win_rate": 0.7564,
+          "path_win_rate": 0.4444,
+          "best_days": 0.9125,
+          "median_days": 4.5983,
+          "worst_bal": 962.8
+        },
+        "rank": [
+          1,
+          4,
+          1,
+          0.7564,
+          0.4444,
+          -0.9125,
+          962.8,
+          353
+        ]
+      }
+    ],
+    "slow": [
+      {
+        "group": "slow",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 240,
+        "trail": 0.025,
+        "summary": {
+          "wins": 4,
+          "losses": 1,
+          "attempts": 5,
+          "trades": 251,
+          "trade_wins": 195,
+          "trade_win_rate": 0.7769,
+          "path_win_rate": 0.8,
+          "best_days": 2.316,
+          "median_days": 6.651,
+          "worst_bal": 968.63
+        },
+        "rank": [
+          1,
+          4,
+          1,
+          0.7769,
+          0.8,
+          -2.316,
+          968.63,
+          251
+        ]
+      },
+      {
+        "group": "slow",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 240,
+        "trail": null,
+        "summary": {
+          "wins": 4,
+          "losses": 1,
+          "attempts": 5,
+          "trades": 252,
+          "trade_wins": 194,
+          "trade_win_rate": 0.7698,
+          "path_win_rate": 0.8,
+          "best_days": 2.3167,
+          "median_days": 6.6507,
+          "worst_bal": 968.63
+        },
+        "rank": [
+          1,
+          4,
+          1,
+          0.7698,
+          0.8,
+          -2.3167,
+          968.63,
+          252
+        ]
+      },
+      {
+        "group": "slow",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 180,
+        "trail": null,
+        "summary": {
+          "wins": 4,
+          "losses": 1,
+          "attempts": 5,
+          "trades": 271,
+          "trade_wins": 202,
+          "trade_win_rate": 0.7454,
+          "path_win_rate": 0.8,
+          "best_days": 2.3174,
+          "median_days": 9.6538,
+          "worst_bal": 969.0
+        },
+        "rank": [
+          1,
+          4,
+          0,
+          0.7454,
+          0.8,
+          -2.3174,
+          969.0,
+          271
+        ]
+      },
+      {
+        "group": "slow",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 180,
+        "trail": 0.025,
+        "summary": {
+          "wins": 4,
+          "losses": 1,
+          "attempts": 5,
+          "trades": 271,
+          "trade_wins": 202,
+          "trade_win_rate": 0.7454,
+          "path_win_rate": 0.8,
+          "best_days": 2.3174,
+          "median_days": 9.6538,
+          "worst_bal": 969.0
+        },
+        "rank": [
+          1,
+          4,
+          0,
+          0.7454,
+          0.8,
+          -2.3174,
+          969.0,
+          271
+        ]
+      },
+      {
+        "group": "slow",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 120,
+        "trail": 0.025,
+        "summary": {
+          "wins": 4,
+          "losses": 2,
+          "attempts": 6,
+          "trades": 252,
+          "trade_wins": 186,
+          "trade_win_rate": 0.7381,
+          "path_win_rate": 0.6667,
+          "best_days": 0.3486,
+          "median_days": 8.3337,
+          "worst_bal": 969.42
+        },
+        "rank": [
+          1,
+          4,
+          0,
+          0.7381,
+          0.6667,
+          -0.3486,
+          969.42,
+          252
+        ]
+      },
+      {
+        "group": "slow",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 120,
+        "trail": null,
+        "summary": {
+          "wins": 4,
+          "losses": 3,
+          "attempts": 7,
+          "trades": 272,
+          "trade_wins": 194,
+          "trade_win_rate": 0.7132,
+          "path_win_rate": 0.5714,
+          "best_days": 0.3486,
+          "median_days": 8.3531,
+          "worst_bal": 968.5
+        },
+        "rank": [
+          1,
+          4,
+          0,
+          0.7132,
+          0.5714,
+          -0.3486,
+          968.5,
+          272
+        ]
+      },
+      {
+        "group": "slow",
+        "mv": 0.008,
+        "wait": 5,
+        "hold": 240,
+        "trail": 0.025,
+        "summary": {
+          "wins": 3,
+          "losses": 1,
+          "attempts": 4,
+          "trades": 204,
+          "trade_wins": 157,
+          "trade_win_rate": 0.7696,
+          "path_win_rate": 0.75,
+          "best_days": 6.8806,
+          "median_days": 7.834,
+          "worst_bal": 969.98
+        },
+        "rank": [
+          1,
+          3,
+          1,
+          0.7696,
+          0.75,
+          -6.8806,
+          969.98,
+          204
+        ]
+      },
+      {
+        "group": "slow",
+        "mv": 0.008,
+        "wait": 5,
+        "hold": 240,
+        "trail": null,
+        "summary": {
+          "wins": 3,
+          "losses": 1,
+          "attempts": 4,
+          "trades": 203,
+          "trade_wins": 156,
+          "trade_win_rate": 0.7685,
+          "path_win_rate": 0.75,
+          "best_days": 6.8806,
+          "median_days": 7.9424,
+          "worst_bal": 969.4
+        },
+        "rank": [
+          1,
+          3,
+          1,
+          0.7685,
+          0.75,
+          -6.8806,
+          969.4,
+          203
+        ]
+      },
+      {
+        "group": "slow",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 180,
+        "trail": 0.01,
+        "summary": {
+          "wins": 3,
+          "losses": 1,
+          "attempts": 4,
+          "trades": 287,
+          "trade_wins": 198,
+          "trade_win_rate": 0.6899,
+          "path_win_rate": 0.75,
+          "best_days": 6.8792,
+          "median_days": 7.5139,
+          "worst_bal": 968.5
+        },
+        "rank": [
+          1,
+          3,
+          0,
+          0.6899,
+          0.75,
+          -6.8792,
+          968.5,
+          287
+        ]
+      },
+      {
+        "group": "slow",
+        "mv": 0.008,
+        "wait": 0,
+        "hold": 240,
+        "trail": 0.01,
+        "summary": {
+          "wins": 3,
+          "losses": 1,
+          "attempts": 4,
+          "trades": 311,
+          "trade_wins": 214,
+          "trade_win_rate": 0.6881,
+          "path_win_rate": 0.75,
+          "best_days": 6.8792,
+          "median_days": 7.4868,
+          "worst_bal": 969.04
+        },
+        "rank": [
+          1,
+          3,
+          0,
+          0.6881,
+          0.75,
+          -6.8792,
+          969.04,
+          311
+        ]
+      }
+    ]
+  }
+}

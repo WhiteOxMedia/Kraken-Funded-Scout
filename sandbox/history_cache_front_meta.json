@@ -1,0 +1,188 @@
+{
+  "created": "2026-12-15T15:59:07Z",
+  "tape": "front",
+  "source_tape": "race_bars.npz",
+  "read_minutes": 132480,
+  "full_minutes": 177120,
+  "bar_minutes": 15,
+  "forward_bars": 16,
+  "forward_minutes": 240,
+  "usual_window_bars": 672,
+  "capacity_days": 7,
+  "detector": "<SCOUT_REPO>\\coin_history.py",
+  "live_coin_history_snapshot": {
+    "ADAUSD": {
+      "capacity_usd": 633.94,
+      "capacity_median_usd": 737.6,
+      "days": 7,
+      "trend_pct": 42.13,
+      "cost_rt_pct": 0.040013,
+      "cost_verdict": "ok"
+    },
+    "AVAXUSD": {
+      "capacity_usd": 332.53,
+      "capacity_median_usd": 538.7,
+      "days": 7,
+      "trend_pct": -57.46,
+      "cost_rt_pct": 0.041458,
+      "cost_verdict": "ok"
+    },
+    "BTCUSD": {
+      "capacity_usd": 41941.76,
+      "capacity_median_usd": 39231.29,
+      "days": 7,
+      "trend_pct": 53.62,
+      "cost_rt_pct": 0.000207,
+      "cost_verdict": "ok"
+    },
+    "ETHUSD": {
+      "capacity_usd": 13721.08,
+      "capacity_median_usd": 10386.23,
+      "days": 7,
+      "trend_pct": 54.07,
+      "cost_rt_pct": 0.002144,
+      "cost_verdict": "ok"
+    },
+    "HYPEUSD": {
+      "capacity_usd": 1557.95,
+      "capacity_median_usd": 1552.44,
+      "days": 7,
+      "trend_pct": 11.59,
+      "cost_rt_pct": 0.018342,
+      "cost_verdict": "ok"
+    },
+    "NEARUSD": {
+      "capacity_usd": 970.25,
+      "capacity_median_usd": 1007.55,
+      "days": 7,
+      "trend_pct": -3.7,
+      "cost_rt_pct": 0.034215,
+      "cost_verdict": "ok"
+    },
+    "SOLUSD": {
+      "capacity_usd": 4574.22,
+      "capacity_median_usd": 3762.82,
+      "days": 7,
+      "trend_pct": 84.89,
+      "cost_rt_pct": 0.01459,
+      "cost_verdict": "ok"
+    },
+    "SUIUSD": {
+      "capacity_usd": 592.86,
+      "capacity_median_usd": 592.86,
+      "days": 7,
+      "trend_pct": 22.99,
+      "cost_rt_pct": 0.015822,
+      "cost_verdict": "ok"
+    },
+    "TAOUSD": {
+      "capacity_usd": 744.47,
+      "capacity_median_usd": 608.21,
+      "days": 7,
+      "trend_pct": 76.36,
+      "cost_rt_pct": 0.075892,
+      "cost_verdict": "thin"
+    },
+    "TRXUSD": {
+      "capacity_usd": 308.59,
+      "capacity_median_usd": 193.14,
+      "days": 7,
+      "trend_pct": 104.76,
+      "cost_rt_pct": 0.007093,
+      "cost_verdict": "ok"
+    },
+    "UNIUSD": {
+      "capacity_usd": 360.48,
+      "capacity_median_usd": 356.92,
+      "days": 7,
+      "trend_pct": -43.59,
+      "cost_rt_pct": 0.044452,
+      "cost_verdict": "ok"
+    },
+    "XRPUSD": {
+      "capacity_usd": 8910.04,
+      "capacity_median_usd": 5716.01,
+      "days": 7,
+      "trend_pct": 176.68,
+      "cost_rt_pct": 0.008901,
+      "cost_verdict": "ok"
+    },
+    "ZECUSD": {
+      "capacity_usd": 6623.28,
+      "capacity_median_usd": 4103.54,
+      "days": 7,
+      "trend_pct": 33.24,
+      "cost_rt_pct": 0.024284,
+      "cost_verdict": "ok"
+    }
+  },
+  "coins": {
+    "ADAUSD": {
+      "spread_frac": 0.00040766999999999995,
+      "spread_pct": 0.04077,
+      "capacity_median_usd_last_seen": 1445.94
+    },
+    "AVAXUSD": {
+      "spread_frac": 0.00044509,
+      "spread_pct": 0.04451,
+      "capacity_median_usd_last_seen": 1031.84
+    },
+    "BTCUSD": {
+      "spread_frac": 2.395e-05,
+      "spread_pct": 0.00239,
+      "capacity_median_usd_last_seen": 58107.79
+    },
+    "ETHUSD": {
+      "spread_frac": 5.3439999999999997e-05,
+      "spread_pct": 0.00534,
+      "capacity_median_usd_last_seen": 17087.17
+    },
+    "HYPEUSD": {
+      "spread_frac": 0.00025503,
+      "spread_pct": 0.0255,
+      "capacity_median_usd_last_seen": 3119.22
+    },
+    "NEARUSD": {
+      "spread_frac": 0.00040446000000000004,
+      "spread_pct": 0.04045,
+      "capacity_median_usd_last_seen": 6177.86
+    },
+    "SOLUSD": {
+      "spread_frac": 0.00017465000000000002,
+      "spread_pct": 0.01747,
+      "capacity_median_usd_last_seen": 8127.34
+    },
+    "SUIUSD": {
+      "spread_frac": 0.00021845,
+      "spread_pct": 0.02184,
+      "capacity_median_usd_last_seen": 3164.64
+    },
+    "TAOUSD": {
+      "spread_frac": 0.00072121,
+      "spread_pct": 0.07212,
+      "capacity_median_usd_last_seen": 1720.0
+    },
+    "TRXUSD": {
+      "spread_frac": 7.712000000000001e-05,
+      "spread_pct": 0.00771,
+      "capacity_median_usd_last_seen": 364.8
+    },
+    "UNIUSD": {
+      "spread_frac": 0.00049721,
+      "spread_pct": 0.04972,
+      "capacity_median_usd_last_seen": 999.29
+    },
+    "XRPUSD": {
+      "spread_frac": 9.912000000000001e-05,
+      "spread_pct": 0.00991,
+      "capacity_median_usd_last_seen": 8041.04
+    },
+    "ZECUSD": {
+      "spread_frac": 0.00040263,
+      "spread_pct": 0.04026,
+      "capacity_median_usd_last_seen": 7830.32
+    }
+  },
+  "elapsed_s": 0.7,
+  "read_days_92_122": false
+}

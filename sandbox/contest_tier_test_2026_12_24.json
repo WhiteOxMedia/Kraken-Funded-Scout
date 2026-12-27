@@ -1,0 +1,5975 @@
+{
+ "created_at": "2026-12-24T18:52:00+00:00",
+ "paper_only": true,
+ "rule": {
+  "entry_threshold_pct": 2.5,
+  "entry_lookback_min": 24,
+  "goal_pct": 2.0,
+  "stop_pct": 1.5,
+  "hold_min": 180,
+  "cost_round_trip_pct": 0.08,
+  "fills": "stop at min(open, stop line), goal at max(open, goal line), 1m high/low taps, stop first on a same-minute tie, else close at hold limit"
+ },
+ "contest": {
+  "pass_pct": 12.0,
+  "floor_pct": -3.0,
+  "start_step_days": 5,
+  "no_time_limit": true,
+  "start_sizes": "fixed slot size per trade, not compounding",
+  "pass_criterion": "the rule passes a tier when at least half of the contest starts pass"
+ },
+ "depth_cap": {
+  "measure": "median Kraken Trades hourly turnover / 12 = normal 5-minute traded dollars",
+  "source": "C:\\Users\\birds\\Workspace\\scout_sandbox\\sandbox.db depth_hourly",
+  "window_utc": [
+   "2026-09-20 00:00",
+   "2026-12-20 23:59"
+  ],
+  "coins": {
+   "BTCUSD": {
+    "hours": 2185,
+    "median_hourly_usd": 4308183.61,
+    "depth_usd": 359015.3
+   },
+   "ETHUSD": {
+    "hours": 2185,
+    "median_hourly_usd": 1197473.14,
+    "depth_usd": 99789.43
+   },
+   "LINKUSD": {
+    "hours": 2179,
+    "median_hourly_usd": 62790.68,
+    "depth_usd": 5232.56
+   },
+   "BCHUSD": {
+    "hours": 2150,
+    "median_hourly_usd": 14346.9,
+    "depth_usd": 1195.57
+   },
+   "DOGEUSD": {
+    "hours": 2178,
+    "median_hourly_usd": 57034.42,
+    "depth_usd": 4752.87
+   },
+   "ARBUSD": {
+    "hours": 2143,
+    "median_hourly_usd": 19265.23,
+    "depth_usd": 1605.44
+   },
+   "AAVEUSD": {
+    "hours": 2174,
+    "median_hourly_usd": 31161.8,
+    "depth_usd": 2596.82
+   },
+   "AVAXUSD": {
+    "hours": 2176,
+    "median_hourly_usd": 46890.51,
+    "depth_usd": 3907.54
+   },
+   "BNBUSD": {
+    "hours": 2174,
+    "median_hourly_usd": 25312.12,
+    "depth_usd": 2109.34
+   },
+   "CRVUSD": {
+    "hours": 2135,
+    "median_hourly_usd": 17813.27,
+    "depth_usd": 1484.44
+   },
+   "DOTUSD": {
+    "hours": 2183,
+    "median_hourly_usd": 14474.55,
+    "depth_usd": 1206.21
+   },
+   "FILUSD": {
+    "hours": 2123,
+    "median_hourly_usd": 7902.78,
+    "depth_usd": 658.56
+   },
+   "GRASSUSD": {
+    "hours": 2024,
+    "median_hourly_usd": 6974.21,
+    "depth_usd": 581.18
+   },
+   "ADAUSD": {
+    "hours": 2174,
+    "median_hourly_usd": 80551.49,
+    "depth_usd": 6712.62
+   },
+   "HBARUSD": {
+    "hours": 2176,
+    "median_hourly_usd": 27061.15,
+    "depth_usd": 2255.1
+   },
+   "INJUSD": {
+    "hours": 2169,
+    "median_hourly_usd": 32198.3,
+    "depth_usd": 2683.19
+   },
+   "KAITOUSD": {
+    "hours": 1546,
+    "median_hourly_usd": 452.61,
+    "depth_usd": 37.72
+   },
+   "LDOUSD": {
+    "hours": 2005,
+    "median_hourly_usd": 1788.03,
+    "depth_usd": 149.0
+   },
+   "LTCUSD": {
+    "hours": 2182,
+    "median_hourly_usd": 78388.26,
+    "depth_usd": 6532.35
+   },
+   "MOODENGUSD": {
+    "hours": 1859,
+    "median_hourly_usd": 1094.18,
+    "depth_usd": 91.18
+   },
+   "NEARUSD": {
+    "hours": 2180,
+    "median_hourly_usd": 252455.22,
+    "depth_usd": 21037.93
+   },
+   "PNUTUSD": {
+    "hours": 1761,
+    "median_hourly_usd": 692.66,
+    "depth_usd": 57.72
+   },
+   "SOLUSD": {
+    "hours": 2185,
+    "median_hourly_usd": 500674.29,
+    "depth_usd": 41722.86
+   },
+   "SUSD": {
+    "hours": 1997,
+    "median_hourly_usd": 1173.81,
+    "depth_usd": 97.82
+   },
+   "TRUMPUSD": {
+    "hours": 2157,
+    "median_hourly_usd": 10230.22,
+    "depth_usd": 852.52
+   },
+   "UNIUSD": {
+    "hours": 2168,
+    "median_hourly_usd": 48639.59,
+    "depth_usd": 4053.3
+   },
+   "WLDUSD": {
+    "hours": 2156,
+    "median_hourly_usd": 17939.79,
+    "depth_usd": 1494.98
+   },
+   "XRPUSD": {
+    "hours": 2184,
+    "median_hourly_usd": 559824.18,
+    "depth_usd": 46652.02
+   },
+   "ALGOUSD": {
+    "hours": 2162,
+    "median_hourly_usd": 16688.29,
+    "depth_usd": 1390.69
+   },
+   "APTUSD": {
+    "hours": 2101,
+    "median_hourly_usd": 3391.19,
+    "depth_usd": 282.6
+   },
+   "ATOMUSD": {
+    "hours": 2157,
+    "median_hourly_usd": 5338.28,
+    "depth_usd": 444.86
+   },
+   "ETCUSD": {
+    "hours": 1974,
+    "median_hourly_usd": 1258.25,
+    "depth_usd": 104.85
+   },
+   "JTOUSD": {
+    "hours": 2083,
+    "median_hourly_usd": 1232.2,
+    "depth_usd": 102.68
+   },
+   "JUPUSD": {
+    "hours": 2132,
+    "median_hourly_usd": 10140.47,
+    "depth_usd": 845.04
+   },
+   "ONDOUSD": {
+    "hours": 2167,
+    "median_hourly_usd": 20468.14,
+    "depth_usd": 1705.68
+   },
+   "OPUSD": {
+    "hours": 2088,
+    "median_hourly_usd": 5781.98,
+    "depth_usd": 481.83
+   },
+   "POLUSD": {
+    "hours": 2143,
+    "median_hourly_usd": 6077.61,
+    "depth_usd": 506.47
+   },
+   "POPCATUSD": {
+    "hours": 1944,
+    "median_hourly_usd": 1232.24,
+    "depth_usd": 102.69
+   },
+   "RENDERUSD": {
+    "hours": 2156,
+    "median_hourly_usd": 10823.47,
+    "depth_usd": 901.96
+   },
+   "STXUSD": {
+    "hours": 2120,
+    "median_hourly_usd": 6733.17,
+    "depth_usd": 561.1
+   },
+   "SUIUSD": {
+    "hours": 2179,
+    "median_hourly_usd": 126554.79,
+    "depth_usd": 10546.23
+   },
+   "TAOUSD": {
+    "hours": 2175,
+    "median_hourly_usd": 96271.2,
+    "depth_usd": 8022.6
+   },
+   "TIAUSD": {
+    "hours": 2158,
+    "median_hourly_usd": 6750.45,
+    "depth_usd": 562.54
+   },
+   "TRXUSD": {
+    "hours": 2173,
+    "median_hourly_usd": 25065.2,
+    "depth_usd": 2088.77
+   },
+   "WIFUSD": {
+    "hours": 2118,
+    "median_hourly_usd": 3277.88,
+    "depth_usd": 273.16
+   },
+   "AIXBTUSD": {
+    "hours": 937,
+    "median_hourly_usd": 107.38,
+    "depth_usd": 8.95
+   },
+   "ASTERUSD": {
+    "hours": 2064,
+    "median_hourly_usd": 6647.66,
+    "depth_usd": 553.97
+   },
+   "FARTCOINUSD": {
+    "hours": 2111,
+    "median_hourly_usd": 10484.7,
+    "depth_usd": 873.73
+   },
+   "HYPEUSD": {
+    "hours": 2183,
+    "median_hourly_usd": 191887.39,
+    "depth_usd": 15990.62
+   },
+   "PENGUUSD": {
+    "hours": 2171,
+    "median_hourly_usd": 10980.91,
+    "depth_usd": 915.08
+   },
+   "PUMPUSD": {
+    "hours": 2158,
+    "median_hourly_usd": 39296.62,
+    "depth_usd": 3274.72
+   },
+   "VIRTUALUSD": {
+    "hours": 2108,
+    "median_hourly_usd": 4146.06,
+    "depth_usd": 345.51
+   },
+   "XPLUSD": {
+    "hours": 2150,
+    "median_hourly_usd": 8016.33,
+    "depth_usd": 668.03
+   },
+   "ZECUSD": {
+    "hours": 2181,
+    "median_hourly_usd": 503450.62,
+    "depth_usd": 41954.22
+   }
+  },
+  "rule": "position size = min(slot size, measured depth); capped coins named per tier"
+ },
+ "data_sources": {
+  "tape": "C:\\Users\\birds\\Workspace\\scout_sandbox\\race_bars_combined_2026_01_01_now.npz",
+  "tape_coins": [
+   "ADAUSD",
+   "AVAXUSD",
+   "BTCUSD",
+   "ETHUSD",
+   "HYPEUSD",
+   "NEARUSD",
+   "SOLUSD",
+   "SUIUSD",
+   "TAOUSD",
+   "TRXUSD",
+   "UNIUSD",
+   "XRPUSD",
+   "ZECUSD"
+  ],
+  "live_cache": "C:\\Users\\birds\\Workspace\\kraken_scout\\ohlcv_cache.db",
+  "backfill": "C:\\Users\\birds\\Workspace\\Kraken-Funded-Scout\\sandbox\\sandbox_new_coins_2026_12_22.db",
+  "newest_minute_utc": "2026-12-24 18:49",
+  "note": "read only; tape used for 2026-01-01..2026-12-23 01:29 UTC, live cache adds the newest bars; backfill fills only missing minutes"
+ },
+ "coins_total": 54,
+ "coins_tested_tape_a": [
+  "BTCUSD",
+  "ETHUSD",
+  "AVAXUSD",
+  "ADAUSD",
+  "NEARUSD",
+  "SOLUSD",
+  "UNIUSD",
+  "XRPUSD",
+  "SUIUSD",
+  "TAOUSD",
+  "TRXUSD",
+  "HYPEUSD",
+  "ZECUSD"
+ ],
+ "coins_tested_tape_b": [
+  "BTCUSD",
+  "ETHUSD",
+  "AVAXUSD",
+  "ADAUSD",
+  "NEARUSD",
+  "SOLUSD",
+  "SUSD",
+  "UNIUSD",
+  "XRPUSD",
+  "SUIUSD",
+  "TAOUSD",
+  "TRXUSD",
+  "AIXBTUSD",
+  "HYPEUSD",
+  "ZECUSD"
+ ],
+ "coins_left_out": [
+  {
+   "coin": "LINKUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:17 -> newest); live cache 54255 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 04:17",
+    "minutes": 19593,
+    "dense_days": 13.6
+   },
+   "live": [
+    54255,
+    1788415200,
+    1798138260
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "BCHUSD",
+   "why": "live cache dense only 3.1 days (2026-12-21 15:43 -> newest); live cache 4508 bars since 2026-12-21 15:43; backfill 3726 bars 2026-08-13 00:01..2026-08-22 01:30 (sparse)",
+   "dense_tail": {
+    "from": "2026-12-21 15:43",
+    "minutes": 4507,
+    "dense_days": 3.1
+   },
+   "live": [
+    4508,
+    1797867780,
+    1798138200
+   ],
+   "backfill": [
+    3726,
+    1786579260,
+    1787362200
+   ]
+  },
+  {
+   "coin": "DOGEUSD",
+   "why": "no 1m bars in the live cache; only Jan 1..Aug 12 Kraken Futures 1m bars, no volume; no 2026 spot 1m tape",
+   "dense_tail": null,
+   "live": null,
+   "backfill": null
+  },
+  {
+   "coin": "ARBUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:07 -> newest); live cache 53606 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 04:07",
+    "minutes": 19603,
+    "dense_days": 13.6
+   },
+   "live": [
+    53606,
+    1788415200,
+    1798138200
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "AAVEUSD",
+   "why": "live cache dense only 3.1 days (2026-12-21 15:43 -> newest); live cache 4508 bars since 2026-12-21 15:43; backfill 3754 bars 2026-08-13 00:04..2026-08-21 02:33 (sparse)",
+   "dense_tail": {
+    "from": "2026-12-21 15:43",
+    "minutes": 4507,
+    "dense_days": 3.1
+   },
+   "live": [
+    4508,
+    1797867780,
+    1798138200
+   ],
+   "backfill": [
+    3754,
+    1786579440,
+    1787279580
+   ]
+  },
+  {
+   "coin": "BNBUSD",
+   "why": "live cache dense only 3.1 days (2026-12-21 15:43 -> newest); live cache 4508 bars since 2026-12-21 15:43; backfill 5473 bars 2026-08-13 00:00..2026-08-20 00:16 (sparse)",
+   "dense_tail": {
+    "from": "2026-12-21 15:43",
+    "minutes": 4507,
+    "dense_days": 3.1
+   },
+   "live": [
+    4508,
+    1797867780,
+    1798138200
+   ],
+   "backfill": [
+    5473,
+    1786579200,
+    1787184960
+   ]
+  },
+  {
+   "coin": "CRVUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:08 -> newest); live cache 43063 bars since 2026-09-03 06:02",
+   "dense_tail": {
+    "from": "2026-12-11 04:08",
+    "minutes": 19602,
+    "dense_days": 13.6
+   },
+   "live": [
+    43063,
+    1788415320,
+    1798138200
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "DOTUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:09 -> newest); live cache 56565 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 04:09",
+    "minutes": 19601,
+    "dense_days": 13.6
+   },
+   "live": [
+    56565,
+    1788415200,
+    1798138200
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "FILUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 03:41 -> newest); live cache 40048 bars since 2026-09-03 06:03",
+   "dense_tail": {
+    "from": "2026-12-11 03:41",
+    "minutes": 19629,
+    "dense_days": 13.6
+   },
+   "live": [
+    40048,
+    1788415380,
+    1798138200
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "GRASSUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 03:42 -> newest); live cache 27623 bars since 2026-09-03 06:17",
+   "dense_tail": {
+    "from": "2026-12-11 03:42",
+    "minutes": 19628,
+    "dense_days": 13.6
+   },
+   "live": [
+    27623,
+    1788416220,
+    1798138200
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "HBARUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:08 -> newest); live cache 49962 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 04:08",
+    "minutes": 19602,
+    "dense_days": 13.6
+   },
+   "live": [
+    49962,
+    1788415200,
+    1798138200
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "INJUSD",
+   "why": "live cache dense only 3.1 days (2026-12-21 15:44 -> newest); live cache 4508 bars since 2026-12-21 15:44; backfill 122288 bars 2026-08-13 00:03..2026-12-24 16:50 (sparse)",
+   "dense_tail": {
+    "from": "2026-12-21 15:44",
+    "minutes": 4506,
+    "dense_days": 3.1
+   },
+   "live": [
+    4508,
+    1797867840,
+    1798138260
+   ],
+   "backfill": [
+    122288,
+    1786579380,
+    1798131000
+   ]
+  },
+  {
+   "coin": "KAITOUSD",
+   "why": "live cache dense only 3.1 days (2026-12-21 15:44 -> newest); live cache 4508 bars since 2026-12-21 15:44; backfill 18779 bars 2026-08-13 00:00..2026-12-24 15:08 (sparse)",
+   "dense_tail": {
+    "from": "2026-12-21 15:44",
+    "minutes": 4506,
+    "dense_days": 3.1
+   },
+   "live": [
+    4508,
+    1797867840,
+    1798138260
+   ],
+   "backfill": [
+    18779,
+    1786579200,
+    1798124880
+   ]
+  },
+  {
+   "coin": "LDOUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:18 -> newest); live cache 33006 bars since 2026-09-03 06:02",
+   "dense_tail": {
+    "from": "2026-12-11 04:18",
+    "minutes": 19592,
+    "dense_days": 13.6
+   },
+   "live": [
+    33006,
+    1788415320,
+    1798138260
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "LTCUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:18 -> newest); live cache 59024 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 04:18",
+    "minutes": 19592,
+    "dense_days": 13.6
+   },
+   "live": [
+    59024,
+    1788415200,
+    1798138260
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "MOODENGUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:09 -> newest); live cache 31571 bars since 2026-09-03 06:03",
+   "dense_tail": {
+    "from": "2026-12-11 04:09",
+    "minutes": 19601,
+    "dense_days": 13.6
+   },
+   "live": [
+    31571,
+    1788415380,
+    1798138260
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "PNUTUSD",
+   "why": "live cache dense only 2.6 days (2026-12-22 04:12 -> newest); live cache 4492 bars since 2026-12-21 15:44; backfill 2977 bars 2026-08-13 00:27..2026-08-29 11:41 (sparse)",
+   "dense_tail": {
+    "from": "2026-12-22 04:12",
+    "minutes": 3758,
+    "dense_days": 2.6
+   },
+   "live": [
+    4492,
+    1797867840,
+    1798138260
+   ],
+   "backfill": [
+    2977,
+    1786580820,
+    1788003660
+   ]
+  },
+  {
+   "coin": "TRUMPUSD",
+   "why": "live cache dense only 3.4 days (2026-12-21 10:03 -> newest); live cache 4847 bars since 2026-12-21 10:03",
+   "dense_tail": {
+    "from": "2026-12-21 10:03",
+    "minutes": 4847,
+    "dense_days": 3.4
+   },
+   "live": [
+    4847,
+    1797847380,
+    1798138140
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "WLDUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:09 -> newest); live cache 46779 bars since 2026-09-03 06:04",
+   "dense_tail": {
+    "from": "2026-12-11 04:09",
+    "minutes": 19601,
+    "dense_days": 13.6
+   },
+   "live": [
+    46779,
+    1788415440,
+    1798138140
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "ALGOUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:07 -> newest); live cache 48083 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 04:07",
+    "minutes": 19603,
+    "dense_days": 13.6
+   },
+   "live": [
+    48083,
+    1788415200,
+    1798138200
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "APTUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:18 -> newest); live cache 42893 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 04:18",
+    "minutes": 19592,
+    "dense_days": 13.6
+   },
+   "live": [
+    42893,
+    1788415200,
+    1798138200
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "ATOMUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:18 -> newest); live cache 43193 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 04:18",
+    "minutes": 19592,
+    "dense_days": 13.6
+   },
+   "live": [
+    43193,
+    1788415200,
+    1798138200
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "ETCUSD",
+   "why": "live cache dense only 3.4 days (2026-12-21 10:03 -> newest); live cache 4848 bars since 2026-12-21 10:03",
+   "dense_tail": {
+    "from": "2026-12-21 10:03",
+    "minutes": 4847,
+    "dense_days": 3.4
+   },
+   "live": [
+    4848,
+    1797847380,
+    1798138200
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "JTOUSD",
+   "why": "live cache dense only 3.1 days (2026-12-21 15:44 -> newest); live cache 4508 bars since 2026-12-21 15:44; backfill 64670 bars 2026-08-13 00:13..2026-12-24 17:35 (sparse)",
+   "dense_tail": {
+    "from": "2026-12-21 15:44",
+    "minutes": 4506,
+    "dense_days": 3.1
+   },
+   "live": [
+    4508,
+    1797867840,
+    1798138260
+   ],
+   "backfill": [
+    64670,
+    1786579980,
+    1798133700
+   ]
+  },
+  {
+   "coin": "JUPUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:09 -> newest); live cache 42456 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 04:09",
+    "minutes": 19601,
+    "dense_days": 13.6
+   },
+   "live": [
+    42456,
+    1788415200,
+    1798138260
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "ONDOUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:09 -> newest); live cache 52466 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 04:09",
+    "minutes": 19601,
+    "dense_days": 13.6
+   },
+   "live": [
+    52466,
+    1788415200,
+    1798138260
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "OPUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:08 -> newest); live cache 39791 bars since 2026-09-03 06:02",
+   "dense_tail": {
+    "from": "2026-12-11 04:08",
+    "minutes": 19602,
+    "dense_days": 13.6
+   },
+   "live": [
+    39791,
+    1788415320,
+    1798138260
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "POLUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:08 -> newest); live cache 41050 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 04:08",
+    "minutes": 19602,
+    "dense_days": 13.6
+   },
+   "live": [
+    41050,
+    1788415200,
+    1798138260
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "POPCATUSD",
+   "why": "live cache dense only 3.1 days (2026-12-21 15:44 -> newest); live cache 4508 bars since 2026-12-21 15:44; backfill 1997 bars 2026-08-13 00:04..2026-08-22 00:01 (sparse)",
+   "dense_tail": {
+    "from": "2026-12-21 15:44",
+    "minutes": 4506,
+    "dense_days": 3.1
+   },
+   "live": [
+    4508,
+    1797867840,
+    1798138260
+   ],
+   "backfill": [
+    1997,
+    1786579440,
+    1787356860
+   ]
+  },
+  {
+   "coin": "RENDERUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:18 -> newest); live cache 44652 bars since 2026-09-03 06:06",
+   "dense_tail": {
+    "from": "2026-12-11 04:18",
+    "minutes": 19592,
+    "dense_days": 13.6
+   },
+   "live": [
+    44652,
+    1788415560,
+    1798138260
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "STXUSD",
+   "why": "live cache dense only 3.1 days (2026-12-21 15:44 -> newest); live cache 4508 bars since 2026-12-21 15:44; backfill 3684 bars 2026-08-13 00:00..2026-08-25 04:38 (sparse)",
+   "dense_tail": {
+    "from": "2026-12-21 15:44",
+    "minutes": 4506,
+    "dense_days": 3.1
+   },
+   "live": [
+    4508,
+    1797867840,
+    1798138260
+   ],
+   "backfill": [
+    3684,
+    1786579200,
+    1787632680
+   ]
+  },
+  {
+   "coin": "TIAUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:17 -> newest); live cache 47886 bars since 2026-09-03 06:02",
+   "dense_tail": {
+    "from": "2026-12-11 04:17",
+    "minutes": 19593,
+    "dense_days": 13.6
+   },
+   "live": [
+    47886,
+    1788415320,
+    1798138140
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "WIFUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 03:41 -> newest); live cache 43076 bars since 2026-09-03 06:06",
+   "dense_tail": {
+    "from": "2026-12-11 03:41",
+    "minutes": 19629,
+    "dense_days": 13.6
+   },
+   "live": [
+    43076,
+    1788415560,
+    1798138140
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "ASTERUSD",
+   "why": "live cache dense only 3.1 days (2026-12-21 15:43 -> newest); live cache 4508 bars since 2026-12-21 15:43; backfill 3355 bars 2026-08-13 00:05..2026-08-25 13:19 (sparse)",
+   "dense_tail": {
+    "from": "2026-12-21 15:43",
+    "minutes": 4507,
+    "dense_days": 3.1
+   },
+   "live": [
+    4508,
+    1797867780,
+    1798138200
+   ],
+   "backfill": [
+    3355,
+    1786579500,
+    1787663940
+   ]
+  },
+  {
+   "coin": "FARTCOINUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 03:41 -> newest); live cache 44274 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 03:41",
+    "minutes": 19629,
+    "dense_days": 13.6
+   },
+   "live": [
+    44274,
+    1788415200,
+    1798138200
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "PENGUUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 04:07 -> newest); live cache 49564 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 04:07",
+    "minutes": 19603,
+    "dense_days": 13.6
+   },
+   "live": [
+    49564,
+    1788415200,
+    1798138260
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "PUMPUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 03:41 -> newest); live cache 48338 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 03:41",
+    "minutes": 19629,
+    "dense_days": 13.6
+   },
+   "live": [
+    48338,
+    1788415200,
+    1798138260
+   ],
+   "backfill": null
+  },
+  {
+   "coin": "VIRTUALUSD",
+   "why": "live cache dense only 3.1 days (2026-12-21 15:45 -> newest); live cache 4505 bars since 2026-12-21 15:45; backfill 1770 bars 2026-08-13 00:04..2026-08-21 07:47 (sparse)",
+   "dense_tail": {
+    "from": "2026-12-21 15:45",
+    "minutes": 4505,
+    "dense_days": 3.1
+   },
+   "live": [
+    4505,
+    1797867900,
+    1798138140
+   ],
+   "backfill": [
+    1770,
+    1786579440,
+    1787298420
+   ]
+  },
+  {
+   "coin": "XPLUSD",
+   "why": "live cache dense only 13.6 days (2026-12-11 03:42 -> newest); live cache 42888 bars since 2026-09-03 06:00",
+   "dense_tail": {
+    "from": "2026-12-11 03:42",
+    "minutes": 19628,
+    "dense_days": 13.6
+   },
+   "live": [
+    42888,
+    1788415200,
+    1798138200
+   ],
+   "backfill": null
+  }
+ ],
+ "tapes": {
+  "A": {
+   "label": "whole-year 13 coins, 2026-01-01 00:00 -> 2026-12-24 18:49 UTC",
+   "t_start_utc": "2026-01-01 00:00",
+   "t_end_utc": "2026-12-24 18:49",
+   "minutes": 515210,
+   "days": 357.7847,
+   "coins": [
+    "BTCUSD",
+    "ETHUSD",
+    "AVAXUSD",
+    "ADAUSD",
+    "NEARUSD",
+    "SOLUSD",
+    "UNIUSD",
+    "XRPUSD",
+    "SUIUSD",
+    "TAOUSD",
+    "TRXUSD",
+    "HYPEUSD",
+    "ZECUSD"
+   ],
+   "coin_coverage": {
+    "BTCUSD": {
+     "bars": 514861,
+     "minutes": 515210,
+     "frac": 0.9993,
+     "from": "2026-01-01 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "ETHUSD": {
+     "bars": 512560,
+     "minutes": 515210,
+     "frac": 0.9949,
+     "from": "2026-01-01 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "AVAXUSD": {
+     "bars": 311873,
+     "minutes": 515210,
+     "frac": 0.6053,
+     "from": "2026-01-01 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "ADAUSD": {
+     "bars": 411670,
+     "minutes": 515210,
+     "frac": 0.799,
+     "from": "2026-01-01 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "NEARUSD": {
+     "bars": 316028,
+     "minutes": 515210,
+     "frac": 0.6134,
+     "from": "2026-01-01 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "SOLUSD": {
+     "bars": 512719,
+     "minutes": 515210,
+     "frac": 0.9952,
+     "from": "2026-01-01 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "UNIUSD": {
+     "bars": 270323,
+     "minutes": 515210,
+     "frac": 0.5247,
+     "from": "2026-01-01 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "XRPUSD": {
+     "bars": 510555,
+     "minutes": 515210,
+     "frac": 0.991,
+     "from": "2026-01-01 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "SUIUSD": {
+     "bars": 374358,
+     "minutes": 515210,
+     "frac": 0.7266,
+     "from": "2026-01-01 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "TAOUSD": {
+     "bars": 392988,
+     "minutes": 515210,
+     "frac": 0.7628,
+     "from": "2026-01-01 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "TRXUSD": {
+     "bars": 391253,
+     "minutes": 515210,
+     "frac": 0.7594,
+     "from": "2026-01-01 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "HYPEUSD": {
+     "bars": 382470,
+     "minutes": 515210,
+     "frac": 0.7424,
+     "from": "2026-01-01 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "ZECUSD": {
+     "bars": 416334,
+     "minutes": 515210,
+     "frac": 0.8081,
+     "from": "2026-01-01 00:00",
+     "to": "2026-12-24 18:49"
+    }
+   },
+   "candidate_trades": 16859,
+   "tiers": [
+    {
+     "key": "t1k_1",
+     "label": "$1,000 \u00b7 1 slot all-in ($1,000)",
+     "start": 1000.0,
+     "target": 1120.0,
+     "floor": 970.0,
+     "slots": 1,
+     "slot_usd": 1000.0,
+     "contests_run": 72,
+     "contests_passed": 21,
+     "pass_rate_pct": 29.17,
+     "median_days_to_pass": 9.77,
+     "worst_days_to_pass": 40.81,
+     "best_days_to_pass": 0.87,
+     "worst_single_loss_usd": -38.54,
+     "net_usd_whole_tape": -1225.39,
+     "trades_per_day": 4.12,
+     "trades": 1474,
+     "win_rate_pct": 42.74,
+     "runs_hitting_floor": 51,
+     "runs_no_target": 0,
+     "outcomes": {
+      "time": 91,
+      "stop": 785,
+      "goal": 598
+     },
+     "capped_trades": 0,
+     "capped_coins": [],
+     "avg_notional_usd": 1000.0,
+     "starts_rows": [
+      {
+       "start_day": 0,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 3157,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 954.85
+      },
+      {
+       "start_day": 5,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 8120,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 967.24
+      },
+      {
+       "start_day": 10,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 40699,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 957.25
+      },
+      {
+       "start_day": 15,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 37869,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 967.89
+      },
+      {
+       "start_day": 20,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 38405,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 968.97
+      },
+      {
+       "start_day": 25,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 37869,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 961.78
+      },
+      {
+       "start_day": 30,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 44105,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 965.42
+      },
+      {
+       "start_day": 35,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 51161,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 969.95
+      },
+      {
+       "start_day": 40,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 59980,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 969.02
+      },
+      {
+       "start_day": 45,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 65278,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 963.78
+      },
+      {
+       "start_day": 50,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 77967,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 964.15
+      },
+      {
+       "start_day": 55,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 80017,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 961.79
+      },
+      {
+       "start_day": 60,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 86744,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 967.75
+      },
+      {
+       "start_day": 65,
+       "pass": true,
+       "result": "PASS",
+       "minute": 107665,
+       "days": 9.7674,
+       "floor_touch": null,
+       "worst_balance": 975.34
+      },
+      {
+       "start_day": 70,
+       "pass": true,
+       "result": "PASS",
+       "minute": 107709,
+       "days": 4.7979,
+       "floor_touch": null,
+       "worst_balance": 973.34
+      },
+      {
+       "start_day": 75,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 117380,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 969.1
+      },
+      {
+       "start_day": 80,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 116945,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 967.78
+      },
+      {
+       "start_day": 85,
+       "pass": true,
+       "result": "PASS",
+       "minute": 139620,
+       "days": 11.9583,
+       "floor_touch": null,
+       "worst_balance": 992.93
+      },
+      {
+       "start_day": 90,
+       "pass": true,
+       "result": "PASS",
+       "minute": 142108,
+       "days": 8.6861,
+       "floor_touch": null,
+       "worst_balance": 976.5
+      },
+      {
+       "start_day": 95,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 138528,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 969.79
+      },
+      {
+       "start_day": 100,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 147243,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 966.73
+      },
+      {
+       "start_day": 105,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 162072,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 948.54
+      },
+      {
+       "start_day": 110,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 162072,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 960.94
+      },
+      {
+       "start_day": 115,
+       "pass": true,
+       "result": "PASS",
+       "minute": 180484,
+       "days": 10.3361,
+       "floor_touch": null,
+       "worst_balance": 974.61
+      },
+      {
+       "start_day": 120,
+       "pass": true,
+       "result": "PASS",
+       "minute": 180484,
+       "days": 5.3361,
+       "floor_touch": null,
+       "worst_balance": 974.61
+      },
+      {
+       "start_day": 125,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 184229,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 969.63
+      },
+      {
+       "start_day": 130,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 187590,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 966.93
+      },
+      {
+       "start_day": 135,
+       "pass": true,
+       "result": "PASS",
+       "minute": 203505,
+       "days": 6.3229,
+       "floor_touch": null,
+       "worst_balance": 989.71
+      },
+      {
+       "start_day": 140,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 201740,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 968.0
+      },
+      {
+       "start_day": 145,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 217347,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 962.53
+      },
+      {
+       "start_day": 150,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 217347,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 960.88
+      },
+      {
+       "start_day": 155,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 223228,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 966.72
+      },
+      {
+       "start_day": 160,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 230492,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 963.51
+      },
+      {
+       "start_day": 165,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 245694,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 968.92
+      },
+      {
+       "start_day": 170,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 251661,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 963.21
+      },
+      {
+       "start_day": 175,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 252860,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 968.21
+      },
+      {
+       "start_day": 180,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 261563,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 969.28
+      },
+      {
+       "start_day": 185,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 280112,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 965.33
+      },
+      {
+       "start_day": 190,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332361,
+       "days": 40.8062,
+       "floor_touch": null,
+       "worst_balance": 979.91
+      },
+      {
+       "start_day": 195,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332451,
+       "days": 35.8687,
+       "floor_touch": null,
+       "worst_balance": 981.14
+      },
+      {
+       "start_day": 200,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332451,
+       "days": 30.8687,
+       "floor_touch": null,
+       "worst_balance": 977.74
+      },
+      {
+       "start_day": 205,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332451,
+       "days": 25.8687,
+       "floor_touch": null,
+       "worst_balance": 978.54
+      },
+      {
+       "start_day": 210,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332451,
+       "days": 20.8687,
+       "floor_touch": null,
+       "worst_balance": 975.14
+      },
+      {
+       "start_day": 215,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332388,
+       "days": 15.825,
+       "floor_touch": null,
+       "worst_balance": 996.84
+      },
+      {
+       "start_day": 220,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 325614,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 967.36
+      },
+      {
+       "start_day": 225,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332464,
+       "days": 5.8778,
+       "floor_touch": null,
+       "worst_balance": 978.67
+      },
+      {
+       "start_day": 230,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332451,
+       "days": 0.8688,
+       "floor_touch": null,
+       "worst_balance": 998.0
+      },
+      {
+       "start_day": 235,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 339272,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 968.32
+      },
+      {
+       "start_day": 240,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 349485,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 959.38
+      },
+      {
+       "start_day": 245,
+       "pass": true,
+       "result": "PASS",
+       "minute": 362083,
+       "days": 6.4465,
+       "floor_touch": null,
+       "worst_balance": 985.34
+      },
+      {
+       "start_day": 250,
+       "pass": true,
+       "result": "PASS",
+       "minute": 365162,
+       "days": 3.5847,
+       "floor_touch": null,
+       "worst_balance": 986.79
+      },
+      {
+       "start_day": 255,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 368976,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 968.28
+      },
+      {
+       "start_day": 260,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 374996,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 960.67
+      },
+      {
+       "start_day": 265,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 382098,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 959.37
+      },
+      {
+       "start_day": 270,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 389786,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 968.13
+      },
+      {
+       "start_day": 275,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 403274,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 967.62
+      },
+      {
+       "start_day": 280,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 403521,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 968.1
+      },
+      {
+       "start_day": 285,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 413447,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 963.82
+      },
+      {
+       "start_day": 290,
+       "pass": true,
+       "result": "PASS",
+       "minute": 434349,
+       "days": 11.6312,
+       "floor_touch": null,
+       "worst_balance": 998.68
+      },
+      {
+       "start_day": 295,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 434072,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 968.91
+      },
+      {
+       "start_day": 300,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 434768,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 961.99
+      },
+      {
+       "start_day": 305,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 449231,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 968.85
+      },
+      {
+       "start_day": 310,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 449231,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 967.53
+      },
+      {
+       "start_day": 315,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 457778,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 962.74
+      },
+      {
+       "start_day": 320,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 461774,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 965.93
+      },
+      {
+       "start_day": 325,
+       "pass": true,
+       "result": "PASS",
+       "minute": 483638,
+       "days": 10.8597,
+       "floor_touch": null,
+       "worst_balance": 989.07
+      },
+      {
+       "start_day": 330,
+       "pass": true,
+       "result": "PASS",
+       "minute": 483638,
+       "days": 5.8597,
+       "floor_touch": null,
+       "worst_balance": 986.51
+      },
+      {
+       "start_day": 335,
+       "pass": true,
+       "result": "PASS",
+       "minute": 484983,
+       "days": 1.7937,
+       "floor_touch": null,
+       "worst_balance": 995.6
+      },
+      {
+       "start_day": 340,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 489894,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 963.29
+      },
+      {
+       "start_day": 345,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 498563,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 968.63
+      },
+      {
+       "start_day": 350,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 509152,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 963.42
+      },
+      {
+       "start_day": 355,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 512393,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 965.53
+      }
+     ]
+    },
+    {
+     "key": "t10k_1",
+     "label": "$10,000 \u00b7 1 slot all-in ($10,000)",
+     "start": 10000.0,
+     "target": 11200.0,
+     "floor": 9700.0,
+     "slots": 1,
+     "slot_usd": 10000.0,
+     "contests_run": 72,
+     "contests_passed": 24,
+     "pass_rate_pct": 33.33,
+     "median_days_to_pass": 10.61,
+     "worst_days_to_pass": 50.64,
+     "best_days_to_pass": 0.87,
+     "worst_single_loss_usd": -243.65,
+     "net_usd_whole_tape": -8470.5,
+     "trades_per_day": 4.12,
+     "trades": 1474,
+     "win_rate_pct": 42.74,
+     "runs_hitting_floor": 48,
+     "runs_no_target": 0,
+     "outcomes": {
+      "time": 91,
+      "stop": 785,
+      "goal": 598
+     },
+     "capped_trades": 351,
+     "capped_coins": [
+      {
+       "coin": "ADAUSD",
+       "trades": 38,
+       "capped_trades": 38,
+       "median_depth_usd": 6712.62,
+       "median_notional_usd": 6712.62
+      },
+      {
+       "coin": "AVAXUSD",
+       "trades": 38,
+       "capped_trades": 38,
+       "median_depth_usd": 3907.54,
+       "median_notional_usd": 3907.54
+      },
+      {
+       "coin": "TAOUSD",
+       "trades": 130,
+       "capped_trades": 130,
+       "median_depth_usd": 8022.6,
+       "median_notional_usd": 8022.6
+      },
+      {
+       "coin": "TRXUSD",
+       "trades": 21,
+       "capped_trades": 21,
+       "median_depth_usd": 2088.77,
+       "median_notional_usd": 2088.77
+      },
+      {
+       "coin": "UNIUSD",
+       "trades": 124,
+       "capped_trades": 124,
+       "median_depth_usd": 4053.3,
+       "median_notional_usd": 4053.3
+      }
+     ],
+     "avg_notional_usd": 8970.81,
+     "starts_rows": [
+      {
+       "start_day": 0,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 3157,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9613.91
+      },
+      {
+       "start_day": 5,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 8494,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9605.27
+      },
+      {
+       "start_day": 10,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 40609,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9627.56
+      },
+      {
+       "start_day": 15,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 37869,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9624.93
+      },
+      {
+       "start_day": 20,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 38405,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9635.79
+      },
+      {
+       "start_day": 25,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 37869,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9664.93
+      },
+      {
+       "start_day": 30,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 44255,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9528.39
+      },
+      {
+       "start_day": 35,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 51161,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9699.53
+      },
+      {
+       "start_day": 40,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 60093,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9686.59
+      },
+      {
+       "start_day": 45,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 65278,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9637.82
+      },
+      {
+       "start_day": 50,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 79272,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9652.26
+      },
+      {
+       "start_day": 55,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 80101,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9631.31
+      },
+      {
+       "start_day": 60,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 86744,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9677.49
+      },
+      {
+       "start_day": 65,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 106435,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9692.46
+      },
+      {
+       "start_day": 70,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 106492,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9667.26
+      },
+      {
+       "start_day": 75,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 117305,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9693.26
+      },
+      {
+       "start_day": 80,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 119301,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9544.56
+      },
+      {
+       "start_day": 85,
+       "pass": true,
+       "result": "PASS",
+       "minute": 139620,
+       "days": 11.9583,
+       "floor_touch": null,
+       "worst_balance": 9943.27
+      },
+      {
+       "start_day": 90,
+       "pass": true,
+       "result": "PASS",
+       "minute": 139645,
+       "days": 6.9757,
+       "floor_touch": null,
+       "worst_balance": 9827.54
+      },
+      {
+       "start_day": 95,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 139169,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9673.5
+      },
+      {
+       "start_day": 100,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 147243,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9698.57
+      },
+      {
+       "start_day": 105,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 162072,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9516.65
+      },
+      {
+       "start_day": 110,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 162072,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9609.41
+      },
+      {
+       "start_day": 115,
+       "pass": true,
+       "result": "PASS",
+       "minute": 180484,
+       "days": 10.3361,
+       "floor_touch": null,
+       "worst_balance": 9775.4
+      },
+      {
+       "start_day": 120,
+       "pass": true,
+       "result": "PASS",
+       "minute": 180484,
+       "days": 5.3361,
+       "floor_touch": null,
+       "worst_balance": 9775.4
+      },
+      {
+       "start_day": 125,
+       "pass": true,
+       "result": "PASS",
+       "minute": 186780,
+       "days": 4.7083,
+       "floor_touch": null,
+       "worst_balance": 9855.88
+      },
+      {
+       "start_day": 130,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 187590,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9669.33
+      },
+      {
+       "start_day": 135,
+       "pass": true,
+       "result": "PASS",
+       "minute": 203505,
+       "days": 6.3229,
+       "floor_touch": null,
+       "worst_balance": 9897.09
+      },
+      {
+       "start_day": 140,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 201740,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9679.95
+      },
+      {
+       "start_day": 145,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 217347,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9656.57
+      },
+      {
+       "start_day": 150,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 217347,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9608.84
+      },
+      {
+       "start_day": 155,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 223228,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9667.22
+      },
+      {
+       "start_day": 160,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 230492,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9635.12
+      },
+      {
+       "start_day": 165,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 252966,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9632.73
+      },
+      {
+       "start_day": 170,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 248117,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9692.18
+      },
+      {
+       "start_day": 175,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 252966,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9648.03
+      },
+      {
+       "start_day": 180,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332127,
+       "days": 50.6437,
+       "floor_touch": null,
+       "worst_balance": 9774.28
+      },
+      {
+       "start_day": 185,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332361,
+       "days": 45.8062,
+       "floor_touch": null,
+       "worst_balance": 9890.09
+      },
+      {
+       "start_day": 190,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332361,
+       "days": 40.8062,
+       "floor_touch": null,
+       "worst_balance": 9799.08
+      },
+      {
+       "start_day": 195,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332464,
+       "days": 35.8778,
+       "floor_touch": null,
+       "worst_balance": 9804.87
+      },
+      {
+       "start_day": 200,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332464,
+       "days": 30.8778,
+       "floor_touch": null,
+       "worst_balance": 9770.87
+      },
+      {
+       "start_day": 205,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332464,
+       "days": 25.8778,
+       "floor_touch": null,
+       "worst_balance": 9778.87
+      },
+      {
+       "start_day": 210,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332464,
+       "days": 20.8778,
+       "floor_touch": null,
+       "worst_balance": 9809.9
+      },
+      {
+       "start_day": 215,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332451,
+       "days": 15.8688,
+       "floor_touch": null,
+       "worst_balance": 9987.67
+      },
+      {
+       "start_day": 220,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332464,
+       "days": 10.8778,
+       "floor_touch": null,
+       "worst_balance": 9724.99
+      },
+      {
+       "start_day": 225,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332451,
+       "days": 5.8688,
+       "floor_touch": null,
+       "worst_balance": 9882.99
+      },
+      {
+       "start_day": 230,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332451,
+       "days": 0.8688,
+       "floor_touch": null,
+       "worst_balance": 9979.97
+      },
+      {
+       "start_day": 235,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 339272,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9683.18
+      },
+      {
+       "start_day": 240,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 349495,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9650.57
+      },
+      {
+       "start_day": 245,
+       "pass": true,
+       "result": "PASS",
+       "minute": 365078,
+       "days": 8.5264,
+       "floor_touch": null,
+       "worst_balance": 9899.22
+      },
+      {
+       "start_day": 250,
+       "pass": true,
+       "result": "PASS",
+       "minute": 365162,
+       "days": 3.5847,
+       "floor_touch": null,
+       "worst_balance": 9867.91
+      },
+      {
+       "start_day": 255,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 368976,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9682.79
+      },
+      {
+       "start_day": 260,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 375100,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9570.56
+      },
+      {
+       "start_day": 265,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 382098,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9667.45
+      },
+      {
+       "start_day": 270,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 390456,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9566.31
+      },
+      {
+       "start_day": 275,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 403521,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9569.39
+      },
+      {
+       "start_day": 280,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 403521,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9681.0
+      },
+      {
+       "start_day": 285,
+       "pass": true,
+       "result": "PASS",
+       "minute": 434105,
+       "days": 16.4618,
+       "floor_touch": null,
+       "worst_balance": 9732.17
+      },
+      {
+       "start_day": 290,
+       "pass": true,
+       "result": "PASS",
+       "minute": 434152,
+       "days": 11.4944,
+       "floor_touch": null,
+       "worst_balance": 9986.8
+      },
+      {
+       "start_day": 295,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 434072,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9689.09
+      },
+      {
+       "start_day": 300,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 453143,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9522.97
+      },
+      {
+       "start_day": 305,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 449231,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9688.47
+      },
+      {
+       "start_day": 310,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 449231,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9675.3
+      },
+      {
+       "start_day": 315,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 466220,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9661.19
+      },
+      {
+       "start_day": 320,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 461774,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9659.28
+      },
+      {
+       "start_day": 325,
+       "pass": true,
+       "result": "PASS",
+       "minute": 481165,
+       "days": 9.1424,
+       "floor_touch": null,
+       "worst_balance": 9891.35
+      },
+      {
+       "start_day": 330,
+       "pass": true,
+       "result": "PASS",
+       "minute": 483638,
+       "days": 5.8597,
+       "floor_touch": null,
+       "worst_balance": 9865.07
+      },
+      {
+       "start_day": 335,
+       "pass": true,
+       "result": "PASS",
+       "minute": 484983,
+       "days": 1.7937,
+       "floor_touch": null,
+       "worst_balance": 9956.03
+      },
+      {
+       "start_day": 340,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 489894,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9632.92
+      },
+      {
+       "start_day": 345,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 512393,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9619.45
+      },
+      {
+       "start_day": 350,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 509152,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9635.75
+      },
+      {
+       "start_day": 355,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 512393,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9655.29
+      }
+     ]
+    },
+    {
+     "key": "t10k_2x5k",
+     "label": "$10,000 \u00b7 2 slots x $5,000",
+     "start": 10000.0,
+     "target": 11200.0,
+     "floor": 9700.0,
+     "slots": 2,
+     "slot_usd": 5000.0,
+     "contests_run": 72,
+     "contests_passed": 21,
+     "pass_rate_pct": 29.17,
+     "median_days_to_pass": 8.8,
+     "worst_days_to_pass": 50.88,
+     "best_days_to_pass": 1.58,
+     "worst_single_loss_usd": -121.82,
+     "net_usd_whole_tape": -11332.06,
+     "trades_per_day": 7.37,
+     "trades": 2637,
+     "win_rate_pct": 42.59,
+     "runs_hitting_floor": 51,
+     "runs_no_target": 0,
+     "outcomes": {
+      "time": 158,
+      "stop": 1419,
+      "goal": 1060
+     },
+     "capped_trades": 327,
+     "capped_coins": [
+      {
+       "coin": "AVAXUSD",
+       "trades": 79,
+       "capped_trades": 79,
+       "median_depth_usd": 3907.54,
+       "median_notional_usd": 3907.54
+      },
+      {
+       "coin": "TRXUSD",
+       "trades": 28,
+       "capped_trades": 28,
+       "median_depth_usd": 2088.77,
+       "median_notional_usd": 2088.77
+      },
+      {
+       "coin": "UNIUSD",
+       "trades": 220,
+       "capped_trades": 220,
+       "median_depth_usd": 4053.3,
+       "median_notional_usd": 4053.3
+      }
+     ],
+     "avg_notional_usd": 4857.38,
+     "starts_rows": [
+      {
+       "start_day": 0,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 6936,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9656.97
+      },
+      {
+       "start_day": 5,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 8121,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9667.24
+      },
+      {
+       "start_day": 10,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 40699,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9688.64
+      },
+      {
+       "start_day": 15,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 28012,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9694.94
+      },
+      {
+       "start_day": 20,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 40609,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9696.38
+      },
+      {
+       "start_day": 25,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 38405,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9651.81
+      },
+      {
+       "start_day": 30,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 44255,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9649.7
+      },
+      {
+       "start_day": 35,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 51424,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9682.27
+      },
+      {
+       "start_day": 40,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 59984,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9668.25
+      },
+      {
+       "start_day": 45,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 66250,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9649.33
+      },
+      {
+       "start_day": 50,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 77084,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9683.98
+      },
+      {
+       "start_day": 55,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 80143,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9672.68
+      },
+      {
+       "start_day": 60,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 86747,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9677.5
+      },
+      {
+       "start_day": 65,
+       "pass": true,
+       "result": "PASS",
+       "minute": 109083,
+       "days": 10.7521,
+       "floor_touch": null,
+       "worst_balance": 9937.87
+      },
+      {
+       "start_day": 70,
+       "pass": true,
+       "result": "PASS",
+       "minute": 109100,
+       "days": 5.7639,
+       "floor_touch": null,
+       "worst_balance": 9773.75
+      },
+      {
+       "start_day": 75,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 121805,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9675.02
+      },
+      {
+       "start_day": 80,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 119342,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9650.45
+      },
+      {
+       "start_day": 85,
+       "pass": true,
+       "result": "PASS",
+       "minute": 139645,
+       "days": 11.9757,
+       "floor_touch": null,
+       "worst_balance": 9879.42
+      },
+      {
+       "start_day": 90,
+       "pass": true,
+       "result": "PASS",
+       "minute": 142275,
+       "days": 8.8021,
+       "floor_touch": null,
+       "worst_balance": 9907.63
+      },
+      {
+       "start_day": 95,
+       "pass": true,
+       "result": "PASS",
+       "minute": 142305,
+       "days": 3.8229,
+       "floor_touch": null,
+       "worst_balance": 9715.63
+      },
+      {
+       "start_day": 100,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 147244,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9670.07
+      },
+      {
+       "start_day": 105,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 162072,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9600.7
+      },
+      {
+       "start_day": 110,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 162447,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9685.72
+      },
+      {
+       "start_day": 115,
+       "pass": true,
+       "result": "PASS",
+       "minute": 180637,
+       "days": 10.4424,
+       "floor_touch": null,
+       "worst_balance": 9913.61
+      },
+      {
+       "start_day": 120,
+       "pass": true,
+       "result": "PASS",
+       "minute": 180637,
+       "days": 5.4424,
+       "floor_touch": null,
+       "worst_balance": 9913.61
+      },
+      {
+       "start_day": 125,
+       "pass": true,
+       "result": "PASS",
+       "minute": 186755,
+       "days": 4.691,
+       "floor_touch": null,
+       "worst_balance": 9946.41
+      },
+      {
+       "start_day": 130,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 187591,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9675.33
+      },
+      {
+       "start_day": 135,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 205030,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9667.92
+      },
+      {
+       "start_day": 140,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 201742,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9681.68
+      },
+      {
+       "start_day": 145,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 214023,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9688.1
+      },
+      {
+       "start_day": 150,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 217348,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9644.12
+      },
+      {
+       "start_day": 155,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 223229,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9661.37
+      },
+      {
+       "start_day": 160,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 230493,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9643.86
+      },
+      {
+       "start_day": 165,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 251661,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9655.15
+      },
+      {
+       "start_day": 170,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 251661,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9673.09
+      },
+      {
+       "start_day": 175,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 252966,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9630.57
+      },
+      {
+       "start_day": 180,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332464,
+       "days": 50.8778,
+       "floor_touch": null,
+       "worst_balance": 9846.42
+      },
+      {
+       "start_day": 185,
+       "pass": true,
+       "result": "PASS",
+       "minute": 334399,
+       "days": 47.2215,
+       "floor_touch": null,
+       "worst_balance": 9760.42
+      },
+      {
+       "start_day": 190,
+       "pass": true,
+       "result": "PASS",
+       "minute": 334399,
+       "days": 42.2215,
+       "floor_touch": null,
+       "worst_balance": 9816.08
+      },
+      {
+       "start_day": 195,
+       "pass": true,
+       "result": "PASS",
+       "minute": 334399,
+       "days": 37.2215,
+       "floor_touch": null,
+       "worst_balance": 9782.01
+      },
+      {
+       "start_day": 200,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 309700,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9689.79
+      },
+      {
+       "start_day": 205,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 309700,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9693.79
+      },
+      {
+       "start_day": 210,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 313364,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9680.96
+      },
+      {
+       "start_day": 215,
+       "pass": true,
+       "result": "PASS",
+       "minute": 334397,
+       "days": 17.2201,
+       "floor_touch": null,
+       "worst_balance": 9900.43
+      },
+      {
+       "start_day": 220,
+       "pass": true,
+       "result": "PASS",
+       "minute": 334399,
+       "days": 12.2215,
+       "floor_touch": null,
+       "worst_balance": 9849.9
+      },
+      {
+       "start_day": 225,
+       "pass": true,
+       "result": "PASS",
+       "minute": 334399,
+       "days": 7.2215,
+       "floor_touch": null,
+       "worst_balance": 9832.9
+      },
+      {
+       "start_day": 230,
+       "pass": true,
+       "result": "PASS",
+       "minute": 333473,
+       "days": 1.5785,
+       "floor_touch": null,
+       "worst_balance": 9988.7
+      },
+      {
+       "start_day": 235,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 339273,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9674.61
+      },
+      {
+       "start_day": 240,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 351508,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9687.12
+      },
+      {
+       "start_day": 245,
+       "pass": true,
+       "result": "PASS",
+       "minute": 365078,
+       "days": 8.5264,
+       "floor_touch": null,
+       "worst_balance": 9857.68
+      },
+      {
+       "start_day": 250,
+       "pass": true,
+       "result": "PASS",
+       "minute": 365162,
+       "days": 3.5847,
+       "floor_touch": null,
+       "worst_balance": 9923.87
+      },
+      {
+       "start_day": 255,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 369451,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9690.77
+      },
+      {
+       "start_day": 260,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 374996,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9677.31
+      },
+      {
+       "start_day": 265,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 381918,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9657.76
+      },
+      {
+       "start_day": 270,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 389786,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9680.39
+      },
+      {
+       "start_day": 275,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 403525,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9667.49
+      },
+      {
+       "start_day": 280,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 404179,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9675.08
+      },
+      {
+       "start_day": 285,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 413447,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9620.77
+      },
+      {
+       "start_day": 290,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 442323,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9685.44
+      },
+      {
+       "start_day": 295,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 429641,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9685.05
+      },
+      {
+       "start_day": 300,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 442323,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9661.51
+      },
+      {
+       "start_day": 305,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 453095,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9656.0
+      },
+      {
+       "start_day": 310,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 451771,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9692.36
+      },
+      {
+       "start_day": 315,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 457779,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9686.82
+      },
+      {
+       "start_day": 320,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 466222,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9626.63
+      },
+      {
+       "start_day": 325,
+       "pass": true,
+       "result": "PASS",
+       "minute": 483651,
+       "days": 10.8688,
+       "floor_touch": null,
+       "worst_balance": 9906.1
+      },
+      {
+       "start_day": 330,
+       "pass": true,
+       "result": "PASS",
+       "minute": 484773,
+       "days": 6.6479,
+       "floor_touch": null,
+       "worst_balance": 9884.6
+      },
+      {
+       "start_day": 335,
+       "pass": true,
+       "result": "PASS",
+       "minute": 486090,
+       "days": 2.5625,
+       "floor_touch": null,
+       "worst_balance": 9966.53
+      },
+      {
+       "start_day": 340,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 490181,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9669.4
+      },
+      {
+       "start_day": 345,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 500505,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9645.33
+      },
+      {
+       "start_day": 350,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 509153,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9661.05
+      },
+      {
+       "start_day": 355,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 512394,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9676.72
+      }
+     ]
+    },
+    {
+     "key": "t25k_1",
+     "label": "$25,000 \u00b7 1 slot all-in ($25,000)",
+     "start": 25000.0,
+     "target": 28000.0,
+     "floor": 24250.0,
+     "slots": 1,
+     "slot_usd": 25000.0,
+     "contests_run": 72,
+     "contests_passed": 25,
+     "pass_rate_pct": 34.72,
+     "median_days_to_pass": 10.88,
+     "worst_days_to_pass": 50.8,
+     "best_days_to_pass": 0.88,
+     "worst_single_loss_usd": -529.77,
+     "net_usd_whole_tape": -20502.72,
+     "trades_per_day": 4.12,
+     "trades": 1474,
+     "win_rate_pct": 42.74,
+     "runs_hitting_floor": 47,
+     "runs_no_target": 0,
+     "outcomes": {
+      "time": 91,
+      "stop": 785,
+      "goal": 598
+     },
+     "capped_trades": 886,
+     "capped_coins": [
+      {
+       "coin": "ADAUSD",
+       "trades": 38,
+       "capped_trades": 38,
+       "median_depth_usd": 6712.62,
+       "median_notional_usd": 6712.62
+      },
+      {
+       "coin": "AVAXUSD",
+       "trades": 38,
+       "capped_trades": 38,
+       "median_depth_usd": 3907.54,
+       "median_notional_usd": 3907.54
+      },
+      {
+       "coin": "HYPEUSD",
+       "trades": 142,
+       "capped_trades": 142,
+       "median_depth_usd": 15990.62,
+       "median_notional_usd": 15990.62
+      },
+      {
+       "coin": "NEARUSD",
+       "trades": 328,
+       "capped_trades": 328,
+       "median_depth_usd": 21037.93,
+       "median_notional_usd": 21037.93
+      },
+      {
+       "coin": "SUIUSD",
+       "trades": 65,
+       "capped_trades": 65,
+       "median_depth_usd": 10546.23,
+       "median_notional_usd": 10546.23
+      },
+      {
+       "coin": "TAOUSD",
+       "trades": 130,
+       "capped_trades": 130,
+       "median_depth_usd": 8022.6,
+       "median_notional_usd": 8022.6
+      },
+      {
+       "coin": "TRXUSD",
+       "trades": 21,
+       "capped_trades": 21,
+       "median_depth_usd": 2088.77,
+       "median_notional_usd": 2088.77
+      },
+      {
+       "coin": "UNIUSD",
+       "trades": 124,
+       "capped_trades": 124,
+       "median_depth_usd": 4053.3,
+       "median_notional_usd": 4053.3
+      }
+     ],
+     "avg_notional_usd": 18011.93,
+     "starts_rows": [
+      {
+       "start_day": 0,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 6936,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24216.7
+      },
+      {
+       "start_day": 5,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 9141,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24216.67
+      },
+      {
+       "start_day": 10,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 38405,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24228.61
+      },
+      {
+       "start_day": 15,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 36265,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24006.74
+      },
+      {
+       "start_day": 20,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 37869,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24057.56
+      },
+      {
+       "start_day": 25,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 37869,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24210.54
+      },
+      {
+       "start_day": 30,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 44255,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24078.96
+      },
+      {
+       "start_day": 35,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 51453,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24148.32
+      },
+      {
+       "start_day": 40,
+       "pass": true,
+       "result": "PASS",
+       "minute": 64546,
+       "days": 4.8236,
+       "floor_touch": null,
+       "worst_balance": 24267.74
+      },
+      {
+       "start_day": 45,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 65278,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24094.55
+      },
+      {
+       "start_day": 50,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 80017,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24027.61
+      },
+      {
+       "start_day": 55,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 83988,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 23986.7
+      },
+      {
+       "start_day": 60,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 86803,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24006.91
+      },
+      {
+       "start_day": 65,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 105662,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24183.51
+      },
+      {
+       "start_day": 70,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 106435,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 23985.83
+      },
+      {
+       "start_day": 75,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 119341,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24065.03
+      },
+      {
+       "start_day": 80,
+       "pass": true,
+       "result": "PASS",
+       "minute": 142108,
+       "days": 18.6861,
+       "floor_touch": null,
+       "worst_balance": 24369.28
+      },
+      {
+       "start_day": 85,
+       "pass": true,
+       "result": "PASS",
+       "minute": 139645,
+       "days": 11.9757,
+       "floor_touch": null,
+       "worst_balance": 24827.45
+      },
+      {
+       "start_day": 90,
+       "pass": true,
+       "result": "PASS",
+       "minute": 142275,
+       "days": 8.8021,
+       "floor_touch": null,
+       "worst_balance": 24434.45
+      },
+      {
+       "start_day": 95,
+       "pass": true,
+       "result": "PASS",
+       "minute": 142275,
+       "days": 3.8021,
+       "floor_touch": null,
+       "worst_balance": 24280.42
+      },
+      {
+       "start_day": 100,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 148197,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24176.24
+      },
+      {
+       "start_day": 105,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 162072,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 23981.77
+      },
+      {
+       "start_day": 110,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 162072,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24023.52
+      },
+      {
+       "start_day": 115,
+       "pass": true,
+       "result": "PASS",
+       "minute": 180484,
+       "days": 10.3361,
+       "floor_touch": null,
+       "worst_balance": 24605.03
+      },
+      {
+       "start_day": 120,
+       "pass": true,
+       "result": "PASS",
+       "minute": 180484,
+       "days": 5.3361,
+       "floor_touch": null,
+       "worst_balance": 24605.03
+      },
+      {
+       "start_day": 125,
+       "pass": true,
+       "result": "PASS",
+       "minute": 201332,
+       "days": 14.8139,
+       "floor_touch": null,
+       "worst_balance": 24732.06
+      },
+      {
+       "start_day": 130,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 192248,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24231.34
+      },
+      {
+       "start_day": 135,
+       "pass": true,
+       "result": "PASS",
+       "minute": 203505,
+       "days": 6.3229,
+       "floor_touch": null,
+       "worst_balance": 24742.73
+      },
+      {
+       "start_day": 140,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 202507,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24152.65
+      },
+      {
+       "start_day": 145,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 217347,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24144.63
+      },
+      {
+       "start_day": 150,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 217347,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24171.86
+      },
+      {
+       "start_day": 155,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 223228,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24237.3
+      },
+      {
+       "start_day": 160,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 230492,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24169.77
+      },
+      {
+       "start_day": 165,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 252966,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24247.47
+      },
+      {
+       "start_day": 170,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 252966,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24026.26
+      },
+      {
+       "start_day": 175,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 253410,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24215.57
+      },
+      {
+       "start_day": 180,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332355,
+       "days": 50.8021,
+       "floor_touch": null,
+       "worst_balance": 24774.28
+      },
+      {
+       "start_day": 185,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332451,
+       "days": 45.8687,
+       "floor_touch": null,
+       "worst_balance": 24768.77
+      },
+      {
+       "start_day": 190,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332464,
+       "days": 40.8778,
+       "floor_touch": null,
+       "worst_balance": 24497.69
+      },
+      {
+       "start_day": 195,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332467,
+       "days": 35.8799,
+       "floor_touch": null,
+       "worst_balance": 24446.65
+      },
+      {
+       "start_day": 200,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332467,
+       "days": 30.8799,
+       "floor_touch": null,
+       "worst_balance": 24361.65
+      },
+      {
+       "start_day": 205,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332467,
+       "days": 25.8799,
+       "floor_touch": null,
+       "worst_balance": 24374.45
+      },
+      {
+       "start_day": 210,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332467,
+       "days": 20.8799,
+       "floor_touch": null,
+       "worst_balance": 24405.48
+      },
+      {
+       "start_day": 215,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332467,
+       "days": 15.8799,
+       "floor_touch": null,
+       "worst_balance": 24679.8
+      },
+      {
+       "start_day": 220,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332467,
+       "days": 10.8799,
+       "floor_touch": null,
+       "worst_balance": 24405.1
+      },
+      {
+       "start_day": 225,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332467,
+       "days": 5.8799,
+       "floor_touch": null,
+       "worst_balance": 24800.1
+      },
+      {
+       "start_day": 230,
+       "pass": true,
+       "result": "PASS",
+       "minute": 332464,
+       "days": 0.8778,
+       "floor_touch": null,
+       "worst_balance": 24949.92
+      },
+      {
+       "start_day": 235,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 339329,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 23855.13
+      },
+      {
+       "start_day": 240,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 350625,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24231.33
+      },
+      {
+       "start_day": 245,
+       "pass": true,
+       "result": "PASS",
+       "minute": 365162,
+       "days": 8.5847,
+       "floor_touch": null,
+       "worst_balance": 24809.09
+      },
+      {
+       "start_day": 250,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 373913,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24220.33
+      },
+      {
+       "start_day": 255,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 369451,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 23911.45
+      },
+      {
+       "start_day": 260,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 375100,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24246.09
+      },
+      {
+       "start_day": 265,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 382725,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24234.49
+      },
+      {
+       "start_day": 270,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 390456,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24204.68
+      },
+      {
+       "start_day": 275,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 403521,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24175.48
+      },
+      {
+       "start_day": 280,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 404179,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 23895.59
+      },
+      {
+       "start_day": 285,
+       "pass": true,
+       "result": "PASS",
+       "minute": 434408,
+       "days": 16.6722,
+       "floor_touch": null,
+       "worst_balance": 24483.53
+      },
+      {
+       "start_day": 290,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 453143,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24138.34
+      },
+      {
+       "start_day": 295,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 449958,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 23999.16
+      },
+      {
+       "start_day": 300,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 451614,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24161.99
+      },
+      {
+       "start_day": 305,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 449958,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 23845.85
+      },
+      {
+       "start_day": 310,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 449958,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 23839.88
+      },
+      {
+       "start_day": 315,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 466420,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24010.99
+      },
+      {
+       "start_day": 320,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 461774,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24220.6
+      },
+      {
+       "start_day": 325,
+       "pass": true,
+       "result": "PASS",
+       "minute": 481165,
+       "days": 9.1424,
+       "floor_touch": null,
+       "worst_balance": 24728.38
+      },
+      {
+       "start_day": 330,
+       "pass": true,
+       "result": "PASS",
+       "minute": 483651,
+       "days": 5.8688,
+       "floor_touch": null,
+       "worst_balance": 24662.69
+      },
+      {
+       "start_day": 335,
+       "pass": true,
+       "result": "PASS",
+       "minute": 486399,
+       "days": 2.7771,
+       "floor_touch": null,
+       "worst_balance": 24901.31
+      },
+      {
+       "start_day": 340,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 490181,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24026.71
+      },
+      {
+       "start_day": 345,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 512393,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24146.36
+      },
+      {
+       "start_day": 350,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 509152,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24090.91
+      },
+      {
+       "start_day": 355,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 512393,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24138.22
+      }
+     ]
+    },
+    {
+     "key": "t100k_1",
+     "label": "$100,000 \u00b7 1 slot all-in ($100,000)",
+     "start": 100000.0,
+     "target": 112000.0,
+     "floor": 97000.0,
+     "slots": 1,
+     "slot_usd": 100000.0,
+     "contests_run": 72,
+     "contests_passed": 11,
+     "pass_rate_pct": 15.28,
+     "median_days_to_pass": 49.98,
+     "worst_days_to_pass": 64.81,
+     "best_days_to_pass": 28.84,
+     "worst_single_loss_usd": -1580.0,
+     "net_usd_whole_tape": -27605.69,
+     "trades_per_day": 4.12,
+     "trades": 1474,
+     "win_rate_pct": 42.74,
+     "runs_hitting_floor": 56,
+     "runs_no_target": 5,
+     "outcomes": {
+      "time": 91,
+      "stop": 785,
+      "goal": 598
+     },
+     "capped_trades": 1454,
+     "capped_coins": [
+      {
+       "coin": "ADAUSD",
+       "trades": 38,
+       "capped_trades": 38,
+       "median_depth_usd": 6712.62,
+       "median_notional_usd": 6712.62
+      },
+      {
+       "coin": "AVAXUSD",
+       "trades": 38,
+       "capped_trades": 38,
+       "median_depth_usd": 3907.54,
+       "median_notional_usd": 3907.54
+      },
+      {
+       "coin": "ETHUSD",
+       "trades": 32,
+       "capped_trades": 32,
+       "median_depth_usd": 99789.43,
+       "median_notional_usd": 99789.43
+      },
+      {
+       "coin": "HYPEUSD",
+       "trades": 142,
+       "capped_trades": 142,
+       "median_depth_usd": 15990.62,
+       "median_notional_usd": 15990.62
+      },
+      {
+       "coin": "NEARUSD",
+       "trades": 328,
+       "capped_trades": 328,
+       "median_depth_usd": 21037.93,
+       "median_notional_usd": 21037.93
+      },
+      {
+       "coin": "SOLUSD",
+       "trades": 13,
+       "capped_trades": 13,
+       "median_depth_usd": 41722.86,
+       "median_notional_usd": 41722.86
+      },
+      {
+       "coin": "SUIUSD",
+       "trades": 65,
+       "capped_trades": 65,
+       "median_depth_usd": 10546.23,
+       "median_notional_usd": 10546.23
+      },
+      {
+       "coin": "TAOUSD",
+       "trades": 130,
+       "capped_trades": 130,
+       "median_depth_usd": 8022.6,
+       "median_notional_usd": 8022.6
+      },
+      {
+       "coin": "TRXUSD",
+       "trades": 21,
+       "capped_trades": 21,
+       "median_depth_usd": 2088.77,
+       "median_notional_usd": 2088.77
+      },
+      {
+       "coin": "UNIUSD",
+       "trades": 124,
+       "capped_trades": 124,
+       "median_depth_usd": 4053.3,
+       "median_notional_usd": 4053.3
+      },
+      {
+       "coin": "XRPUSD",
+       "trades": 26,
+       "capped_trades": 26,
+       "median_depth_usd": 46652.02,
+       "median_notional_usd": 46652.02
+      },
+      {
+       "coin": "ZECUSD",
+       "trades": 497,
+       "capped_trades": 497,
+       "median_depth_usd": 41954.22,
+       "median_notional_usd": 41954.22
+      }
+     ],
+     "avg_notional_usd": 26899.22,
+     "starts_rows": [
+      {
+       "start_day": 0,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 11913,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96759.82
+      },
+      {
+       "start_day": 5,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 14060,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96366.05
+      },
+      {
+       "start_day": 10,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 46667,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 95863.23
+      },
+      {
+       "start_day": 15,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 38405,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96826.55
+      },
+      {
+       "start_day": 20,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 44255,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96507.08
+      },
+      {
+       "start_day": 25,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 44255,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96932.43
+      },
+      {
+       "start_day": 30,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 46667,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96642.34
+      },
+      {
+       "start_day": 35,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 51643,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96424.9
+      },
+      {
+       "start_day": 40,
+       "pass": true,
+       "result": "PASS",
+       "minute": 142305,
+       "days": 58.8229,
+       "floor_touch": null,
+       "worst_balance": 98110.41
+      },
+      {
+       "start_day": 45,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 67023,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96944.06
+      },
+      {
+       "start_day": 50,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 86803,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96924.91
+      },
+      {
+       "start_day": 55,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 106492,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96102.59
+      },
+      {
+       "start_day": 60,
+       "pass": true,
+       "result": "PASS",
+       "minute": 142326,
+       "days": 38.8375,
+       "floor_touch": null,
+       "worst_balance": 97682.44
+      },
+      {
+       "start_day": 65,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 106492,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96370.82
+      },
+      {
+       "start_day": 70,
+       "pass": true,
+       "result": "PASS",
+       "minute": 142326,
+       "days": 28.8375,
+       "floor_touch": null,
+       "worst_balance": 97012.09
+      },
+      {
+       "start_day": 75,
+       "pass": true,
+       "result": "PASS",
+       "minute": 201332,
+       "days": 64.8139,
+       "floor_touch": null,
+       "worst_balance": 98963.44
+      },
+      {
+       "start_day": 80,
+       "pass": true,
+       "result": "PASS",
+       "minute": 187168,
+       "days": 49.9778,
+       "floor_touch": null,
+       "worst_balance": 99420.28
+      },
+      {
+       "start_day": 85,
+       "pass": true,
+       "result": "PASS",
+       "minute": 201075,
+       "days": 54.6354,
+       "floor_touch": null,
+       "worst_balance": 99691.93
+      },
+      {
+       "start_day": 90,
+       "pass": true,
+       "result": "PASS",
+       "minute": 203391,
+       "days": 51.2437,
+       "floor_touch": null,
+       "worst_balance": 98990.15
+      },
+      {
+       "start_day": 95,
+       "pass": true,
+       "result": "PASS",
+       "minute": 203505,
+       "days": 46.3229,
+       "floor_touch": null,
+       "worst_balance": 98836.12
+      },
+      {
+       "start_day": 100,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 223136,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96712.96
+      },
+      {
+       "start_day": 105,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 178444,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96998.64
+      },
+      {
+       "start_day": 110,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 178444,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96982.76
+      },
+      {
+       "start_day": 115,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 223383,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96987.08
+      },
+      {
+       "start_day": 120,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 223383,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96987.08
+      },
+      {
+       "start_day": 125,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 222021,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96863.78
+      },
+      {
+       "start_day": 130,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 218353,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96585.52
+      },
+      {
+       "start_day": 135,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 221583,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96963.65
+      },
+      {
+       "start_day": 140,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 217444,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96829.49
+      },
+      {
+       "start_day": 145,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 218353,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96968.52
+      },
+      {
+       "start_day": 150,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 221583,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96397.26
+      },
+      {
+       "start_day": 155,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 223401,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96368.37
+      },
+      {
+       "start_day": 160,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 237516,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96798.73
+      },
+      {
+       "start_day": 165,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 264046,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96707.08
+      },
+      {
+       "start_day": 170,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 262894,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96904.35
+      },
+      {
+       "start_day": 175,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 264046,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96803.91
+      },
+      {
+       "start_day": 180,
+       "pass": true,
+       "result": "PASS",
+       "minute": 335804,
+       "days": 53.1972,
+       "floor_touch": null,
+       "worst_balance": 98584.14
+      },
+      {
+       "start_day": 185,
+       "pass": true,
+       "result": "PASS",
+       "minute": 335804,
+       "days": 48.1972,
+       "floor_touch": null,
+       "worst_balance": 99679.11
+      },
+      {
+       "start_day": 190,
+       "pass": true,
+       "result": "PASS",
+       "minute": 335804,
+       "days": 43.1972,
+       "floor_touch": null,
+       "worst_balance": 99157.04
+      },
+      {
+       "start_day": 195,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 377988,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96668.73
+      },
+      {
+       "start_day": 200,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 377482,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96926.16
+      },
+      {
+       "start_day": 205,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 377482,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96938.95
+      },
+      {
+       "start_day": 210,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 377482,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96969.99
+      },
+      {
+       "start_day": 215,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 378000,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96997.76
+      },
+      {
+       "start_day": 220,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 377988,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96727.97
+      },
+      {
+       "start_day": 225,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 380498,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96716.97
+      },
+      {
+       "start_day": 230,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 380498,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96852.59
+      },
+      {
+       "start_day": 235,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 342621,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96413.7
+      },
+      {
+       "start_day": 240,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 372754,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96558.2
+      },
+      {
+       "start_day": 245,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 374130,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96567.31
+      },
+      {
+       "start_day": 250,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 374035,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96936.76
+      },
+      {
+       "start_day": 255,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 371224,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96285.23
+      },
+      {
+       "start_day": 260,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 380889,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96784.38
+      },
+      {
+       "start_day": 265,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 384215,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96922.17
+      },
+      {
+       "start_day": 270,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 404179,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96806.34
+      },
+      {
+       "start_day": 275,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 466495,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96520.03
+      },
+      {
+       "start_day": 280,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 466495,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96673.45
+      },
+      {
+       "start_day": 285,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 466495,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96695.65
+      },
+      {
+       "start_day": 290,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 453143,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96948.59
+      },
+      {
+       "start_day": 295,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 451771,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96716.24
+      },
+      {
+       "start_day": 300,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 453095,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96965.83
+      },
+      {
+       "start_day": 305,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 453095,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96791.93
+      },
+      {
+       "start_day": 310,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 453143,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96190.11
+      },
+      {
+       "start_day": 315,
+       "pass": false,
+       "result": "FAIL_no_target",
+       "minute": null,
+       "days": null,
+       "floor_touch": null,
+       "worst_balance": 97558.52
+      },
+      {
+       "start_day": 320,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 466495,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96624.45
+      },
+      {
+       "start_day": 325,
+       "pass": false,
+       "result": "FAIL_no_target",
+       "minute": null,
+       "days": null,
+       "floor_touch": null,
+       "worst_balance": 98324.3
+      },
+      {
+       "start_day": 330,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 496283,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96885.89
+      },
+      {
+       "start_day": 335,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 493365,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96175.81
+      },
+      {
+       "start_day": 340,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 493365,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96032.31
+      },
+      {
+       "start_day": 345,
+       "pass": false,
+       "result": "FAIL_no_target",
+       "minute": null,
+       "days": null,
+       "floor_touch": null,
+       "worst_balance": 98217.47
+      },
+      {
+       "start_day": 350,
+       "pass": false,
+       "result": "FAIL_no_target",
+       "minute": null,
+       "days": null,
+       "floor_touch": null,
+       "worst_balance": 97408.72
+      },
+      {
+       "start_day": 355,
+       "pass": false,
+       "result": "FAIL_no_target",
+       "minute": null,
+       "days": null,
+       "floor_touch": null,
+       "worst_balance": 98553.78
+      }
+     ]
+    }
+   ]
+  },
+  "B": {
+   "label": "newest 15-coin tape, 2026-10-13 00:00 -> 2026-12-24 18:49 UTC",
+   "t_start_utc": "2026-10-13 00:00",
+   "t_end_utc": "2026-12-24 18:49",
+   "minutes": 104810,
+   "days": 72.7847,
+   "coins": [
+    "BTCUSD",
+    "ETHUSD",
+    "AVAXUSD",
+    "ADAUSD",
+    "NEARUSD",
+    "SOLUSD",
+    "SUSD",
+    "UNIUSD",
+    "XRPUSD",
+    "SUIUSD",
+    "TAOUSD",
+    "TRXUSD",
+    "AIXBTUSD",
+    "HYPEUSD",
+    "ZECUSD"
+   ],
+   "coin_coverage": {
+    "BTCUSD": {
+     "bars": 104728,
+     "minutes": 104810,
+     "frac": 0.9992,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "ETHUSD": {
+     "bars": 104720,
+     "minutes": 104810,
+     "frac": 0.9991,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "AVAXUSD": {
+     "bars": 78912,
+     "minutes": 104810,
+     "frac": 0.7529,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "ADAUSD": {
+     "bars": 90375,
+     "minutes": 104810,
+     "frac": 0.8623,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "NEARUSD": {
+     "bars": 97463,
+     "minutes": 104810,
+     "frac": 0.9299,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "SOLUSD": {
+     "bars": 104708,
+     "minutes": 104810,
+     "frac": 0.999,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "SUSD": {
+     "bars": 104810,
+     "minutes": 104810,
+     "frac": 1.0,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "UNIUSD": {
+     "bars": 81536,
+     "minutes": 104810,
+     "frac": 0.7779,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "XRPUSD": {
+     "bars": 104588,
+     "minutes": 104810,
+     "frac": 0.9979,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "SUIUSD": {
+     "bars": 87787,
+     "minutes": 104810,
+     "frac": 0.8376,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "TAOUSD": {
+     "bars": 84205,
+     "minutes": 104810,
+     "frac": 0.8034,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "TRXUSD": {
+     "bars": 89600,
+     "minutes": 104810,
+     "frac": 0.8549,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "AIXBTUSD": {
+     "bars": 104810,
+     "minutes": 104810,
+     "frac": 1.0,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "HYPEUSD": {
+     "bars": 98846,
+     "minutes": 104810,
+     "frac": 0.9431,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    },
+    "ZECUSD": {
+     "bars": 100325,
+     "minutes": 104810,
+     "frac": 0.9572,
+     "from": "2026-10-13 00:00",
+     "to": "2026-12-24 18:49"
+    }
+   },
+   "candidate_trades": 6123,
+   "tiers": [
+    {
+     "key": "t1k_1",
+     "label": "$1,000 \u00b7 1 slot all-in ($1,000)",
+     "start": 1000.0,
+     "target": 1120.0,
+     "floor": 970.0,
+     "slots": 1,
+     "slot_usd": 1000.0,
+     "contests_run": 15,
+     "contests_passed": 3,
+     "pass_rate_pct": 20.0,
+     "median_days_to_pass": 6.69,
+     "worst_days_to_pass": 10.87,
+     "best_days_to_pass": 2.56,
+     "worst_single_loss_usd": -38.54,
+     "net_usd_whole_tape": -175.69,
+     "trades_per_day": 4.987,
+     "trades": 363,
+     "win_rate_pct": 38.57,
+     "runs_hitting_floor": 12,
+     "runs_no_target": 0,
+     "outcomes": {
+      "stop": 201,
+      "goal": 135,
+      "time": 27
+     },
+     "capped_trades": 111,
+     "capped_coins": [
+      {
+       "coin": "AIXBTUSD",
+       "trades": 52,
+       "capped_trades": 52,
+       "median_depth_usd": 8.95,
+       "median_notional_usd": 8.95
+      },
+      {
+       "coin": "SUSD",
+       "trades": 59,
+       "capped_trades": 59,
+       "median_depth_usd": 97.82,
+       "median_notional_usd": 97.82
+      }
+     ],
+     "avg_notional_usd": 711.4,
+     "starts_rows": [
+      {
+       "start_day": 0,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 3047,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 967.92
+      },
+      {
+       "start_day": 5,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 24368,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 962.87
+      },
+      {
+       "start_day": 10,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 23672,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 967.34
+      },
+      {
+       "start_day": 15,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 24368,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 961.99
+      },
+      {
+       "start_day": 20,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 38831,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 968.78
+      },
+      {
+       "start_day": 25,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 38831,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 967.53
+      },
+      {
+       "start_day": 30,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 47378,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 962.74
+      },
+      {
+       "start_day": 35,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 51374,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 965.93
+      },
+      {
+       "start_day": 40,
+       "pass": true,
+       "result": "PASS",
+       "minute": 73251,
+       "days": 10.8688,
+       "floor_touch": null,
+       "worst_balance": 989.14
+      },
+      {
+       "start_day": 45,
+       "pass": true,
+       "result": "PASS",
+       "minute": 74431,
+       "days": 6.6882,
+       "floor_touch": null,
+       "worst_balance": 986.51
+      },
+      {
+       "start_day": 50,
+       "pass": true,
+       "result": "PASS",
+       "minute": 75690,
+       "days": 2.5625,
+       "floor_touch": null,
+       "worst_balance": 995.18
+      },
+      {
+       "start_day": 55,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 79494,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 963.29
+      },
+      {
+       "start_day": 60,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 88163,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 968.63
+      },
+      {
+       "start_day": 65,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 101993,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 951.91
+      },
+      {
+       "start_day": 70,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 101993,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 965.53
+      }
+     ]
+    },
+    {
+     "key": "t10k_1",
+     "label": "$10,000 \u00b7 1 slot all-in ($10,000)",
+     "start": 10000.0,
+     "target": 11200.0,
+     "floor": 9700.0,
+     "slots": 1,
+     "slot_usd": 10000.0,
+     "contests_run": 15,
+     "contests_passed": 5,
+     "pass_rate_pct": 33.33,
+     "median_days_to_pass": 10.86,
+     "worst_days_to_pass": 16.63,
+     "best_days_to_pass": 2.43,
+     "worst_single_loss_usd": -211.91,
+     "net_usd_whole_tape": 267.66,
+     "trades_per_day": 4.987,
+     "trades": 363,
+     "win_rate_pct": 38.57,
+     "runs_hitting_floor": 9,
+     "runs_no_target": 1,
+     "outcomes": {
+      "stop": 201,
+      "goal": 135,
+      "time": 27
+     },
+     "capped_trades": 153,
+     "capped_coins": [
+      {
+       "coin": "ADAUSD",
+       "trades": 1,
+       "capped_trades": 1,
+       "median_depth_usd": 6712.62,
+       "median_notional_usd": 6712.62
+      },
+      {
+       "coin": "AIXBTUSD",
+       "trades": 52,
+       "capped_trades": 52,
+       "median_depth_usd": 8.95,
+       "median_notional_usd": 8.95
+      },
+      {
+       "coin": "AVAXUSD",
+       "trades": 8,
+       "capped_trades": 8,
+       "median_depth_usd": 3907.54,
+       "median_notional_usd": 3907.54
+      },
+      {
+       "coin": "SUSD",
+       "trades": 59,
+       "capped_trades": 59,
+       "median_depth_usd": 97.82,
+       "median_notional_usd": 97.82
+      },
+      {
+       "coin": "TAOUSD",
+       "trades": 3,
+       "capped_trades": 3,
+       "median_depth_usd": 8022.6,
+       "median_notional_usd": 8022.6
+      },
+      {
+       "coin": "TRXUSD",
+       "trades": 18,
+       "capped_trades": 18,
+       "median_depth_usd": 2088.77,
+       "median_notional_usd": 2088.77
+      },
+      {
+       "coin": "UNIUSD",
+       "trades": 12,
+       "capped_trades": 12,
+       "median_depth_usd": 4053.3,
+       "median_notional_usd": 4053.3
+      }
+     ],
+     "avg_notional_usd": 6210.79,
+     "starts_rows": [
+      {
+       "start_day": 0,
+       "pass": true,
+       "result": "PASS",
+       "minute": 23949,
+       "days": 16.6313,
+       "floor_touch": null,
+       "worst_balance": 9736.27
+      },
+      {
+       "start_day": 5,
+       "pass": true,
+       "result": "PASS",
+       "minute": 24008,
+       "days": 11.6722,
+       "floor_touch": null,
+       "worst_balance": 9938.66
+      },
+      {
+       "start_day": 10,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 23672,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9687.53
+      },
+      {
+       "start_day": 15,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 49910,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9666.32
+      },
+      {
+       "start_day": 20,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 38831,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9688.4
+      },
+      {
+       "start_day": 25,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 38831,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9675.3
+      },
+      {
+       "start_day": 30,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 55820,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9661.19
+      },
+      {
+       "start_day": 35,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 51374,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9659.28
+      },
+      {
+       "start_day": 40,
+       "pass": true,
+       "result": "PASS",
+       "minute": 73238,
+       "days": 10.8597,
+       "floor_touch": null,
+       "worst_balance": 9891.35
+      },
+      {
+       "start_day": 45,
+       "pass": true,
+       "result": "PASS",
+       "minute": 74431,
+       "days": 6.6882,
+       "floor_touch": null,
+       "worst_balance": 9865.07
+      },
+      {
+       "start_day": 50,
+       "pass": true,
+       "result": "PASS",
+       "minute": 75504,
+       "days": 2.4333,
+       "floor_touch": null,
+       "worst_balance": 9955.61
+      },
+      {
+       "start_day": 55,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 79494,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9632.92
+      },
+      {
+       "start_day": 60,
+       "pass": false,
+       "result": "FAIL_no_target",
+       "minute": null,
+       "days": null,
+       "floor_touch": null,
+       "worst_balance": 9733.22
+      },
+      {
+       "start_day": 65,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 101993,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9530.07
+      },
+      {
+       "start_day": 70,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 101993,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9655.29
+      }
+     ]
+    },
+    {
+     "key": "t10k_2x5k",
+     "label": "$10,000 \u00b7 2 slots x $5,000",
+     "start": 10000.0,
+     "target": 11200.0,
+     "floor": 9700.0,
+     "slots": 2,
+     "slot_usd": 5000.0,
+     "contests_run": 15,
+     "contests_passed": 3,
+     "pass_rate_pct": 20.0,
+     "median_days_to_pass": 7.43,
+     "worst_days_to_pass": 11.79,
+     "best_days_to_pass": 2.56,
+     "worst_single_loss_usd": -117.41,
+     "net_usd_whole_tape": -1938.19,
+     "trades_per_day": 8.793,
+     "trades": 640,
+     "win_rate_pct": 37.5,
+     "runs_hitting_floor": 12,
+     "runs_no_target": 0,
+     "outcomes": {
+      "stop": 363,
+      "goal": 231,
+      "time": 46
+     },
+     "capped_trades": 271,
+     "capped_coins": [
+      {
+       "coin": "AIXBTUSD",
+       "trades": 101,
+       "capped_trades": 101,
+       "median_depth_usd": 8.95,
+       "median_notional_usd": 8.95
+      },
+      {
+       "coin": "AVAXUSD",
+       "trades": 17,
+       "capped_trades": 17,
+       "median_depth_usd": 3907.54,
+       "median_notional_usd": 3907.54
+      },
+      {
+       "coin": "SUSD",
+       "trades": 109,
+       "capped_trades": 109,
+       "median_depth_usd": 97.82,
+       "median_notional_usd": 97.82
+      },
+      {
+       "coin": "TRXUSD",
+       "trades": 20,
+       "capped_trades": 20,
+       "median_depth_usd": 2088.77,
+       "median_notional_usd": 2088.77
+      },
+      {
+       "coin": "UNIUSD",
+       "trades": 24,
+       "capped_trades": 24,
+       "median_depth_usd": 4053.3,
+       "median_notional_usd": 4053.3
+      }
+     ],
+     "avg_notional_usd": 3221.95,
+     "starts_rows": [
+      {
+       "start_day": 0,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 3047,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9620.43
+      },
+      {
+       "start_day": 5,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 31923,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9680.26
+      },
+      {
+       "start_day": 10,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 19241,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9683.49
+      },
+      {
+       "start_day": 15,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 31923,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9694.23
+      },
+      {
+       "start_day": 20,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 42743,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9660.17
+      },
+      {
+       "start_day": 25,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 42743,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9629.03
+      },
+      {
+       "start_day": 30,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 47379,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9687.34
+      },
+      {
+       "start_day": 35,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 55822,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9626.63
+      },
+      {
+       "start_day": 40,
+       "pass": true,
+       "result": "PASS",
+       "minute": 74576,
+       "days": 11.7889,
+       "floor_touch": null,
+       "worst_balance": 9902.1
+      },
+      {
+       "start_day": 45,
+       "pass": true,
+       "result": "PASS",
+       "minute": 75504,
+       "days": 7.4333,
+       "floor_touch": null,
+       "worst_balance": 9730.92
+      },
+      {
+       "start_day": 50,
+       "pass": true,
+       "result": "PASS",
+       "minute": 75690,
+       "days": 2.5625,
+       "floor_touch": null,
+       "worst_balance": 9965.69
+      },
+      {
+       "start_day": 55,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 79781,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9669.4
+      },
+      {
+       "start_day": 60,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 90105,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9645.33
+      },
+      {
+       "start_day": 65,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 101993,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9622.21
+      },
+      {
+       "start_day": 70,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 101994,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 9676.72
+      }
+     ]
+    },
+    {
+     "key": "t25k_1",
+     "label": "$25,000 \u00b7 1 slot all-in ($25,000)",
+     "start": 25000.0,
+     "target": 28000.0,
+     "floor": 24250.0,
+     "slots": 1,
+     "slot_usd": 25000.0,
+     "contests_run": 15,
+     "contests_passed": 3,
+     "pass_rate_pct": 20.0,
+     "median_days_to_pass": 6.79,
+     "worst_days_to_pass": 10.86,
+     "best_days_to_pass": 3.13,
+     "worst_single_loss_usd": -529.77,
+     "net_usd_whole_tape": 79.16,
+     "trades_per_day": 4.987,
+     "trades": 363,
+     "win_rate_pct": 38.57,
+     "runs_hitting_floor": 11,
+     "runs_no_target": 1,
+     "outcomes": {
+      "stop": 201,
+      "goal": 135,
+      "time": 27
+     },
+     "capped_trades": 238,
+     "capped_coins": [
+      {
+       "coin": "ADAUSD",
+       "trades": 1,
+       "capped_trades": 1,
+       "median_depth_usd": 6712.62,
+       "median_notional_usd": 6712.62
+      },
+      {
+       "coin": "AIXBTUSD",
+       "trades": 52,
+       "capped_trades": 52,
+       "median_depth_usd": 8.95,
+       "median_notional_usd": 8.95
+      },
+      {
+       "coin": "AVAXUSD",
+       "trades": 8,
+       "capped_trades": 8,
+       "median_depth_usd": 3907.54,
+       "median_notional_usd": 3907.54
+      },
+      {
+       "coin": "HYPEUSD",
+       "trades": 29,
+       "capped_trades": 29,
+       "median_depth_usd": 15990.62,
+       "median_notional_usd": 15990.62
+      },
+      {
+       "coin": "NEARUSD",
+       "trades": 56,
+       "capped_trades": 56,
+       "median_depth_usd": 21037.93,
+       "median_notional_usd": 21037.93
+      },
+      {
+       "coin": "SUSD",
+       "trades": 59,
+       "capped_trades": 59,
+       "median_depth_usd": 97.82,
+       "median_notional_usd": 97.82
+      },
+      {
+       "coin": "TAOUSD",
+       "trades": 3,
+       "capped_trades": 3,
+       "median_depth_usd": 8022.6,
+       "median_notional_usd": 8022.6
+      },
+      {
+       "coin": "TRXUSD",
+       "trades": 18,
+       "capped_trades": 18,
+       "median_depth_usd": 2088.77,
+       "median_notional_usd": 2088.77
+      },
+      {
+       "coin": "UNIUSD",
+       "trades": 12,
+       "capped_trades": 12,
+       "median_depth_usd": 4053.3,
+       "median_notional_usd": 4053.3
+      }
+     ],
+     "avg_notional_usd": 13557.48,
+     "starts_rows": [
+      {
+       "start_day": 0,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 42743,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24088.9
+      },
+      {
+       "start_day": 5,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 42743,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 23814.26
+      },
+      {
+       "start_day": 10,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 39558,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24054.0
+      },
+      {
+       "start_day": 15,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 41371,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24236.37
+      },
+      {
+       "start_day": 20,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 39558,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 23845.78
+      },
+      {
+       "start_day": 25,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 39558,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 23839.88
+      },
+      {
+       "start_day": 30,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 56020,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24010.99
+      },
+      {
+       "start_day": 35,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 51374,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24220.6
+      },
+      {
+       "start_day": 40,
+       "pass": true,
+       "result": "PASS",
+       "minute": 73238,
+       "days": 10.8597,
+       "floor_touch": null,
+       "worst_balance": 24728.38
+      },
+      {
+       "start_day": 45,
+       "pass": true,
+       "result": "PASS",
+       "minute": 74576,
+       "days": 6.7889,
+       "floor_touch": null,
+       "worst_balance": 24662.69
+      },
+      {
+       "start_day": 50,
+       "pass": true,
+       "result": "PASS",
+       "minute": 76502,
+       "days": 3.1264,
+       "floor_touch": null,
+       "worst_balance": 24900.5
+      },
+      {
+       "start_day": 55,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 79781,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24026.71
+      },
+      {
+       "start_day": 60,
+       "pass": false,
+       "result": "FAIL_no_target",
+       "minute": null,
+       "days": null,
+       "floor_touch": null,
+       "worst_balance": 24543.07
+      },
+      {
+       "start_day": 65,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 101993,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 23969.35
+      },
+      {
+       "start_day": 70,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 101993,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 24138.22
+      }
+     ]
+    },
+    {
+     "key": "t100k_1",
+     "label": "$100,000 \u00b7 1 slot all-in ($100,000)",
+     "start": 100000.0,
+     "target": 112000.0,
+     "floor": 97000.0,
+     "slots": 1,
+     "slot_usd": 100000.0,
+     "contests_run": 15,
+     "contests_passed": 0,
+     "pass_rate_pct": 0.0,
+     "median_days_to_pass": null,
+     "worst_days_to_pass": null,
+     "best_days_to_pass": null,
+     "worst_single_loss_usd": -1580.0,
+     "net_usd_whole_tape": -4338.66,
+     "trades_per_day": 4.987,
+     "trades": 363,
+     "win_rate_pct": 38.57,
+     "runs_hitting_floor": 11,
+     "runs_no_target": 4,
+     "outcomes": {
+      "stop": 201,
+      "goal": 135,
+      "time": 27
+     },
+     "capped_trades": 354,
+     "capped_coins": [
+      {
+       "coin": "ADAUSD",
+       "trades": 1,
+       "capped_trades": 1,
+       "median_depth_usd": 6712.62,
+       "median_notional_usd": 6712.62
+      },
+      {
+       "coin": "AIXBTUSD",
+       "trades": 52,
+       "capped_trades": 52,
+       "median_depth_usd": 8.95,
+       "median_notional_usd": 8.95
+      },
+      {
+       "coin": "AVAXUSD",
+       "trades": 8,
+       "capped_trades": 8,
+       "median_depth_usd": 3907.54,
+       "median_notional_usd": 3907.54
+      },
+      {
+       "coin": "ETHUSD",
+       "trades": 5,
+       "capped_trades": 5,
+       "median_depth_usd": 99789.43,
+       "median_notional_usd": 99789.43
+      },
+      {
+       "coin": "HYPEUSD",
+       "trades": 29,
+       "capped_trades": 29,
+       "median_depth_usd": 15990.62,
+       "median_notional_usd": 15990.62
+      },
+      {
+       "coin": "NEARUSD",
+       "trades": 56,
+       "capped_trades": 56,
+       "median_depth_usd": 21037.93,
+       "median_notional_usd": 21037.93
+      },
+      {
+       "coin": "SOLUSD",
+       "trades": 1,
+       "capped_trades": 1,
+       "median_depth_usd": 41722.86,
+       "median_notional_usd": 41722.86
+      },
+      {
+       "coin": "SUSD",
+       "trades": 59,
+       "capped_trades": 59,
+       "median_depth_usd": 97.82,
+       "median_notional_usd": 97.82
+      },
+      {
+       "coin": "TAOUSD",
+       "trades": 3,
+       "capped_trades": 3,
+       "median_depth_usd": 8022.6,
+       "median_notional_usd": 8022.6
+      },
+      {
+       "coin": "TRXUSD",
+       "trades": 18,
+       "capped_trades": 18,
+       "median_depth_usd": 2088.77,
+       "median_notional_usd": 2088.77
+      },
+      {
+       "coin": "UNIUSD",
+       "trades": 12,
+       "capped_trades": 12,
+       "median_depth_usd": 4053.3,
+       "median_notional_usd": 4053.3
+      },
+      {
+       "coin": "ZECUSD",
+       "trades": 110,
+       "capped_trades": 110,
+       "median_depth_usd": 41954.22,
+       "median_notional_usd": 41954.22
+      }
+     ],
+     "avg_notional_usd": 21630.86,
+     "starts_rows": [
+      {
+       "start_day": 0,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 42743,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96868.52
+      },
+      {
+       "start_day": 5,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 42743,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96614.0
+      },
+      {
+       "start_day": 10,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 42695,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96820.15
+      },
+      {
+       "start_day": 15,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 42743,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96454.61
+      },
+      {
+       "start_day": 20,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 42743,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96224.24
+      },
+      {
+       "start_day": 25,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 42743,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96520.89
+      },
+      {
+       "start_day": 30,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 56963,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96583.24
+      },
+      {
+       "start_day": 35,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 56095,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96624.45
+      },
+      {
+       "start_day": 40,
+       "pass": false,
+       "result": "FAIL_no_target",
+       "minute": null,
+       "days": null,
+       "floor_touch": null,
+       "worst_balance": 97398.22
+      },
+      {
+       "start_day": 45,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 83725,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96859.01
+      },
+      {
+       "start_day": 50,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 82965,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96613.99
+      },
+      {
+       "start_day": 55,
+       "pass": false,
+       "result": "FAIL_floor",
+       "minute": 82965,
+       "days": null,
+       "floor_touch": "open_mark",
+       "worst_balance": 96032.31
+      },
+      {
+       "start_day": 60,
+       "pass": false,
+       "result": "FAIL_no_target",
+       "minute": null,
+       "days": null,
+       "floor_touch": null,
+       "worst_balance": 98219.43
+      },
+      {
+       "start_day": 65,
+       "pass": false,
+       "result": "FAIL_no_target",
+       "minute": null,
+       "days": null,
+       "floor_touch": null,
+       "worst_balance": 97408.79
+      },
+      {
+       "start_day": 70,
+       "pass": false,
+       "result": "FAIL_no_target",
+       "minute": null,
+       "days": null,
+       "floor_touch": null,
+       "worst_balance": 98553.78
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "answers": {
+  "A": [
+   {
+    "tier": "t1k_1",
+    "label": "$1,000 \u00b7 1 slot all-in ($1,000)",
+    "verdict": "DOES NOT PASS \u2014 21 of 72 starts reached +12% (median 9.77 days), 51 of 72 hit -3%, worst single loss -$38.54."
+   },
+   {
+    "tier": "t10k_1",
+    "label": "$10,000 \u00b7 1 slot all-in ($10,000)",
+    "verdict": "DOES NOT PASS \u2014 24 of 72 starts reached +12% (median 10.61 days), 48 of 72 hit -3%, worst single loss -$243.65."
+   },
+   {
+    "tier": "t10k_2x5k",
+    "label": "$10,000 \u00b7 2 slots x $5,000",
+    "verdict": "DOES NOT PASS \u2014 21 of 72 starts reached +12% (median 8.80 days), 51 of 72 hit -3%, worst single loss -$121.82."
+   },
+   {
+    "tier": "t25k_1",
+    "label": "$25,000 \u00b7 1 slot all-in ($25,000)",
+    "verdict": "DOES NOT PASS \u2014 25 of 72 starts reached +12% (median 10.88 days), 47 of 72 hit -3%, worst single loss -$529.77."
+   },
+   {
+    "tier": "t100k_1",
+    "label": "$100,000 \u00b7 1 slot all-in ($100,000)",
+    "verdict": "DOES NOT PASS \u2014 11 of 72 starts reached +12% (median 49.98 days), 56 of 72 hit -3%, worst single loss -$1,580.00."
+   }
+  ],
+  "B": [
+   {
+    "tier": "t1k_1",
+    "label": "$1,000 \u00b7 1 slot all-in ($1,000)",
+    "verdict": "DOES NOT PASS \u2014 3 of 15 starts reached +12% (median 6.69 days), 12 of 15 hit -3%, worst single loss -$38.54."
+   },
+   {
+    "tier": "t10k_1",
+    "label": "$10,000 \u00b7 1 slot all-in ($10,000)",
+    "verdict": "DOES NOT PASS \u2014 5 of 15 starts reached +12% (median 10.86 days), 9 of 15 hit -3%, worst single loss -$211.91."
+   },
+   {
+    "tier": "t10k_2x5k",
+    "label": "$10,000 \u00b7 2 slots x $5,000",
+    "verdict": "DOES NOT PASS \u2014 3 of 15 starts reached +12% (median 7.43 days), 12 of 15 hit -3%, worst single loss -$117.41."
+   },
+   {
+    "tier": "t25k_1",
+    "label": "$25,000 \u00b7 1 slot all-in ($25,000)",
+    "verdict": "DOES NOT PASS \u2014 3 of 15 starts reached +12% (median 6.79 days), 11 of 15 hit -3%, worst single loss -$529.77."
+   },
+   {
+    "tier": "t100k_1",
+    "label": "$100,000 \u00b7 1 slot all-in ($100,000)",
+    "verdict": "DOES NOT PASS \u2014 0 of 15 starts reached +12%, 11 of 15 hit -3%, worst single loss -$1,580.00."
+   }
+  ]
+ }
+}

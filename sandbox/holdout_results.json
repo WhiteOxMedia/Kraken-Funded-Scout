@@ -1,0 +1,1378 @@
+{
+  "format": "scout_holdout_score_v1",
+  "frozen_at": "2026-12-15T14:02:19.311154+00:00",
+  "setting_sha256": "140248532d0be5c32dd98cc17904c15da0d9206a447116fa280858d56d03d707",
+  "holdout_days": "92-122",
+  "starts": [
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122
+  ],
+  "setting": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.025
+    },
+    "push_usd": 0.1,
+    "goal": 0.005,
+    "stop": 0.0075,
+    "trail": null,
+    "hold": 180,
+    "partial": "half1",
+    "ladder": "3step",
+    "risk_mode": "last_shot",
+    "risk_value": 0.5,
+    "gate": "btc_trend",
+    "floor_lock": "none",
+    "no_rotate": true,
+    "coin_rule": "learned_leader"
+  },
+  "tiers": {
+    "1k": {
+      "paths": 9,
+      "wins": 0,
+      "losses": 9,
+      "floor_hits": 9,
+      "unfinished": 31,
+      "trades": 326,
+      "trade_wins": 186,
+      "trade_win_rate": 0.5706,
+      "path_win_rate": 0.0,
+      "days_per_win_mean": null,
+      "days_per_win_median": null,
+      "days_per_win_best": null,
+      "worst_bal": 966.04,
+      "leader": "NEARUSD",
+      "starts": 31,
+      "per_start": [
+        {
+          "start_day": 92,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 93,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 94,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 95,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 96,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 97,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 98,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 99,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 100,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 101,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 102,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 103,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 104,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 105,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 52,
+          "trade_wins": 30,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 106,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 46,
+          "trade_wins": 27,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 107,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 46,
+          "trade_wins": 27,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 108,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 46,
+          "trade_wins": 27,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 109,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 110,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 111,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 40,
+          "trade_wins": 23,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 112,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 36,
+          "trade_wins": 21,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 113,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 26,
+          "trade_wins": 14,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 114,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 26,
+          "trade_wins": 14,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 115,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 8,
+          "trade_wins": 3,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 116,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 117,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 118,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 119,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 120,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 121,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 122,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        }
+      ]
+    },
+    "10k": {
+      "paths": 19,
+      "wins": 0,
+      "losses": 19,
+      "floor_hits": 19,
+      "unfinished": 31,
+      "trades": 1000,
+      "trade_wins": 786,
+      "trade_win_rate": 0.786,
+      "path_win_rate": 0.0,
+      "days_per_win_mean": null,
+      "days_per_win_median": null,
+      "days_per_win_best": null,
+      "worst_bal": 9667.71,
+      "leader": "NEARUSD",
+      "starts": 31,
+      "per_start": [
+        {
+          "start_day": 92,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 93,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 94,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 95,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 97,
+          "trade_wins": 78,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 96,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 97,
+          "trade_wins": 78,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 97,
+          "wins": 0,
+          "losses": 2,
+          "floor_hits": 2,
+          "trades": 83,
+          "trade_wins": 69,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 98,
+          "wins": 0,
+          "losses": 2,
+          "floor_hits": 2,
+          "trades": 83,
+          "trade_wins": 69,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 99,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 82,
+          "trade_wins": 69,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 100,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 82,
+          "trade_wins": 69,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 101,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 102,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 103,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 104,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 105,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 57,
+          "trade_wins": 46,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 106,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 59,
+          "trade_wins": 45,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 107,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 59,
+          "trade_wins": 45,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 108,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 59,
+          "trade_wins": 45,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 109,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 57,
+          "trade_wins": 45,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 110,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 51,
+          "trade_wins": 40,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 111,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 39,
+          "trade_wins": 30,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 112,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 38,
+          "trade_wins": 26,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 113,
+          "wins": 0,
+          "losses": 2,
+          "floor_hits": 2,
+          "trades": 32,
+          "trade_wins": 16,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 114,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 25,
+          "trade_wins": 16,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 115,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 116,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 117,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 118,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 119,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 120,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 121,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 122,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        }
+      ]
+    },
+    "25k": {
+      "paths": 4,
+      "wins": 0,
+      "losses": 4,
+      "floor_hits": 4,
+      "unfinished": 31,
+      "trades": 122,
+      "trade_wins": 100,
+      "trade_win_rate": 0.8197,
+      "path_win_rate": 0.0,
+      "days_per_win_mean": null,
+      "days_per_win_median": null,
+      "days_per_win_best": null,
+      "worst_bal": 24103.68,
+      "leader": "NEARUSD",
+      "starts": 31,
+      "per_start": [
+        {
+          "start_day": 92,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 93,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 94,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 95,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 96,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 97,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 98,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 99,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 100,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 101,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 102,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 103,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 104,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 105,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 106,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 107,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 108,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 109,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 110,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 111,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 47,
+          "trade_wins": 39,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 112,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 43,
+          "trade_wins": 36,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 113,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 6,
+          "trade_wins": 4,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 114,
+          "wins": 0,
+          "losses": 1,
+          "floor_hits": 1,
+          "trades": 26,
+          "trade_wins": 21,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 115,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 116,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 117,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 118,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 119,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 120,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 121,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 122,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        }
+      ]
+    },
+    "100k": {
+      "paths": 0,
+      "wins": 0,
+      "losses": 0,
+      "floor_hits": 0,
+      "unfinished": 31,
+      "trades": 0,
+      "trade_wins": 0,
+      "trade_win_rate": 0.0,
+      "path_win_rate": 0.0,
+      "days_per_win_mean": null,
+      "days_per_win_median": null,
+      "days_per_win_best": null,
+      "worst_bal": 100000.0,
+      "leader": "NEARUSD",
+      "starts": 31,
+      "per_start": [
+        {
+          "start_day": 92,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 93,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 94,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 95,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 96,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 97,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 98,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 99,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 100,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 101,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 102,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 103,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 104,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 105,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 106,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 107,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 108,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 109,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 110,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 111,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 112,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 113,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 114,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 115,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 116,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 117,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 118,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 119,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 120,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 121,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        },
+        {
+          "start_day": 122,
+          "wins": 0,
+          "losses": 0,
+          "floor_hits": 0,
+          "trades": 0,
+          "trade_wins": 0,
+          "win_days": [],
+          "unfinished": true
+        }
+      ]
+    }
+  },
+  "note": "Scored only. This script never writes the active config."
+}

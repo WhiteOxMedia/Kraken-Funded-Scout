@@ -1,0 +1,8556 @@
+{
+ "kind": "scout_path_wide_hunt_2026_12_21",
+ "generated_at": "2026-12-21T20:16:00+00:00",
+ "paper_only": true,
+ "sent": false,
+ "phone_push": false,
+ "live_config_changed": false,
+ "contest_coin_list_source": "C:/Users/birds/Workspace/kraken_scout/config.py",
+ "contest_coins": [
+  "BTCUSD",
+  "ETHUSD",
+  "LINKUSD",
+  "BCHUSD",
+  "DOGEUSD",
+  "ARBUSD",
+  "AAVEUSD",
+  "AVAXUSD",
+  "BNBUSD",
+  "CRVUSD",
+  "DOTUSD",
+  "FILUSD",
+  "GRASSUSD",
+  "ADAUSD",
+  "HBARUSD",
+  "INJUSD",
+  "KAITOUSD",
+  "LDOUSD",
+  "LTCUSD",
+  "MOODENGUSD",
+  "NEARUSD",
+  "PNUTUSD",
+  "SOLUSD",
+  "SUSD",
+  "TRUMPUSD",
+  "UNIUSD",
+  "WLDUSD",
+  "XRPUSD",
+  "ALGOUSD",
+  "APTUSD",
+  "ATOMUSD",
+  "ETCUSD",
+  "JTOUSD",
+  "JUPUSD",
+  "ONDOUSD",
+  "OPUSD",
+  "POLUSD",
+  "POPCATUSD",
+  "RENDERUSD",
+  "STXUSD",
+  "SUIUSD",
+  "TAOUSD",
+  "TIAUSD",
+  "TRXUSD",
+  "WIFUSD",
+  "AIXBTUSD",
+  "ASTERUSD",
+  "FARTCOINUSD",
+  "HYPEUSD",
+  "PENGUUSD",
+  "PUMPUSD",
+  "VIRTUALUSD",
+  "XPLUSD",
+  "ZECUSD"
+ ],
+ "eligible_coins": [
+  "BTCUSD",
+  "ETHUSD",
+  "ARBUSD",
+  "AVAXUSD",
+  "ADAUSD",
+  "HBARUSD",
+  "NEARUSD",
+  "SOLUSD",
+  "UNIUSD",
+  "XRPUSD",
+  "ALGOUSD",
+  "SUIUSD",
+  "TAOUSD",
+  "TRXUSD",
+  "FARTCOINUSD",
+  "HYPEUSD",
+  "PENGUUSD",
+  "PUMPUSD",
+  "ZECUSD"
+ ],
+ "eligible_detail": [
+  {
+   "coin": "BTCUSD",
+   "pair": "BTC/USD",
+   "source": "race_tape",
+   "tune_bars": 260640,
+   "test_bars": 243360,
+   "full_windows": true
+  },
+  {
+   "coin": "ETHUSD",
+   "pair": "ETH/USD",
+   "source": "race_tape",
+   "tune_bars": 260640,
+   "test_bars": 243360,
+   "full_windows": true
+  },
+  {
+   "coin": "ARBUSD",
+   "pair": "ARB/USD",
+   "source": "cheap_tape+db_1m",
+   "tune_bars": 260640,
+   "test_bars": 104315,
+   "full_windows": true
+  },
+  {
+   "coin": "AVAXUSD",
+   "pair": "AVAX/USD",
+   "source": "race_tape",
+   "tune_bars": 260640,
+   "test_bars": 243360,
+   "full_windows": true
+  },
+  {
+   "coin": "ADAUSD",
+   "pair": "ADA/USD",
+   "source": "race_tape",
+   "tune_bars": 260640,
+   "test_bars": 243360,
+   "full_windows": true
+  },
+  {
+   "coin": "HBARUSD",
+   "pair": "HBAR/USD",
+   "source": "cheap_tape+db_1m",
+   "tune_bars": 260640,
+   "test_bars": 100671,
+   "full_windows": true
+  },
+  {
+   "coin": "NEARUSD",
+   "pair": "NEAR/USD",
+   "source": "race_tape",
+   "tune_bars": 260640,
+   "test_bars": 243360,
+   "full_windows": true
+  },
+  {
+   "coin": "SOLUSD",
+   "pair": "SOL/USD",
+   "source": "race_tape",
+   "tune_bars": 260640,
+   "test_bars": 243360,
+   "full_windows": true
+  },
+  {
+   "coin": "UNIUSD",
+   "pair": "UNI/USD",
+   "source": "race_tape",
+   "tune_bars": 260640,
+   "test_bars": 243360,
+   "full_windows": true
+  },
+  {
+   "coin": "XRPUSD",
+   "pair": "XRP/USD",
+   "source": "race_tape",
+   "tune_bars": 260640,
+   "test_bars": 243360,
+   "full_windows": true
+  },
+  {
+   "coin": "ALGOUSD",
+   "pair": "ALGO/USD",
+   "source": "cheap_tape+db_1m",
+   "tune_bars": 260640,
+   "test_bars": 98792,
+   "full_windows": true
+  },
+  {
+   "coin": "SUIUSD",
+   "pair": "SUI/USD",
+   "source": "race_tape",
+   "tune_bars": 260640,
+   "test_bars": 243360,
+   "full_windows": true
+  },
+  {
+   "coin": "TAOUSD",
+   "pair": "TAO/USD",
+   "source": "race_tape",
+   "tune_bars": 260640,
+   "test_bars": 243360,
+   "full_windows": true
+  },
+  {
+   "coin": "TRXUSD",
+   "pair": "TRX/USD",
+   "source": "race_tape",
+   "tune_bars": 260640,
+   "test_bars": 243360,
+   "full_windows": true
+  },
+  {
+   "coin": "FARTCOINUSD",
+   "pair": "FARTCOIN/USD",
+   "source": "cheap_tape+db_1m",
+   "tune_bars": 260640,
+   "test_bars": 94983,
+   "full_windows": true
+  },
+  {
+   "coin": "HYPEUSD",
+   "pair": "HYPE/USD",
+   "source": "race_tape",
+   "tune_bars": 260640,
+   "test_bars": 243360,
+   "full_windows": true
+  },
+  {
+   "coin": "PENGUUSD",
+   "pair": "PENGU/USD",
+   "source": "cheap_tape+db_1m",
+   "tune_bars": 260640,
+   "test_bars": 100272,
+   "full_windows": true
+  },
+  {
+   "coin": "PUMPUSD",
+   "pair": "PUMP/USD",
+   "source": "cheap_tape+db_1m",
+   "tune_bars": 260640,
+   "test_bars": 99046,
+   "full_windows": true
+  },
+  {
+   "coin": "ZECUSD",
+   "pair": "ZEC/USD",
+   "source": "race_tape",
+   "tune_bars": 260640,
+   "test_bars": 243360,
+   "full_windows": true
+  }
+ ],
+ "dropped_coins": [
+  {
+   "coin": "LINKUSD",
+   "pair": "LINK/USD",
+   "source": "pinned_5m_only",
+   "db_1m_bars": 43043,
+   "db_5m_bars": 0,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "BCHUSD",
+   "pair": "BCH/USD",
+   "source": "pinned_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 0,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "DOGEUSD",
+   "pair": "DOGE/USD",
+   "source": "pinned_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 0,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "AAVEUSD",
+   "pair": "AAVE/USD",
+   "source": "pinned_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 0,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "BNBUSD",
+   "pair": "BNB/USD",
+   "source": "pinned_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 0,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "CRVUSD",
+   "pair": "CRV/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 31852,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "DOTUSD",
+   "pair": "DOT/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 45354,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "FILUSD",
+   "pair": "FIL/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 28837,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "GRASSUSD",
+   "pair": "GRASS/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 16412,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "INJUSD",
+   "pair": "INJ/USD",
+   "source": "pinned_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 0,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "KAITOUSD",
+   "pair": "KAITO/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "LDOUSD",
+   "pair": "LDO/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 21794,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "LTCUSD",
+   "pair": "LTC/USD",
+   "source": "pinned_5m_only",
+   "db_1m_bars": 47812,
+   "db_5m_bars": 0,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "MOODENGUSD",
+   "pair": "MOODENG/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 20359,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "PNUTUSD",
+   "pair": "PNUT/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 98000,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "SUSD",
+   "pair": "S/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 82000,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "TRUMPUSD",
+   "pair": "TRUMP/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "WLDUSD",
+   "pair": "WLD/USD",
+   "source": "pinned_5m_only",
+   "db_1m_bars": 35569,
+   "db_5m_bars": 0,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "APTUSD",
+   "pair": "APT/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 31682,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "ATOMUSD",
+   "pair": "ATOM/USD",
+   "source": "pinned_5m_only",
+   "db_1m_bars": 31982,
+   "db_5m_bars": 0,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "ETCUSD",
+   "pair": "ETC/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "JTOUSD",
+   "pair": "JTO/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "JUPUSD",
+   "pair": "JUP/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 31244,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "ONDOUSD",
+   "pair": "ONDO/USD",
+   "source": "pinned_5m_only",
+   "db_1m_bars": 41254,
+   "db_5m_bars": 0,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "OPUSD",
+   "pair": "OP/USD",
+   "source": "pinned_5m_only",
+   "db_1m_bars": 28579,
+   "db_5m_bars": 0,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "POLUSD",
+   "pair": "POL/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 29838,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "POPCATUSD",
+   "pair": "POPCAT/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "RENDERUSD",
+   "pair": "RENDER/USD",
+   "source": "pinned_5m_only",
+   "db_1m_bars": 33440,
+   "db_5m_bars": 0,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "STXUSD",
+   "pair": "STX/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "TIAUSD",
+   "pair": "TIA/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 36676,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "WIFUSD",
+   "pair": "WIF/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 31866,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "AIXBTUSD",
+   "pair": "AIXBT/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 82000,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "ASTERUSD",
+   "pair": "ASTER/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "VIRTUALUSD",
+   "pair": "VIRTUAL/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 0,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  },
+  {
+   "coin": "XPLUSD",
+   "pair": "XPL/USD",
+   "source": "fetched_5m_only",
+   "db_1m_bars": 31677,
+   "db_5m_bars": 100800,
+   "tune_bars": 0,
+   "test_bars": 0,
+   "full_windows": false
+  }
+ ],
+ "windows": {
+  "tune": "2026-01-01..2026-06-30 UTC (181 days)",
+  "test": "2026-07-01..2026-12-16 UTC (169 days)"
+ },
+ "tune_window": "2026-01-01..2026-06-30 UTC",
+ "test_window": "2026-07-01..2026-12-16 UTC",
+ "families": {
+  "hump": {
+   "name": "hump",
+   "relative": 5,
+   "chart": "1h",
+   "hold_hours": 12,
+   "horizon_bars": 12,
+   "params": {
+    "threshold": 0.009,
+    "bar": "1h"
+   },
+   "goal": 0.02,
+   "trail": 0.005,
+   "stop_pct": null,
+   "label": "1h rise-dip-rise hump 0.9%; stop under dip low; goal 2%; rule trail 0.5%; stop dip low; hold 12h"
+  },
+  "dip": {
+   "name": "dip",
+   "relative": 2,
+   "chart": "1h",
+   "hold_hours": 24,
+   "horizon_bars": 24,
+   "params": {
+    "trend": "1d up",
+    "dip": 0.01,
+    "trigger": "hl",
+    "bar": "1h"
+   },
+   "goal": 0.03,
+   "trail": 0.02,
+   "stop_pct": null,
+   "label": "1h 1d up; dip 1% off prior hour high; first higher low; stop under pullback low; goal 3%; rule trail 2%; stop pullback low; hold 24h"
+  }
+ },
+ "knobs": {
+  "push_figures": [
+   0.1,
+   0.25,
+   0.5,
+   1.0
+  ],
+  "windows_min": [
+   60,
+   90,
+   120,
+   180
+  ],
+  "trails": [
+   "rule",
+   "none"
+  ],
+  "confidence_levels_pct": [
+   30.0,
+   40.0,
+   50.0
+  ],
+  "risk_pct": 0.05,
+  "min_tune_trades": 10
+ },
+ "shuffle_runs": 20,
+ "pairs": {
+  "PENGUUSD|hump": {
+   "coin": "PENGUUSD",
+   "pair": "PENGU/USD",
+   "family": "hump",
+   "relative": 5,
+   "rule": "1h rise-dip-rise hump 0.9%; stop under dip low; goal 2%; rule trail 0.5%; stop dip low; hold 12h",
+   "goal": 0.02,
+   "rule_trail": 0.005,
+   "hold_hours": 12,
+   "cost_rt_pct": 0.15345,
+   "months_total": 10,
+   "need_months": 6,
+   "survivor": false,
+   "selected_stage": "4_confidence",
+   "selected": {
+    "variant": {
+     "key": "conf_30",
+     "push_usd": 1.0,
+     "window_cap_min": 120.0,
+     "trail_mode": "rule",
+     "conf_threshold": 30.0
+    },
+    "tune": {
+     "n": 31,
+     "wins": 19,
+     "win_rate": 0.6129,
+     "net": 110.49
+    },
+    "test": {
+     "n": 13,
+     "wins": 3,
+     "win_rate": 0.2308,
+     "net": -88.2
+    },
+    "shuffle_max": 1.02,
+    "shuffle_nets": [
+     -53.21,
+     -42.08,
+     -34.77,
+     -7.91,
+     -90.11,
+     -84.99,
+     1.02,
+     -75.42,
+     -44.07,
+     -56.92,
+     -38.23,
+     -53.12,
+     -74.11,
+     -60.16,
+     -58.06,
+     -58.84,
+     -46.32,
+     -70.3,
+     -63.86,
+     -36.51
+    ],
+    "gates": {
+     "tune_positive": true,
+     "test_positive": false,
+     "beats_shuffle": false,
+     "test_trades_ge_10": true
+    },
+    "survivor": false,
+    "fail_reasons": [
+     "test_not_positive",
+     "does_not_beat_shuffle"
+    ],
+    "tune_net": 110.49,
+    "test_net": -88.2,
+    "no_push": 8,
+    "rejected_conf": 165,
+    "watch_added": 52,
+    "candidates": 217,
+    "months_positive": 5,
+    "months_total": 10,
+    "need_months": 6
+   },
+   "failure_reasons": [
+    "test_not_positive",
+    "does_not_beat_shuffle"
+   ],
+   "all_failing_tried": 13,
+   "jobs": {
+    "1_push": {
+     "variants": {
+      "push_0.10": {
+       "variant": {
+        "key": "push_0.10",
+        "push_usd": 0.1,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 145,
+        "wins": 93,
+        "win_rate": 0.6414,
+        "net": 77.01
+       },
+       "test": {
+        "n": 47,
+        "wins": 21,
+        "win_rate": 0.4468,
+        "net": -165.97
+       },
+       "tune_net": 77.01,
+       "test_net": -165.97,
+       "no_push": 25,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -61.05,
+        -96.02,
+        -72.03,
+        -105.64,
+        -93.08,
+        -145.72,
+        -76.67,
+        -114.2,
+        -81.15,
+        -47.73,
+        -11.21,
+        -59.13,
+        -181.61,
+        -95.17,
+        -87.19,
+        -40.5,
+        -46.98,
+        -81.23,
+        -106.71,
+        -66.33
+       ],
+       "shuffle_max": -11.21,
+       "shuffle_no_push_mean": 3.9,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.25": {
+       "variant": {
+        "key": "push_0.25",
+        "push_usd": 0.25,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 144,
+        "wins": 91,
+        "win_rate": 0.6319,
+        "net": 86.84
+       },
+       "test": {
+        "n": 47,
+        "wins": 20,
+        "win_rate": 0.4255,
+        "net": -177.43
+       },
+       "tune_net": 86.84,
+       "test_net": -177.43,
+       "no_push": 26,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -66.44,
+        -87.3,
+        -78.32,
+        -102.11,
+        -83.47,
+        -122.32,
+        -82.66,
+        -120.33,
+        -86.56,
+        -53.27,
+        -35.59,
+        -64.67,
+        -186.94,
+        -86.93,
+        -78.66,
+        -44.94,
+        -53.37,
+        -58.4,
+        -112.69,
+        -58.1
+       ],
+       "shuffle_max": -35.59,
+       "shuffle_no_push_mean": 4.3,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.50": {
+       "variant": {
+        "key": "push_0.50",
+        "push_usd": 0.5,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 141,
+        "wins": 89,
+        "win_rate": 0.6312,
+        "net": 41.98
+       },
+       "test": {
+        "n": 46,
+        "wins": 18,
+        "win_rate": 0.3913,
+        "net": -177.27
+       },
+       "tune_net": 41.98,
+       "test_net": -177.27,
+       "no_push": 30,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -64.99,
+        -83.44,
+        -75.18,
+        -98.97,
+        -59.37,
+        -118.68,
+        -79.02,
+        -120.12,
+        -98.83,
+        -48.9,
+        -31.6,
+        -78.45,
+        -166.25,
+        -84.34,
+        -74.52,
+        -39.81,
+        -64.16,
+        -58.38,
+        -112.23,
+        -38.62
+       ],
+       "shuffle_max": -31.6,
+       "shuffle_no_push_mean": 5.2,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_1.00": {
+       "variant": {
+        "key": "push_1.00",
+        "push_usd": 1.0,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 136,
+        "wins": 87,
+        "win_rate": 0.6397,
+        "net": 96.97
+       },
+       "test": {
+        "n": 45,
+        "wins": 18,
+        "win_rate": 0.4,
+        "net": -209.82
+       },
+       "tune_net": 96.97,
+       "test_net": -209.82,
+       "no_push": 36,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -87.74,
+        -106.04,
+        -84.58,
+        -143.48,
+        -82.04,
+        -144.4,
+        -108.23,
+        -131.9,
+        -114.42,
+        -72.17,
+        -73.76,
+        -85.27,
+        -178.4,
+        -106.7,
+        -89.88,
+        -42.16,
+        -88.98,
+        -80.99,
+        -135.32,
+        -57.39
+       ],
+       "shuffle_max": -42.16,
+       "shuffle_no_push_mean": 6.3,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "push_1.00",
+     "chosen_value": 1.0,
+     "chosen_survivor": false
+    },
+    "2_window": {
+     "variants": {
+      "win_60": {
+       "variant": {
+        "key": "win_60",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 128,
+        "wins": 83,
+        "win_rate": 0.6484,
+        "net": 111.09
+       },
+       "test": {
+        "n": 41,
+        "wins": 17,
+        "win_rate": 0.4146,
+        "net": -179.84
+       },
+       "tune_net": 111.09,
+       "test_net": -179.84,
+       "no_push": 48,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -57.34,
+        -48.9,
+        -40.67,
+        -85.24,
+        -8.91,
+        -87.26,
+        -49.91,
+        -92.72,
+        -87.72,
+        -41.76,
+        -44.52,
+        -54.86,
+        -134.49,
+        -77.46,
+        -32.73,
+        -26.16,
+        -30.66,
+        -51.75,
+        -76.99,
+        -32.89
+       ],
+       "shuffle_max": -8.91,
+       "shuffle_no_push_mean": 9.6,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_90": {
+       "variant": {
+        "key": "win_90",
+        "push_usd": 1.0,
+        "window_cap_min": 90.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 130,
+        "wins": 85,
+        "win_rate": 0.6538,
+        "net": 113.73
+       },
+       "test": {
+        "n": 43,
+        "wins": 17,
+        "win_rate": 0.3953,
+        "net": -195.84
+       },
+       "tune_net": 113.73,
+       "test_net": -195.84,
+       "no_push": 44,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -101.25,
+        -91.64,
+        -84.58,
+        -127.98,
+        -51.65,
+        -130.0,
+        -93.83,
+        -131.9,
+        -131.63,
+        -85.67,
+        -87.26,
+        -98.78,
+        -178.4,
+        -92.29,
+        -75.47,
+        -70.08,
+        -74.57,
+        -94.49,
+        -120.91,
+        -47.71
+       ],
+       "shuffle_max": -47.71,
+       "shuffle_no_push_mean": 7.0,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_120": {
+       "variant": {
+        "key": "win_120",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 133,
+        "wins": 87,
+        "win_rate": 0.6541,
+        "net": 121.68
+       },
+       "test": {
+        "n": 45,
+        "wins": 18,
+        "win_rate": 0.4,
+        "net": -209.82
+       },
+       "tune_net": 121.68,
+       "test_net": -209.82,
+       "no_push": 39,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -115.66,
+        -106.04,
+        -84.58,
+        -143.48,
+        -66.06,
+        -141.36,
+        -108.23,
+        -131.9,
+        -146.04,
+        -100.08,
+        -101.67,
+        -113.18,
+        -178.4,
+        -106.7,
+        -89.88,
+        -70.08,
+        -88.98,
+        -108.9,
+        -135.32,
+        -61.1
+       ],
+       "shuffle_max": -61.1,
+       "shuffle_no_push_mean": 6.1,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_180": {
+       "variant": {
+        "key": "win_180",
+        "push_usd": 1.0,
+        "window_cap_min": 180.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 139,
+        "wins": 90,
+        "win_rate": 0.6475,
+        "net": 110.82
+       },
+       "test": {
+        "n": 45,
+        "wins": 18,
+        "win_rate": 0.4,
+        "net": -209.82
+       },
+       "tune_net": 110.82,
+       "test_net": -209.82,
+       "no_push": 33,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -115.66,
+        -106.04,
+        -84.58,
+        -143.48,
+        -78.33,
+        -137.66,
+        -108.23,
+        -131.9,
+        -142.33,
+        -100.08,
+        -101.67,
+        -109.48,
+        -178.4,
+        -102.99,
+        -89.88,
+        -66.37,
+        -85.27,
+        -108.9,
+        -135.32,
+        -57.39
+       ],
+       "shuffle_max": -57.39,
+       "shuffle_no_push_mean": 5.7,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "win_120",
+     "chosen_value": 120.0,
+     "chosen_survivor": false
+    },
+    "3_trail": {
+     "variants": {
+      "trail_rule": {
+       "variant": {
+        "key": "trail_rule",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 133,
+        "wins": 87,
+        "win_rate": 0.6541,
+        "net": 121.68
+       },
+       "test": {
+        "n": 45,
+        "wins": 18,
+        "win_rate": 0.4,
+        "net": -209.82
+       },
+       "tune_net": 121.68,
+       "test_net": -209.82,
+       "no_push": 39,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -115.66,
+        -106.04,
+        -84.58,
+        -143.48,
+        -66.06,
+        -141.36,
+        -108.23,
+        -131.9,
+        -146.04,
+        -100.08,
+        -101.67,
+        -113.18,
+        -178.4,
+        -106.7,
+        -89.88,
+        -70.08,
+        -88.98,
+        -108.9,
+        -135.32,
+        -61.1
+       ],
+       "shuffle_max": -61.1,
+       "shuffle_no_push_mean": 6.1,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "trail_none": {
+       "variant": {
+        "key": "trail_none",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "none",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 133,
+        "wins": 73,
+        "win_rate": 0.5489,
+        "net": -71.03
+       },
+       "test": {
+        "n": 45,
+        "wins": 14,
+        "win_rate": 0.3111,
+        "net": -424.01
+       },
+       "tune_net": -71.03,
+       "test_net": -424.01,
+       "no_push": 39,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -283.04,
+        -332.86,
+        -205.43,
+        -221.14,
+        -89.13,
+        -209.23,
+        -165.66,
+        -372.72,
+        -267.78,
+        -168.08,
+        -179.98,
+        -249.48,
+        -396.03,
+        -187.18,
+        -130.16,
+        -98.85,
+        -243.49,
+        -241.67,
+        -286.28,
+        -166.12
+       ],
+       "shuffle_max": -89.13,
+       "shuffle_no_push_mean": 6.1,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "trail_rule",
+     "chosen_value": "rule",
+     "chosen_survivor": false
+    },
+    "4_confidence": {
+     "variants": {
+      "conf_30": {
+       "variant": {
+        "key": "conf_30",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": 30.0
+       },
+       "tune": {
+        "n": 31,
+        "wins": 19,
+        "win_rate": 0.6129,
+        "net": 110.49
+       },
+       "test": {
+        "n": 13,
+        "wins": 3,
+        "win_rate": 0.2308,
+        "net": -88.2
+       },
+       "tune_net": 110.49,
+       "test_net": -88.2,
+       "no_push": 8,
+       "skipped_active": 0,
+       "rejected_conf": 165,
+       "watch_added": 52,
+       "candidates": 217,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -53.21,
+        -42.08,
+        -34.77,
+        -7.91,
+        -90.11,
+        -84.99,
+        1.02,
+        -75.42,
+        -44.07,
+        -56.92,
+        -38.23,
+        -53.12,
+        -74.11,
+        -60.16,
+        -58.06,
+        -58.84,
+        -46.32,
+        -70.3,
+        -63.86,
+        -36.51
+       ],
+       "shuffle_max": 1.02,
+       "shuffle_no_push_mean": 1.4,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_40": {
+       "variant": {
+        "key": "conf_40",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": 40.0
+       },
+       "tune": {
+        "n": 18,
+        "wins": 10,
+        "win_rate": 0.5556,
+        "net": 53.81
+       },
+       "test": {
+        "n": 9,
+        "wins": 2,
+        "win_rate": 0.2222,
+        "net": -51.37
+       },
+       "tune_net": 53.81,
+       "test_net": -51.37,
+       "no_push": 5,
+       "skipped_active": 0,
+       "rejected_conf": 185,
+       "watch_added": 32,
+       "candidates": 217,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -29.38,
+        14.14,
+        -11.22,
+        10.08,
+        -59.62,
+        -56.08,
+        35.13,
+        -37.04,
+        -27.73,
+        -28.37,
+        3.47,
+        -3.06,
+        -38.01,
+        -35.97,
+        -34.23,
+        -15.14,
+        20.79,
+        -20.89,
+        -8.23,
+        -27.29
+       ],
+       "shuffle_max": 35.13,
+       "shuffle_no_push_mean": 1.0,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_50": {
+       "variant": {
+        "key": "conf_50",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": 50.0
+       },
+       "tune": {
+        "n": 5,
+        "wins": 2,
+        "win_rate": 0.4,
+        "net": -6.73
+       },
+       "test": {
+        "n": 5,
+        "wins": 1,
+        "win_rate": 0.2,
+        "net": -20.23
+       },
+       "tune_net": -6.73,
+       "test_net": -20.23,
+       "no_push": 2,
+       "skipped_active": 0,
+       "rejected_conf": 205,
+       "watch_added": 12,
+       "candidates": 217,
+       "months_positive": 2,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -16.03,
+        -5.75,
+        2.15,
+        -8.81,
+        -14.53,
+        -17.47,
+        11.57,
+        19.52,
+        7.65,
+        -32.53,
+        -10.38,
+        22.01,
+        -28.21,
+        2.57,
+        -20.15,
+        23.97,
+        23.95,
+        7.99,
+        -25.8,
+        -14.29
+       ],
+       "shuffle_max": 23.97,
+       "shuffle_no_push_mean": 0.2,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "conf_30",
+     "chosen_value": 30.0,
+     "chosen_survivor": false
+    }
+   },
+   "seconds": 191.4
+  },
+  "PENGUUSD|dip": {
+   "coin": "PENGUUSD",
+   "pair": "PENGU/USD",
+   "family": "dip",
+   "relative": 2,
+   "rule": "1h 1d up; dip 1% off prior hour high; first higher low; stop under pullback low; goal 3%; rule trail 2%; stop pullback low; hold 24h",
+   "goal": 0.03,
+   "rule_trail": 0.02,
+   "hold_hours": 24,
+   "cost_rt_pct": 0.15345,
+   "months_total": 10,
+   "need_months": 6,
+   "survivor": false,
+   "selected_stage": "4_confidence",
+   "selected": {
+    "variant": {
+     "key": "conf_30",
+     "push_usd": 0.25,
+     "window_cap_min": 60.0,
+     "trail_mode": "rule",
+     "conf_threshold": 30.0
+    },
+    "tune": {
+     "n": 18,
+     "wins": 12,
+     "win_rate": 0.6667,
+     "net": 16.74
+    },
+    "test": {
+     "n": 8,
+     "wins": 3,
+     "win_rate": 0.375,
+     "net": -19.45
+    },
+    "shuffle_max": 31.05,
+    "shuffle_nets": [
+     8.99,
+     -127.32,
+     -61.56,
+     -76.62,
+     5.48,
+     -34.42,
+     -59.89,
+     -3.78,
+     -31.68,
+     -68.24,
+     -114.02,
+     -155.05,
+     29.49,
+     -288.72,
+     31.05,
+     1.4,
+     -48.16,
+     -52.31,
+     -48.0,
+     -33.89
+    ],
+    "gates": {
+     "tune_positive": true,
+     "test_positive": false,
+     "beats_shuffle": false,
+     "test_trades_ge_10": false
+    },
+    "survivor": false,
+    "fail_reasons": [
+     "test_not_positive",
+     "does_not_beat_shuffle"
+    ],
+    "tune_net": 16.74,
+    "test_net": -19.45,
+    "no_push": 10,
+    "rejected_conf": 131,
+    "watch_added": 36,
+    "candidates": 167,
+    "months_positive": 5,
+    "months_total": 10,
+    "need_months": 6
+   },
+   "failure_reasons": [
+    "test_not_positive",
+    "does_not_beat_shuffle"
+   ],
+   "all_failing_tried": 13,
+   "jobs": {
+    "1_push": {
+     "variants": {
+      "push_0.10": {
+       "variant": {
+        "key": "push_0.10",
+        "push_usd": 0.1,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 98,
+        "wins": 49,
+        "win_rate": 0.5,
+        "net": -108.76
+       },
+       "test": {
+        "n": 41,
+        "wins": 17,
+        "win_rate": 0.4146,
+        "net": -120.25
+       },
+       "tune_net": -108.76,
+       "test_net": -120.25,
+       "no_push": 28,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 3,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -111.89,
+        -243.43,
+        -105.25,
+        0.71,
+        -32.32,
+        -261.89,
+        -233.34,
+        -133.86,
+        -144.32,
+        -257.41,
+        -179.78,
+        -255.09,
+        -60.02,
+        -519.33,
+        -78.12,
+        -78.6,
+        -368.39,
+        -89.04,
+        -70.34,
+        -348.34
+       ],
+       "shuffle_max": 0.71,
+       "shuffle_no_push_mean": 6.1,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.25": {
+       "variant": {
+        "key": "push_0.25",
+        "push_usd": 0.25,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 96,
+        "wins": 49,
+        "win_rate": 0.5104,
+        "net": -67.5
+       },
+       "test": {
+        "n": 41,
+        "wins": 17,
+        "win_rate": 0.4146,
+        "net": -124.06
+       },
+       "tune_net": -67.5,
+       "test_net": -124.06,
+       "no_push": 30,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 3,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -114.73,
+        -247.3,
+        -108.09,
+        -3.49,
+        -36.93,
+        -266.5,
+        -236.63,
+        -139.01,
+        -147.61,
+        -234.66,
+        -183.85,
+        -236.37,
+        -53.18,
+        -551.41,
+        -130.25,
+        -81.69,
+        -371.64,
+        -93.08,
+        -64.45,
+        -352.18
+       ],
+       "shuffle_max": -3.49,
+       "shuffle_no_push_mean": 6.4,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.50": {
+       "variant": {
+        "key": "push_0.50",
+        "push_usd": 0.5,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 94,
+        "wins": 46,
+        "win_rate": 0.4894,
+        "net": -89.56
+       },
+       "test": {
+        "n": 40,
+        "wins": 17,
+        "win_rate": 0.425,
+        "net": -108.85
+       },
+       "tune_net": -89.56,
+       "test_net": -108.85,
+       "no_push": 33,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 2,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -119.78,
+        -282.07,
+        -113.17,
+        -9.44,
+        -43.36,
+        -295.01,
+        -242.32,
+        -138.03,
+        -153.43,
+        -240.95,
+        -189.58,
+        -243.3,
+        -59.03,
+        -554.05,
+        -135.45,
+        -87.36,
+        -377.05,
+        -128.57,
+        -69.98,
+        -379.49
+       ],
+       "shuffle_max": -9.44,
+       "shuffle_no_push_mean": 6.5,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_1.00": {
+       "variant": {
+        "key": "push_1.00",
+        "push_usd": 1.0,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 89,
+        "wins": 45,
+        "win_rate": 0.5056,
+        "net": -86.68
+       },
+       "test": {
+        "n": 39,
+        "wins": 17,
+        "win_rate": 0.4359,
+        "net": -126.38
+       },
+       "tune_net": -86.68,
+       "test_net": -126.38,
+       "no_push": 39,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 2,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -116.44,
+        -298.1,
+        -105.14,
+        -22.07,
+        -59.34,
+        -288.0,
+        -240.42,
+        -136.83,
+        -150.8,
+        -236.62,
+        -212.52,
+        -256.95,
+        -71.02,
+        -558.38,
+        -155.07,
+        -77.8,
+        -357.04,
+        -152.06,
+        -56.51,
+        -369.64
+       ],
+       "shuffle_max": -22.07,
+       "shuffle_no_push_mean": 7.7,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "push_0.25",
+     "chosen_value": 0.25,
+     "chosen_survivor": false
+    },
+    "2_window": {
+     "variants": {
+      "win_60": {
+       "variant": {
+        "key": "win_60",
+        "push_usd": 0.25,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 85,
+        "wins": 46,
+        "win_rate": 0.5412,
+        "net": 35.56
+       },
+       "test": {
+        "n": 38,
+        "wins": 16,
+        "win_rate": 0.4211,
+        "net": -113.95
+       },
+       "tune_net": 35.56,
+       "test_net": -113.95,
+       "no_push": 44,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -114.73,
+        -256.35,
+        -122.19,
+        12.63,
+        -65.4,
+        -278.16,
+        -230.39,
+        -115.07,
+        -138.79,
+        -234.11,
+        -175.94,
+        -235.06,
+        -64.12,
+        -538.57,
+        -157.52,
+        -80.49,
+        -371.64,
+        -88.22,
+        -40.32,
+        -341.51
+       ],
+       "shuffle_max": 12.63,
+       "shuffle_no_push_mean": 8.4,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_90": {
+       "variant": {
+        "key": "win_90",
+        "push_usd": 0.25,
+        "window_cap_min": 90.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 92,
+        "wins": 49,
+        "win_rate": 0.5326,
+        "net": 30.41
+       },
+       "test": {
+        "n": 41,
+        "wins": 17,
+        "win_rate": 0.4146,
+        "net": -119.37
+       },
+       "tune_net": 30.41,
+       "test_net": -119.37,
+       "no_push": 34,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -131.26,
+        -276.84,
+        -117.15,
+        19.6,
+        -65.4,
+        -288.73,
+        -230.39,
+        -132.77,
+        -134.77,
+        -221.82,
+        -175.94,
+        -235.06,
+        -75.41,
+        -510.11,
+        -124.02,
+        -75.45,
+        -371.64,
+        -99.51,
+        -51.61,
+        -339.34
+       ],
+       "shuffle_max": 19.6,
+       "shuffle_no_push_mean": 7.3,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_120": {
+       "variant": {
+        "key": "win_120",
+        "push_usd": 0.25,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 93,
+        "wins": 49,
+        "win_rate": 0.5269,
+        "net": 18.04
+       },
+       "test": {
+        "n": 44,
+        "wins": 18,
+        "win_rate": 0.4091,
+        "net": -155.14
+       },
+       "tune_net": 18.04,
+       "test_net": -155.14,
+       "no_push": 30,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -131.26,
+        -276.84,
+        -117.15,
+        19.6,
+        -65.4,
+        -266.5,
+        -236.63,
+        -139.01,
+        -147.61,
+        -234.66,
+        -183.85,
+        -236.37,
+        -53.18,
+        -522.95,
+        -130.25,
+        -81.69,
+        -371.64,
+        -93.08,
+        -64.45,
+        -352.18
+       ],
+       "shuffle_max": 19.6,
+       "shuffle_no_push_mean": 6.5,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_180": {
+       "variant": {
+        "key": "win_180",
+        "push_usd": 0.25,
+        "window_cap_min": 180.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 101,
+        "wins": 50,
+        "win_rate": 0.495,
+        "net": -115.78
+       },
+       "test": {
+        "n": 44,
+        "wins": 18,
+        "win_rate": 0.4091,
+        "net": -155.14
+       },
+       "tune_net": -115.78,
+       "test_net": -155.14,
+       "no_push": 22,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 3,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -131.26,
+        -267.79,
+        -79.63,
+        -19.27,
+        -36.93,
+        -266.5,
+        -236.63,
+        -139.01,
+        -163.38,
+        -234.66,
+        -206.94,
+        -236.37,
+        -53.18,
+        -522.95,
+        -130.25,
+        -81.69,
+        -383.91,
+        -93.08,
+        -64.32,
+        -375.28
+       ],
+       "shuffle_max": -19.27,
+       "shuffle_no_push_mean": 5.9,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "win_60",
+     "chosen_value": 60.0,
+     "chosen_survivor": false
+    },
+    "3_trail": {
+     "variants": {
+      "trail_rule": {
+       "variant": {
+        "key": "trail_rule",
+        "push_usd": 0.25,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 85,
+        "wins": 46,
+        "win_rate": 0.5412,
+        "net": 35.56
+       },
+       "test": {
+        "n": 38,
+        "wins": 16,
+        "win_rate": 0.4211,
+        "net": -113.95
+       },
+       "tune_net": 35.56,
+       "test_net": -113.95,
+       "no_push": 44,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -114.73,
+        -256.35,
+        -122.19,
+        12.63,
+        -65.4,
+        -278.16,
+        -230.39,
+        -115.07,
+        -138.79,
+        -234.11,
+        -175.94,
+        -235.06,
+        -64.12,
+        -538.57,
+        -157.52,
+        -80.49,
+        -371.64,
+        -88.22,
+        -40.32,
+        -341.51
+       ],
+       "shuffle_max": 12.63,
+       "shuffle_no_push_mean": 8.4,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "trail_none": {
+       "variant": {
+        "key": "trail_none",
+        "push_usd": 0.25,
+        "window_cap_min": 60.0,
+        "trail_mode": "none",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 85,
+        "wins": 38,
+        "win_rate": 0.4471,
+        "net": -26.71
+       },
+       "test": {
+        "n": 38,
+        "wins": 14,
+        "win_rate": 0.3684,
+        "net": -170.68
+       },
+       "tune_net": -26.71,
+       "test_net": -170.68,
+       "no_push": 44,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 3,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -102.2,
+        -252.24,
+        -92.22,
+        52.45,
+        6.71,
+        -209.27,
+        -230.39,
+        -160.16,
+        -95.94,
+        -217.64,
+        -151.84,
+        -249.53,
+        -108.76,
+        -519.84,
+        -129.49,
+        -53.34,
+        -340.34,
+        -33.69,
+        -34.7,
+        -303.06
+       ],
+       "shuffle_max": 52.45,
+       "shuffle_no_push_mean": 8.4,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "trail_rule",
+     "chosen_value": "rule",
+     "chosen_survivor": false
+    },
+    "4_confidence": {
+     "variants": {
+      "conf_30": {
+       "variant": {
+        "key": "conf_30",
+        "push_usd": 0.25,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": 30.0
+       },
+       "tune": {
+        "n": 18,
+        "wins": 12,
+        "win_rate": 0.6667,
+        "net": 16.74
+       },
+       "test": {
+        "n": 8,
+        "wins": 3,
+        "win_rate": 0.375,
+        "net": -19.45
+       },
+       "tune_net": 16.74,
+       "test_net": -19.45,
+       "no_push": 10,
+       "skipped_active": 0,
+       "rejected_conf": 131,
+       "watch_added": 36,
+       "candidates": 167,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        8.99,
+        -127.32,
+        -61.56,
+        -76.62,
+        5.48,
+        -34.42,
+        -59.89,
+        -3.78,
+        -31.68,
+        -68.24,
+        -114.02,
+        -155.05,
+        29.49,
+        -288.72,
+        31.05,
+        1.4,
+        -48.16,
+        -52.31,
+        -48.0,
+        -33.89
+       ],
+       "shuffle_max": 31.05,
+       "shuffle_no_push_mean": 1.2,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_40": {
+       "variant": {
+        "key": "conf_40",
+        "push_usd": 0.25,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": 40.0
+       },
+       "tune": {
+        "n": 14,
+        "wins": 9,
+        "win_rate": 0.6429,
+        "net": -13.81
+       },
+       "test": {
+        "n": 6,
+        "wins": 3,
+        "win_rate": 0.5,
+        "net": 8.11
+       },
+       "tune_net": -13.81,
+       "test_net": 8.11,
+       "no_push": 5,
+       "skipped_active": 0,
+       "rejected_conf": 142,
+       "watch_added": 25,
+       "candidates": 167,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -13.16,
+        -131.68,
+        -55.39,
+        -71.67,
+        -17.21,
+        -33.42,
+        -66.04,
+        -68.08,
+        -47.95,
+        -21.39,
+        -100.58,
+        -90.94,
+        39.54,
+        -52.59,
+        30.23,
+        21.53,
+        -43.49,
+        -24.98,
+        -70.64,
+        -56.84
+       ],
+       "shuffle_max": 39.54,
+       "shuffle_no_push_mean": 0.5,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_50": {
+       "variant": {
+        "key": "conf_50",
+        "push_usd": 0.25,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": 50.0
+       },
+       "tune": {
+        "n": 9,
+        "wins": 6,
+        "win_rate": 0.6667,
+        "net": -2.83
+       },
+       "test": {
+        "n": 3,
+        "wins": 3,
+        "win_rate": 1.0,
+        "net": 68.89
+       },
+       "tune_net": -2.83,
+       "test_net": 68.89,
+       "no_push": 5,
+       "skipped_active": 0,
+       "rejected_conf": 150,
+       "watch_added": 17,
+       "candidates": 167,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -31.85,
+        -80.44,
+        -46.01,
+        -13.68,
+        -33.24,
+        5.31,
+        -83.01,
+        -47.68,
+        -5.0,
+        -49.85,
+        -56.32,
+        -77.81,
+        26.7,
+        -23.36,
+        14.84,
+        -6.94,
+        -14.57,
+        -41.87,
+        -26.4,
+        -57.78
+       ],
+       "shuffle_max": 26.7,
+       "shuffle_no_push_mean": 0.2,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": true,
+        "beats_shuffle": true,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive"
+       ]
+      }
+     },
+     "chosen_key": "conf_30",
+     "chosen_value": 30.0,
+     "chosen_survivor": false
+    }
+   },
+   "seconds": 140.2
+  },
+  "PUMPUSD|hump": {
+   "coin": "PUMPUSD",
+   "pair": "PUMP/USD",
+   "family": "hump",
+   "relative": 5,
+   "rule": "1h rise-dip-rise hump 0.9%; stop under dip low; goal 2%; rule trail 0.5%; stop dip low; hold 12h",
+   "goal": 0.02,
+   "rule_trail": 0.005,
+   "hold_hours": 12,
+   "cost_rt_pct": 0.08675,
+   "months_total": 10,
+   "need_months": 6,
+   "survivor": false,
+   "selected_stage": "4_confidence",
+   "selected": {
+    "variant": {
+     "key": "conf_30",
+     "push_usd": 0.1,
+     "window_cap_min": 60.0,
+     "trail_mode": "rule",
+     "conf_threshold": 30.0
+    },
+    "tune": {
+     "n": 46,
+     "wins": 33,
+     "win_rate": 0.7174,
+     "net": 116.92
+    },
+    "test": {
+     "n": 14,
+     "wins": 11,
+     "win_rate": 0.7857,
+     "net": 46.95
+    },
+    "shuffle_max": 106.34,
+    "shuffle_nets": [
+     37.43,
+     34.71,
+     28.33,
+     63.24,
+     -59.79,
+     25.86,
+     79.12,
+     -17.67,
+     -11.38,
+     -9.75,
+     -3.7,
+     17.12,
+     18.21,
+     -37.49,
+     -15.5,
+     -65.22,
+     22.35,
+     -43.25,
+     -18.58,
+     106.34
+    ],
+    "gates": {
+     "tune_positive": true,
+     "test_positive": true,
+     "beats_shuffle": false,
+     "test_trades_ge_10": true
+    },
+    "survivor": false,
+    "fail_reasons": [
+     "does_not_beat_shuffle"
+    ],
+    "tune_net": 116.92,
+    "test_net": 46.95,
+    "no_push": 6,
+    "rejected_conf": 204,
+    "watch_added": 66,
+    "candidates": 270,
+    "months_positive": 8,
+    "months_total": 10,
+    "need_months": 6
+   },
+   "failure_reasons": [
+    "does_not_beat_shuffle"
+   ],
+   "all_failing_tried": 13,
+   "jobs": {
+    "1_push": {
+     "variants": {
+      "push_0.10": {
+       "variant": {
+        "key": "push_0.10",
+        "push_usd": 0.1,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 166,
+        "wins": 111,
+        "win_rate": 0.6687,
+        "net": 10.23
+       },
+       "test": {
+        "n": 86,
+        "wins": 61,
+        "win_rate": 0.7093,
+        "net": 60.52
+       },
+       "tune_net": 10.23,
+       "test_net": 60.52,
+       "no_push": 18,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -2.51,
+        -43.57,
+        -137.34,
+        -56.86,
+        -142.3,
+        2.0,
+        93.95,
+        -5.4,
+        -0.33,
+        -47.2,
+        -165.7,
+        2.88,
+        -11.71,
+        56.69,
+        -27.16,
+        -153.58,
+        -20.31,
+        -40.69,
+        -25.4,
+        -52.27
+       ],
+       "shuffle_max": 93.95,
+       "shuffle_no_push_mean": 6.8,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.25": {
+       "variant": {
+        "key": "push_0.25",
+        "push_usd": 0.25,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 165,
+        "wins": 110,
+        "win_rate": 0.6667,
+        "net": -33.8
+       },
+       "test": {
+        "n": 86,
+        "wins": 61,
+        "win_rate": 0.7093,
+        "net": 49.11
+       },
+       "tune_net": -33.8,
+       "test_net": 49.11,
+       "no_push": 19,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -19.33,
+        -47.75,
+        -154.1,
+        -54.32,
+        -152.43,
+        6.51,
+        77.01,
+        -1.13,
+        -16.38,
+        -63.99,
+        -182.01,
+        0.9,
+        -8.89,
+        51.88,
+        -54.21,
+        -144.32,
+        -36.65,
+        -46.52,
+        -39.24,
+        -79.3
+       ],
+       "shuffle_max": 77.01,
+       "shuffle_no_push_mean": 7.0,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.50": {
+       "variant": {
+        "key": "push_0.50",
+        "push_usd": 0.5,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 162,
+        "wins": 111,
+        "win_rate": 0.6852,
+        "net": -52.4
+       },
+       "test": {
+        "n": 85,
+        "wins": 63,
+        "win_rate": 0.7412,
+        "net": 76.35
+       },
+       "tune_net": -52.4,
+       "test_net": 76.35,
+       "no_push": 23,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -14.14,
+        -57.92,
+        -126.6,
+        -29.01,
+        -123.11,
+        -18.04,
+        81.61,
+        38.41,
+        14.09,
+        -15.96,
+        -136.11,
+        14.81,
+        14.16,
+        89.19,
+        -22.31,
+        -118.68,
+        -9.67,
+        -35.83,
+        19.83,
+        -82.6
+       ],
+       "shuffle_max": 89.19,
+       "shuffle_no_push_mean": 8.1,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_1.00": {
+       "variant": {
+        "key": "push_1.00",
+        "push_usd": 1.0,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 158,
+        "wins": 107,
+        "win_rate": 0.6772,
+        "net": -82.69
+       },
+       "test": {
+        "n": 81,
+        "wins": 63,
+        "win_rate": 0.7778,
+        "net": 108.88
+       },
+       "tune_net": -82.69,
+       "test_net": 108.88,
+       "no_push": 31,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -28.62,
+        -121.14,
+        -111.92,
+        -52.34,
+        -70.89,
+        -94.5,
+        40.41,
+        41.06,
+        40.73,
+        -33.12,
+        -122.0,
+        -104.21,
+        41.25,
+        64.97,
+        -52.86,
+        -141.01,
+        -42.54,
+        -21.17,
+        10.06,
+        -104.65
+       ],
+       "shuffle_max": 64.97,
+       "shuffle_no_push_mean": 11.2,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": true,
+        "beats_shuffle": true,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive"
+       ]
+      }
+     },
+     "chosen_key": "push_0.10",
+     "chosen_value": 0.1,
+     "chosen_survivor": false
+    },
+    "2_window": {
+     "variants": {
+      "win_60": {
+       "variant": {
+        "key": "win_60",
+        "push_usd": 0.1,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 162,
+        "wins": 110,
+        "win_rate": 0.679,
+        "net": 20.86
+       },
+       "test": {
+        "n": 82,
+        "wins": 59,
+        "win_rate": 0.7195,
+        "net": 38.79
+       },
+       "tune_net": 20.86,
+       "test_net": 38.79,
+       "no_push": 26,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -44.37,
+        -68.88,
+        -146.15,
+        -80.54,
+        -169.04,
+        -28.97,
+        102.97,
+        -14.85,
+        -2.94,
+        -56.65,
+        -154.39,
+        -3.3,
+        -34.44,
+        26.93,
+        -52.46,
+        -141.31,
+        -29.75,
+        -52.01,
+        -25.14,
+        -77.58
+       ],
+       "shuffle_max": 102.97,
+       "shuffle_no_push_mean": 10.4,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_90": {
+       "variant": {
+        "key": "win_90",
+        "push_usd": 0.1,
+        "window_cap_min": 90.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 163,
+        "wins": 110,
+        "win_rate": 0.6748,
+        "net": 20.42
+       },
+       "test": {
+        "n": 83,
+        "wins": 59,
+        "win_rate": 0.7108,
+        "net": 22.93
+       },
+       "tune_net": 20.42,
+       "test_net": 22.93,
+       "no_push": 24,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -40.11,
+        -60.17,
+        -157.74,
+        -71.83,
+        -176.18,
+        -20.26,
+        95.82,
+        -22.0,
+        -10.08,
+        -68.25,
+        -152.06,
+        5.42,
+        -30.18,
+        35.64,
+        -43.75,
+        -148.46,
+        -36.9,
+        -59.15,
+        -36.73,
+        -68.86
+       ],
+       "shuffle_max": 95.82,
+       "shuffle_no_push_mean": 8.1,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_120": {
+       "variant": {
+        "key": "win_120",
+        "push_usd": 0.1,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 163,
+        "wins": 110,
+        "win_rate": 0.6748,
+        "net": 20.42
+       },
+       "test": {
+        "n": 84,
+        "wins": 59,
+        "win_rate": 0.7024,
+        "net": 22.26
+       },
+       "tune_net": 20.42,
+       "test_net": 22.26,
+       "no_push": 23,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -33.93,
+        -53.99,
+        -151.57,
+        -65.65,
+        -170.01,
+        -13.41,
+        102.66,
+        -15.82,
+        -3.91,
+        -62.07,
+        -145.89,
+        11.59,
+        -30.85,
+        60.95,
+        -37.57,
+        -142.28,
+        -30.72,
+        -52.98,
+        -37.4,
+        -62.69
+       ],
+       "shuffle_max": 102.66,
+       "shuffle_no_push_mean": 6.2,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_180": {
+       "variant": {
+        "key": "win_180",
+        "push_usd": 0.1,
+        "window_cap_min": 180.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 168,
+        "wins": 112,
+        "win_rate": 0.6667,
+        "net": 11.21
+       },
+       "test": {
+        "n": 88,
+        "wins": 62,
+        "win_rate": 0.7045,
+        "net": 78.03
+       },
+       "tune_net": 11.21,
+       "test_net": 78.03,
+       "no_push": 14,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        4.33,
+        -32.29,
+        -153.19,
+        -48.15,
+        -132.64,
+        4.82,
+        101.04,
+        3.31,
+        13.6,
+        -44.56,
+        -147.51,
+        14.16,
+        -11.71,
+        78.46,
+        -19.34,
+        -143.91,
+        -13.22,
+        -32.01,
+        -26.29,
+        -43.56
+       ],
+       "shuffle_max": 101.04,
+       "shuffle_no_push_mean": 4.1,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "win_60",
+     "chosen_value": 60.0,
+     "chosen_survivor": false
+    },
+    "3_trail": {
+     "variants": {
+      "trail_rule": {
+       "variant": {
+        "key": "trail_rule",
+        "push_usd": 0.1,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 162,
+        "wins": 110,
+        "win_rate": 0.679,
+        "net": 20.86
+       },
+       "test": {
+        "n": 82,
+        "wins": 59,
+        "win_rate": 0.7195,
+        "net": 38.79
+       },
+       "tune_net": 20.86,
+       "test_net": 38.79,
+       "no_push": 26,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -44.37,
+        -68.88,
+        -146.15,
+        -80.54,
+        -169.04,
+        -28.97,
+        102.97,
+        -14.85,
+        -2.94,
+        -56.65,
+        -154.39,
+        -3.3,
+        -34.44,
+        26.93,
+        -52.46,
+        -141.31,
+        -29.75,
+        -52.01,
+        -25.14,
+        -77.58
+       ],
+       "shuffle_max": 102.97,
+       "shuffle_no_push_mean": 10.4,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "trail_none": {
+       "variant": {
+        "key": "trail_none",
+        "push_usd": 0.1,
+        "window_cap_min": 60.0,
+        "trail_mode": "none",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 162,
+        "wins": 78,
+        "win_rate": 0.4815,
+        "net": -328.54
+       },
+       "test": {
+        "n": 82,
+        "wins": 41,
+        "win_rate": 0.5,
+        "net": -33.6
+       },
+       "tune_net": -328.54,
+       "test_net": -33.6,
+       "no_push": 26,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -180.18,
+        -104.51,
+        -523.88,
+        -165.54,
+        -177.65,
+        -324.0,
+        -37.23,
+        0.75,
+        -110.8,
+        -227.6,
+        -198.74,
+        -21.69,
+        -12.5,
+        55.63,
+        -181.58,
+        -157.64,
+        58.42,
+        -122.04,
+        -55.79,
+        -161.35
+       ],
+       "shuffle_max": 58.42,
+       "shuffle_no_push_mean": 10.4,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "trail_rule",
+     "chosen_value": "rule",
+     "chosen_survivor": false
+    },
+    "4_confidence": {
+     "variants": {
+      "conf_30": {
+       "variant": {
+        "key": "conf_30",
+        "push_usd": 0.1,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": 30.0
+       },
+       "tune": {
+        "n": 46,
+        "wins": 33,
+        "win_rate": 0.7174,
+        "net": 116.92
+       },
+       "test": {
+        "n": 14,
+        "wins": 11,
+        "win_rate": 0.7857,
+        "net": 46.95
+       },
+       "tune_net": 116.92,
+       "test_net": 46.95,
+       "no_push": 6,
+       "skipped_active": 0,
+       "rejected_conf": 204,
+       "watch_added": 66,
+       "candidates": 270,
+       "months_positive": 8,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        37.43,
+        34.71,
+        28.33,
+        63.24,
+        -59.79,
+        25.86,
+        79.12,
+        -17.67,
+        -11.38,
+        -9.75,
+        -3.7,
+        17.12,
+        18.21,
+        -37.49,
+        -15.5,
+        -65.22,
+        22.35,
+        -43.25,
+        -18.58,
+        106.34
+       ],
+       "shuffle_max": 106.34,
+       "shuffle_no_push_mean": 2.1,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_40": {
+       "variant": {
+        "key": "conf_40",
+        "push_usd": 0.1,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": 40.0
+       },
+       "tune": {
+        "n": 28,
+        "wins": 19,
+        "win_rate": 0.6786,
+        "net": 76.39
+       },
+       "test": {
+        "n": 9,
+        "wins": 8,
+        "win_rate": 0.8889,
+        "net": 32.66
+       },
+       "tune_net": 76.39,
+       "test_net": 32.66,
+       "no_push": 4,
+       "skipped_active": 0,
+       "rejected_conf": 229,
+       "watch_added": 41,
+       "candidates": 270,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        42.91,
+        33.33,
+        -5.45,
+        71.97,
+        -27.5,
+        40.39,
+        53.94,
+        -29.36,
+        -31.1,
+        22.18,
+        7.76,
+        -4.67,
+        33.72,
+        -40.29,
+        -10.48,
+        -44.79,
+        -8.56,
+        -54.25,
+        29.51,
+        97.65
+       ],
+       "shuffle_max": 97.65,
+       "shuffle_no_push_mean": 0.9,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_50": {
+       "variant": {
+        "key": "conf_50",
+        "push_usd": 0.1,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": 50.0
+       },
+       "tune": {
+        "n": 16,
+        "wins": 10,
+        "win_rate": 0.625,
+        "net": 39.21
+       },
+       "test": {
+        "n": 5,
+        "wins": 4,
+        "win_rate": 0.8,
+        "net": 9.41
+       },
+       "tune_net": 39.21,
+       "test_net": 9.41,
+       "no_push": 1,
+       "skipped_active": 0,
+       "rejected_conf": 248,
+       "watch_added": 22,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        39.64,
+        26.98,
+        -45.88,
+        52.04,
+        -13.62,
+        -2.97,
+        40.16,
+        11.49,
+        -30.02,
+        19.65,
+        27.78,
+        2.21,
+        21.57,
+        -36.02,
+        -13.33,
+        -24.65,
+        -13.32,
+        -70.55,
+        24.41,
+        59.41
+       ],
+       "shuffle_max": 59.41,
+       "shuffle_no_push_mean": 0.3,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "conf_30",
+     "chosen_value": 30.0,
+     "chosen_survivor": false
+    }
+   },
+   "seconds": 288.4
+  },
+  "PUMPUSD|dip": {
+   "coin": "PUMPUSD",
+   "pair": "PUMP/USD",
+   "family": "dip",
+   "relative": 2,
+   "rule": "1h 1d up; dip 1% off prior hour high; first higher low; stop under pullback low; goal 3%; rule trail 2%; stop pullback low; hold 24h",
+   "goal": 0.03,
+   "rule_trail": 0.02,
+   "hold_hours": 24,
+   "cost_rt_pct": 0.08675,
+   "months_total": 10,
+   "need_months": 6,
+   "survivor": true,
+   "selected_stage": "4_confidence",
+   "selected": {
+    "variant": {
+     "key": "conf_40",
+     "push_usd": 1.0,
+     "window_cap_min": 60.0,
+     "trail_mode": "none",
+     "conf_threshold": 40.0
+    },
+    "tune": {
+     "n": 13,
+     "wins": 8,
+     "win_rate": 0.6154,
+     "net": 87.06
+    },
+    "test": {
+     "n": 10,
+     "wins": 5,
+     "win_rate": 0.5,
+     "net": 8.47
+    },
+    "shuffle_max": -2.03,
+    "shuffle_nets": [
+     -420.87,
+     -46.54,
+     -120.05,
+     -46.73,
+     -14.49,
+     -59.98,
+     -57.75,
+     -6.58,
+     -28.55,
+     -2.03,
+     -37.21,
+     -47.41,
+     -99.02,
+     -26.42,
+     -30.44,
+     -63.63,
+     -113.65,
+     -65.6,
+     -102.4,
+     -120.49
+    ],
+    "gates": {
+     "tune_positive": true,
+     "test_positive": true,
+     "beats_shuffle": true,
+     "test_trades_ge_10": true
+    },
+    "survivor": true,
+    "fail_reasons": [],
+    "tune_net": 87.06,
+    "test_net": 8.47,
+    "no_push": 5,
+    "rejected_conf": 151,
+    "watch_added": 28,
+    "candidates": 179,
+    "months_positive": 6,
+    "months_total": 10,
+    "need_months": 6
+   },
+   "failure_reasons": [],
+   "all_failing_tried": 10,
+   "jobs": {
+    "1_push": {
+     "variants": {
+      "push_0.10": {
+       "variant": {
+        "key": "push_0.10",
+        "push_usd": 0.1,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 106,
+        "wins": 55,
+        "win_rate": 0.5189,
+        "net": 72.77
+       },
+       "test": {
+        "n": 50,
+        "wins": 28,
+        "win_rate": 0.56,
+        "net": 138.2
+       },
+       "tune_net": 72.77,
+       "test_net": 138.2,
+       "no_push": 23,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -479.49,
+        132.77,
+        -10.39,
+        88.7,
+        -580.45,
+        -119.5,
+        -64.62,
+        -125.84,
+        -58.92,
+        -99.5,
+        65.57,
+        -61.8,
+        -126.43,
+        -147.75,
+        22.88,
+        -42.65,
+        -25.17,
+        -8.19,
+        -168.21,
+        -366.63
+       ],
+       "shuffle_max": 132.77,
+       "shuffle_no_push_mean": 7.0,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": true,
+        "test_trades_ge_10": true
+       },
+       "survivor": true,
+       "fail_reasons": []
+      },
+      "push_0.25": {
+       "variant": {
+        "key": "push_0.25",
+        "push_usd": 0.25,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 105,
+        "wins": 54,
+        "win_rate": 0.5143,
+        "net": 107.29
+       },
+       "test": {
+        "n": 50,
+        "wins": 28,
+        "win_rate": 0.56,
+        "net": 101.56
+       },
+       "tune_net": 107.29,
+       "test_net": 101.56,
+       "no_push": 24,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -468.45,
+        143.82,
+        1.46,
+        67.4,
+        -569.69,
+        -108.34,
+        -81.08,
+        -114.84,
+        -62.9,
+        -72.19,
+        76.53,
+        -51.04,
+        -129.07,
+        -137.06,
+        -10.38,
+        -16.82,
+        -13.84,
+        2.8,
+        -172.1,
+        -355.44
+       ],
+       "shuffle_max": 143.82,
+       "shuffle_no_push_mean": 7.8,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.50": {
+       "variant": {
+        "key": "push_0.50",
+        "push_usd": 0.5,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 100,
+        "wins": 52,
+        "win_rate": 0.52,
+        "net": 98.44
+       },
+       "test": {
+        "n": 49,
+        "wins": 29,
+        "win_rate": 0.5918,
+        "net": 131.73
+       },
+       "tune_net": 98.44,
+       "test_net": 131.73,
+       "no_push": 30,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -459.32,
+        137.13,
+        3.47,
+        77.47,
+        -527.16,
+        -115.86,
+        -120.44,
+        -121.69,
+        -74.73,
+        -78.77,
+        34.07,
+        -57.84,
+        -136.23,
+        -149.29,
+        -17.5,
+        -24.47,
+        -19.9,
+        -3.66,
+        -148.57,
+        -361.74
+       ],
+       "shuffle_max": 137.13,
+       "shuffle_no_push_mean": 8.3,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_1.00": {
+       "variant": {
+        "key": "push_1.00",
+        "push_usd": 1.0,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 96,
+        "wins": 52,
+        "win_rate": 0.5417,
+        "net": 126.28
+       },
+       "test": {
+        "n": 45,
+        "wins": 27,
+        "win_rate": 0.6,
+        "net": 183.79
+       },
+       "tune_net": 126.28,
+       "test_net": 183.79,
+       "no_push": 38,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -447.0,
+        231.09,
+        -7.02,
+        119.78,
+        -163.71,
+        -116.49,
+        -120.13,
+        -84.98,
+        -73.25,
+        -95.01,
+        6.59,
+        -86.74,
+        -133.48,
+        -107.33,
+        70.61,
+        -13.52,
+        -33.6,
+        -15.79,
+        -138.78,
+        -331.41
+       ],
+       "shuffle_max": 231.09,
+       "shuffle_no_push_mean": 9.7,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "push_1.00",
+     "chosen_value": 1.0,
+     "chosen_survivor": false
+    },
+    "2_window": {
+     "variants": {
+      "win_60": {
+       "variant": {
+        "key": "win_60",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 85,
+        "wins": 47,
+        "win_rate": 0.5529,
+        "net": 134.6
+       },
+       "test": {
+        "n": 43,
+        "wins": 26,
+        "win_rate": 0.6047,
+        "net": 171.84
+       },
+       "tune_net": 134.6,
+       "test_net": 171.84,
+       "no_push": 51,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -447.0,
+        211.25,
+        2.27,
+        119.11,
+        -125.95,
+        -115.47,
+        -141.35,
+        -47.22,
+        -42.06,
+        -57.25,
+        15.22,
+        -36.31,
+        -124.19,
+        -98.04,
+        42.7,
+        -42.65,
+        -11.02,
+        -45.59,
+        -118.05,
+        -360.54
+       ],
+       "shuffle_max": 211.25,
+       "shuffle_no_push_mean": 11.9,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_90": {
+       "variant": {
+        "key": "win_90",
+        "push_usd": 1.0,
+        "window_cap_min": 90.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 89,
+        "wins": 49,
+        "win_rate": 0.5506,
+        "net": 124.97
+       },
+       "test": {
+        "n": 46,
+        "wins": 27,
+        "win_rate": 0.587,
+        "net": 175.37
+       },
+       "tune_net": 124.97,
+       "test_net": 175.37,
+       "no_push": 44,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -447.0,
+        240.38,
+        2.27,
+        119.11,
+        -125.95,
+        -115.47,
+        -141.35,
+        -47.22,
+        -11.01,
+        -57.25,
+        44.35,
+        -7.17,
+        -124.19,
+        -68.9,
+        42.7,
+        -13.52,
+        14.42,
+        -16.46,
+        -147.36,
+        -331.41
+       ],
+       "shuffle_max": 240.38,
+       "shuffle_no_push_mean": 11.3,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_120": {
+       "variant": {
+        "key": "win_120",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 95,
+        "wins": 50,
+        "win_rate": 0.5263,
+        "net": 32.69
+       },
+       "test": {
+        "n": 46,
+        "wins": 27,
+        "win_rate": 0.587,
+        "net": 175.37
+       },
+       "tune_net": 32.69,
+       "test_net": 175.37,
+       "no_push": 38,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -447.0,
+        231.09,
+        -7.02,
+        148.91,
+        -163.71,
+        -145.62,
+        -179.78,
+        -84.98,
+        -71.32,
+        -65.88,
+        6.59,
+        -46.82,
+        -133.48,
+        -107.33,
+        41.48,
+        -13.52,
+        -23.34,
+        -15.79,
+        -138.78,
+        -331.41
+       ],
+       "shuffle_max": 231.09,
+       "shuffle_no_push_mean": 9.8,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_180": {
+       "variant": {
+        "key": "win_180",
+        "push_usd": 1.0,
+        "window_cap_min": 180.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 101,
+        "wins": 54,
+        "win_rate": 0.5347,
+        "net": 94.43
+       },
+       "test": {
+        "n": 48,
+        "wins": 29,
+        "win_rate": 0.6042,
+        "net": 187.9
+       },
+       "tune_net": 94.43,
+       "test_net": 187.9,
+       "no_push": 30,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -447.0,
+        231.09,
+        -7.02,
+        148.91,
+        -163.71,
+        -87.35,
+        -120.13,
+        -82.72,
+        -71.32,
+        -60.02,
+        10.93,
+        -58.82,
+        -129.23,
+        -103.0,
+        70.61,
+        -13.52,
+        -33.6,
+        -15.79,
+        -138.78,
+        -331.41
+       ],
+       "shuffle_max": 231.09,
+       "shuffle_no_push_mean": 9.1,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "win_60",
+     "chosen_value": 60.0,
+     "chosen_survivor": false
+    },
+    "3_trail": {
+     "variants": {
+      "trail_rule": {
+       "variant": {
+        "key": "trail_rule",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 85,
+        "wins": 47,
+        "win_rate": 0.5529,
+        "net": 134.6
+       },
+       "test": {
+        "n": 43,
+        "wins": 26,
+        "win_rate": 0.6047,
+        "net": 171.84
+       },
+       "tune_net": 134.6,
+       "test_net": 171.84,
+       "no_push": 51,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -447.0,
+        211.25,
+        2.27,
+        119.11,
+        -125.95,
+        -115.47,
+        -141.35,
+        -47.22,
+        -42.06,
+        -57.25,
+        15.22,
+        -36.31,
+        -124.19,
+        -98.04,
+        42.7,
+        -42.65,
+        -11.02,
+        -45.59,
+        -118.05,
+        -360.54
+       ],
+       "shuffle_max": 211.25,
+       "shuffle_no_push_mean": 11.9,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "trail_none": {
+       "variant": {
+        "key": "trail_none",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "none",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 85,
+        "wins": 44,
+        "win_rate": 0.5176,
+        "net": 351.89
+       },
+       "test": {
+        "n": 43,
+        "wins": 25,
+        "win_rate": 0.5814,
+        "net": 222.09
+       },
+       "tune_net": 351.89,
+       "test_net": 222.09,
+       "no_push": 51,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 9,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -412.91,
+        145.94,
+        50.42,
+        74.12,
+        -163.86,
+        -25.05,
+        -211.99,
+        66.22,
+        -134.96,
+        -25.64,
+        -13.83,
+        -35.38,
+        -185.4,
+        -150.34,
+        47.15,
+        -12.11,
+        -36.62,
+        -10.77,
+        -155.65,
+        -469.5
+       ],
+       "shuffle_max": 145.94,
+       "shuffle_no_push_mean": 11.9,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": true,
+        "test_trades_ge_10": true
+       },
+       "survivor": true,
+       "fail_reasons": []
+      }
+     },
+     "chosen_key": "trail_none",
+     "chosen_value": "none",
+     "chosen_survivor": true
+    },
+    "4_confidence": {
+     "variants": {
+      "conf_30": {
+       "variant": {
+        "key": "conf_30",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "none",
+        "conf_threshold": 30.0
+       },
+       "tune": {
+        "n": 22,
+        "wins": 9,
+        "win_rate": 0.4091,
+        "net": 9.4
+       },
+       "test": {
+        "n": 14,
+        "wins": 7,
+        "win_rate": 0.5,
+        "net": 11.77
+       },
+       "tune_net": 9.4,
+       "test_net": 11.77,
+       "no_push": 8,
+       "skipped_active": 0,
+       "rejected_conf": 135,
+       "watch_added": 44,
+       "candidates": 179,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -494.85,
+        -5.3,
+        -126.67,
+        -49.82,
+        -59.89,
+        -63.02,
+        -170.44,
+        -7.42,
+        -73.29,
+        -31.96,
+        -78.87,
+        56.89,
+        -111.97,
+        -116.34,
+        -47.47,
+        -64.47,
+        -113.65,
+        -85.67,
+        -160.22,
+        -104.3
+       ],
+       "shuffle_max": 56.89,
+       "shuffle_no_push_mean": 3.5,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_40": {
+       "variant": {
+        "key": "conf_40",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "none",
+        "conf_threshold": 40.0
+       },
+       "tune": {
+        "n": 13,
+        "wins": 8,
+        "win_rate": 0.6154,
+        "net": 87.06
+       },
+       "test": {
+        "n": 10,
+        "wins": 5,
+        "win_rate": 0.5,
+        "net": 8.47
+       },
+       "tune_net": 87.06,
+       "test_net": 8.47,
+       "no_push": 5,
+       "skipped_active": 0,
+       "rejected_conf": 151,
+       "watch_added": 28,
+       "candidates": 179,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -420.87,
+        -46.54,
+        -120.05,
+        -46.73,
+        -14.49,
+        -59.98,
+        -57.75,
+        -6.58,
+        -28.55,
+        -2.03,
+        -37.21,
+        -47.41,
+        -99.02,
+        -26.42,
+        -30.44,
+        -63.63,
+        -113.65,
+        -65.6,
+        -102.4,
+        -120.49
+       ],
+       "shuffle_max": -2.03,
+       "shuffle_no_push_mean": 1.6,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": true,
+        "test_trades_ge_10": true
+       },
+       "survivor": true,
+       "fail_reasons": []
+      },
+      "conf_50": {
+       "variant": {
+        "key": "conf_50",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "none",
+        "conf_threshold": 50.0
+       },
+       "tune": {
+        "n": 6,
+        "wins": 5,
+        "win_rate": 0.8333,
+        "net": 98.67
+       },
+       "test": {
+        "n": 7,
+        "wins": 4,
+        "win_rate": 0.5714,
+        "net": 32.86
+       },
+       "tune_net": 98.67,
+       "test_net": 32.86,
+       "no_push": 0,
+       "skipped_active": 0,
+       "rejected_conf": 166,
+       "watch_added": 13,
+       "candidates": 179,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -413.52,
+        -8.79,
+        -41.62,
+        -39.23,
+        58.27,
+        -32.72,
+        -29.48,
+        0.2,
+        -21.05,
+        3.35,
+        -29.85,
+        -21.05,
+        -0.7,
+        -16.68,
+        12.33,
+        -0.7,
+        -12.14,
+        -29.83,
+        -37.69,
+        -21.27
+       ],
+       "shuffle_max": 58.27,
+       "shuffle_no_push_mean": 0.8,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "conf_40",
+     "chosen_value": 40.0,
+     "chosen_survivor": true
+    }
+   },
+   "seconds": 147.1
+  }
+ },
+ "finished_at": "2026-12-21T20:20:57+00:00",
+ "elapsed_s": 297.0,
+ "versions_before": {
+  "app.py": {
+   "exists": true,
+   "sha256": "b3f0cdecb3506c69b05cf2d17c2bf776f8741f125dd2604483dc9d465782d154",
+   "mtime": "2026-12-21T20:10:49+00:00",
+   "bytes": 659701
+  },
+  "background_scanner.py": {
+   "exists": true,
+   "sha256": "7c3f20246e8f495564908be39ebd31aaf24803d37b383c84fb3451e6836de6a7",
+   "mtime": "2026-12-21T16:52:57+00:00",
+   "bytes": 813925
+  },
+  "racer_live.py": {
+   "exists": true,
+   "sha256": "84141744959cc20bee08586b479790e0ed4d5089289fe4e8d605365880b90504",
+   "mtime": "2026-12-21T17:54:45+00:00",
+   "bytes": 69449
+  },
+  "push_rule.py": {
+   "exists": true,
+   "sha256": "3cf507b54b2077dbc601940275d66b151e0095d8245a3d00ab3ba49583dabc79",
+   "mtime": "2026-12-11T20:17:31+00:00",
+   "bytes": 1302
+  },
+  "contest_account.py": {
+   "exists": true,
+   "sha256": "48af6607de4aaf04a044660f6ef74e4236965d322150839dce3d58ae64f1a058",
+   "mtime": "2026-12-20T16:24:23+00:00",
+   "bytes": 141089
+  },
+  "spread_table.py": {
+   "exists": true,
+   "sha256": "726cceef66d77c9f53551919e6f2817afac7391738dba96a0d4f6a925cd7601a",
+   "mtime": "2026-11-20T11:34:53+00:00",
+   "bytes": 13873
+  },
+  "racer_config.json": {
+   "exists": true,
+   "sha256": "b9b8a55f0c773e07dc9622c9b0a306abb0a18ac9d27e10005ab6a424963877e3",
+   "mtime": "2026-12-21T16:33:15+00:00",
+   "bytes": 27117
+  },
+  "console_state.json": {
+   "exists": true,
+   "sha256": "792e1741bbba32caf09f063c921671853934d4edda135a86dc65c6102d0432d1",
+   "mtime": "2026-12-01T18:28:31+00:00",
+   "bytes": 113
+  },
+  "contest_account.json": {
+   "exists": true,
+   "sha256": "e708552b6f1a6d1a09288d711affc811ecf8e9f1406c499d4bfa9086be3c68ae",
+   "mtime": "2026-12-21T20:06:00+00:00",
+   "bytes": 10733
+  },
+  "contest_watch.json": {
+   "exists": true,
+   "sha256": "96a346e3c56e71ec54f533881f3ca459a4b450fb807f8d381dd5bf9edeac3e20",
+   "mtime": "2026-12-21T20:01:44+00:00",
+   "bytes": 2009
+  },
+  "spread_table.json": {
+   "exists": true,
+   "sha256": "aeb0c83806ab78390f395ce00004a93314b716ddb26386ab6382c5f8e01a554d",
+   "mtime": "2026-12-21T13:44:29+00:00",
+   "bytes": 15408
+  }
+ },
+ "versions_after": {
+  "app.py": {
+   "exists": true,
+   "sha256": "b3f0cdecb3506c69b05cf2d17c2bf776f8741f125dd2604483dc9d465782d154",
+   "mtime": "2026-12-21T20:10:49+00:00",
+   "bytes": 659701
+  },
+  "background_scanner.py": {
+   "exists": true,
+   "sha256": "7c3f20246e8f495564908be39ebd31aaf24803d37b383c84fb3451e6836de6a7",
+   "mtime": "2026-12-21T16:52:57+00:00",
+   "bytes": 813925
+  },
+  "racer_live.py": {
+   "exists": true,
+   "sha256": "84141744959cc20bee08586b479790e0ed4d5089289fe4e8d605365880b90504",
+   "mtime": "2026-12-21T17:54:45+00:00",
+   "bytes": 69449
+  },
+  "push_rule.py": {
+   "exists": true,
+   "sha256": "3cf507b54b2077dbc601940275d66b151e0095d8245a3d00ab3ba49583dabc79",
+   "mtime": "2026-12-11T20:17:31+00:00",
+   "bytes": 1302
+  },
+  "contest_account.py": {
+   "exists": true,
+   "sha256": "48af6607de4aaf04a044660f6ef74e4236965d322150839dce3d58ae64f1a058",
+   "mtime": "2026-12-20T16:24:23+00:00",
+   "bytes": 141089
+  },
+  "spread_table.py": {
+   "exists": true,
+   "sha256": "726cceef66d77c9f53551919e6f2817afac7391738dba96a0d4f6a925cd7601a",
+   "mtime": "2026-11-20T11:34:53+00:00",
+   "bytes": 13873
+  },
+  "racer_config.json": {
+   "exists": true,
+   "sha256": "b9b8a55f0c773e07dc9622c9b0a306abb0a18ac9d27e10005ab6a424963877e3",
+   "mtime": "2026-12-21T16:33:15+00:00",
+   "bytes": 27117
+  },
+  "console_state.json": {
+   "exists": true,
+   "sha256": "792e1741bbba32caf09f063c921671853934d4edda135a86dc65c6102d0432d1",
+   "mtime": "2026-12-01T18:28:31+00:00",
+   "bytes": 113
+  },
+  "contest_account.json": {
+   "exists": true,
+   "sha256": "e708552b6f1a6d1a09288d711affc811ecf8e9f1406c499d4bfa9086be3c68ae",
+   "mtime": "2026-12-21T20:06:00+00:00",
+   "bytes": 10733
+  },
+  "contest_watch.json": {
+   "exists": true,
+   "sha256": "8e05292d126b2bcffc6b574d1f5c624cef9fc4b82362ad4e497ce22d7a5c512b",
+   "mtime": "2026-12-21T20:20:50+00:00",
+   "bytes": 2010
+  },
+  "spread_table.json": {
+   "exists": true,
+   "sha256": "aeb0c83806ab78390f395ce00004a93314b716ddb26386ab6382c5f8e01a554d",
+   "mtime": "2026-12-21T13:44:29+00:00",
+   "bytes": 15408
+  }
+ },
+ "changed_code_files": [
+  "contest_watch.json"
+ ],
+ "pairs_ordered": {
+  "PENGUUSD|hump": {
+   "coin": "PENGUUSD",
+   "pair": "PENGU/USD",
+   "family": "hump",
+   "relative": 5,
+   "rule": "1h rise-dip-rise hump 0.9%; stop under dip low; goal 2%; rule trail 0.5%; stop dip low; hold 12h",
+   "goal": 0.02,
+   "rule_trail": 0.005,
+   "hold_hours": 12,
+   "cost_rt_pct": 0.15345,
+   "months_total": 10,
+   "need_months": 6,
+   "survivor": false,
+   "selected_stage": "4_confidence",
+   "selected": {
+    "variant": {
+     "key": "conf_30",
+     "push_usd": 1.0,
+     "window_cap_min": 120.0,
+     "trail_mode": "rule",
+     "conf_threshold": 30.0
+    },
+    "tune": {
+     "n": 31,
+     "wins": 19,
+     "win_rate": 0.6129,
+     "net": 110.49
+    },
+    "test": {
+     "n": 13,
+     "wins": 3,
+     "win_rate": 0.2308,
+     "net": -88.2
+    },
+    "shuffle_max": 1.02,
+    "shuffle_nets": [
+     -53.21,
+     -42.08,
+     -34.77,
+     -7.91,
+     -90.11,
+     -84.99,
+     1.02,
+     -75.42,
+     -44.07,
+     -56.92,
+     -38.23,
+     -53.12,
+     -74.11,
+     -60.16,
+     -58.06,
+     -58.84,
+     -46.32,
+     -70.3,
+     -63.86,
+     -36.51
+    ],
+    "gates": {
+     "tune_positive": true,
+     "test_positive": false,
+     "beats_shuffle": false,
+     "test_trades_ge_10": true
+    },
+    "survivor": false,
+    "fail_reasons": [
+     "test_not_positive",
+     "does_not_beat_shuffle"
+    ],
+    "tune_net": 110.49,
+    "test_net": -88.2,
+    "no_push": 8,
+    "rejected_conf": 165,
+    "watch_added": 52,
+    "candidates": 217,
+    "months_positive": 5,
+    "months_total": 10,
+    "need_months": 6
+   },
+   "failure_reasons": [
+    "test_not_positive",
+    "does_not_beat_shuffle"
+   ],
+   "all_failing_tried": 13,
+   "jobs": {
+    "1_push": {
+     "variants": {
+      "push_0.10": {
+       "variant": {
+        "key": "push_0.10",
+        "push_usd": 0.1,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 145,
+        "wins": 93,
+        "win_rate": 0.6414,
+        "net": 77.01
+       },
+       "test": {
+        "n": 47,
+        "wins": 21,
+        "win_rate": 0.4468,
+        "net": -165.97
+       },
+       "tune_net": 77.01,
+       "test_net": -165.97,
+       "no_push": 25,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -61.05,
+        -96.02,
+        -72.03,
+        -105.64,
+        -93.08,
+        -145.72,
+        -76.67,
+        -114.2,
+        -81.15,
+        -47.73,
+        -11.21,
+        -59.13,
+        -181.61,
+        -95.17,
+        -87.19,
+        -40.5,
+        -46.98,
+        -81.23,
+        -106.71,
+        -66.33
+       ],
+       "shuffle_max": -11.21,
+       "shuffle_no_push_mean": 3.9,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.25": {
+       "variant": {
+        "key": "push_0.25",
+        "push_usd": 0.25,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 144,
+        "wins": 91,
+        "win_rate": 0.6319,
+        "net": 86.84
+       },
+       "test": {
+        "n": 47,
+        "wins": 20,
+        "win_rate": 0.4255,
+        "net": -177.43
+       },
+       "tune_net": 86.84,
+       "test_net": -177.43,
+       "no_push": 26,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -66.44,
+        -87.3,
+        -78.32,
+        -102.11,
+        -83.47,
+        -122.32,
+        -82.66,
+        -120.33,
+        -86.56,
+        -53.27,
+        -35.59,
+        -64.67,
+        -186.94,
+        -86.93,
+        -78.66,
+        -44.94,
+        -53.37,
+        -58.4,
+        -112.69,
+        -58.1
+       ],
+       "shuffle_max": -35.59,
+       "shuffle_no_push_mean": 4.3,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.50": {
+       "variant": {
+        "key": "push_0.50",
+        "push_usd": 0.5,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 141,
+        "wins": 89,
+        "win_rate": 0.6312,
+        "net": 41.98
+       },
+       "test": {
+        "n": 46,
+        "wins": 18,
+        "win_rate": 0.3913,
+        "net": -177.27
+       },
+       "tune_net": 41.98,
+       "test_net": -177.27,
+       "no_push": 30,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -64.99,
+        -83.44,
+        -75.18,
+        -98.97,
+        -59.37,
+        -118.68,
+        -79.02,
+        -120.12,
+        -98.83,
+        -48.9,
+        -31.6,
+        -78.45,
+        -166.25,
+        -84.34,
+        -74.52,
+        -39.81,
+        -64.16,
+        -58.38,
+        -112.23,
+        -38.62
+       ],
+       "shuffle_max": -31.6,
+       "shuffle_no_push_mean": 5.2,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_1.00": {
+       "variant": {
+        "key": "push_1.00",
+        "push_usd": 1.0,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 136,
+        "wins": 87,
+        "win_rate": 0.6397,
+        "net": 96.97
+       },
+       "test": {
+        "n": 45,
+        "wins": 18,
+        "win_rate": 0.4,
+        "net": -209.82
+       },
+       "tune_net": 96.97,
+       "test_net": -209.82,
+       "no_push": 36,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -87.74,
+        -106.04,
+        -84.58,
+        -143.48,
+        -82.04,
+        -144.4,
+        -108.23,
+        -131.9,
+        -114.42,
+        -72.17,
+        -73.76,
+        -85.27,
+        -178.4,
+        -106.7,
+        -89.88,
+        -42.16,
+        -88.98,
+        -80.99,
+        -135.32,
+        -57.39
+       ],
+       "shuffle_max": -42.16,
+       "shuffle_no_push_mean": 6.3,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "push_1.00",
+     "chosen_value": 1.0,
+     "chosen_survivor": false
+    },
+    "2_window": {
+     "variants": {
+      "win_60": {
+       "variant": {
+        "key": "win_60",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 128,
+        "wins": 83,
+        "win_rate": 0.6484,
+        "net": 111.09
+       },
+       "test": {
+        "n": 41,
+        "wins": 17,
+        "win_rate": 0.4146,
+        "net": -179.84
+       },
+       "tune_net": 111.09,
+       "test_net": -179.84,
+       "no_push": 48,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -57.34,
+        -48.9,
+        -40.67,
+        -85.24,
+        -8.91,
+        -87.26,
+        -49.91,
+        -92.72,
+        -87.72,
+        -41.76,
+        -44.52,
+        -54.86,
+        -134.49,
+        -77.46,
+        -32.73,
+        -26.16,
+        -30.66,
+        -51.75,
+        -76.99,
+        -32.89
+       ],
+       "shuffle_max": -8.91,
+       "shuffle_no_push_mean": 9.6,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_90": {
+       "variant": {
+        "key": "win_90",
+        "push_usd": 1.0,
+        "window_cap_min": 90.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 130,
+        "wins": 85,
+        "win_rate": 0.6538,
+        "net": 113.73
+       },
+       "test": {
+        "n": 43,
+        "wins": 17,
+        "win_rate": 0.3953,
+        "net": -195.84
+       },
+       "tune_net": 113.73,
+       "test_net": -195.84,
+       "no_push": 44,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -101.25,
+        -91.64,
+        -84.58,
+        -127.98,
+        -51.65,
+        -130.0,
+        -93.83,
+        -131.9,
+        -131.63,
+        -85.67,
+        -87.26,
+        -98.78,
+        -178.4,
+        -92.29,
+        -75.47,
+        -70.08,
+        -74.57,
+        -94.49,
+        -120.91,
+        -47.71
+       ],
+       "shuffle_max": -47.71,
+       "shuffle_no_push_mean": 7.0,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_120": {
+       "variant": {
+        "key": "win_120",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 133,
+        "wins": 87,
+        "win_rate": 0.6541,
+        "net": 121.68
+       },
+       "test": {
+        "n": 45,
+        "wins": 18,
+        "win_rate": 0.4,
+        "net": -209.82
+       },
+       "tune_net": 121.68,
+       "test_net": -209.82,
+       "no_push": 39,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -115.66,
+        -106.04,
+        -84.58,
+        -143.48,
+        -66.06,
+        -141.36,
+        -108.23,
+        -131.9,
+        -146.04,
+        -100.08,
+        -101.67,
+        -113.18,
+        -178.4,
+        -106.7,
+        -89.88,
+        -70.08,
+        -88.98,
+        -108.9,
+        -135.32,
+        -61.1
+       ],
+       "shuffle_max": -61.1,
+       "shuffle_no_push_mean": 6.1,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_180": {
+       "variant": {
+        "key": "win_180",
+        "push_usd": 1.0,
+        "window_cap_min": 180.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 139,
+        "wins": 90,
+        "win_rate": 0.6475,
+        "net": 110.82
+       },
+       "test": {
+        "n": 45,
+        "wins": 18,
+        "win_rate": 0.4,
+        "net": -209.82
+       },
+       "tune_net": 110.82,
+       "test_net": -209.82,
+       "no_push": 33,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -115.66,
+        -106.04,
+        -84.58,
+        -143.48,
+        -78.33,
+        -137.66,
+        -108.23,
+        -131.9,
+        -142.33,
+        -100.08,
+        -101.67,
+        -109.48,
+        -178.4,
+        -102.99,
+        -89.88,
+        -66.37,
+        -85.27,
+        -108.9,
+        -135.32,
+        -57.39
+       ],
+       "shuffle_max": -57.39,
+       "shuffle_no_push_mean": 5.7,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "win_120",
+     "chosen_value": 120.0,
+     "chosen_survivor": false
+    },
+    "3_trail": {
+     "variants": {
+      "trail_rule": {
+       "variant": {
+        "key": "trail_rule",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 133,
+        "wins": 87,
+        "win_rate": 0.6541,
+        "net": 121.68
+       },
+       "test": {
+        "n": 45,
+        "wins": 18,
+        "win_rate": 0.4,
+        "net": -209.82
+       },
+       "tune_net": 121.68,
+       "test_net": -209.82,
+       "no_push": 39,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -115.66,
+        -106.04,
+        -84.58,
+        -143.48,
+        -66.06,
+        -141.36,
+        -108.23,
+        -131.9,
+        -146.04,
+        -100.08,
+        -101.67,
+        -113.18,
+        -178.4,
+        -106.7,
+        -89.88,
+        -70.08,
+        -88.98,
+        -108.9,
+        -135.32,
+        -61.1
+       ],
+       "shuffle_max": -61.1,
+       "shuffle_no_push_mean": 6.1,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "trail_none": {
+       "variant": {
+        "key": "trail_none",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "none",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 133,
+        "wins": 73,
+        "win_rate": 0.5489,
+        "net": -71.03
+       },
+       "test": {
+        "n": 45,
+        "wins": 14,
+        "win_rate": 0.3111,
+        "net": -424.01
+       },
+       "tune_net": -71.03,
+       "test_net": -424.01,
+       "no_push": 39,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 217,
+       "candidates": 217,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -283.04,
+        -332.86,
+        -205.43,
+        -221.14,
+        -89.13,
+        -209.23,
+        -165.66,
+        -372.72,
+        -267.78,
+        -168.08,
+        -179.98,
+        -249.48,
+        -396.03,
+        -187.18,
+        -130.16,
+        -98.85,
+        -243.49,
+        -241.67,
+        -286.28,
+        -166.12
+       ],
+       "shuffle_max": -89.13,
+       "shuffle_no_push_mean": 6.1,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "trail_rule",
+     "chosen_value": "rule",
+     "chosen_survivor": false
+    },
+    "4_confidence": {
+     "variants": {
+      "conf_30": {
+       "variant": {
+        "key": "conf_30",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": 30.0
+       },
+       "tune": {
+        "n": 31,
+        "wins": 19,
+        "win_rate": 0.6129,
+        "net": 110.49
+       },
+       "test": {
+        "n": 13,
+        "wins": 3,
+        "win_rate": 0.2308,
+        "net": -88.2
+       },
+       "tune_net": 110.49,
+       "test_net": -88.2,
+       "no_push": 8,
+       "skipped_active": 0,
+       "rejected_conf": 165,
+       "watch_added": 52,
+       "candidates": 217,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -53.21,
+        -42.08,
+        -34.77,
+        -7.91,
+        -90.11,
+        -84.99,
+        1.02,
+        -75.42,
+        -44.07,
+        -56.92,
+        -38.23,
+        -53.12,
+        -74.11,
+        -60.16,
+        -58.06,
+        -58.84,
+        -46.32,
+        -70.3,
+        -63.86,
+        -36.51
+       ],
+       "shuffle_max": 1.02,
+       "shuffle_no_push_mean": 1.4,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_40": {
+       "variant": {
+        "key": "conf_40",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": 40.0
+       },
+       "tune": {
+        "n": 18,
+        "wins": 10,
+        "win_rate": 0.5556,
+        "net": 53.81
+       },
+       "test": {
+        "n": 9,
+        "wins": 2,
+        "win_rate": 0.2222,
+        "net": -51.37
+       },
+       "tune_net": 53.81,
+       "test_net": -51.37,
+       "no_push": 5,
+       "skipped_active": 0,
+       "rejected_conf": 185,
+       "watch_added": 32,
+       "candidates": 217,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -29.38,
+        14.14,
+        -11.22,
+        10.08,
+        -59.62,
+        -56.08,
+        35.13,
+        -37.04,
+        -27.73,
+        -28.37,
+        3.47,
+        -3.06,
+        -38.01,
+        -35.97,
+        -34.23,
+        -15.14,
+        20.79,
+        -20.89,
+        -8.23,
+        -27.29
+       ],
+       "shuffle_max": 35.13,
+       "shuffle_no_push_mean": 1.0,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_50": {
+       "variant": {
+        "key": "conf_50",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": 50.0
+       },
+       "tune": {
+        "n": 5,
+        "wins": 2,
+        "win_rate": 0.4,
+        "net": -6.73
+       },
+       "test": {
+        "n": 5,
+        "wins": 1,
+        "win_rate": 0.2,
+        "net": -20.23
+       },
+       "tune_net": -6.73,
+       "test_net": -20.23,
+       "no_push": 2,
+       "skipped_active": 0,
+       "rejected_conf": 205,
+       "watch_added": 12,
+       "candidates": 217,
+       "months_positive": 2,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -16.03,
+        -5.75,
+        2.15,
+        -8.81,
+        -14.53,
+        -17.47,
+        11.57,
+        19.52,
+        7.65,
+        -32.53,
+        -10.38,
+        22.01,
+        -28.21,
+        2.57,
+        -20.15,
+        23.97,
+        23.95,
+        7.99,
+        -25.8,
+        -14.29
+       ],
+       "shuffle_max": 23.97,
+       "shuffle_no_push_mean": 0.2,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "conf_30",
+     "chosen_value": 30.0,
+     "chosen_survivor": false
+    }
+   },
+   "seconds": 191.4
+  },
+  "PENGUUSD|dip": {
+   "coin": "PENGUUSD",
+   "pair": "PENGU/USD",
+   "family": "dip",
+   "relative": 2,
+   "rule": "1h 1d up; dip 1% off prior hour high; first higher low; stop under pullback low; goal 3%; rule trail 2%; stop pullback low; hold 24h",
+   "goal": 0.03,
+   "rule_trail": 0.02,
+   "hold_hours": 24,
+   "cost_rt_pct": 0.15345,
+   "months_total": 10,
+   "need_months": 6,
+   "survivor": false,
+   "selected_stage": "4_confidence",
+   "selected": {
+    "variant": {
+     "key": "conf_30",
+     "push_usd": 0.25,
+     "window_cap_min": 60.0,
+     "trail_mode": "rule",
+     "conf_threshold": 30.0
+    },
+    "tune": {
+     "n": 18,
+     "wins": 12,
+     "win_rate": 0.6667,
+     "net": 16.74
+    },
+    "test": {
+     "n": 8,
+     "wins": 3,
+     "win_rate": 0.375,
+     "net": -19.45
+    },
+    "shuffle_max": 31.05,
+    "shuffle_nets": [
+     8.99,
+     -127.32,
+     -61.56,
+     -76.62,
+     5.48,
+     -34.42,
+     -59.89,
+     -3.78,
+     -31.68,
+     -68.24,
+     -114.02,
+     -155.05,
+     29.49,
+     -288.72,
+     31.05,
+     1.4,
+     -48.16,
+     -52.31,
+     -48.0,
+     -33.89
+    ],
+    "gates": {
+     "tune_positive": true,
+     "test_positive": false,
+     "beats_shuffle": false,
+     "test_trades_ge_10": false
+    },
+    "survivor": false,
+    "fail_reasons": [
+     "test_not_positive",
+     "does_not_beat_shuffle"
+    ],
+    "tune_net": 16.74,
+    "test_net": -19.45,
+    "no_push": 10,
+    "rejected_conf": 131,
+    "watch_added": 36,
+    "candidates": 167,
+    "months_positive": 5,
+    "months_total": 10,
+    "need_months": 6
+   },
+   "failure_reasons": [
+    "test_not_positive",
+    "does_not_beat_shuffle"
+   ],
+   "all_failing_tried": 13,
+   "jobs": {
+    "1_push": {
+     "variants": {
+      "push_0.10": {
+       "variant": {
+        "key": "push_0.10",
+        "push_usd": 0.1,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 98,
+        "wins": 49,
+        "win_rate": 0.5,
+        "net": -108.76
+       },
+       "test": {
+        "n": 41,
+        "wins": 17,
+        "win_rate": 0.4146,
+        "net": -120.25
+       },
+       "tune_net": -108.76,
+       "test_net": -120.25,
+       "no_push": 28,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 3,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -111.89,
+        -243.43,
+        -105.25,
+        0.71,
+        -32.32,
+        -261.89,
+        -233.34,
+        -133.86,
+        -144.32,
+        -257.41,
+        -179.78,
+        -255.09,
+        -60.02,
+        -519.33,
+        -78.12,
+        -78.6,
+        -368.39,
+        -89.04,
+        -70.34,
+        -348.34
+       ],
+       "shuffle_max": 0.71,
+       "shuffle_no_push_mean": 6.1,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.25": {
+       "variant": {
+        "key": "push_0.25",
+        "push_usd": 0.25,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 96,
+        "wins": 49,
+        "win_rate": 0.5104,
+        "net": -67.5
+       },
+       "test": {
+        "n": 41,
+        "wins": 17,
+        "win_rate": 0.4146,
+        "net": -124.06
+       },
+       "tune_net": -67.5,
+       "test_net": -124.06,
+       "no_push": 30,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 3,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -114.73,
+        -247.3,
+        -108.09,
+        -3.49,
+        -36.93,
+        -266.5,
+        -236.63,
+        -139.01,
+        -147.61,
+        -234.66,
+        -183.85,
+        -236.37,
+        -53.18,
+        -551.41,
+        -130.25,
+        -81.69,
+        -371.64,
+        -93.08,
+        -64.45,
+        -352.18
+       ],
+       "shuffle_max": -3.49,
+       "shuffle_no_push_mean": 6.4,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.50": {
+       "variant": {
+        "key": "push_0.50",
+        "push_usd": 0.5,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 94,
+        "wins": 46,
+        "win_rate": 0.4894,
+        "net": -89.56
+       },
+       "test": {
+        "n": 40,
+        "wins": 17,
+        "win_rate": 0.425,
+        "net": -108.85
+       },
+       "tune_net": -89.56,
+       "test_net": -108.85,
+       "no_push": 33,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 2,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -119.78,
+        -282.07,
+        -113.17,
+        -9.44,
+        -43.36,
+        -295.01,
+        -242.32,
+        -138.03,
+        -153.43,
+        -240.95,
+        -189.58,
+        -243.3,
+        -59.03,
+        -554.05,
+        -135.45,
+        -87.36,
+        -377.05,
+        -128.57,
+        -69.98,
+        -379.49
+       ],
+       "shuffle_max": -9.44,
+       "shuffle_no_push_mean": 6.5,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_1.00": {
+       "variant": {
+        "key": "push_1.00",
+        "push_usd": 1.0,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 89,
+        "wins": 45,
+        "win_rate": 0.5056,
+        "net": -86.68
+       },
+       "test": {
+        "n": 39,
+        "wins": 17,
+        "win_rate": 0.4359,
+        "net": -126.38
+       },
+       "tune_net": -86.68,
+       "test_net": -126.38,
+       "no_push": 39,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 2,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -116.44,
+        -298.1,
+        -105.14,
+        -22.07,
+        -59.34,
+        -288.0,
+        -240.42,
+        -136.83,
+        -150.8,
+        -236.62,
+        -212.52,
+        -256.95,
+        -71.02,
+        -558.38,
+        -155.07,
+        -77.8,
+        -357.04,
+        -152.06,
+        -56.51,
+        -369.64
+       ],
+       "shuffle_max": -22.07,
+       "shuffle_no_push_mean": 7.7,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "push_0.25",
+     "chosen_value": 0.25,
+     "chosen_survivor": false
+    },
+    "2_window": {
+     "variants": {
+      "win_60": {
+       "variant": {
+        "key": "win_60",
+        "push_usd": 0.25,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 85,
+        "wins": 46,
+        "win_rate": 0.5412,
+        "net": 35.56
+       },
+       "test": {
+        "n": 38,
+        "wins": 16,
+        "win_rate": 0.4211,
+        "net": -113.95
+       },
+       "tune_net": 35.56,
+       "test_net": -113.95,
+       "no_push": 44,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -114.73,
+        -256.35,
+        -122.19,
+        12.63,
+        -65.4,
+        -278.16,
+        -230.39,
+        -115.07,
+        -138.79,
+        -234.11,
+        -175.94,
+        -235.06,
+        -64.12,
+        -538.57,
+        -157.52,
+        -80.49,
+        -371.64,
+        -88.22,
+        -40.32,
+        -341.51
+       ],
+       "shuffle_max": 12.63,
+       "shuffle_no_push_mean": 8.4,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_90": {
+       "variant": {
+        "key": "win_90",
+        "push_usd": 0.25,
+        "window_cap_min": 90.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 92,
+        "wins": 49,
+        "win_rate": 0.5326,
+        "net": 30.41
+       },
+       "test": {
+        "n": 41,
+        "wins": 17,
+        "win_rate": 0.4146,
+        "net": -119.37
+       },
+       "tune_net": 30.41,
+       "test_net": -119.37,
+       "no_push": 34,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -131.26,
+        -276.84,
+        -117.15,
+        19.6,
+        -65.4,
+        -288.73,
+        -230.39,
+        -132.77,
+        -134.77,
+        -221.82,
+        -175.94,
+        -235.06,
+        -75.41,
+        -510.11,
+        -124.02,
+        -75.45,
+        -371.64,
+        -99.51,
+        -51.61,
+        -339.34
+       ],
+       "shuffle_max": 19.6,
+       "shuffle_no_push_mean": 7.3,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_120": {
+       "variant": {
+        "key": "win_120",
+        "push_usd": 0.25,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 93,
+        "wins": 49,
+        "win_rate": 0.5269,
+        "net": 18.04
+       },
+       "test": {
+        "n": 44,
+        "wins": 18,
+        "win_rate": 0.4091,
+        "net": -155.14
+       },
+       "tune_net": 18.04,
+       "test_net": -155.14,
+       "no_push": 30,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -131.26,
+        -276.84,
+        -117.15,
+        19.6,
+        -65.4,
+        -266.5,
+        -236.63,
+        -139.01,
+        -147.61,
+        -234.66,
+        -183.85,
+        -236.37,
+        -53.18,
+        -522.95,
+        -130.25,
+        -81.69,
+        -371.64,
+        -93.08,
+        -64.45,
+        -352.18
+       ],
+       "shuffle_max": 19.6,
+       "shuffle_no_push_mean": 6.5,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_180": {
+       "variant": {
+        "key": "win_180",
+        "push_usd": 0.25,
+        "window_cap_min": 180.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 101,
+        "wins": 50,
+        "win_rate": 0.495,
+        "net": -115.78
+       },
+       "test": {
+        "n": 44,
+        "wins": 18,
+        "win_rate": 0.4091,
+        "net": -155.14
+       },
+       "tune_net": -115.78,
+       "test_net": -155.14,
+       "no_push": 22,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 3,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -131.26,
+        -267.79,
+        -79.63,
+        -19.27,
+        -36.93,
+        -266.5,
+        -236.63,
+        -139.01,
+        -163.38,
+        -234.66,
+        -206.94,
+        -236.37,
+        -53.18,
+        -522.95,
+        -130.25,
+        -81.69,
+        -383.91,
+        -93.08,
+        -64.32,
+        -375.28
+       ],
+       "shuffle_max": -19.27,
+       "shuffle_no_push_mean": 5.9,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "win_60",
+     "chosen_value": 60.0,
+     "chosen_survivor": false
+    },
+    "3_trail": {
+     "variants": {
+      "trail_rule": {
+       "variant": {
+        "key": "trail_rule",
+        "push_usd": 0.25,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 85,
+        "wins": 46,
+        "win_rate": 0.5412,
+        "net": 35.56
+       },
+       "test": {
+        "n": 38,
+        "wins": 16,
+        "win_rate": 0.4211,
+        "net": -113.95
+       },
+       "tune_net": 35.56,
+       "test_net": -113.95,
+       "no_push": 44,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -114.73,
+        -256.35,
+        -122.19,
+        12.63,
+        -65.4,
+        -278.16,
+        -230.39,
+        -115.07,
+        -138.79,
+        -234.11,
+        -175.94,
+        -235.06,
+        -64.12,
+        -538.57,
+        -157.52,
+        -80.49,
+        -371.64,
+        -88.22,
+        -40.32,
+        -341.51
+       ],
+       "shuffle_max": 12.63,
+       "shuffle_no_push_mean": 8.4,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "trail_none": {
+       "variant": {
+        "key": "trail_none",
+        "push_usd": 0.25,
+        "window_cap_min": 60.0,
+        "trail_mode": "none",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 85,
+        "wins": 38,
+        "win_rate": 0.4471,
+        "net": -26.71
+       },
+       "test": {
+        "n": 38,
+        "wins": 14,
+        "win_rate": 0.3684,
+        "net": -170.68
+       },
+       "tune_net": -26.71,
+       "test_net": -170.68,
+       "no_push": 44,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 167,
+       "candidates": 167,
+       "months_positive": 3,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -102.2,
+        -252.24,
+        -92.22,
+        52.45,
+        6.71,
+        -209.27,
+        -230.39,
+        -160.16,
+        -95.94,
+        -217.64,
+        -151.84,
+        -249.53,
+        -108.76,
+        -519.84,
+        -129.49,
+        -53.34,
+        -340.34,
+        -33.69,
+        -34.7,
+        -303.06
+       ],
+       "shuffle_max": 52.45,
+       "shuffle_no_push_mean": 8.4,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "trail_rule",
+     "chosen_value": "rule",
+     "chosen_survivor": false
+    },
+    "4_confidence": {
+     "variants": {
+      "conf_30": {
+       "variant": {
+        "key": "conf_30",
+        "push_usd": 0.25,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": 30.0
+       },
+       "tune": {
+        "n": 18,
+        "wins": 12,
+        "win_rate": 0.6667,
+        "net": 16.74
+       },
+       "test": {
+        "n": 8,
+        "wins": 3,
+        "win_rate": 0.375,
+        "net": -19.45
+       },
+       "tune_net": 16.74,
+       "test_net": -19.45,
+       "no_push": 10,
+       "skipped_active": 0,
+       "rejected_conf": 131,
+       "watch_added": 36,
+       "candidates": 167,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        8.99,
+        -127.32,
+        -61.56,
+        -76.62,
+        5.48,
+        -34.42,
+        -59.89,
+        -3.78,
+        -31.68,
+        -68.24,
+        -114.02,
+        -155.05,
+        29.49,
+        -288.72,
+        31.05,
+        1.4,
+        -48.16,
+        -52.31,
+        -48.0,
+        -33.89
+       ],
+       "shuffle_max": 31.05,
+       "shuffle_no_push_mean": 1.2,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_40": {
+       "variant": {
+        "key": "conf_40",
+        "push_usd": 0.25,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": 40.0
+       },
+       "tune": {
+        "n": 14,
+        "wins": 9,
+        "win_rate": 0.6429,
+        "net": -13.81
+       },
+       "test": {
+        "n": 6,
+        "wins": 3,
+        "win_rate": 0.5,
+        "net": 8.11
+       },
+       "tune_net": -13.81,
+       "test_net": 8.11,
+       "no_push": 5,
+       "skipped_active": 0,
+       "rejected_conf": 142,
+       "watch_added": 25,
+       "candidates": 167,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -13.16,
+        -131.68,
+        -55.39,
+        -71.67,
+        -17.21,
+        -33.42,
+        -66.04,
+        -68.08,
+        -47.95,
+        -21.39,
+        -100.58,
+        -90.94,
+        39.54,
+        -52.59,
+        30.23,
+        21.53,
+        -43.49,
+        -24.98,
+        -70.64,
+        -56.84
+       ],
+       "shuffle_max": 39.54,
+       "shuffle_no_push_mean": 0.5,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_50": {
+       "variant": {
+        "key": "conf_50",
+        "push_usd": 0.25,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": 50.0
+       },
+       "tune": {
+        "n": 9,
+        "wins": 6,
+        "win_rate": 0.6667,
+        "net": -2.83
+       },
+       "test": {
+        "n": 3,
+        "wins": 3,
+        "win_rate": 1.0,
+        "net": 68.89
+       },
+       "tune_net": -2.83,
+       "test_net": 68.89,
+       "no_push": 5,
+       "skipped_active": 0,
+       "rejected_conf": 150,
+       "watch_added": 17,
+       "candidates": 167,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -31.85,
+        -80.44,
+        -46.01,
+        -13.68,
+        -33.24,
+        5.31,
+        -83.01,
+        -47.68,
+        -5.0,
+        -49.85,
+        -56.32,
+        -77.81,
+        26.7,
+        -23.36,
+        14.84,
+        -6.94,
+        -14.57,
+        -41.87,
+        -26.4,
+        -57.78
+       ],
+       "shuffle_max": 26.7,
+       "shuffle_no_push_mean": 0.2,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": true,
+        "beats_shuffle": true,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive"
+       ]
+      }
+     },
+     "chosen_key": "conf_30",
+     "chosen_value": 30.0,
+     "chosen_survivor": false
+    }
+   },
+   "seconds": 140.2
+  },
+  "PUMPUSD|hump": {
+   "coin": "PUMPUSD",
+   "pair": "PUMP/USD",
+   "family": "hump",
+   "relative": 5,
+   "rule": "1h rise-dip-rise hump 0.9%; stop under dip low; goal 2%; rule trail 0.5%; stop dip low; hold 12h",
+   "goal": 0.02,
+   "rule_trail": 0.005,
+   "hold_hours": 12,
+   "cost_rt_pct": 0.08675,
+   "months_total": 10,
+   "need_months": 6,
+   "survivor": false,
+   "selected_stage": "4_confidence",
+   "selected": {
+    "variant": {
+     "key": "conf_30",
+     "push_usd": 0.1,
+     "window_cap_min": 60.0,
+     "trail_mode": "rule",
+     "conf_threshold": 30.0
+    },
+    "tune": {
+     "n": 46,
+     "wins": 33,
+     "win_rate": 0.7174,
+     "net": 116.92
+    },
+    "test": {
+     "n": 14,
+     "wins": 11,
+     "win_rate": 0.7857,
+     "net": 46.95
+    },
+    "shuffle_max": 106.34,
+    "shuffle_nets": [
+     37.43,
+     34.71,
+     28.33,
+     63.24,
+     -59.79,
+     25.86,
+     79.12,
+     -17.67,
+     -11.38,
+     -9.75,
+     -3.7,
+     17.12,
+     18.21,
+     -37.49,
+     -15.5,
+     -65.22,
+     22.35,
+     -43.25,
+     -18.58,
+     106.34
+    ],
+    "gates": {
+     "tune_positive": true,
+     "test_positive": true,
+     "beats_shuffle": false,
+     "test_trades_ge_10": true
+    },
+    "survivor": false,
+    "fail_reasons": [
+     "does_not_beat_shuffle"
+    ],
+    "tune_net": 116.92,
+    "test_net": 46.95,
+    "no_push": 6,
+    "rejected_conf": 204,
+    "watch_added": 66,
+    "candidates": 270,
+    "months_positive": 8,
+    "months_total": 10,
+    "need_months": 6
+   },
+   "failure_reasons": [
+    "does_not_beat_shuffle"
+   ],
+   "all_failing_tried": 13,
+   "jobs": {
+    "1_push": {
+     "variants": {
+      "push_0.10": {
+       "variant": {
+        "key": "push_0.10",
+        "push_usd": 0.1,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 166,
+        "wins": 111,
+        "win_rate": 0.6687,
+        "net": 10.23
+       },
+       "test": {
+        "n": 86,
+        "wins": 61,
+        "win_rate": 0.7093,
+        "net": 60.52
+       },
+       "tune_net": 10.23,
+       "test_net": 60.52,
+       "no_push": 18,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -2.51,
+        -43.57,
+        -137.34,
+        -56.86,
+        -142.3,
+        2.0,
+        93.95,
+        -5.4,
+        -0.33,
+        -47.2,
+        -165.7,
+        2.88,
+        -11.71,
+        56.69,
+        -27.16,
+        -153.58,
+        -20.31,
+        -40.69,
+        -25.4,
+        -52.27
+       ],
+       "shuffle_max": 93.95,
+       "shuffle_no_push_mean": 6.8,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.25": {
+       "variant": {
+        "key": "push_0.25",
+        "push_usd": 0.25,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 165,
+        "wins": 110,
+        "win_rate": 0.6667,
+        "net": -33.8
+       },
+       "test": {
+        "n": 86,
+        "wins": 61,
+        "win_rate": 0.7093,
+        "net": 49.11
+       },
+       "tune_net": -33.8,
+       "test_net": 49.11,
+       "no_push": 19,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -19.33,
+        -47.75,
+        -154.1,
+        -54.32,
+        -152.43,
+        6.51,
+        77.01,
+        -1.13,
+        -16.38,
+        -63.99,
+        -182.01,
+        0.9,
+        -8.89,
+        51.88,
+        -54.21,
+        -144.32,
+        -36.65,
+        -46.52,
+        -39.24,
+        -79.3
+       ],
+       "shuffle_max": 77.01,
+       "shuffle_no_push_mean": 7.0,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.50": {
+       "variant": {
+        "key": "push_0.50",
+        "push_usd": 0.5,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 162,
+        "wins": 111,
+        "win_rate": 0.6852,
+        "net": -52.4
+       },
+       "test": {
+        "n": 85,
+        "wins": 63,
+        "win_rate": 0.7412,
+        "net": 76.35
+       },
+       "tune_net": -52.4,
+       "test_net": 76.35,
+       "no_push": 23,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -14.14,
+        -57.92,
+        -126.6,
+        -29.01,
+        -123.11,
+        -18.04,
+        81.61,
+        38.41,
+        14.09,
+        -15.96,
+        -136.11,
+        14.81,
+        14.16,
+        89.19,
+        -22.31,
+        -118.68,
+        -9.67,
+        -35.83,
+        19.83,
+        -82.6
+       ],
+       "shuffle_max": 89.19,
+       "shuffle_no_push_mean": 8.1,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_1.00": {
+       "variant": {
+        "key": "push_1.00",
+        "push_usd": 1.0,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 158,
+        "wins": 107,
+        "win_rate": 0.6772,
+        "net": -82.69
+       },
+       "test": {
+        "n": 81,
+        "wins": 63,
+        "win_rate": 0.7778,
+        "net": 108.88
+       },
+       "tune_net": -82.69,
+       "test_net": 108.88,
+       "no_push": 31,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -28.62,
+        -121.14,
+        -111.92,
+        -52.34,
+        -70.89,
+        -94.5,
+        40.41,
+        41.06,
+        40.73,
+        -33.12,
+        -122.0,
+        -104.21,
+        41.25,
+        64.97,
+        -52.86,
+        -141.01,
+        -42.54,
+        -21.17,
+        10.06,
+        -104.65
+       ],
+       "shuffle_max": 64.97,
+       "shuffle_no_push_mean": 11.2,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": true,
+        "beats_shuffle": true,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive"
+       ]
+      }
+     },
+     "chosen_key": "push_0.10",
+     "chosen_value": 0.1,
+     "chosen_survivor": false
+    },
+    "2_window": {
+     "variants": {
+      "win_60": {
+       "variant": {
+        "key": "win_60",
+        "push_usd": 0.1,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 162,
+        "wins": 110,
+        "win_rate": 0.679,
+        "net": 20.86
+       },
+       "test": {
+        "n": 82,
+        "wins": 59,
+        "win_rate": 0.7195,
+        "net": 38.79
+       },
+       "tune_net": 20.86,
+       "test_net": 38.79,
+       "no_push": 26,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -44.37,
+        -68.88,
+        -146.15,
+        -80.54,
+        -169.04,
+        -28.97,
+        102.97,
+        -14.85,
+        -2.94,
+        -56.65,
+        -154.39,
+        -3.3,
+        -34.44,
+        26.93,
+        -52.46,
+        -141.31,
+        -29.75,
+        -52.01,
+        -25.14,
+        -77.58
+       ],
+       "shuffle_max": 102.97,
+       "shuffle_no_push_mean": 10.4,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_90": {
+       "variant": {
+        "key": "win_90",
+        "push_usd": 0.1,
+        "window_cap_min": 90.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 163,
+        "wins": 110,
+        "win_rate": 0.6748,
+        "net": 20.42
+       },
+       "test": {
+        "n": 83,
+        "wins": 59,
+        "win_rate": 0.7108,
+        "net": 22.93
+       },
+       "tune_net": 20.42,
+       "test_net": 22.93,
+       "no_push": 24,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -40.11,
+        -60.17,
+        -157.74,
+        -71.83,
+        -176.18,
+        -20.26,
+        95.82,
+        -22.0,
+        -10.08,
+        -68.25,
+        -152.06,
+        5.42,
+        -30.18,
+        35.64,
+        -43.75,
+        -148.46,
+        -36.9,
+        -59.15,
+        -36.73,
+        -68.86
+       ],
+       "shuffle_max": 95.82,
+       "shuffle_no_push_mean": 8.1,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_120": {
+       "variant": {
+        "key": "win_120",
+        "push_usd": 0.1,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 163,
+        "wins": 110,
+        "win_rate": 0.6748,
+        "net": 20.42
+       },
+       "test": {
+        "n": 84,
+        "wins": 59,
+        "win_rate": 0.7024,
+        "net": 22.26
+       },
+       "tune_net": 20.42,
+       "test_net": 22.26,
+       "no_push": 23,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -33.93,
+        -53.99,
+        -151.57,
+        -65.65,
+        -170.01,
+        -13.41,
+        102.66,
+        -15.82,
+        -3.91,
+        -62.07,
+        -145.89,
+        11.59,
+        -30.85,
+        60.95,
+        -37.57,
+        -142.28,
+        -30.72,
+        -52.98,
+        -37.4,
+        -62.69
+       ],
+       "shuffle_max": 102.66,
+       "shuffle_no_push_mean": 6.2,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_180": {
+       "variant": {
+        "key": "win_180",
+        "push_usd": 0.1,
+        "window_cap_min": 180.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 168,
+        "wins": 112,
+        "win_rate": 0.6667,
+        "net": 11.21
+       },
+       "test": {
+        "n": 88,
+        "wins": 62,
+        "win_rate": 0.7045,
+        "net": 78.03
+       },
+       "tune_net": 11.21,
+       "test_net": 78.03,
+       "no_push": 14,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        4.33,
+        -32.29,
+        -153.19,
+        -48.15,
+        -132.64,
+        4.82,
+        101.04,
+        3.31,
+        13.6,
+        -44.56,
+        -147.51,
+        14.16,
+        -11.71,
+        78.46,
+        -19.34,
+        -143.91,
+        -13.22,
+        -32.01,
+        -26.29,
+        -43.56
+       ],
+       "shuffle_max": 101.04,
+       "shuffle_no_push_mean": 4.1,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "win_60",
+     "chosen_value": 60.0,
+     "chosen_survivor": false
+    },
+    "3_trail": {
+     "variants": {
+      "trail_rule": {
+       "variant": {
+        "key": "trail_rule",
+        "push_usd": 0.1,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 162,
+        "wins": 110,
+        "win_rate": 0.679,
+        "net": 20.86
+       },
+       "test": {
+        "n": 82,
+        "wins": 59,
+        "win_rate": 0.7195,
+        "net": 38.79
+       },
+       "tune_net": 20.86,
+       "test_net": 38.79,
+       "no_push": 26,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -44.37,
+        -68.88,
+        -146.15,
+        -80.54,
+        -169.04,
+        -28.97,
+        102.97,
+        -14.85,
+        -2.94,
+        -56.65,
+        -154.39,
+        -3.3,
+        -34.44,
+        26.93,
+        -52.46,
+        -141.31,
+        -29.75,
+        -52.01,
+        -25.14,
+        -77.58
+       ],
+       "shuffle_max": 102.97,
+       "shuffle_no_push_mean": 10.4,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "trail_none": {
+       "variant": {
+        "key": "trail_none",
+        "push_usd": 0.1,
+        "window_cap_min": 60.0,
+        "trail_mode": "none",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 162,
+        "wins": 78,
+        "win_rate": 0.4815,
+        "net": -328.54
+       },
+       "test": {
+        "n": 82,
+        "wins": 41,
+        "win_rate": 0.5,
+        "net": -33.6
+       },
+       "tune_net": -328.54,
+       "test_net": -33.6,
+       "no_push": 26,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 270,
+       "candidates": 270,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -180.18,
+        -104.51,
+        -523.88,
+        -165.54,
+        -177.65,
+        -324.0,
+        -37.23,
+        0.75,
+        -110.8,
+        -227.6,
+        -198.74,
+        -21.69,
+        -12.5,
+        55.63,
+        -181.58,
+        -157.64,
+        58.42,
+        -122.04,
+        -55.79,
+        -161.35
+       ],
+       "shuffle_max": 58.42,
+       "shuffle_no_push_mean": 10.4,
+       "gates": {
+        "tune_positive": false,
+        "test_positive": false,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "tune_not_positive",
+        "test_not_positive",
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "trail_rule",
+     "chosen_value": "rule",
+     "chosen_survivor": false
+    },
+    "4_confidence": {
+     "variants": {
+      "conf_30": {
+       "variant": {
+        "key": "conf_30",
+        "push_usd": 0.1,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": 30.0
+       },
+       "tune": {
+        "n": 46,
+        "wins": 33,
+        "win_rate": 0.7174,
+        "net": 116.92
+       },
+       "test": {
+        "n": 14,
+        "wins": 11,
+        "win_rate": 0.7857,
+        "net": 46.95
+       },
+       "tune_net": 116.92,
+       "test_net": 46.95,
+       "no_push": 6,
+       "skipped_active": 0,
+       "rejected_conf": 204,
+       "watch_added": 66,
+       "candidates": 270,
+       "months_positive": 8,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        37.43,
+        34.71,
+        28.33,
+        63.24,
+        -59.79,
+        25.86,
+        79.12,
+        -17.67,
+        -11.38,
+        -9.75,
+        -3.7,
+        17.12,
+        18.21,
+        -37.49,
+        -15.5,
+        -65.22,
+        22.35,
+        -43.25,
+        -18.58,
+        106.34
+       ],
+       "shuffle_max": 106.34,
+       "shuffle_no_push_mean": 2.1,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_40": {
+       "variant": {
+        "key": "conf_40",
+        "push_usd": 0.1,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": 40.0
+       },
+       "tune": {
+        "n": 28,
+        "wins": 19,
+        "win_rate": 0.6786,
+        "net": 76.39
+       },
+       "test": {
+        "n": 9,
+        "wins": 8,
+        "win_rate": 0.8889,
+        "net": 32.66
+       },
+       "tune_net": 76.39,
+       "test_net": 32.66,
+       "no_push": 4,
+       "skipped_active": 0,
+       "rejected_conf": 229,
+       "watch_added": 41,
+       "candidates": 270,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        42.91,
+        33.33,
+        -5.45,
+        71.97,
+        -27.5,
+        40.39,
+        53.94,
+        -29.36,
+        -31.1,
+        22.18,
+        7.76,
+        -4.67,
+        33.72,
+        -40.29,
+        -10.48,
+        -44.79,
+        -8.56,
+        -54.25,
+        29.51,
+        97.65
+       ],
+       "shuffle_max": 97.65,
+       "shuffle_no_push_mean": 0.9,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_50": {
+       "variant": {
+        "key": "conf_50",
+        "push_usd": 0.1,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": 50.0
+       },
+       "tune": {
+        "n": 16,
+        "wins": 10,
+        "win_rate": 0.625,
+        "net": 39.21
+       },
+       "test": {
+        "n": 5,
+        "wins": 4,
+        "win_rate": 0.8,
+        "net": 9.41
+       },
+       "tune_net": 39.21,
+       "test_net": 9.41,
+       "no_push": 1,
+       "skipped_active": 0,
+       "rejected_conf": 248,
+       "watch_added": 22,
+       "candidates": 270,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        39.64,
+        26.98,
+        -45.88,
+        52.04,
+        -13.62,
+        -2.97,
+        40.16,
+        11.49,
+        -30.02,
+        19.65,
+        27.78,
+        2.21,
+        21.57,
+        -36.02,
+        -13.33,
+        -24.65,
+        -13.32,
+        -70.55,
+        24.41,
+        59.41
+       ],
+       "shuffle_max": 59.41,
+       "shuffle_no_push_mean": 0.3,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "conf_30",
+     "chosen_value": 30.0,
+     "chosen_survivor": false
+    }
+   },
+   "seconds": 288.4
+  },
+  "PUMPUSD|dip": {
+   "coin": "PUMPUSD",
+   "pair": "PUMP/USD",
+   "family": "dip",
+   "relative": 2,
+   "rule": "1h 1d up; dip 1% off prior hour high; first higher low; stop under pullback low; goal 3%; rule trail 2%; stop pullback low; hold 24h",
+   "goal": 0.03,
+   "rule_trail": 0.02,
+   "hold_hours": 24,
+   "cost_rt_pct": 0.08675,
+   "months_total": 10,
+   "need_months": 6,
+   "survivor": true,
+   "selected_stage": "4_confidence",
+   "selected": {
+    "variant": {
+     "key": "conf_40",
+     "push_usd": 1.0,
+     "window_cap_min": 60.0,
+     "trail_mode": "none",
+     "conf_threshold": 40.0
+    },
+    "tune": {
+     "n": 13,
+     "wins": 8,
+     "win_rate": 0.6154,
+     "net": 87.06
+    },
+    "test": {
+     "n": 10,
+     "wins": 5,
+     "win_rate": 0.5,
+     "net": 8.47
+    },
+    "shuffle_max": -2.03,
+    "shuffle_nets": [
+     -420.87,
+     -46.54,
+     -120.05,
+     -46.73,
+     -14.49,
+     -59.98,
+     -57.75,
+     -6.58,
+     -28.55,
+     -2.03,
+     -37.21,
+     -47.41,
+     -99.02,
+     -26.42,
+     -30.44,
+     -63.63,
+     -113.65,
+     -65.6,
+     -102.4,
+     -120.49
+    ],
+    "gates": {
+     "tune_positive": true,
+     "test_positive": true,
+     "beats_shuffle": true,
+     "test_trades_ge_10": true
+    },
+    "survivor": true,
+    "fail_reasons": [],
+    "tune_net": 87.06,
+    "test_net": 8.47,
+    "no_push": 5,
+    "rejected_conf": 151,
+    "watch_added": 28,
+    "candidates": 179,
+    "months_positive": 6,
+    "months_total": 10,
+    "need_months": 6
+   },
+   "failure_reasons": [],
+   "all_failing_tried": 10,
+   "jobs": {
+    "1_push": {
+     "variants": {
+      "push_0.10": {
+       "variant": {
+        "key": "push_0.10",
+        "push_usd": 0.1,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 106,
+        "wins": 55,
+        "win_rate": 0.5189,
+        "net": 72.77
+       },
+       "test": {
+        "n": 50,
+        "wins": 28,
+        "win_rate": 0.56,
+        "net": 138.2
+       },
+       "tune_net": 72.77,
+       "test_net": 138.2,
+       "no_push": 23,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -479.49,
+        132.77,
+        -10.39,
+        88.7,
+        -580.45,
+        -119.5,
+        -64.62,
+        -125.84,
+        -58.92,
+        -99.5,
+        65.57,
+        -61.8,
+        -126.43,
+        -147.75,
+        22.88,
+        -42.65,
+        -25.17,
+        -8.19,
+        -168.21,
+        -366.63
+       ],
+       "shuffle_max": 132.77,
+       "shuffle_no_push_mean": 7.0,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": true,
+        "test_trades_ge_10": true
+       },
+       "survivor": true,
+       "fail_reasons": []
+      },
+      "push_0.25": {
+       "variant": {
+        "key": "push_0.25",
+        "push_usd": 0.25,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 105,
+        "wins": 54,
+        "win_rate": 0.5143,
+        "net": 107.29
+       },
+       "test": {
+        "n": 50,
+        "wins": 28,
+        "win_rate": 0.56,
+        "net": 101.56
+       },
+       "tune_net": 107.29,
+       "test_net": 101.56,
+       "no_push": 24,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -468.45,
+        143.82,
+        1.46,
+        67.4,
+        -569.69,
+        -108.34,
+        -81.08,
+        -114.84,
+        -62.9,
+        -72.19,
+        76.53,
+        -51.04,
+        -129.07,
+        -137.06,
+        -10.38,
+        -16.82,
+        -13.84,
+        2.8,
+        -172.1,
+        -355.44
+       ],
+       "shuffle_max": 143.82,
+       "shuffle_no_push_mean": 7.8,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_0.50": {
+       "variant": {
+        "key": "push_0.50",
+        "push_usd": 0.5,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 100,
+        "wins": 52,
+        "win_rate": 0.52,
+        "net": 98.44
+       },
+       "test": {
+        "n": 49,
+        "wins": 29,
+        "win_rate": 0.5918,
+        "net": 131.73
+       },
+       "tune_net": 98.44,
+       "test_net": 131.73,
+       "no_push": 30,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -459.32,
+        137.13,
+        3.47,
+        77.47,
+        -527.16,
+        -115.86,
+        -120.44,
+        -121.69,
+        -74.73,
+        -78.77,
+        34.07,
+        -57.84,
+        -136.23,
+        -149.29,
+        -17.5,
+        -24.47,
+        -19.9,
+        -3.66,
+        -148.57,
+        -361.74
+       ],
+       "shuffle_max": 137.13,
+       "shuffle_no_push_mean": 8.3,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "push_1.00": {
+       "variant": {
+        "key": "push_1.00",
+        "push_usd": 1.0,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 96,
+        "wins": 52,
+        "win_rate": 0.5417,
+        "net": 126.28
+       },
+       "test": {
+        "n": 45,
+        "wins": 27,
+        "win_rate": 0.6,
+        "net": 183.79
+       },
+       "tune_net": 126.28,
+       "test_net": 183.79,
+       "no_push": 38,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -447.0,
+        231.09,
+        -7.02,
+        119.78,
+        -163.71,
+        -116.49,
+        -120.13,
+        -84.98,
+        -73.25,
+        -95.01,
+        6.59,
+        -86.74,
+        -133.48,
+        -107.33,
+        70.61,
+        -13.52,
+        -33.6,
+        -15.79,
+        -138.78,
+        -331.41
+       ],
+       "shuffle_max": 231.09,
+       "shuffle_no_push_mean": 9.7,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "push_1.00",
+     "chosen_value": 1.0,
+     "chosen_survivor": false
+    },
+    "2_window": {
+     "variants": {
+      "win_60": {
+       "variant": {
+        "key": "win_60",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 85,
+        "wins": 47,
+        "win_rate": 0.5529,
+        "net": 134.6
+       },
+       "test": {
+        "n": 43,
+        "wins": 26,
+        "win_rate": 0.6047,
+        "net": 171.84
+       },
+       "tune_net": 134.6,
+       "test_net": 171.84,
+       "no_push": 51,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -447.0,
+        211.25,
+        2.27,
+        119.11,
+        -125.95,
+        -115.47,
+        -141.35,
+        -47.22,
+        -42.06,
+        -57.25,
+        15.22,
+        -36.31,
+        -124.19,
+        -98.04,
+        42.7,
+        -42.65,
+        -11.02,
+        -45.59,
+        -118.05,
+        -360.54
+       ],
+       "shuffle_max": 211.25,
+       "shuffle_no_push_mean": 11.9,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_90": {
+       "variant": {
+        "key": "win_90",
+        "push_usd": 1.0,
+        "window_cap_min": 90.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 89,
+        "wins": 49,
+        "win_rate": 0.5506,
+        "net": 124.97
+       },
+       "test": {
+        "n": 46,
+        "wins": 27,
+        "win_rate": 0.587,
+        "net": 175.37
+       },
+       "tune_net": 124.97,
+       "test_net": 175.37,
+       "no_push": 44,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -447.0,
+        240.38,
+        2.27,
+        119.11,
+        -125.95,
+        -115.47,
+        -141.35,
+        -47.22,
+        -11.01,
+        -57.25,
+        44.35,
+        -7.17,
+        -124.19,
+        -68.9,
+        42.7,
+        -13.52,
+        14.42,
+        -16.46,
+        -147.36,
+        -331.41
+       ],
+       "shuffle_max": 240.38,
+       "shuffle_no_push_mean": 11.3,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_120": {
+       "variant": {
+        "key": "win_120",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 95,
+        "wins": 50,
+        "win_rate": 0.5263,
+        "net": 32.69
+       },
+       "test": {
+        "n": 46,
+        "wins": 27,
+        "win_rate": 0.587,
+        "net": 175.37
+       },
+       "tune_net": 32.69,
+       "test_net": 175.37,
+       "no_push": 38,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -447.0,
+        231.09,
+        -7.02,
+        148.91,
+        -163.71,
+        -145.62,
+        -179.78,
+        -84.98,
+        -71.32,
+        -65.88,
+        6.59,
+        -46.82,
+        -133.48,
+        -107.33,
+        41.48,
+        -13.52,
+        -23.34,
+        -15.79,
+        -138.78,
+        -331.41
+       ],
+       "shuffle_max": 231.09,
+       "shuffle_no_push_mean": 9.8,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "win_180": {
+       "variant": {
+        "key": "win_180",
+        "push_usd": 1.0,
+        "window_cap_min": 180.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 101,
+        "wins": 54,
+        "win_rate": 0.5347,
+        "net": 94.43
+       },
+       "test": {
+        "n": 48,
+        "wins": 29,
+        "win_rate": 0.6042,
+        "net": 187.9
+       },
+       "tune_net": 94.43,
+       "test_net": 187.9,
+       "no_push": 30,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -447.0,
+        231.09,
+        -7.02,
+        148.91,
+        -163.71,
+        -87.35,
+        -120.13,
+        -82.72,
+        -71.32,
+        -60.02,
+        10.93,
+        -58.82,
+        -129.23,
+        -103.0,
+        70.61,
+        -13.52,
+        -33.6,
+        -15.79,
+        -138.78,
+        -331.41
+       ],
+       "shuffle_max": 231.09,
+       "shuffle_no_push_mean": 9.1,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "win_60",
+     "chosen_value": 60.0,
+     "chosen_survivor": false
+    },
+    "3_trail": {
+     "variants": {
+      "trail_rule": {
+       "variant": {
+        "key": "trail_rule",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 85,
+        "wins": 47,
+        "win_rate": 0.5529,
+        "net": 134.6
+       },
+       "test": {
+        "n": 43,
+        "wins": 26,
+        "win_rate": 0.6047,
+        "net": 171.84
+       },
+       "tune_net": 134.6,
+       "test_net": 171.84,
+       "no_push": 51,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 7,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -447.0,
+        211.25,
+        2.27,
+        119.11,
+        -125.95,
+        -115.47,
+        -141.35,
+        -47.22,
+        -42.06,
+        -57.25,
+        15.22,
+        -36.31,
+        -124.19,
+        -98.04,
+        42.7,
+        -42.65,
+        -11.02,
+        -45.59,
+        -118.05,
+        -360.54
+       ],
+       "shuffle_max": 211.25,
+       "shuffle_no_push_mean": 11.9,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "trail_none": {
+       "variant": {
+        "key": "trail_none",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "none",
+        "conf_threshold": null
+       },
+       "tune": {
+        "n": 85,
+        "wins": 44,
+        "win_rate": 0.5176,
+        "net": 351.89
+       },
+       "test": {
+        "n": 43,
+        "wins": 25,
+        "win_rate": 0.5814,
+        "net": 222.09
+       },
+       "tune_net": 351.89,
+       "test_net": 222.09,
+       "no_push": 51,
+       "skipped_active": 0,
+       "rejected_conf": 0,
+       "watch_added": 179,
+       "candidates": 179,
+       "months_positive": 9,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -412.91,
+        145.94,
+        50.42,
+        74.12,
+        -163.86,
+        -25.05,
+        -211.99,
+        66.22,
+        -134.96,
+        -25.64,
+        -13.83,
+        -35.38,
+        -185.4,
+        -150.34,
+        47.15,
+        -12.11,
+        -36.62,
+        -10.77,
+        -155.65,
+        -469.5
+       ],
+       "shuffle_max": 145.94,
+       "shuffle_no_push_mean": 11.9,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": true,
+        "test_trades_ge_10": true
+       },
+       "survivor": true,
+       "fail_reasons": []
+      }
+     },
+     "chosen_key": "trail_none",
+     "chosen_value": "none",
+     "chosen_survivor": true
+    },
+    "4_confidence": {
+     "variants": {
+      "conf_30": {
+       "variant": {
+        "key": "conf_30",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "none",
+        "conf_threshold": 30.0
+       },
+       "tune": {
+        "n": 22,
+        "wins": 9,
+        "win_rate": 0.4091,
+        "net": 9.4
+       },
+       "test": {
+        "n": 14,
+        "wins": 7,
+        "win_rate": 0.5,
+        "net": 11.77
+       },
+       "tune_net": 9.4,
+       "test_net": 11.77,
+       "no_push": 8,
+       "skipped_active": 0,
+       "rejected_conf": 135,
+       "watch_added": 44,
+       "candidates": 179,
+       "months_positive": 5,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -494.85,
+        -5.3,
+        -126.67,
+        -49.82,
+        -59.89,
+        -63.02,
+        -170.44,
+        -7.42,
+        -73.29,
+        -31.96,
+        -78.87,
+        56.89,
+        -111.97,
+        -116.34,
+        -47.47,
+        -64.47,
+        -113.65,
+        -85.67,
+        -160.22,
+        -104.3
+       ],
+       "shuffle_max": 56.89,
+       "shuffle_no_push_mean": 3.5,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": true
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      },
+      "conf_40": {
+       "variant": {
+        "key": "conf_40",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "none",
+        "conf_threshold": 40.0
+       },
+       "tune": {
+        "n": 13,
+        "wins": 8,
+        "win_rate": 0.6154,
+        "net": 87.06
+       },
+       "test": {
+        "n": 10,
+        "wins": 5,
+        "win_rate": 0.5,
+        "net": 8.47
+       },
+       "tune_net": 87.06,
+       "test_net": 8.47,
+       "no_push": 5,
+       "skipped_active": 0,
+       "rejected_conf": 151,
+       "watch_added": 28,
+       "candidates": 179,
+       "months_positive": 6,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -420.87,
+        -46.54,
+        -120.05,
+        -46.73,
+        -14.49,
+        -59.98,
+        -57.75,
+        -6.58,
+        -28.55,
+        -2.03,
+        -37.21,
+        -47.41,
+        -99.02,
+        -26.42,
+        -30.44,
+        -63.63,
+        -113.65,
+        -65.6,
+        -102.4,
+        -120.49
+       ],
+       "shuffle_max": -2.03,
+       "shuffle_no_push_mean": 1.6,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": true,
+        "test_trades_ge_10": true
+       },
+       "survivor": true,
+       "fail_reasons": []
+      },
+      "conf_50": {
+       "variant": {
+        "key": "conf_50",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "none",
+        "conf_threshold": 50.0
+       },
+       "tune": {
+        "n": 6,
+        "wins": 5,
+        "win_rate": 0.8333,
+        "net": 98.67
+       },
+       "test": {
+        "n": 7,
+        "wins": 4,
+        "win_rate": 0.5714,
+        "net": 32.86
+       },
+       "tune_net": 98.67,
+       "test_net": 32.86,
+       "no_push": 0,
+       "skipped_active": 0,
+       "rejected_conf": 166,
+       "watch_added": 13,
+       "candidates": 179,
+       "months_positive": 4,
+       "months_total": 10,
+       "need_months": 6,
+       "shuffle_nets": [
+        -413.52,
+        -8.79,
+        -41.62,
+        -39.23,
+        58.27,
+        -32.72,
+        -29.48,
+        0.2,
+        -21.05,
+        3.35,
+        -29.85,
+        -21.05,
+        -0.7,
+        -16.68,
+        12.33,
+        -0.7,
+        -12.14,
+        -29.83,
+        -37.69,
+        -21.27
+       ],
+       "shuffle_max": 58.27,
+       "shuffle_no_push_mean": 0.8,
+       "gates": {
+        "tune_positive": true,
+        "test_positive": true,
+        "beats_shuffle": false,
+        "test_trades_ge_10": false
+       },
+       "survivor": false,
+       "fail_reasons": [
+        "does_not_beat_shuffle"
+       ]
+      }
+     },
+     "chosen_key": "conf_40",
+     "chosen_value": 40.0,
+     "chosen_survivor": true
+    }
+   },
+   "seconds": 147.1
+  }
+ },
+ "survivors": [
+  {
+   "coin": "PUMPUSD",
+   "family": "dip",
+   "variant": {
+    "key": "conf_40",
+    "push_usd": 1.0,
+    "window_cap_min": 60.0,
+    "trail_mode": "none",
+    "conf_threshold": 40.0
+   },
+   "tune": {
+    "n": 13,
+    "wins": 8,
+    "win_rate": 0.6154,
+    "net": 87.06
+   },
+   "test": {
+    "n": 10,
+    "wins": 5,
+    "win_rate": 0.5,
+    "net": 8.47
+   },
+   "shuffle_max": -2.03,
+   "stage": "4_confidence"
+  }
+ ]
+}

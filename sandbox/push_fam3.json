@@ -1,0 +1,150 @@
+{
+ "wide trail 0.50%": {
+  "pass_n": 25,
+  "fail_n": 34,
+  "unfin_n": 125,
+  "tries": 184,
+  "trades": 6515,
+  "win_rate": 58.4,
+  "net": 3827.91,
+  "per_trade": 0.59,
+  "worst": -6.94,
+  "worst_dd": 106.11,
+  "loss_run": 8,
+  "med_days": 2.45,
+  "counts": {
+   "setups": 17724,
+   "pushed": 14475,
+   "no_push": 3241
+  },
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    6,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    19,
+    58
+   ]
+  }
+ },
+ "wide trail 0.75%": {
+  "pass_n": 26,
+  "fail_n": 30,
+  "unfin_n": 128,
+  "tries": 184,
+  "trades": 6775,
+  "win_rate": 62.7,
+  "net": 4323.99,
+  "per_trade": 0.64,
+  "worst": -7.01,
+  "worst_dd": 105.91,
+  "loss_run": 6,
+  "med_days": 2.55,
+  "counts": {
+   "setups": 17490,
+   "pushed": 14252,
+   "no_push": 3228
+  },
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    6,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    20,
+    58
+   ]
+  }
+ },
+ "wide trail 1.00%": {
+  "pass_n": 26,
+  "fail_n": 30,
+  "unfin_n": 128,
+  "tries": 184,
+  "trades": 6933,
+  "win_rate": 62.8,
+  "net": 4314.62,
+  "per_trade": 0.62,
+  "worst": -7.01,
+  "worst_dd": 107.74,
+  "loss_run": 6,
+  "med_days": 2.55,
+  "counts": {
+   "setups": 17478,
+   "pushed": 14244,
+   "no_push": 3224
+  },
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    6,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    20,
+    58
+   ]
+  }
+ },
+ "wide trail none (cap alone)": {
+  "pass_n": 26,
+  "fail_n": 30,
+  "unfin_n": 128,
+  "tries": 184,
+  "trades": 6933,
+  "win_rate": 62.8,
+  "net": 4314.62,
+  "per_trade": 0.62,
+  "worst": -7.01,
+  "worst_dd": 107.74,
+  "loss_run": 6,
+  "med_days": 2.55,
+  "counts": {
+   "setups": 17478,
+   "pushed": 14244,
+   "no_push": 3224
+  },
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    6,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    20,
+    58
+   ]
+  }
+ }
+}

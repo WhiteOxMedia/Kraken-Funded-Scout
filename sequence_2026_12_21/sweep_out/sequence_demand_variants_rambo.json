@@ -1,0 +1,1257 @@
+{
+  "format": "scout_sequence_demand_variants_result_v1",
+  "kind": "demand_zone_exit_variants",
+  "created_at": "2026-12-23T05:06:57+00:00",
+  "batch": "rambo",
+  "worker": "Rambo",
+  "paper_only": true,
+  "sent": false,
+  "phone_push": false,
+  "live_config_changed": false,
+  "live_jobs_touched": false,
+  "poc_idea_recorded_as_failure": true,
+  "whole_tape_days": 356.0625,
+  "split": {
+    "tune": "2026-09-21 00:00 to 2026-11-16 00:00 (56d)",
+    "test": "2026-11-16 00:00 to 2026-12-23 01:30 (37.0625d)",
+    "start_step_days": 5
+  },
+  "entry": "Fixed demand-zone entry from sequence_poc_demand_2026_12_23.py",
+  "rows": {
+    "r1": "1) target 1.5R (1.5 times risk)",
+    "r2": "2) target 2R (2 times risk)",
+    "r3": "3) half at 1R, stop to entry, trail rest 1% from high",
+    "r4": "4) no target, stop to entry at +1%, exit on close below zone",
+    "r5": "5) row 3 + skip if stop distance > 0.6%",
+    "r6": "6) best exit r1-r5 + daily 50-day filter"
+  },
+  "row6_exit_row": "r5",
+  "best_row": "r6",
+  "zec_daily_bias": {
+    "nd": 357,
+    "days_with_50d_sma": 307,
+    "days_bias_long": 159
+  },
+  "zec": {
+    "r1": {
+      "tune": {
+        "trades": 186,
+        "wins": 56,
+        "losses": 130,
+        "win_rate": 0.3011,
+        "avg_win_usd": 17.24,
+        "avg_loss_usd": -12.16,
+        "net_usd": -615.24,
+        "worst_balance_full": 356.95,
+        "outcomes": {
+          "stop": 130,
+          "target": 56
+        },
+        "starts": 12,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 12,
+        "no_trade_starts": 0,
+        "worst_balance_starts": 956.53,
+        "payoff_ratio": 1.4178
+      },
+      "test": {
+        "trades": 140,
+        "wins": 53,
+        "losses": 87,
+        "win_rate": 0.3786,
+        "avg_win_usd": 17.4,
+        "avg_loss_usd": -13.5,
+        "net_usd": -252.15,
+        "worst_balance_full": 684.46,
+        "outcomes": {
+          "stop": 87,
+          "target": 53
+        },
+        "starts": 8,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 6,
+        "no_trade_starts": 0,
+        "worst_balance_starts": 951.53,
+        "payoff_ratio": 1.2889
+      },
+      "whole": {
+        "trades": 1073,
+        "wins": 405,
+        "losses": 668,
+        "win_rate": 0.3774,
+        "avg_win_usd": 17.21,
+        "avg_loss_usd": -12.48,
+        "net_usd": -1365.39,
+        "worst_balance_full": -428.78,
+        "outcomes": {
+          "target": 405,
+          "stop": 668
+        },
+        "starts": 72,
+        "passes": 7,
+        "pass_pct": 9.72,
+        "median_days_to_pass": 13.2257,
+        "best_days_to_pass": 3.1076,
+        "worst_days_to_pass": 37.7118,
+        "floor_touches": 63,
+        "no_trade_starts": 0,
+        "worst_balance_starts": 921.58,
+        "payoff_ratio": 1.379
+      },
+      "stats": {
+        "tune": {
+          "row": "r1",
+          "entries_in": 275,
+          "candidates": 275
+        },
+        "test": {
+          "row": "r1",
+          "entries_in": 185,
+          "candidates": 185
+        },
+        "whole": {
+          "row": "r1",
+          "entries_in": 1531,
+          "candidates": 1531
+        }
+      },
+      "outcomes_whole": {
+        "target": 405,
+        "stop": 668
+      }
+    },
+    "r2": {
+      "tune": {
+        "trades": 171,
+        "wins": 45,
+        "losses": 126,
+        "win_rate": 0.2632,
+        "avg_win_usd": 23.79,
+        "avg_loss_usd": -12.06,
+        "net_usd": -448.88,
+        "worst_balance_full": 525.48,
+        "outcomes": {
+          "stop": 126,
+          "target": 44,
+          "end": 1
+        },
+        "starts": 12,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 12,
+        "no_trade_starts": 0,
+        "worst_balance_starts": 949.56,
+        "payoff_ratio": 1.9726
+      },
+      "test": {
+        "trades": 130,
+        "wins": 39,
+        "losses": 91,
+        "win_rate": 0.3,
+        "avg_win_usd": 24.28,
+        "avg_loss_usd": -13.12,
+        "net_usd": -246.83,
+        "worst_balance_full": 630.46,
+        "outcomes": {
+          "stop": 91,
+          "target": 39
+        },
+        "starts": 8,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 7,
+        "no_trade_starts": 0,
+        "worst_balance_starts": 955.82,
+        "payoff_ratio": 1.8506
+      },
+      "whole": {
+        "trades": 1009,
+        "wins": 317,
+        "losses": 692,
+        "win_rate": 0.3142,
+        "avg_win_usd": 23.82,
+        "avg_loss_usd": -12.42,
+        "net_usd": -1040.86,
+        "worst_balance_full": -142.67,
+        "outcomes": {
+          "target": 317,
+          "stop": 692
+        },
+        "starts": 72,
+        "passes": 11,
+        "pass_pct": 15.28,
+        "median_days_to_pass": 18.7257,
+        "best_days_to_pass": 3.625,
+        "worst_days_to_pass": 55.2951,
+        "floor_touches": 59,
+        "no_trade_starts": 0,
+        "worst_balance_starts": 918.93,
+        "payoff_ratio": 1.9179
+      },
+      "stats": {
+        "tune": {
+          "row": "r2",
+          "entries_in": 275,
+          "candidates": 275
+        },
+        "test": {
+          "row": "r2",
+          "entries_in": 185,
+          "candidates": 185
+        },
+        "whole": {
+          "row": "r2",
+          "entries_in": 1531,
+          "candidates": 1531
+        }
+      },
+      "outcomes_whole": {
+        "target": 317,
+        "stop": 692
+      }
+    },
+    "r3": {
+      "tune": {
+        "trades": 206,
+        "wins": 82,
+        "losses": 124,
+        "win_rate": 0.3981,
+        "avg_win_usd": 9.85,
+        "avg_loss_usd": -11.52,
+        "net_usd": -620.43,
+        "worst_balance_full": 353.91,
+        "outcomes": {
+          "stop": 124,
+          "half_1r_trail": 67,
+          "half_1r_trail_same_bar": 11,
+          "half_1r_be_after_half": 4
+        },
+        "starts": 12,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 12,
+        "no_trade_starts": 0,
+        "worst_balance_starts": 922.75,
+        "payoff_ratio": 0.855
+      },
+      "test": {
+        "trades": 144,
+        "wins": 74,
+        "losses": 70,
+        "win_rate": 0.5139,
+        "avg_win_usd": 10.99,
+        "avg_loss_usd": -13.68,
+        "net_usd": -144.55,
+        "worst_balance_full": 767.43,
+        "outcomes": {
+          "stop": 70,
+          "half_1r_trail": 54,
+          "half_1r_be_after_half": 9,
+          "half_1r_trail_same_bar": 11
+        },
+        "starts": 8,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 7,
+        "no_trade_starts": 0,
+        "worst_balance_starts": 955.45,
+        "payoff_ratio": 0.8034
+      },
+      "whole": {
+        "trades": 1134,
+        "wins": 541,
+        "losses": 593,
+        "win_rate": 0.4771,
+        "avg_win_usd": 10.22,
+        "avg_loss_usd": -12.39,
+        "net_usd": -1816.01,
+        "worst_balance_full": -904.03,
+        "outcomes": {
+          "half_1r_trail": 394,
+          "stop": 593,
+          "half_1r_be_after_half": 39,
+          "half_1r_trail_same_bar": 108
+        },
+        "starts": 72,
+        "passes": 1,
+        "pass_pct": 1.39,
+        "median_days_to_pass": 29.7361,
+        "best_days_to_pass": 29.7361,
+        "worst_days_to_pass": 29.7361,
+        "floor_touches": 69,
+        "no_trade_starts": 0,
+        "worst_balance_starts": 916.96,
+        "payoff_ratio": 0.8249
+      },
+      "stats": {
+        "tune": {
+          "row": "r3",
+          "entries_in": 275,
+          "candidates": 275
+        },
+        "test": {
+          "row": "r3",
+          "entries_in": 185,
+          "candidates": 185
+        },
+        "whole": {
+          "row": "r3",
+          "entries_in": 1531,
+          "candidates": 1531
+        }
+      },
+      "outcomes_whole": {
+        "half_1r_trail": 394,
+        "stop": 593,
+        "half_1r_be_after_half": 39,
+        "half_1r_trail_same_bar": 108
+      }
+    },
+    "r4": {
+      "tune": {
+        "trades": 129,
+        "wins": 0,
+        "losses": 129,
+        "win_rate": 0.0,
+        "avg_win_usd": null,
+        "avg_loss_usd": -5.48,
+        "net_usd": -706.33,
+        "worst_balance_full": 285.11,
+        "outcomes": {
+          "stop": 60,
+          "stop_at_entry": 69
+        },
+        "starts": 12,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 12,
+        "no_trade_starts": 0,
+        "worst_balance_starts": 943.53,
+        "payoff_ratio": null
+      },
+      "test": {
+        "trades": 88,
+        "wins": 0,
+        "losses": 88,
+        "win_rate": 0.0,
+        "avg_win_usd": null,
+        "avg_loss_usd": -5.43,
+        "net_usd": -477.78,
+        "worst_balance_full": 514.11,
+        "outcomes": {
+          "stop": 36,
+          "stop_at_entry": 52
+        },
+        "starts": 8,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 7,
+        "no_trade_starts": 0,
+        "worst_balance_starts": 959.34,
+        "payoff_ratio": null
+      },
+      "whole": {
+        "trades": 109,
+        "wins": 1,
+        "losses": 108,
+        "win_rate": 0.0092,
+        "avg_win_usd": 2779.87,
+        "avg_loss_usd": -5.22,
+        "net_usd": 2216.31,
+        "worst_balance_full": 421.61,
+        "outcomes": {
+          "stop_at_entry": 58,
+          "stop": 50,
+          "end": 1
+        },
+        "starts": 72,
+        "passes": 2,
+        "pass_pct": 2.78,
+        "median_days_to_pass": 133.5625,
+        "best_days_to_pass": 126.0625,
+        "worst_days_to_pass": 141.0625,
+        "floor_touches": 69,
+        "no_trade_starts": 0,
+        "worst_balance_starts": 923.65,
+        "payoff_ratio": 532.5421
+      },
+      "stats": {
+        "tune": {
+          "row": "r4",
+          "entries_in": 275,
+          "candidates": 275
+        },
+        "test": {
+          "row": "r4",
+          "entries_in": 185,
+          "candidates": 185
+        },
+        "whole": {
+          "row": "r4",
+          "entries_in": 1531,
+          "candidates": 1531
+        }
+      },
+      "outcomes_whole": {
+        "stop_at_entry": 58,
+        "stop": 50,
+        "end": 1
+      }
+    },
+    "r5": {
+      "tune": {
+        "trades": 16,
+        "wins": 8,
+        "losses": 8,
+        "win_rate": 0.5,
+        "avg_win_usd": 4.31,
+        "avg_loss_usd": -5.85,
+        "net_usd": -12.32,
+        "worst_balance_full": 980.61,
+        "outcomes": {
+          "stop": 8,
+          "half_1r_trail": 8
+        },
+        "starts": 12,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 0,
+        "no_trade_starts": 0,
+        "worst_balance_starts": 975.43,
+        "payoff_ratio": 0.7368
+      },
+      "test": {
+        "trades": 5,
+        "wins": 2,
+        "losses": 3,
+        "win_rate": 0.4,
+        "avg_win_usd": 11.69,
+        "avg_loss_usd": -5.76,
+        "net_usd": 6.09,
+        "worst_balance_full": 981.21,
+        "outcomes": {
+          "stop": 3,
+          "half_1r_trail": 2
+        },
+        "starts": 8,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 0,
+        "no_trade_starts": 1,
+        "worst_balance_starts": 981.21,
+        "payoff_ratio": 2.0295
+      },
+      "whole": {
+        "trades": 98,
+        "wins": 45,
+        "losses": 53,
+        "win_rate": 0.4592,
+        "avg_win_usd": 5.35,
+        "avg_loss_usd": -5.93,
+        "net_usd": -73.38,
+        "worst_balance_full": 901.74,
+        "outcomes": {
+          "half_1r_be_after_half": 4,
+          "half_1r_trail": 41,
+          "stop": 53
+        },
+        "starts": 72,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 57,
+        "no_trade_starts": 1,
+        "worst_balance_starts": 940.99,
+        "payoff_ratio": 0.9022
+      },
+      "stats": {
+        "tune": {
+          "row": "r5",
+          "entries_in": 275,
+          "entries_kept": 16,
+          "skipped_stop_gt_0p6pct": 259,
+          "candidates": 16
+        },
+        "test": {
+          "row": "r5",
+          "entries_in": 185,
+          "entries_kept": 5,
+          "skipped_stop_gt_0p6pct": 180,
+          "candidates": 5
+        },
+        "whole": {
+          "row": "r5",
+          "entries_in": 1531,
+          "entries_kept": 103,
+          "skipped_stop_gt_0p6pct": 1428,
+          "candidates": 103
+        }
+      },
+      "outcomes_whole": {
+        "half_1r_be_after_half": 4,
+        "half_1r_trail": 41,
+        "stop": 53
+      }
+    },
+    "r6": {
+      "tune": {
+        "trades": 8,
+        "wins": 4,
+        "losses": 4,
+        "win_rate": 0.5,
+        "avg_win_usd": 5.46,
+        "avg_loss_usd": -6.15,
+        "net_usd": -2.78,
+        "worst_balance_full": 987.99,
+        "outcomes": {
+          "stop": 4,
+          "half_1r_trail": 4
+        },
+        "starts": 12,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 0,
+        "no_trade_starts": 7,
+        "worst_balance_starts": 987.99,
+        "payoff_ratio": 0.8878
+      },
+      "test": {
+        "trades": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": 0.0,
+        "avg_win_usd": null,
+        "avg_loss_usd": null,
+        "net_usd": 0,
+        "worst_balance_full": 1000.0,
+        "outcomes": {},
+        "starts": 8,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 0,
+        "no_trade_starts": 8,
+        "worst_balance_starts": 1000.0,
+        "payoff_ratio": null
+      },
+      "whole": {
+        "trades": 47,
+        "wins": 21,
+        "losses": 26,
+        "win_rate": 0.4468,
+        "avg_win_usd": 6.04,
+        "avg_loss_usd": -5.87,
+        "net_usd": -25.74,
+        "worst_balance_full": 965.04,
+        "outcomes": {
+          "stop": 26,
+          "half_1r_trail": 19,
+          "half_1r_be_after_half": 2
+        },
+        "starts": 72,
+        "passes": 0,
+        "pass_pct": 0.0,
+        "median_days_to_pass": null,
+        "best_days_to_pass": null,
+        "worst_days_to_pass": null,
+        "floor_touches": 30,
+        "no_trade_starts": 15,
+        "worst_balance_starts": 966.77,
+        "payoff_ratio": 1.029
+      },
+      "stats": {
+        "tune": {
+          "row": "r6",
+          "entries_in": 16,
+          "entries_kept": 8,
+          "skipped_stop_gt_0p6pct": 259,
+          "blocked": 8,
+          "blocked_no_history": 0,
+          "candidates": 8
+        },
+        "test": {
+          "row": "r6",
+          "entries_in": 5,
+          "entries_kept": 0,
+          "skipped_stop_gt_0p6pct": 180,
+          "blocked": 5,
+          "blocked_no_history": 0,
+          "candidates": 0
+        },
+        "whole": {
+          "row": "r6",
+          "entries_in": 103,
+          "entries_kept": 49,
+          "skipped_stop_gt_0p6pct": 1428,
+          "blocked": 54,
+          "blocked_no_history": 13,
+          "candidates": 49
+        }
+      },
+      "outcomes_whole": {
+        "stop": 26,
+        "half_1r_trail": 19,
+        "half_1r_be_after_half": 2
+      }
+    }
+  },
+  "keeper": {
+    "tune": {
+      "trades": 94,
+      "wins": 44,
+      "losses": 50,
+      "win_rate": 0.4681,
+      "avg_win_usd": 14.38,
+      "avg_loss_usd": -10.6,
+      "net_usd": 102.62,
+      "worst_balance_full": 928.56,
+      "outcomes": {
+        "stop": 50,
+        "goal": 43,
+        "time": 1
+      },
+      "starts": 12,
+      "passes": 5,
+      "pass_pct": 41.67,
+      "median_days_to_pass": 23.8972,
+      "best_days_to_pass": 15.5201,
+      "worst_days_to_pass": 28.6472,
+      "floor_touches": 4,
+      "no_trade_starts": 0,
+      "worst_balance_starts": 960.79,
+      "payoff_ratio": 1.3566
+    },
+    "test": {
+      "trades": 234,
+      "wins": 106,
+      "losses": 128,
+      "win_rate": 0.453,
+      "avg_win_usd": 14.4,
+      "avg_loss_usd": -10.6,
+      "net_usd": 169.95,
+      "worst_balance_full": 862.23,
+      "outcomes": {
+        "stop": 128,
+        "goal": 106
+      },
+      "starts": 8,
+      "passes": 2,
+      "pass_pct": 25.0,
+      "median_days_to_pass": 5.0812,
+      "best_days_to_pass": 2.5903,
+      "worst_days_to_pass": 7.5722,
+      "floor_touches": 6,
+      "no_trade_starts": 0,
+      "worst_balance_starts": 962.15,
+      "payoff_ratio": 1.3585
+    },
+    "whole": {
+      "trades": 1078,
+      "wins": 494,
+      "losses": 584,
+      "win_rate": 0.4583,
+      "avg_win_usd": 14.4,
+      "avg_loss_usd": -10.57,
+      "net_usd": 939.22,
+      "worst_balance_full": 751.04,
+      "outcomes": {
+        "goal": 493,
+        "stop": 581,
+        "time": 4
+      },
+      "starts": 72,
+      "passes": 36,
+      "pass_pct": 50.0,
+      "median_days_to_pass": 17.7608,
+      "best_days_to_pass": 2.8458,
+      "worst_days_to_pass": 52.5882,
+      "floor_touches": 36,
+      "no_trade_starts": 0,
+      "worst_balance_starts": 957.37,
+      "payoff_ratio": 1.3623
+    }
+  },
+  "all13": {
+    "row": "r6",
+    "coins": {
+      "ADAUSD": {
+        "metrics": {
+          "trades": 65,
+          "wins": 35,
+          "losses": 30,
+          "win_rate": 0.5385,
+          "avg_win_usd": 5.02,
+          "avg_loss_usd": -5.83,
+          "net_usd": 0.9,
+          "worst_balance_full": 939.14,
+          "outcomes": {
+            "stop": 30,
+            "half_1r_trail": 35
+          },
+          "starts": 72,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days_to_pass": null,
+          "best_days_to_pass": null,
+          "worst_days_to_pass": null,
+          "floor_touches": 28,
+          "no_trade_starts": 15,
+          "worst_balance_starts": 964.33,
+          "payoff_ratio": 0.8611
+        },
+        "entry_events": 1265,
+        "row_stats": {
+          "row": "r6",
+          "entries_in": 280,
+          "entries_kept": 75,
+          "skipped_stop_gt_0p6pct": 985,
+          "blocked": 205,
+          "blocked_no_history": 32,
+          "candidates": 75
+        },
+        "candidates": 75
+      },
+      "AVAXUSD": {
+        "metrics": {
+          "trades": 39,
+          "wins": 20,
+          "losses": 19,
+          "win_rate": 0.5128,
+          "avg_win_usd": 4.79,
+          "avg_loss_usd": -5.56,
+          "net_usd": -9.74,
+          "worst_balance_full": 963.68,
+          "outcomes": {
+            "half_1r_trail": 16,
+            "stop": 19,
+            "half_1r_be_after_half": 4
+          },
+          "starts": 72,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days_to_pass": null,
+          "best_days_to_pass": null,
+          "worst_days_to_pass": null,
+          "floor_touches": 47,
+          "no_trade_starts": 13,
+          "worst_balance_starts": 963.87,
+          "payoff_ratio": 0.8615
+        },
+        "entry_events": 847,
+        "row_stats": {
+          "row": "r6",
+          "entries_in": 155,
+          "entries_kept": 45,
+          "skipped_stop_gt_0p6pct": 692,
+          "blocked": 110,
+          "blocked_no_history": 15,
+          "candidates": 45
+        },
+        "candidates": 45
+      },
+      "BTCUSD": {
+        "metrics": {
+          "trades": 114,
+          "wins": 38,
+          "losses": 76,
+          "win_rate": 0.3333,
+          "avg_win_usd": 4.25,
+          "avg_loss_usd": -5.04,
+          "net_usd": -221.9,
+          "worst_balance_full": 776.6,
+          "outcomes": {
+            "stop": 76,
+            "half_1r_trail": 37,
+            "half_1r_be_after_half": 1
+          },
+          "starts": 72,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days_to_pass": null,
+          "best_days_to_pass": null,
+          "worst_days_to_pass": null,
+          "floor_touches": 54,
+          "no_trade_starts": 13,
+          "worst_balance_starts": 960.32,
+          "payoff_ratio": 0.8433
+        },
+        "entry_events": 962,
+        "row_stats": {
+          "row": "r6",
+          "entries_in": 347,
+          "entries_kept": 160,
+          "skipped_stop_gt_0p6pct": 615,
+          "blocked": 187,
+          "blocked_no_history": 26,
+          "candidates": 160
+        },
+        "candidates": 160
+      },
+      "ETHUSD": {
+        "metrics": {
+          "trades": 129,
+          "wins": 64,
+          "losses": 65,
+          "win_rate": 0.4961,
+          "avg_win_usd": 4.72,
+          "avg_loss_usd": -5.15,
+          "net_usd": -32.61,
+          "worst_balance_full": 964.41,
+          "outcomes": {
+            "half_1r_trail": 61,
+            "stop": 65,
+            "half_1r_be_after_half": 3
+          },
+          "starts": 72,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days_to_pass": null,
+          "best_days_to_pass": null,
+          "worst_days_to_pass": null,
+          "floor_touches": 45,
+          "no_trade_starts": 15,
+          "worst_balance_starts": 961.58,
+          "payoff_ratio": 0.9165
+        },
+        "entry_events": 1258,
+        "row_stats": {
+          "row": "r6",
+          "entries_in": 342,
+          "entries_kept": 174,
+          "skipped_stop_gt_0p6pct": 916,
+          "blocked": 168,
+          "blocked_no_history": 30,
+          "candidates": 174
+        },
+        "candidates": 174
+      },
+      "HYPEUSD": {
+        "metrics": {
+          "trades": 100,
+          "wins": 42,
+          "losses": 58,
+          "win_rate": 0.42,
+          "avg_win_usd": 5.64,
+          "avg_loss_usd": -5.5,
+          "net_usd": -81.94,
+          "worst_balance_full": 916.38,
+          "outcomes": {
+            "stop": 58,
+            "half_1r_be_after_half": 3,
+            "half_1r_trail": 39
+          },
+          "starts": 72,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days_to_pass": null,
+          "best_days_to_pass": null,
+          "worst_days_to_pass": null,
+          "floor_touches": 53,
+          "no_trade_starts": 10,
+          "worst_balance_starts": 963.66,
+          "payoff_ratio": 1.0255
+        },
+        "entry_events": 1334,
+        "row_stats": {
+          "row": "r6",
+          "entries_in": 192,
+          "entries_kept": 119,
+          "skipped_stop_gt_0p6pct": 1142,
+          "blocked": 73,
+          "blocked_no_history": 13,
+          "candidates": 119
+        },
+        "candidates": 119
+      },
+      "NEARUSD": {
+        "metrics": {
+          "trades": 30,
+          "wins": 12,
+          "losses": 18,
+          "win_rate": 0.4,
+          "avg_win_usd": 4.08,
+          "avg_loss_usd": -5.8,
+          "net_usd": -55.43,
+          "worst_balance_full": 940.49,
+          "outcomes": {
+            "half_1r_trail": 11,
+            "stop": 18,
+            "half_1r_trail_same_bar": 1
+          },
+          "starts": 72,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days_to_pass": null,
+          "best_days_to_pass": null,
+          "worst_days_to_pass": null,
+          "floor_touches": 28,
+          "no_trade_starts": 11,
+          "worst_balance_starts": 960.04,
+          "payoff_ratio": 0.7034
+        },
+        "entry_events": 982,
+        "row_stats": {
+          "row": "r6",
+          "entries_in": 77,
+          "entries_kept": 35,
+          "skipped_stop_gt_0p6pct": 905,
+          "blocked": 42,
+          "blocked_no_history": 0,
+          "candidates": 35
+        },
+        "candidates": 35
+      },
+      "SOLUSD": {
+        "metrics": {
+          "trades": 105,
+          "wins": 54,
+          "losses": 51,
+          "win_rate": 0.5143,
+          "avg_win_usd": 4.07,
+          "avg_loss_usd": -5.39,
+          "net_usd": -54.69,
+          "worst_balance_full": 934.27,
+          "outcomes": {
+            "half_1r_trail": 52,
+            "stop": 51,
+            "half_1r_be_after_half": 2
+          },
+          "starts": 72,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days_to_pass": null,
+          "best_days_to_pass": null,
+          "worst_days_to_pass": null,
+          "floor_touches": 44,
+          "no_trade_starts": 15,
+          "worst_balance_starts": 961.44,
+          "payoff_ratio": 0.7551
+        },
+        "entry_events": 1378,
+        "row_stats": {
+          "row": "r6",
+          "entries_in": 325,
+          "entries_kept": 139,
+          "skipped_stop_gt_0p6pct": 1053,
+          "blocked": 186,
+          "blocked_no_history": 35,
+          "candidates": 139
+        },
+        "candidates": 139
+      },
+      "SUIUSD": {
+        "metrics": {
+          "trades": 50,
+          "wins": 26,
+          "losses": 24,
+          "win_rate": 0.52,
+          "avg_win_usd": 5.35,
+          "avg_loss_usd": -5.67,
+          "net_usd": 3.17,
+          "worst_balance_full": 952.31,
+          "outcomes": {
+            "stop": 24,
+            "half_1r_trail": 24,
+            "half_1r_be_after_half": 2
+          },
+          "starts": 72,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days_to_pass": null,
+          "best_days_to_pass": null,
+          "worst_days_to_pass": null,
+          "floor_touches": 28,
+          "no_trade_starts": 14,
+          "worst_balance_starts": 963.29,
+          "payoff_ratio": 0.9436
+        },
+        "entry_events": 1168,
+        "row_stats": {
+          "row": "r6",
+          "entries_in": 192,
+          "entries_kept": 54,
+          "skipped_stop_gt_0p6pct": 976,
+          "blocked": 138,
+          "blocked_no_history": 22,
+          "candidates": 54
+        },
+        "candidates": 54
+      },
+      "TAOUSD": {
+        "metrics": {
+          "trades": 55,
+          "wins": 22,
+          "losses": 33,
+          "win_rate": 0.4,
+          "avg_win_usd": 4.18,
+          "avg_loss_usd": -5.7,
+          "net_usd": -96.26,
+          "worst_balance_full": 894.91,
+          "outcomes": {
+            "half_1r_trail": 18,
+            "half_1r_be_after_half": 3,
+            "stop": 33,
+            "half_1r_trail_same_bar": 1
+          },
+          "starts": 72,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days_to_pass": null,
+          "best_days_to_pass": null,
+          "worst_days_to_pass": null,
+          "floor_touches": 56,
+          "no_trade_starts": 13,
+          "worst_balance_starts": 955.74,
+          "payoff_ratio": 0.7333
+        },
+        "entry_events": 1356,
+        "row_stats": {
+          "row": "r6",
+          "entries_in": 208,
+          "entries_kept": 62,
+          "skipped_stop_gt_0p6pct": 1148,
+          "blocked": 146,
+          "blocked_no_history": 22,
+          "candidates": 62
+        },
+        "candidates": 62
+      },
+      "TRXUSD": {
+        "metrics": {
+          "trades": 67,
+          "wins": 38,
+          "losses": 29,
+          "win_rate": 0.5672,
+          "avg_win_usd": 5.93,
+          "avg_loss_usd": -4.8,
+          "net_usd": 85.85,
+          "worst_balance_full": 998.59,
+          "outcomes": {
+            "half_1r_trail": 35,
+            "stop": 29,
+            "half_1r_be_after_half": 3
+          },
+          "starts": 72,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days_to_pass": null,
+          "best_days_to_pass": null,
+          "worst_days_to_pass": null,
+          "floor_touches": 16,
+          "no_trade_starts": 11,
+          "worst_balance_starts": 939.14,
+          "payoff_ratio": 1.2354
+        },
+        "entry_events": 403,
+        "row_stats": {
+          "row": "r6",
+          "entries_in": 323,
+          "entries_kept": 123,
+          "skipped_stop_gt_0p6pct": 80,
+          "blocked": 200,
+          "blocked_no_history": 38,
+          "candidates": 123
+        },
+        "candidates": 123
+      },
+      "UNIUSD": {
+        "metrics": {
+          "trades": 35,
+          "wins": 18,
+          "losses": 17,
+          "win_rate": 0.5143,
+          "avg_win_usd": 5.05,
+          "avg_loss_usd": -5.97,
+          "net_usd": -10.64,
+          "worst_balance_full": 977.96,
+          "outcomes": {
+            "stop": 17,
+            "half_1r_trail": 15,
+            "half_1r_be_after_half": 2,
+            "half_1r_trail_same_bar": 1
+          },
+          "starts": 72,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days_to_pass": null,
+          "best_days_to_pass": null,
+          "worst_days_to_pass": null,
+          "floor_touches": 6,
+          "no_trade_starts": 15,
+          "worst_balance_starts": 968.43,
+          "payoff_ratio": 0.8459
+        },
+        "entry_events": 762,
+        "row_stats": {
+          "row": "r6",
+          "entries_in": 94,
+          "entries_kept": 37,
+          "skipped_stop_gt_0p6pct": 668,
+          "blocked": 57,
+          "blocked_no_history": 9,
+          "candidates": 37
+        },
+        "candidates": 37
+      },
+      "XRPUSD": {
+        "metrics": {
+          "trades": 69,
+          "wins": 39,
+          "losses": 30,
+          "win_rate": 0.5652,
+          "avg_win_usd": 4.56,
+          "avg_loss_usd": -5.39,
+          "net_usd": 16.18,
+          "worst_balance_full": 980.55,
+          "outcomes": {
+            "half_1r_trail": 37,
+            "half_1r_be_after_half": 2,
+            "stop": 30
+          },
+          "starts": 72,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days_to_pass": null,
+          "best_days_to_pass": null,
+          "worst_days_to_pass": null,
+          "floor_touches": 7,
+          "no_trade_starts": 16,
+          "worst_balance_starts": 961.22,
+          "payoff_ratio": 0.846
+        },
+        "entry_events": 1349,
+        "row_stats": {
+          "row": "r6",
+          "entries_in": 389,
+          "entries_kept": 91,
+          "skipped_stop_gt_0p6pct": 960,
+          "blocked": 298,
+          "blocked_no_history": 37,
+          "candidates": 91
+        },
+        "candidates": 91
+      },
+      "ZECUSD": {
+        "metrics": {
+          "trades": 47,
+          "wins": 21,
+          "losses": 26,
+          "win_rate": 0.4468,
+          "avg_win_usd": 6.04,
+          "avg_loss_usd": -5.87,
+          "net_usd": -25.74,
+          "worst_balance_full": 965.04,
+          "outcomes": {
+            "stop": 26,
+            "half_1r_trail": 19,
+            "half_1r_be_after_half": 2
+          },
+          "starts": 72,
+          "passes": 0,
+          "pass_pct": 0.0,
+          "median_days_to_pass": null,
+          "best_days_to_pass": null,
+          "worst_days_to_pass": null,
+          "floor_touches": 30,
+          "no_trade_starts": 15,
+          "worst_balance_starts": 966.77,
+          "payoff_ratio": 1.029
+        },
+        "entry_events": 1531,
+        "row_stats": {
+          "row": "r6",
+          "entries_in": 103,
+          "entries_kept": 49,
+          "skipped_stop_gt_0p6pct": 1428,
+          "blocked": 54,
+          "blocked_no_history": 13,
+          "candidates": 49
+        },
+        "candidates": 49
+      }
+    },
+    "top3": [
+      "TRXUSD",
+      "XRPUSD",
+      "SUIUSD"
+    ],
+    "combined": {
+      "trades": 524,
+      "wins": 246,
+      "losses": 278,
+      "win_rate": 0.4695,
+      "avg_win_usd": 4.84,
+      "avg_loss_usd": -5.42,
+      "net_usd": -317.4,
+      "worst_balance_full": 680.93,
+      "outcomes": {
+        "half_1r_trail": 229,
+        "stop": 278,
+        "half_1r_be_after_half": 15,
+        "half_1r_trail_same_bar": 2
+      },
+      "starts": 72,
+      "passes": 0,
+      "pass_pct": 0.0,
+      "median_days_to_pass": null,
+      "best_days_to_pass": null,
+      "worst_days_to_pass": null,
+      "floor_touches": 60,
+      "no_trade_starts": 10,
+      "worst_balance_starts": 963.77,
+      "payoff_ratio": 0.893
+    }
+  },
+  "plain": {
+    "profitable_rows_whole": [
+      "r4"
+    ],
+    "profitable_rows_tune": [],
+    "profitable_rows_test": [
+      "r5"
+    ],
+    "biggest_avg_win_row_whole": "r4",
+    "highest_payoff_row_whole": "r4"
+  },
+  "result": "Positive whole-year rows: r4",
+  "need_from_anthony": "Decide whether any row gets more work or the demand-zone entry is dropped too. No live change made."
+}

@@ -1,0 +1,13 @@
+{
+  "job_id": "job_20261215T132013_546_15",
+  "shard": 1,
+  "runner": "race_grid",
+  "offset": 560,
+  "rows": 14,
+  "worker_id": "overwatch-local",
+  "machine": "worker-b",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "pid": 21912,
+  "status": "running",
+  "started_at": "2026-12-15T13:21:34.209166+00:00"
+}

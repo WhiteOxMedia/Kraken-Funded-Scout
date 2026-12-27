@@ -1,0 +1,157 @@
+{
+ "trail 0.15%": {
+  "pass_n": 40,
+  "fail_n": 0,
+  "unfin_n": 144,
+  "tries": 184,
+  "trades": 10605,
+  "net": 7973.56,
+  "per_trade": 0.75,
+  "worst": -2.87,
+  "worst_dd": 55.79,
+  "med_days": 2.39,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    8,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    32,
+    58
+   ]
+  },
+  "label": "trail 0.15%"
+ },
+ "trail 0.30%": {
+  "pass_n": 26,
+  "fail_n": 50,
+  "unfin_n": 108,
+  "tries": 184,
+  "trades": 7824,
+  "net": 3124.43,
+  "per_trade": 0.4,
+  "worst": -4.46,
+  "worst_dd": 116.26,
+  "med_days": 2.1,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    4,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    22,
+    58
+   ]
+  },
+  "label": "trail 0.30%"
+ },
+ "trail 0.50%": {
+  "pass_n": 12,
+  "fail_n": 73,
+  "unfin_n": 99,
+  "tries": 184,
+  "trades": 5611,
+  "net": 394.52,
+  "per_trade": 0.07,
+  "worst": -6.68,
+  "worst_dd": 98.79,
+  "med_days": 2.51,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    2,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    10,
+    58
+   ]
+  },
+  "label": "trail 0.50%"
+ },
+ "trail 0.75%": {
+  "pass_n": 12,
+  "fail_n": 86,
+  "unfin_n": 86,
+  "tries": 184,
+  "trades": 4180,
+  "net": -606.35,
+  "per_trade": -0.15,
+  "worst": -9.26,
+  "worst_dd": 122.66,
+  "med_days": 2.36,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    4,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    8,
+    58
+   ]
+  },
+  "label": "trail 0.75%"
+ },
+ "trail 1.00%": {
+  "pass_n": 13,
+  "fail_n": 105,
+  "unfin_n": 66,
+  "tries": 184,
+  "trades": 2691,
+  "net": -750.09,
+  "per_trade": -0.28,
+  "worst": -12.09,
+  "worst_dd": 140.26,
+  "med_days": 1.86,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    6,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    7,
+    58
+   ]
+  },
+  "label": "trail 1.00%"
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "tape": "prints_back.db",
+ "window_start": "2026-01-01T00:00:00+00:00",
+ "window_end": "2026-09-21T00:00:00+00:00",
+ "recorded_at": "2026-12-16T12:30:28.746288+00:00",
+ "pairs": {
+  "XRPUSD": {
+   "real_start_utc": "2026-01-01T00:00:00+00:00",
+   "real_start_us": 1767225600000000,
+   "first_print_utc": "2026-01-01T00:00:03.115917+00:00",
+   "first_print_us": 1767225603115917,
+   "last_print_utc": "2026-09-21T00:14:17.001545+00:00",
+   "rule": "window_start"
+  },
+  "SOLUSD": {
+   "real_start_utc": "2026-01-01T00:00:00+00:00",
+   "real_start_us": 1767225600000000,
+   "first_print_utc": "2026-01-01T00:00:00.457615+00:00",
+   "first_print_us": 1767225600457615,
+   "last_print_utc": "2026-09-21T00:13:12.786188+00:00",
+   "rule": "window_start"
+  },
+  "HYPEUSD": {
+   "real_start_utc": "2026-01-28T15:09:52.748276+00:00",
+   "real_start_us": 1769612992748276,
+   "first_print_utc": "2026-01-28T15:09:52.748276+00:00",
+   "first_print_us": 1769612992748276,
+   "last_print_utc": "2026-09-21T00:31:10.293077+00:00",
+   "rule": "first_kraken_print"
+  },
+  "SUIUSD": {
+   "real_start_utc": "2026-01-01T00:00:00+00:00",
+   "real_start_us": 1767225600000000,
+   "first_print_utc": "2026-01-01T00:00:36.068309+00:00",
+   "first_print_us": 1767225636068309,
+   "last_print_utc": "2026-09-21T00:15:22.344958+00:00",
+   "rule": "window_start"
+  },
+  "AVAXUSD": {
+   "real_start_utc": "2026-01-01T00:00:00+00:00",
+   "real_start_us": 1767225600000000,
+   "first_print_utc": "2026-01-01T00:00:02.041216+00:00",
+   "first_print_us": 1767225602041216,
+   "last_print_utc": "2026-09-21T00:12:44.427545+00:00",
+   "rule": "window_start"
+  },
+  "UNIUSD": {
+   "real_start_utc": "2026-01-01T00:00:00+00:00",
+   "real_start_us": 1767225600000000,
+   "first_print_utc": "2026-01-01T00:01:00.549579+00:00",
+   "first_print_us": 1767225660549579,
+   "last_print_utc": "2026-09-21T01:10:12.451356+00:00",
+   "rule": "window_start"
+  },
+  "ADAUSD": {
+   "real_start_utc": "2026-01-01T00:00:00+00:00",
+   "real_start_us": 1767225600000000,
+   "first_print_utc": "2026-01-01T00:00:04.671541+00:00",
+   "first_print_us": 1767225604671541,
+   "last_print_utc": "2026-09-21T00:22:08.062898+00:00",
+   "rule": "window_start"
+  },
+  "NEARUSD": {
+   "real_start_utc": "2026-01-01T00:00:00+00:00",
+   "real_start_us": 1767225600000000,
+   "first_print_utc": "2026-01-01T00:00:20.393425+00:00",
+   "first_print_us": 1767225620393425,
+   "last_print_utc": "2026-09-21T00:04:03.071545+00:00",
+   "rule": "window_start"
+  },
+  "TAOUSD": {
+   "real_start_utc": "2026-01-01T00:00:00+00:00",
+   "real_start_us": 1767225600000000,
+   "first_print_utc": "2026-01-01T00:03:11.081474+00:00",
+   "first_print_us": 1767225791081474,
+   "last_print_utc": "2026-09-21T00:22:43.788061+00:00",
+   "rule": "window_start"
+  },
+  "TRXUSD": {
+   "real_start_utc": "2026-01-01T00:00:00+00:00",
+   "real_start_us": 1767225600000000,
+   "first_print_utc": "2026-01-01T00:03:11.169366+00:00",
+   "first_print_us": 1767225791169366,
+   "last_print_utc": "2026-09-21T00:07:28.608549+00:00",
+   "rule": "window_start"
+  },
+  "BTCUSD": {
+   "real_start_utc": "2026-01-01T00:00:00+00:00",
+   "real_start_us": 1767225600000000,
+   "first_print_utc": "2026-01-01T00:00:00.188108+00:00",
+   "first_print_us": 1767225600188108,
+   "last_print_utc": "2026-09-21T00:00:00.912271+00:00",
+   "rule": "window_start"
+  },
+  "ETHUSD": {
+   "real_start_utc": "2026-01-01T00:00:00+00:00",
+   "real_start_us": 1767225600000000,
+   "first_print_utc": "2026-01-01T00:00:00.966020+00:00",
+   "first_print_us": 1767225600966020,
+   "last_print_utc": "2026-09-21T00:03:28.389960+00:00",
+   "rule": "window_start"
+  },
+  "ZECUSD": {
+   "real_start_utc": "2026-01-01T00:00:00+00:00",
+   "real_start_us": 1767225600000000,
+   "first_print_utc": "2026-01-01T00:00:06.093056+00:00",
+   "first_print_us": 1767225606093056,
+   "last_print_utc": "2026-09-21T00:17:03.193981+00:00",
+   "rule": "window_start"
+  }
+ }
+}

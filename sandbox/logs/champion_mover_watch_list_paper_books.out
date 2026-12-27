@@ -1,0 +1,4 @@
+2026-12-21 22:03:18Z watch-list paper books start pid=4444 books=3 loop=15.0s
+2026-12-21 22:03:18Z book champ_xrp_up_3pct_0p5pct_racer_exits XRPUSD push=$0.10 window=console trail=none conf=None thin=False
+2026-12-21 22:03:18Z book champ_v2_ldo_dip_1pct_0p5pct_cd240_g3_s1p5_h120_half_trail LDOUSD push=$0.10 window=console trail=after_goal conf=None thin=False
+2026-12-21 22:03:18Z book champ_v2_trump_up_1pct_1pct_cd240_g8_s2p5_h240_half_trail TRUMPUSD push=$0.10 window=console trail=after_goal conf=None thin=False

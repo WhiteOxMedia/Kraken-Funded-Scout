@@ -1,0 +1,7 @@
+frozen_at 2026-12-15T14:02:19.311154+00:00  sha 140248532d0b
+holdout days 92-122  starts 92-122  n=31
+ tier coin     paths wins floor unfinished trade WR path WR mean days
+   1k NEARUSD      9    0     9         31   0.5706  0.0000      None
+  10k NEARUSD     19    0    19         31   0.7860  0.0000      None
+  25k NEARUSD      4    0     4         31   0.8197  0.0000      None
+ 100k NEARUSD      0    0     0         31   0.0000  0.0000      None

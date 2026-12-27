@@ -1,0 +1,324 @@
+{
+ "a": [
+  {
+   "window": "W0",
+   "variant": "a",
+   "days": [
+    "2026-08-13",
+    "2026-08-14",
+    "2026-08-15",
+    "2026-08-16",
+    "2026-08-17",
+    "2026-08-18",
+    "2026-08-19"
+   ],
+   "all": {
+    "trades": 21,
+    "net": -12.86,
+    "win_rate": 19.0,
+    "worst": -1.7,
+    "loss_run": 14,
+    "max_dd": 21.33,
+    "end": 987.14
+   },
+   "tune": {
+    "trades": 2,
+    "net": 8.47,
+    "win_rate": 100.0,
+    "worst": 4.19,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 1008.47
+   },
+   "unseen": {
+    "trades": 19,
+    "net": -21.33,
+    "win_rate": 10.5,
+    "worst": -1.7,
+    "loss_run": 14,
+    "max_dd": 21.33,
+    "end": 987.14
+   },
+   "start_balance": 1000.0
+  },
+  {
+   "window": "W1",
+   "variant": "a",
+   "days": [
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30"
+   ],
+   "all": {
+    "trades": 144,
+    "net": -109.06,
+    "win_rate": 13.9,
+    "worst": -1.7,
+    "loss_run": 27,
+    "max_dd": 120.04,
+    "end": 878.08
+   },
+   "tune": {
+    "trades": 103,
+    "net": -84.61,
+    "win_rate": 11.7,
+    "worst": -1.7,
+    "loss_run": 27,
+    "max_dd": 84.61,
+    "end": 902.53
+   },
+   "unseen": {
+    "trades": 41,
+    "net": -24.45,
+    "win_rate": 19.5,
+    "worst": -1.68,
+    "loss_run": 10,
+    "max_dd": 35.43,
+    "end": 878.13
+   },
+   "start_balance": 987.14
+  },
+  {
+   "window": "W6",
+   "variant": "a",
+   "days": [
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+   ],
+   "all": {
+    "trades": 0,
+    "net": 0.0,
+    "win_rate": 0.0,
+    "worst": 0.0,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 878.08
+   },
+   "tune": {
+    "trades": 0,
+    "net": 0.0,
+    "win_rate": 0.0,
+    "worst": 0.0,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 878.08
+   },
+   "unseen": {
+    "trades": 0,
+    "net": 0.0,
+    "win_rate": 0.0,
+    "worst": 0.0,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 878.08
+   },
+   "start_balance": 878.08
+  },
+  {
+   "window": "W7",
+   "variant": "a",
+   "days": [
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+   ],
+   "all": {
+    "trades": 0,
+    "net": 0.0,
+    "win_rate": 0.0,
+    "worst": 0.0,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 878.08
+   },
+   "tune": {
+    "trades": 0,
+    "net": 0.0,
+    "win_rate": 0.0,
+    "worst": 0.0,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 878.08
+   },
+   "unseen": {
+    "trades": 0,
+    "net": 0.0,
+    "win_rate": 0.0,
+    "worst": 0.0,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 878.08
+   },
+   "start_balance": 878.08
+  }
+ ],
+ "b0": [
+  {
+   "window": "W0",
+   "variant": "b0",
+   "days": [
+    "2026-08-13",
+    "2026-08-14",
+    "2026-08-15",
+    "2026-08-16",
+    "2026-08-17",
+    "2026-08-18",
+    "2026-08-19"
+   ],
+   "all": {
+    "trades": 19,
+    "net": 34.19,
+    "win_rate": 57.9,
+    "worst": -3.92,
+    "loss_run": 2,
+    "max_dd": 16.05,
+    "end": 1034.19
+   },
+   "tune": {
+    "trades": 2,
+    "net": 8.47,
+    "win_rate": 100.0,
+    "worst": 4.19,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 1008.47
+   },
+   "unseen": {
+    "trades": 17,
+    "net": 25.72,
+    "win_rate": 52.9,
+    "worst": -3.92,
+    "loss_run": 2,
+    "max_dd": 16.05,
+    "end": 1034.19
+   },
+   "start_balance": 1000.0
+  },
+  {
+   "window": "W1",
+   "variant": "b0",
+   "days": [
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30"
+   ],
+   "all": {
+    "trades": 140,
+    "net": -82.31,
+    "win_rate": 27.1,
+    "worst": -4.05,
+    "loss_run": 13,
+    "max_dd": 96.84,
+    "end": 951.88
+   },
+   "tune": {
+    "trades": 100,
+    "net": -48.79,
+    "win_rate": 27.0,
+    "worst": -4.05,
+    "loss_run": 13,
+    "max_dd": 69.29,
+    "end": 985.4
+   },
+   "unseen": {
+    "trades": 40,
+    "net": -33.52,
+    "win_rate": 27.5,
+    "worst": -3.84,
+    "loss_run": 9,
+    "max_dd": 41.98,
+    "end": 951.89
+   },
+   "start_balance": 1034.19
+  },
+  {
+   "window": "W6",
+   "variant": "b0",
+   "days": [
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+   ],
+   "all": {
+    "trades": 0,
+    "net": 0.0,
+    "win_rate": 0.0,
+    "worst": 0.0,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 951.88
+   },
+   "tune": {
+    "trades": 0,
+    "net": 0.0,
+    "win_rate": 0.0,
+    "worst": 0.0,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 951.88
+   },
+   "unseen": {
+    "trades": 0,
+    "net": 0.0,
+    "win_rate": 0.0,
+    "worst": 0.0,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 951.88
+   },
+   "start_balance": 951.88
+  },
+  {
+   "window": "W7",
+   "variant": "b0",
+   "days": [
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+   ],
+   "all": {
+    "trades": 0,
+    "net": 0.0,
+    "win_rate": 0.0,
+    "worst": 0.0,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 951.88
+   },
+   "tune": {
+    "trades": 0,
+    "net": 0.0,
+    "win_rate": 0.0,
+    "worst": 0.0,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 951.88
+   },
+   "unseen": {
+    "trades": 0,
+    "net": 0.0,
+    "win_rate": 0.0,
+    "worst": 0.0,
+    "loss_run": 0,
+    "max_dd": 0.0,
+    "end": 951.88
+   },
+   "start_balance": 951.88
+  }
+ ]
+}

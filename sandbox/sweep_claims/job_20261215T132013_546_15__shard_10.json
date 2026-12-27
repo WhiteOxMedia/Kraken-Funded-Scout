@@ -1,0 +1,20 @@
+{
+  "job_id": "job_20261215T132013_546_15",
+  "shard": 10,
+  "runner": "race_push",
+  "offset": 119,
+  "rows": 7,
+  "worker_id": "overwatch-local",
+  "machine": "worker-b",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "pid": 27580,
+  "status": "done",
+  "started_at": "2026-12-15T13:29:18.802213+00:00",
+  "rc": 0,
+  "elapsed_s": 132.79,
+  "finished_at": "2026-12-15T13:31:31.632592+00:00",
+  "out": "<WORKSPACE>\\sandbox\\sweep_out\\job_20261215T132013_546_15__shard_10__race_push.jsonl",
+  "log": "<WORKSPACE>\\sandbox\\sweep_out\\logs\\job_20261215T132013_546_15__shard_10.log",
+  "merged_to": "<WORKSPACE>\\sandbox\\race_push_results.jsonl",
+  "merge_error": null
+}

@@ -1,0 +1,184 @@
+{
+  "setting": {
+    "family": "pair_follow",
+    "params": {
+      "lead": "NEARUSD",
+      "follow": "SUIUSD",
+      "lag": 0,
+      "relation": 1,
+      "watch_mins": 24,
+      "watch_move": 0.025,
+      "min_corr": 0.0,
+      "corr_look": 60
+    },
+    "push_usd": 0.1,
+    "goal": 0.005,
+    "stop": 0.0075,
+    "trail": null,
+    "hold": 180,
+    "partial": "half1",
+    "ladder": "3step",
+    "risk_mode": "last_shot",
+    "risk_value": 0.5,
+    "gate": "btc_trend",
+    "floor_lock": "none",
+    "no_rotate": true,
+    "streak_pause_count": 3,
+    "streak_pause_hours": 8,
+    "pair_rule": "NEAR->SUI"
+  },
+  "tape": {
+    "file": "race_bars_back.npz",
+    "source": "prints_back.db",
+    "t0": 1767225600,
+    "t0_iso": "2026-01-01T00:00:00+00:00",
+    "end": 1789948800,
+    "end_iso": "2026-09-21T00:00:00+00:00",
+    "days": 263,
+    "minutes": 378720,
+    "coins": [
+      "ADAUSD",
+      "AVAXUSD",
+      "BTCUSD",
+      "ETHUSD",
+      "HYPEUSD",
+      "NEARUSD",
+      "SOLUSD",
+      "SUIUSD",
+      "TAOUSD",
+      "TRXUSD",
+      "UNIUSD",
+      "XRPUSD",
+      "ZECUSD"
+    ],
+    "coin_count": 13,
+    "start_days": 263,
+    "overlap_with_front_start": 1786579200,
+    "overlap_with_front_iso": "2026-08-13T00:00:00+00:00",
+    "overlap_days": 39,
+    "unseen_days": 224,
+    "unseen_start_days": 224,
+    "coverage": {
+      "AVAXUSD": {
+        "rows": 852527,
+        "bars": 205270,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "ADAUSD": {
+        "rows": 2389685,
+        "bars": 292515,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "HYPEUSD": {
+        "rows": 2706187,
+        "bars": 253635,
+        "first": 39789,
+        "last": 378719,
+        "first_utc": "2026-01-28T15:09:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "NEARUSD": {
+        "rows": 1527694,
+        "bars": 187451,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "ETHUSD": {
+        "rows": 6987477,
+        "bars": 376165,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "SUIUSD": {
+        "rows": 2317217,
+        "bars": 256543,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "TAOUSD": {
+        "rows": 2679758,
+        "bars": 280505,
+        "first": 3,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:03:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "SOLUSD": {
+        "rows": 6041253,
+        "bars": 376335,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "TRXUSD": {
+        "rows": 882918,
+        "bars": 275085,
+        "first": 3,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:03:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "UNIUSD": {
+        "rows": 988062,
+        "bars": 161933,
+        "first": 1,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:01:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "BTCUSD": {
+        "rows": 16055976,
+        "bars": 378457,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "XRPUSD": {
+        "rows": 6210345,
+        "bars": 374330,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "ZECUSD": {
+        "rows": 4091464,
+        "bars": 285559,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      }
+    }
+  },
+  "unseen_jan1_aug12": {
+    "starts": 224,
+    "paths": 77,
+    "wins": 31,
+    "failed_paths": 46,
+    "floor_hits": 46,
+    "early_stops": 0,
+    "unfinished": 195,
+    "trades": 3226,
+    "trade_wins": 2334,
+    "trade_win_rate": 0.7235,
+    "path_win_rate": 0.4026,
+    "unfinished_trades": 10989,
+    "unfinished_trade_win_rate": 0.7102
+  },
+  "read_days_92_122": false
+}

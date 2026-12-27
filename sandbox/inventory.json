@@ -1,0 +1,1145 @@
+{
+ "live_ohlcv1m": {
+  "path": "<SCOUT_REPO>\\ohlcv_cache.db",
+  "table": "ohlcv1m",
+  "unit": "1-minute OHLCV, epock seconds",
+  "pairs": {
+   "ADAUSD": {
+    "rows": 39329,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:08",
+    "span_hours": 2442.1,
+    "dens_pct": 26.8,
+    "step_s": 60,
+    "months": {
+     "2026-09": 35247,
+     "2026-12": 4082
+    }
+   },
+   "ALGOUSD": {
+    "rows": 32560,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:07",
+    "span_hours": 2442.1,
+    "dens_pct": 22.2,
+    "step_s": 60,
+    "months": {
+     "2026-09": 28479,
+     "2026-12": 4081
+    }
+   },
+   "APTUSD": {
+    "rows": 27368,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:05",
+    "span_hours": 2442.1,
+    "dens_pct": 18.7,
+    "step_s": 60,
+    "months": {
+     "2026-09": 23300,
+     "2026-12": 4068
+    }
+   },
+   "ARBUSD": {
+    "rows": 38084,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:08",
+    "span_hours": 2442.1,
+    "dens_pct": 26.0,
+    "step_s": 60,
+    "months": {
+     "2026-09": 34002,
+     "2026-12": 4082
+    }
+   },
+   "ATOMUSD": {
+    "rows": 27668,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:05",
+    "span_hours": 2442.1,
+    "dens_pct": 18.9,
+    "step_s": 60,
+    "months": {
+     "2026-09": 23600,
+     "2026-12": 4068
+    }
+   },
+   "AVAXUSD": {
+    "rows": 34355,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:05",
+    "span_hours": 2442.1,
+    "dens_pct": 23.4,
+    "step_s": 60,
+    "months": {
+     "2026-09": 30287,
+     "2026-12": 4068
+    }
+   },
+   "BONKUSD": {
+    "rows": 27606,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:07",
+    "span_hours": 2442.1,
+    "dens_pct": 18.8,
+    "step_s": 60,
+    "months": {
+     "2026-09": 23525,
+     "2026-12": 4081
+    }
+   },
+   "BTCUSD": {
+    "rows": 763,
+    "first": "2026-12-13 11:27",
+    "last": "2026-12-14 00:09",
+    "span_hours": 12.7,
+    "dens_pct": 100.0,
+    "step_s": 60,
+    "months": {
+     "2026-12": 763
+    }
+   },
+   "CRVUSD": {
+    "rows": 27542,
+    "first": "2026-09-03 06:02",
+    "last": "2026-12-14 00:09",
+    "span_hours": 2442.1,
+    "dens_pct": 18.8,
+    "step_s": 60,
+    "months": {
+     "2026-09": 23460,
+     "2026-12": 4082
+    }
+   },
+   "DOTUSD": {
+    "rows": 41038,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:03",
+    "span_hours": 2442.1,
+    "dens_pct": 28.0,
+    "step_s": 60,
+    "months": {
+     "2026-09": 36963,
+     "2026-12": 4075
+    }
+   },
+   "ENAUSD": {
+    "rows": 36775,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:08",
+    "span_hours": 2442.1,
+    "dens_pct": 25.1,
+    "step_s": 60,
+    "months": {
+     "2026-09": 32693,
+     "2026-12": 4082
+    }
+   },
+   "ETHUSD": {
+    "rows": 763,
+    "first": "2026-12-13 11:27",
+    "last": "2026-12-14 00:09",
+    "span_hours": 12.7,
+    "dens_pct": 100.0,
+    "step_s": 60,
+    "months": {
+     "2026-12": 763
+    }
+   },
+   "FARTCOINUSD": {
+    "rows": 28753,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:09",
+    "span_hours": 2442.2,
+    "dens_pct": 19.6,
+    "step_s": 60,
+    "months": {
+     "2026-09": 24644,
+     "2026-12": 4109
+    }
+   },
+   "FILUSD": {
+    "rows": 24522,
+    "first": "2026-09-03 06:03",
+    "last": "2026-12-14 00:04",
+    "span_hours": 2442.0,
+    "dens_pct": 16.7,
+    "step_s": 60,
+    "months": {
+     "2026-09": 20418,
+     "2026-12": 4104
+    }
+   },
+   "GRASSUSD": {
+    "rows": 12102,
+    "first": "2026-09-03 06:17",
+    "last": "2026-12-14 00:09",
+    "span_hours": 2441.9,
+    "dens_pct": 8.3,
+    "step_s": 60,
+    "months": {
+     "2026-09": 7994,
+     "2026-12": 4108
+    }
+   },
+   "HBARUSD": {
+    "rows": 34440,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:08",
+    "span_hours": 2442.1,
+    "dens_pct": 23.5,
+    "step_s": 60,
+    "months": {
+     "2026-09": 30359,
+     "2026-12": 4081
+    }
+   },
+   "HYPEUSD": {
+    "rows": 42771,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:05",
+    "span_hours": 2442.1,
+    "dens_pct": 29.2,
+    "step_s": 60,
+    "months": {
+     "2026-09": 38703,
+     "2026-12": 4068
+    }
+   },
+   "ICPUSD": {
+    "rows": 27480,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:04",
+    "span_hours": 2442.1,
+    "dens_pct": 18.8,
+    "step_s": 60,
+    "months": {
+     "2026-09": 23412,
+     "2026-12": 4068
+    }
+   },
+   "JUPUSD": {
+    "rows": 26934,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:09",
+    "span_hours": 2442.2,
+    "dens_pct": 18.4,
+    "step_s": 60,
+    "months": {
+     "2026-09": 22853,
+     "2026-12": 4081
+    }
+   },
+   "LDOUSD": {
+    "rows": 17479,
+    "first": "2026-09-03 06:02",
+    "last": "2026-12-14 00:04",
+    "span_hours": 2442.0,
+    "dens_pct": 11.9,
+    "step_s": 60,
+    "months": {
+     "2026-09": 13412,
+     "2026-12": 4067
+    }
+   },
+   "LINKUSD": {
+    "rows": 38728,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:04",
+    "span_hours": 2442.1,
+    "dens_pct": 26.4,
+    "step_s": 60,
+    "months": {
+     "2026-09": 34660,
+     "2026-12": 4068
+    }
+   },
+   "LTCUSD": {
+    "rows": 43498,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:05",
+    "span_hours": 2442.1,
+    "dens_pct": 29.7,
+    "step_s": 60,
+    "months": {
+     "2026-09": 39430,
+     "2026-12": 4068
+    }
+   },
+   "MOODENGUSD": {
+    "rows": 16049,
+    "first": "2026-09-03 06:03",
+    "last": "2026-12-14 00:09",
+    "span_hours": 2442.1,
+    "dens_pct": 11.0,
+    "step_s": 60,
+    "months": {
+     "2026-09": 11968,
+     "2026-12": 4081
+    }
+   },
+   "NEARUSD": {
+    "rows": 41903,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:09",
+    "span_hours": 2442.2,
+    "dens_pct": 28.6,
+    "step_s": 60,
+    "months": {
+     "2026-09": 37795,
+     "2026-12": 4108
+    }
+   },
+   "ONDOUSD": {
+    "rows": 36938,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:03",
+    "span_hours": 2442.1,
+    "dens_pct": 25.2,
+    "step_s": 60,
+    "months": {
+     "2026-09": 32863,
+     "2026-12": 4075
+    }
+   },
+   "OPUSD": {
+    "rows": 24269,
+    "first": "2026-09-03 06:02",
+    "last": "2026-12-14 00:09",
+    "span_hours": 2442.1,
+    "dens_pct": 16.6,
+    "step_s": 60,
+    "months": {
+     "2026-09": 20187,
+     "2026-12": 4082
+    }
+   },
+   "PENGUUSD": {
+    "rows": 34040,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:07",
+    "span_hours": 2442.1,
+    "dens_pct": 23.2,
+    "step_s": 60,
+    "months": {
+     "2026-09": 29959,
+     "2026-12": 4081
+    }
+   },
+   "POLUSD": {
+    "rows": 25527,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:08",
+    "span_hours": 2442.1,
+    "dens_pct": 17.4,
+    "step_s": 60,
+    "months": {
+     "2026-09": 21446,
+     "2026-12": 4081
+    }
+   },
+   "PUMPUSD": {
+    "rows": 32814,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:07",
+    "span_hours": 2442.1,
+    "dens_pct": 22.4,
+    "step_s": 60,
+    "months": {
+     "2026-09": 28707,
+     "2026-12": 4107
+    }
+   },
+   "PYTHUSD": {
+    "rows": 21808,
+    "first": "2026-09-03 06:01",
+    "last": "2026-12-14 00:09",
+    "span_hours": 2442.1,
+    "dens_pct": 14.9,
+    "step_s": 60,
+    "months": {
+     "2026-09": 17726,
+     "2026-12": 4082
+    }
+   },
+   "RENDERUSD": {
+    "rows": 29125,
+    "first": "2026-09-03 06:06",
+    "last": "2026-12-14 00:04",
+    "span_hours": 2442.0,
+    "dens_pct": 19.9,
+    "step_s": 60,
+    "months": {
+     "2026-09": 25058,
+     "2026-12": 4067
+    }
+   },
+   "SEIUSD": {
+    "rows": 27287,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:09",
+    "span_hours": 2442.2,
+    "dens_pct": 18.6,
+    "step_s": 60,
+    "months": {
+     "2026-09": 23205,
+     "2026-12": 4082
+    }
+   },
+   "SOLUSD": {
+    "rows": 44055,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:04",
+    "span_hours": 2442.1,
+    "dens_pct": 30.1,
+    "step_s": 60,
+    "months": {
+     "2026-09": 39952,
+     "2026-12": 4103
+    }
+   },
+   "SUIUSD": {
+    "rows": 40155,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:08",
+    "span_hours": 2442.1,
+    "dens_pct": 27.4,
+    "step_s": 60,
+    "months": {
+     "2026-09": 36074,
+     "2026-12": 4081
+    }
+   },
+   "TIAUSD": {
+    "rows": 32361,
+    "first": "2026-09-03 06:02",
+    "last": "2026-12-14 00:04",
+    "span_hours": 2442.0,
+    "dens_pct": 22.1,
+    "step_s": 60,
+    "months": {
+     "2026-09": 28293,
+     "2026-12": 4068
+    }
+   },
+   "TRXUSD": {
+    "rows": 37232,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:08",
+    "span_hours": 2442.1,
+    "dens_pct": 25.4,
+    "step_s": 60,
+    "months": {
+     "2026-09": 33151,
+     "2026-12": 4081
+    }
+   },
+   "UNIUSD": {
+    "rows": 40060,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:04",
+    "span_hours": 2442.1,
+    "dens_pct": 27.3,
+    "step_s": 60,
+    "months": {
+     "2026-09": 35993,
+     "2026-12": 4067
+    }
+   },
+   "WIFUSD": {
+    "rows": 27551,
+    "first": "2026-09-03 06:06",
+    "last": "2026-12-14 00:04",
+    "span_hours": 2442.0,
+    "dens_pct": 18.8,
+    "step_s": 60,
+    "months": {
+     "2026-09": 23447,
+     "2026-12": 4104
+    }
+   },
+   "WLDUSD": {
+    "rows": 31253,
+    "first": "2026-09-03 06:04",
+    "last": "2026-12-14 00:03",
+    "span_hours": 2442.0,
+    "dens_pct": 21.3,
+    "step_s": 60,
+    "months": {
+     "2026-09": 27178,
+     "2026-12": 4075
+    }
+   },
+   "XLMUSD": {
+    "rows": 39123,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:08",
+    "span_hours": 2442.1,
+    "dens_pct": 26.7,
+    "step_s": 60,
+    "months": {
+     "2026-09": 35041,
+     "2026-12": 4082
+    }
+   },
+   "XPLUSD": {
+    "rows": 27365,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:07",
+    "span_hours": 2442.1,
+    "dens_pct": 18.7,
+    "step_s": 60,
+    "months": {
+     "2026-09": 23259,
+     "2026-12": 4106
+    }
+   },
+   "XRPUSD": {
+    "rows": 44012,
+    "first": "2026-09-03 06:00",
+    "last": "2026-12-14 00:08",
+    "span_hours": 2442.1,
+    "dens_pct": 30.0,
+    "step_s": 60,
+    "months": {
+     "2026-09": 39930,
+     "2026-12": 4082
+    }
+   },
+   "ZECUSD": {
+    "rows": 763,
+    "first": "2026-12-13 11:27",
+    "last": "2026-12-14 00:09",
+    "span_hours": 12.7,
+    "dens_pct": 100.0,
+    "step_s": 60,
+    "months": {
+     "2026-12": 763
+    }
+   }
+  },
+  "per_pair_unknown": 43
+ },
+ "live_ohlcv_hourly": {
+  "path": "<SCOUT_REPO>\\ohlcv_cache.db",
+  "table": "ohlcv",
+  "unit": "1-hour OHLCV, epoch milliseconds",
+  "pairs": {
+   "ADA/USD": {
+    "rows": 2017,
+    "first": "2026-09-20 23:00",
+    "last": "2026-12-13 23:00",
+    "span_hours": 2016.0,
+    "dens_pct": 100.0,
+    "step_s": 3600,
+    "months": {
+     "2026-09": 241,
+     "2026-10": 744,
+     "2026-11": 720,
+     "2026-12": 312
+    }
+   },
+   "AVAX/USD": {
+    "rows": 2017,
+    "first": "2026-09-20 23:00",
+    "last": "2026-12-13 23:00",
+    "span_hours": 2016.0,
+    "dens_pct": 100.0,
+    "step_s": 3600,
+    "months": {
+     "2026-09": 241,
+     "2026-10": 744,
+     "2026-11": 720,
+     "2026-12": 312
+    }
+   },
+   "BTC/USD": {
+    "rows": 2017,
+    "first": "2026-09-20 23:00",
+    "last": "2026-12-13 23:00",
+    "span_hours": 2016.0,
+    "dens_pct": 100.0,
+    "step_s": 3600,
+    "months": {
+     "2026-09": 241,
+     "2026-10": 744,
+     "2026-11": 720,
+     "2026-12": 312
+    }
+   },
+   "ETH/USD": {
+    "rows": 2017,
+    "first": "2026-09-20 23:00",
+    "last": "2026-12-13 23:00",
+    "span_hours": 2016.0,
+    "dens_pct": 100.0,
+    "step_s": 3600,
+    "months": {
+     "2026-09": 241,
+     "2026-10": 744,
+     "2026-11": 720,
+     "2026-12": 312
+    }
+   },
+   "HYPE/USD": {
+    "rows": 2017,
+    "first": "2026-09-20 23:00",
+    "last": "2026-12-13 23:00",
+    "span_hours": 2016.0,
+    "dens_pct": 100.0,
+    "step_s": 3600,
+    "months": {
+     "2026-09": 241,
+     "2026-10": 744,
+     "2026-11": 720,
+     "2026-12": 312
+    }
+   },
+   "NEAR/USD": {
+    "rows": 2017,
+    "first": "2026-09-20 23:00",
+    "last": "2026-12-13 23:00",
+    "span_hours": 2016.0,
+    "dens_pct": 100.0,
+    "step_s": 3600,
+    "months": {
+     "2026-09": 241,
+     "2026-10": 744,
+     "2026-11": 720,
+     "2026-12": 312
+    }
+   },
+   "SOL/USD": {
+    "rows": 2017,
+    "first": "2026-09-20 23:00",
+    "last": "2026-12-13 23:00",
+    "span_hours": 2016.0,
+    "dens_pct": 100.0,
+    "step_s": 3600,
+    "months": {
+     "2026-09": 241,
+     "2026-10": 744,
+     "2026-11": 720,
+     "2026-12": 312
+    }
+   },
+   "SUI/USD": {
+    "rows": 2017,
+    "first": "2026-09-20 23:00",
+    "last": "2026-12-13 23:00",
+    "span_hours": 2016.0,
+    "dens_pct": 100.0,
+    "step_s": 3600,
+    "months": {
+     "2026-09": 241,
+     "2026-10": 744,
+     "2026-11": 720,
+     "2026-12": 312
+    }
+   },
+   "TAO/USD": {
+    "rows": 2017,
+    "first": "2026-09-20 23:00",
+    "last": "2026-12-13 23:00",
+    "span_hours": 2016.0,
+    "dens_pct": 100.0,
+    "step_s": 3600,
+    "months": {
+     "2026-09": 241,
+     "2026-10": 744,
+     "2026-11": 720,
+     "2026-12": 312
+    }
+   },
+   "TRX/USD": {
+    "rows": 2017,
+    "first": "2026-09-20 23:00",
+    "last": "2026-12-13 23:00",
+    "span_hours": 2016.0,
+    "dens_pct": 100.0,
+    "step_s": 3600,
+    "months": {
+     "2026-09": 241,
+     "2026-10": 744,
+     "2026-11": 720,
+     "2026-12": 312
+    }
+   },
+   "UNI/USD": {
+    "rows": 2017,
+    "first": "2026-09-20 23:00",
+    "last": "2026-12-13 23:00",
+    "span_hours": 2016.0,
+    "dens_pct": 100.0,
+    "step_s": 3600,
+    "months": {
+     "2026-09": 241,
+     "2026-10": 744,
+     "2026-11": 720,
+     "2026-12": 312
+    }
+   },
+   "XRP/USD": {
+    "rows": 2017,
+    "first": "2026-09-20 23:00",
+    "last": "2026-12-13 23:00",
+    "span_hours": 2016.0,
+    "dens_pct": 100.0,
+    "step_s": 3600,
+    "months": {
+     "2026-09": 241,
+     "2026-10": 744,
+     "2026-11": 720,
+     "2026-12": 312
+    }
+   },
+   "ZEC/USD": {
+    "rows": 2017,
+    "first": "2026-09-20 23:00",
+    "last": "2026-12-13 23:00",
+    "span_hours": 2016.0,
+    "dens_pct": 100.0,
+    "step_s": 3600,
+    "months": {
+     "2026-09": 241,
+     "2026-10": 744,
+     "2026-11": 720,
+     "2026-12": 312
+    }
+   }
+  }
+ },
+ "live_signals_db": {
+  "path": "<SCOUT_REPO>\\signals.db",
+  "table": "signals",
+  "rows": 19131,
+  "first": "2026-08-18T09:32:43.168026-07:00",
+  "last": "2026-12-13T15:29:30.957718-07:00",
+  "top_pairs": [
+   [
+    "STX/USD",
+    606
+   ],
+   [
+    "CRV/USD",
+    587
+   ],
+   [
+    "POL/USD",
+    576
+   ],
+   [
+    "RENDER/USD",
+    560
+   ],
+   [
+    "ZEC/USD",
+    505
+   ],
+   [
+    "UNI/USD",
+    498
+   ],
+   [
+    "JTO/USD",
+    491
+   ],
+   [
+    "GRASS/USD",
+    469
+   ]
+  ],
+  "note": "signal rows, not price bars: no volume"
+ },
+ "live_scout_local": {
+  "path": "<SCOUT_REPO>\\scout_local.db",
+  "table": "scout_tournament_winners",
+  "rows": 52633,
+  "first": "2026-10-31 14:37:37.380997",
+  "last": "2026-12-13 23:50:54.027458",
+  "note": "scan winners; prices present, no volume",
+  "trades_table_rows": 0
+ },
+ "contest_trades": {
+  "path": "<SCOUT_REPO>\\contest_trades.jsonl",
+  "rows": 3687,
+  "first": "2026-09-03T07:28:13.705639-06:00",
+  "last": "2026-12-13T16:55:56.532698-07:00",
+  "pairs": 59,
+  "has_entry_exit": true,
+  "note": "round trips with entry, exit, pnl; not a continuous tape"
+ },
+ "paper_books": {
+  "dir": "<SCOUT_REPO>",
+  "files": {
+   "paper_a.jsonl": {
+    "rows": 47,
+    "first": "2026-12-11T09:57:08.537862-07:00",
+    "last": "2026-12-13T16:18:31.218630-07:00"
+   },
+   "paper_c.jsonl": {
+    "rows": 23,
+    "first": "2026-12-11T10:03:46.475966-07:00",
+    "last": "2026-12-13T15:48:08.967179-07:00"
+   },
+   "paper_d.jsonl": {
+    "rows": 43,
+    "first": "2026-12-11T10:20:14.610889-07:00",
+    "last": "2026-12-13T10:58:40.519518-07:00"
+   },
+   "paper_daily.jsonl": {
+    "rows": 11,
+    "first": null,
+    "last": null
+   },
+   "paper_h.jsonl": {
+    "rows": 8,
+    "first": "2026-12-13T12:58:23.553625-07:00",
+    "last": "2026-12-13T16:18:31.396422-07:00"
+   },
+   "paper_push.jsonl": {
+    "rows": 129,
+    "first": "2026-12-11T09:57:08.898987-07:00",
+    "last": "2026-12-13T13:47:53.313150-07:00"
+   }
+  },
+  "note": "book events and tiny seed logs, not a price tape"
+ },
+ "new_coin_collector": {
+  "script": "<SCOUT_REPO>\\collect_new_coins.py",
+  "coins": {
+   "BTCUSD": {
+    "rows": 763,
+    "first": "2026-12-13 11:27",
+    "last": "2026-12-14 00:09",
+    "declared_first": "2026-12-13T11:27+00:00"
+   },
+   "ETHUSD": {
+    "rows": 763,
+    "first": "2026-12-13 11:27",
+    "last": "2026-12-14 00:09",
+    "declared_first": "2026-12-13T11:27+00:00"
+   },
+   "ZECUSD": {
+    "rows": 763,
+    "first": "2026-12-13 11:27",
+    "last": "2026-12-14 00:09",
+    "declared_first": "2026-12-13T11:27+00:00"
+   }
+  },
+  "note": "started 2026-12-13; 1m bars into ohlcv1m"
+ },
+ "feed_trade_files": {
+  "orderflow_ADAUSD_deep_c0.jsonl": {
+   "prints": 117192,
+   "first": "2026-10-24 23:10",
+   "last": "2026-11-07 22:08",
+   "span_h": 335.0,
+   "minutes_with_print": 16015,
+   "dens_pct": 79.7,
+   "prints_per_min": 5.83
+  },
+  "orderflow_ADAUSD_older.jsonl": {
+   "prints": 100120,
+   "first": "2026-10-27 22:33",
+   "last": "2026-11-07 22:08",
+   "span_h": 263.6,
+   "minutes_with_print": 12745,
+   "dens_pct": 80.6,
+   "prints_per_min": 6.33
+  },
+  "orderflow_ADAUSD_trades.jsonl": {
+   "prints": 31456,
+   "first": "2026-11-07 22:10",
+   "last": "2026-11-11 22:10",
+   "span_h": 96.0,
+   "minutes_with_print": 4472,
+   "dens_pct": 77.6,
+   "prints_per_min": 5.46
+  },
+  "orderflow_ARBUSD_deep_c0.jsonl": {
+   "prints": 27099,
+   "first": "2026-10-24 23:10",
+   "last": "2026-11-07 22:08",
+   "span_h": 335.0,
+   "minutes_with_print": 7832,
+   "dens_pct": 39.0,
+   "prints_per_min": 1.35
+  },
+  "orderflow_ARBUSD_older.jsonl": {
+   "prints": 27098,
+   "first": "2026-10-24 22:45",
+   "last": "2026-11-07 22:08",
+   "span_h": 335.4,
+   "minutes_with_print": 7840,
+   "dens_pct": 39.0,
+   "prints_per_min": 1.35
+  },
+  "orderflow_ARBUSD_trades.jsonl": {
+   "prints": 11933,
+   "first": "2026-11-07 22:13",
+   "last": "2026-11-11 22:09",
+   "span_h": 95.9,
+   "minutes_with_print": 2783,
+   "dens_pct": 48.3,
+   "prints_per_min": 2.07
+  },
+  "orderflow_ETHUSD_deep_c0.jsonl": {
+   "prints": 594891,
+   "first": "2026-10-24 23:25",
+   "last": "2026-11-07 22:10",
+   "span_h": 334.8,
+   "minutes_with_print": 20022,
+   "dens_pct": 99.7,
+   "prints_per_min": 29.62
+  },
+  "orderflow_ETHUSD_older.jsonl": {
+   "prints": 279000,
+   "first": "2026-10-27 22:27",
+   "last": "2026-11-03 23:57",
+   "span_h": 169.5,
+   "minutes_with_print": 10109,
+   "dens_pct": 99.4,
+   "prints_per_min": 27.43
+  },
+  "orderflow_ETHUSD_trades.jsonl": {
+   "prints": 223510,
+   "first": "2026-11-07 22:10",
+   "last": "2026-11-11 22:13",
+   "span_h": 96.1,
+   "minutes_with_print": 5763,
+   "dens_pct": 100.0,
+   "prints_per_min": 38.78
+  },
+  "orderflow_OPUSD_deep_c0.jsonl": {
+   "prints": 14339,
+   "first": "2026-10-24 23:13",
+   "last": "2026-11-07 22:09",
+   "span_h": 334.9,
+   "minutes_with_print": 4437,
+   "dens_pct": 22.1,
+   "prints_per_min": 0.71
+  },
+  "orderflow_OPUSD_older.jsonl": {
+   "prints": 14358,
+   "first": "2026-10-24 22:55",
+   "last": "2026-11-07 22:09",
+   "span_h": 335.2,
+   "minutes_with_print": 4441,
+   "dens_pct": 22.1,
+   "prints_per_min": 0.71
+  },
+  "orderflow_OPUSD_trades.jsonl": {
+   "prints": 2577,
+   "first": "2026-11-07 22:53",
+   "last": "2026-11-11 22:01",
+   "span_h": 95.1,
+   "minutes_with_print": 959,
+   "dens_pct": 16.8,
+   "prints_per_min": 0.45
+  },
+  "orderflow_SOLUSD_deep_c0.jsonl": {
+   "prints": 530145,
+   "first": "2026-10-24 23:14",
+   "last": "2026-11-07 22:10",
+   "span_h": 334.9,
+   "minutes_with_print": 20036,
+   "dens_pct": 99.7,
+   "prints_per_min": 26.38
+  },
+  "orderflow_SOLUSD_history.jsonl": {
+   "prints": 3017956,
+   "first": "2026-07-15 01:54",
+   "last": "2026-10-24 23:13",
+   "span_h": 2445.3,
+   "minutes_with_print": 146029,
+   "dens_pct": 99.5,
+   "prints_per_min": 20.57
+  },
+  "orderflow_SOLUSD_older.jsonl": {
+   "prints": 273000,
+   "first": "2026-10-27 22:27",
+   "last": "2026-11-03 19:56",
+   "span_h": 165.5,
+   "minutes_with_print": 9869,
+   "dens_pct": 99.4,
+   "prints_per_min": 27.5
+  },
+  "orderflow_SOLUSD_trades.jsonl": {
+   "prints": 130301,
+   "first": "2026-11-07 22:10",
+   "last": "2026-11-11 22:12",
+   "span_h": 96.0,
+   "minutes_with_print": 5763,
+   "dens_pct": 100.0,
+   "prints_per_min": 22.61
+  },
+  "orderflow_XBTUSD_deep_c0.jsonl": {
+   "prints": 1882131,
+   "first": "2026-10-24 23:38",
+   "last": "2026-11-07 22:10",
+   "span_h": 334.5,
+   "minutes_with_print": 20013,
+   "dens_pct": 99.7,
+   "prints_per_min": 93.77
+  },
+  "orderflow_XBTUSD_older.jsonl": {
+   "prints": 266000,
+   "first": "2026-10-27 22:27",
+   "last": "2026-10-29 21:42",
+   "span_h": 47.2,
+   "minutes_with_print": 2831,
+   "dens_pct": 99.9,
+   "prints_per_min": 93.83
+  },
+  "orderflow_XBTUSD_trades.jsonl": {
+   "prints": 608004,
+   "first": "2026-11-07 22:10",
+   "last": "2026-11-11 22:26",
+   "span_h": 96.3,
+   "minutes_with_print": 5777,
+   "dens_pct": 100.0,
+   "prints_per_min": 105.25
+  },
+  "live/tape_ADAUSD.jsonl": {
+   "prints": 32189,
+   "first": "2026-11-11 22:21",
+   "last": "2026-11-14 13:17",
+   "span_h": 63.0,
+   "minutes_with_print": 3365,
+   "dens_pct": 89.1,
+   "prints_per_min": 8.52
+  },
+  "live/tape_ARBUSD.jsonl": {
+   "prints": 9629,
+   "first": "2026-11-11 22:22",
+   "last": "2026-11-14 13:11",
+   "span_h": 62.8,
+   "minutes_with_print": 2002,
+   "dens_pct": 53.1,
+   "prints_per_min": 2.55
+  },
+  "live/tape_ETHUSD.jsonl": {
+   "prints": 160570,
+   "first": "2026-11-11 22:21",
+   "last": "2026-11-14 13:18",
+   "span_h": 63.0,
+   "minutes_with_print": 3778,
+   "dens_pct": 100.0,
+   "prints_per_min": 42.51
+  },
+  "live/tape_OPUSD.jsonl": {
+   "prints": 2881,
+   "first": "2026-11-11 22:28",
+   "last": "2026-11-14 13:17",
+   "span_h": 62.8,
+   "minutes_with_print": 1119,
+   "dens_pct": 29.7,
+   "prints_per_min": 0.76
+  },
+  "live/tape_SOLUSD.jsonl": {
+   "prints": 95722,
+   "first": "2026-11-11 22:21",
+   "last": "2026-11-14 13:18",
+   "span_h": 63.0,
+   "minutes_with_print": 3778,
+   "dens_pct": 100.0,
+   "prints_per_min": 25.34
+  },
+  "live/tape_XBTUSD.jsonl": {
+   "prints": 511761,
+   "first": "2026-11-11 22:21",
+   "last": "2026-11-14 13:17",
+   "span_h": 63.0,
+   "minutes_with_print": 3777,
+   "dens_pct": 100.0,
+   "prints_per_min": 135.49
+  }
+ },
+ "feed_ohlc_files": {
+  "kraken_ADAUSD_ohlc240.jsonl": {
+   "rows": 2880,
+   "step_s": 14400.0,
+   "first": "2026-07-15 00:00",
+   "last": "2026-11-11 23:00",
+   "has_volume": false
+  },
+  "kraken_ADAUSD_ohlc60.jsonl": {
+   "rows": 2880,
+   "step_s": 3600.0,
+   "first": "2026-10-12 21:00",
+   "last": "2026-11-11 20:45",
+   "has_volume": false
+  },
+  "kraken_ARBUSD_ohlc240.jsonl": {
+   "rows": 2880,
+   "step_s": 14400.0,
+   "first": "2026-07-15 00:00",
+   "last": "2026-11-11 23:00",
+   "has_volume": false
+  },
+  "kraken_ARBUSD_ohlc60.jsonl": {
+   "rows": 2880,
+   "step_s": 3600.0,
+   "first": "2026-10-12 21:00",
+   "last": "2026-11-11 20:45",
+   "has_volume": false
+  },
+  "kraken_ETHUSD_ohlc240.jsonl": {
+   "rows": 2880,
+   "step_s": 14400.0,
+   "first": "2026-07-15 00:00",
+   "last": "2026-11-11 23:00",
+   "has_volume": false
+  },
+  "kraken_ETHUSD_ohlc60.jsonl": {
+   "rows": 2880,
+   "step_s": 3600.0,
+   "first": "2026-10-12 21:00",
+   "last": "2026-11-11 20:45",
+   "has_volume": false
+  },
+  "kraken_OPUSD_ohlc240.jsonl": {
+   "rows": 2880,
+   "step_s": 14400.0,
+   "first": "2026-07-15 00:00",
+   "last": "2026-11-11 23:00",
+   "has_volume": false
+  },
+  "kraken_OPUSD_ohlc60.jsonl": {
+   "rows": 2880,
+   "step_s": 3600.0,
+   "first": "2026-10-12 21:00",
+   "last": "2026-11-11 20:45",
+   "has_volume": false
+  },
+  "kraken_SOLUSD_ohlc240.jsonl": {
+   "rows": 2880,
+   "step_s": 14400.0,
+   "first": "2026-07-15 00:00",
+   "last": "2026-11-11 23:00",
+   "has_volume": false
+  },
+  "kraken_SOLUSD_ohlc60.jsonl": {
+   "rows": 2880,
+   "step_s": 3600.0,
+   "first": "2026-10-12 21:00",
+   "last": "2026-11-11 20:45",
+   "has_volume": false
+  },
+  "kraken_XBTUSD_ohlc240.jsonl": {
+   "rows": 2880,
+   "step_s": 14400.0,
+   "first": "2026-07-15 00:00",
+   "last": "2026-11-11 23:00",
+   "has_volume": false
+  },
+  "kraken_XBTUSD_ohlc60.jsonl": {
+   "rows": 2880,
+   "step_s": 3600.0,
+   "first": "2026-10-12 21:00",
+   "last": "2026-11-11 20:45",
+   "has_volume": false
+  }
+ }
+}

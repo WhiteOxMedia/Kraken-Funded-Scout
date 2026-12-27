@@ -1,0 +1,105 @@
+baseline events unseen 4386
+total signals 4386
+
+== PER COIN (all signals, fixed $100 notional, actual fee 0.8%/side + spread) ==
+coin        n avg_move   win% mean_net  med_net  stop%  goal%  time% avg_hold spread%
+ADAUSD    161     3.04   20.5   -1.755   -2.897   56.5   42.2    1.2     31.0   0.041
+AVAXUSD   105     3.12   28.6   -0.805   -0.096   25.7   63.8   10.5     64.8   0.045
+BTCUSD      0  never reaches +2.5% with BTC gate up
+ETHUSD     84     3.79   36.9   -1.125   -0.360   31.0   50.0   19.0     64.5   0.005
+HYPEUSD   444     3.51   17.8   -1.763   -2.898   58.8   41.2    0.0     32.4   0.026
+NEARUSD   630     3.14   17.8   -1.756   -2.904   56.7   41.4    1.9     34.7   0.040
+SOLUSD     33     3.38    3.0   -2.328   -2.866   57.6    9.1   33.3    109.3   0.017
+SUIUSD    316     3.16   32.6   -1.301   -0.128   41.1   51.6    7.3     47.4   0.022
+TAOUSD    591     3.27   19.5   -1.584   -1.856   49.2   47.4    3.4     41.8   0.072
+TRXUSD      0  never reaches +2.5% with BTC gate up
+UNIUSD    287     5.23   16.7   -1.864   -2.909   61.7   34.8    3.5     40.4   0.050
+XRPUSD     56     3.35   16.1   -2.036   -2.921   66.1   28.6    5.4     35.2   0.010
+ZECUSD   1679     3.73   29.4   -1.568   -2.896   53.6   44.5    1.9     29.0   0.040
+
+== ALL SIGNALS: EXIT REASONS AND NET ==
+goal  n= 1930 ( 44.0%) avg_gross=+1.835% avg_net=+0.179% net_win%= 54.6 avg_hold=33.0m
+time  n=  140 (  3.2%) avg_gross=-0.028% avg_net=-1.664% net_win%=  0.0 avg_hold=180.0m
+stop  n= 2316 ( 52.8%) avg_gross=-1.467% avg_net=-3.095% net_win%=  0.0 avg_hold=30.3m
+mean net all -1.6089299773306347 median net all -2.88930442277005
+
+== BY MOVE SIZE AT ENTRY ==
+move  2.5-  3.0% n= 2019 win%= 23.8 mean_net=-1.528% goal%= 46.4 avg_mfe=3.46%
+move  3.0-  4.0% n= 1522 win%= 23.4 mean_net=-1.659% goal%= 41.7 avg_mfe=3.67%
+move  4.0-  5.0% n=  470 win%= 21.9 mean_net=-1.782% goal%= 40.6 avg_mfe=3.49%
+move  5.0-  7.0% n=  274 win%= 32.5 mean_net=-1.443% goal%= 50.0 avg_mfe=5.21%
+move  7.0-100.0% n=  101 win%= 25.7 mean_net=-2.106% goal%= 30.7 avg_mfe=4.96%
+
+== BY HOUR OF DAY (UTC) ==
+h=00 n= 192 win%=  8.9 mean_net=-2.322%
+h=01 n= 243 win%= 31.3 mean_net=-1.134%
+h=02 n= 117 win%= 16.2 mean_net=-1.959%
+h=03 n=  92 win%= 12.0 mean_net=-2.049%
+h=04 n=  79 win%= 16.5 mean_net=-1.910%
+h=05 n= 186 win%= 26.3 mean_net=-1.555%
+h=06 n=  97 win%=  4.1 mean_net=-2.230%
+h=07 n= 135 win%= 35.6 mean_net=-1.328%
+h=08 n=  82 win%= 18.3 mean_net=-1.967%
+h=09 n= 101 win%= 23.8 mean_net=-1.300%
+h=10 n= 119 win%= 15.1 mean_net=-1.621%
+h=11 n= 156 win%= 25.6 mean_net=-1.810%
+h=12 n=  73 win%= 16.4 mean_net=-2.103%
+h=13 n= 144 win%= 12.5 mean_net=-2.017%
+h=14 n= 307 win%= 26.4 mean_net=-1.515%
+h=15 n= 367 win%= 32.7 mean_net=-1.194%
+h=16 n= 310 win%= 19.7 mean_net=-1.981%
+h=17 n= 237 win%= 25.3 mean_net=-1.640%
+h=18 n= 264 win%= 32.2 mean_net=-1.226%
+h=19 n= 203 win%= 21.2 mean_net=-1.291%
+h=20 n= 260 win%= 39.2 mean_net=-1.219%
+h=21 n= 314 win%= 23.6 mean_net=-1.487%
+h=22 n= 233 win%= 19.7 mean_net=-1.973%
+h=23 n=  75 win%= 24.0 mean_net=-1.796%
+
+== BY RECENT 5m SPEED (r5) ==
+r5 -100.0..  0.0% n=  833 win%= 23.2 mean_net=-1.672%
+r5    0.0..  0.5% n= 1045 win%= 23.3 mean_net=-1.544%
+r5    0.5..  1.0% n= 1087 win%= 23.9 mean_net=-1.603%
+r5    1.0..  2.0% n= 1038 win%= 24.7 mean_net=-1.637%
+r5    2.0..100.0% n=  383 win%= 26.6 mean_net=-1.589%
+
+== BY VOLUME RATIO (current 1m volume / 20m mean) ==
+volratio  0.0..   1.0 n= 2807 win%= 24.0 mean_net=-1.599%
+volratio  1.0..   2.0 n=  665 win%= 25.6 mean_net=-1.576%
+volratio  2.0..   4.0 n=  451 win%= 23.9 mean_net=-1.655%
+volratio  4.0..   8.0 n=  242 win%= 23.6 mean_net=-1.609%
+volratio  8.0..1000000000.0 n=  221 win%= 20.4 mean_net=-1.741%
+
+== MFE / MAE ==
+MFE median 2.102496781206331 mean 3.680721410232113 P(MFE>=1.5%) 0.6253989968080256 P(MFE>=3%) 0.38645690834473323
+MAE median -2.137175510283884 mean -2.7295676430921283 P(MAE<=-1.25%) 0.6896944824441404
+
+== PORTFOLIO PICKS (one position, fixed $100 notional, actual fee) ==
+portfolio picks 413 net_win% 22.033898305084747 total_net -643.1934774852416
+ADAUSD  picked=  14 (  3.4%) win%= 14.3 net=$  -21.11 mean_net=-1.508%
+AVAXUSD picked=  10 (  2.4%) win%= 30.0 net=$   -8.05 mean_net=-0.805%
+BTCUSD  picked=0
+ETHUSD  picked=   8 (  1.9%) win%= 37.5 net=$   -7.43 mean_net=-0.928%
+HYPEUSD picked=  45 ( 10.9%) win%= 22.2 net=$  -70.77 mean_net=-1.573%
+NEARUSD picked=  73 ( 17.7%) win%= 12.3 net=$ -136.44 mean_net=-1.869%
+SOLUSD  picked=   5 (  1.2%) win%= 20.0 net=$   -7.69 mean_net=-1.538%
+SUIUSD  picked=  24 (  5.8%) win%= 12.5 net=$  -44.05 mean_net=-1.835%
+TAOUSD  picked=  68 ( 16.5%) win%= 26.5 net=$ -102.25 mean_net=-1.504%
+TRXUSD  picked=0
+UNIUSD  picked=  28 (  6.8%) win%= 14.3 net=$  -25.87 mean_net=-0.924%
+XRPUSD  picked=   5 (  1.2%) win%= 20.0 net=$   -5.62 mean_net=-1.124%
+ZECUSD  picked= 133 ( 32.2%) win%= 27.8 net=$ -213.91 mean_net=-1.608%
+
+== EXIT MODE HL vs CLOSE / HOLD TIME ==
+hold=  60 mode=close n= 4386 win%= 21.5 mean_net=-1.610%
+hold=  60 mode=hl    n= 4386 win%=  0.3 mean_net=-1.618%
+hold= 120 mode=close n= 4386 win%= 23.5 mean_net=-1.604%
+hold= 120 mode=hl    n= 4386 win%=  0.3 mean_net=-1.607%
+hold= 180 mode=close n= 4386 win%= 24.0 mean_net=-1.609%
+hold= 180 mode=hl    n= 4386 win%=  0.3 mean_net=-1.612%
+hold= 240 mode=close n= 4386 win%= 24.3 mean_net=-1.607%
+hold= 240 mode=hl    n= 4386 win%=  0.3 mean_net=-1.610%
+hold= 360 mode=close n= 4386 win%= 24.7 mean_net=-1.607%
+hold= 360 mode=hl    n= 4386 win%=  0.3 mean_net=-1.612%
+hold= 720 mode=close n= 4386 win%= 24.9 mean_net=-1.608%
+hold= 720 mode=hl    n= 4386 win%=  0.3 mean_net=-1.614%

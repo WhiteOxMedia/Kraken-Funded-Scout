@@ -1,0 +1,127 @@
+{
+ "generated_at": "2026-12-23T02:55:35+00:00",
+ "tally_written_at": "2026-12-23T02:55:35+00:00",
+ "kind": "watch_list_fast_paper_forward_tally",
+ "book": "watchpath_fast_zec_sui_near_w24_x2p5_g1p5_s1_h180",
+ "coins": [
+  "ZECUSD",
+  "SUIUSD",
+  "NEARUSD"
+ ],
+ "pairs": {
+  "ZECUSD": "ZEC/USD",
+  "SUIUSD": "SUI/USD",
+  "NEARUSD": "NEAR/USD"
+ },
+ "tie_order": [
+  "ZECUSD",
+  "SUIUSD",
+  "NEARUSD"
+ ],
+ "model_id": "watchpath_fast_zec_sui_near_w24_x2p5_g1p5_s1_h180_paper",
+ "status": "paper_forward",
+ "paper_only": true,
+ "sent": false,
+ "phone_push": false,
+ "live_config_changed": false,
+ "paper_forward_path": "watch-list path",
+ "tally_file": "paper_forward_watchpath_fast_zec_sui_near_w24_x2p5_g1p5_s1_h180_tally.json",
+ "state_file": "paper_forward_watchpath_fast_zec_sui_near_w24_x2p5_g1p5_s1_h180_state.json",
+ "events_file": "paper_forward_watchpath_fast_zec_sui_near_w24_x2p5_g1p5_s1_h180_events.jsonl",
+ "started_at": "2026-12-23T02:39:45+00:00",
+ "started_ts": 1797993585.7370045,
+ "start_bar_ts": 1797993480,
+ "last_check_at": "2026-12-23T02:55:35+00:00",
+ "last_processed_1m_ts": 1797994440,
+ "last_processed_1m_iso": "2026-12-23T02:54:00+00:00",
+ "last_prices": {
+  "ZECUSD": 728.48,
+  "SUIUSD": 0.5596,
+  "NEARUSD": 2.1608
+ },
+ "heartbeat": {
+  "path": "logs/paper_forward_watchpath_fast_zec_sui_near_w24_x2p5_g1p5_s1_h180.hb",
+  "timestamp": 1797994535.0789132,
+  "age_s": 0.1,
+  "interval_s": 15.0
+ },
+ "pid": 32284,
+ "fee_model": "contest_pair_spread",
+ "fee_round_trip_pct_by_coin": {
+  "ZECUSD": 0.05985,
+  "SUIUSD": 0.0208,
+  "NEARUSD": 0.03825
+ },
+ "stake_usd": 1000.0,
+ "slot_usd": 1000.0,
+ "slot_cap_usd": 1000.0,
+ "slot_rule": "full $1,000 slot; one position; earliest push takes the slot; ZECUSD first on an exact tie",
+ "start_balance": 1000.0,
+ "balance": 1000.0,
+ "peak_balance": 1000.0,
+ "worst_balance": 1000.0,
+ "realized_pnl": 0.0,
+ "closed_trades": 0,
+ "wins": 0,
+ "losses": 0,
+ "win_rate": null,
+ "win_rate_pct": null,
+ "avg_win_usd": null,
+ "avg_loss_usd": null,
+ "trades_per_week": 0.0,
+ "days_running": 0.011,
+ "rule_text": "ZECUSD, SUIUSD, NEARUSD 1m: buy on a +2.5% close move over 24 minutes; watch row at signal close; wait up to 180m for watch net >= $0.10; enter at the push price; goal +1.5%, stop -1.0%, hold 180m (stop first on a same-minute tie); one position, full $1,000 slot; earliest push takes the slot, ZECUSD first on an exact tie; own coin round-trip spread cost from spread_table.json.",
+ "settings": {
+  "coins": [
+   "ZECUSD",
+   "SUIUSD",
+   "NEARUSD"
+  ],
+  "tie_order": [
+   "ZECUSD",
+   "SUIUSD",
+   "NEARUSD"
+  ],
+  "window_min": 24,
+  "move_pct": 2.5,
+  "push_usd": 0.1,
+  "wait_cap_min": 180,
+  "goal_pct": 1.5,
+  "stop_pct": 1.0,
+  "hold_min": 180,
+  "one_position": true,
+  "slot_usd": 1000.0,
+  "slot_rule": "full $1,000 slot; one position; earliest push takes the slot; ZECUSD first on an exact tie",
+  "tie_rule": "earliest push takes the slot; exact tie: ZECUSD, then SUIUSD, then NEARUSD",
+  "fee_model": "own coin round-trip spread from spread_table.json",
+  "fee_round_trip_pct_by_coin": {
+   "ZECUSD": 0.05985,
+   "SUIUSD": 0.0208,
+   "NEARUSD": 0.03825
+  },
+  "chart": "1m",
+  "entry": "watch row at signal close; wait up to 180m for watch net >= $0.10; enter at the push price",
+  "exit": "goal +1.5%, stop -1.0%, hold 180m; stop first on a same-minute tie"
+ },
+ "expected": {
+  "tape_days": 356,
+  "tape_start": "2026-01-01",
+  "tape_end": "2026-12-23",
+  "paychecks": 10,
+  "net_after_fees_usd": 740.95,
+  "quarters_held": "3 of 4",
+  "quarter_failed": "Q1 2026",
+  "source": "Tests by Rambo on 356 days (2026-01-01..2026-12-23)"
+ },
+ "counters": {
+  "signals_armed": 0,
+  "push_threshold_hit": 0,
+  "watch_expired": 0,
+  "signals_skipped_watch_active": 0,
+  "entries_skipped_open": 0
+ },
+ "open_position": null,
+ "watch_rows": {},
+ "trades": [],
+ "recent_trades": []
+}

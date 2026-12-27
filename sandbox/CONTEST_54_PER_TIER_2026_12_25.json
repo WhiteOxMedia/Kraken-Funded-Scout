@@ -1,0 +1,5573 @@
+{
+ "created_at": "2026-12-25T15:01:22+00:00",
+ "paper_only": true,
+ "live_rule_changed": false,
+ "data": {
+  "window_start_utc": "2026-08-13 00:00",
+  "window_end_utc": "2026-12-25 14:58",
+  "minutes": 193859,
+  "coins_total": 54,
+  "usable_coins": [
+   "BTCUSD",
+   "ETHUSD",
+   "LINKUSD",
+   "BCHUSD",
+   "XDGUSD",
+   "ARBUSD",
+   "AAVEUSD",
+   "AVAXUSD",
+   "BNBUSD",
+   "CRVUSD",
+   "DOTUSD",
+   "FILUSD",
+   "ADAUSD",
+   "HBARUSD",
+   "INJUSD",
+   "LTCUSD",
+   "NEARUSD",
+   "SOLUSD",
+   "TRUMPUSD",
+   "UNIUSD",
+   "WLDUSD",
+   "XRPUSD",
+   "ALGOUSD",
+   "APTUSD",
+   "ATOMUSD",
+   "JTOUSD",
+   "JUPUSD",
+   "ONDOUSD",
+   "POLUSD",
+   "RENDERUSD",
+   "STXUSD",
+   "SUIUSD",
+   "TAOUSD",
+   "TIAUSD",
+   "TRXUSD",
+   "WIFUSD",
+   "FARTCOINUSD",
+   "HYPEUSD",
+   "PENGUUSD",
+   "PUMPUSD",
+   "VIRTUALUSD",
+   "XPLUSD",
+   "ZECUSD"
+  ],
+  "unusable_coins": [
+   "GRASSUSD",
+   "KAITOUSD",
+   "LDOUSD",
+   "MOODENGUSD",
+   "PNUTUSD",
+   "SUSD",
+   "ETCUSD",
+   "OPUSD",
+   "POPCATUSD",
+   "AIXBTUSD",
+   "ASTERUSD"
+  ],
+  "usable_rule": {
+   "min_real_bar_coverage_pct": 30.0,
+   "max_zero_bar_hours_frac": 1.0,
+   "max_gap_min": 180,
+   "source": "combined whole-year tape + contest backfill DB + live cache (volume>0)"
+  }
+ },
+ "audit": [
+  {
+   "coin": "BTCUSD",
+   "raw_bars": 193390,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:57",
+   "coverage_pct": 99.76,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "ETHUSD",
+   "raw_bars": 192986,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:58",
+   "coverage_pct": 99.55,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "LINKUSD",
+   "raw_bars": 155524,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:58",
+   "coverage_pct": 80.23,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "BCHUSD",
+   "raw_bars": 92805,
+   "first_utc": "2026-08-13 00:01",
+   "last_utc": "2026-12-25 14:58",
+   "coverage_pct": 47.87,
+   "zero_bar_hours": 1,
+   "longest_gap_min": 105,
+   "usable": true
+  },
+  {
+   "coin": "XDGUSD",
+   "raw_bars": 167596,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:56",
+   "coverage_pct": 86.45,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "ARBUSD",
+   "raw_bars": 99936,
+   "first_utc": "2026-08-13 00:02",
+   "last_utc": "2026-12-25 14:43",
+   "coverage_pct": 51.55,
+   "zero_bar_hours": 3,
+   "longest_gap_min": 95,
+   "usable": true
+  },
+  {
+   "coin": "AAVEUSD",
+   "raw_bars": 118254,
+   "first_utc": "2026-08-13 00:04",
+   "last_utc": "2026-12-25 14:57",
+   "coverage_pct": 61.0,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 53,
+   "usable": true
+  },
+  {
+   "coin": "AVAXUSD",
+   "raw_bars": 132374,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:46",
+   "coverage_pct": 68.28,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 52,
+   "usable": true
+  },
+  {
+   "coin": "BNBUSD",
+   "raw_bars": 141729,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:57",
+   "coverage_pct": 73.11,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "CRVUSD",
+   "raw_bars": 93479,
+   "first_utc": "2026-08-13 00:01",
+   "last_utc": "2026-12-25 14:58",
+   "coverage_pct": 48.22,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 61,
+   "usable": true
+  },
+  {
+   "coin": "DOTUSD",
+   "raw_bars": 173403,
+   "first_utc": "2026-08-13 00:01",
+   "last_utc": "2026-12-25 14:58",
+   "coverage_pct": 89.45,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 52,
+   "usable": true
+  },
+  {
+   "coin": "FILUSD",
+   "raw_bars": 75905,
+   "first_utc": "2026-08-13 00:02",
+   "last_utc": "2026-12-25 14:58",
+   "coverage_pct": 39.15,
+   "zero_bar_hours": 3,
+   "longest_gap_min": 113,
+   "usable": true
+  },
+  {
+   "coin": "GRASSUSD",
+   "raw_bars": 42222,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:57",
+   "coverage_pct": 21.78,
+   "zero_bar_hours": 73,
+   "longest_gap_min": 246,
+   "usable": false
+  },
+  {
+   "coin": "ADAUSD",
+   "raw_bars": 159263,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:35",
+   "coverage_pct": 82.15,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "HBARUSD",
+   "raw_bars": 146660,
+   "first_utc": "2026-08-13 00:01",
+   "last_utc": "2026-12-25 14:58",
+   "coverage_pct": 75.65,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "INJUSD",
+   "raw_bars": 122859,
+   "first_utc": "2026-08-13 00:03",
+   "last_utc": "2026-12-25 14:57",
+   "coverage_pct": 63.38,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 54,
+   "usable": true
+  },
+  {
+   "coin": "KAITOUSD",
+   "raw_bars": 18803,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:37",
+   "coverage_pct": 9.7,
+   "zero_bar_hours": 369,
+   "longest_gap_min": 600,
+   "usable": false
+  },
+  {
+   "coin": "LDOUSD",
+   "raw_bars": 42946,
+   "first_utc": "2026-08-13 00:09",
+   "last_utc": "2026-12-25 14:57",
+   "coverage_pct": 22.15,
+   "zero_bar_hours": 33,
+   "longest_gap_min": 182,
+   "usable": false
+  },
+  {
+   "coin": "LTCUSD",
+   "raw_bars": 189137,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:58",
+   "coverage_pct": 97.56,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "MOODENGUSD",
+   "raw_bars": 35524,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:56",
+   "coverage_pct": 18.32,
+   "zero_bar_hours": 112,
+   "longest_gap_min": 322,
+   "usable": false
+  },
+  {
+   "coin": "NEARUSD",
+   "raw_bars": 165413,
+   "first_utc": "2026-08-13 00:02",
+   "last_utc": "2026-12-25 14:57",
+   "coverage_pct": 85.33,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "PNUTUSD",
+   "raw_bars": 23213,
+   "first_utc": "2026-08-13 00:27",
+   "last_utc": "2026-12-25 14:56",
+   "coverage_pct": 11.97,
+   "zero_bar_hours": 241,
+   "longest_gap_min": 481,
+   "usable": false
+  },
+  {
+   "coin": "SOLUSD",
+   "raw_bars": 193258,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:57",
+   "coverage_pct": 99.69,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "SUSD",
+   "raw_bars": 35539,
+   "first_utc": "2026-08-13 00:09",
+   "last_utc": "2026-12-25 14:37",
+   "coverage_pct": 18.33,
+   "zero_bar_hours": 45,
+   "longest_gap_min": 263,
+   "usable": false
+  },
+  {
+   "coin": "TRUMPUSD",
+   "raw_bars": 114581,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:56",
+   "coverage_pct": 59.11,
+   "zero_bar_hours": 1,
+   "longest_gap_min": 84,
+   "usable": true
+  },
+  {
+   "coin": "UNIUSD",
+   "raw_bars": 141950,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:37",
+   "coverage_pct": 73.22,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 52,
+   "usable": true
+  },
+  {
+   "coin": "WLDUSD",
+   "raw_bars": 110329,
+   "first_utc": "2026-08-13 00:14",
+   "last_utc": "2026-12-25 14:57",
+   "coverage_pct": 56.91,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "XRPUSD",
+   "raw_bars": 192744,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:57",
+   "coverage_pct": 99.42,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "ALGOUSD",
+   "raw_bars": 120755,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:55",
+   "coverage_pct": 62.29,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 52,
+   "usable": true
+  },
+  {
+   "coin": "APTUSD",
+   "raw_bars": 68326,
+   "first_utc": "2026-08-13 00:10",
+   "last_utc": "2026-12-25 14:37",
+   "coverage_pct": 35.25,
+   "zero_bar_hours": 4,
+   "longest_gap_min": 115,
+   "usable": true
+  },
+  {
+   "coin": "ATOMUSD",
+   "raw_bars": 99133,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:55",
+   "coverage_pct": 51.14,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "ETCUSD",
+   "raw_bars": 34145,
+   "first_utc": "2026-08-13 00:06",
+   "last_utc": "2026-12-25 14:56",
+   "coverage_pct": 17.61,
+   "zero_bar_hours": 33,
+   "longest_gap_min": 196,
+   "usable": false
+  },
+  {
+   "coin": "JTOUSD",
+   "raw_bars": 65053,
+   "first_utc": "2026-08-13 00:13",
+   "last_utc": "2026-12-25 14:56",
+   "coverage_pct": 33.56,
+   "zero_bar_hours": 6,
+   "longest_gap_min": 126,
+   "usable": true
+  },
+  {
+   "coin": "JUPUSD",
+   "raw_bars": 82106,
+   "first_utc": "2026-08-13 00:04",
+   "last_utc": "2026-12-25 14:58",
+   "coverage_pct": 42.35,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 112,
+   "usable": true
+  },
+  {
+   "coin": "ONDOUSD",
+   "raw_bars": 135018,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:56",
+   "coverage_pct": 69.65,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "OPUSD",
+   "raw_bars": 65911,
+   "first_utc": "2026-08-13 00:59",
+   "last_utc": "2026-12-25 14:46",
+   "coverage_pct": 34.0,
+   "zero_bar_hours": 17,
+   "longest_gap_min": 259,
+   "usable": false
+  },
+  {
+   "coin": "POLUSD",
+   "raw_bars": 95265,
+   "first_utc": "2026-08-13 00:03",
+   "last_utc": "2026-12-25 14:38",
+   "coverage_pct": 49.14,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 53,
+   "usable": true
+  },
+  {
+   "coin": "POPCATUSD",
+   "raw_bars": 32788,
+   "first_utc": "2026-08-13 00:04",
+   "last_utc": "2026-12-25 14:50",
+   "coverage_pct": 16.91,
+   "zero_bar_hours": 66,
+   "longest_gap_min": 238,
+   "usable": false
+  },
+  {
+   "coin": "RENDERUSD",
+   "raw_bars": 98132,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:54",
+   "coverage_pct": 50.62,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 56,
+   "usable": true
+  },
+  {
+   "coin": "STXUSD",
+   "raw_bars": 70349,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:46",
+   "coverage_pct": 36.29,
+   "zero_bar_hours": 15,
+   "longest_gap_min": 167,
+   "usable": true
+  },
+  {
+   "coin": "SUIUSD",
+   "raw_bars": 155180,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:53",
+   "coverage_pct": 80.05,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "TAOUSD",
+   "raw_bars": 153161,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:48",
+   "coverage_pct": 79.01,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "TIAUSD",
+   "raw_bars": 115164,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:57",
+   "coverage_pct": 59.41,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 72,
+   "usable": true
+  },
+  {
+   "coin": "TRXUSD",
+   "raw_bars": 155729,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:51",
+   "coverage_pct": 80.33,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 54,
+   "usable": true
+  },
+  {
+   "coin": "WIFUSD",
+   "raw_bars": 76484,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:47",
+   "coverage_pct": 39.45,
+   "zero_bar_hours": 1,
+   "longest_gap_min": 101,
+   "usable": true
+  },
+  {
+   "coin": "AIXBTUSD",
+   "raw_bars": 4377,
+   "first_utc": "2026-08-13 00:11",
+   "last_utc": "2026-12-25 12:09",
+   "coverage_pct": 2.26,
+   "zero_bar_hours": 1313,
+   "longest_gap_min": 891,
+   "usable": false
+  },
+  {
+   "coin": "ASTERUSD",
+   "raw_bars": 54711,
+   "first_utc": "2026-08-13 00:05",
+   "last_utc": "2026-12-25 14:58",
+   "coverage_pct": 28.22,
+   "zero_bar_hours": 20,
+   "longest_gap_min": 265,
+   "usable": false
+  },
+  {
+   "coin": "FARTCOINUSD",
+   "raw_bars": 87159,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:50",
+   "coverage_pct": 44.96,
+   "zero_bar_hours": 2,
+   "longest_gap_min": 80,
+   "usable": true
+  },
+  {
+   "coin": "HYPEUSD",
+   "raw_bars": 177852,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:55",
+   "coverage_pct": 91.74,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "PENGUUSD",
+   "raw_bars": 113169,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:39",
+   "coverage_pct": 58.38,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  },
+  {
+   "coin": "PUMPUSD",
+   "raw_bars": 117021,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:55",
+   "coverage_pct": 60.36,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 52,
+   "usable": true
+  },
+  {
+   "coin": "VIRTUALUSD",
+   "raw_bars": 63667,
+   "first_utc": "2026-08-13 00:04",
+   "last_utc": "2026-12-25 14:47",
+   "coverage_pct": 32.84,
+   "zero_bar_hours": 5,
+   "longest_gap_min": 128,
+   "usable": true
+  },
+  {
+   "coin": "XPLUSD",
+   "raw_bars": 94330,
+   "first_utc": "2026-08-13 00:03",
+   "last_utc": "2026-12-25 14:57",
+   "coverage_pct": 48.66,
+   "zero_bar_hours": 4,
+   "longest_gap_min": 96,
+   "usable": true
+  },
+  {
+   "coin": "ZECUSD",
+   "raw_bars": 179523,
+   "first_utc": "2026-08-13 00:00",
+   "last_utc": "2026-12-25 14:53",
+   "coverage_pct": 92.6,
+   "zero_bar_hours": 0,
+   "longest_gap_min": 51,
+   "usable": true
+  }
+ ],
+ "settings_tested": 11,
+ "cost": {
+  "round_trip_pct": 0.08,
+  "commission": 0.0,
+  "stop_fill": "min(bar open, stop line)",
+  "goal_fill": "max(bar open, goal line)",
+  "tie": "stop wins same-minute tie"
+ },
+ "contest_shape": {
+  "tiers": [
+   "t1k",
+   "t10k",
+   "t25k",
+   "t100k"
+  ],
+  "pass_target_pct": 12.0,
+  "floor_pct": -3.0,
+  "start_step_days": 2,
+  "depth_cap": "fixed notional min(tier_size, median hourly turnover / 12)",
+  "double_pass": "contest pass then funded target +24% of principal before -3% floor"
+ },
+ "results": [
+  {
+   "name": "live_rank1",
+   "source": "neighborhood_kept_2026_12_24",
+   "setting": {
+    "entry": {
+     "type": "momentum",
+     "window": 24,
+     "threshold": 0.02601
+    },
+    "table": "mom_w24",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "any",
+     "trend_5m": "down",
+     "trend_15m": "any",
+     "hour_start": 0,
+     "hour_len": 24,
+     "hour_key": "all",
+     "hour_label": "all hours UTC",
+     "spread_cap_pct": 2.5,
+     "cooldown_min": 14
+    },
+    "exit": {
+     "goal": 0.03022,
+     "stop": 0.02671,
+     "hold_min": 1127
+    }
+   },
+   "description": "mom>=2.60%/24m; 1h above 5m down sp<=2.5% cd14; g+3.02% s-2.67% h1127",
+   "trades_total": 482,
+   "trades_per_day": 3.58,
+   "tiers": [
+    {
+     "label": "$1,000",
+     "start": 1000.0,
+     "contests_started": 67,
+     "contests_passed": 18,
+     "pass_rate_pct": 26.87,
+     "median_days_to_pass": 3.8,
+     "worst_days_to_pass": 16.17,
+     "runs_hitting_floor": 49,
+     "runs_no_target": 0,
+     "double_passes": 5,
+     "double_pass_rate_of_passes_pct": 27.78,
+     "double_pass_rate_of_starts_pct": 7.46,
+     "median_days_to_double_pass": 8.6,
+     "paychecks_total": 15,
+     "gross_paycheck_usd": 120.0,
+     "net_paycheck_usd": 96.0,
+     "next_fee_usd": 90.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 482,
+     "mean_net_per_trade_pct": 0.2022,
+     "worst_single_loss_usd": -29.97,
+     "first_pass_rows": [
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 11756,
+       "days_to_pass": 2.1639
+      },
+      {
+       "start_day": 8,
+       "start_t": 11520,
+       "pass_t": 12878,
+       "days_to_pass": 0.9431
+      },
+      {
+       "start_day": 16,
+       "start_t": 23040,
+       "pass_t": 27343,
+       "days_to_pass": 2.9882
+      },
+      {
+       "start_day": 18,
+       "start_t": 25920,
+       "pass_t": 27747,
+       "days_to_pass": 1.2688
+      },
+      {
+       "start_day": 24,
+       "start_t": 34560,
+       "pass_t": 35384,
+       "days_to_pass": 0.5722
+      }
+     ],
+     "first_double_rows": [
+      {
+       "start_day": 94,
+       "pass_t": 158642,
+       "first_paycheck_t": 162129,
+       "days_to_first_paycheck": 18.5896,
+       "paychecks": 3
+      },
+      {
+       "start_day": 102,
+       "pass_t": 158642,
+       "first_paycheck_t": 162129,
+       "days_to_first_paycheck": 10.5896,
+       "paychecks": 3
+      },
+      {
+       "start_day": 104,
+       "pass_t": 159326,
+       "first_paycheck_t": 162148,
+       "days_to_first_paycheck": 8.6028,
+       "paychecks": 3
+      },
+      {
+       "start_day": 108,
+       "pass_t": 158642,
+       "first_paycheck_t": 162129,
+       "days_to_first_paycheck": 4.5896,
+       "paychecks": 3
+      },
+      {
+       "start_day": 110,
+       "pass_t": 159364,
+       "first_paycheck_t": 162194,
+       "days_to_first_paycheck": 2.6347,
+       "paychecks": 3
+      }
+     ],
+     "tier": "t1k"
+    },
+    {
+     "label": "$10,000",
+     "start": 10000.0,
+     "contests_started": 67,
+     "contests_passed": 23,
+     "pass_rate_pct": 34.33,
+     "median_days_to_pass": 8.57,
+     "worst_days_to_pass": 45.87,
+     "runs_hitting_floor": 41,
+     "runs_no_target": 3,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 1200.0,
+     "net_paycheck_usd": 960.0,
+     "next_fee_usd": 250.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 482,
+     "mean_net_per_trade_pct": 0.2022,
+     "worst_single_loss_usd": -275.1,
+     "first_pass_rows": [
+      {
+       "start_day": 4,
+       "start_t": 5760,
+       "pass_t": 13175,
+       "days_to_pass": 5.1493
+      },
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 11982,
+       "days_to_pass": 2.3208
+      },
+      {
+       "start_day": 16,
+       "start_t": 23040,
+       "pass_t": 35384,
+       "days_to_pass": 8.5722
+      },
+      {
+       "start_day": 18,
+       "start_t": 25920,
+       "pass_t": 35384,
+       "days_to_pass": 6.5722
+      },
+      {
+       "start_day": 24,
+       "start_t": 34560,
+       "pass_t": 35384,
+       "days_to_pass": 0.5722
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t10k"
+    },
+    {
+     "label": "$25,000",
+     "start": 25000.0,
+     "contests_started": 67,
+     "contests_passed": 27,
+     "pass_rate_pct": 40.3,
+     "median_days_to_pass": 32.44,
+     "worst_days_to_pass": 68.6,
+     "runs_hitting_floor": 36,
+     "runs_no_target": 4,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 3000.0,
+     "net_paycheck_usd": 2400.0,
+     "next_fee_usd": 1000.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 482,
+     "mean_net_per_trade_pct": 0.2022,
+     "worst_single_loss_usd": -687.75,
+     "first_pass_rows": [
+      {
+       "start_day": 0,
+       "start_t": 0,
+       "pass_t": 56191,
+       "days_to_pass": 39.0215
+      },
+      {
+       "start_day": 2,
+       "start_t": 2880,
+       "pass_t": 56191,
+       "days_to_pass": 37.0215
+      },
+      {
+       "start_day": 4,
+       "start_t": 5760,
+       "pass_t": 35384,
+       "days_to_pass": 20.5722
+      },
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 13246,
+       "days_to_pass": 3.1986
+      },
+      {
+       "start_day": 16,
+       "start_t": 23040,
+       "pass_t": 69751,
+       "days_to_pass": 32.4382
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t25k"
+    },
+    {
+     "label": "$100,000",
+     "start": 100000.0,
+     "contests_started": 67,
+     "contests_passed": 1,
+     "pass_rate_pct": 1.49,
+     "median_days_to_pass": 107.8,
+     "worst_days_to_pass": 107.8,
+     "runs_hitting_floor": 6,
+     "runs_no_target": 60,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 12000.0,
+     "net_paycheck_usd": 9600.0,
+     "next_fee_usd": null,
+     "covers_next_fee": false,
+     "trades_scheduled": 482,
+     "mean_net_per_trade_pct": 0.2022,
+     "worst_single_loss_usd": -2184.03,
+     "first_pass_rows": [
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 163869,
+       "days_to_pass": 107.7979
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t100k"
+    }
+   ]
+  },
+  {
+   "name": "neigh_3810",
+   "source": "neighborhood_kept_2026_12_24",
+   "setting": {
+    "entry": {
+     "type": "momentum",
+     "window": 24,
+     "threshold": 0.02481
+    },
+    "table": "mom_w24",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "any",
+     "trend_5m": "down",
+     "trend_15m": "any",
+     "hour_start": 0,
+     "hour_len": 24,
+     "hour_key": "all",
+     "hour_label": "all hours UTC",
+     "spread_cap_pct": 2.5,
+     "cooldown_min": 56
+    },
+    "exit": {
+     "goal": 0.0336,
+     "stop": 0.02697,
+     "hold_min": 1301
+    }
+   },
+   "description": "mom>=2.48%/24m; 1h above 5m down sp<=2.5% cd56; g+3.36% s-2.70% h1301",
+   "trades_total": 439,
+   "trades_per_day": 3.261,
+   "tiers": [
+    {
+     "label": "$1,000",
+     "start": 1000.0,
+     "contests_started": 67,
+     "contests_passed": 13,
+     "pass_rate_pct": 19.4,
+     "median_days_to_pass": 2.9,
+     "worst_days_to_pass": 17.63,
+     "runs_hitting_floor": 53,
+     "runs_no_target": 1,
+     "double_passes": 1,
+     "double_pass_rate_of_passes_pct": 7.69,
+     "double_pass_rate_of_starts_pct": 1.49,
+     "median_days_to_double_pass": 16.53,
+     "paychecks_total": 1,
+     "gross_paycheck_usd": 120.0,
+     "net_paycheck_usd": 96.0,
+     "next_fee_usd": 90.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 439,
+     "mean_net_per_trade_pct": 0.1191,
+     "worst_single_loss_usd": -29.52,
+     "first_pass_rows": [
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 12177,
+       "days_to_pass": 2.4562
+      },
+      {
+       "start_day": 8,
+       "start_t": 11520,
+       "pass_t": 12450,
+       "days_to_pass": 0.6458
+      },
+      {
+       "start_day": 16,
+       "start_t": 23040,
+       "pass_t": 27219,
+       "days_to_pass": 2.9021
+      },
+      {
+       "start_day": 18,
+       "start_t": 25920,
+       "pass_t": 27362,
+       "days_to_pass": 1.0014
+      },
+      {
+       "start_day": 36,
+       "start_t": 51840,
+       "pass_t": 53022,
+       "days_to_pass": 0.8208
+      }
+     ],
+     "first_double_rows": [
+      {
+       "start_day": 102,
+       "pass_t": 159364,
+       "first_paycheck_t": 170678,
+       "days_to_first_paycheck": 16.5264,
+       "paychecks": 1
+      }
+     ],
+     "tier": "t1k"
+    },
+    {
+     "label": "$10,000",
+     "start": 10000.0,
+     "contests_started": 67,
+     "contests_passed": 16,
+     "pass_rate_pct": 23.88,
+     "median_days_to_pass": 9.79,
+     "worst_days_to_pass": 45.52,
+     "runs_hitting_floor": 49,
+     "runs_no_target": 2,
+     "double_passes": 1,
+     "double_pass_rate_of_passes_pct": 6.25,
+     "double_pass_rate_of_starts_pct": 1.49,
+     "median_days_to_double_pass": 76.64,
+     "paychecks_total": 1,
+     "gross_paycheck_usd": 1200.0,
+     "net_paycheck_usd": 960.0,
+     "next_fee_usd": 250.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 439,
+     "mean_net_per_trade_pct": 0.1191,
+     "worst_single_loss_usd": -277.7,
+     "first_pass_rows": [
+      {
+       "start_day": 34,
+       "start_t": 48960,
+       "pass_t": 53022,
+       "days_to_pass": 2.8208
+      },
+      {
+       "start_day": 36,
+       "start_t": 51840,
+       "pass_t": 56203,
+       "days_to_pass": 3.0299
+      },
+      {
+       "start_day": 40,
+       "start_t": 57600,
+       "pass_t": 123147,
+       "days_to_pass": 45.5187
+      },
+      {
+       "start_day": 42,
+       "start_t": 60480,
+       "pass_t": 74466,
+       "days_to_pass": 9.7125
+      },
+      {
+       "start_day": 64,
+       "start_t": 92160,
+       "pass_t": 123278,
+       "days_to_pass": 21.6097
+      }
+     ],
+     "first_double_rows": [
+      {
+       "start_day": 36,
+       "pass_t": 56203,
+       "first_paycheck_t": 162199,
+       "days_to_first_paycheck": 76.6382,
+       "paychecks": 1
+      }
+     ],
+     "tier": "t10k"
+    },
+    {
+     "label": "$25,000",
+     "start": 25000.0,
+     "contests_started": 67,
+     "contests_passed": 16,
+     "pass_rate_pct": 23.88,
+     "median_days_to_pass": 11.11,
+     "worst_days_to_pass": 66.6,
+     "runs_hitting_floor": 48,
+     "runs_no_target": 3,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 3000.0,
+     "net_paycheck_usd": 2400.0,
+     "next_fee_usd": 1000.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 439,
+     "mean_net_per_trade_pct": 0.1191,
+     "worst_single_loss_usd": -694.25,
+     "first_pass_rows": [
+      {
+       "start_day": 34,
+       "start_t": 48960,
+       "pass_t": 53022,
+       "days_to_pass": 2.8208
+      },
+      {
+       "start_day": 36,
+       "start_t": 51840,
+       "pass_t": 59696,
+       "days_to_pass": 5.4556
+      },
+      {
+       "start_day": 40,
+       "start_t": 57600,
+       "pass_t": 123278,
+       "days_to_pass": 45.6097
+      },
+      {
+       "start_day": 42,
+       "start_t": 60480,
+       "pass_t": 123278,
+       "days_to_pass": 43.6097
+      },
+      {
+       "start_day": 46,
+       "start_t": 66240,
+       "pass_t": 162148,
+       "days_to_pass": 66.6028
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t25k"
+    },
+    {
+     "label": "$100,000",
+     "start": 100000.0,
+     "contests_started": 67,
+     "contests_passed": 0,
+     "pass_rate_pct": 0.0,
+     "median_days_to_pass": null,
+     "worst_days_to_pass": null,
+     "runs_hitting_floor": 59,
+     "runs_no_target": 8,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 12000.0,
+     "net_paycheck_usd": 9600.0,
+     "next_fee_usd": null,
+     "covers_next_fee": false,
+     "trades_scheduled": 439,
+     "mean_net_per_trade_pct": 0.1191,
+     "worst_single_loss_usd": -2777.0,
+     "first_pass_rows": [],
+     "first_double_rows": [],
+     "tier": "t100k"
+    }
+   ]
+  },
+  {
+   "name": "neigh_2357",
+   "source": "neighborhood_kept_2026_12_24",
+   "setting": {
+    "entry": {
+     "type": "momentum",
+     "window": 24,
+     "threshold": 0.02607
+    },
+    "table": "mom_w24",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "any",
+     "trend_5m": "down",
+     "trend_15m": "any",
+     "hour_start": 0,
+     "hour_len": 24,
+     "hour_key": "all",
+     "hour_label": "all hours UTC",
+     "spread_cap_pct": 2.5,
+     "cooldown_min": 37
+    },
+    "exit": {
+     "goal": 0.05454,
+     "stop": 0.0218,
+     "hold_min": 1010
+    }
+   },
+   "description": "mom>=2.61%/24m; 1h above 5m down sp<=2.5% cd37; g+5.45% s-2.18% h1010",
+   "trades_total": 382,
+   "trades_per_day": 2.838,
+   "tiers": [
+    {
+     "label": "$1,000",
+     "start": 1000.0,
+     "contests_started": 67,
+     "contests_passed": 10,
+     "pass_rate_pct": 14.93,
+     "median_days_to_pass": 1.74,
+     "worst_days_to_pass": 8.1,
+     "runs_hitting_floor": 57,
+     "runs_no_target": 0,
+     "double_passes": 2,
+     "double_pass_rate_of_passes_pct": 20.0,
+     "double_pass_rate_of_starts_pct": 2.99,
+     "median_days_to_double_pass": 7.61,
+     "paychecks_total": 2,
+     "gross_paycheck_usd": 120.0,
+     "net_paycheck_usd": 96.0,
+     "next_fee_usd": 90.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 382,
+     "mean_net_per_trade_pct": 0.1341,
+     "worst_single_loss_usd": -26.93,
+     "first_pass_rows": [
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 11987,
+       "days_to_pass": 2.3243
+      },
+      {
+       "start_day": 16,
+       "start_t": 23040,
+       "pass_t": 27396,
+       "days_to_pass": 3.025
+      },
+      {
+       "start_day": 20,
+       "start_t": 28800,
+       "pass_t": 34649,
+       "days_to_pass": 4.0618
+      },
+      {
+       "start_day": 24,
+       "start_t": 34560,
+       "pass_t": 35879,
+       "days_to_pass": 0.916
+      },
+      {
+       "start_day": 36,
+       "start_t": 51840,
+       "pass_t": 52605,
+       "days_to_pass": 0.5312
+      }
+     ],
+     "first_double_rows": [
+      {
+       "start_day": 102,
+       "pass_t": 158542,
+       "first_paycheck_t": 162154,
+       "days_to_first_paycheck": 10.6069,
+       "paychecks": 1
+      },
+      {
+       "start_day": 108,
+       "pass_t": 158542,
+       "first_paycheck_t": 162154,
+       "days_to_first_paycheck": 4.6069,
+       "paychecks": 1
+      }
+     ],
+     "tier": "t1k"
+    },
+    {
+     "label": "$10,000",
+     "start": 10000.0,
+     "contests_started": 67,
+     "contests_passed": 6,
+     "pass_rate_pct": 8.96,
+     "median_days_to_pass": 9.61,
+     "worst_days_to_pass": 19.87,
+     "runs_hitting_floor": 61,
+     "runs_no_target": 0,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 1200.0,
+     "net_paycheck_usd": 960.0,
+     "next_fee_usd": 250.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 382,
+     "mean_net_per_trade_pct": 0.1341,
+     "worst_single_loss_usd": -228.47,
+     "first_pass_rows": [
+      {
+       "start_day": 36,
+       "start_t": 51840,
+       "pass_t": 52888,
+       "days_to_pass": 0.7278
+      },
+      {
+       "start_day": 42,
+       "start_t": 60480,
+       "pass_t": 84712,
+       "days_to_pass": 16.8278
+      },
+      {
+       "start_day": 94,
+       "start_t": 135360,
+       "pass_t": 163979,
+       "days_to_pass": 19.8743
+      },
+      {
+       "start_day": 102,
+       "start_t": 146880,
+       "pass_t": 162154,
+       "days_to_pass": 10.6069
+      },
+      {
+       "start_day": 104,
+       "start_t": 149760,
+       "pass_t": 162154,
+       "days_to_pass": 8.6069
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t10k"
+    },
+    {
+     "label": "$25,000",
+     "start": 25000.0,
+     "contests_started": 67,
+     "contests_passed": 1,
+     "pass_rate_pct": 1.49,
+     "median_days_to_pass": 20.89,
+     "worst_days_to_pass": 20.89,
+     "runs_hitting_floor": 60,
+     "runs_no_target": 6,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 3000.0,
+     "net_paycheck_usd": 2400.0,
+     "next_fee_usd": 1000.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 382,
+     "mean_net_per_trade_pct": 0.1341,
+     "worst_single_loss_usd": -568.68,
+     "first_pass_rows": [
+      {
+       "start_day": 94,
+       "start_t": 135360,
+       "pass_t": 165444,
+       "days_to_pass": 20.8917
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t25k"
+    },
+    {
+     "label": "$100,000",
+     "start": 100000.0,
+     "contests_started": 67,
+     "contests_passed": 0,
+     "pass_rate_pct": 0.0,
+     "median_days_to_pass": null,
+     "worst_days_to_pass": null,
+     "runs_hitting_floor": 35,
+     "runs_no_target": 32,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 12000.0,
+     "net_paycheck_usd": 9600.0,
+     "next_fee_usd": null,
+     "covers_next_fee": false,
+     "trades_scheduled": 382,
+     "mean_net_per_trade_pct": 0.1341,
+     "worst_single_loss_usd": -2184.03,
+     "first_pass_rows": [],
+     "first_double_rows": [],
+     "tier": "t100k"
+    }
+   ]
+  },
+  {
+   "name": "neigh_5697",
+   "source": "neighborhood_kept_2026_12_24",
+   "setting": {
+    "entry": {
+     "type": "momentum",
+     "window": 24,
+     "threshold": 0.02706
+    },
+    "table": "mom_w24",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "any",
+     "trend_5m": "down",
+     "trend_15m": "any",
+     "hour_start": 0,
+     "hour_len": 24,
+     "hour_key": "all",
+     "hour_label": "all hours UTC",
+     "spread_cap_pct": 2.5,
+     "cooldown_min": 42
+    },
+    "exit": {
+     "goal": 0.03071,
+     "stop": 0.02633,
+     "hold_min": 754
+    }
+   },
+   "description": "mom>=2.71%/24m; 1h above 5m down sp<=2.5% cd42; g+3.07% s-2.63% h754",
+   "trades_total": 446,
+   "trades_per_day": 3.313,
+   "tiers": [
+    {
+     "label": "$1,000",
+     "start": 1000.0,
+     "contests_started": 67,
+     "contests_passed": 17,
+     "pass_rate_pct": 25.37,
+     "median_days_to_pass": 4.9,
+     "worst_days_to_pass": 17.11,
+     "runs_hitting_floor": 49,
+     "runs_no_target": 1,
+     "double_passes": 3,
+     "double_pass_rate_of_passes_pct": 17.65,
+     "double_pass_rate_of_starts_pct": 4.48,
+     "median_days_to_double_pass": 10.6,
+     "paychecks_total": 3,
+     "gross_paycheck_usd": 120.0,
+     "net_paycheck_usd": 96.0,
+     "next_fee_usd": 90.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 446,
+     "mean_net_per_trade_pct": 0.1699,
+     "worst_single_loss_usd": -28.71,
+     "first_pass_rows": [
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 11712,
+       "days_to_pass": 2.1333
+      },
+      {
+       "start_day": 8,
+       "start_t": 11520,
+       "pass_t": 13138,
+       "days_to_pass": 1.1236
+      },
+      {
+       "start_day": 12,
+       "start_t": 17280,
+       "pass_t": 27212,
+       "days_to_pass": 6.8972
+      },
+      {
+       "start_day": 14,
+       "start_t": 20160,
+       "pass_t": 27212,
+       "days_to_pass": 4.8972
+      },
+      {
+       "start_day": 16,
+       "start_t": 23040,
+       "pass_t": 27343,
+       "days_to_pass": 2.9882
+      }
+     ],
+     "first_double_rows": [
+      {
+       "start_day": 102,
+       "pass_t": 158642,
+       "first_paycheck_t": 162148,
+       "days_to_first_paycheck": 10.6028,
+       "paychecks": 1
+      },
+      {
+       "start_day": 104,
+       "pass_t": 159326,
+       "first_paycheck_t": 182334,
+       "days_to_first_paycheck": 22.6208,
+       "paychecks": 1
+      },
+      {
+       "start_day": 108,
+       "pass_t": 158642,
+       "first_paycheck_t": 162148,
+       "days_to_first_paycheck": 4.6028,
+       "paychecks": 1
+      }
+     ],
+     "tier": "t1k"
+    },
+    {
+     "label": "$10,000",
+     "start": 10000.0,
+     "contests_started": 67,
+     "contests_passed": 19,
+     "pass_rate_pct": 28.36,
+     "median_days_to_pass": 10.57,
+     "worst_days_to_pass": 20.23,
+     "runs_hitting_floor": 43,
+     "runs_no_target": 5,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 1200.0,
+     "net_paycheck_usd": 960.0,
+     "next_fee_usd": 250.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 446,
+     "mean_net_per_trade_pct": 0.1699,
+     "worst_single_loss_usd": -274.15,
+     "first_pass_rows": [
+      {
+       "start_day": 4,
+       "start_t": 5760,
+       "pass_t": 34894,
+       "days_to_pass": 20.2319
+      },
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 34842,
+       "days_to_pass": 18.1958
+      },
+      {
+       "start_day": 10,
+       "start_t": 14400,
+       "pass_t": 35384,
+       "days_to_pass": 14.5722
+      },
+      {
+       "start_day": 12,
+       "start_t": 17280,
+       "pass_t": 35384,
+       "days_to_pass": 12.5722
+      },
+      {
+       "start_day": 14,
+       "start_t": 20160,
+       "pass_t": 35384,
+       "days_to_pass": 10.5722
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t10k"
+    },
+    {
+     "label": "$25,000",
+     "start": 25000.0,
+     "contests_started": 67,
+     "contests_passed": 14,
+     "pass_rate_pct": 20.9,
+     "median_days_to_pass": 17.77,
+     "worst_days_to_pass": 41.63,
+     "runs_hitting_floor": 47,
+     "runs_no_target": 6,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 3000.0,
+     "net_paycheck_usd": 2400.0,
+     "next_fee_usd": 1000.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 446,
+     "mean_net_per_trade_pct": 0.1699,
+     "worst_single_loss_usd": -681.07,
+     "first_pass_rows": [
+      {
+       "start_day": 0,
+       "start_t": 0,
+       "pass_t": 59696,
+       "days_to_pass": 41.4556
+      },
+      {
+       "start_day": 2,
+       "start_t": 2880,
+       "pass_t": 59696,
+       "days_to_pass": 39.4556
+      },
+      {
+       "start_day": 4,
+       "start_t": 5760,
+       "pass_t": 59696,
+       "days_to_pass": 37.4556
+      },
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 56191,
+       "days_to_pass": 33.0215
+      },
+      {
+       "start_day": 12,
+       "start_t": 17280,
+       "pass_t": 59696,
+       "days_to_pass": 29.4556
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t25k"
+    },
+    {
+     "label": "$100,000",
+     "start": 100000.0,
+     "contests_started": 67,
+     "contests_passed": 0,
+     "pass_rate_pct": 0.0,
+     "median_days_to_pass": null,
+     "worst_days_to_pass": null,
+     "runs_hitting_floor": 38,
+     "runs_no_target": 29,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 12000.0,
+     "net_paycheck_usd": 9600.0,
+     "next_fee_usd": null,
+     "covers_next_fee": false,
+     "trades_scheduled": 446,
+     "mean_net_per_trade_pct": 0.1699,
+     "worst_single_loss_usd": -2708.32,
+     "first_pass_rows": [],
+     "first_double_rows": [],
+     "tier": "t100k"
+    }
+   ]
+  },
+  {
+   "name": "neigh_2638",
+   "source": "neighborhood_kept_2026_12_24",
+   "setting": {
+    "entry": {
+     "type": "momentum",
+     "window": 24,
+     "threshold": 0.02017
+    },
+    "table": "mom_w24",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "any",
+     "trend_5m": "down",
+     "trend_15m": "any",
+     "hour_start": 9,
+     "hour_len": 12,
+     "hour_key": "09-21",
+     "hour_label": "09-21 UTC (12h)",
+     "spread_cap_pct": 2.5,
+     "cooldown_min": 24
+    },
+    "exit": {
+     "goal": 0.0428,
+     "stop": 0.0268,
+     "hold_min": 806
+    }
+   },
+   "description": "mom>=2.02%/24m; 1h above 5m down h9-21 sp<=2.5% cd24; g+4.28% s-2.68% h806",
+   "trades_total": 338,
+   "trades_per_day": 2.511,
+   "tiers": [
+    {
+     "label": "$1,000",
+     "start": 1000.0,
+     "contests_started": 67,
+     "contests_passed": 18,
+     "pass_rate_pct": 26.87,
+     "median_days_to_pass": 2.58,
+     "worst_days_to_pass": 10.62,
+     "runs_hitting_floor": 48,
+     "runs_no_target": 1,
+     "double_passes": 2,
+     "double_pass_rate_of_passes_pct": 11.11,
+     "double_pass_rate_of_starts_pct": 2.99,
+     "median_days_to_double_pass": 15.42,
+     "paychecks_total": 2,
+     "gross_paycheck_usd": 120.0,
+     "net_paycheck_usd": 96.0,
+     "next_fee_usd": 90.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 338,
+     "mean_net_per_trade_pct": 0.0084,
+     "worst_single_loss_usd": -29.48,
+     "first_pass_rows": [
+      {
+       "start_day": 20,
+       "start_t": 28800,
+       "pass_t": 31017,
+       "days_to_pass": 1.5396
+      },
+      {
+       "start_day": 34,
+       "start_t": 48960,
+       "pass_t": 51427,
+       "days_to_pass": 1.7132
+      },
+      {
+       "start_day": 38,
+       "start_t": 54720,
+       "pass_t": 57296,
+       "days_to_pass": 1.7889
+      },
+      {
+       "start_day": 42,
+       "start_t": 60480,
+       "pass_t": 62706,
+       "days_to_pass": 1.5458
+      },
+      {
+       "start_day": 46,
+       "start_t": 66240,
+       "pass_t": 66995,
+       "days_to_pass": 0.5243
+      }
+     ],
+     "first_double_rows": [
+      {
+       "start_day": 100,
+       "pass_t": 159291,
+       "first_paycheck_t": 167149,
+       "days_to_first_paycheck": 16.0757,
+       "paychecks": 1
+      },
+      {
+       "start_day": 102,
+       "pass_t": 159331,
+       "first_paycheck_t": 168135,
+       "days_to_first_paycheck": 14.7604,
+       "paychecks": 1
+      }
+     ],
+     "tier": "t1k"
+    },
+    {
+     "label": "$10,000",
+     "start": 10000.0,
+     "contests_started": 67,
+     "contests_passed": 5,
+     "pass_rate_pct": 7.46,
+     "median_days_to_pass": 8.62,
+     "worst_days_to_pass": 12.6,
+     "runs_hitting_floor": 54,
+     "runs_no_target": 8,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 1200.0,
+     "net_paycheck_usd": 960.0,
+     "next_fee_usd": 250.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 338,
+     "mean_net_per_trade_pct": 0.0084,
+     "worst_single_loss_usd": -294.8,
+     "first_pass_rows": [
+      {
+       "start_day": 32,
+       "start_t": 46080,
+       "pass_t": 56862,
+       "days_to_pass": 7.4875
+      },
+      {
+       "start_day": 34,
+       "start_t": 48960,
+       "pass_t": 51352,
+       "days_to_pass": 1.6611
+      },
+      {
+       "start_day": 100,
+       "start_t": 144000,
+       "pass_t": 162150,
+       "days_to_pass": 12.6042
+      },
+      {
+       "start_day": 102,
+       "start_t": 146880,
+       "pass_t": 162176,
+       "days_to_pass": 10.6222
+      },
+      {
+       "start_day": 104,
+       "start_t": 149760,
+       "pass_t": 162176,
+       "days_to_pass": 8.6222
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t10k"
+    },
+    {
+     "label": "$25,000",
+     "start": 25000.0,
+     "contests_started": 67,
+     "contests_passed": 2,
+     "pass_rate_pct": 2.99,
+     "median_days_to_pass": 8.78,
+     "worst_days_to_pass": 12.62,
+     "runs_hitting_floor": 53,
+     "runs_no_target": 12,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 3000.0,
+     "net_paycheck_usd": 2400.0,
+     "next_fee_usd": 1000.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 338,
+     "mean_net_per_trade_pct": 0.0084,
+     "worst_single_loss_usd": -737.0,
+     "first_pass_rows": [
+      {
+       "start_day": 34,
+       "start_t": 48960,
+       "pass_t": 56080,
+       "days_to_pass": 4.9444
+      },
+      {
+       "start_day": 100,
+       "start_t": 144000,
+       "pass_t": 162176,
+       "days_to_pass": 12.6222
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t25k"
+    },
+    {
+     "label": "$100,000",
+     "start": 100000.0,
+     "contests_started": 67,
+     "contests_passed": 0,
+     "pass_rate_pct": 0.0,
+     "median_days_to_pass": null,
+     "worst_days_to_pass": null,
+     "runs_hitting_floor": 46,
+     "runs_no_target": 21,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 12000.0,
+     "net_paycheck_usd": 9600.0,
+     "next_fee_usd": null,
+     "covers_next_fee": false,
+     "trades_scheduled": 338,
+     "mean_net_per_trade_pct": 0.0084,
+     "worst_single_loss_usd": -1287.9,
+     "first_pass_rows": [],
+     "first_double_rows": [],
+     "tier": "t100k"
+    }
+   ]
+  },
+  {
+   "name": "edge_1334",
+   "source": "edge_winners_2026_12_24",
+   "setting": {
+    "entry": {
+     "type": "momentum",
+     "window": 24,
+     "threshold": 0.02422
+    },
+    "table": "mom_w24",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "any",
+     "trend_5m": "down",
+     "trend_15m": "any",
+     "hour_start": 9,
+     "hour_len": 12,
+     "spread_cap_pct": 2.5,
+     "cooldown_min": 15
+    },
+    "exit": {
+     "goal": 0.0453,
+     "stop": 0.03098,
+     "hold_min": 1440
+    }
+   },
+   "description": "mom>=2.42%/24m; 1h above 5m down h9-21 sp<=2.5% cd15; g+4.53% s-3.10% h1440",
+   "trades_total": 255,
+   "trades_per_day": 1.894,
+   "tiers": [
+    {
+     "label": "$1,000",
+     "start": 1000.0,
+     "contests_started": 67,
+     "contests_passed": 16,
+     "pass_rate_pct": 23.88,
+     "median_days_to_pass": 2.73,
+     "worst_days_to_pass": 10.65,
+     "runs_hitting_floor": 51,
+     "runs_no_target": 0,
+     "double_passes": 6,
+     "double_pass_rate_of_passes_pct": 37.5,
+     "double_pass_rate_of_starts_pct": 8.96,
+     "median_days_to_double_pass": 10.44,
+     "paychecks_total": 9,
+     "gross_paycheck_usd": 120.0,
+     "net_paycheck_usd": 96.0,
+     "next_fee_usd": 90.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 255,
+     "mean_net_per_trade_pct": 0.2515,
+     "worst_single_loss_usd": -35.44,
+     "first_pass_rows": [
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 11090,
+       "days_to_pass": 1.7014
+      },
+      {
+       "start_day": 10,
+       "start_t": 14400,
+       "pass_t": 15384,
+       "days_to_pass": 0.6833
+      },
+      {
+       "start_day": 16,
+       "start_t": 23040,
+       "pass_t": 30394,
+       "days_to_pass": 5.1069
+      },
+      {
+       "start_day": 18,
+       "start_t": 25920,
+       "pass_t": 30394,
+       "days_to_pass": 3.1069
+      },
+      {
+       "start_day": 20,
+       "start_t": 28800,
+       "pass_t": 31255,
+       "days_to_pass": 1.7049
+      }
+     ],
+     "first_double_rows": [
+      {
+       "start_day": 6,
+       "pass_t": 11090,
+       "first_paycheck_t": 31255,
+       "days_to_first_paycheck": 15.7049,
+       "paychecks": 1
+      },
+      {
+       "start_day": 38,
+       "pass_t": 61404,
+       "first_paycheck_t": 67003,
+       "days_to_first_paycheck": 8.5299,
+       "paychecks": 1
+      },
+      {
+       "start_day": 42,
+       "pass_t": 61404,
+       "first_paycheck_t": 67003,
+       "days_to_first_paycheck": 4.5299,
+       "paychecks": 1
+      },
+      {
+       "start_day": 100,
+       "pass_t": 159331,
+       "first_paycheck_t": 162150,
+       "days_to_first_paycheck": 12.6042,
+       "paychecks": 2
+      },
+      {
+       "start_day": 102,
+       "pass_t": 159348,
+       "first_paycheck_t": 163351,
+       "days_to_first_paycheck": 11.4382,
+       "paychecks": 2
+      }
+     ],
+     "tier": "t1k"
+    },
+    {
+     "label": "$10,000",
+     "start": 10000.0,
+     "contests_started": 67,
+     "contests_passed": 11,
+     "pass_rate_pct": 16.42,
+     "median_days_to_pass": 5.79,
+     "worst_days_to_pass": 18.64,
+     "runs_hitting_floor": 53,
+     "runs_no_target": 3,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 1200.0,
+     "net_paycheck_usd": 960.0,
+     "next_fee_usd": 250.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 255,
+     "mean_net_per_trade_pct": 0.2515,
+     "worst_single_loss_usd": -322.23,
+     "first_pass_rows": [
+      {
+       "start_day": 26,
+       "start_t": 37440,
+       "pass_t": 55897,
+       "days_to_pass": 12.8174
+      },
+      {
+       "start_day": 34,
+       "start_t": 48960,
+       "pass_t": 55897,
+       "days_to_pass": 4.8174
+      },
+      {
+       "start_day": 36,
+       "start_t": 51840,
+       "pass_t": 57373,
+       "days_to_pass": 3.8424
+      },
+      {
+       "start_day": 38,
+       "start_t": 54720,
+       "pass_t": 63060,
+       "days_to_pass": 5.7917
+      },
+      {
+       "start_day": 42,
+       "start_t": 60480,
+       "pass_t": 67003,
+       "days_to_pass": 4.5299
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t10k"
+    },
+    {
+     "label": "$25,000",
+     "start": 25000.0,
+     "contests_started": 67,
+     "contests_passed": 9,
+     "pass_rate_pct": 13.43,
+     "median_days_to_pass": 8.64,
+     "worst_days_to_pass": 18.64,
+     "runs_hitting_floor": 50,
+     "runs_no_target": 8,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 3000.0,
+     "net_paycheck_usd": 2400.0,
+     "next_fee_usd": 1000.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 255,
+     "mean_net_per_trade_pct": 0.2515,
+     "worst_single_loss_usd": -805.59,
+     "first_pass_rows": [
+      {
+       "start_day": 26,
+       "start_t": 37440,
+       "pass_t": 55897,
+       "days_to_pass": 12.8174
+      },
+      {
+       "start_day": 34,
+       "start_t": 48960,
+       "pass_t": 56205,
+       "days_to_pass": 5.0312
+      },
+      {
+       "start_day": 36,
+       "start_t": 51840,
+       "pass_t": 57750,
+       "days_to_pass": 4.1042
+      },
+      {
+       "start_day": 94,
+       "start_t": 135360,
+       "pass_t": 162198,
+       "days_to_pass": 18.6375
+      },
+      {
+       "start_day": 100,
+       "start_t": 144000,
+       "pass_t": 162198,
+       "days_to_pass": 12.6375
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t25k"
+    },
+    {
+     "label": "$100,000",
+     "start": 100000.0,
+     "contests_started": 67,
+     "contests_passed": 15,
+     "pass_rate_pct": 22.39,
+     "median_days_to_pass": 101.74,
+     "worst_days_to_pass": 121.74,
+     "runs_hitting_floor": 32,
+     "runs_no_target": 20,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 12000.0,
+     "net_paycheck_usd": 9600.0,
+     "next_fee_usd": null,
+     "covers_next_fee": false,
+     "trades_scheduled": 255,
+     "mean_net_per_trade_pct": 0.2515,
+     "worst_single_loss_usd": -1482.95,
+     "first_pass_rows": [
+      {
+       "start_day": 12,
+       "start_t": 17280,
+       "pass_t": 192580,
+       "days_to_pass": 121.7361
+      },
+      {
+       "start_day": 14,
+       "start_t": 20160,
+       "pass_t": 192580,
+       "days_to_pass": 119.7361
+      },
+      {
+       "start_day": 16,
+       "start_t": 23040,
+       "pass_t": 192580,
+       "days_to_pass": 117.7361
+      },
+      {
+       "start_day": 18,
+       "start_t": 25920,
+       "pass_t": 192580,
+       "days_to_pass": 115.7361
+      },
+      {
+       "start_day": 20,
+       "start_t": 28800,
+       "pass_t": 192580,
+       "days_to_pass": 113.7361
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t100k"
+    }
+   ]
+  },
+  {
+   "name": "edge_6772",
+   "source": "edge_winners_2026_12_24",
+   "setting": {
+    "entry": {
+     "type": "spike_dip",
+     "window": 12,
+     "spike_pct": 0.01849,
+     "pullback_pct": 0.00298
+    },
+    "table": "spike_w12",
+    "filters": {
+     "avg_1h": "any",
+     "avg_4h": "above",
+     "trend_5m": "up",
+     "trend_15m": "up",
+     "hour_start": 13,
+     "hour_len": 8,
+     "spread_cap_pct": 0.5,
+     "cooldown_min": 60
+    },
+    "exit": {
+     "goal": 0.01519,
+     "stop": 0.03321,
+     "hold_min": 180
+    }
+   },
+   "description": "spike>=1.85%/12m,pb>=0.30%; 4h above 5m up 15m up h13-21 sp<=0.5% cd60; g+1.52% s-3.32% h180",
+   "trades_total": 393,
+   "trades_per_day": 2.919,
+   "tiers": [
+    {
+     "label": "$1,000",
+     "start": 1000.0,
+     "contests_started": 67,
+     "contests_passed": 5,
+     "pass_rate_pct": 7.46,
+     "median_days_to_pass": 4.59,
+     "worst_days_to_pass": 6.62,
+     "runs_hitting_floor": 62,
+     "runs_no_target": 0,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 120.0,
+     "net_paycheck_usd": 96.0,
+     "next_fee_usd": 90.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 393,
+     "mean_net_per_trade_pct": -0.1836,
+     "worst_single_loss_usd": -35.6,
+     "first_pass_rows": [
+      {
+       "start_day": 20,
+       "start_t": 28800,
+       "pass_t": 35863,
+       "days_to_pass": 4.9049
+      },
+      {
+       "start_day": 104,
+       "start_t": 149760,
+       "pass_t": 159291,
+       "days_to_pass": 6.6188
+      },
+      {
+       "start_day": 108,
+       "start_t": 155520,
+       "pass_t": 162131,
+       "days_to_pass": 4.591
+      },
+      {
+       "start_day": 110,
+       "start_t": 158400,
+       "pass_t": 164986,
+       "days_to_pass": 4.5736
+      },
+      {
+       "start_day": 112,
+       "start_t": 161280,
+       "pass_t": 165016,
+       "days_to_pass": 2.5944
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t1k"
+    },
+    {
+     "label": "$10,000",
+     "start": 10000.0,
+     "contests_started": 67,
+     "contests_passed": 8,
+     "pass_rate_pct": 11.94,
+     "median_days_to_pass": 13.59,
+     "worst_days_to_pass": 25.67,
+     "runs_hitting_floor": 52,
+     "runs_no_target": 7,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 1200.0,
+     "net_paycheck_usd": 960.0,
+     "next_fee_usd": 250.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 393,
+     "mean_net_per_trade_pct": -0.1836,
+     "worst_single_loss_usd": -340.1,
+     "first_pass_rows": [
+      {
+       "start_day": 52,
+       "start_t": 74880,
+       "pass_t": 111848,
+       "days_to_pass": 25.6722
+      },
+      {
+       "start_day": 56,
+       "start_t": 80640,
+       "pass_t": 111848,
+       "days_to_pass": 21.6722
+      },
+      {
+       "start_day": 58,
+       "start_t": 83520,
+       "pass_t": 111788,
+       "days_to_pass": 19.6306
+      },
+      {
+       "start_day": 98,
+       "start_t": 141120,
+       "pass_t": 162131,
+       "days_to_pass": 14.591
+      },
+      {
+       "start_day": 100,
+       "start_t": 144000,
+       "pass_t": 162131,
+       "days_to_pass": 12.591
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t10k"
+    },
+    {
+     "label": "$25,000",
+     "start": 25000.0,
+     "contests_started": 67,
+     "contests_passed": 9,
+     "pass_rate_pct": 13.43,
+     "median_days_to_pass": 19.7,
+     "worst_days_to_pass": 60.84,
+     "runs_hitting_floor": 49,
+     "runs_no_target": 9,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 3000.0,
+     "net_paycheck_usd": 2400.0,
+     "next_fee_usd": 1000.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 393,
+     "mean_net_per_trade_pct": -0.1836,
+     "worst_single_loss_usd": -850.25,
+     "first_pass_rows": [
+      {
+       "start_day": 52,
+       "start_t": 74880,
+       "pass_t": 162490,
+       "days_to_pass": 60.8403
+      },
+      {
+       "start_day": 54,
+       "start_t": 77760,
+       "pass_t": 162490,
+       "days_to_pass": 58.8403
+      },
+      {
+       "start_day": 56,
+       "start_t": 80640,
+       "pass_t": 162490,
+       "days_to_pass": 56.8403
+      },
+      {
+       "start_day": 58,
+       "start_t": 83520,
+       "pass_t": 162490,
+       "days_to_pass": 54.8403
+      },
+      {
+       "start_day": 98,
+       "start_t": 141120,
+       "pass_t": 162396,
+       "days_to_pass": 14.775
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t25k"
+    },
+    {
+     "label": "$100,000",
+     "start": 100000.0,
+     "contests_started": 67,
+     "contests_passed": 0,
+     "pass_rate_pct": 0.0,
+     "median_days_to_pass": null,
+     "worst_days_to_pass": null,
+     "runs_hitting_floor": 38,
+     "runs_no_target": 29,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 12000.0,
+     "net_paycheck_usd": 9600.0,
+     "next_fee_usd": null,
+     "covers_next_fee": false,
+     "trades_scheduled": 393,
+     "mean_net_per_trade_pct": -0.1836,
+     "worst_single_loss_usd": -3132.24,
+     "first_pass_rows": [],
+     "first_double_rows": [],
+     "tier": "t100k"
+    }
+   ]
+  },
+  {
+   "name": "edge_3367",
+   "source": "edge_winners_2026_12_24",
+   "setting": {
+    "entry": {
+     "type": "momentum",
+     "window": 60,
+     "threshold": 0.0188
+    },
+    "table": "mom_w60",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "any",
+     "trend_5m": "down",
+     "trend_15m": "down",
+     "hour_start": 16,
+     "hour_len": 12,
+     "spread_cap_pct": 0.03,
+     "cooldown_min": 30
+    },
+    "exit": {
+     "goal": 0.06316,
+     "stop": 0.02777,
+     "hold_min": 90
+    }
+   },
+   "description": "mom>=1.88%/60m; 1h above 5m down 15m down h16-4 sp<=0.03% cd30; g+6.32% s-2.78% h90",
+   "trades_total": 185,
+   "trades_per_day": 1.374,
+   "tiers": [
+    {
+     "label": "$1,000",
+     "start": 1000.0,
+     "contests_started": 67,
+     "contests_passed": 16,
+     "pass_rate_pct": 23.88,
+     "median_days_to_pass": 13.45,
+     "worst_days_to_pass": 23.75,
+     "runs_hitting_floor": 45,
+     "runs_no_target": 6,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 120.0,
+     "net_paycheck_usd": 96.0,
+     "next_fee_usd": 90.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 185,
+     "mean_net_per_trade_pct": 0.0411,
+     "worst_single_loss_usd": -32.92,
+     "first_pass_rows": [
+      {
+       "start_day": 0,
+       "start_t": 0,
+       "pass_t": 34198,
+       "days_to_pass": 23.7486
+      },
+      {
+       "start_day": 2,
+       "start_t": 2880,
+       "pass_t": 34198,
+       "days_to_pass": 21.7486
+      },
+      {
+       "start_day": 4,
+       "start_t": 5760,
+       "pass_t": 34198,
+       "days_to_pass": 19.7486
+      },
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 34198,
+       "days_to_pass": 17.7486
+      },
+      {
+       "start_day": 54,
+       "start_t": 77760,
+       "pass_t": 96466,
+       "days_to_pass": 12.9903
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t1k"
+    },
+    {
+     "label": "$10,000",
+     "start": 10000.0,
+     "contests_started": 67,
+     "contests_passed": 0,
+     "pass_rate_pct": 0.0,
+     "median_days_to_pass": null,
+     "worst_days_to_pass": null,
+     "runs_hitting_floor": 42,
+     "runs_no_target": 25,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 1200.0,
+     "net_paycheck_usd": 960.0,
+     "next_fee_usd": 250.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 185,
+     "mean_net_per_trade_pct": 0.0411,
+     "worst_single_loss_usd": -285.7,
+     "first_pass_rows": [],
+     "first_double_rows": [],
+     "tier": "t10k"
+    },
+    {
+     "label": "$25,000",
+     "start": 25000.0,
+     "contests_started": 67,
+     "contests_passed": 0,
+     "pass_rate_pct": 0.0,
+     "median_days_to_pass": null,
+     "worst_days_to_pass": null,
+     "runs_hitting_floor": 36,
+     "runs_no_target": 31,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 3000.0,
+     "net_paycheck_usd": 2400.0,
+     "next_fee_usd": 1000.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 185,
+     "mean_net_per_trade_pct": 0.0411,
+     "worst_single_loss_usd": -714.25,
+     "first_pass_rows": [],
+     "first_double_rows": [],
+     "tier": "t25k"
+    },
+    {
+     "label": "$100,000",
+     "start": 100000.0,
+     "contests_started": 67,
+     "contests_passed": 0,
+     "pass_rate_pct": 0.0,
+     "median_days_to_pass": null,
+     "worst_days_to_pass": null,
+     "runs_hitting_floor": 56,
+     "runs_no_target": 11,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 12000.0,
+     "net_paycheck_usd": 9600.0,
+     "next_fee_usd": null,
+     "covers_next_fee": false,
+     "trades_scheduled": 185,
+     "mean_net_per_trade_pct": 0.0411,
+     "worst_single_loss_usd": -2737.17,
+     "first_pass_rows": [],
+     "first_double_rows": [],
+     "tier": "t100k"
+    }
+   ]
+  },
+  {
+   "name": "edge_868",
+   "source": "edge_winners_2026_12_24",
+   "setting": {
+    "entry": {
+     "type": "spike_dip",
+     "window": 120,
+     "spike_pct": 0.05079,
+     "pullback_pct": 0.00528
+    },
+    "table": "spike_w120",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "above",
+     "trend_5m": "any",
+     "trend_15m": "down",
+     "hour_start": 7,
+     "hour_len": 12,
+     "spread_cap_pct": 2.5,
+     "cooldown_min": 15
+    },
+    "exit": {
+     "goal": 0.0422,
+     "stop": 0.00509,
+     "hold_min": 45
+    }
+   },
+   "description": "spike>=5.08%/120m,pb>=0.53%; 1h above 4h above 15m down h7-19 sp<=2.5% cd15; g+4.22% s-0.51% h45",
+   "trades_total": 648,
+   "trades_per_day": 4.813,
+   "tiers": [
+    {
+     "label": "$1,000",
+     "start": 1000.0,
+     "contests_started": 67,
+     "contests_passed": 11,
+     "pass_rate_pct": 16.42,
+     "median_days_to_pass": 6.6,
+     "worst_days_to_pass": 14.6,
+     "runs_hitting_floor": 53,
+     "runs_no_target": 3,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 120.0,
+     "net_paycheck_usd": 96.0,
+     "next_fee_usd": 90.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 648,
+     "mean_net_per_trade_pct": -0.0016,
+     "worst_single_loss_usd": -18.58,
+     "first_pass_rows": [
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 15392,
+       "days_to_pass": 4.6889
+      },
+      {
+       "start_day": 28,
+       "start_t": 40320,
+       "pass_t": 55742,
+       "days_to_pass": 10.7097
+      },
+      {
+       "start_day": 32,
+       "start_t": 46080,
+       "pass_t": 61318,
+       "days_to_pass": 10.5819
+      },
+      {
+       "start_day": 36,
+       "start_t": 51840,
+       "pass_t": 61318,
+       "days_to_pass": 6.5819
+      },
+      {
+       "start_day": 98,
+       "start_t": 141120,
+       "pass_t": 162146,
+       "days_to_pass": 14.6014
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t1k"
+    },
+    {
+     "label": "$10,000",
+     "start": 10000.0,
+     "contests_started": 67,
+     "contests_passed": 22,
+     "pass_rate_pct": 32.84,
+     "median_days_to_pass": 46.62,
+     "worst_days_to_pass": 74.6,
+     "runs_hitting_floor": 25,
+     "runs_no_target": 20,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 1200.0,
+     "net_paycheck_usd": 960.0,
+     "next_fee_usd": 250.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 648,
+     "mean_net_per_trade_pct": -0.0016,
+     "worst_single_loss_usd": -143.73,
+     "first_pass_rows": [
+      {
+       "start_day": 24,
+       "start_t": 34560,
+       "pass_t": 61287,
+       "days_to_pass": 18.5604
+      },
+      {
+       "start_day": 26,
+       "start_t": 37440,
+       "pass_t": 61287,
+       "days_to_pass": 16.5604
+      },
+      {
+       "start_day": 28,
+       "start_t": 40320,
+       "pass_t": 52745,
+       "days_to_pass": 8.6285
+      },
+      {
+       "start_day": 30,
+       "start_t": 43200,
+       "pass_t": 61318,
+       "days_to_pass": 12.5819
+      },
+      {
+       "start_day": 32,
+       "start_t": 46080,
+       "pass_t": 61318,
+       "days_to_pass": 10.5819
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t10k"
+    },
+    {
+     "label": "$25,000",
+     "start": 25000.0,
+     "contests_started": 67,
+     "contests_passed": 7,
+     "pass_rate_pct": 10.45,
+     "median_days_to_pass": 41.55,
+     "worst_days_to_pass": 47.55,
+     "runs_hitting_floor": 22,
+     "runs_no_target": 38,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 3000.0,
+     "net_paycheck_usd": 2400.0,
+     "next_fee_usd": 1000.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 648,
+     "mean_net_per_trade_pct": -0.0016,
+     "worst_single_loss_usd": -359.34,
+     "first_pass_rows": [
+      {
+       "start_day": 24,
+       "start_t": 34560,
+       "pass_t": 61318,
+       "days_to_pass": 18.5819
+      },
+      {
+       "start_day": 26,
+       "start_t": 37440,
+       "pass_t": 61287,
+       "days_to_pass": 16.5604
+      },
+      {
+       "start_day": 28,
+       "start_t": 40320,
+       "pass_t": 61239,
+       "days_to_pass": 14.5271
+      },
+      {
+       "start_day": 30,
+       "start_t": 43200,
+       "pass_t": 111676,
+       "days_to_pass": 47.5528
+      },
+      {
+       "start_day": 32,
+       "start_t": 46080,
+       "pass_t": 111617,
+       "days_to_pass": 45.5118
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t25k"
+    },
+    {
+     "label": "$100,000",
+     "start": 100000.0,
+     "contests_started": 67,
+     "contests_passed": 0,
+     "pass_rate_pct": 0.0,
+     "median_days_to_pass": null,
+     "worst_days_to_pass": null,
+     "runs_hitting_floor": 4,
+     "runs_no_target": 63,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 12000.0,
+     "net_paycheck_usd": 9600.0,
+     "next_fee_usd": null,
+     "covers_next_fee": false,
+     "trades_scheduled": 648,
+     "mean_net_per_trade_pct": -0.0016,
+     "worst_single_loss_usd": -603.03,
+     "first_pass_rows": [],
+     "first_double_rows": [],
+     "tier": "t100k"
+    }
+   ]
+  },
+  {
+   "name": "edge_1930",
+   "source": "edge_winners_2026_12_24",
+   "setting": {
+    "entry": {
+     "type": "spike_dip",
+     "window": 24,
+     "spike_pct": 0.01393,
+     "pullback_pct": 0.01065
+    },
+    "table": "spike_w24",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "above",
+     "trend_5m": "any",
+     "trend_15m": "any",
+     "hour_start": 13,
+     "hour_len": 8,
+     "spread_cap_pct": 0.2,
+     "cooldown_min": 30
+    },
+    "exit": {
+     "goal": 0.02016,
+     "stop": 0.00468,
+     "hold_min": 90
+    }
+   },
+   "description": "spike>=1.39%/24m,pb>=1.06%; 1h above 4h above h13-21 sp<=0.2% cd30; g+2.02% s-0.47% h90",
+   "trades_total": 712,
+   "trades_per_day": 5.289,
+   "tiers": [
+    {
+     "label": "$1,000",
+     "start": 1000.0,
+     "contests_started": 67,
+     "contests_passed": 14,
+     "pass_rate_pct": 20.9,
+     "median_days_to_pass": 13.64,
+     "worst_days_to_pass": 28.55,
+     "runs_hitting_floor": 49,
+     "runs_no_target": 4,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 120.0,
+     "net_paycheck_usd": 96.0,
+     "next_fee_usd": 90.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 712,
+     "mean_net_per_trade_pct": -0.0262,
+     "worst_single_loss_usd": -12.28,
+     "first_pass_rows": [
+      {
+       "start_day": 36,
+       "start_t": 51840,
+       "pass_t": 58518,
+       "days_to_pass": 4.6375
+      },
+      {
+       "start_day": 38,
+       "start_t": 54720,
+       "pass_t": 67220,
+       "days_to_pass": 8.6806
+      },
+      {
+       "start_day": 58,
+       "start_t": 83520,
+       "pass_t": 120429,
+       "days_to_pass": 25.6313
+      },
+      {
+       "start_day": 60,
+       "start_t": 86400,
+       "pass_t": 127508,
+       "days_to_pass": 28.5472
+      },
+      {
+       "start_day": 62,
+       "start_t": 89280,
+       "pass_t": 120429,
+       "days_to_pass": 21.6313
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t1k"
+    },
+    {
+     "label": "$10,000",
+     "start": 10000.0,
+     "contests_started": 67,
+     "contests_passed": 21,
+     "pass_rate_pct": 31.34,
+     "median_days_to_pass": 25.64,
+     "worst_days_to_pass": 57.61,
+     "runs_hitting_floor": 37,
+     "runs_no_target": 9,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 1200.0,
+     "net_paycheck_usd": 960.0,
+     "next_fee_usd": 250.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 712,
+     "mean_net_per_trade_pct": -0.0262,
+     "worst_single_loss_usd": -66.1,
+     "first_pass_rows": [
+      {
+       "start_day": 32,
+       "start_t": 46080,
+       "pass_t": 129036,
+       "days_to_pass": 57.6083
+      },
+      {
+       "start_day": 34,
+       "start_t": 48960,
+       "pass_t": 127508,
+       "days_to_pass": 54.5472
+      },
+      {
+       "start_day": 36,
+       "start_t": 51840,
+       "pass_t": 127508,
+       "days_to_pass": 52.5472
+      },
+      {
+       "start_day": 48,
+       "start_t": 69120,
+       "pass_t": 129036,
+       "days_to_pass": 41.6083
+      },
+      {
+       "start_day": 52,
+       "start_t": 74880,
+       "pass_t": 127508,
+       "days_to_pass": 36.5472
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t10k"
+    },
+    {
+     "label": "$25,000",
+     "start": 25000.0,
+     "contests_started": 67,
+     "contests_passed": 25,
+     "pass_rate_pct": 37.31,
+     "median_days_to_pass": 37.61,
+     "worst_days_to_pass": 82.78,
+     "runs_hitting_floor": 32,
+     "runs_no_target": 10,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 3000.0,
+     "net_paycheck_usd": 2400.0,
+     "next_fee_usd": 1000.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 712,
+     "mean_net_per_trade_pct": -0.0262,
+     "worst_single_loss_usd": -165.25,
+     "first_pass_rows": [
+      {
+       "start_day": 30,
+       "start_t": 43200,
+       "pass_t": 162397,
+       "days_to_pass": 82.7757
+      },
+      {
+       "start_day": 32,
+       "start_t": 46080,
+       "pass_t": 162208,
+       "days_to_pass": 80.6444
+      },
+      {
+       "start_day": 34,
+       "start_t": 48960,
+       "pass_t": 162208,
+       "days_to_pass": 78.6444
+      },
+      {
+       "start_day": 36,
+       "start_t": 51840,
+       "pass_t": 162397,
+       "days_to_pass": 76.7757
+      },
+      {
+       "start_day": 44,
+       "start_t": 63360,
+       "pass_t": 162397,
+       "days_to_pass": 68.7757
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t25k"
+    },
+    {
+     "label": "$100,000",
+     "start": 100000.0,
+     "contests_started": 67,
+     "contests_passed": 0,
+     "pass_rate_pct": 0.0,
+     "median_days_to_pass": null,
+     "worst_days_to_pass": null,
+     "runs_hitting_floor": 1,
+     "runs_no_target": 66,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 12000.0,
+     "net_paycheck_usd": 9600.0,
+     "next_fee_usd": null,
+     "covers_next_fee": false,
+     "trades_scheduled": 712,
+     "mean_net_per_trade_pct": -0.0262,
+     "worst_single_loss_usd": -548.0,
+     "first_pass_rows": [],
+     "first_double_rows": [],
+     "tier": "t100k"
+    }
+   ]
+  },
+  {
+   "name": "edge_4854",
+   "source": "edge_winners_2026_12_24",
+   "setting": {
+    "entry": {
+     "type": "momentum",
+     "window": 12,
+     "threshold": 0.00843
+    },
+    "table": "mom_w12",
+    "filters": {
+     "avg_1h": "above",
+     "avg_4h": "any",
+     "trend_5m": "down",
+     "trend_15m": "up",
+     "hour_start": 18,
+     "hour_len": 12,
+     "spread_cap_pct": 0.06,
+     "cooldown_min": 120
+    },
+    "exit": {
+     "goal": 0.03563,
+     "stop": 0.00768,
+     "hold_min": 1440
+    }
+   },
+   "description": "mom>=0.84%/12m; 1h above 5m down 15m up h18-6 sp<=0.06% cd120; g+3.56% s-0.77% h1440",
+   "trades_total": 538,
+   "trades_per_day": 3.996,
+   "tiers": [
+    {
+     "label": "$1,000",
+     "start": 1000.0,
+     "contests_started": 67,
+     "contests_passed": 9,
+     "pass_rate_pct": 13.43,
+     "median_days_to_pass": 4.36,
+     "worst_days_to_pass": 19.02,
+     "runs_hitting_floor": 58,
+     "runs_no_target": 0,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 120.0,
+     "net_paycheck_usd": 96.0,
+     "next_fee_usd": 90.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 538,
+     "mean_net_per_trade_pct": -0.0101,
+     "worst_single_loss_usd": -11.23,
+     "first_pass_rows": [
+      {
+       "start_day": 0,
+       "start_t": 0,
+       "pass_t": 11598,
+       "days_to_pass": 8.0542
+      },
+      {
+       "start_day": 2,
+       "start_t": 2880,
+       "pass_t": 12039,
+       "days_to_pass": 6.3604
+      },
+      {
+       "start_day": 4,
+       "start_t": 5760,
+       "pass_t": 12039,
+       "days_to_pass": 4.3604
+      },
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 12815,
+       "days_to_pass": 2.8993
+      },
+      {
+       "start_day": 8,
+       "start_t": 11520,
+       "pass_t": 12922,
+       "days_to_pass": 0.9736
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t1k"
+    },
+    {
+     "label": "$10,000",
+     "start": 10000.0,
+     "contests_started": 67,
+     "contests_passed": 6,
+     "pass_rate_pct": 8.96,
+     "median_days_to_pass": 6.51,
+     "worst_days_to_pass": 11.09,
+     "runs_hitting_floor": 60,
+     "runs_no_target": 1,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 1200.0,
+     "net_paycheck_usd": 960.0,
+     "next_fee_usd": 250.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 538,
+     "mean_net_per_trade_pct": -0.0101,
+     "worst_single_loss_usd": -102.84,
+     "first_pass_rows": [
+      {
+       "start_day": 0,
+       "start_t": 0,
+       "pass_t": 12815,
+       "days_to_pass": 8.8993
+      },
+      {
+       "start_day": 2,
+       "start_t": 2880,
+       "pass_t": 12922,
+       "days_to_pass": 6.9736
+      },
+      {
+       "start_day": 4,
+       "start_t": 5760,
+       "pass_t": 12922,
+       "days_to_pass": 4.9736
+      },
+      {
+       "start_day": 6,
+       "start_t": 8640,
+       "pass_t": 13153,
+       "days_to_pass": 3.134
+      },
+      {
+       "start_day": 18,
+       "start_t": 25920,
+       "pass_t": 34626,
+       "days_to_pass": 6.0458
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t10k"
+    },
+    {
+     "label": "$25,000",
+     "start": 25000.0,
+     "contests_started": 67,
+     "contests_passed": 4,
+     "pass_rate_pct": 5.97,
+     "median_days_to_pass": 8.13,
+     "worst_days_to_pass": 15.57,
+     "runs_hitting_floor": 61,
+     "runs_no_target": 2,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 3000.0,
+     "net_paycheck_usd": 2400.0,
+     "next_fee_usd": 1000.0,
+     "covers_next_fee": true,
+     "trades_scheduled": 538,
+     "mean_net_per_trade_pct": -0.0101,
+     "worst_single_loss_usd": -235.97,
+     "first_pass_rows": [
+      {
+       "start_day": 0,
+       "start_t": 0,
+       "pass_t": 13153,
+       "days_to_pass": 9.134
+      },
+      {
+       "start_day": 2,
+       "start_t": 2880,
+       "pass_t": 13153,
+       "days_to_pass": 7.134
+      },
+      {
+       "start_day": 4,
+       "start_t": 5760,
+       "pass_t": 13153,
+       "days_to_pass": 5.134
+      },
+      {
+       "start_day": 56,
+       "start_t": 80640,
+       "pass_t": 103065,
+       "days_to_pass": 15.5729
+      }
+     ],
+     "first_double_rows": [],
+     "tier": "t25k"
+    },
+    {
+     "label": "$100,000",
+     "start": 100000.0,
+     "contests_started": 67,
+     "contests_passed": 0,
+     "pass_rate_pct": 0.0,
+     "median_days_to_pass": null,
+     "worst_days_to_pass": null,
+     "runs_hitting_floor": 62,
+     "runs_no_target": 5,
+     "double_passes": 0,
+     "double_pass_rate_of_passes_pct": 0.0,
+     "double_pass_rate_of_starts_pct": 0.0,
+     "median_days_to_double_pass": null,
+     "paychecks_total": 0,
+     "gross_paycheck_usd": 12000.0,
+     "net_paycheck_usd": 9600.0,
+     "next_fee_usd": null,
+     "covers_next_fee": false,
+     "trades_scheduled": 538,
+     "mean_net_per_trade_pct": -0.0101,
+     "worst_single_loss_usd": -846.54,
+     "first_pass_rows": [],
+     "first_double_rows": [],
+     "tier": "t100k"
+    }
+   ]
+  }
+ ],
+ "ranking": {
+  "t1k": [
+   {
+    "name": "neigh_2638",
+    "description": "mom>=2.02%/24m; 1h above 5m down h9-21 sp<=2.5% cd24; g+4.28% s-2.68% h806",
+    "label": "$1,000",
+    "start": 1000.0,
+    "contests_started": 67,
+    "contests_passed": 18,
+    "pass_rate_pct": 26.87,
+    "median_days_to_pass": 2.58,
+    "worst_days_to_pass": 10.62,
+    "runs_hitting_floor": 48,
+    "runs_no_target": 1,
+    "double_passes": 2,
+    "double_pass_rate_of_passes_pct": 11.11,
+    "double_pass_rate_of_starts_pct": 2.99,
+    "median_days_to_double_pass": 15.42,
+    "paychecks_total": 2,
+    "gross_paycheck_usd": 120.0,
+    "net_paycheck_usd": 96.0,
+    "next_fee_usd": 90.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 338,
+    "mean_net_per_trade_pct": 0.0084,
+    "worst_single_loss_usd": -29.48,
+    "first_pass_rows": [
+     {
+      "start_day": 20,
+      "start_t": 28800,
+      "pass_t": 31017,
+      "days_to_pass": 1.5396
+     },
+     {
+      "start_day": 34,
+      "start_t": 48960,
+      "pass_t": 51427,
+      "days_to_pass": 1.7132
+     },
+     {
+      "start_day": 38,
+      "start_t": 54720,
+      "pass_t": 57296,
+      "days_to_pass": 1.7889
+     },
+     {
+      "start_day": 42,
+      "start_t": 60480,
+      "pass_t": 62706,
+      "days_to_pass": 1.5458
+     },
+     {
+      "start_day": 46,
+      "start_t": 66240,
+      "pass_t": 66995,
+      "days_to_pass": 0.5243
+     }
+    ],
+    "first_double_rows": [
+     {
+      "start_day": 100,
+      "pass_t": 159291,
+      "first_paycheck_t": 167149,
+      "days_to_first_paycheck": 16.0757,
+      "paychecks": 1
+     },
+     {
+      "start_day": 102,
+      "pass_t": 159331,
+      "first_paycheck_t": 168135,
+      "days_to_first_paycheck": 14.7604,
+      "paychecks": 1
+     }
+    ],
+    "tier": "t1k"
+   },
+   {
+    "name": "live_rank1",
+    "description": "mom>=2.60%/24m; 1h above 5m down sp<=2.5% cd14; g+3.02% s-2.67% h1127",
+    "label": "$1,000",
+    "start": 1000.0,
+    "contests_started": 67,
+    "contests_passed": 18,
+    "pass_rate_pct": 26.87,
+    "median_days_to_pass": 3.8,
+    "worst_days_to_pass": 16.17,
+    "runs_hitting_floor": 49,
+    "runs_no_target": 0,
+    "double_passes": 5,
+    "double_pass_rate_of_passes_pct": 27.78,
+    "double_pass_rate_of_starts_pct": 7.46,
+    "median_days_to_double_pass": 8.6,
+    "paychecks_total": 15,
+    "gross_paycheck_usd": 120.0,
+    "net_paycheck_usd": 96.0,
+    "next_fee_usd": 90.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 482,
+    "mean_net_per_trade_pct": 0.2022,
+    "worst_single_loss_usd": -29.97,
+    "first_pass_rows": [
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 11756,
+      "days_to_pass": 2.1639
+     },
+     {
+      "start_day": 8,
+      "start_t": 11520,
+      "pass_t": 12878,
+      "days_to_pass": 0.9431
+     },
+     {
+      "start_day": 16,
+      "start_t": 23040,
+      "pass_t": 27343,
+      "days_to_pass": 2.9882
+     },
+     {
+      "start_day": 18,
+      "start_t": 25920,
+      "pass_t": 27747,
+      "days_to_pass": 1.2688
+     },
+     {
+      "start_day": 24,
+      "start_t": 34560,
+      "pass_t": 35384,
+      "days_to_pass": 0.5722
+     }
+    ],
+    "first_double_rows": [
+     {
+      "start_day": 94,
+      "pass_t": 158642,
+      "first_paycheck_t": 162129,
+      "days_to_first_paycheck": 18.5896,
+      "paychecks": 3
+     },
+     {
+      "start_day": 102,
+      "pass_t": 158642,
+      "first_paycheck_t": 162129,
+      "days_to_first_paycheck": 10.5896,
+      "paychecks": 3
+     },
+     {
+      "start_day": 104,
+      "pass_t": 159326,
+      "first_paycheck_t": 162148,
+      "days_to_first_paycheck": 8.6028,
+      "paychecks": 3
+     },
+     {
+      "start_day": 108,
+      "pass_t": 158642,
+      "first_paycheck_t": 162129,
+      "days_to_first_paycheck": 4.5896,
+      "paychecks": 3
+     },
+     {
+      "start_day": 110,
+      "pass_t": 159364,
+      "first_paycheck_t": 162194,
+      "days_to_first_paycheck": 2.6347,
+      "paychecks": 3
+     }
+    ],
+    "tier": "t1k"
+   },
+   {
+    "name": "neigh_5697",
+    "description": "mom>=2.71%/24m; 1h above 5m down sp<=2.5% cd42; g+3.07% s-2.63% h754",
+    "label": "$1,000",
+    "start": 1000.0,
+    "contests_started": 67,
+    "contests_passed": 17,
+    "pass_rate_pct": 25.37,
+    "median_days_to_pass": 4.9,
+    "worst_days_to_pass": 17.11,
+    "runs_hitting_floor": 49,
+    "runs_no_target": 1,
+    "double_passes": 3,
+    "double_pass_rate_of_passes_pct": 17.65,
+    "double_pass_rate_of_starts_pct": 4.48,
+    "median_days_to_double_pass": 10.6,
+    "paychecks_total": 3,
+    "gross_paycheck_usd": 120.0,
+    "net_paycheck_usd": 96.0,
+    "next_fee_usd": 90.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 446,
+    "mean_net_per_trade_pct": 0.1699,
+    "worst_single_loss_usd": -28.71,
+    "first_pass_rows": [
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 11712,
+      "days_to_pass": 2.1333
+     },
+     {
+      "start_day": 8,
+      "start_t": 11520,
+      "pass_t": 13138,
+      "days_to_pass": 1.1236
+     },
+     {
+      "start_day": 12,
+      "start_t": 17280,
+      "pass_t": 27212,
+      "days_to_pass": 6.8972
+     },
+     {
+      "start_day": 14,
+      "start_t": 20160,
+      "pass_t": 27212,
+      "days_to_pass": 4.8972
+     },
+     {
+      "start_day": 16,
+      "start_t": 23040,
+      "pass_t": 27343,
+      "days_to_pass": 2.9882
+     }
+    ],
+    "first_double_rows": [
+     {
+      "start_day": 102,
+      "pass_t": 158642,
+      "first_paycheck_t": 162148,
+      "days_to_first_paycheck": 10.6028,
+      "paychecks": 1
+     },
+     {
+      "start_day": 104,
+      "pass_t": 159326,
+      "first_paycheck_t": 182334,
+      "days_to_first_paycheck": 22.6208,
+      "paychecks": 1
+     },
+     {
+      "start_day": 108,
+      "pass_t": 158642,
+      "first_paycheck_t": 162148,
+      "days_to_first_paycheck": 4.6028,
+      "paychecks": 1
+     }
+    ],
+    "tier": "t1k"
+   },
+   {
+    "name": "edge_1334",
+    "description": "mom>=2.42%/24m; 1h above 5m down h9-21 sp<=2.5% cd15; g+4.53% s-3.10% h1440",
+    "label": "$1,000",
+    "start": 1000.0,
+    "contests_started": 67,
+    "contests_passed": 16,
+    "pass_rate_pct": 23.88,
+    "median_days_to_pass": 2.73,
+    "worst_days_to_pass": 10.65,
+    "runs_hitting_floor": 51,
+    "runs_no_target": 0,
+    "double_passes": 6,
+    "double_pass_rate_of_passes_pct": 37.5,
+    "double_pass_rate_of_starts_pct": 8.96,
+    "median_days_to_double_pass": 10.44,
+    "paychecks_total": 9,
+    "gross_paycheck_usd": 120.0,
+    "net_paycheck_usd": 96.0,
+    "next_fee_usd": 90.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 255,
+    "mean_net_per_trade_pct": 0.2515,
+    "worst_single_loss_usd": -35.44,
+    "first_pass_rows": [
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 11090,
+      "days_to_pass": 1.7014
+     },
+     {
+      "start_day": 10,
+      "start_t": 14400,
+      "pass_t": 15384,
+      "days_to_pass": 0.6833
+     },
+     {
+      "start_day": 16,
+      "start_t": 23040,
+      "pass_t": 30394,
+      "days_to_pass": 5.1069
+     },
+     {
+      "start_day": 18,
+      "start_t": 25920,
+      "pass_t": 30394,
+      "days_to_pass": 3.1069
+     },
+     {
+      "start_day": 20,
+      "start_t": 28800,
+      "pass_t": 31255,
+      "days_to_pass": 1.7049
+     }
+    ],
+    "first_double_rows": [
+     {
+      "start_day": 6,
+      "pass_t": 11090,
+      "first_paycheck_t": 31255,
+      "days_to_first_paycheck": 15.7049,
+      "paychecks": 1
+     },
+     {
+      "start_day": 38,
+      "pass_t": 61404,
+      "first_paycheck_t": 67003,
+      "days_to_first_paycheck": 8.5299,
+      "paychecks": 1
+     },
+     {
+      "start_day": 42,
+      "pass_t": 61404,
+      "first_paycheck_t": 67003,
+      "days_to_first_paycheck": 4.5299,
+      "paychecks": 1
+     },
+     {
+      "start_day": 100,
+      "pass_t": 159331,
+      "first_paycheck_t": 162150,
+      "days_to_first_paycheck": 12.6042,
+      "paychecks": 2
+     },
+     {
+      "start_day": 102,
+      "pass_t": 159348,
+      "first_paycheck_t": 163351,
+      "days_to_first_paycheck": 11.4382,
+      "paychecks": 2
+     }
+    ],
+    "tier": "t1k"
+   },
+   {
+    "name": "edge_3367",
+    "description": "mom>=1.88%/60m; 1h above 5m down 15m down h16-4 sp<=0.03% cd30; g+6.32% s-2.78% h90",
+    "label": "$1,000",
+    "start": 1000.0,
+    "contests_started": 67,
+    "contests_passed": 16,
+    "pass_rate_pct": 23.88,
+    "median_days_to_pass": 13.45,
+    "worst_days_to_pass": 23.75,
+    "runs_hitting_floor": 45,
+    "runs_no_target": 6,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 120.0,
+    "net_paycheck_usd": 96.0,
+    "next_fee_usd": 90.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 185,
+    "mean_net_per_trade_pct": 0.0411,
+    "worst_single_loss_usd": -32.92,
+    "first_pass_rows": [
+     {
+      "start_day": 0,
+      "start_t": 0,
+      "pass_t": 34198,
+      "days_to_pass": 23.7486
+     },
+     {
+      "start_day": 2,
+      "start_t": 2880,
+      "pass_t": 34198,
+      "days_to_pass": 21.7486
+     },
+     {
+      "start_day": 4,
+      "start_t": 5760,
+      "pass_t": 34198,
+      "days_to_pass": 19.7486
+     },
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 34198,
+      "days_to_pass": 17.7486
+     },
+     {
+      "start_day": 54,
+      "start_t": 77760,
+      "pass_t": 96466,
+      "days_to_pass": 12.9903
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t1k"
+   },
+   {
+    "name": "edge_1930",
+    "description": "spike>=1.39%/24m,pb>=1.06%; 1h above 4h above h13-21 sp<=0.2% cd30; g+2.02% s-0.47% h90",
+    "label": "$1,000",
+    "start": 1000.0,
+    "contests_started": 67,
+    "contests_passed": 14,
+    "pass_rate_pct": 20.9,
+    "median_days_to_pass": 13.64,
+    "worst_days_to_pass": 28.55,
+    "runs_hitting_floor": 49,
+    "runs_no_target": 4,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 120.0,
+    "net_paycheck_usd": 96.0,
+    "next_fee_usd": 90.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 712,
+    "mean_net_per_trade_pct": -0.0262,
+    "worst_single_loss_usd": -12.28,
+    "first_pass_rows": [
+     {
+      "start_day": 36,
+      "start_t": 51840,
+      "pass_t": 58518,
+      "days_to_pass": 4.6375
+     },
+     {
+      "start_day": 38,
+      "start_t": 54720,
+      "pass_t": 67220,
+      "days_to_pass": 8.6806
+     },
+     {
+      "start_day": 58,
+      "start_t": 83520,
+      "pass_t": 120429,
+      "days_to_pass": 25.6313
+     },
+     {
+      "start_day": 60,
+      "start_t": 86400,
+      "pass_t": 127508,
+      "days_to_pass": 28.5472
+     },
+     {
+      "start_day": 62,
+      "start_t": 89280,
+      "pass_t": 120429,
+      "days_to_pass": 21.6313
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t1k"
+   },
+   {
+    "name": "neigh_3810",
+    "description": "mom>=2.48%/24m; 1h above 5m down sp<=2.5% cd56; g+3.36% s-2.70% h1301",
+    "label": "$1,000",
+    "start": 1000.0,
+    "contests_started": 67,
+    "contests_passed": 13,
+    "pass_rate_pct": 19.4,
+    "median_days_to_pass": 2.9,
+    "worst_days_to_pass": 17.63,
+    "runs_hitting_floor": 53,
+    "runs_no_target": 1,
+    "double_passes": 1,
+    "double_pass_rate_of_passes_pct": 7.69,
+    "double_pass_rate_of_starts_pct": 1.49,
+    "median_days_to_double_pass": 16.53,
+    "paychecks_total": 1,
+    "gross_paycheck_usd": 120.0,
+    "net_paycheck_usd": 96.0,
+    "next_fee_usd": 90.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 439,
+    "mean_net_per_trade_pct": 0.1191,
+    "worst_single_loss_usd": -29.52,
+    "first_pass_rows": [
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 12177,
+      "days_to_pass": 2.4562
+     },
+     {
+      "start_day": 8,
+      "start_t": 11520,
+      "pass_t": 12450,
+      "days_to_pass": 0.6458
+     },
+     {
+      "start_day": 16,
+      "start_t": 23040,
+      "pass_t": 27219,
+      "days_to_pass": 2.9021
+     },
+     {
+      "start_day": 18,
+      "start_t": 25920,
+      "pass_t": 27362,
+      "days_to_pass": 1.0014
+     },
+     {
+      "start_day": 36,
+      "start_t": 51840,
+      "pass_t": 53022,
+      "days_to_pass": 0.8208
+     }
+    ],
+    "first_double_rows": [
+     {
+      "start_day": 102,
+      "pass_t": 159364,
+      "first_paycheck_t": 170678,
+      "days_to_first_paycheck": 16.5264,
+      "paychecks": 1
+     }
+    ],
+    "tier": "t1k"
+   },
+   {
+    "name": "edge_868",
+    "description": "spike>=5.08%/120m,pb>=0.53%; 1h above 4h above 15m down h7-19 sp<=2.5% cd15; g+4.22% s-0.51% h45",
+    "label": "$1,000",
+    "start": 1000.0,
+    "contests_started": 67,
+    "contests_passed": 11,
+    "pass_rate_pct": 16.42,
+    "median_days_to_pass": 6.6,
+    "worst_days_to_pass": 14.6,
+    "runs_hitting_floor": 53,
+    "runs_no_target": 3,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 120.0,
+    "net_paycheck_usd": 96.0,
+    "next_fee_usd": 90.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 648,
+    "mean_net_per_trade_pct": -0.0016,
+    "worst_single_loss_usd": -18.58,
+    "first_pass_rows": [
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 15392,
+      "days_to_pass": 4.6889
+     },
+     {
+      "start_day": 28,
+      "start_t": 40320,
+      "pass_t": 55742,
+      "days_to_pass": 10.7097
+     },
+     {
+      "start_day": 32,
+      "start_t": 46080,
+      "pass_t": 61318,
+      "days_to_pass": 10.5819
+     },
+     {
+      "start_day": 36,
+      "start_t": 51840,
+      "pass_t": 61318,
+      "days_to_pass": 6.5819
+     },
+     {
+      "start_day": 98,
+      "start_t": 141120,
+      "pass_t": 162146,
+      "days_to_pass": 14.6014
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t1k"
+   },
+   {
+    "name": "neigh_2357",
+    "description": "mom>=2.61%/24m; 1h above 5m down sp<=2.5% cd37; g+5.45% s-2.18% h1010",
+    "label": "$1,000",
+    "start": 1000.0,
+    "contests_started": 67,
+    "contests_passed": 10,
+    "pass_rate_pct": 14.93,
+    "median_days_to_pass": 1.74,
+    "worst_days_to_pass": 8.1,
+    "runs_hitting_floor": 57,
+    "runs_no_target": 0,
+    "double_passes": 2,
+    "double_pass_rate_of_passes_pct": 20.0,
+    "double_pass_rate_of_starts_pct": 2.99,
+    "median_days_to_double_pass": 7.61,
+    "paychecks_total": 2,
+    "gross_paycheck_usd": 120.0,
+    "net_paycheck_usd": 96.0,
+    "next_fee_usd": 90.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 382,
+    "mean_net_per_trade_pct": 0.1341,
+    "worst_single_loss_usd": -26.93,
+    "first_pass_rows": [
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 11987,
+      "days_to_pass": 2.3243
+     },
+     {
+      "start_day": 16,
+      "start_t": 23040,
+      "pass_t": 27396,
+      "days_to_pass": 3.025
+     },
+     {
+      "start_day": 20,
+      "start_t": 28800,
+      "pass_t": 34649,
+      "days_to_pass": 4.0618
+     },
+     {
+      "start_day": 24,
+      "start_t": 34560,
+      "pass_t": 35879,
+      "days_to_pass": 0.916
+     },
+     {
+      "start_day": 36,
+      "start_t": 51840,
+      "pass_t": 52605,
+      "days_to_pass": 0.5312
+     }
+    ],
+    "first_double_rows": [
+     {
+      "start_day": 102,
+      "pass_t": 158542,
+      "first_paycheck_t": 162154,
+      "days_to_first_paycheck": 10.6069,
+      "paychecks": 1
+     },
+     {
+      "start_day": 108,
+      "pass_t": 158542,
+      "first_paycheck_t": 162154,
+      "days_to_first_paycheck": 4.6069,
+      "paychecks": 1
+     }
+    ],
+    "tier": "t1k"
+   },
+   {
+    "name": "edge_4854",
+    "description": "mom>=0.84%/12m; 1h above 5m down 15m up h18-6 sp<=0.06% cd120; g+3.56% s-0.77% h1440",
+    "label": "$1,000",
+    "start": 1000.0,
+    "contests_started": 67,
+    "contests_passed": 9,
+    "pass_rate_pct": 13.43,
+    "median_days_to_pass": 4.36,
+    "worst_days_to_pass": 19.02,
+    "runs_hitting_floor": 58,
+    "runs_no_target": 0,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 120.0,
+    "net_paycheck_usd": 96.0,
+    "next_fee_usd": 90.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 538,
+    "mean_net_per_trade_pct": -0.0101,
+    "worst_single_loss_usd": -11.23,
+    "first_pass_rows": [
+     {
+      "start_day": 0,
+      "start_t": 0,
+      "pass_t": 11598,
+      "days_to_pass": 8.0542
+     },
+     {
+      "start_day": 2,
+      "start_t": 2880,
+      "pass_t": 12039,
+      "days_to_pass": 6.3604
+     },
+     {
+      "start_day": 4,
+      "start_t": 5760,
+      "pass_t": 12039,
+      "days_to_pass": 4.3604
+     },
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 12815,
+      "days_to_pass": 2.8993
+     },
+     {
+      "start_day": 8,
+      "start_t": 11520,
+      "pass_t": 12922,
+      "days_to_pass": 0.9736
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t1k"
+   },
+   {
+    "name": "edge_6772",
+    "description": "spike>=1.85%/12m,pb>=0.30%; 4h above 5m up 15m up h13-21 sp<=0.5% cd60; g+1.52% s-3.32% h180",
+    "label": "$1,000",
+    "start": 1000.0,
+    "contests_started": 67,
+    "contests_passed": 5,
+    "pass_rate_pct": 7.46,
+    "median_days_to_pass": 4.59,
+    "worst_days_to_pass": 6.62,
+    "runs_hitting_floor": 62,
+    "runs_no_target": 0,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 120.0,
+    "net_paycheck_usd": 96.0,
+    "next_fee_usd": 90.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 393,
+    "mean_net_per_trade_pct": -0.1836,
+    "worst_single_loss_usd": -35.6,
+    "first_pass_rows": [
+     {
+      "start_day": 20,
+      "start_t": 28800,
+      "pass_t": 35863,
+      "days_to_pass": 4.9049
+     },
+     {
+      "start_day": 104,
+      "start_t": 149760,
+      "pass_t": 159291,
+      "days_to_pass": 6.6188
+     },
+     {
+      "start_day": 108,
+      "start_t": 155520,
+      "pass_t": 162131,
+      "days_to_pass": 4.591
+     },
+     {
+      "start_day": 110,
+      "start_t": 158400,
+      "pass_t": 164986,
+      "days_to_pass": 4.5736
+     },
+     {
+      "start_day": 112,
+      "start_t": 161280,
+      "pass_t": 165016,
+      "days_to_pass": 2.5944
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t1k"
+   }
+  ],
+  "t10k": [
+   {
+    "name": "live_rank1",
+    "description": "mom>=2.60%/24m; 1h above 5m down sp<=2.5% cd14; g+3.02% s-2.67% h1127",
+    "label": "$10,000",
+    "start": 10000.0,
+    "contests_started": 67,
+    "contests_passed": 23,
+    "pass_rate_pct": 34.33,
+    "median_days_to_pass": 8.57,
+    "worst_days_to_pass": 45.87,
+    "runs_hitting_floor": 41,
+    "runs_no_target": 3,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 1200.0,
+    "net_paycheck_usd": 960.0,
+    "next_fee_usd": 250.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 482,
+    "mean_net_per_trade_pct": 0.2022,
+    "worst_single_loss_usd": -275.1,
+    "first_pass_rows": [
+     {
+      "start_day": 4,
+      "start_t": 5760,
+      "pass_t": 13175,
+      "days_to_pass": 5.1493
+     },
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 11982,
+      "days_to_pass": 2.3208
+     },
+     {
+      "start_day": 16,
+      "start_t": 23040,
+      "pass_t": 35384,
+      "days_to_pass": 8.5722
+     },
+     {
+      "start_day": 18,
+      "start_t": 25920,
+      "pass_t": 35384,
+      "days_to_pass": 6.5722
+     },
+     {
+      "start_day": 24,
+      "start_t": 34560,
+      "pass_t": 35384,
+      "days_to_pass": 0.5722
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t10k"
+   },
+   {
+    "name": "edge_868",
+    "description": "spike>=5.08%/120m,pb>=0.53%; 1h above 4h above 15m down h7-19 sp<=2.5% cd15; g+4.22% s-0.51% h45",
+    "label": "$10,000",
+    "start": 10000.0,
+    "contests_started": 67,
+    "contests_passed": 22,
+    "pass_rate_pct": 32.84,
+    "median_days_to_pass": 46.62,
+    "worst_days_to_pass": 74.6,
+    "runs_hitting_floor": 25,
+    "runs_no_target": 20,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 1200.0,
+    "net_paycheck_usd": 960.0,
+    "next_fee_usd": 250.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 648,
+    "mean_net_per_trade_pct": -0.0016,
+    "worst_single_loss_usd": -143.73,
+    "first_pass_rows": [
+     {
+      "start_day": 24,
+      "start_t": 34560,
+      "pass_t": 61287,
+      "days_to_pass": 18.5604
+     },
+     {
+      "start_day": 26,
+      "start_t": 37440,
+      "pass_t": 61287,
+      "days_to_pass": 16.5604
+     },
+     {
+      "start_day": 28,
+      "start_t": 40320,
+      "pass_t": 52745,
+      "days_to_pass": 8.6285
+     },
+     {
+      "start_day": 30,
+      "start_t": 43200,
+      "pass_t": 61318,
+      "days_to_pass": 12.5819
+     },
+     {
+      "start_day": 32,
+      "start_t": 46080,
+      "pass_t": 61318,
+      "days_to_pass": 10.5819
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t10k"
+   },
+   {
+    "name": "edge_1930",
+    "description": "spike>=1.39%/24m,pb>=1.06%; 1h above 4h above h13-21 sp<=0.2% cd30; g+2.02% s-0.47% h90",
+    "label": "$10,000",
+    "start": 10000.0,
+    "contests_started": 67,
+    "contests_passed": 21,
+    "pass_rate_pct": 31.34,
+    "median_days_to_pass": 25.64,
+    "worst_days_to_pass": 57.61,
+    "runs_hitting_floor": 37,
+    "runs_no_target": 9,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 1200.0,
+    "net_paycheck_usd": 960.0,
+    "next_fee_usd": 250.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 712,
+    "mean_net_per_trade_pct": -0.0262,
+    "worst_single_loss_usd": -66.1,
+    "first_pass_rows": [
+     {
+      "start_day": 32,
+      "start_t": 46080,
+      "pass_t": 129036,
+      "days_to_pass": 57.6083
+     },
+     {
+      "start_day": 34,
+      "start_t": 48960,
+      "pass_t": 127508,
+      "days_to_pass": 54.5472
+     },
+     {
+      "start_day": 36,
+      "start_t": 51840,
+      "pass_t": 127508,
+      "days_to_pass": 52.5472
+     },
+     {
+      "start_day": 48,
+      "start_t": 69120,
+      "pass_t": 129036,
+      "days_to_pass": 41.6083
+     },
+     {
+      "start_day": 52,
+      "start_t": 74880,
+      "pass_t": 127508,
+      "days_to_pass": 36.5472
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t10k"
+   },
+   {
+    "name": "neigh_5697",
+    "description": "mom>=2.71%/24m; 1h above 5m down sp<=2.5% cd42; g+3.07% s-2.63% h754",
+    "label": "$10,000",
+    "start": 10000.0,
+    "contests_started": 67,
+    "contests_passed": 19,
+    "pass_rate_pct": 28.36,
+    "median_days_to_pass": 10.57,
+    "worst_days_to_pass": 20.23,
+    "runs_hitting_floor": 43,
+    "runs_no_target": 5,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 1200.0,
+    "net_paycheck_usd": 960.0,
+    "next_fee_usd": 250.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 446,
+    "mean_net_per_trade_pct": 0.1699,
+    "worst_single_loss_usd": -274.15,
+    "first_pass_rows": [
+     {
+      "start_day": 4,
+      "start_t": 5760,
+      "pass_t": 34894,
+      "days_to_pass": 20.2319
+     },
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 34842,
+      "days_to_pass": 18.1958
+     },
+     {
+      "start_day": 10,
+      "start_t": 14400,
+      "pass_t": 35384,
+      "days_to_pass": 14.5722
+     },
+     {
+      "start_day": 12,
+      "start_t": 17280,
+      "pass_t": 35384,
+      "days_to_pass": 12.5722
+     },
+     {
+      "start_day": 14,
+      "start_t": 20160,
+      "pass_t": 35384,
+      "days_to_pass": 10.5722
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t10k"
+   },
+   {
+    "name": "neigh_3810",
+    "description": "mom>=2.48%/24m; 1h above 5m down sp<=2.5% cd56; g+3.36% s-2.70% h1301",
+    "label": "$10,000",
+    "start": 10000.0,
+    "contests_started": 67,
+    "contests_passed": 16,
+    "pass_rate_pct": 23.88,
+    "median_days_to_pass": 9.79,
+    "worst_days_to_pass": 45.52,
+    "runs_hitting_floor": 49,
+    "runs_no_target": 2,
+    "double_passes": 1,
+    "double_pass_rate_of_passes_pct": 6.25,
+    "double_pass_rate_of_starts_pct": 1.49,
+    "median_days_to_double_pass": 76.64,
+    "paychecks_total": 1,
+    "gross_paycheck_usd": 1200.0,
+    "net_paycheck_usd": 960.0,
+    "next_fee_usd": 250.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 439,
+    "mean_net_per_trade_pct": 0.1191,
+    "worst_single_loss_usd": -277.7,
+    "first_pass_rows": [
+     {
+      "start_day": 34,
+      "start_t": 48960,
+      "pass_t": 53022,
+      "days_to_pass": 2.8208
+     },
+     {
+      "start_day": 36,
+      "start_t": 51840,
+      "pass_t": 56203,
+      "days_to_pass": 3.0299
+     },
+     {
+      "start_day": 40,
+      "start_t": 57600,
+      "pass_t": 123147,
+      "days_to_pass": 45.5187
+     },
+     {
+      "start_day": 42,
+      "start_t": 60480,
+      "pass_t": 74466,
+      "days_to_pass": 9.7125
+     },
+     {
+      "start_day": 64,
+      "start_t": 92160,
+      "pass_t": 123278,
+      "days_to_pass": 21.6097
+     }
+    ],
+    "first_double_rows": [
+     {
+      "start_day": 36,
+      "pass_t": 56203,
+      "first_paycheck_t": 162199,
+      "days_to_first_paycheck": 76.6382,
+      "paychecks": 1
+     }
+    ],
+    "tier": "t10k"
+   },
+   {
+    "name": "edge_1334",
+    "description": "mom>=2.42%/24m; 1h above 5m down h9-21 sp<=2.5% cd15; g+4.53% s-3.10% h1440",
+    "label": "$10,000",
+    "start": 10000.0,
+    "contests_started": 67,
+    "contests_passed": 11,
+    "pass_rate_pct": 16.42,
+    "median_days_to_pass": 5.79,
+    "worst_days_to_pass": 18.64,
+    "runs_hitting_floor": 53,
+    "runs_no_target": 3,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 1200.0,
+    "net_paycheck_usd": 960.0,
+    "next_fee_usd": 250.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 255,
+    "mean_net_per_trade_pct": 0.2515,
+    "worst_single_loss_usd": -322.23,
+    "first_pass_rows": [
+     {
+      "start_day": 26,
+      "start_t": 37440,
+      "pass_t": 55897,
+      "days_to_pass": 12.8174
+     },
+     {
+      "start_day": 34,
+      "start_t": 48960,
+      "pass_t": 55897,
+      "days_to_pass": 4.8174
+     },
+     {
+      "start_day": 36,
+      "start_t": 51840,
+      "pass_t": 57373,
+      "days_to_pass": 3.8424
+     },
+     {
+      "start_day": 38,
+      "start_t": 54720,
+      "pass_t": 63060,
+      "days_to_pass": 5.7917
+     },
+     {
+      "start_day": 42,
+      "start_t": 60480,
+      "pass_t": 67003,
+      "days_to_pass": 4.5299
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t10k"
+   },
+   {
+    "name": "edge_6772",
+    "description": "spike>=1.85%/12m,pb>=0.30%; 4h above 5m up 15m up h13-21 sp<=0.5% cd60; g+1.52% s-3.32% h180",
+    "label": "$10,000",
+    "start": 10000.0,
+    "contests_started": 67,
+    "contests_passed": 8,
+    "pass_rate_pct": 11.94,
+    "median_days_to_pass": 13.59,
+    "worst_days_to_pass": 25.67,
+    "runs_hitting_floor": 52,
+    "runs_no_target": 7,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 1200.0,
+    "net_paycheck_usd": 960.0,
+    "next_fee_usd": 250.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 393,
+    "mean_net_per_trade_pct": -0.1836,
+    "worst_single_loss_usd": -340.1,
+    "first_pass_rows": [
+     {
+      "start_day": 52,
+      "start_t": 74880,
+      "pass_t": 111848,
+      "days_to_pass": 25.6722
+     },
+     {
+      "start_day": 56,
+      "start_t": 80640,
+      "pass_t": 111848,
+      "days_to_pass": 21.6722
+     },
+     {
+      "start_day": 58,
+      "start_t": 83520,
+      "pass_t": 111788,
+      "days_to_pass": 19.6306
+     },
+     {
+      "start_day": 98,
+      "start_t": 141120,
+      "pass_t": 162131,
+      "days_to_pass": 14.591
+     },
+     {
+      "start_day": 100,
+      "start_t": 144000,
+      "pass_t": 162131,
+      "days_to_pass": 12.591
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t10k"
+   },
+   {
+    "name": "edge_4854",
+    "description": "mom>=0.84%/12m; 1h above 5m down 15m up h18-6 sp<=0.06% cd120; g+3.56% s-0.77% h1440",
+    "label": "$10,000",
+    "start": 10000.0,
+    "contests_started": 67,
+    "contests_passed": 6,
+    "pass_rate_pct": 8.96,
+    "median_days_to_pass": 6.51,
+    "worst_days_to_pass": 11.09,
+    "runs_hitting_floor": 60,
+    "runs_no_target": 1,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 1200.0,
+    "net_paycheck_usd": 960.0,
+    "next_fee_usd": 250.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 538,
+    "mean_net_per_trade_pct": -0.0101,
+    "worst_single_loss_usd": -102.84,
+    "first_pass_rows": [
+     {
+      "start_day": 0,
+      "start_t": 0,
+      "pass_t": 12815,
+      "days_to_pass": 8.8993
+     },
+     {
+      "start_day": 2,
+      "start_t": 2880,
+      "pass_t": 12922,
+      "days_to_pass": 6.9736
+     },
+     {
+      "start_day": 4,
+      "start_t": 5760,
+      "pass_t": 12922,
+      "days_to_pass": 4.9736
+     },
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 13153,
+      "days_to_pass": 3.134
+     },
+     {
+      "start_day": 18,
+      "start_t": 25920,
+      "pass_t": 34626,
+      "days_to_pass": 6.0458
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t10k"
+   },
+   {
+    "name": "neigh_2357",
+    "description": "mom>=2.61%/24m; 1h above 5m down sp<=2.5% cd37; g+5.45% s-2.18% h1010",
+    "label": "$10,000",
+    "start": 10000.0,
+    "contests_started": 67,
+    "contests_passed": 6,
+    "pass_rate_pct": 8.96,
+    "median_days_to_pass": 9.61,
+    "worst_days_to_pass": 19.87,
+    "runs_hitting_floor": 61,
+    "runs_no_target": 0,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 1200.0,
+    "net_paycheck_usd": 960.0,
+    "next_fee_usd": 250.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 382,
+    "mean_net_per_trade_pct": 0.1341,
+    "worst_single_loss_usd": -228.47,
+    "first_pass_rows": [
+     {
+      "start_day": 36,
+      "start_t": 51840,
+      "pass_t": 52888,
+      "days_to_pass": 0.7278
+     },
+     {
+      "start_day": 42,
+      "start_t": 60480,
+      "pass_t": 84712,
+      "days_to_pass": 16.8278
+     },
+     {
+      "start_day": 94,
+      "start_t": 135360,
+      "pass_t": 163979,
+      "days_to_pass": 19.8743
+     },
+     {
+      "start_day": 102,
+      "start_t": 146880,
+      "pass_t": 162154,
+      "days_to_pass": 10.6069
+     },
+     {
+      "start_day": 104,
+      "start_t": 149760,
+      "pass_t": 162154,
+      "days_to_pass": 8.6069
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t10k"
+   },
+   {
+    "name": "neigh_2638",
+    "description": "mom>=2.02%/24m; 1h above 5m down h9-21 sp<=2.5% cd24; g+4.28% s-2.68% h806",
+    "label": "$10,000",
+    "start": 10000.0,
+    "contests_started": 67,
+    "contests_passed": 5,
+    "pass_rate_pct": 7.46,
+    "median_days_to_pass": 8.62,
+    "worst_days_to_pass": 12.6,
+    "runs_hitting_floor": 54,
+    "runs_no_target": 8,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 1200.0,
+    "net_paycheck_usd": 960.0,
+    "next_fee_usd": 250.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 338,
+    "mean_net_per_trade_pct": 0.0084,
+    "worst_single_loss_usd": -294.8,
+    "first_pass_rows": [
+     {
+      "start_day": 32,
+      "start_t": 46080,
+      "pass_t": 56862,
+      "days_to_pass": 7.4875
+     },
+     {
+      "start_day": 34,
+      "start_t": 48960,
+      "pass_t": 51352,
+      "days_to_pass": 1.6611
+     },
+     {
+      "start_day": 100,
+      "start_t": 144000,
+      "pass_t": 162150,
+      "days_to_pass": 12.6042
+     },
+     {
+      "start_day": 102,
+      "start_t": 146880,
+      "pass_t": 162176,
+      "days_to_pass": 10.6222
+     },
+     {
+      "start_day": 104,
+      "start_t": 149760,
+      "pass_t": 162176,
+      "days_to_pass": 8.6222
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t10k"
+   },
+   {
+    "name": "edge_3367",
+    "description": "mom>=1.88%/60m; 1h above 5m down 15m down h16-4 sp<=0.03% cd30; g+6.32% s-2.78% h90",
+    "label": "$10,000",
+    "start": 10000.0,
+    "contests_started": 67,
+    "contests_passed": 0,
+    "pass_rate_pct": 0.0,
+    "median_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "runs_hitting_floor": 42,
+    "runs_no_target": 25,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 1200.0,
+    "net_paycheck_usd": 960.0,
+    "next_fee_usd": 250.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 185,
+    "mean_net_per_trade_pct": 0.0411,
+    "worst_single_loss_usd": -285.7,
+    "first_pass_rows": [],
+    "first_double_rows": [],
+    "tier": "t10k"
+   }
+  ],
+  "t25k": [
+   {
+    "name": "live_rank1",
+    "description": "mom>=2.60%/24m; 1h above 5m down sp<=2.5% cd14; g+3.02% s-2.67% h1127",
+    "label": "$25,000",
+    "start": 25000.0,
+    "contests_started": 67,
+    "contests_passed": 27,
+    "pass_rate_pct": 40.3,
+    "median_days_to_pass": 32.44,
+    "worst_days_to_pass": 68.6,
+    "runs_hitting_floor": 36,
+    "runs_no_target": 4,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 3000.0,
+    "net_paycheck_usd": 2400.0,
+    "next_fee_usd": 1000.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 482,
+    "mean_net_per_trade_pct": 0.2022,
+    "worst_single_loss_usd": -687.75,
+    "first_pass_rows": [
+     {
+      "start_day": 0,
+      "start_t": 0,
+      "pass_t": 56191,
+      "days_to_pass": 39.0215
+     },
+     {
+      "start_day": 2,
+      "start_t": 2880,
+      "pass_t": 56191,
+      "days_to_pass": 37.0215
+     },
+     {
+      "start_day": 4,
+      "start_t": 5760,
+      "pass_t": 35384,
+      "days_to_pass": 20.5722
+     },
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 13246,
+      "days_to_pass": 3.1986
+     },
+     {
+      "start_day": 16,
+      "start_t": 23040,
+      "pass_t": 69751,
+      "days_to_pass": 32.4382
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t25k"
+   },
+   {
+    "name": "edge_1930",
+    "description": "spike>=1.39%/24m,pb>=1.06%; 1h above 4h above h13-21 sp<=0.2% cd30; g+2.02% s-0.47% h90",
+    "label": "$25,000",
+    "start": 25000.0,
+    "contests_started": 67,
+    "contests_passed": 25,
+    "pass_rate_pct": 37.31,
+    "median_days_to_pass": 37.61,
+    "worst_days_to_pass": 82.78,
+    "runs_hitting_floor": 32,
+    "runs_no_target": 10,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 3000.0,
+    "net_paycheck_usd": 2400.0,
+    "next_fee_usd": 1000.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 712,
+    "mean_net_per_trade_pct": -0.0262,
+    "worst_single_loss_usd": -165.25,
+    "first_pass_rows": [
+     {
+      "start_day": 30,
+      "start_t": 43200,
+      "pass_t": 162397,
+      "days_to_pass": 82.7757
+     },
+     {
+      "start_day": 32,
+      "start_t": 46080,
+      "pass_t": 162208,
+      "days_to_pass": 80.6444
+     },
+     {
+      "start_day": 34,
+      "start_t": 48960,
+      "pass_t": 162208,
+      "days_to_pass": 78.6444
+     },
+     {
+      "start_day": 36,
+      "start_t": 51840,
+      "pass_t": 162397,
+      "days_to_pass": 76.7757
+     },
+     {
+      "start_day": 44,
+      "start_t": 63360,
+      "pass_t": 162397,
+      "days_to_pass": 68.7757
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t25k"
+   },
+   {
+    "name": "neigh_3810",
+    "description": "mom>=2.48%/24m; 1h above 5m down sp<=2.5% cd56; g+3.36% s-2.70% h1301",
+    "label": "$25,000",
+    "start": 25000.0,
+    "contests_started": 67,
+    "contests_passed": 16,
+    "pass_rate_pct": 23.88,
+    "median_days_to_pass": 11.11,
+    "worst_days_to_pass": 66.6,
+    "runs_hitting_floor": 48,
+    "runs_no_target": 3,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 3000.0,
+    "net_paycheck_usd": 2400.0,
+    "next_fee_usd": 1000.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 439,
+    "mean_net_per_trade_pct": 0.1191,
+    "worst_single_loss_usd": -694.25,
+    "first_pass_rows": [
+     {
+      "start_day": 34,
+      "start_t": 48960,
+      "pass_t": 53022,
+      "days_to_pass": 2.8208
+     },
+     {
+      "start_day": 36,
+      "start_t": 51840,
+      "pass_t": 59696,
+      "days_to_pass": 5.4556
+     },
+     {
+      "start_day": 40,
+      "start_t": 57600,
+      "pass_t": 123278,
+      "days_to_pass": 45.6097
+     },
+     {
+      "start_day": 42,
+      "start_t": 60480,
+      "pass_t": 123278,
+      "days_to_pass": 43.6097
+     },
+     {
+      "start_day": 46,
+      "start_t": 66240,
+      "pass_t": 162148,
+      "days_to_pass": 66.6028
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t25k"
+   },
+   {
+    "name": "neigh_5697",
+    "description": "mom>=2.71%/24m; 1h above 5m down sp<=2.5% cd42; g+3.07% s-2.63% h754",
+    "label": "$25,000",
+    "start": 25000.0,
+    "contests_started": 67,
+    "contests_passed": 14,
+    "pass_rate_pct": 20.9,
+    "median_days_to_pass": 17.77,
+    "worst_days_to_pass": 41.63,
+    "runs_hitting_floor": 47,
+    "runs_no_target": 6,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 3000.0,
+    "net_paycheck_usd": 2400.0,
+    "next_fee_usd": 1000.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 446,
+    "mean_net_per_trade_pct": 0.1699,
+    "worst_single_loss_usd": -681.07,
+    "first_pass_rows": [
+     {
+      "start_day": 0,
+      "start_t": 0,
+      "pass_t": 59696,
+      "days_to_pass": 41.4556
+     },
+     {
+      "start_day": 2,
+      "start_t": 2880,
+      "pass_t": 59696,
+      "days_to_pass": 39.4556
+     },
+     {
+      "start_day": 4,
+      "start_t": 5760,
+      "pass_t": 59696,
+      "days_to_pass": 37.4556
+     },
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 56191,
+      "days_to_pass": 33.0215
+     },
+     {
+      "start_day": 12,
+      "start_t": 17280,
+      "pass_t": 59696,
+      "days_to_pass": 29.4556
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t25k"
+   },
+   {
+    "name": "edge_1334",
+    "description": "mom>=2.42%/24m; 1h above 5m down h9-21 sp<=2.5% cd15; g+4.53% s-3.10% h1440",
+    "label": "$25,000",
+    "start": 25000.0,
+    "contests_started": 67,
+    "contests_passed": 9,
+    "pass_rate_pct": 13.43,
+    "median_days_to_pass": 8.64,
+    "worst_days_to_pass": 18.64,
+    "runs_hitting_floor": 50,
+    "runs_no_target": 8,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 3000.0,
+    "net_paycheck_usd": 2400.0,
+    "next_fee_usd": 1000.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 255,
+    "mean_net_per_trade_pct": 0.2515,
+    "worst_single_loss_usd": -805.59,
+    "first_pass_rows": [
+     {
+      "start_day": 26,
+      "start_t": 37440,
+      "pass_t": 55897,
+      "days_to_pass": 12.8174
+     },
+     {
+      "start_day": 34,
+      "start_t": 48960,
+      "pass_t": 56205,
+      "days_to_pass": 5.0312
+     },
+     {
+      "start_day": 36,
+      "start_t": 51840,
+      "pass_t": 57750,
+      "days_to_pass": 4.1042
+     },
+     {
+      "start_day": 94,
+      "start_t": 135360,
+      "pass_t": 162198,
+      "days_to_pass": 18.6375
+     },
+     {
+      "start_day": 100,
+      "start_t": 144000,
+      "pass_t": 162198,
+      "days_to_pass": 12.6375
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t25k"
+   },
+   {
+    "name": "edge_6772",
+    "description": "spike>=1.85%/12m,pb>=0.30%; 4h above 5m up 15m up h13-21 sp<=0.5% cd60; g+1.52% s-3.32% h180",
+    "label": "$25,000",
+    "start": 25000.0,
+    "contests_started": 67,
+    "contests_passed": 9,
+    "pass_rate_pct": 13.43,
+    "median_days_to_pass": 19.7,
+    "worst_days_to_pass": 60.84,
+    "runs_hitting_floor": 49,
+    "runs_no_target": 9,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 3000.0,
+    "net_paycheck_usd": 2400.0,
+    "next_fee_usd": 1000.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 393,
+    "mean_net_per_trade_pct": -0.1836,
+    "worst_single_loss_usd": -850.25,
+    "first_pass_rows": [
+     {
+      "start_day": 52,
+      "start_t": 74880,
+      "pass_t": 162490,
+      "days_to_pass": 60.8403
+     },
+     {
+      "start_day": 54,
+      "start_t": 77760,
+      "pass_t": 162490,
+      "days_to_pass": 58.8403
+     },
+     {
+      "start_day": 56,
+      "start_t": 80640,
+      "pass_t": 162490,
+      "days_to_pass": 56.8403
+     },
+     {
+      "start_day": 58,
+      "start_t": 83520,
+      "pass_t": 162490,
+      "days_to_pass": 54.8403
+     },
+     {
+      "start_day": 98,
+      "start_t": 141120,
+      "pass_t": 162396,
+      "days_to_pass": 14.775
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t25k"
+   },
+   {
+    "name": "edge_868",
+    "description": "spike>=5.08%/120m,pb>=0.53%; 1h above 4h above 15m down h7-19 sp<=2.5% cd15; g+4.22% s-0.51% h45",
+    "label": "$25,000",
+    "start": 25000.0,
+    "contests_started": 67,
+    "contests_passed": 7,
+    "pass_rate_pct": 10.45,
+    "median_days_to_pass": 41.55,
+    "worst_days_to_pass": 47.55,
+    "runs_hitting_floor": 22,
+    "runs_no_target": 38,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 3000.0,
+    "net_paycheck_usd": 2400.0,
+    "next_fee_usd": 1000.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 648,
+    "mean_net_per_trade_pct": -0.0016,
+    "worst_single_loss_usd": -359.34,
+    "first_pass_rows": [
+     {
+      "start_day": 24,
+      "start_t": 34560,
+      "pass_t": 61318,
+      "days_to_pass": 18.5819
+     },
+     {
+      "start_day": 26,
+      "start_t": 37440,
+      "pass_t": 61287,
+      "days_to_pass": 16.5604
+     },
+     {
+      "start_day": 28,
+      "start_t": 40320,
+      "pass_t": 61239,
+      "days_to_pass": 14.5271
+     },
+     {
+      "start_day": 30,
+      "start_t": 43200,
+      "pass_t": 111676,
+      "days_to_pass": 47.5528
+     },
+     {
+      "start_day": 32,
+      "start_t": 46080,
+      "pass_t": 111617,
+      "days_to_pass": 45.5118
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t25k"
+   },
+   {
+    "name": "edge_4854",
+    "description": "mom>=0.84%/12m; 1h above 5m down 15m up h18-6 sp<=0.06% cd120; g+3.56% s-0.77% h1440",
+    "label": "$25,000",
+    "start": 25000.0,
+    "contests_started": 67,
+    "contests_passed": 4,
+    "pass_rate_pct": 5.97,
+    "median_days_to_pass": 8.13,
+    "worst_days_to_pass": 15.57,
+    "runs_hitting_floor": 61,
+    "runs_no_target": 2,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 3000.0,
+    "net_paycheck_usd": 2400.0,
+    "next_fee_usd": 1000.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 538,
+    "mean_net_per_trade_pct": -0.0101,
+    "worst_single_loss_usd": -235.97,
+    "first_pass_rows": [
+     {
+      "start_day": 0,
+      "start_t": 0,
+      "pass_t": 13153,
+      "days_to_pass": 9.134
+     },
+     {
+      "start_day": 2,
+      "start_t": 2880,
+      "pass_t": 13153,
+      "days_to_pass": 7.134
+     },
+     {
+      "start_day": 4,
+      "start_t": 5760,
+      "pass_t": 13153,
+      "days_to_pass": 5.134
+     },
+     {
+      "start_day": 56,
+      "start_t": 80640,
+      "pass_t": 103065,
+      "days_to_pass": 15.5729
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t25k"
+   },
+   {
+    "name": "neigh_2638",
+    "description": "mom>=2.02%/24m; 1h above 5m down h9-21 sp<=2.5% cd24; g+4.28% s-2.68% h806",
+    "label": "$25,000",
+    "start": 25000.0,
+    "contests_started": 67,
+    "contests_passed": 2,
+    "pass_rate_pct": 2.99,
+    "median_days_to_pass": 8.78,
+    "worst_days_to_pass": 12.62,
+    "runs_hitting_floor": 53,
+    "runs_no_target": 12,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 3000.0,
+    "net_paycheck_usd": 2400.0,
+    "next_fee_usd": 1000.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 338,
+    "mean_net_per_trade_pct": 0.0084,
+    "worst_single_loss_usd": -737.0,
+    "first_pass_rows": [
+     {
+      "start_day": 34,
+      "start_t": 48960,
+      "pass_t": 56080,
+      "days_to_pass": 4.9444
+     },
+     {
+      "start_day": 100,
+      "start_t": 144000,
+      "pass_t": 162176,
+      "days_to_pass": 12.6222
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t25k"
+   },
+   {
+    "name": "neigh_2357",
+    "description": "mom>=2.61%/24m; 1h above 5m down sp<=2.5% cd37; g+5.45% s-2.18% h1010",
+    "label": "$25,000",
+    "start": 25000.0,
+    "contests_started": 67,
+    "contests_passed": 1,
+    "pass_rate_pct": 1.49,
+    "median_days_to_pass": 20.89,
+    "worst_days_to_pass": 20.89,
+    "runs_hitting_floor": 60,
+    "runs_no_target": 6,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 3000.0,
+    "net_paycheck_usd": 2400.0,
+    "next_fee_usd": 1000.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 382,
+    "mean_net_per_trade_pct": 0.1341,
+    "worst_single_loss_usd": -568.68,
+    "first_pass_rows": [
+     {
+      "start_day": 94,
+      "start_t": 135360,
+      "pass_t": 165444,
+      "days_to_pass": 20.8917
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t25k"
+   },
+   {
+    "name": "edge_3367",
+    "description": "mom>=1.88%/60m; 1h above 5m down 15m down h16-4 sp<=0.03% cd30; g+6.32% s-2.78% h90",
+    "label": "$25,000",
+    "start": 25000.0,
+    "contests_started": 67,
+    "contests_passed": 0,
+    "pass_rate_pct": 0.0,
+    "median_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "runs_hitting_floor": 36,
+    "runs_no_target": 31,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 3000.0,
+    "net_paycheck_usd": 2400.0,
+    "next_fee_usd": 1000.0,
+    "covers_next_fee": true,
+    "trades_scheduled": 185,
+    "mean_net_per_trade_pct": 0.0411,
+    "worst_single_loss_usd": -714.25,
+    "first_pass_rows": [],
+    "first_double_rows": [],
+    "tier": "t25k"
+   }
+  ],
+  "t100k": [
+   {
+    "name": "edge_1334",
+    "description": "mom>=2.42%/24m; 1h above 5m down h9-21 sp<=2.5% cd15; g+4.53% s-3.10% h1440",
+    "label": "$100,000",
+    "start": 100000.0,
+    "contests_started": 67,
+    "contests_passed": 15,
+    "pass_rate_pct": 22.39,
+    "median_days_to_pass": 101.74,
+    "worst_days_to_pass": 121.74,
+    "runs_hitting_floor": 32,
+    "runs_no_target": 20,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 12000.0,
+    "net_paycheck_usd": 9600.0,
+    "next_fee_usd": null,
+    "covers_next_fee": false,
+    "trades_scheduled": 255,
+    "mean_net_per_trade_pct": 0.2515,
+    "worst_single_loss_usd": -1482.95,
+    "first_pass_rows": [
+     {
+      "start_day": 12,
+      "start_t": 17280,
+      "pass_t": 192580,
+      "days_to_pass": 121.7361
+     },
+     {
+      "start_day": 14,
+      "start_t": 20160,
+      "pass_t": 192580,
+      "days_to_pass": 119.7361
+     },
+     {
+      "start_day": 16,
+      "start_t": 23040,
+      "pass_t": 192580,
+      "days_to_pass": 117.7361
+     },
+     {
+      "start_day": 18,
+      "start_t": 25920,
+      "pass_t": 192580,
+      "days_to_pass": 115.7361
+     },
+     {
+      "start_day": 20,
+      "start_t": 28800,
+      "pass_t": 192580,
+      "days_to_pass": 113.7361
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t100k"
+   },
+   {
+    "name": "live_rank1",
+    "description": "mom>=2.60%/24m; 1h above 5m down sp<=2.5% cd14; g+3.02% s-2.67% h1127",
+    "label": "$100,000",
+    "start": 100000.0,
+    "contests_started": 67,
+    "contests_passed": 1,
+    "pass_rate_pct": 1.49,
+    "median_days_to_pass": 107.8,
+    "worst_days_to_pass": 107.8,
+    "runs_hitting_floor": 6,
+    "runs_no_target": 60,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 12000.0,
+    "net_paycheck_usd": 9600.0,
+    "next_fee_usd": null,
+    "covers_next_fee": false,
+    "trades_scheduled": 482,
+    "mean_net_per_trade_pct": 0.2022,
+    "worst_single_loss_usd": -2184.03,
+    "first_pass_rows": [
+     {
+      "start_day": 6,
+      "start_t": 8640,
+      "pass_t": 163869,
+      "days_to_pass": 107.7979
+     }
+    ],
+    "first_double_rows": [],
+    "tier": "t100k"
+   },
+   {
+    "name": "neigh_3810",
+    "description": "mom>=2.48%/24m; 1h above 5m down sp<=2.5% cd56; g+3.36% s-2.70% h1301",
+    "label": "$100,000",
+    "start": 100000.0,
+    "contests_started": 67,
+    "contests_passed": 0,
+    "pass_rate_pct": 0.0,
+    "median_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "runs_hitting_floor": 59,
+    "runs_no_target": 8,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 12000.0,
+    "net_paycheck_usd": 9600.0,
+    "next_fee_usd": null,
+    "covers_next_fee": false,
+    "trades_scheduled": 439,
+    "mean_net_per_trade_pct": 0.1191,
+    "worst_single_loss_usd": -2777.0,
+    "first_pass_rows": [],
+    "first_double_rows": [],
+    "tier": "t100k"
+   },
+   {
+    "name": "neigh_2357",
+    "description": "mom>=2.61%/24m; 1h above 5m down sp<=2.5% cd37; g+5.45% s-2.18% h1010",
+    "label": "$100,000",
+    "start": 100000.0,
+    "contests_started": 67,
+    "contests_passed": 0,
+    "pass_rate_pct": 0.0,
+    "median_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "runs_hitting_floor": 35,
+    "runs_no_target": 32,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 12000.0,
+    "net_paycheck_usd": 9600.0,
+    "next_fee_usd": null,
+    "covers_next_fee": false,
+    "trades_scheduled": 382,
+    "mean_net_per_trade_pct": 0.1341,
+    "worst_single_loss_usd": -2184.03,
+    "first_pass_rows": [],
+    "first_double_rows": [],
+    "tier": "t100k"
+   },
+   {
+    "name": "neigh_5697",
+    "description": "mom>=2.71%/24m; 1h above 5m down sp<=2.5% cd42; g+3.07% s-2.63% h754",
+    "label": "$100,000",
+    "start": 100000.0,
+    "contests_started": 67,
+    "contests_passed": 0,
+    "pass_rate_pct": 0.0,
+    "median_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "runs_hitting_floor": 38,
+    "runs_no_target": 29,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 12000.0,
+    "net_paycheck_usd": 9600.0,
+    "next_fee_usd": null,
+    "covers_next_fee": false,
+    "trades_scheduled": 446,
+    "mean_net_per_trade_pct": 0.1699,
+    "worst_single_loss_usd": -2708.32,
+    "first_pass_rows": [],
+    "first_double_rows": [],
+    "tier": "t100k"
+   },
+   {
+    "name": "neigh_2638",
+    "description": "mom>=2.02%/24m; 1h above 5m down h9-21 sp<=2.5% cd24; g+4.28% s-2.68% h806",
+    "label": "$100,000",
+    "start": 100000.0,
+    "contests_started": 67,
+    "contests_passed": 0,
+    "pass_rate_pct": 0.0,
+    "median_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "runs_hitting_floor": 46,
+    "runs_no_target": 21,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 12000.0,
+    "net_paycheck_usd": 9600.0,
+    "next_fee_usd": null,
+    "covers_next_fee": false,
+    "trades_scheduled": 338,
+    "mean_net_per_trade_pct": 0.0084,
+    "worst_single_loss_usd": -1287.9,
+    "first_pass_rows": [],
+    "first_double_rows": [],
+    "tier": "t100k"
+   },
+   {
+    "name": "edge_6772",
+    "description": "spike>=1.85%/12m,pb>=0.30%; 4h above 5m up 15m up h13-21 sp<=0.5% cd60; g+1.52% s-3.32% h180",
+    "label": "$100,000",
+    "start": 100000.0,
+    "contests_started": 67,
+    "contests_passed": 0,
+    "pass_rate_pct": 0.0,
+    "median_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "runs_hitting_floor": 38,
+    "runs_no_target": 29,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 12000.0,
+    "net_paycheck_usd": 9600.0,
+    "next_fee_usd": null,
+    "covers_next_fee": false,
+    "trades_scheduled": 393,
+    "mean_net_per_trade_pct": -0.1836,
+    "worst_single_loss_usd": -3132.24,
+    "first_pass_rows": [],
+    "first_double_rows": [],
+    "tier": "t100k"
+   },
+   {
+    "name": "edge_3367",
+    "description": "mom>=1.88%/60m; 1h above 5m down 15m down h16-4 sp<=0.03% cd30; g+6.32% s-2.78% h90",
+    "label": "$100,000",
+    "start": 100000.0,
+    "contests_started": 67,
+    "contests_passed": 0,
+    "pass_rate_pct": 0.0,
+    "median_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "runs_hitting_floor": 56,
+    "runs_no_target": 11,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 12000.0,
+    "net_paycheck_usd": 9600.0,
+    "next_fee_usd": null,
+    "covers_next_fee": false,
+    "trades_scheduled": 185,
+    "mean_net_per_trade_pct": 0.0411,
+    "worst_single_loss_usd": -2737.17,
+    "first_pass_rows": [],
+    "first_double_rows": [],
+    "tier": "t100k"
+   },
+   {
+    "name": "edge_868",
+    "description": "spike>=5.08%/120m,pb>=0.53%; 1h above 4h above 15m down h7-19 sp<=2.5% cd15; g+4.22% s-0.51% h45",
+    "label": "$100,000",
+    "start": 100000.0,
+    "contests_started": 67,
+    "contests_passed": 0,
+    "pass_rate_pct": 0.0,
+    "median_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "runs_hitting_floor": 4,
+    "runs_no_target": 63,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 12000.0,
+    "net_paycheck_usd": 9600.0,
+    "next_fee_usd": null,
+    "covers_next_fee": false,
+    "trades_scheduled": 648,
+    "mean_net_per_trade_pct": -0.0016,
+    "worst_single_loss_usd": -603.03,
+    "first_pass_rows": [],
+    "first_double_rows": [],
+    "tier": "t100k"
+   },
+   {
+    "name": "edge_1930",
+    "description": "spike>=1.39%/24m,pb>=1.06%; 1h above 4h above h13-21 sp<=0.2% cd30; g+2.02% s-0.47% h90",
+    "label": "$100,000",
+    "start": 100000.0,
+    "contests_started": 67,
+    "contests_passed": 0,
+    "pass_rate_pct": 0.0,
+    "median_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "runs_hitting_floor": 1,
+    "runs_no_target": 66,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 12000.0,
+    "net_paycheck_usd": 9600.0,
+    "next_fee_usd": null,
+    "covers_next_fee": false,
+    "trades_scheduled": 712,
+    "mean_net_per_trade_pct": -0.0262,
+    "worst_single_loss_usd": -548.0,
+    "first_pass_rows": [],
+    "first_double_rows": [],
+    "tier": "t100k"
+   },
+   {
+    "name": "edge_4854",
+    "description": "mom>=0.84%/12m; 1h above 5m down 15m up h18-6 sp<=0.06% cd120; g+3.56% s-0.77% h1440",
+    "label": "$100,000",
+    "start": 100000.0,
+    "contests_started": 67,
+    "contests_passed": 0,
+    "pass_rate_pct": 0.0,
+    "median_days_to_pass": null,
+    "worst_days_to_pass": null,
+    "runs_hitting_floor": 62,
+    "runs_no_target": 5,
+    "double_passes": 0,
+    "double_pass_rate_of_passes_pct": 0.0,
+    "double_pass_rate_of_starts_pct": 0.0,
+    "median_days_to_double_pass": null,
+    "paychecks_total": 0,
+    "gross_paycheck_usd": 12000.0,
+    "net_paycheck_usd": 9600.0,
+    "next_fee_usd": null,
+    "covers_next_fee": false,
+    "trades_scheduled": 538,
+    "mean_net_per_trade_pct": -0.0101,
+    "worst_single_loss_usd": -846.54,
+    "first_pass_rows": [],
+    "first_double_rows": [],
+    "tier": "t100k"
+   }
+  ]
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "push $0.05 plain": {
+  "pass_n": 26,
+  "fail_n": 50,
+  "unfin_n": 108,
+  "tries": 184,
+  "trades": 7824,
+  "net": 3124.43,
+  "per_trade": 0.4,
+  "worst": -4.46,
+  "worst_dd": 116.26,
+  "med_days": 2.1,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    4,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    22,
+    58
+   ]
+  },
+  "label": "push $0.05 plain"
+ },
+ "push $0.10 plain": {
+  "pass_n": 26,
+  "fail_n": 50,
+  "unfin_n": 108,
+  "tries": 184,
+  "trades": 7824,
+  "net": 3124.43,
+  "per_trade": 0.4,
+  "worst": -4.46,
+  "worst_dd": 116.26,
+  "med_days": 2.1,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    4,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    22,
+    58
+   ]
+  },
+  "label": "push $0.10 plain"
+ },
+ "push $0.25 plain": {
+  "pass_n": 26,
+  "fail_n": 50,
+  "unfin_n": 108,
+  "tries": 184,
+  "trades": 7824,
+  "net": 3124.43,
+  "per_trade": 0.4,
+  "worst": -4.46,
+  "worst_dd": 116.26,
+  "med_days": 2.1,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    4,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    22,
+    58
+   ]
+  },
+  "label": "push $0.25 plain"
+ },
+ "push $0.50 plain": {
+  "pass_n": 26,
+  "fail_n": 50,
+  "unfin_n": 108,
+  "tries": 184,
+  "trades": 7824,
+  "net": 3124.43,
+  "per_trade": 0.4,
+  "worst": -4.46,
+  "worst_dd": 116.26,
+  "med_days": 2.1,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    4,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    22,
+    58
+   ]
+  },
+  "label": "push $0.50 plain"
+ },
+ "push $1.00 plain": {
+  "pass_n": 26,
+  "fail_n": 50,
+  "unfin_n": 108,
+  "tries": 184,
+  "trades": 7824,
+  "net": 3124.43,
+  "per_trade": 0.4,
+  "worst": -4.46,
+  "worst_dd": 116.26,
+  "med_days": 2.1,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    4,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    22,
+    58
+   ]
+  },
+  "label": "push $1.00 plain"
+ },
+ "push $0.05 + arm 0.15%": {
+  "pass_n": 27,
+  "fail_n": 40,
+  "unfin_n": 117,
+  "tries": 184,
+  "trades": 9152,
+  "net": 3122.02,
+  "per_trade": 0.34,
+  "worst": -4.58,
+  "worst_dd": 108.33,
+  "med_days": 2.24,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    6,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    21,
+    58
+   ]
+  },
+  "label": "push $0.05 + arm 0.15%"
+ },
+ "push $0.10 + arm 0.15%": {
+  "pass_n": 27,
+  "fail_n": 40,
+  "unfin_n": 117,
+  "tries": 184,
+  "trades": 9129,
+  "net": 3110.8,
+  "per_trade": 0.34,
+  "worst": -4.57,
+  "worst_dd": 109.83,
+  "med_days": 2.24,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    6,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    21,
+    58
+   ]
+  },
+  "label": "push $0.10 + arm 0.15%"
+ },
+ "push $0.25 + arm 0.15%": {
+  "pass_n": 25,
+  "fail_n": 39,
+  "unfin_n": 120,
+  "tries": 184,
+  "trades": 9273,
+  "net": 3033.71,
+  "per_trade": 0.33,
+  "worst": -4.56,
+  "worst_dd": 111.33,
+  "med_days": 2.24,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    4,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    21,
+    58
+   ]
+  },
+  "label": "push $0.25 + arm 0.15%"
+ },
+ "push $0.50 + arm 0.15%": {
+  "pass_n": 26,
+  "fail_n": 39,
+  "unfin_n": 119,
+  "tries": 184,
+  "trades": 9138,
+  "net": 3051.26,
+  "per_trade": 0.33,
+  "worst": -4.56,
+  "worst_dd": 81.93,
+  "med_days": 2.26,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    4,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    22,
+    58
+   ]
+  },
+  "label": "push $0.50 + arm 0.15%"
+ },
+ "push $1.00 + arm 0.15%": {
+  "pass_n": 26,
+  "fail_n": 44,
+  "unfin_n": 114,
+  "tries": 184,
+  "trades": 8857,
+  "net": 3033.13,
+  "per_trade": 0.34,
+  "worst": -4.43,
+  "worst_dd": 89.15,
+  "med_days": 2.04,
+  "per_tape": {
+   "1m-aug": [
+    0,
+    70
+   ],
+   "1m-sep": [
+    6,
+    50
+   ],
+   "1m-dec": [
+    0,
+    6
+   ],
+   "5m-junnov": [
+    20,
+    58
+   ]
+  },
+  "label": "push $1.00 + arm 0.15%"
+ }
+}

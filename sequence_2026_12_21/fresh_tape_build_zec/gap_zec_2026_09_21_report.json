@@ -1,0 +1,138 @@
+{
+  "window_start_utc": "2026-09-21T00:00:00+00:00",
+  "window_end_exclusive_utc": "2026-12-23T01:30:00+00:00",
+  "last_bar_utc": "2026-12-23T01:29:00+00:00",
+  "source": "Kraken public Trades (https://api.kraken.com/0/public/Trades)",
+  "files": {
+    "tape": "race_bars_gap_zec_2026_09_21.npz",
+    "work_db": "ohlcv1m_zec_gap_2026_09_21.db",
+    "meta": "race_tape_gap_zec_2026_09_21.json",
+    "gaps": "gap_zec_2026_09_21_report.json"
+  },
+  "per_coin": {
+    "ZECUSD": {
+      "first_utc": "2026-09-21T00:00:00+00:00",
+      "last_utc": "2026-12-23T01:29:00+00:00",
+      "first_ts": 1789948800,
+      "last_ts": 1797989340,
+      "bars": 127111,
+      "expected_minutes": 134010,
+      "missing_minutes": 6899,
+      "gap_count": 5773,
+      "gaps_ge_5m": 19,
+      "gaps_ge_60m": 0,
+      "longest_gap": {
+        "start_utc": "2026-10-30T02:23:00+00:00",
+        "end_utc": "2026-10-30T03:13:00+00:00",
+        "minutes": 51
+      },
+      "zero_bar_hours": 0,
+      "zero_bar_hour_list": [],
+      "gaps_ge_60m_list": [],
+      "dense_zero_missing_minutes": true
+    }
+  },
+  "gaps": {
+    "ZECUSD": {
+      "gaps_ge_5m": [
+        {
+          "start_utc": "2026-10-01T07:01:00+00:00",
+          "end_utc": "2026-10-01T07:07:00+00:00",
+          "minutes": 7
+        },
+        {
+          "start_utc": "2026-10-04T21:28:00+00:00",
+          "end_utc": "2026-10-04T21:32:00+00:00",
+          "minutes": 5
+        },
+        {
+          "start_utc": "2026-10-10T10:08:00+00:00",
+          "end_utc": "2026-10-10T10:13:00+00:00",
+          "minutes": 6
+        },
+        {
+          "start_utc": "2026-10-11T04:41:00+00:00",
+          "end_utc": "2026-10-11T04:45:00+00:00",
+          "minutes": 5
+        },
+        {
+          "start_utc": "2026-10-11T06:05:00+00:00",
+          "end_utc": "2026-10-11T06:11:00+00:00",
+          "minutes": 7
+        },
+        {
+          "start_utc": "2026-10-11T06:19:00+00:00",
+          "end_utc": "2026-10-11T06:24:00+00:00",
+          "minutes": 6
+        },
+        {
+          "start_utc": "2026-10-15T07:01:00+00:00",
+          "end_utc": "2026-10-15T07:06:00+00:00",
+          "minutes": 6
+        },
+        {
+          "start_utc": "2026-10-17T01:37:00+00:00",
+          "end_utc": "2026-10-17T01:41:00+00:00",
+          "minutes": 5
+        },
+        {
+          "start_utc": "2026-10-25T08:41:00+00:00",
+          "end_utc": "2026-10-25T08:45:00+00:00",
+          "minutes": 5
+        },
+        {
+          "start_utc": "2026-10-25T10:49:00+00:00",
+          "end_utc": "2026-10-25T10:53:00+00:00",
+          "minutes": 5
+        },
+        {
+          "start_utc": "2026-10-27T11:34:00+00:00",
+          "end_utc": "2026-10-27T11:38:00+00:00",
+          "minutes": 5
+        },
+        {
+          "start_utc": "2026-10-29T08:01:00+00:00",
+          "end_utc": "2026-10-29T08:08:00+00:00",
+          "minutes": 8
+        },
+        {
+          "start_utc": "2026-10-30T02:23:00+00:00",
+          "end_utc": "2026-10-30T03:13:00+00:00",
+          "minutes": 51
+        },
+        {
+          "start_utc": "2026-11-17T08:01:00+00:00",
+          "end_utc": "2026-11-17T08:09:00+00:00",
+          "minutes": 9
+        },
+        {
+          "start_utc": "2026-12-10T08:16:00+00:00",
+          "end_utc": "2026-12-10T08:22:00+00:00",
+          "minutes": 7
+        },
+        {
+          "start_utc": "2026-12-15T08:16:00+00:00",
+          "end_utc": "2026-12-15T08:38:00+00:00",
+          "minutes": 23
+        },
+        {
+          "start_utc": "2026-12-17T05:33:00+00:00",
+          "end_utc": "2026-12-17T05:37:00+00:00",
+          "minutes": 5
+        },
+        {
+          "start_utc": "2026-12-17T08:16:00+00:00",
+          "end_utc": "2026-12-17T08:20:00+00:00",
+          "minutes": 5
+        },
+        {
+          "start_utc": "2026-12-20T11:03:00+00:00",
+          "end_utc": "2026-12-20T11:07:00+00:00",
+          "minutes": 5
+        }
+      ],
+      "zero_bar_hours": []
+    }
+  },
+  "overlap_day_check": null
+}

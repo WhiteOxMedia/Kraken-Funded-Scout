@@ -1,0 +1,91 @@
+{
+  "last_cycle": "2026-12-15T11:50:22.271396+00:00",
+  "promotion": {
+    "at": "2026-12-15T11:55:04.462752+00:00",
+    "action": "keep",
+    "old_setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 25,
+        "mv": 0.025
+      },
+      "push_usd": 0.5,
+      "goal": 0.065,
+      "stop": 0.004,
+      "trail": null,
+      "hold": 60,
+      "partial": "half1",
+      "ladder": "trail2",
+      "risk_mode": "percent",
+      "risk_value": 0.01,
+      "gate": "vol_confirm",
+      "floor_lock": "none"
+    },
+    "new_setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 25,
+        "mv": 0.025
+      },
+      "push_usd": 0.5,
+      "goal": 0.065,
+      "stop": 0.004,
+      "trail": null,
+      "hold": 60,
+      "partial": "half1",
+      "ladder": "trail2",
+      "risk_mode": "percent",
+      "risk_value": 0.01,
+      "gate": "vol_confirm",
+      "floor_lock": "none"
+    },
+    "live_before": {
+      "family": "thrust",
+      "params": {
+        "mins": 25,
+        "mv": 0.025
+      },
+      "push_usd": 0.5,
+      "goal": 0.065,
+      "stop": 0.004,
+      "trail": null,
+      "hold": 60,
+      "partial": "half1",
+      "ladder": "trail2",
+      "risk_mode": "percent",
+      "risk_value": 0.01,
+      "gate": "vol_confirm",
+      "floor_lock": "none"
+    },
+    "live_after": {
+      "family": "thrust",
+      "params": {
+        "mins": 25,
+        "mv": 0.025
+      },
+      "push_usd": 0.5,
+      "goal": 0.065,
+      "stop": 0.004,
+      "trail": null,
+      "hold": 60,
+      "partial": "half1",
+      "ladder": "trail2",
+      "risk_mode": "percent",
+      "risk_value": 0.01,
+      "gate": "vol_confirm",
+      "floor_lock": "none"
+    },
+    "numbers": {
+      "fit_passes": 169,
+      "unseen_passes": 12,
+      "beats_shuffled_control": true,
+      "trades": 5052,
+      "row_index": 243807289878,
+      "source": "race_grid_results.jsonl"
+    },
+    "note": "Promotion applies to new signals only. Open trades keep their exit plan. Human still taps trades in the app."
+  },
+  "rows_ranked": 498,
+  "round": 5,
+  "offset": 406
+}

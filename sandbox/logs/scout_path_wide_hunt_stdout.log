@@ -1,0 +1,50 @@
+2026-12-21 19:31:34Z start wide hunt contest=54 eligible=19 dropped=35 tasks=38 shuffles=20 workers=10
+2026-12-21 19:32:36Z pair BTCUSD|hump survivor=True stage=1_push tune=61.44 test=113.81 shuf=111.27 error=None seconds=54.2
+2026-12-21 19:33:51Z pair ETHUSD|hump survivor=False stage=4_confidence tune=33.55 test=32.3 shuf=45.4 error=None seconds=128.6
+2026-12-21 19:34:45Z pair HBARUSD|hump survivor=False stage=4_confidence tune=-16.9 test=-52.9 shuf=8.62 error=None seconds=128.7
+2026-12-21 19:34:46Z pair BTCUSD|dip survivor=False stage=4_confidence tune=72.91 test=-53.03 shuf=105.85 error=None seconds=183.8
+2026-12-21 19:35:41Z pair ETHUSD|dip survivor=True stage=3_trail tune=202.11 test=255.86 shuf=213.85 error=None seconds=238.6
+2026-12-21 19:35:49Z pair ARBUSD|hump survivor=False stage=4_confidence tune=14.45 test=0.58 shuf=26.98 error=None seconds=246.1
+2026-12-21 19:36:06Z pair ARBUSD|dip survivor=False stage=4_confidence tune=-18.01 test=-68.28 shuf=33.23 error=None seconds=256.6
+2026-12-21 19:36:29Z pair HBARUSD|dip survivor=True stage=3_trail tune=165.05 test=100.38 shuf=34.94 error=None seconds=157.6
+2026-12-21 19:37:28Z pair AVAXUSD|hump survivor=True stage=4_confidence tune=6.62 test=69.54 shuf=41.0 error=None seconds=338.7
+2026-12-21 19:39:34Z pair SOLUSD|hump survivor=False stage=4_confidence tune=7.0 test=15.68 shuf=65.47 error=None seconds=232.8
+2026-12-21 19:41:08Z pair ADAUSD|hump survivor=False stage=4_confidence tune=-42.44 test=-24.45 shuf=91.54 error=None seconds=557.2
+2026-12-21 19:41:11Z pair AVAXUSD|dip survivor=False stage=4_confidence tune=-71.51 test=89.5 shuf=120.12 error=None seconds=560.7
+2026-12-21 19:41:14Z pair NEARUSD|dip survivor=False stage=4_confidence tune=16.92 test=-46.07 shuf=149.6 error=None seconds=387.2
+2026-12-21 19:41:34Z pair SOLUSD|dip survivor=True stage=3_trail tune=295.75 test=245.65 shuf=222.41 error=None seconds=345.4
+2026-12-21 19:41:57Z pair ADAUSD|dip survivor=False stage=4_confidence tune=-1.56 test=-4.75 shuf=207.42 error=None seconds=605.9
+2026-12-21 19:42:16Z pair XRPUSD|hump survivor=False stage=4_confidence tune=10.37 test=9.18 shuf=69.78 error=None seconds=287.9
+2026-12-21 19:42:31Z pair UNIUSD|dip survivor=False stage=4_confidence tune=-150.81 test=199.14 shuf=200.86 error=None seconds=362.3
+2026-12-21 19:42:53Z pair NEARUSD|hump survivor=False stage=4_confidence tune=3.29 test=-35.12 shuf=48.77 error=None seconds=487.7
+2026-12-21 19:42:55Z pair TRXUSD|hump survivor=False stage=4_confidence tune=3.44 test=0.0 shuf=0.0 error=None seconds=23.4
+2026-12-21 19:43:29Z pair XRPUSD|dip survivor=False stage=4_confidence tune=-0.72 test=196.87 shuf=151.84 error=None seconds=234.3
+2026-12-21 19:43:33Z pair TRXUSD|dip survivor=False stage=4_confidence tune=-5.35 test=0.0 shuf=0.0 error=None seconds=40.1
+2026-12-21 19:45:46Z pair ALGOUSD|dip survivor=False stage=4_confidence tune=286.33 test=-102.13 shuf=94.08 error=None seconds=275.4
+2026-12-21 19:46:21Z pair ALGOUSD|hump survivor=False stage=4_confidence tune=136.16 test=-23.21 shuf=43.05 error=None seconds=313.3
+2026-12-21 19:46:52Z pair SUIUSD|dip survivor=False stage=4_confidence tune=-3.02 test=22.39 shuf=138.65 error=None seconds=317.0
+2026-12-21 19:47:12Z pair SUIUSD|hump survivor=False stage=4_confidence tune=11.35 test=-19.06 shuf=90.28 error=None seconds=358.5
+2026-12-21 19:47:23Z pair FARTCOINUSD|dip survivor=False stage=4_confidence tune=45.28 test=1.19 shuf=102.68 error=None seconds=234.4
+2026-12-21 19:48:12Z pair PUMPUSD|dip survivor=None stage=None tune=None test=None shuf=None error=PermissionError: [Errno 13] Permission denied: 'C:\\Users\\birds\\Workspace\\kraken_scout\\contest_watch.json' seconds=48.7
+2026-12-21 19:48:12Z pair PUMPUSD|hump survivor=None stage=None tune=None test=None shuf=None error=PermissionError: [Errno 13] Permission denied: 'C:\\Users\\birds\\Workspace\\kraken_scout\\contest_watch.json' seconds=59.7
+2026-12-21 19:48:12Z pair PENGUUSD|hump survivor=None stage=None tune=None test=None shuf=None error=PermissionError: [Errno 13] Permission denied: 'C:\\Users\\birds\\Workspace\\kraken_scout\\contest_watch.json' seconds=110.8
+2026-12-21 19:48:23Z pair UNIUSD|hump survivor=True stage=4_confidence tune=28.18 test=115.17 shuf=71.35 error=None seconds=737.2
+2026-12-21 19:49:35Z pair HYPEUSD|hump survivor=False stage=4_confidence tune=-15.26 test=34.57 shuf=77.25 error=None seconds=362.2
+2026-12-21 19:49:40Z pair FARTCOINUSD|hump survivor=False stage=4_confidence tune=-0.94 test=-26.49 shuf=20.97 error=None seconds=405.6
+2026-12-21 19:50:21Z pair PENGUUSD|dip survivor=False stage=4_confidence tune=16.74 test=-19.45 shuf=31.05 error=None seconds=209.6
+2026-12-21 19:50:43Z pair TAOUSD|hump survivor=False stage=4_confidence tune=5.85 test=105.48 shuf=116.41 error=None seconds=525.5
+2026-12-21 19:50:58Z pair TAOUSD|dip survivor=False stage=4_confidence tune=49.25 test=-136.57 shuf=148.07 error=None seconds=522.2
+2026-12-21 19:51:34Z pair HYPEUSD|dip survivor=False stage=4_confidence tune=20.06 test=33.87 shuf=141.66 error=None seconds=347.6
+2026-12-21 19:53:29Z pair ZECUSD|dip survivor=False stage=4_confidence tune=108.22 test=-14.15 shuf=144.6 error=None seconds=316.5
+2026-12-21 19:55:04Z pair ZECUSD|hump survivor=False stage=4_confidence tune=46.41 test=53.66 shuf=148.95 error=None seconds=411.6
+Traceback (most recent call last):
+  File "C:\Users\birds\Workspace\scout_sandbox\scout_path_wide_hunt_2026_12_21.py", line 607, in <module>
+    log(f"done wide hunt pairs={len(results)} survivors={len(doc['survivors'])} "
+    ^^^^^^
+  File "C:\Users\birds\Workspace\scout_sandbox\scout_path_wide_hunt_2026_12_21.py", line 580, in main
+    "stage": r["selected_stage"]}
+                 ^^^^^^^^^^^^^^^^
+  File "C:\Users\birds\Workspace\scout_sandbox\scout_path_wide_hunt_2026_12_21.py", line 442, in build_report
+    lines.append("|---|---|---:|---:|---|---:|---:|---:|---:|---|")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__

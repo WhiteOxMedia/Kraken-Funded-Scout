@@ -1,0 +1,29 @@
+2026-12-21 21:02:27Z watch-list paper books start pid=15240 books=3 loop=15.0s
+2026-12-21 21:02:27Z book champ_susd_dip_2pct_0p25pct_g3_s1p5_h120 SUSD push=$0.10 window=console trail=none conf=None thin=False
+2026-12-21 21:02:27Z book champ_xrp_up_3pct_0p5pct_racer_exits XRPUSD push=$0.10 window=console trail=none conf=None thin=False
+2026-12-21 21:02:27Z book champ_aixbt_dip_3pct_0p5pct_g3_s1p5_h60 AIXBTUSD push=$0.10 window=console trail=none conf=None thin=False
+2026-12-21 21:02:27Z start champ_susd_dip_2pct_0p25pct_g3_s1p5_h120 SUSD push=$0.10 window=console trail=none conf=None balance=$1000
+2026-12-21 21:02:27Z start champ_xrp_up_3pct_0p5pct_racer_exits XRPUSD push=$0.10 window=console trail=none conf=None balance=$1000
+2026-12-21 21:02:28Z start champ_aixbt_dip_3pct_0p5pct_g3_s1p5_h60 AIXBTUSD push=$0.10 window=console trail=none conf=None balance=$1000
+2026-12-21 21:07:22Z watch-list paper books start pid=29488 books=3 loop=15.0s
+2026-12-21 21:07:22Z book champ_susd_dip_2pct_0p25pct_g3_s1p5_h120 SUSD push=$0.10 window=console trail=none conf=None thin=False
+2026-12-21 21:07:22Z book champ_xrp_up_3pct_0p5pct_racer_exits XRPUSD push=$0.10 window=console trail=none conf=None thin=False
+2026-12-21 21:07:22Z book champ_aixbt_dip_3pct_0p5pct_g3_s1p5_h60 AIXBTUSD push=$0.10 window=console trail=none conf=None thin=False
+2026-12-21 21:36:19Z watch-list paper books start pid=7544 books=4 loop=15.0s
+2026-12-21 21:36:19Z book champ_xrp_up_3pct_0p5pct_racer_exits XRPUSD push=$0.10 window=console trail=none conf=None thin=False
+2026-12-21 21:36:19Z book champ_v2_ldo_dip_1pct_0p5pct_cd240_g3_s1p5_h120_half_trail LDOUSD push=$0.10 window=console trail=after_goal conf=None thin=False
+2026-12-21 21:36:19Z book champ_v2_trump_up_1pct_1pct_cd240_g8_s2p5_h240_half_trail TRUMPUSD push=$0.10 window=console trail=after_goal conf=None thin=False
+2026-12-21 21:36:19Z book champ_v2_etc_dip_1pct_1pct_cd60_g5_s1p5_h240_half_trail ETCUSD push=$0.10 window=console trail=after_goal conf=None thin=False
+2026-12-21 21:36:20Z start champ_v2_ldo_dip_1pct_0p5pct_cd240_g3_s1p5_h120_half_trail LDOUSD push=$0.10 window=console trail=after_goal conf=None balance=$1000
+2026-12-21 21:36:20Z start champ_v2_trump_up_1pct_1pct_cd240_g8_s2p5_h240_half_trail TRUMPUSD push=$0.10 window=console trail=after_goal conf=None balance=$1000
+2026-12-21 21:36:20Z start champ_v2_etc_dip_1pct_1pct_cd60_g5_s1p5_h240_half_trail ETCUSD push=$0.10 window=console trail=after_goal conf=None balance=$1000
+2026-12-21 21:37:54Z watch-list paper books start pid=29660 books=4 loop=15.0s
+2026-12-21 21:37:54Z book champ_xrp_up_3pct_0p5pct_racer_exits XRPUSD push=$0.10 window=console trail=none conf=None thin=False
+2026-12-21 21:37:54Z book champ_v2_ldo_dip_1pct_0p5pct_cd240_g3_s1p5_h120_half_trail LDOUSD push=$0.10 window=console trail=after_goal conf=None thin=False
+2026-12-21 21:37:54Z book champ_v2_trump_up_1pct_1pct_cd240_g8_s2p5_h240_half_trail TRUMPUSD push=$0.10 window=console trail=after_goal conf=None thin=False
+2026-12-21 21:37:54Z book champ_v2_etc_dip_1pct_1pct_cd60_g5_s1p5_h240_half_trail ETCUSD push=$0.10 window=console trail=after_goal conf=None thin=False
+2026-12-21 22:02:40Z start champ_v2_etc_dip_1pct_1pct_cd60_g5_s1p5_h240_half_trail ETCUSD push=$0.10 window=console trail=after_goal conf=None balance=$1000
+2026-12-21 22:03:18Z watch-list paper books start pid=4444 books=3 loop=15.0s
+2026-12-21 22:03:18Z book champ_xrp_up_3pct_0p5pct_racer_exits XRPUSD push=$0.10 window=console trail=none conf=None thin=False
+2026-12-21 22:03:18Z book champ_v2_ldo_dip_1pct_0p5pct_cd240_g3_s1p5_h120_half_trail LDOUSD push=$0.10 window=console trail=after_goal conf=None thin=False
+2026-12-21 22:03:18Z book champ_v2_trump_up_1pct_1pct_cd240_g8_s2p5_h240_half_trail TRUMPUSD push=$0.10 window=console trail=after_goal conf=None thin=False

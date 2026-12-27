@@ -1,0 +1,150 @@
+{
+  "format": "scout_exit_sweep_spec_v1",
+  "job_id": "job_20261215T170707_group_speed",
+  "shard": 274,
+  "version_ids": [
+    "single_g1p50_s0p55_h180",
+    "single_g1p50_s0p75_h60",
+    "single_g1p50_s0p75_h180",
+    "single_g1p50_s1p00_h60",
+    "single_g1p50_s1p00_h180",
+    "single_g2p00_s0p28_h60",
+    "single_g2p00_s0p28_h180",
+    "single_g2p00_s0p40_h60",
+    "single_g2p00_s0p40_h180",
+    "single_g2p00_s0p55_h60",
+    "single_g2p00_s0p55_h180",
+    "single_g2p00_s0p75_h60",
+    "single_g2p00_s0p75_h180",
+    "single_g2p00_s1p00_h60"
+  ],
+  "versions": [
+    {
+      "version": "single_g1p50_s0p55_h180",
+      "style": "single",
+      "goal": 0.015,
+      "stop": 0.0055,
+      "trail": null,
+      "hold": 180
+    },
+    {
+      "version": "single_g1p50_s0p75_h60",
+      "style": "single",
+      "goal": 0.015,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 60
+    },
+    {
+      "version": "single_g1p50_s0p75_h180",
+      "style": "single",
+      "goal": 0.015,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180
+    },
+    {
+      "version": "single_g1p50_s1p00_h60",
+      "style": "single",
+      "goal": 0.015,
+      "stop": 0.01,
+      "trail": null,
+      "hold": 60
+    },
+    {
+      "version": "single_g1p50_s1p00_h180",
+      "style": "single",
+      "goal": 0.015,
+      "stop": 0.01,
+      "trail": null,
+      "hold": 180
+    },
+    {
+      "version": "single_g2p00_s0p28_h60",
+      "style": "single",
+      "goal": 0.02,
+      "stop": 0.0028,
+      "trail": null,
+      "hold": 60
+    },
+    {
+      "version": "single_g2p00_s0p28_h180",
+      "style": "single",
+      "goal": 0.02,
+      "stop": 0.0028,
+      "trail": null,
+      "hold": 180
+    },
+    {
+      "version": "single_g2p00_s0p40_h60",
+      "style": "single",
+      "goal": 0.02,
+      "stop": 0.004,
+      "trail": null,
+      "hold": 60
+    },
+    {
+      "version": "single_g2p00_s0p40_h180",
+      "style": "single",
+      "goal": 0.02,
+      "stop": 0.004,
+      "trail": null,
+      "hold": 180
+    },
+    {
+      "version": "single_g2p00_s0p55_h60",
+      "style": "single",
+      "goal": 0.02,
+      "stop": 0.0055,
+      "trail": null,
+      "hold": 60
+    },
+    {
+      "version": "single_g2p00_s0p55_h180",
+      "style": "single",
+      "goal": 0.02,
+      "stop": 0.0055,
+      "trail": null,
+      "hold": 180
+    },
+    {
+      "version": "single_g2p00_s0p75_h60",
+      "style": "single",
+      "goal": 0.02,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 60
+    },
+    {
+      "version": "single_g2p00_s0p75_h180",
+      "style": "single",
+      "goal": 0.02,
+      "stop": 0.0075,
+      "trail": null,
+      "hold": 180
+    },
+    {
+      "version": "single_g2p00_s1p00_h60",
+      "style": "single",
+      "goal": 0.02,
+      "stop": 0.01,
+      "trail": null,
+      "hold": 60
+    }
+  ],
+  "window": "back_unseen",
+  "unseen_days": 224,
+  "read_days_92_122": false,
+  "entry": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.025
+    },
+    "push_usd": 0.1,
+    "gate": "btc_trend",
+    "coins": "all 13",
+    "timing": null
+  },
+  "include_audit_at_100": false
+}
