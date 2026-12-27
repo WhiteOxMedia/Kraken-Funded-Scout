@@ -6,7 +6,7 @@ What must be true, in the order the live system relies on it:
   3. the cooldown RESET clears the block by itself and resumes at probe size,
      so the guard is a brake, never a latch;
   4. the first win restores full size;
-  5. a drawdown trip fires on the booked balance and its own cooldown;
+  5. a drawdown trip fires on the booked balance from its BALANCE PEAK and its own cooldown;
   6. the live entry path actually calls the gate, and the two live booking
      paths actually call the recorder.
 
@@ -158,3 +158,23 @@ def test_live_entry_points_trip_on_drawdown(path, cfg):
                          cfg=cfg, path=path, now=T0 + timedelta(minutes=1))
     assert gate["blocked"] is True, "a drawdown trip is invisible to the live gate"
     assert "drawdown" in gate["reason"]
+
+
+def test_drawdown_from_peak_trips_after_a_win(path, cfg):
+    """Dec 27 (Anthony): drawdown is measured from the balance PEAK.
+
+    A win raises the peak; a give-back from that peak trips even while the
+    balance is still above the contest start (the old from-start code saw 0%).
+    """
+    g = sg.load_guard(cfg=cfg, path=path)
+    g.on_trade(+100.0, START + 100.0, START, now=T0)
+    gate = g.assess(START + 100.0, START, now=T0 + timedelta(minutes=1))
+    assert gate["blocked"] is False
+    assert gate["peak_balance"] == pytest.approx(START + 100.0)
+    # 0.9% of START below the peak = $9; balance 1090.0 is still +9% over start
+    dd_usd = START * cfg.survival_guard_dd_trip_pct / 100.0
+    g.on_trade(-dd_usd, START + 100.0 - dd_usd, START, now=T0 + timedelta(minutes=2))
+    gate = g.assess(START + 100.0 - dd_usd, START, now=T0 + timedelta(minutes=3))
+    assert gate["blocked"] is True
+    assert "drawdown" in gate["reason"]
+    assert gate["drawdown_pct"] >= cfg.survival_guard_dd_trip_pct - 1e-6

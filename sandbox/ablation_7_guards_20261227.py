@@ -731,7 +731,7 @@ def main():
         "tiers_ranked": list(TIERS),
         "tier_100k_status": "INSUFFICIENT_SAMPLE (reported in rows; never ranked)",
         "model_notes": [
-            "survival guard drawdown modeled from balance peak (% of start); committed survival_guard.py uses (start-balance)/start",
+            "survival guard drawdown modeled from balance peak (% of start); committed survival_guard.py now matches this (peak_balance, 2026-12-27)",
             "advisory guard = 10% entry size while paused (live wiring); blocking = entry refused while paused; probe 0.5x after clock",
             "worth floor auto-dial factors neutral 1.0 on tape; effective=clamp(base,.10,.40), base 0=OFF; weakened resize capped 1.0x",
             "push fills on 1m high >= pick*(1+X%); fill=max(open, threshold); unfilled pick dropped at expiry",

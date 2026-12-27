@@ -29,13 +29,13 @@ Built on `sandbox/replay_funded_tuned_policy_ab_2026_12_25.py`: same 1m tape (N=
 
 ## Model notes and limits
 
-- survival guard drawdown modeled from balance peak (% of start); committed survival_guard.py uses (start-balance)/start
+- survival guard drawdown modeled from balance peak (% of start); committed survival_guard.py now matches this (peak_balance, 2026-12-27)
 - advisory guard = 10% entry size while paused (live wiring); blocking = entry refused while paused; probe 0.5x after clock
 - worth floor auto-dial factors neutral 1.0 on tape; effective=clamp(base,.10,.40), base 0=OFF; weakened resize capped 1.0x
 - push fills on 1m high >= pick*(1+X%); fill=max(open, threshold); unfilled pick dropped at expiry
 - exit wait delays goal/time; hard stop live unless trailing-delayed variant; bridge-current variant delays stop too
 - racer path uses live racer active setting (thrust 24m +2.601%, 1h above, 5m down, sp<=2.5%, goal 3.022%, stop 2.671%, hold 1127, cd 14); partial/ladder are none in active setting
-- Advisory guard is the committed live wiring; blocking is the old refusal. The committed `survival_guard.py` actually measures drawdown as `(contest_size - balance)/contest_size` (from contest START), not from the balance peak; this ablation uses the requested peak definition. A second run with the committed from-start definition is needed before live tuning.
+- Advisory guard is the committed live wiring; blocking is the old refusal. The committed `survival_guard.py` now measures drawdown from the balance peak (% of contest start), the same definition as this ablation.
 - Worth-floor auto-dial pace/tide/buffer inputs are live console/account state, not on the replay tape; the ablation uses neutral 1.0 factors, so the effective floor is the base (clamped 0.10–0.40). This is why rule 6 shows no effect here.
 - All variants use the same tape, same starts, same Policy A paycheck math and same depth cap. Halves are the first and second half of the tape by start time; `H1` / `H2` are the variant's rank inside that half (1 = best by `funded_score`).
 

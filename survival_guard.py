@@ -11,8 +11,8 @@ harness (backtest_12pct_compare.simulate), so both measure the same rule.
 TWO TRIPS, BOTH EVALUATED ONLY WHEN A TRADE CLOSES:
   * loss streak — `survival_guard_loss_streak` consecutive realized losses;
   * drawdown    — balance `survival_guard_dd_trip_pct` below the contest
-                  HIGH, in % of the contest STARTING balance (so it is
-                  tier-independent).
+                  PEAK balance (the high-water balance), in % of the contest
+                  STARTING balance (so it is tier-independent).
 A trip pauses NEW entries for the trip's cooldown. Nothing is sold: open
 positions keep the exit watch's exits, because the guard's job is to stop the
 bleeding, not to lock in a loss.
@@ -48,7 +48,7 @@ DEFAULTS = {
     "enabled": True,
     "loss_streak": 4,             # consecutive realized losses that trip
     "cooldown_hours": 12.0,       # pause length after a streak trip
-    "dd_trip_pct": 1.5,           # drawdown from the contest high, % of start
+    "dd_trip_pct": 1.5,           # drawdown from the contest peak, % of start
     "dd_cooldown_hours": 12.0,    # pause length after a drawdown trip
     "probe_fraction": 0.5,        # size multiplier on the first trade after a reset
 }
@@ -102,6 +102,7 @@ def _blank(contest_size: float, contest_id: str | None = None) -> dict:
         "loss_streak": 0,
         "contest_size": float(contest_size),
         "contest_high": float(contest_size),
+        "peak_balance": float(contest_size),
         "contest_high_at": _now().isoformat(),
         "contest_id": contest_id,
         "paused_until": None,
@@ -135,6 +136,10 @@ class Guard:
                                      or self._s.get("contest_high") or 0.0),
                                self._s.get("contest_id")).items():
             self._s.setdefault(key, val)
+        self._s["peak_balance"] = max(
+            float(self._s.get("peak_balance") or 0.0),
+            float(self._s.get("contest_size") or 0.0),
+            float(self._s.get("contest_high") or 0.0))
 
     # ── persistence ────────────────────────────────────────────────────
     def _read(self) -> dict:
@@ -176,12 +181,17 @@ class Guard:
         s = self._s
         bal = float(balance)
         # THE HIGH IS READ, NEVER RAISED HERE (Dec 11): contest_account owns
-        # it. This file's field is a cache for readers, not a second truth.
+        # the contest high. The guard's separate peak_balance is the high-water
+        # balance it uses for the drawdown-from-peak trip (Dec 27, Anthony).
         _high, _high_at = _owner_high()
         if _high > 0:
             s["contest_high"] = _high
             if _high_at:
                 s["contest_high_at"] = _high_at
+        _size = float(contest_size or s.get("contest_size") or 0.0)
+        _peak = max(float(s.get("peak_balance") or 0.0), _size,
+                    float(s.get("contest_high") or 0.0), bal)
+        s["peak_balance"] = _peak
         if net is None:
             return self.state
         if float(net) > 0:
@@ -198,8 +208,10 @@ class Guard:
                 self._persist()
             return self.state  # already paused; the trip counters wait
         p = self.params
-        _size = float(contest_size or s.get("contest_size") or 0.0)
-        dd_pct = (max(0.0, (_size - bal) / _size * 100.0)
+        # Drawdown is measured from the PEAK balance, in % of contest START
+        # (Dec 27, Anthony): a win raises the peak, so a later give-back trips
+        # even while the balance is still above the contest start.
+        dd_pct = (max(0.0, (_peak - bal) / _size * 100.0)
                   if _size else 0.0)
         reason, hours = "", 0.0
         # float tolerance: a trip configured at 0.9% must fire at 0.9%, but
@@ -214,7 +226,7 @@ class Guard:
         if reason:
             s["paused_until"] = (now + timedelta(hours=hours)).isoformat()
             s["pause_reason"] = (f"{reason}: streak={s['loss_streak']} "
-                                 f"dd={dd_pct:.2f}% of contest size")
+                                 f"dd={dd_pct:.2f}% below peak")
             s["pauses"] = int(s.get("pauses") or 0) + 1
         if persist:
             self._persist()
@@ -238,6 +250,10 @@ class Guard:
             s["contest_high"] = _high
             if _high_at:
                 s["contest_high_at"] = _high_at
+        _sz_a = float(contest_size or s.get("contest_size") or 0.0)
+        _peak_a = max(float(s.get("peak_balance") or 0.0), _sz_a,
+                      float(s.get("contest_high") or 0.0), bal)
+        s["peak_balance"] = _peak_a
         out = {
             "blocked": False,
             "reason": "",
@@ -247,9 +263,9 @@ class Guard:
             "loss_streak": int(s.get("loss_streak") or 0),
             "contest_size": round(float(contest_size or s.get("contest_size") or 0.0), 2),
             "contest_high": round(float(s.get("contest_high") or 0.0), 2),
-            "drawdown_pct": (round(max(0.0, (float(contest_size or s.get("contest_size") or 0.0) - bal)
-                                        / float(contest_size or s.get("contest_size") or 1.0) * 100.0), 3)
-                             if contest_size or s.get("contest_size") else 0.0),
+            "peak_balance": round(_peak_a, 2),
+            "drawdown_pct": (round(max(0.0, (_peak_a - bal) / _sz_a * 100.0), 3)
+                             if _sz_a else 0.0),
             "pauses": int(s.get("pauses") or 0),
         }
         if not p["enabled"]:
