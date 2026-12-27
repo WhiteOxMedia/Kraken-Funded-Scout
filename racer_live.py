@@ -1403,7 +1403,7 @@ def _stay_close_trend_exit(pos: dict, live: float, trend_exchange=None):
 
 def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                   now: float, push_figure: float | None = None,
-                  trend_exchange=None):
+                  trend_exchange=None, allow_trend: bool = True):
     """Check one minute's bar for every open position; queue sell pushes.
 
     Safer order: a stop closes the remainder first; then the hold limit;
@@ -1514,7 +1514,9 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
             # STAY CLOSE: the ladder and the hold clock do not sell it; the
             # stop above and the shared trend-turn exit below are the exits.
         elif rem > 1e-9 and pos.get("stay_close"):
-            _tt = _stay_close_trend_exit(pos, cl, trend_exchange)
+            # Catch-up replay of past bars does not ask the exchange now:
+            # the live bar (allow_trend=True) makes the one trend read.
+            _tt = _stay_close_trend_exit(pos, cl, trend_exchange)                 if allow_trend else None
             if _tt:
                 pos["remaining_frac"] = rem
                 _record_exit_leg(pos, rem, cl, "trend", now)
@@ -1860,7 +1862,8 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 # 1) exits first (risk management still runs on missed bars)
                 _advance_open(state, setting, bars_here, ts_bar, ts_now,
                               push_figure=push_figure,
-                              trend_exchange=trend_exchange)
+                              trend_exchange=trend_exchange,
+                              allow_trend=not past)
                 if pvp_state is not None:
                     try:
                         pvp_bars = {p: b for p, b in bars_here.items()
