@@ -1,0 +1,2512 @@
+{
+  "format": "scout_bot_cherry_candidates_v1",
+  "created_at": "2026-12-25T03:36:31.010023+00:00",
+  "fee_rt_pct": 1.6,
+  "start_cash_usd": 379.39,
+  "trade_pct": 0.35,
+  "min_cash_usd": 50.0,
+  "cooldown_min": 90,
+  "note": "Portfolio simulation of the fee-search top 40 signal-level candidates on the back tape halves, plus front-tape and ticket-size check for the best portfolio candidate.",
+  "any_portfolio_positive_both_halves": false,
+  "results": [
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5727,
+        "half1_mean_net_pct": -0.2744,
+        "half2_mean_net_pct": -0.5727,
+        "half1_trades": 109,
+        "half2_trades": 161,
+        "stop_pct": 3.0,
+        "goal_pct": 4.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "ADA+BTC+ETH+SUI+XRP+ZEC",
+        "full_mean_net_pct": -0.4523,
+        "full_trades": 270,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 9,
+          "wins": 4,
+          "losses": 5,
+          "win_rate_pct": 44.44,
+          "breakeven_win_rate_pct": 65.71,
+          "mean_net_pct": -1.1168,
+          "mean_net_usd": -1.5001,
+          "total_net_usd": -13.5,
+          "final_cash": 365.89,
+          "exit_reasons": {
+            "goal": 4,
+            "stop": 3,
+            "time": 2
+          },
+          "avg_hold_min": 238.33
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 8,
+          "losses": 8,
+          "win_rate_pct": 50.0,
+          "breakeven_win_rate_pct": 65.71,
+          "mean_net_pct": -0.9013,
+          "mean_net_usd": -1.2156,
+          "total_net_usd": -19.45,
+          "final_cash": 359.94,
+          "exit_reasons": {
+            "goal": 8,
+            "stop": 8
+          },
+          "avg_hold_min": 97.38
+        }
+      },
+      "min_half_portfolio_net_pct": -1.1168,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5108,
+        "half1_mean_net_pct": -0.1211,
+        "half2_mean_net_pct": -0.5108,
+        "half1_trades": 112,
+        "half2_trades": 159,
+        "stop_pct": 3.0,
+        "goal_pct": 10.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "ETH+SOL+TRX+XRP+ZEC",
+        "full_mean_net_pct": -0.3498,
+        "full_trades": 271,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 8,
+          "wins": 2,
+          "losses": 6,
+          "win_rate_pct": 25.0,
+          "breakeven_win_rate_pct": 35.38,
+          "mean_net_pct": -1.2006,
+          "mean_net_usd": -1.6207,
+          "total_net_usd": -12.97,
+          "final_cash": 366.42,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 2,
+            "time": 5
+          },
+          "avg_hold_min": 553.62
+        },
+        "half2": {
+          "trades": 14,
+          "wins": 4,
+          "losses": 10,
+          "win_rate_pct": 28.57,
+          "breakeven_win_rate_pct": 35.38,
+          "mean_net_pct": -1.0783,
+          "mean_net_usd": -1.4723,
+          "total_net_usd": -20.61,
+          "final_cash": 358.78,
+          "exit_reasons": {
+            "goal": 3,
+            "stop": 8,
+            "time": 3
+          },
+          "avg_hold_min": 282.14
+        }
+      },
+      "min_half_portfolio_net_pct": -1.2006,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5108,
+        "half1_mean_net_pct": -0.1211,
+        "half2_mean_net_pct": -0.5108,
+        "half1_trades": 112,
+        "half2_trades": 159,
+        "stop_pct": 3.0,
+        "goal_pct": 10.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "BTC+ETH+SOL+TRX+XRP+ZEC",
+        "full_mean_net_pct": -0.3498,
+        "full_trades": 271,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 8,
+          "wins": 2,
+          "losses": 6,
+          "win_rate_pct": 25.0,
+          "breakeven_win_rate_pct": 35.38,
+          "mean_net_pct": -1.2006,
+          "mean_net_usd": -1.6207,
+          "total_net_usd": -12.97,
+          "final_cash": 366.42,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 2,
+            "time": 5
+          },
+          "avg_hold_min": 553.62
+        },
+        "half2": {
+          "trades": 14,
+          "wins": 4,
+          "losses": 10,
+          "win_rate_pct": 28.57,
+          "breakeven_win_rate_pct": 35.38,
+          "mean_net_pct": -1.0783,
+          "mean_net_usd": -1.4723,
+          "total_net_usd": -20.61,
+          "final_cash": 358.78,
+          "exit_reasons": {
+            "goal": 3,
+            "stop": 8,
+            "time": 3
+          },
+          "avg_hold_min": 282.14
+        }
+      },
+      "min_half_portfolio_net_pct": -1.2006,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5108,
+        "half1_mean_net_pct": -0.1812,
+        "half2_mean_net_pct": -0.5108,
+        "half1_trades": 115,
+        "half2_trades": 159,
+        "stop_pct": 3.0,
+        "goal_pct": 10.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "ADA+ETH+SOL+TRX+XRP+ZEC",
+        "full_mean_net_pct": -0.3725,
+        "full_trades": 274,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 8,
+          "wins": 2,
+          "losses": 6,
+          "win_rate_pct": 25.0,
+          "breakeven_win_rate_pct": 35.38,
+          "mean_net_pct": -1.2006,
+          "mean_net_usd": -1.6207,
+          "total_net_usd": -12.97,
+          "final_cash": 366.42,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 2,
+            "time": 5
+          },
+          "avg_hold_min": 553.62
+        },
+        "half2": {
+          "trades": 14,
+          "wins": 4,
+          "losses": 10,
+          "win_rate_pct": 28.57,
+          "breakeven_win_rate_pct": 35.38,
+          "mean_net_pct": -1.0783,
+          "mean_net_usd": -1.4723,
+          "total_net_usd": -20.61,
+          "final_cash": 358.78,
+          "exit_reasons": {
+            "goal": 3,
+            "stop": 8,
+            "time": 3
+          },
+          "avg_hold_min": 282.14
+        }
+      },
+      "min_half_portfolio_net_pct": -1.2006,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5589,
+        "half1_mean_net_pct": -0.5357,
+        "half2_mean_net_pct": -0.5589,
+        "half1_trades": 114,
+        "half2_trades": 174,
+        "stop_pct": 5.0,
+        "goal_pct": 3.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "SUI+TAO+XRP+ZEC",
+        "full_mean_net_pct": -0.5497,
+        "full_trades": 288,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 6,
+          "losses": 6,
+          "win_rate_pct": 50.0,
+          "breakeven_win_rate_pct": 82.5,
+          "mean_net_pct": -1.292,
+          "mean_net_usd": -1.7094,
+          "total_net_usd": -20.51,
+          "final_cash": 358.88,
+          "exit_reasons": {
+            "goal": 6,
+            "stop": 3,
+            "time": 3
+          },
+          "avg_hold_min": 268.17
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 12,
+          "losses": 5,
+          "win_rate_pct": 70.59,
+          "breakeven_win_rate_pct": 82.5,
+          "mean_net_pct": -0.3136,
+          "mean_net_usd": -0.4494,
+          "total_net_usd": -7.64,
+          "final_cash": 371.75,
+          "exit_reasons": {
+            "goal": 12,
+            "stop": 3,
+            "time": 2
+          },
+          "avg_hold_min": 131.82
+        }
+      },
+      "min_half_portfolio_net_pct": -1.292,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5589,
+        "half1_mean_net_pct": -0.5357,
+        "half2_mean_net_pct": -0.5589,
+        "half1_trades": 114,
+        "half2_trades": 174,
+        "stop_pct": 5.0,
+        "goal_pct": 3.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "SUI+TAO+TRX+XRP+ZEC",
+        "full_mean_net_pct": -0.5497,
+        "full_trades": 288,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 6,
+          "losses": 6,
+          "win_rate_pct": 50.0,
+          "breakeven_win_rate_pct": 82.5,
+          "mean_net_pct": -1.292,
+          "mean_net_usd": -1.7094,
+          "total_net_usd": -20.51,
+          "final_cash": 358.88,
+          "exit_reasons": {
+            "goal": 6,
+            "stop": 3,
+            "time": 3
+          },
+          "avg_hold_min": 268.17
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 12,
+          "losses": 5,
+          "win_rate_pct": 70.59,
+          "breakeven_win_rate_pct": 82.5,
+          "mean_net_pct": -0.3136,
+          "mean_net_usd": -0.4494,
+          "total_net_usd": -7.64,
+          "final_cash": 371.75,
+          "exit_reasons": {
+            "goal": 12,
+            "stop": 3,
+            "time": 2
+          },
+          "avg_hold_min": 131.82
+        }
+      },
+      "min_half_portfolio_net_pct": -1.292,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5589,
+        "half1_mean_net_pct": -0.5357,
+        "half2_mean_net_pct": -0.5589,
+        "half1_trades": 114,
+        "half2_trades": 174,
+        "stop_pct": 5.0,
+        "goal_pct": 3.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "BTC+SUI+TAO+XRP+ZEC",
+        "full_mean_net_pct": -0.5497,
+        "full_trades": 288,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 6,
+          "losses": 6,
+          "win_rate_pct": 50.0,
+          "breakeven_win_rate_pct": 82.5,
+          "mean_net_pct": -1.292,
+          "mean_net_usd": -1.7094,
+          "total_net_usd": -20.51,
+          "final_cash": 358.88,
+          "exit_reasons": {
+            "goal": 6,
+            "stop": 3,
+            "time": 3
+          },
+          "avg_hold_min": 268.17
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 12,
+          "losses": 5,
+          "win_rate_pct": 70.59,
+          "breakeven_win_rate_pct": 82.5,
+          "mean_net_pct": -0.3136,
+          "mean_net_usd": -0.4494,
+          "total_net_usd": -7.64,
+          "final_cash": 371.75,
+          "exit_reasons": {
+            "goal": 12,
+            "stop": 3,
+            "time": 2
+          },
+          "avg_hold_min": 131.82
+        }
+      },
+      "min_half_portfolio_net_pct": -1.292,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5193,
+        "half1_mean_net_pct": -0.5193,
+        "half2_mean_net_pct": -0.2885,
+        "half1_trades": 110,
+        "half2_trades": 178,
+        "stop_pct": 5.0,
+        "goal_pct": 10.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "NEAR+TAO+ZEC",
+        "full_mean_net_pct": -0.3766,
+        "full_trades": 288,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 4,
+          "losses": 8,
+          "win_rate_pct": 33.33,
+          "breakeven_win_rate_pct": 44.0,
+          "mean_net_pct": -1.2952,
+          "mean_net_usd": -1.7331,
+          "total_net_usd": -20.8,
+          "final_cash": 358.59,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 3,
+            "time": 8
+          },
+          "avg_hold_min": 552.17
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 7,
+          "losses": 9,
+          "win_rate_pct": 43.75,
+          "breakeven_win_rate_pct": 44.0,
+          "mean_net_pct": 0.3286,
+          "mean_net_usd": 0.3367,
+          "total_net_usd": 5.39,
+          "final_cash": 384.78,
+          "exit_reasons": {
+            "goal": 5,
+            "stop": 5,
+            "time": 6
+          },
+          "avg_hold_min": 407.12
+        }
+      },
+      "min_half_portfolio_net_pct": -1.2952,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5193,
+        "half1_mean_net_pct": -0.5193,
+        "half2_mean_net_pct": -0.2885,
+        "half1_trades": 110,
+        "half2_trades": 178,
+        "stop_pct": 5.0,
+        "goal_pct": 10.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "BTC+NEAR+TAO+ZEC",
+        "full_mean_net_pct": -0.3766,
+        "full_trades": 288,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 4,
+          "losses": 8,
+          "win_rate_pct": 33.33,
+          "breakeven_win_rate_pct": 44.0,
+          "mean_net_pct": -1.2952,
+          "mean_net_usd": -1.7331,
+          "total_net_usd": -20.8,
+          "final_cash": 358.59,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 3,
+            "time": 8
+          },
+          "avg_hold_min": 552.17
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 7,
+          "losses": 9,
+          "win_rate_pct": 43.75,
+          "breakeven_win_rate_pct": 44.0,
+          "mean_net_pct": 0.3286,
+          "mean_net_usd": 0.3367,
+          "total_net_usd": 5.39,
+          "final_cash": 384.78,
+          "exit_reasons": {
+            "goal": 5,
+            "stop": 5,
+            "time": 6
+          },
+          "avg_hold_min": 407.12
+        }
+      },
+      "min_half_portfolio_net_pct": -1.2952,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5193,
+        "half1_mean_net_pct": -0.5193,
+        "half2_mean_net_pct": -0.2885,
+        "half1_trades": 110,
+        "half2_trades": 178,
+        "stop_pct": 5.0,
+        "goal_pct": 10.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "BTC+NEAR+TAO+TRX+ZEC",
+        "full_mean_net_pct": -0.3766,
+        "full_trades": 288,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 4,
+          "losses": 8,
+          "win_rate_pct": 33.33,
+          "breakeven_win_rate_pct": 44.0,
+          "mean_net_pct": -1.2952,
+          "mean_net_usd": -1.7331,
+          "total_net_usd": -20.8,
+          "final_cash": 358.59,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 3,
+            "time": 8
+          },
+          "avg_hold_min": 552.17
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 7,
+          "losses": 9,
+          "win_rate_pct": 43.75,
+          "breakeven_win_rate_pct": 44.0,
+          "mean_net_pct": 0.3286,
+          "mean_net_usd": 0.3367,
+          "total_net_usd": 5.39,
+          "final_cash": 384.78,
+          "exit_reasons": {
+            "goal": 5,
+            "stop": 5,
+            "time": 6
+          },
+          "avg_hold_min": 407.12
+        }
+      },
+      "min_half_portfolio_net_pct": -1.2952,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5564,
+        "half1_mean_net_pct": -0.5564,
+        "half2_mean_net_pct": -0.3498,
+        "half1_trades": 110,
+        "half2_trades": 178,
+        "stop_pct": 4.0,
+        "goal_pct": 10.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "NEAR+TAO+ZEC",
+        "full_mean_net_pct": -0.4287,
+        "full_trades": 288,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 4,
+          "losses": 8,
+          "win_rate_pct": 33.33,
+          "breakeven_win_rate_pct": 40.0,
+          "mean_net_pct": -1.4403,
+          "mean_net_usd": -1.9121,
+          "total_net_usd": -22.95,
+          "final_cash": 356.44,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 4,
+            "time": 7
+          },
+          "avg_hold_min": 496.67
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 7,
+          "losses": 10,
+          "win_rate_pct": 41.18,
+          "breakeven_win_rate_pct": 40.0,
+          "mean_net_pct": 0.2873,
+          "mean_net_usd": 0.2929,
+          "total_net_usd": 4.98,
+          "final_cash": 384.37,
+          "exit_reasons": {
+            "goal": 5,
+            "stop": 6,
+            "time": 6
+          },
+          "avg_hold_min": 373.59
+        }
+      },
+      "min_half_portfolio_net_pct": -1.4403,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5564,
+        "half1_mean_net_pct": -0.5564,
+        "half2_mean_net_pct": -0.3498,
+        "half1_trades": 110,
+        "half2_trades": 178,
+        "stop_pct": 4.0,
+        "goal_pct": 10.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "NEAR+TAO+TRX+ZEC",
+        "full_mean_net_pct": -0.4287,
+        "full_trades": 288,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 4,
+          "losses": 8,
+          "win_rate_pct": 33.33,
+          "breakeven_win_rate_pct": 40.0,
+          "mean_net_pct": -1.4403,
+          "mean_net_usd": -1.9121,
+          "total_net_usd": -22.95,
+          "final_cash": 356.44,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 4,
+            "time": 7
+          },
+          "avg_hold_min": 496.67
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 7,
+          "losses": 10,
+          "win_rate_pct": 41.18,
+          "breakeven_win_rate_pct": 40.0,
+          "mean_net_pct": 0.2873,
+          "mean_net_usd": 0.2929,
+          "total_net_usd": 4.98,
+          "final_cash": 384.37,
+          "exit_reasons": {
+            "goal": 5,
+            "stop": 6,
+            "time": 6
+          },
+          "avg_hold_min": 373.59
+        }
+      },
+      "min_half_portfolio_net_pct": -1.4403,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5564,
+        "half1_mean_net_pct": -0.5564,
+        "half2_mean_net_pct": -0.3498,
+        "half1_trades": 110,
+        "half2_trades": 178,
+        "stop_pct": 4.0,
+        "goal_pct": 10.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "BTC+NEAR+TAO+TRX+ZEC",
+        "full_mean_net_pct": -0.4287,
+        "full_trades": 288,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 4,
+          "losses": 8,
+          "win_rate_pct": 33.33,
+          "breakeven_win_rate_pct": 40.0,
+          "mean_net_pct": -1.4403,
+          "mean_net_usd": -1.9121,
+          "total_net_usd": -22.95,
+          "final_cash": 356.44,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 4,
+            "time": 7
+          },
+          "avg_hold_min": 496.67
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 7,
+          "losses": 10,
+          "win_rate_pct": 41.18,
+          "breakeven_win_rate_pct": 40.0,
+          "mean_net_pct": 0.2873,
+          "mean_net_usd": 0.2929,
+          "total_net_usd": 4.98,
+          "final_cash": 384.37,
+          "exit_reasons": {
+            "goal": 5,
+            "stop": 6,
+            "time": 6
+          },
+          "avg_hold_min": 373.59
+        }
+      },
+      "min_half_portfolio_net_pct": -1.4403,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5126,
+        "half1_mean_net_pct": -0.4326,
+        "half2_mean_net_pct": -0.5126,
+        "half1_trades": 113,
+        "half2_trades": 174,
+        "stop_pct": 5.0,
+        "goal_pct": 4.0,
+        "hold_min": 360,
+        "entry_move_pct": 5.0,
+        "coins": "SUI+TAO+ZEC",
+        "full_mean_net_pct": -0.4811,
+        "full_trades": 287,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 5,
+          "losses": 7,
+          "win_rate_pct": 41.67,
+          "breakeven_win_rate_pct": 73.33,
+          "mean_net_pct": -1.5892,
+          "mean_net_usd": -2.0875,
+          "total_net_usd": -25.05,
+          "final_cash": 354.34,
+          "exit_reasons": {
+            "goal": 4,
+            "stop": 3,
+            "time": 5
+          },
+          "avg_hold_min": 195.42
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 11,
+          "losses": 6,
+          "win_rate_pct": 64.71,
+          "breakeven_win_rate_pct": 73.33,
+          "mean_net_pct": 0.1618,
+          "mean_net_usd": 0.1625,
+          "total_net_usd": 2.76,
+          "final_cash": 382.15,
+          "exit_reasons": {
+            "goal": 11,
+            "stop": 3,
+            "time": 3
+          },
+          "avg_hold_min": 138.29
+        }
+      },
+      "min_half_portfolio_net_pct": -1.5892,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5126,
+        "half1_mean_net_pct": -0.4712,
+        "half2_mean_net_pct": -0.5126,
+        "half1_trades": 116,
+        "half2_trades": 174,
+        "stop_pct": 5.0,
+        "goal_pct": 4.0,
+        "hold_min": 360,
+        "entry_move_pct": 5.0,
+        "coins": "ADA+SUI+TAO+ZEC",
+        "full_mean_net_pct": -0.496,
+        "full_trades": 290,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 5,
+          "losses": 7,
+          "win_rate_pct": 41.67,
+          "breakeven_win_rate_pct": 73.33,
+          "mean_net_pct": -1.5892,
+          "mean_net_usd": -2.0875,
+          "total_net_usd": -25.05,
+          "final_cash": 354.34,
+          "exit_reasons": {
+            "goal": 4,
+            "stop": 3,
+            "time": 5
+          },
+          "avg_hold_min": 195.42
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 11,
+          "losses": 6,
+          "win_rate_pct": 64.71,
+          "breakeven_win_rate_pct": 73.33,
+          "mean_net_pct": 0.1618,
+          "mean_net_usd": 0.1625,
+          "total_net_usd": 2.76,
+          "final_cash": 382.15,
+          "exit_reasons": {
+            "goal": 11,
+            "stop": 3,
+            "time": 3
+          },
+          "avg_hold_min": 138.29
+        }
+      },
+      "min_half_portfolio_net_pct": -1.5892,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5126,
+        "half1_mean_net_pct": -0.4712,
+        "half2_mean_net_pct": -0.5126,
+        "half1_trades": 116,
+        "half2_trades": 174,
+        "stop_pct": 5.0,
+        "goal_pct": 4.0,
+        "hold_min": 360,
+        "entry_move_pct": 5.0,
+        "coins": "ADA+BTC+SUI+TAO+ZEC",
+        "full_mean_net_pct": -0.496,
+        "full_trades": 290,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 5,
+          "losses": 7,
+          "win_rate_pct": 41.67,
+          "breakeven_win_rate_pct": 73.33,
+          "mean_net_pct": -1.5892,
+          "mean_net_usd": -2.0875,
+          "total_net_usd": -25.05,
+          "final_cash": 354.34,
+          "exit_reasons": {
+            "goal": 4,
+            "stop": 3,
+            "time": 5
+          },
+          "avg_hold_min": 195.42
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 11,
+          "losses": 6,
+          "win_rate_pct": 64.71,
+          "breakeven_win_rate_pct": 73.33,
+          "mean_net_pct": 0.1618,
+          "mean_net_usd": 0.1625,
+          "total_net_usd": 2.76,
+          "final_cash": 382.15,
+          "exit_reasons": {
+            "goal": 11,
+            "stop": 3,
+            "time": 3
+          },
+          "avg_hold_min": 138.29
+        }
+      },
+      "min_half_portfolio_net_pct": -1.5892,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5571,
+        "half1_mean_net_pct": -0.4632,
+        "half2_mean_net_pct": -0.5571,
+        "half1_trades": 52,
+        "half2_trades": 23,
+        "stop_pct": 5.0,
+        "goal_pct": 2.0,
+        "hold_min": 240,
+        "entry_move_pct": 5.0,
+        "coins": "AVAX+BTC+NEAR+SUI+TAO",
+        "full_mean_net_pct": -0.492,
+        "full_trades": 75,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 6,
+          "wins": 3,
+          "losses": 3,
+          "win_rate_pct": 50.0,
+          "breakeven_win_rate_pct": 94.29,
+          "mean_net_pct": -1.6219,
+          "mean_net_usd": -2.1416,
+          "total_net_usd": -12.85,
+          "final_cash": 366.54,
+          "exit_reasons": {
+            "goal": 3,
+            "stop": 1,
+            "time": 2
+          },
+          "avg_hold_min": 115.5
+        },
+        "half2": {
+          "trades": 6,
+          "wins": 3,
+          "losses": 3,
+          "win_rate_pct": 50.0,
+          "breakeven_win_rate_pct": 94.29,
+          "mean_net_pct": -1.2925,
+          "mean_net_usd": -1.7114,
+          "total_net_usd": -10.27,
+          "final_cash": 369.12,
+          "exit_reasons": {
+            "goal": 3,
+            "time": 3
+          },
+          "avg_hold_min": 175.5
+        }
+      },
+      "min_half_portfolio_net_pct": -1.6219,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5571,
+        "half1_mean_net_pct": -0.4827,
+        "half2_mean_net_pct": -0.5571,
+        "half1_trades": 70,
+        "half2_trades": 23,
+        "stop_pct": 5.0,
+        "goal_pct": 2.0,
+        "hold_min": 240,
+        "entry_move_pct": 5.0,
+        "coins": "ADA+AVAX+NEAR+SOL+SUI+TAO",
+        "full_mean_net_pct": -0.5011,
+        "full_trades": 93,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 6,
+          "wins": 3,
+          "losses": 3,
+          "win_rate_pct": 50.0,
+          "breakeven_win_rate_pct": 94.29,
+          "mean_net_pct": -1.6659,
+          "mean_net_usd": -2.198,
+          "total_net_usd": -13.19,
+          "final_cash": 366.2,
+          "exit_reasons": {
+            "goal": 2,
+            "stop": 1,
+            "time": 3
+          },
+          "avg_hold_min": 129.5
+        },
+        "half2": {
+          "trades": 6,
+          "wins": 3,
+          "losses": 3,
+          "win_rate_pct": 50.0,
+          "breakeven_win_rate_pct": 94.29,
+          "mean_net_pct": -1.2925,
+          "mean_net_usd": -1.7114,
+          "total_net_usd": -10.27,
+          "final_cash": 369.12,
+          "exit_reasons": {
+            "goal": 3,
+            "time": 3
+          },
+          "avg_hold_min": 175.5
+        }
+      },
+      "min_half_portfolio_net_pct": -1.6659,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5571,
+        "half1_mean_net_pct": -0.4853,
+        "half2_mean_net_pct": -0.5571,
+        "half1_trades": 67,
+        "half2_trades": 23,
+        "stop_pct": 5.0,
+        "goal_pct": 2.0,
+        "hold_min": 240,
+        "entry_move_pct": 5.0,
+        "coins": "AVAX+NEAR+SOL+SUI+TAO",
+        "full_mean_net_pct": -0.5037,
+        "full_trades": 90,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 6,
+          "wins": 3,
+          "losses": 3,
+          "win_rate_pct": 50.0,
+          "breakeven_win_rate_pct": 94.29,
+          "mean_net_pct": -1.6659,
+          "mean_net_usd": -2.198,
+          "total_net_usd": -13.19,
+          "final_cash": 366.2,
+          "exit_reasons": {
+            "goal": 2,
+            "stop": 1,
+            "time": 3
+          },
+          "avg_hold_min": 129.5
+        },
+        "half2": {
+          "trades": 6,
+          "wins": 3,
+          "losses": 3,
+          "win_rate_pct": 50.0,
+          "breakeven_win_rate_pct": 94.29,
+          "mean_net_pct": -1.2925,
+          "mean_net_usd": -1.7114,
+          "total_net_usd": -10.27,
+          "final_cash": 369.12,
+          "exit_reasons": {
+            "goal": 3,
+            "time": 3
+          },
+          "avg_hold_min": 175.5
+        }
+      },
+      "min_half_portfolio_net_pct": -1.6659,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.3871,
+        "half1_mean_net_pct": -0.3871,
+        "half2_mean_net_pct": -0.3514,
+        "half1_trades": 104,
+        "half2_trades": 172,
+        "stop_pct": 5.0,
+        "goal_pct": 4.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "TAO+ZEC",
+        "full_mean_net_pct": -0.3649,
+        "full_trades": 276,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 5,
+          "losses": 7,
+          "win_rate_pct": 41.67,
+          "breakeven_win_rate_pct": 73.33,
+          "mean_net_pct": -1.9158,
+          "mean_net_usd": -2.4979,
+          "total_net_usd": -29.98,
+          "final_cash": 349.41,
+          "exit_reasons": {
+            "goal": 4,
+            "stop": 4,
+            "time": 4
+          },
+          "avg_hold_min": 329.67
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 10,
+          "losses": 6,
+          "win_rate_pct": 62.5,
+          "breakeven_win_rate_pct": 73.33,
+          "mean_net_pct": -0.044,
+          "mean_net_usd": -0.1131,
+          "total_net_usd": -1.81,
+          "final_cash": 377.58,
+          "exit_reasons": {
+            "goal": 10,
+            "stop": 3,
+            "time": 3
+          },
+          "avg_hold_min": 207.44
+        }
+      },
+      "min_half_portfolio_net_pct": -1.9158,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.3871,
+        "half1_mean_net_pct": -0.3871,
+        "half2_mean_net_pct": -0.3514,
+        "half1_trades": 104,
+        "half2_trades": 172,
+        "stop_pct": 5.0,
+        "goal_pct": 4.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "TAO+TRX+ZEC",
+        "full_mean_net_pct": -0.3649,
+        "full_trades": 276,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 5,
+          "losses": 7,
+          "win_rate_pct": 41.67,
+          "breakeven_win_rate_pct": 73.33,
+          "mean_net_pct": -1.9158,
+          "mean_net_usd": -2.4979,
+          "total_net_usd": -29.98,
+          "final_cash": 349.41,
+          "exit_reasons": {
+            "goal": 4,
+            "stop": 4,
+            "time": 4
+          },
+          "avg_hold_min": 329.67
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 10,
+          "losses": 6,
+          "win_rate_pct": 62.5,
+          "breakeven_win_rate_pct": 73.33,
+          "mean_net_pct": -0.044,
+          "mean_net_usd": -0.1131,
+          "total_net_usd": -1.81,
+          "final_cash": 377.58,
+          "exit_reasons": {
+            "goal": 10,
+            "stop": 3,
+            "time": 3
+          },
+          "avg_hold_min": 207.44
+        }
+      },
+      "min_half_portfolio_net_pct": -1.9158,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.3871,
+        "half1_mean_net_pct": -0.3871,
+        "half2_mean_net_pct": -0.3514,
+        "half1_trades": 104,
+        "half2_trades": 172,
+        "stop_pct": 5.0,
+        "goal_pct": 4.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "BTC+TAO+ZEC",
+        "full_mean_net_pct": -0.3649,
+        "full_trades": 276,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 5,
+          "losses": 7,
+          "win_rate_pct": 41.67,
+          "breakeven_win_rate_pct": 73.33,
+          "mean_net_pct": -1.9158,
+          "mean_net_usd": -2.4979,
+          "total_net_usd": -29.98,
+          "final_cash": 349.41,
+          "exit_reasons": {
+            "goal": 4,
+            "stop": 4,
+            "time": 4
+          },
+          "avg_hold_min": 329.67
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 10,
+          "losses": 6,
+          "win_rate_pct": 62.5,
+          "breakeven_win_rate_pct": 73.33,
+          "mean_net_pct": -0.044,
+          "mean_net_usd": -0.1131,
+          "total_net_usd": -1.81,
+          "final_cash": 377.58,
+          "exit_reasons": {
+            "goal": 10,
+            "stop": 3,
+            "time": 3
+          },
+          "avg_hold_min": 207.44
+        }
+      },
+      "min_half_portfolio_net_pct": -1.9158,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5604,
+        "half1_mean_net_pct": -0.5604,
+        "half2_mean_net_pct": -0.5464,
+        "half1_trades": 113,
+        "half2_trades": 174,
+        "stop_pct": 4.0,
+        "goal_pct": 4.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "SUI+TAO+ZEC",
+        "full_mean_net_pct": -0.5519,
+        "full_trades": 287,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 5,
+          "losses": 7,
+          "win_rate_pct": 41.67,
+          "breakeven_win_rate_pct": 70.0,
+          "mean_net_pct": -1.9311,
+          "mean_net_usd": -2.5103,
+          "total_net_usd": -30.12,
+          "final_cash": 349.27,
+          "exit_reasons": {
+            "goal": 4,
+            "stop": 5,
+            "time": 3
+          },
+          "avg_hold_min": 272.33
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 10,
+          "losses": 7,
+          "win_rate_pct": 58.82,
+          "breakeven_win_rate_pct": 70.0,
+          "mean_net_pct": -0.2691,
+          "mean_net_usd": -0.4072,
+          "total_net_usd": -6.92,
+          "final_cash": 372.47,
+          "exit_reasons": {
+            "goal": 10,
+            "stop": 6,
+            "time": 1
+          },
+          "avg_hold_min": 142.41
+        }
+      },
+      "min_half_portfolio_net_pct": -1.9311,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5604,
+        "half1_mean_net_pct": -0.5604,
+        "half2_mean_net_pct": -0.5464,
+        "half1_trades": 113,
+        "half2_trades": 174,
+        "stop_pct": 4.0,
+        "goal_pct": 4.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "SUI+TAO+TRX+ZEC",
+        "full_mean_net_pct": -0.5519,
+        "full_trades": 287,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 5,
+          "losses": 7,
+          "win_rate_pct": 41.67,
+          "breakeven_win_rate_pct": 70.0,
+          "mean_net_pct": -1.9311,
+          "mean_net_usd": -2.5103,
+          "total_net_usd": -30.12,
+          "final_cash": 349.27,
+          "exit_reasons": {
+            "goal": 4,
+            "stop": 5,
+            "time": 3
+          },
+          "avg_hold_min": 272.33
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 10,
+          "losses": 7,
+          "win_rate_pct": 58.82,
+          "breakeven_win_rate_pct": 70.0,
+          "mean_net_pct": -0.2691,
+          "mean_net_usd": -0.4072,
+          "total_net_usd": -6.92,
+          "final_cash": 372.47,
+          "exit_reasons": {
+            "goal": 10,
+            "stop": 6,
+            "time": 1
+          },
+          "avg_hold_min": 142.41
+        }
+      },
+      "min_half_portfolio_net_pct": -1.9311,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.5604,
+        "half1_mean_net_pct": -0.5604,
+        "half2_mean_net_pct": -0.5464,
+        "half1_trades": 113,
+        "half2_trades": 174,
+        "stop_pct": 4.0,
+        "goal_pct": 4.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "BTC+SUI+TAO+TRX+ZEC",
+        "full_mean_net_pct": -0.5519,
+        "full_trades": 287,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 5,
+          "losses": 7,
+          "win_rate_pct": 41.67,
+          "breakeven_win_rate_pct": 70.0,
+          "mean_net_pct": -1.9311,
+          "mean_net_usd": -2.5103,
+          "total_net_usd": -30.12,
+          "final_cash": 349.27,
+          "exit_reasons": {
+            "goal": 4,
+            "stop": 5,
+            "time": 3
+          },
+          "avg_hold_min": 272.33
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 10,
+          "losses": 7,
+          "win_rate_pct": 58.82,
+          "breakeven_win_rate_pct": 70.0,
+          "mean_net_pct": -0.2691,
+          "mean_net_usd": -0.4072,
+          "total_net_usd": -6.92,
+          "final_cash": 372.47,
+          "exit_reasons": {
+            "goal": 10,
+            "stop": 6,
+            "time": 1
+          },
+          "avg_hold_min": 142.41
+        }
+      },
+      "min_half_portfolio_net_pct": -1.9311,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.3345,
+        "half1_mean_net_pct": -0.2325,
+        "half2_mean_net_pct": -0.3345,
+        "half1_trades": 104,
+        "half2_trades": 172,
+        "stop_pct": 5.0,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "BTC+TAO+ZEC",
+        "full_mean_net_pct": -0.2961,
+        "full_trades": 276,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 11,
+          "wins": 3,
+          "losses": 8,
+          "win_rate_pct": 27.27,
+          "breakeven_win_rate_pct": 50.77,
+          "mean_net_pct": -2.057,
+          "mean_net_usd": -2.6788,
+          "total_net_usd": -29.47,
+          "final_cash": 349.92,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 3,
+            "time": 7
+          },
+          "avg_hold_min": 484.18
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 6,
+          "losses": 10,
+          "win_rate_pct": 37.5,
+          "breakeven_win_rate_pct": 50.77,
+          "mean_net_pct": -0.6613,
+          "mean_net_usd": -0.952,
+          "total_net_usd": -15.23,
+          "final_cash": 364.16,
+          "exit_reasons": {
+            "goal": 6,
+            "stop": 5,
+            "time": 5
+          },
+          "avg_hold_min": 377.81
+        }
+      },
+      "min_half_portfolio_net_pct": -2.057,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.3345,
+        "half1_mean_net_pct": -0.294,
+        "half2_mean_net_pct": -0.3345,
+        "half1_trades": 107,
+        "half2_trades": 172,
+        "stop_pct": 5.0,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "ADA+TAO+TRX+ZEC",
+        "full_mean_net_pct": -0.319,
+        "full_trades": 279,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 11,
+          "wins": 3,
+          "losses": 8,
+          "win_rate_pct": 27.27,
+          "breakeven_win_rate_pct": 50.77,
+          "mean_net_pct": -2.057,
+          "mean_net_usd": -2.6788,
+          "total_net_usd": -29.47,
+          "final_cash": 349.92,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 3,
+            "time": 7
+          },
+          "avg_hold_min": 484.18
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 6,
+          "losses": 10,
+          "win_rate_pct": 37.5,
+          "breakeven_win_rate_pct": 50.77,
+          "mean_net_pct": -0.6613,
+          "mean_net_usd": -0.952,
+          "total_net_usd": -15.23,
+          "final_cash": 364.16,
+          "exit_reasons": {
+            "goal": 6,
+            "stop": 5,
+            "time": 5
+          },
+          "avg_hold_min": 377.81
+        }
+      },
+      "min_half_portfolio_net_pct": -2.057,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.3345,
+        "half1_mean_net_pct": -0.294,
+        "half2_mean_net_pct": -0.3345,
+        "half1_trades": 107,
+        "half2_trades": 172,
+        "stop_pct": 5.0,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "ADA+BTC+TAO+ZEC",
+        "full_mean_net_pct": -0.319,
+        "full_trades": 279,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 11,
+          "wins": 3,
+          "losses": 8,
+          "win_rate_pct": 27.27,
+          "breakeven_win_rate_pct": 50.77,
+          "mean_net_pct": -2.057,
+          "mean_net_usd": -2.6788,
+          "total_net_usd": -29.47,
+          "final_cash": 349.92,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 3,
+            "time": 7
+          },
+          "avg_hold_min": 484.18
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 6,
+          "losses": 10,
+          "win_rate_pct": 37.5,
+          "breakeven_win_rate_pct": 50.77,
+          "mean_net_pct": -0.6613,
+          "mean_net_usd": -0.952,
+          "total_net_usd": -15.23,
+          "final_cash": 364.16,
+          "exit_reasons": {
+            "goal": 6,
+            "stop": 5,
+            "time": 5
+          },
+          "avg_hold_min": 377.81
+        }
+      },
+      "min_half_portfolio_net_pct": -2.057,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.4532,
+        "half1_mean_net_pct": -0.3925,
+        "half2_mean_net_pct": -0.4532,
+        "half1_trades": 120,
+        "half2_trades": 172,
+        "stop_pct": 4.0,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "BTC+SOL+TAO+TRX+XRP+ZEC",
+        "full_mean_net_pct": -0.4283,
+        "full_trades": 292,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 11,
+          "wins": 2,
+          "losses": 9,
+          "win_rate_pct": 18.18,
+          "breakeven_win_rate_pct": 46.67,
+          "mean_net_pct": -2.3187,
+          "mean_net_usd": -2.995,
+          "total_net_usd": -32.94,
+          "final_cash": 346.45,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 4,
+            "time": 6
+          },
+          "avg_hold_min": 423.64
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 6,
+          "losses": 10,
+          "win_rate_pct": 37.5,
+          "breakeven_win_rate_pct": 46.67,
+          "mean_net_pct": -0.4654,
+          "mean_net_usd": -0.6939,
+          "total_net_usd": -11.1,
+          "final_cash": 368.29,
+          "exit_reasons": {
+            "goal": 6,
+            "stop": 7,
+            "time": 3
+          },
+          "avg_hold_min": 297.62
+        }
+      },
+      "min_half_portfolio_net_pct": -2.3187,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.4532,
+        "half1_mean_net_pct": -0.4421,
+        "half2_mean_net_pct": -0.4532,
+        "half1_trades": 123,
+        "half2_trades": 172,
+        "stop_pct": 4.0,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "ADA+BTC+SOL+TAO+XRP+ZEC",
+        "full_mean_net_pct": -0.4486,
+        "full_trades": 295,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 11,
+          "wins": 2,
+          "losses": 9,
+          "win_rate_pct": 18.18,
+          "breakeven_win_rate_pct": 46.67,
+          "mean_net_pct": -2.3187,
+          "mean_net_usd": -2.995,
+          "total_net_usd": -32.94,
+          "final_cash": 346.45,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 4,
+            "time": 6
+          },
+          "avg_hold_min": 423.64
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 6,
+          "losses": 10,
+          "win_rate_pct": 37.5,
+          "breakeven_win_rate_pct": 46.67,
+          "mean_net_pct": -0.4654,
+          "mean_net_usd": -0.6939,
+          "total_net_usd": -11.1,
+          "final_cash": 368.29,
+          "exit_reasons": {
+            "goal": 6,
+            "stop": 7,
+            "time": 3
+          },
+          "avg_hold_min": 297.62
+        }
+      },
+      "min_half_portfolio_net_pct": -2.3187,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.4532,
+        "half1_mean_net_pct": -0.4421,
+        "half2_mean_net_pct": -0.4532,
+        "half1_trades": 123,
+        "half2_trades": 172,
+        "stop_pct": 4.0,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "ADA+BTC+SOL+TAO+TRX+XRP+ZEC",
+        "full_mean_net_pct": -0.4486,
+        "full_trades": 295,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 11,
+          "wins": 2,
+          "losses": 9,
+          "win_rate_pct": 18.18,
+          "breakeven_win_rate_pct": 46.67,
+          "mean_net_pct": -2.3187,
+          "mean_net_usd": -2.995,
+          "total_net_usd": -32.94,
+          "final_cash": 346.45,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 4,
+            "time": 6
+          },
+          "avg_hold_min": 423.64
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 6,
+          "losses": 10,
+          "win_rate_pct": 37.5,
+          "breakeven_win_rate_pct": 46.67,
+          "mean_net_pct": -0.4654,
+          "mean_net_usd": -0.6939,
+          "total_net_usd": -11.1,
+          "final_cash": 368.29,
+          "exit_reasons": {
+            "goal": 6,
+            "stop": 7,
+            "time": 3
+          },
+          "avg_hold_min": 297.62
+        }
+      },
+      "min_half_portfolio_net_pct": -2.3187,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.3466,
+        "half1_mean_net_pct": -0.3466,
+        "half2_mean_net_pct": -0.3047,
+        "half1_trades": 104,
+        "half2_trades": 172,
+        "stop_pct": 3.0,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "TAO+TRX+ZEC",
+        "full_mean_net_pct": -0.3205,
+        "full_trades": 276,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 11,
+          "wins": 2,
+          "losses": 9,
+          "win_rate_pct": 18.18,
+          "breakeven_win_rate_pct": 41.82,
+          "mean_net_pct": -2.3791,
+          "mean_net_usd": -3.0653,
+          "total_net_usd": -33.72,
+          "final_cash": 345.67,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 5,
+            "time": 5
+          },
+          "avg_hold_min": 358.64
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 5,
+          "losses": 11,
+          "win_rate_pct": 31.25,
+          "breakeven_win_rate_pct": 41.82,
+          "mean_net_pct": -1.0077,
+          "mean_net_usd": -1.3722,
+          "total_net_usd": -21.96,
+          "final_cash": 357.43,
+          "exit_reasons": {
+            "goal": 5,
+            "stop": 9,
+            "time": 2
+          },
+          "avg_hold_min": 253.94
+        }
+      },
+      "min_half_portfolio_net_pct": -2.3791,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.3466,
+        "half1_mean_net_pct": -0.3466,
+        "half2_mean_net_pct": -0.3047,
+        "half1_trades": 104,
+        "half2_trades": 172,
+        "stop_pct": 3.0,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "BTC+TAO+ZEC",
+        "full_mean_net_pct": -0.3205,
+        "full_trades": 276,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 11,
+          "wins": 2,
+          "losses": 9,
+          "win_rate_pct": 18.18,
+          "breakeven_win_rate_pct": 41.82,
+          "mean_net_pct": -2.3791,
+          "mean_net_usd": -3.0653,
+          "total_net_usd": -33.72,
+          "final_cash": 345.67,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 5,
+            "time": 5
+          },
+          "avg_hold_min": 358.64
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 5,
+          "losses": 11,
+          "win_rate_pct": 31.25,
+          "breakeven_win_rate_pct": 41.82,
+          "mean_net_pct": -1.0077,
+          "mean_net_usd": -1.3722,
+          "total_net_usd": -21.96,
+          "final_cash": 357.43,
+          "exit_reasons": {
+            "goal": 5,
+            "stop": 9,
+            "time": 2
+          },
+          "avg_hold_min": 253.94
+        }
+      },
+      "min_half_portfolio_net_pct": -2.3791,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.3466,
+        "half1_mean_net_pct": -0.3466,
+        "half2_mean_net_pct": -0.3047,
+        "half1_trades": 104,
+        "half2_trades": 172,
+        "stop_pct": 3.0,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "BTC+TAO+TRX+ZEC",
+        "full_mean_net_pct": -0.3205,
+        "full_trades": 276,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 11,
+          "wins": 2,
+          "losses": 9,
+          "win_rate_pct": 18.18,
+          "breakeven_win_rate_pct": 41.82,
+          "mean_net_pct": -2.3791,
+          "mean_net_usd": -3.0653,
+          "total_net_usd": -33.72,
+          "final_cash": 345.67,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 5,
+            "time": 5
+          },
+          "avg_hold_min": 358.64
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 5,
+          "losses": 11,
+          "win_rate_pct": 31.25,
+          "breakeven_win_rate_pct": 41.82,
+          "mean_net_pct": -1.0077,
+          "mean_net_usd": -1.3722,
+          "total_net_usd": -21.96,
+          "final_cash": 357.43,
+          "exit_reasons": {
+            "goal": 5,
+            "stop": 9,
+            "time": 2
+          },
+          "avg_hold_min": 253.94
+        }
+      },
+      "min_half_portfolio_net_pct": -2.3791,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.4662,
+        "half1_mean_net_pct": -0.3823,
+        "half2_mean_net_pct": -0.4662,
+        "half1_trades": 104,
+        "half2_trades": 172,
+        "stop_pct": 2.0,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "BTC+TAO+ZEC",
+        "full_mean_net_pct": -0.4346,
+        "full_trades": 276,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 2,
+          "losses": 10,
+          "win_rate_pct": 16.67,
+          "breakeven_win_rate_pct": 36.0,
+          "mean_net_pct": -2.4812,
+          "mean_net_usd": -3.1712,
+          "total_net_usd": -38.05,
+          "final_cash": 341.34,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 9,
+            "time": 2
+          },
+          "avg_hold_min": 184.58
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 3,
+          "losses": 14,
+          "win_rate_pct": 17.65,
+          "breakeven_win_rate_pct": 36.0,
+          "mean_net_pct": -1.9538,
+          "mean_net_usd": -2.4899,
+          "total_net_usd": -42.33,
+          "final_cash": 337.06,
+          "exit_reasons": {
+            "goal": 3,
+            "stop": 13,
+            "time": 1
+          },
+          "avg_hold_min": 157.65
+        }
+      },
+      "min_half_portfolio_net_pct": -2.4812,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.4662,
+        "half1_mean_net_pct": -0.4608,
+        "half2_mean_net_pct": -0.4662,
+        "half1_trades": 107,
+        "half2_trades": 172,
+        "stop_pct": 2.0,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "ADA+TAO+ZEC",
+        "full_mean_net_pct": -0.4641,
+        "full_trades": 279,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 2,
+          "losses": 10,
+          "win_rate_pct": 16.67,
+          "breakeven_win_rate_pct": 36.0,
+          "mean_net_pct": -2.4812,
+          "mean_net_usd": -3.1712,
+          "total_net_usd": -38.05,
+          "final_cash": 341.34,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 9,
+            "time": 2
+          },
+          "avg_hold_min": 184.58
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 3,
+          "losses": 14,
+          "win_rate_pct": 17.65,
+          "breakeven_win_rate_pct": 36.0,
+          "mean_net_pct": -1.9538,
+          "mean_net_usd": -2.4899,
+          "total_net_usd": -42.33,
+          "final_cash": 337.06,
+          "exit_reasons": {
+            "goal": 3,
+            "stop": 13,
+            "time": 1
+          },
+          "avg_hold_min": 157.65
+        }
+      },
+      "min_half_portfolio_net_pct": -2.4812,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.4662,
+        "half1_mean_net_pct": -0.4608,
+        "half2_mean_net_pct": -0.4662,
+        "half1_trades": 107,
+        "half2_trades": 172,
+        "stop_pct": 2.0,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "ADA+BTC+TAO+ZEC",
+        "full_mean_net_pct": -0.4641,
+        "full_trades": 279,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 2,
+          "losses": 10,
+          "win_rate_pct": 16.67,
+          "breakeven_win_rate_pct": 36.0,
+          "mean_net_pct": -2.4812,
+          "mean_net_usd": -3.1712,
+          "total_net_usd": -38.05,
+          "final_cash": 341.34,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 9,
+            "time": 2
+          },
+          "avg_hold_min": 184.58
+        },
+        "half2": {
+          "trades": 17,
+          "wins": 3,
+          "losses": 14,
+          "win_rate_pct": 17.65,
+          "breakeven_win_rate_pct": 36.0,
+          "mean_net_pct": -1.9538,
+          "mean_net_usd": -2.4899,
+          "total_net_usd": -42.33,
+          "final_cash": 337.06,
+          "exit_reasons": {
+            "goal": 3,
+            "stop": 13,
+            "time": 1
+          },
+          "avg_hold_min": 157.65
+        }
+      },
+      "min_half_portfolio_net_pct": -2.4812,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.4571,
+        "half1_mean_net_pct": -0.3069,
+        "half2_mean_net_pct": -0.4571,
+        "half1_trades": 105,
+        "half2_trades": 172,
+        "stop_pct": 2.5,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "TAO+XRP+ZEC",
+        "full_mean_net_pct": -0.4002,
+        "full_trades": 277,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 2,
+          "losses": 10,
+          "win_rate_pct": 16.67,
+          "breakeven_win_rate_pct": 39.05,
+          "mean_net_pct": -2.6232,
+          "mean_net_usd": -3.3439,
+          "total_net_usd": -40.13,
+          "final_cash": 339.26,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 8,
+            "time": 3
+          },
+          "avg_hold_min": 245.83
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 4,
+          "losses": 12,
+          "win_rate_pct": 25.0,
+          "breakeven_win_rate_pct": 39.05,
+          "mean_net_pct": -1.3631,
+          "mean_net_usd": -1.8005,
+          "total_net_usd": -28.81,
+          "final_cash": 350.58,
+          "exit_reasons": {
+            "goal": 4,
+            "stop": 10,
+            "time": 2
+          },
+          "avg_hold_min": 209.38
+        }
+      },
+      "min_half_portfolio_net_pct": -2.6232,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.4571,
+        "half1_mean_net_pct": -0.3069,
+        "half2_mean_net_pct": -0.4571,
+        "half1_trades": 105,
+        "half2_trades": 172,
+        "stop_pct": 2.5,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "TAO+TRX+XRP+ZEC",
+        "full_mean_net_pct": -0.4002,
+        "full_trades": 277,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 2,
+          "losses": 10,
+          "win_rate_pct": 16.67,
+          "breakeven_win_rate_pct": 39.05,
+          "mean_net_pct": -2.6232,
+          "mean_net_usd": -3.3439,
+          "total_net_usd": -40.13,
+          "final_cash": 339.26,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 8,
+            "time": 3
+          },
+          "avg_hold_min": 245.83
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 4,
+          "losses": 12,
+          "win_rate_pct": 25.0,
+          "breakeven_win_rate_pct": 39.05,
+          "mean_net_pct": -1.3631,
+          "mean_net_usd": -1.8005,
+          "total_net_usd": -28.81,
+          "final_cash": 350.58,
+          "exit_reasons": {
+            "goal": 4,
+            "stop": 10,
+            "time": 2
+          },
+          "avg_hold_min": 209.38
+        }
+      },
+      "min_half_portfolio_net_pct": -2.6232,
+      "clears_fee_both_halves": false
+    },
+    {
+      "candidate": {
+        "min_half_mean_net_pct": -0.4571,
+        "half1_mean_net_pct": -0.3657,
+        "half2_mean_net_pct": -0.4571,
+        "half1_trades": 108,
+        "half2_trades": 172,
+        "stop_pct": 2.5,
+        "goal_pct": 8.0,
+        "hold_min": 720,
+        "entry_move_pct": 5.0,
+        "coins": "ADA+TAO+TRX+XRP+ZEC",
+        "full_mean_net_pct": -0.4219,
+        "full_trades": 280,
+        "clears_fee_both_halves": false
+      },
+      "back": {
+        "half1": {
+          "trades": 12,
+          "wins": 2,
+          "losses": 10,
+          "win_rate_pct": 16.67,
+          "breakeven_win_rate_pct": 39.05,
+          "mean_net_pct": -2.6232,
+          "mean_net_usd": -3.3439,
+          "total_net_usd": -40.13,
+          "final_cash": 339.26,
+          "exit_reasons": {
+            "goal": 1,
+            "stop": 8,
+            "time": 3
+          },
+          "avg_hold_min": 245.83
+        },
+        "half2": {
+          "trades": 16,
+          "wins": 4,
+          "losses": 12,
+          "win_rate_pct": 25.0,
+          "breakeven_win_rate_pct": 39.05,
+          "mean_net_pct": -1.3631,
+          "mean_net_usd": -1.8005,
+          "total_net_usd": -28.81,
+          "final_cash": 350.58,
+          "exit_reasons": {
+            "goal": 4,
+            "stop": 10,
+            "time": 2
+          },
+          "avg_hold_min": 209.38
+        }
+      },
+      "min_half_portfolio_net_pct": -2.6232,
+      "clears_fee_both_halves": false
+    }
+  ],
+  "best_portfolio_candidate": {
+    "candidate": {
+      "min_half_mean_net_pct": -0.5727,
+      "half1_mean_net_pct": -0.2744,
+      "half2_mean_net_pct": -0.5727,
+      "half1_trades": 109,
+      "half2_trades": 161,
+      "stop_pct": 3.0,
+      "goal_pct": 4.0,
+      "hold_min": 720,
+      "entry_move_pct": 5.0,
+      "coins": "ADA+BTC+ETH+SUI+XRP+ZEC",
+      "full_mean_net_pct": -0.4523,
+      "full_trades": 270,
+      "clears_fee_both_halves": false
+    },
+    "back": {
+      "half1": {
+        "trades": 9,
+        "wins": 4,
+        "losses": 5,
+        "win_rate_pct": 44.44,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -1.1168,
+        "mean_net_usd": -1.5001,
+        "total_net_usd": -13.5,
+        "final_cash": 365.89,
+        "exit_reasons": {
+          "goal": 4,
+          "stop": 3,
+          "time": 2
+        },
+        "avg_hold_min": 238.33
+      },
+      "half2": {
+        "trades": 16,
+        "wins": 8,
+        "losses": 8,
+        "win_rate_pct": 50.0,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -0.9013,
+        "mean_net_usd": -1.2156,
+        "total_net_usd": -19.45,
+        "final_cash": 359.94,
+        "exit_reasons": {
+          "goal": 8,
+          "stop": 8
+        },
+        "avg_hold_min": 97.38
+      }
+    },
+    "min_half_portfolio_net_pct": -1.1168,
+    "clears_fee_both_halves": false
+  },
+  "best_front": {
+    "half1": {
+      "trades": 14,
+      "wins": 6,
+      "losses": 8,
+      "win_rate_pct": 42.86,
+      "breakeven_win_rate_pct": 65.71,
+      "mean_net_pct": -1.123,
+      "mean_net_usd": -1.4818,
+      "total_net_usd": -20.75,
+      "final_cash": 358.64,
+      "exit_reasons": {
+        "goal": 6,
+        "stop": 6,
+        "time": 2
+      },
+      "avg_hold_min": 284.64
+    },
+    "half2": {
+      "trades": 9,
+      "wins": 7,
+      "losses": 2,
+      "win_rate_pct": 77.78,
+      "breakeven_win_rate_pct": 65.71,
+      "mean_net_pct": 1.3431,
+      "mean_net_usd": 1.7994,
+      "total_net_usd": 16.2,
+      "final_cash": 395.59,
+      "exit_reasons": {
+        "goal": 6,
+        "stop": 1,
+        "time": 2
+      },
+      "avg_hold_min": 256.33
+    }
+  },
+  "best_ticket_size_check": {
+    "0.10": {
+      "half1": {
+        "trades": 9,
+        "wins": 4,
+        "losses": 5,
+        "win_rate_pct": 44.44,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -1.1168,
+        "mean_net_usd": -0.4251,
+        "total_net_usd": -3.83,
+        "final_cash": 375.56,
+        "exit_reasons": {
+          "goal": 4,
+          "stop": 3,
+          "time": 2
+        },
+        "avg_hold_min": 238.33
+      },
+      "half2": {
+        "trades": 16,
+        "wins": 8,
+        "losses": 8,
+        "win_rate_pct": 50.0,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -0.9013,
+        "mean_net_usd": -0.3436,
+        "total_net_usd": -5.5,
+        "final_cash": 373.89,
+        "exit_reasons": {
+          "goal": 8,
+          "stop": 8
+        },
+        "avg_hold_min": 97.38
+      }
+    },
+    "0.20": {
+      "half1": {
+        "trades": 9,
+        "wins": 4,
+        "losses": 5,
+        "win_rate_pct": 44.44,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -1.1168,
+        "mean_net_usd": -0.8531,
+        "total_net_usd": -7.68,
+        "final_cash": 371.71,
+        "exit_reasons": {
+          "goal": 4,
+          "stop": 3,
+          "time": 2
+        },
+        "avg_hold_min": 238.33
+      },
+      "half2": {
+        "trades": 16,
+        "wins": 8,
+        "losses": 8,
+        "win_rate_pct": 50.0,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -0.9013,
+        "mean_net_usd": -0.6903,
+        "total_net_usd": -11.04,
+        "final_cash": 368.35,
+        "exit_reasons": {
+          "goal": 8,
+          "stop": 8
+        },
+        "avg_hold_min": 97.38
+      }
+    },
+    "0.35": {
+      "half1": {
+        "trades": 9,
+        "wins": 4,
+        "losses": 5,
+        "win_rate_pct": 44.44,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -1.1168,
+        "mean_net_usd": -1.5001,
+        "total_net_usd": -13.5,
+        "final_cash": 365.89,
+        "exit_reasons": {
+          "goal": 4,
+          "stop": 3,
+          "time": 2
+        },
+        "avg_hold_min": 238.33
+      },
+      "half2": {
+        "trades": 16,
+        "wins": 8,
+        "losses": 8,
+        "win_rate_pct": 50.0,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -0.9013,
+        "mean_net_usd": -1.2156,
+        "total_net_usd": -19.45,
+        "final_cash": 359.94,
+        "exit_reasons": {
+          "goal": 8,
+          "stop": 8
+        },
+        "avg_hold_min": 97.38
+      }
+    },
+    "0.50": {
+      "half1": {
+        "trades": 9,
+        "wins": 4,
+        "losses": 5,
+        "win_rate_pct": 44.44,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -1.1168,
+        "mean_net_usd": -2.1527,
+        "total_net_usd": -19.37,
+        "final_cash": 360.02,
+        "exit_reasons": {
+          "goal": 4,
+          "stop": 3,
+          "time": 2
+        },
+        "avg_hold_min": 238.33
+      },
+      "half2": {
+        "trades": 16,
+        "wins": 8,
+        "losses": 8,
+        "win_rate_pct": 50.0,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -0.9013,
+        "mean_net_usd": -1.7464,
+        "total_net_usd": -27.94,
+        "final_cash": 351.45,
+        "exit_reasons": {
+          "goal": 8,
+          "stop": 8
+        },
+        "avg_hold_min": 97.38
+      }
+    },
+    "0.75": {
+      "half1": {
+        "trades": 9,
+        "wins": 4,
+        "losses": 5,
+        "win_rate_pct": 44.44,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -1.1168,
+        "mean_net_usd": -3.2519,
+        "total_net_usd": -29.27,
+        "final_cash": 350.12,
+        "exit_reasons": {
+          "goal": 4,
+          "stop": 3,
+          "time": 2
+        },
+        "avg_hold_min": 238.33
+      },
+      "half2": {
+        "trades": 16,
+        "wins": 8,
+        "losses": 8,
+        "win_rate_pct": 50.0,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -0.9013,
+        "mean_net_usd": -2.641,
+        "total_net_usd": -42.26,
+        "final_cash": 337.13,
+        "exit_reasons": {
+          "goal": 8,
+          "stop": 8
+        },
+        "avg_hold_min": 97.38
+      }
+    },
+    "1.00": {
+      "half1": {
+        "trades": 9,
+        "wins": 4,
+        "losses": 5,
+        "win_rate_pct": 44.44,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -1.1168,
+        "mean_net_usd": -4.3637,
+        "total_net_usd": -39.27,
+        "final_cash": 340.12,
+        "exit_reasons": {
+          "goal": 4,
+          "stop": 3,
+          "time": 2
+        },
+        "avg_hold_min": 238.33
+      },
+      "half2": {
+        "trades": 16,
+        "wins": 8,
+        "losses": 8,
+        "win_rate_pct": 50.0,
+        "breakeven_win_rate_pct": 65.71,
+        "mean_net_pct": -0.9013,
+        "mean_net_usd": -3.5443,
+        "total_net_usd": -56.71,
+        "final_cash": 322.68,
+        "exit_reasons": {
+          "goal": 8,
+          "stop": 8
+        },
+        "avg_hold_min": 97.38
+      }
+    }
+  },
+  "elapsed_s": 13.07
+}

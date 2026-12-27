@@ -1,0 +1,628 @@
+{
+ "generated": "2026-12-14T00:23:56+00:00",
+ "rule": "15-day windows, tune = first 7.5 days, unseen = last 7.5 days",
+ "full_windows": 5,
+ "tail_windows": 1,
+ "windows": [
+  {
+   "id": "W1",
+   "start": "2026-09-21",
+   "end": "2026-10-05",
+   "days": 15,
+   "full": true,
+   "tune": [
+    "2026-09-21 00:00",
+    "2026-09-28 11:59"
+   ],
+   "unseen": [
+    "2026-09-28 12:00",
+    "2026-10-05 23:59"
+   ],
+   "coins": {
+    "XRPUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 14395,
+     "minute_pct": 66.6
+    },
+    "SOLUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 14400,
+     "minute_pct": 66.7
+    },
+    "HYPEUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 14085,
+     "minute_pct": 65.2
+    },
+    "SUIUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 14068,
+     "minute_pct": 65.1
+    },
+    "AVAXUSD": {
+     "hours_with_volume": 357,
+     "hour_pct": 99.2,
+     "minutes_with_trade": 13221,
+     "minute_pct": 61.2
+    },
+    "UNIUSD": {
+     "hours_with_volume": 358,
+     "hour_pct": 99.4,
+     "minutes_with_trade": 13218,
+     "minute_pct": 61.2
+    },
+    "ADAUSD": {
+     "hours_with_volume": 358,
+     "hour_pct": 99.4,
+     "minutes_with_trade": 13368,
+     "minute_pct": 61.9
+    },
+    "NEARUSD": {
+     "hours_with_volume": 358,
+     "hour_pct": 99.4,
+     "minutes_with_trade": 14337,
+     "minute_pct": 66.4
+    },
+    "TAOUSD": {
+     "hours_with_volume": 358,
+     "hour_pct": 99.4,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "TRXUSD": {
+     "hours_with_volume": 357,
+     "hour_pct": 99.2,
+     "minutes_with_trade": 12286,
+     "minute_pct": 56.9
+    },
+    "BTCUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ETHUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ZECUSD": {
+     "hours_with_volume": 358,
+     "hour_pct": 99.4,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    }
+   },
+   "minute_dense_days": [
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30"
+   ],
+   "dense_hour_pct": 99.6,
+   "dense_minute_pct": 43.9,
+   "dense_coins": 9,
+   "coins_with_tape": 9,
+   "verdict": "hourly + part tape"
+  },
+  {
+   "id": "W2",
+   "start": "2026-10-06",
+   "end": "2026-10-20",
+   "days": 15,
+   "full": true,
+   "tune": [
+    "2026-10-06 00:00",
+    "2026-10-13 11:59"
+   ],
+   "unseen": [
+    "2026-10-13 12:00",
+    "2026-10-20 23:59"
+   ],
+   "coins": {
+    "XRPUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "SOLUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "HYPEUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "SUIUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "AVAXUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "UNIUSD": {
+     "hours_with_volume": 355,
+     "hour_pct": 98.6,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ADAUSD": {
+     "hours_with_volume": 356,
+     "hour_pct": 98.9,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "NEARUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "TAOUSD": {
+     "hours_with_volume": 357,
+     "hour_pct": 99.2,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "TRXUSD": {
+     "hours_with_volume": 356,
+     "hour_pct": 98.9,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "BTCUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ETHUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ZECUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    }
+   },
+   "minute_dense_days": [],
+   "dense_hour_pct": 99.6,
+   "dense_minute_pct": 0.0,
+   "dense_coins": 0,
+   "coins_with_tape": 0,
+   "verdict": "hourly only"
+  },
+  {
+   "id": "W3",
+   "start": "2026-10-21",
+   "end": "2026-11-04",
+   "days": 15,
+   "full": true,
+   "tune": [
+    "2026-10-21 00:00",
+    "2026-10-28 11:59"
+   ],
+   "unseen": [
+    "2026-10-28 12:00",
+    "2026-11-04 23:59"
+   ],
+   "coins": {
+    "XRPUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "SOLUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "HYPEUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "SUIUSD": {
+     "hours_with_volume": 358,
+     "hour_pct": 99.4,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "AVAXUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "UNIUSD": {
+     "hours_with_volume": 358,
+     "hour_pct": 99.4,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ADAUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "NEARUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "TAOUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "TRXUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "BTCUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ETHUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ZECUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    }
+   },
+   "minute_dense_days": [],
+   "dense_hour_pct": 99.8,
+   "dense_minute_pct": 0.0,
+   "dense_coins": 0,
+   "coins_with_tape": 0,
+   "verdict": "hourly only"
+  },
+  {
+   "id": "W4",
+   "start": "2026-11-05",
+   "end": "2026-11-19",
+   "days": 15,
+   "full": true,
+   "tune": [
+    "2026-11-05 00:00",
+    "2026-11-12 11:59"
+   ],
+   "unseen": [
+    "2026-11-12 12:00",
+    "2026-11-19 23:59"
+   ],
+   "coins": {
+    "XRPUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "SOLUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "HYPEUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "SUIUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "AVAXUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "UNIUSD": {
+     "hours_with_volume": 356,
+     "hour_pct": 98.9,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ADAUSD": {
+     "hours_with_volume": 358,
+     "hour_pct": 99.4,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "NEARUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "TAOUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "TRXUSD": {
+     "hours_with_volume": 358,
+     "hour_pct": 99.4,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "BTCUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ETHUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ZECUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    }
+   },
+   "minute_dense_days": [],
+   "dense_hour_pct": 99.8,
+   "dense_minute_pct": 0.0,
+   "dense_coins": 0,
+   "coins_with_tape": 0,
+   "verdict": "hourly only"
+  },
+  {
+   "id": "W5",
+   "start": "2026-11-20",
+   "end": "2026-12-04",
+   "days": 15,
+   "full": true,
+   "tune": [
+    "2026-11-20 00:00",
+    "2026-11-27 11:59"
+   ],
+   "unseen": [
+    "2026-11-27 12:00",
+    "2026-12-04 23:59"
+   ],
+   "coins": {
+    "XRPUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "SOLUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "HYPEUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "SUIUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "AVAXUSD": {
+     "hours_with_volume": 357,
+     "hour_pct": 99.2,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "UNIUSD": {
+     "hours_with_volume": 357,
+     "hour_pct": 99.2,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ADAUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "NEARUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "TAOUSD": {
+     "hours_with_volume": 359,
+     "hour_pct": 99.7,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "TRXUSD": {
+     "hours_with_volume": 358,
+     "hour_pct": 99.4,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "BTCUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ETHUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "ZECUSD": {
+     "hours_with_volume": 360,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    }
+   },
+   "minute_dense_days": [],
+   "dense_hour_pct": 99.7,
+   "dense_minute_pct": 0.0,
+   "dense_coins": 0,
+   "coins_with_tape": 0,
+   "verdict": "hourly only"
+  },
+  {
+   "id": "W6",
+   "start": "2026-12-05",
+   "end": "2026-12-13",
+   "days": 9,
+   "full": false,
+   "tune": [
+    "2026-12-05 00:00",
+    "2026-12-12 11:59"
+   ],
+   "unseen": [
+    "2026-12-12 12:00",
+    "2026-12-13 23:59"
+   ],
+   "coins": {
+    "XRPUSD": {
+     "hours_with_volume": 216,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 3949,
+     "minute_pct": 30.5
+    },
+    "SOLUSD": {
+     "hours_with_volume": 216,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 3304,
+     "minute_pct": 25.5
+    },
+    "HYPEUSD": {
+     "hours_with_volume": 216,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 3405,
+     "minute_pct": 26.3
+    },
+    "SUIUSD": {
+     "hours_with_volume": 215,
+     "hour_pct": 99.5,
+     "minutes_with_trade": 2256,
+     "minute_pct": 17.4
+    },
+    "AVAXUSD": {
+     "hours_with_volume": 216,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 2119,
+     "minute_pct": 16.4
+    },
+    "UNIUSD": {
+     "hours_with_volume": 216,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 2799,
+     "minute_pct": 21.6
+    },
+    "ADAUSD": {
+     "hours_with_volume": 215,
+     "hour_pct": 99.5,
+     "minutes_with_trade": 2491,
+     "minute_pct": 19.2
+    },
+    "NEARUSD": {
+     "hours_with_volume": 216,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 2561,
+     "minute_pct": 19.8
+    },
+    "TAOUSD": {
+     "hours_with_volume": 214,
+     "hour_pct": 99.1,
+     "minutes_with_trade": 0,
+     "minute_pct": 0.0
+    },
+    "TRXUSD": {
+     "hours_with_volume": 216,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 3000,
+     "minute_pct": 23.1
+    },
+    "BTCUSD": {
+     "hours_with_volume": 216,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 753,
+     "minute_pct": 5.8
+    },
+    "ETHUSD": {
+     "hours_with_volume": 216,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 753,
+     "minute_pct": 5.8
+    },
+    "ZECUSD": {
+     "hours_with_volume": 216,
+     "hour_pct": 100.0,
+     "minutes_with_trade": 612,
+     "minute_pct": 4.7
+    }
+   },
+   "minute_dense_days": [
+    "2026-12-12",
+    "2026-12-13"
+   ],
+   "dense_hour_pct": 99.9,
+   "dense_minute_pct": 16.6,
+   "dense_coins": 0,
+   "coins_with_tape": 12,
+   "verdict": "hourly + part tape"
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+  "setting": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.025
+    },
+    "push_usd": 0.1,
+    "goal": 0.008,
+    "stop": 0.05,
+    "trail": null,
+    "hold": 720,
+    "partial": "half1",
+    "ladder": "3step",
+    "risk_mode": "percent",
+    "risk_value": 0.05,
+    "gate": "none",
+    "floor_lock": "none",
+    "no_rotate": true
+  },
+  "tape": {
+    "file": "race_bars_back.npz",
+    "source": "prints_back.db",
+    "t0": 1767225600,
+    "t0_iso": "2026-01-01T00:00:00+00:00",
+    "end": 1789948800,
+    "end_iso": "2026-09-21T00:00:00+00:00",
+    "days": 263,
+    "minutes": 378720,
+    "coins": [
+      "ADAUSD",
+      "AVAXUSD",
+      "BTCUSD",
+      "ETHUSD",
+      "HYPEUSD",
+      "NEARUSD",
+      "SOLUSD",
+      "SUIUSD",
+      "TAOUSD",
+      "TRXUSD",
+      "UNIUSD",
+      "XRPUSD",
+      "ZECUSD"
+    ],
+    "coin_count": 13,
+    "start_days": 263,
+    "overlap_with_front_start": 1786579200,
+    "overlap_with_front_iso": "2026-08-13T00:00:00+00:00",
+    "overlap_days": 39,
+    "unseen_days": 224,
+    "unseen_start_days": 224,
+    "coverage": {
+      "AVAXUSD": {
+        "rows": 852527,
+        "bars": 205270,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "ADAUSD": {
+        "rows": 2389685,
+        "bars": 292515,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "HYPEUSD": {
+        "rows": 2706187,
+        "bars": 253635,
+        "first": 39789,
+        "last": 378719,
+        "first_utc": "2026-01-28T15:09:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "NEARUSD": {
+        "rows": 1527694,
+        "bars": 187451,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "ETHUSD": {
+        "rows": 6987477,
+        "bars": 376165,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "SUIUSD": {
+        "rows": 2317217,
+        "bars": 256543,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "TAOUSD": {
+        "rows": 2679758,
+        "bars": 280505,
+        "first": 3,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:03:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "SOLUSD": {
+        "rows": 6041253,
+        "bars": 376335,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "TRXUSD": {
+        "rows": 882918,
+        "bars": 275085,
+        "first": 3,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:03:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "UNIUSD": {
+        "rows": 988062,
+        "bars": 161933,
+        "first": 1,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:01:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "BTCUSD": {
+        "rows": 16055976,
+        "bars": 378457,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "XRPUSD": {
+        "rows": 6210345,
+        "bars": 374330,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      },
+      "ZECUSD": {
+        "rows": 4091464,
+        "bars": 285559,
+        "first": 0,
+        "last": 378719,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-09-20T23:59:00+00:00"
+      }
+    }
+  },
+  "tiers": {
+    "1k": {
+      "leader_from_front_learned": null,
+      "front_learned_coin_nets": {},
+      "unseen_jan1_aug12": {
+        "starts": 224,
+        "paths": 22089,
+        "wins": 3113,
+        "failed_paths": 18976,
+        "floor_hits": 18976,
+        "early_stops": 0,
+        "unfinished": 224,
+        "trades": 96471,
+        "trade_wins": 88441,
+        "trade_win_rate": 0.9168,
+        "path_win_rate": 0.1409,
+        "days_per_win_mean": 3.0065,
+        "worst_bal": 899.08
+      }
+    },
+    "10k": {
+      "leader_from_front_learned": null,
+      "front_learned_coin_nets": {},
+      "unseen_jan1_aug12": {
+        "starts": 224,
+        "paths": 12036,
+        "wins": 2367,
+        "failed_paths": 9669,
+        "floor_hits": 9669,
+        "early_stops": 0,
+        "unfinished": 224,
+        "trades": 173342,
+        "trade_wins": 155930,
+        "trade_win_rate": 0.8996,
+        "path_win_rate": 0.1967,
+        "days_per_win_mean": 4.2799,
+        "worst_bal": 9371.14
+      }
+    },
+    "25k": {
+      "leader_from_front_learned": null,
+      "front_learned_coin_nets": {},
+      "unseen_jan1_aug12": {
+        "starts": 224,
+        "paths": 6987,
+        "wins": 1544,
+        "failed_paths": 5443,
+        "floor_hits": 5443,
+        "early_stops": 0,
+        "unfinished": 224,
+        "trades": 296358,
+        "trade_wins": 264460,
+        "trade_win_rate": 0.8924,
+        "path_win_rate": 0.221,
+        "days_per_win_mean": 6.6438,
+        "worst_bal": 23927.66
+      }
+    },
+    "100k": {
+      "leader_from_front_learned": null,
+      "front_learned_coin_nets": {},
+      "unseen_jan1_aug12": {
+        "starts": 224,
+        "paths": 754,
+        "wins": 210,
+        "failed_paths": 544,
+        "floor_hits": 544,
+        "early_stops": 0,
+        "unfinished": 224,
+        "trades": 350073,
+        "trade_wins": 298597,
+        "trade_win_rate": 0.853,
+        "path_win_rate": 0.2785,
+        "days_per_win_mean": 46.0655,
+        "worst_bal": 96733.44
+      }
+    }
+  },
+  "read_days_92_122": false,
+  "elapsed_s": 59.68
+}

@@ -1,0 +1,6702 @@
+{
+  "format": "scout_sequence_avaxdip_limit_hill_result_v1",
+  "kind": "sequence_avaxdip_limit_hill_check",
+  "created_at": "2026-12-21T21:51:29.345127+00:00",
+  "batch": "rocky",
+  "worker": "Rocky",
+  "paper_only": true,
+  "live_config_changed": false,
+  "book_started": false,
+  "branch": "sandbox-results",
+  "source_report": "SEQUENCE_AVAXDIP_FORECAST_RAMBO_REPORT.md",
+  "tape": {
+    "file": "race_bars_back.npz",
+    "start": "2026-01-01",
+    "end": "2026-08-12",
+    "days": 224,
+    "cost_rt": 0.0008,
+    "holdout_days_92_122_read": false
+  },
+  "rule": {
+    "coin": "AVAXUSD",
+    "pattern": "dip",
+    "window_min": 15,
+    "entry_move_pct": 2.5,
+    "pullback_pct": 0.625,
+    "goal_pct": 5.0,
+    "stop_pct": 2.0,
+    "hold_min": 60,
+    "positions": 1,
+    "fill": "buy limit below trigger close; fill at limit price",
+    "tie_rule": "stop first on same-bar tie",
+    "order_usd": 1000.0,
+    "cost_rt": 0.0008,
+    "raw_signals": 48
+  },
+  "grid": {
+    "limit_below_trigger_pct": [
+      0.12,
+      0.15,
+      0.18,
+      0.2,
+      0.22,
+      0.25
+    ],
+    "window_min": [
+      6,
+      7,
+      8,
+      10,
+      12,
+      15
+    ],
+    "cells": 36,
+    "good_bar": "45-start passes >= 23 and net > 0",
+    "hill_spike_rule": "good cell with >= 2 good in-grid neighbours, >= half of in-grid neighbours good, and net <= 1.25 x mean net of good neighbours = hill; good cell failing that = spike; not good = below bar",
+    "steadier_rule": "interior hill cell with the highest 3x3 neighbourhood mean net (cell plus 8 neighbours)"
+  },
+  "class_counts": {
+    "hill": 32,
+    "spike": 0,
+    "below_bar": 4
+  },
+  "net_min": 160.06,
+  "net_max": 262.96,
+  "cells": {
+    "0.12/6": {
+      "label": "limit_below_0.12pct_wait_6m",
+      "limit_below_trigger_pct": 0.12,
+      "window_min": 6,
+      "raw_signals": 48,
+      "fills": 29,
+      "misses": 8,
+      "skipped_position_open": 11,
+      "fill_rate": 0.7838,
+      "raw_fills": 38,
+      "fills_on_next_bar": 19,
+      "open_below_limit": 14,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 29,
+        "wins": 19,
+        "losses": 10,
+        "win_rate": 0.6552,
+        "total_net_usd": 202.04,
+        "mean_net_pct": 0.6967,
+        "mean_net_usd": 6.97,
+        "avg_win_usd": 17.65,
+        "avg_loss_usd": -13.33,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1202.0388,
+        "worst_balance": 977.3728,
+        "outcomes": {
+          "time": 21,
+          "stop": 6,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 155.3111,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 988.69,
+        "min_worst_balance": 963.71
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 155.3111,
+        "final_balance": 1121.664,
+        "worst_balance": 977.3728,
+        "worst_drawdown_usd": 81.6335,
+        "trades_executed": 19,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 155,
+            "exit_minute": 223648,
+            "balance_after": 1121.664
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 8,
+        "market_would_win": 6,
+        "market_would_lose": 2,
+        "market_net_usd": 43.19,
+        "market_mean_usd": 5.4,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 234.96,
+        "limit_net_usd": 202.04,
+        "limit_minus_market_usd": -32.92
+      },
+      "good": true,
+      "neighbour_count": 3,
+      "good_neighbour_count": 3,
+      "neighbour_avg_net_usd": 209.03,
+      "good_neighbour_avg_net_usd": 209.03,
+      "class": "hill"
+    },
+    "0.12/7": {
+      "label": "limit_below_0.12pct_wait_7m",
+      "limit_below_trigger_pct": 0.12,
+      "window_min": 7,
+      "raw_signals": 48,
+      "fills": 29,
+      "misses": 8,
+      "skipped_position_open": 11,
+      "fill_rate": 0.7838,
+      "raw_fills": 38,
+      "fills_on_next_bar": 19,
+      "open_below_limit": 14,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 29,
+        "wins": 19,
+        "losses": 10,
+        "win_rate": 0.6552,
+        "total_net_usd": 202.04,
+        "mean_net_pct": 0.6967,
+        "mean_net_usd": 6.97,
+        "avg_win_usd": 17.65,
+        "avg_loss_usd": -13.33,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1202.0388,
+        "worst_balance": 977.3728,
+        "outcomes": {
+          "time": 21,
+          "stop": 6,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 155.3111,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 988.69,
+        "min_worst_balance": 963.71
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 155.3111,
+        "final_balance": 1121.664,
+        "worst_balance": 977.3728,
+        "worst_drawdown_usd": 81.6335,
+        "trades_executed": 19,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 155,
+            "exit_minute": 223648,
+            "balance_after": 1121.664
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 8,
+        "market_would_win": 6,
+        "market_would_lose": 2,
+        "market_net_usd": 43.19,
+        "market_mean_usd": 5.4,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 234.96,
+        "limit_net_usd": 202.04,
+        "limit_minus_market_usd": -32.92
+      },
+      "good": true,
+      "neighbour_count": 5,
+      "good_neighbour_count": 5,
+      "neighbour_avg_net_usd": 211.53,
+      "good_neighbour_avg_net_usd": 211.53,
+      "class": "hill"
+    },
+    "0.12/8": {
+      "label": "limit_below_0.12pct_wait_8m",
+      "limit_below_trigger_pct": 0.12,
+      "window_min": 8,
+      "raw_signals": 48,
+      "fills": 29,
+      "misses": 8,
+      "skipped_position_open": 11,
+      "fill_rate": 0.7838,
+      "raw_fills": 38,
+      "fills_on_next_bar": 19,
+      "open_below_limit": 14,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 29,
+        "wins": 19,
+        "losses": 10,
+        "win_rate": 0.6552,
+        "total_net_usd": 202.04,
+        "mean_net_pct": 0.6967,
+        "mean_net_usd": 6.97,
+        "avg_win_usd": 17.65,
+        "avg_loss_usd": -13.33,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1202.0388,
+        "worst_balance": 977.3728,
+        "outcomes": {
+          "time": 21,
+          "stop": 6,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 155.3111,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 988.69,
+        "min_worst_balance": 963.71
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 155.3111,
+        "final_balance": 1121.664,
+        "worst_balance": 977.3728,
+        "worst_drawdown_usd": 81.6335,
+        "trades_executed": 19,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 155,
+            "exit_minute": 223648,
+            "balance_after": 1121.664
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 8,
+        "market_would_win": 6,
+        "market_would_lose": 2,
+        "market_net_usd": 43.19,
+        "market_mean_usd": 5.4,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 234.96,
+        "limit_net_usd": 202.04,
+        "limit_minus_market_usd": -32.92
+      },
+      "good": true,
+      "neighbour_count": 5,
+      "good_neighbour_count": 5,
+      "neighbour_avg_net_usd": 223.52,
+      "good_neighbour_avg_net_usd": 223.52,
+      "class": "hill"
+    },
+    "0.12/10": {
+      "label": "limit_below_0.12pct_wait_10m",
+      "limit_below_trigger_pct": 0.12,
+      "window_min": 10,
+      "raw_signals": 48,
+      "fills": 30,
+      "misses": 7,
+      "skipped_position_open": 11,
+      "fill_rate": 0.8108,
+      "raw_fills": 39,
+      "fills_on_next_bar": 19,
+      "open_below_limit": 15,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 30,
+        "wins": 20,
+        "losses": 10,
+        "win_rate": 0.6667,
+        "total_net_usd": 223.83,
+        "mean_net_pct": 0.7461,
+        "mean_net_usd": 7.46,
+        "avg_win_usd": 17.86,
+        "avg_loss_usd": -13.33,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1223.8291,
+        "worst_balance": 986.1325,
+        "outcomes": {
+          "time": 22,
+          "stop": 6,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1292,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.18,
+        "min_worst_balance": 963.71
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1292,
+        "final_balance": 1130.2584,
+        "worst_balance": 986.1325,
+        "worst_drawdown_usd": 81.6335,
+        "trades_executed": 19,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221946,
+            "balance_after": 1130.2584
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 7,
+        "market_would_win": 5,
+        "market_would_lose": 2,
+        "market_net_usd": 28.76,
+        "market_mean_usd": 4.11,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 249.38,
+        "limit_net_usd": 223.83,
+        "limit_minus_market_usd": -25.55
+      },
+      "good": true,
+      "neighbour_count": 5,
+      "good_neighbour_count": 5,
+      "neighbour_avg_net_usd": 229.47,
+      "good_neighbour_avg_net_usd": 229.47,
+      "class": "hill"
+    },
+    "0.12/12": {
+      "label": "limit_below_0.12pct_wait_12m",
+      "limit_below_trigger_pct": 0.12,
+      "window_min": 12,
+      "raw_signals": 48,
+      "fills": 31,
+      "misses": 6,
+      "skipped_position_open": 11,
+      "fill_rate": 0.8378,
+      "raw_fills": 40,
+      "fills_on_next_bar": 19,
+      "open_below_limit": 16,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 31,
+        "wins": 20,
+        "losses": 11,
+        "win_rate": 0.6452,
+        "total_net_usd": 219.5,
+        "mean_net_pct": 0.7081,
+        "mean_net_usd": 7.08,
+        "avg_win_usd": 17.86,
+        "avg_loss_usd": -12.51,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1219.4968,
+        "worst_balance": 986.1325,
+        "outcomes": {
+          "time": 23,
+          "stop": 6,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1292,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 989.89,
+        "min_worst_balance": 963.71
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1292,
+        "final_balance": 1125.926,
+        "worst_balance": 986.1325,
+        "worst_drawdown_usd": 81.6335,
+        "trades_executed": 20,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221946,
+            "balance_after": 1125.926
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 6,
+        "market_would_win": 5,
+        "market_would_lose": 1,
+        "market_net_usd": 34.29,
+        "market_mean_usd": 5.71,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 243.86,
+        "limit_net_usd": 219.5,
+        "limit_minus_market_usd": -24.36
+      },
+      "good": true,
+      "neighbour_count": 5,
+      "good_neighbour_count": 5,
+      "neighbour_avg_net_usd": 237.44,
+      "good_neighbour_avg_net_usd": 237.44,
+      "class": "hill"
+    },
+    "0.12/15": {
+      "label": "limit_below_0.12pct_wait_15m",
+      "limit_below_trigger_pct": 0.12,
+      "window_min": 15,
+      "raw_signals": 48,
+      "fills": 31,
+      "misses": 6,
+      "skipped_position_open": 11,
+      "fill_rate": 0.8378,
+      "raw_fills": 40,
+      "fills_on_next_bar": 19,
+      "open_below_limit": 16,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 31,
+        "wins": 20,
+        "losses": 11,
+        "win_rate": 0.6452,
+        "total_net_usd": 219.5,
+        "mean_net_pct": 0.7081,
+        "mean_net_usd": 7.08,
+        "avg_win_usd": 17.86,
+        "avg_loss_usd": -12.51,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1219.4968,
+        "worst_balance": 986.1325,
+        "outcomes": {
+          "time": 23,
+          "stop": 6,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1292,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 989.89,
+        "min_worst_balance": 963.71
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1292,
+        "final_balance": 1125.926,
+        "worst_balance": 986.1325,
+        "worst_drawdown_usd": 81.6335,
+        "trades_executed": 20,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221946,
+            "balance_after": 1125.926
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 6,
+        "market_would_win": 5,
+        "market_would_lose": 1,
+        "market_net_usd": 34.29,
+        "market_mean_usd": 5.71,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 243.86,
+        "limit_net_usd": 219.5,
+        "limit_minus_market_usd": -24.36
+      },
+      "good": true,
+      "neighbour_count": 3,
+      "good_neighbour_count": 3,
+      "neighbour_avg_net_usd": 237.58,
+      "good_neighbour_avg_net_usd": 237.58,
+      "class": "hill"
+    },
+    "0.15/6": {
+      "label": "limit_below_0.15pct_wait_6m",
+      "limit_below_trigger_pct": 0.15,
+      "window_min": 6,
+      "raw_signals": 48,
+      "fills": 26,
+      "misses": 10,
+      "skipped_position_open": 12,
+      "fill_rate": 0.7222,
+      "raw_fills": 36,
+      "fills_on_next_bar": 15,
+      "open_below_limit": 10,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 26,
+        "wins": 17,
+        "losses": 9,
+        "win_rate": 0.6538,
+        "total_net_usd": 212.52,
+        "mean_net_pct": 0.8174,
+        "mean_net_usd": 8.17,
+        "avg_win_usd": 19.05,
+        "avg_loss_usd": -12.37,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1212.5219,
+        "worst_balance": 986.429,
+        "outcomes": {
+          "time": 19,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.1,
+        "min_worst_balance": 964.01
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1135.8348,
+        "worst_balance": 986.429,
+        "worst_drawdown_usd": 60.2442,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1135.8348
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 10,
+        "market_would_win": 8,
+        "market_would_lose": 2,
+        "market_net_usd": 60.12,
+        "market_mean_usd": 6.01,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 32,
+            "signal_entry_bar": 223588,
+            "entry_date": "2026-06-05",
+            "entry_px": 7.121,
+            "exit_px": 7.212,
+            "outcome": "time",
+            "net_pct": 1.1979,
+            "pnl_usd": 11.98
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 224.77,
+        "limit_net_usd": 212.52,
+        "limit_minus_market_usd": -12.25
+      },
+      "good": true,
+      "neighbour_count": 5,
+      "good_neighbour_count": 4,
+      "neighbour_avg_net_usd": 200.0,
+      "good_neighbour_avg_net_usd": 208.22,
+      "class": "hill"
+    },
+    "0.15/7": {
+      "label": "limit_below_0.15pct_wait_7m",
+      "limit_below_trigger_pct": 0.15,
+      "window_min": 7,
+      "raw_signals": 48,
+      "fills": 26,
+      "misses": 10,
+      "skipped_position_open": 12,
+      "fill_rate": 0.7222,
+      "raw_fills": 36,
+      "fills_on_next_bar": 15,
+      "open_below_limit": 10,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 26,
+        "wins": 17,
+        "losses": 9,
+        "win_rate": 0.6538,
+        "total_net_usd": 212.52,
+        "mean_net_pct": 0.8174,
+        "mean_net_usd": 8.17,
+        "avg_win_usd": 19.05,
+        "avg_loss_usd": -12.37,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1212.5219,
+        "worst_balance": 986.429,
+        "outcomes": {
+          "time": 19,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.1,
+        "min_worst_balance": 964.01
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1135.8348,
+        "worst_balance": 986.429,
+        "worst_drawdown_usd": 60.2442,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1135.8348
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 10,
+        "market_would_win": 8,
+        "market_would_lose": 2,
+        "market_net_usd": 60.12,
+        "market_mean_usd": 6.01,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 32,
+            "signal_entry_bar": 223588,
+            "entry_date": "2026-06-05",
+            "entry_px": 7.121,
+            "exit_px": 7.212,
+            "outcome": "time",
+            "net_pct": 1.1979,
+            "pnl_usd": 11.98
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 224.77,
+        "limit_net_usd": 212.52,
+        "limit_minus_market_usd": -12.25
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 7,
+      "neighbour_avg_net_usd": 207.89,
+      "good_neighbour_avg_net_usd": 213.72,
+      "class": "hill"
+    },
+    "0.15/8": {
+      "label": "limit_below_0.15pct_wait_8m",
+      "limit_below_trigger_pct": 0.15,
+      "window_min": 8,
+      "raw_signals": 48,
+      "fills": 27,
+      "misses": 9,
+      "skipped_position_open": 12,
+      "fill_rate": 0.75,
+      "raw_fills": 37,
+      "fills_on_next_bar": 15,
+      "open_below_limit": 11,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 27,
+        "wins": 18,
+        "losses": 9,
+        "win_rate": 0.6667,
+        "total_net_usd": 228.55,
+        "mean_net_pct": 0.8465,
+        "mean_net_usd": 8.46,
+        "avg_win_usd": 18.88,
+        "avg_loss_usd": -12.37,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1228.554,
+        "worst_balance": 986.429,
+        "outcomes": {
+          "time": 20,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.46,
+        "min_worst_balance": 964.01
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1135.8348,
+        "worst_balance": 986.429,
+        "worst_drawdown_usd": 60.2442,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1135.8348
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 9,
+        "market_would_win": 7,
+        "market_would_lose": 2,
+        "market_net_usd": 48.14,
+        "market_mean_usd": 5.35,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 236.75,
+        "limit_net_usd": 228.55,
+        "limit_minus_market_usd": -8.2
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 8,
+      "neighbour_avg_net_usd": 224.36,
+      "good_neighbour_avg_net_usd": 224.36,
+      "class": "hill"
+    },
+    "0.15/10": {
+      "label": "limit_below_0.15pct_wait_10m",
+      "limit_below_trigger_pct": 0.15,
+      "window_min": 10,
+      "raw_signals": 48,
+      "fills": 28,
+      "misses": 8,
+      "skipped_position_open": 12,
+      "fill_rate": 0.7778,
+      "raw_fills": 38,
+      "fills_on_next_bar": 15,
+      "open_below_limit": 12,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 28,
+        "wins": 19,
+        "losses": 9,
+        "win_rate": 0.6786,
+        "total_net_usd": 250.65,
+        "mean_net_pct": 0.8952,
+        "mean_net_usd": 8.95,
+        "avg_win_usd": 19.05,
+        "avg_loss_usd": -12.37,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1250.6515,
+        "worst_balance": 986.429,
+        "outcomes": {
+          "time": 21,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.46,
+        "min_worst_balance": 964.01
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1157.9323,
+        "worst_balance": 986.429,
+        "worst_drawdown_usd": 60.2442,
+        "trades_executed": 18,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1157.9323
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 8,
+        "market_would_win": 6,
+        "market_would_lose": 2,
+        "market_net_usd": 33.71,
+        "market_mean_usd": 4.21,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 251.18,
+        "limit_net_usd": 250.65,
+        "limit_minus_market_usd": -0.53
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 8,
+      "neighbour_avg_net_usd": 232.41,
+      "good_neighbour_avg_net_usd": 232.41,
+      "class": "hill"
+    },
+    "0.15/12": {
+      "label": "limit_below_0.15pct_wait_12m",
+      "limit_below_trigger_pct": 0.15,
+      "window_min": 12,
+      "raw_signals": 48,
+      "fills": 29,
+      "misses": 7,
+      "skipped_position_open": 12,
+      "fill_rate": 0.8056,
+      "raw_fills": 39,
+      "fills_on_next_bar": 15,
+      "open_below_limit": 13,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 29,
+        "wins": 19,
+        "losses": 10,
+        "win_rate": 0.6552,
+        "total_net_usd": 246.62,
+        "mean_net_pct": 0.8504,
+        "mean_net_usd": 8.5,
+        "avg_win_usd": 19.05,
+        "avg_loss_usd": -11.53,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1246.6185,
+        "worst_balance": 986.429,
+        "outcomes": {
+          "time": 22,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.19,
+        "min_worst_balance": 964.01
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1153.8993,
+        "worst_balance": 986.429,
+        "worst_drawdown_usd": 60.2442,
+        "trades_executed": 19,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1153.8993
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 7,
+        "market_would_win": 6,
+        "market_would_lose": 1,
+        "market_net_usd": 39.24,
+        "market_mean_usd": 5.61,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 245.65,
+        "limit_net_usd": 246.62,
+        "limit_minus_market_usd": 0.97
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 8,
+      "neighbour_avg_net_usd": 239.69,
+      "good_neighbour_avg_net_usd": 239.69,
+      "class": "hill"
+    },
+    "0.15/15": {
+      "label": "limit_below_0.15pct_wait_15m",
+      "limit_below_trigger_pct": 0.15,
+      "window_min": 15,
+      "raw_signals": 48,
+      "fills": 29,
+      "misses": 7,
+      "skipped_position_open": 12,
+      "fill_rate": 0.8056,
+      "raw_fills": 39,
+      "fills_on_next_bar": 15,
+      "open_below_limit": 13,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 29,
+        "wins": 19,
+        "losses": 10,
+        "win_rate": 0.6552,
+        "total_net_usd": 246.62,
+        "mean_net_pct": 0.8504,
+        "mean_net_usd": 8.5,
+        "avg_win_usd": 19.05,
+        "avg_loss_usd": -11.53,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1246.6185,
+        "worst_balance": 986.429,
+        "outcomes": {
+          "time": 22,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.19,
+        "min_worst_balance": 964.01
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1153.8993,
+        "worst_balance": 986.429,
+        "worst_drawdown_usd": 60.2442,
+        "trades_executed": 19,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1153.8993
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 7,
+        "market_would_win": 6,
+        "market_would_lose": 1,
+        "market_net_usd": 39.24,
+        "market_mean_usd": 5.61,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 245.65,
+        "limit_net_usd": 246.62,
+        "limit_minus_market_usd": 0.97
+      },
+      "good": true,
+      "neighbour_count": 5,
+      "good_neighbour_count": 5,
+      "neighbour_avg_net_usd": 237.61,
+      "good_neighbour_avg_net_usd": 237.61,
+      "class": "hill"
+    },
+    "0.18/6": {
+      "label": "limit_below_0.18pct_wait_6m",
+      "limit_below_trigger_pct": 0.18,
+      "window_min": 6,
+      "raw_signals": 48,
+      "fills": 24,
+      "misses": 12,
+      "skipped_position_open": 12,
+      "fill_rate": 0.6667,
+      "raw_fills": 34,
+      "fills_on_next_bar": 13,
+      "open_below_limit": 10,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 24,
+        "wins": 15,
+        "losses": 9,
+        "win_rate": 0.625,
+        "total_net_usd": 167.09,
+        "mean_net_pct": 0.6962,
+        "mean_net_usd": 6.96,
+        "avg_win_usd": 18.48,
+        "avg_loss_usd": -12.23,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1167.0915,
+        "worst_balance": 986.7257,
+        "outcomes": {
+          "time": 18,
+          "stop": 5,
+          "goal": 1
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 7,
+        "pass_rate": 0.1556,
+        "resolved_starts": 8,
+        "resolved_pass_rate": 0.875,
+        "median_days": 139.1319,
+        "best_days": 124.1319,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 37,
+        "no_trades": 0,
+        "mean_worst_balance": 990.76,
+        "min_worst_balance": 964.3
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1139.7897,
+        "worst_balance": 986.7257,
+        "worst_drawdown_usd": 59.6545,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1139.7897
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 12,
+        "market_would_win": 9,
+        "market_would_lose": 3,
+        "market_net_usd": 106.97,
+        "market_mean_usd": 8.91,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 32,
+            "signal_entry_bar": 223588,
+            "entry_date": "2026-06-05",
+            "entry_px": 7.121,
+            "exit_px": 7.212,
+            "outcome": "time",
+            "net_pct": 1.1979,
+            "pnl_usd": 11.98
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 42,
+            "signal_entry_bar": 245220,
+            "entry_date": "2026-06-20",
+            "entry_px": 5.931,
+            "exit_px": 6.22755,
+            "outcome": "goal",
+            "net_pct": 4.92,
+            "pnl_usd": 49.2
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          },
+          {
+            "signal_idx": 46,
+            "signal_entry_bar": 313101,
+            "entry_date": "2026-08-06",
+            "entry_px": 6.447,
+            "exit_px": 6.437,
+            "outcome": "time",
+            "net_pct": -0.2351,
+            "pnl_usd": -2.35
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 177.92,
+        "limit_net_usd": 167.09,
+        "limit_minus_market_usd": -10.83
+      },
+      "good": false,
+      "neighbour_count": 5,
+      "good_neighbour_count": 4,
+      "neighbour_avg_net_usd": 206.01,
+      "good_neighbour_avg_net_usd": 215.07,
+      "class": "below bar"
+    },
+    "0.18/7": {
+      "label": "limit_below_0.18pct_wait_7m",
+      "limit_below_trigger_pct": 0.18,
+      "window_min": 7,
+      "raw_signals": 48,
+      "fills": 25,
+      "misses": 11,
+      "skipped_position_open": 12,
+      "fill_rate": 0.6944,
+      "raw_fills": 35,
+      "fills_on_next_bar": 13,
+      "open_below_limit": 10,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 25,
+        "wins": 16,
+        "losses": 9,
+        "win_rate": 0.64,
+        "total_net_usd": 216.29,
+        "mean_net_pct": 0.8652,
+        "mean_net_usd": 8.65,
+        "avg_win_usd": 20.4,
+        "avg_loss_usd": -12.23,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1216.2915,
+        "worst_balance": 986.7257,
+        "outcomes": {
+          "time": 18,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 991.14,
+        "min_worst_balance": 964.3
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1139.7897,
+        "worst_balance": 986.7257,
+        "worst_drawdown_usd": 59.6545,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1139.7897
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 11,
+        "market_would_win": 8,
+        "market_would_lose": 3,
+        "market_net_usd": 57.77,
+        "market_mean_usd": 5.25,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 32,
+            "signal_entry_bar": 223588,
+            "entry_date": "2026-06-05",
+            "entry_px": 7.121,
+            "exit_px": 7.212,
+            "outcome": "time",
+            "net_pct": 1.1979,
+            "pnl_usd": 11.98
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          },
+          {
+            "signal_idx": 46,
+            "signal_entry_bar": 313101,
+            "entry_date": "2026-08-06",
+            "entry_px": 6.447,
+            "exit_px": 6.437,
+            "outcome": "time",
+            "net_pct": -0.2351,
+            "pnl_usd": -2.35
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 227.12,
+        "limit_net_usd": 216.29,
+        "limit_minus_market_usd": -10.83
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 6,
+      "neighbour_avg_net_usd": 209.69,
+      "good_neighbour_avg_net_usd": 223.45,
+      "class": "hill"
+    },
+    "0.18/8": {
+      "label": "limit_below_0.18pct_wait_8m",
+      "limit_below_trigger_pct": 0.18,
+      "window_min": 8,
+      "raw_signals": 48,
+      "fills": 27,
+      "misses": 9,
+      "skipped_position_open": 12,
+      "fill_rate": 0.75,
+      "raw_fills": 37,
+      "fills_on_next_bar": 13,
+      "open_below_limit": 11,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 27,
+        "wins": 17,
+        "losses": 10,
+        "win_rate": 0.6296,
+        "total_net_usd": 232.54,
+        "mean_net_pct": 0.8613,
+        "mean_net_usd": 8.61,
+        "avg_win_usd": 20.16,
+        "avg_loss_usd": -11.01,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1232.5442,
+        "worst_balance": 986.7257,
+        "outcomes": {
+          "time": 20,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.7,
+        "min_worst_balance": 964.3
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1139.7897,
+        "worst_balance": 986.7257,
+        "worst_drawdown_usd": 59.6545,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1139.7897
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 9,
+        "market_would_win": 7,
+        "market_would_lose": 2,
+        "market_net_usd": 48.14,
+        "market_mean_usd": 5.35,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 236.75,
+        "limit_net_usd": 232.54,
+        "limit_minus_market_usd": -4.21
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 8,
+      "neighbour_avg_net_usd": 234.47,
+      "good_neighbour_avg_net_usd": 234.47,
+      "class": "hill"
+    },
+    "0.18/10": {
+      "label": "limit_below_0.18pct_wait_10m",
+      "limit_below_trigger_pct": 0.18,
+      "window_min": 10,
+      "raw_signals": 48,
+      "fills": 28,
+      "misses": 8,
+      "skipped_position_open": 12,
+      "fill_rate": 0.7778,
+      "raw_fills": 38,
+      "fills_on_next_bar": 13,
+      "open_below_limit": 12,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 28,
+        "wins": 18,
+        "losses": 10,
+        "win_rate": 0.6429,
+        "total_net_usd": 254.95,
+        "mean_net_pct": 0.9105,
+        "mean_net_usd": 9.11,
+        "avg_win_usd": 20.28,
+        "avg_loss_usd": -11.01,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1254.9491,
+        "worst_balance": 986.7257,
+        "outcomes": {
+          "time": 21,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 137.0299,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.7,
+        "min_worst_balance": 964.3
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 137.0299,
+        "final_balance": 1121.9563,
+        "worst_balance": 986.7257,
+        "worst_drawdown_usd": 59.6545,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 137,
+            "exit_minute": 197323,
+            "balance_after": 1121.9563
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 8,
+        "market_would_win": 6,
+        "market_would_lose": 2,
+        "market_net_usd": 33.71,
+        "market_mean_usd": 4.21,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 251.18,
+        "limit_net_usd": 254.95,
+        "limit_minus_market_usd": 3.77
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 8,
+      "neighbour_avg_net_usd": 244.76,
+      "good_neighbour_avg_net_usd": 244.76,
+      "class": "hill"
+    },
+    "0.18/12": {
+      "label": "limit_below_0.18pct_wait_12m",
+      "limit_below_trigger_pct": 0.18,
+      "window_min": 12,
+      "raw_signals": 48,
+      "fills": 29,
+      "misses": 7,
+      "skipped_position_open": 12,
+      "fill_rate": 0.8056,
+      "raw_fills": 39,
+      "fills_on_next_bar": 13,
+      "open_below_limit": 13,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 29,
+        "wins": 18,
+        "losses": 11,
+        "win_rate": 0.6207,
+        "total_net_usd": 251.22,
+        "mean_net_pct": 0.8663,
+        "mean_net_usd": 8.66,
+        "avg_win_usd": 20.28,
+        "avg_loss_usd": -10.35,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1251.2157,
+        "worst_balance": 986.7257,
+        "outcomes": {
+          "time": 22,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.45,
+        "min_worst_balance": 964.3
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1158.4613,
+        "worst_balance": 986.7257,
+        "worst_drawdown_usd": 59.6545,
+        "trades_executed": 19,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1158.4613
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 7,
+        "market_would_win": 6,
+        "market_would_lose": 1,
+        "market_net_usd": 39.24,
+        "market_mean_usd": 5.61,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 245.65,
+        "limit_net_usd": 251.22,
+        "limit_minus_market_usd": 5.57
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 8,
+      "neighbour_avg_net_usd": 252.21,
+      "good_neighbour_avg_net_usd": 252.21,
+      "class": "hill"
+    },
+    "0.18/15": {
+      "label": "limit_below_0.18pct_wait_15m",
+      "limit_below_trigger_pct": 0.18,
+      "window_min": 15,
+      "raw_signals": 48,
+      "fills": 29,
+      "misses": 7,
+      "skipped_position_open": 12,
+      "fill_rate": 0.8056,
+      "raw_fills": 39,
+      "fills_on_next_bar": 13,
+      "open_below_limit": 13,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 29,
+        "wins": 18,
+        "losses": 11,
+        "win_rate": 0.6207,
+        "total_net_usd": 251.22,
+        "mean_net_pct": 0.8663,
+        "mean_net_usd": 8.66,
+        "avg_win_usd": 20.28,
+        "avg_loss_usd": -10.35,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1251.2157,
+        "worst_balance": 986.7257,
+        "outcomes": {
+          "time": 22,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.45,
+        "min_worst_balance": 964.3
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1158.4613,
+        "worst_balance": 986.7257,
+        "worst_drawdown_usd": 59.6545,
+        "trades_executed": 19,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1158.4613
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 7,
+        "market_would_win": 6,
+        "market_would_lose": 1,
+        "market_net_usd": 39.24,
+        "market_mean_usd": 5.61,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 245.65,
+        "limit_net_usd": 251.22,
+        "limit_minus_market_usd": 5.57
+      },
+      "good": true,
+      "neighbour_count": 5,
+      "good_neighbour_count": 5,
+      "neighbour_avg_net_usd": 250.77,
+      "good_neighbour_avg_net_usd": 250.77,
+      "class": "hill"
+    },
+    "0.20/6": {
+      "label": "limit_below_0.20pct_wait_6m",
+      "limit_below_trigger_pct": 0.2,
+      "window_min": 6,
+      "raw_signals": 48,
+      "fills": 24,
+      "misses": 12,
+      "skipped_position_open": 12,
+      "fill_rate": 0.6667,
+      "raw_fills": 34,
+      "fills_on_next_bar": 12,
+      "open_below_limit": 11,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 24,
+        "wins": 17,
+        "losses": 7,
+        "win_rate": 0.7083,
+        "total_net_usd": 169.76,
+        "mean_net_pct": 0.7073,
+        "mean_net_usd": 7.07,
+        "avg_win_usd": 16.42,
+        "avg_loss_usd": -15.63,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1169.7559,
+        "worst_balance": 986.9236,
+        "outcomes": {
+          "time": 18,
+          "stop": 5,
+          "goal": 1
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 7,
+        "pass_rate": 0.1556,
+        "resolved_starts": 8,
+        "resolved_pass_rate": 0.875,
+        "median_days": 139.1319,
+        "best_days": 124.1319,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 37,
+        "no_trades": 0,
+        "mean_worst_balance": 990.95,
+        "min_worst_balance": 964.5
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1141.4375,
+        "worst_balance": 986.9236,
+        "worst_drawdown_usd": 59.2611,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1141.4375
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 12,
+        "market_would_win": 9,
+        "market_would_lose": 3,
+        "market_net_usd": 106.97,
+        "market_mean_usd": 8.91,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 32,
+            "signal_entry_bar": 223588,
+            "entry_date": "2026-06-05",
+            "entry_px": 7.121,
+            "exit_px": 7.212,
+            "outcome": "time",
+            "net_pct": 1.1979,
+            "pnl_usd": 11.98
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 42,
+            "signal_entry_bar": 245220,
+            "entry_date": "2026-06-20",
+            "entry_px": 5.931,
+            "exit_px": 6.22755,
+            "outcome": "goal",
+            "net_pct": 4.92,
+            "pnl_usd": 49.2
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          },
+          {
+            "signal_idx": 46,
+            "signal_entry_bar": 313101,
+            "entry_date": "2026-08-06",
+            "entry_px": 6.447,
+            "exit_px": 6.437,
+            "outcome": "time",
+            "net_pct": -0.2351,
+            "pnl_usd": -2.35
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 177.92,
+        "limit_net_usd": 169.76,
+        "limit_minus_market_usd": -8.16
+      },
+      "good": false,
+      "neighbour_count": 5,
+      "good_neighbour_count": 3,
+      "neighbour_avg_net_usd": 199.67,
+      "good_neighbour_avg_net_usd": 219.29,
+      "class": "below bar"
+    },
+    "0.20/7": {
+      "label": "limit_below_0.20pct_wait_7m",
+      "limit_below_trigger_pct": 0.2,
+      "window_min": 7,
+      "raw_signals": 48,
+      "fills": 25,
+      "misses": 11,
+      "skipped_position_open": 12,
+      "fill_rate": 0.6944,
+      "raw_fills": 35,
+      "fills_on_next_bar": 12,
+      "open_below_limit": 11,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 25,
+        "wins": 18,
+        "losses": 7,
+        "win_rate": 0.72,
+        "total_net_usd": 218.96,
+        "mean_net_pct": 0.8758,
+        "mean_net_usd": 8.76,
+        "avg_win_usd": 18.24,
+        "avg_loss_usd": -15.63,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1218.9559,
+        "worst_balance": 986.9236,
+        "outcomes": {
+          "time": 18,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 991.33,
+        "min_worst_balance": 964.5
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1141.4375,
+        "worst_balance": 986.9236,
+        "worst_drawdown_usd": 59.2611,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1141.4375
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 11,
+        "market_would_win": 8,
+        "market_would_lose": 3,
+        "market_net_usd": 57.77,
+        "market_mean_usd": 5.25,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 32,
+            "signal_entry_bar": 223588,
+            "entry_date": "2026-06-05",
+            "entry_px": 7.121,
+            "exit_px": 7.212,
+            "outcome": "time",
+            "net_pct": 1.1979,
+            "pnl_usd": 11.98
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          },
+          {
+            "signal_idx": 46,
+            "signal_entry_bar": 313101,
+            "entry_date": "2026-08-06",
+            "entry_px": 6.447,
+            "exit_px": 6.437,
+            "outcome": "time",
+            "net_pct": -0.2351,
+            "pnl_usd": -2.35
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 227.12,
+        "limit_net_usd": 218.96,
+        "limit_minus_market_usd": -8.16
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 5,
+      "neighbour_avg_net_usd": 207.08,
+      "good_neighbour_avg_net_usd": 229.28,
+      "class": "hill"
+    },
+    "0.20/8": {
+      "label": "limit_below_0.20pct_wait_8m",
+      "limit_below_trigger_pct": 0.2,
+      "window_min": 8,
+      "raw_signals": 48,
+      "fills": 27,
+      "misses": 9,
+      "skipped_position_open": 12,
+      "fill_rate": 0.75,
+      "raw_fills": 37,
+      "fills_on_next_bar": 12,
+      "open_below_limit": 12,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 27,
+        "wins": 20,
+        "losses": 7,
+        "win_rate": 0.7407,
+        "total_net_usd": 235.61,
+        "mean_net_pct": 0.8726,
+        "mean_net_usd": 8.73,
+        "avg_win_usd": 17.25,
+        "avg_loss_usd": -15.63,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1235.613,
+        "worst_balance": 986.9236,
+        "outcomes": {
+          "time": 20,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.9,
+        "min_worst_balance": 964.5
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1141.4375,
+        "worst_balance": 986.9236,
+        "worst_drawdown_usd": 59.2611,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1141.4375
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 9,
+        "market_would_win": 7,
+        "market_would_lose": 2,
+        "market_net_usd": 48.14,
+        "market_mean_usd": 5.35,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 236.75,
+        "limit_net_usd": 235.61,
+        "limit_minus_market_usd": -1.14
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 8,
+      "neighbour_avg_net_usd": 238.24,
+      "good_neighbour_avg_net_usd": 238.24,
+      "class": "hill"
+    },
+    "0.20/10": {
+      "label": "limit_below_0.20pct_wait_10m",
+      "limit_below_trigger_pct": 0.2,
+      "window_min": 10,
+      "raw_signals": 48,
+      "fills": 28,
+      "misses": 8,
+      "skipped_position_open": 12,
+      "fill_rate": 0.7778,
+      "raw_fills": 38,
+      "fills_on_next_bar": 12,
+      "open_below_limit": 13,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 28,
+        "wins": 21,
+        "losses": 7,
+        "win_rate": 0.75,
+        "total_net_usd": 258.22,
+        "mean_net_pct": 0.9222,
+        "mean_net_usd": 9.22,
+        "avg_win_usd": 17.51,
+        "avg_loss_usd": -15.63,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1258.223,
+        "worst_balance": 986.9236,
+        "outcomes": {
+          "time": 21,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 137.0299,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.9,
+        "min_worst_balance": 964.5
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 137.0299,
+        "final_balance": 1123.6005,
+        "worst_balance": 986.9236,
+        "worst_drawdown_usd": 59.2611,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 137,
+            "exit_minute": 197323,
+            "balance_after": 1123.6005
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 8,
+        "market_would_win": 6,
+        "market_would_lose": 2,
+        "market_net_usd": 33.71,
+        "market_mean_usd": 4.21,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 251.18,
+        "limit_net_usd": 258.22,
+        "limit_minus_market_usd": 7.04
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 8,
+      "neighbour_avg_net_usd": 248.87,
+      "good_neighbour_avg_net_usd": 248.87,
+      "class": "hill"
+    },
+    "0.20/12": {
+      "label": "limit_below_0.20pct_wait_12m",
+      "limit_below_trigger_pct": 0.2,
+      "window_min": 12,
+      "raw_signals": 48,
+      "fills": 29,
+      "misses": 7,
+      "skipped_position_open": 12,
+      "fill_rate": 0.8056,
+      "raw_fills": 39,
+      "fills_on_next_bar": 12,
+      "open_below_limit": 14,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 29,
+        "wins": 21,
+        "losses": 8,
+        "win_rate": 0.7241,
+        "total_net_usd": 254.69,
+        "mean_net_pct": 0.8782,
+        "mean_net_usd": 8.78,
+        "avg_win_usd": 17.51,
+        "avg_loss_usd": -14.12,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1254.6894,
+        "worst_balance": 986.9236,
+        "outcomes": {
+          "time": 22,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 137.0299,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.66,
+        "min_worst_balance": 964.5
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 137.0299,
+        "final_balance": 1120.0669,
+        "worst_balance": 986.9236,
+        "worst_drawdown_usd": 59.2611,
+        "trades_executed": 18,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 137,
+            "exit_minute": 197323,
+            "balance_after": 1120.0669
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 7,
+        "market_would_win": 6,
+        "market_would_lose": 1,
+        "market_net_usd": 39.24,
+        "market_mean_usd": 5.61,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 245.65,
+        "limit_net_usd": 254.69,
+        "limit_minus_market_usd": 9.04
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 8,
+      "neighbour_avg_net_usd": 256.56,
+      "good_neighbour_avg_net_usd": 256.56,
+      "class": "hill"
+    },
+    "0.20/15": {
+      "label": "limit_below_0.20pct_wait_15m",
+      "limit_below_trigger_pct": 0.2,
+      "window_min": 15,
+      "raw_signals": 48,
+      "fills": 29,
+      "misses": 7,
+      "skipped_position_open": 12,
+      "fill_rate": 0.8056,
+      "raw_fills": 39,
+      "fills_on_next_bar": 12,
+      "open_below_limit": 14,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 29,
+        "wins": 21,
+        "losses": 8,
+        "win_rate": 0.7241,
+        "total_net_usd": 254.69,
+        "mean_net_pct": 0.8782,
+        "mean_net_usd": 8.78,
+        "avg_win_usd": 17.51,
+        "avg_loss_usd": -14.12,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1254.6894,
+        "worst_balance": 986.9236,
+        "outcomes": {
+          "time": 22,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 137.0299,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.66,
+        "min_worst_balance": 964.5
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 137.0299,
+        "final_balance": 1120.0669,
+        "worst_balance": 986.9236,
+        "worst_drawdown_usd": 59.2611,
+        "trades_executed": 18,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 137,
+            "exit_minute": 197323,
+            "balance_after": 1120.0669
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 7,
+        "market_would_win": 6,
+        "market_would_lose": 1,
+        "market_net_usd": 39.24,
+        "market_mean_usd": 5.61,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 245.65,
+        "limit_net_usd": 254.69,
+        "limit_minus_market_usd": 9.04
+      },
+      "good": true,
+      "neighbour_count": 5,
+      "good_neighbour_count": 5,
+      "neighbour_avg_net_usd": 255.27,
+      "good_neighbour_avg_net_usd": 255.27,
+      "class": "hill"
+    },
+    "0.22/6": {
+      "label": "limit_below_0.22pct_wait_6m",
+      "limit_below_trigger_pct": 0.22,
+      "window_min": 6,
+      "raw_signals": 48,
+      "fills": 24,
+      "misses": 12,
+      "skipped_position_open": 12,
+      "fill_rate": 0.6667,
+      "raw_fills": 34,
+      "fills_on_next_bar": 11,
+      "open_below_limit": 10,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 24,
+        "wins": 17,
+        "losses": 7,
+        "win_rate": 0.7083,
+        "total_net_usd": 173.41,
+        "mean_net_pct": 0.7225,
+        "mean_net_usd": 7.23,
+        "avg_win_usd": 16.61,
+        "avg_loss_usd": -15.57,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1173.4117,
+        "worst_balance": 987.1216,
+        "outcomes": {
+          "time": 18,
+          "stop": 5,
+          "goal": 1
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 7,
+        "pass_rate": 0.1556,
+        "resolved_starts": 8,
+        "resolved_pass_rate": 0.875,
+        "median_days": 139.1319,
+        "best_days": 124.1319,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 37,
+        "no_trades": 0,
+        "mean_worst_balance": 991.15,
+        "min_worst_balance": 964.7
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1144.0764,
+        "worst_balance": 987.1216,
+        "worst_drawdown_usd": 58.8676,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1144.0764
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 12,
+        "market_would_win": 9,
+        "market_would_lose": 3,
+        "market_net_usd": 106.97,
+        "market_mean_usd": 8.91,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 32,
+            "signal_entry_bar": 223588,
+            "entry_date": "2026-06-05",
+            "entry_px": 7.121,
+            "exit_px": 7.212,
+            "outcome": "time",
+            "net_pct": 1.1979,
+            "pnl_usd": 11.98
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 42,
+            "signal_entry_bar": 245220,
+            "entry_date": "2026-06-20",
+            "entry_px": 5.931,
+            "exit_px": 6.22755,
+            "outcome": "goal",
+            "net_pct": 4.92,
+            "pnl_usd": 49.2
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          },
+          {
+            "signal_idx": 46,
+            "signal_entry_bar": 313101,
+            "entry_date": "2026-08-06",
+            "entry_px": 6.447,
+            "exit_px": 6.437,
+            "outcome": "time",
+            "net_pct": -0.2351,
+            "pnl_usd": -2.35
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 177.92,
+        "limit_net_usd": 173.41,
+        "limit_minus_market_usd": -4.51
+      },
+      "good": false,
+      "neighbour_count": 5,
+      "good_neighbour_count": 3,
+      "neighbour_avg_net_usd": 196.13,
+      "good_neighbour_avg_net_usd": 216.94,
+      "class": "below bar"
+    },
+    "0.22/7": {
+      "label": "limit_below_0.22pct_wait_7m",
+      "limit_below_trigger_pct": 0.22,
+      "window_min": 7,
+      "raw_signals": 48,
+      "fills": 25,
+      "misses": 11,
+      "skipped_position_open": 12,
+      "fill_rate": 0.6944,
+      "raw_fills": 35,
+      "fills_on_next_bar": 11,
+      "open_below_limit": 10,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 25,
+        "wins": 18,
+        "losses": 7,
+        "win_rate": 0.72,
+        "total_net_usd": 222.61,
+        "mean_net_pct": 0.8904,
+        "mean_net_usd": 8.9,
+        "avg_win_usd": 18.42,
+        "avg_loss_usd": -15.57,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1222.6117,
+        "worst_balance": 987.1216,
+        "outcomes": {
+          "time": 18,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 991.52,
+        "min_worst_balance": 964.7
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1144.0764,
+        "worst_balance": 987.1216,
+        "worst_drawdown_usd": 58.8676,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1144.0764
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 11,
+        "market_would_win": 8,
+        "market_would_lose": 3,
+        "market_net_usd": 57.77,
+        "market_mean_usd": 5.25,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 32,
+            "signal_entry_bar": 223588,
+            "entry_date": "2026-06-05",
+            "entry_px": 7.121,
+            "exit_px": 7.212,
+            "outcome": "time",
+            "net_pct": 1.1979,
+            "pnl_usd": 11.98
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          },
+          {
+            "signal_idx": 46,
+            "signal_entry_bar": 313101,
+            "entry_date": "2026-08-06",
+            "entry_px": 6.447,
+            "exit_px": 6.437,
+            "outcome": "time",
+            "net_pct": -0.2351,
+            "pnl_usd": -2.35
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 227.12,
+        "limit_net_usd": 222.61,
+        "limit_minus_market_usd": -4.51
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 5,
+      "neighbour_avg_net_usd": 204.74,
+      "good_neighbour_avg_net_usd": 226.94,
+      "class": "hill"
+    },
+    "0.22/8": {
+      "label": "limit_below_0.22pct_wait_8m",
+      "limit_below_trigger_pct": 0.22,
+      "window_min": 8,
+      "raw_signals": 48,
+      "fills": 26,
+      "misses": 10,
+      "skipped_position_open": 12,
+      "fill_rate": 0.7222,
+      "raw_fills": 36,
+      "fills_on_next_bar": 11,
+      "open_below_limit": 10,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 26,
+        "wins": 19,
+        "losses": 7,
+        "win_rate": 0.7308,
+        "total_net_usd": 239.36,
+        "mean_net_pct": 0.9206,
+        "mean_net_usd": 9.21,
+        "avg_win_usd": 18.34,
+        "avg_loss_usd": -15.57,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1239.3572,
+        "worst_balance": 987.1216,
+        "outcomes": {
+          "time": 19,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 991.9,
+        "min_worst_balance": 964.7
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1144.0764,
+        "worst_balance": 987.1216,
+        "worst_drawdown_usd": 58.8676,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1144.0764
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 10,
+        "market_would_win": 7,
+        "market_would_lose": 3,
+        "market_net_usd": 45.79,
+        "market_mean_usd": 4.58,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          },
+          {
+            "signal_idx": 46,
+            "signal_entry_bar": 313101,
+            "entry_date": "2026-08-06",
+            "entry_px": 6.447,
+            "exit_px": 6.437,
+            "outcome": "time",
+            "net_pct": -0.2351,
+            "pnl_usd": -2.35
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 239.1,
+        "limit_net_usd": 239.36,
+        "limit_minus_market_usd": 0.26
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 8,
+      "neighbour_avg_net_usd": 236.85,
+      "good_neighbour_avg_net_usd": 236.85,
+      "class": "hill"
+    },
+    "0.22/10": {
+      "label": "limit_below_0.22pct_wait_10m",
+      "limit_below_trigger_pct": 0.22,
+      "window_min": 10,
+      "raw_signals": 48,
+      "fills": 28,
+      "misses": 8,
+      "skipped_position_open": 12,
+      "fill_rate": 0.7778,
+      "raw_fills": 38,
+      "fills_on_next_bar": 11,
+      "open_below_limit": 11,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 28,
+        "wins": 21,
+        "losses": 7,
+        "win_rate": 0.75,
+        "total_net_usd": 262.96,
+        "mean_net_pct": 0.9391,
+        "mean_net_usd": 9.39,
+        "avg_win_usd": 17.71,
+        "avg_loss_usd": -15.57,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1262.9551,
+        "worst_balance": 987.1216,
+        "outcomes": {
+          "time": 21,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 137.0299,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 991.09,
+        "min_worst_balance": 964.7
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 137.0299,
+        "final_balance": 1126.2358,
+        "worst_balance": 987.1216,
+        "worst_drawdown_usd": 58.8676,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 137,
+            "exit_minute": 197323,
+            "balance_after": 1126.2358
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 8,
+        "market_would_win": 6,
+        "market_would_lose": 2,
+        "market_net_usd": 33.71,
+        "market_mean_usd": 4.21,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 251.18,
+        "limit_net_usd": 262.96,
+        "limit_minus_market_usd": 11.78
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 8,
+      "neighbour_avg_net_usd": 248.42,
+      "good_neighbour_avg_net_usd": 248.42,
+      "class": "hill"
+    },
+    "0.22/12": {
+      "label": "limit_below_0.22pct_wait_12m",
+      "limit_below_trigger_pct": 0.22,
+      "window_min": 12,
+      "raw_signals": 48,
+      "fills": 29,
+      "misses": 7,
+      "skipped_position_open": 12,
+      "fill_rate": 0.8056,
+      "raw_fills": 39,
+      "fills_on_next_bar": 11,
+      "open_below_limit": 12,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 29,
+        "wins": 21,
+        "losses": 8,
+        "win_rate": 0.7241,
+        "total_net_usd": 259.62,
+        "mean_net_pct": 0.8952,
+        "mean_net_usd": 8.95,
+        "avg_win_usd": 17.71,
+        "avg_loss_usd": -14.04,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1259.6214,
+        "worst_balance": 987.1216,
+        "outcomes": {
+          "time": 22,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 137.0299,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.87,
+        "min_worst_balance": 964.7
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 137.0299,
+        "final_balance": 1122.9021,
+        "worst_balance": 987.1216,
+        "worst_drawdown_usd": 58.8676,
+        "trades_executed": 18,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 137,
+            "exit_minute": 197323,
+            "balance_after": 1122.9021
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 7,
+        "market_would_win": 6,
+        "market_would_lose": 1,
+        "market_net_usd": 39.24,
+        "market_mean_usd": 5.61,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 245.65,
+        "limit_net_usd": 259.62,
+        "limit_minus_market_usd": 13.97
+      },
+      "good": true,
+      "neighbour_count": 8,
+      "good_neighbour_count": 8,
+      "neighbour_avg_net_usd": 256.4,
+      "good_neighbour_avg_net_usd": 256.4,
+      "class": "hill"
+    },
+    "0.22/15": {
+      "label": "limit_below_0.22pct_wait_15m",
+      "limit_below_trigger_pct": 0.22,
+      "window_min": 15,
+      "raw_signals": 48,
+      "fills": 29,
+      "misses": 7,
+      "skipped_position_open": 12,
+      "fill_rate": 0.8056,
+      "raw_fills": 39,
+      "fills_on_next_bar": 11,
+      "open_below_limit": 12,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 29,
+        "wins": 21,
+        "losses": 8,
+        "win_rate": 0.7241,
+        "total_net_usd": 259.62,
+        "mean_net_pct": 0.8952,
+        "mean_net_usd": 8.95,
+        "avg_win_usd": 17.71,
+        "avg_loss_usd": -14.04,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1259.6214,
+        "worst_balance": 987.1216,
+        "outcomes": {
+          "time": 22,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 137.0299,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 990.87,
+        "min_worst_balance": 964.7
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 137.0299,
+        "final_balance": 1122.9021,
+        "worst_balance": 987.1216,
+        "worst_drawdown_usd": 58.8676,
+        "trades_executed": 18,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 137,
+            "exit_minute": 197323,
+            "balance_after": 1122.9021
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 7,
+        "market_would_win": 6,
+        "market_would_lose": 1,
+        "market_net_usd": 39.24,
+        "market_mean_usd": 5.61,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 245.65,
+        "limit_net_usd": 259.62,
+        "limit_minus_market_usd": 13.97
+      },
+      "good": true,
+      "neighbour_count": 5,
+      "good_neighbour_count": 5,
+      "neighbour_avg_net_usd": 254.87,
+      "good_neighbour_avg_net_usd": 254.87,
+      "class": "hill"
+    },
+    "0.25/6": {
+      "label": "limit_below_0.25pct_wait_6m",
+      "limit_below_trigger_pct": 0.25,
+      "window_min": 6,
+      "raw_signals": 48,
+      "fills": 22,
+      "misses": 14,
+      "skipped_position_open": 12,
+      "fill_rate": 0.6111,
+      "raw_fills": 32,
+      "fills_on_next_bar": 10,
+      "open_below_limit": 8,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 22,
+        "wins": 15,
+        "losses": 7,
+        "win_rate": 0.6818,
+        "total_net_usd": 160.06,
+        "mean_net_pct": 0.7275,
+        "mean_net_usd": 7.28,
+        "avg_win_usd": 17.9,
+        "avg_loss_usd": -15.49,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1160.0592,
+        "worst_balance": 987.4187,
+        "outcomes": {
+          "time": 16,
+          "stop": 5,
+          "goal": 1
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 7,
+        "pass_rate": 0.1556,
+        "resolved_starts": 8,
+        "resolved_pass_rate": 0.875,
+        "median_days": 139.1319,
+        "best_days": 124.1319,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 37,
+        "no_trades": 0,
+        "mean_worst_balance": 991.36,
+        "min_worst_balance": 964.99
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1128.8749,
+        "worst_balance": 987.4187,
+        "worst_drawdown_usd": 58.2771,
+        "trades_executed": 15,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1128.8749
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 14,
+        "market_would_win": 11,
+        "market_would_lose": 3,
+        "market_net_usd": 125.72,
+        "market_mean_usd": 8.98,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 25,
+            "signal_entry_bar": 83922,
+            "entry_date": "2026-02-28",
+            "entry_px": 8.63,
+            "exit_px": 8.72,
+            "outcome": "time",
+            "net_pct": 0.9629,
+            "pnl_usd": 9.63
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 30,
+            "signal_entry_bar": 197263,
+            "entry_date": "2026-05-17",
+            "entry_px": 9.07,
+            "exit_px": 9.16,
+            "outcome": "time",
+            "net_pct": 0.9123,
+            "pnl_usd": 9.12
+          },
+          {
+            "signal_idx": 32,
+            "signal_entry_bar": 223588,
+            "entry_date": "2026-06-05",
+            "entry_px": 7.121,
+            "exit_px": 7.212,
+            "outcome": "time",
+            "net_pct": 1.1979,
+            "pnl_usd": 11.98
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 42,
+            "signal_entry_bar": 245220,
+            "entry_date": "2026-06-20",
+            "entry_px": 5.931,
+            "exit_px": 6.22755,
+            "outcome": "goal",
+            "net_pct": 4.92,
+            "pnl_usd": 49.2
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          },
+          {
+            "signal_idx": 46,
+            "signal_entry_bar": 313101,
+            "entry_date": "2026-08-06",
+            "entry_px": 6.447,
+            "exit_px": 6.437,
+            "outcome": "time",
+            "net_pct": -0.2351,
+            "pnl_usd": -2.35
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 159.17,
+        "limit_net_usd": 160.06,
+        "limit_minus_market_usd": 0.89
+      },
+      "good": false,
+      "neighbour_count": 3,
+      "good_neighbour_count": 2,
+      "neighbour_avg_net_usd": 201.76,
+      "good_neighbour_avg_net_usd": 215.94,
+      "class": "below bar"
+    },
+    "0.25/7": {
+      "label": "limit_below_0.25pct_wait_7m",
+      "limit_below_trigger_pct": 0.25,
+      "window_min": 7,
+      "raw_signals": 48,
+      "fills": 23,
+      "misses": 13,
+      "skipped_position_open": 12,
+      "fill_rate": 0.6389,
+      "raw_fills": 33,
+      "fills_on_next_bar": 10,
+      "open_below_limit": 8,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 23,
+        "wins": 16,
+        "losses": 7,
+        "win_rate": 0.6957,
+        "total_net_usd": 209.26,
+        "mean_net_pct": 0.9098,
+        "mean_net_usd": 9.1,
+        "avg_win_usd": 19.85,
+        "avg_loss_usd": -15.49,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1209.2592,
+        "worst_balance": 987.4187,
+        "outcomes": {
+          "time": 16,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 991.71,
+        "min_worst_balance": 964.99
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1128.8749,
+        "worst_balance": 987.4187,
+        "worst_drawdown_usd": 58.2771,
+        "trades_executed": 15,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1128.8749
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 13,
+        "market_would_win": 10,
+        "market_would_lose": 3,
+        "market_net_usd": 76.52,
+        "market_mean_usd": 5.89,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 25,
+            "signal_entry_bar": 83922,
+            "entry_date": "2026-02-28",
+            "entry_px": 8.63,
+            "exit_px": 8.72,
+            "outcome": "time",
+            "net_pct": 0.9629,
+            "pnl_usd": 9.63
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 30,
+            "signal_entry_bar": 197263,
+            "entry_date": "2026-05-17",
+            "entry_px": 9.07,
+            "exit_px": 9.16,
+            "outcome": "time",
+            "net_pct": 0.9123,
+            "pnl_usd": 9.12
+          },
+          {
+            "signal_idx": 32,
+            "signal_entry_bar": 223588,
+            "entry_date": "2026-06-05",
+            "entry_px": 7.121,
+            "exit_px": 7.212,
+            "outcome": "time",
+            "net_pct": 1.1979,
+            "pnl_usd": 11.98
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          },
+          {
+            "signal_idx": 46,
+            "signal_entry_bar": 313101,
+            "entry_date": "2026-08-06",
+            "entry_px": 6.447,
+            "exit_px": 6.437,
+            "outcome": "time",
+            "net_pct": -0.2351,
+            "pnl_usd": -2.35
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 208.37,
+        "limit_net_usd": 209.26,
+        "limit_minus_market_usd": 0.89
+      },
+      "good": true,
+      "neighbour_count": 5,
+      "good_neighbour_count": 3,
+      "neighbour_avg_net_usd": 205.39,
+      "good_neighbour_avg_net_usd": 231.16,
+      "class": "hill"
+    },
+    "0.25/8": {
+      "label": "limit_below_0.25pct_wait_8m",
+      "limit_below_trigger_pct": 0.25,
+      "window_min": 8,
+      "raw_signals": 48,
+      "fills": 25,
+      "misses": 11,
+      "skipped_position_open": 12,
+      "fill_rate": 0.6944,
+      "raw_fills": 35,
+      "fills_on_next_bar": 10,
+      "open_below_limit": 8,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 25,
+        "wins": 18,
+        "losses": 7,
+        "win_rate": 0.72,
+        "total_net_usd": 231.5,
+        "mean_net_pct": 0.926,
+        "mean_net_usd": 9.26,
+        "avg_win_usd": 18.88,
+        "avg_loss_usd": -15.49,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1231.4978,
+        "worst_balance": 987.4187,
+        "outcomes": {
+          "time": 18,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 992.19,
+        "min_worst_balance": 964.99
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1134.062,
+        "worst_balance": 987.4187,
+        "worst_drawdown_usd": 58.2771,
+        "trades_executed": 16,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1134.062
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 11,
+        "market_would_win": 8,
+        "market_would_lose": 3,
+        "market_net_usd": 54.91,
+        "market_mean_usd": 4.99,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 11,
+            "signal_entry_bar": 46033,
+            "entry_date": "2026-02-01",
+            "entry_px": 9.85,
+            "exit_px": 10.0,
+            "outcome": "time",
+            "net_pct": 1.4428,
+            "pnl_usd": 14.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 30,
+            "signal_entry_bar": 197263,
+            "entry_date": "2026-05-17",
+            "entry_px": 9.07,
+            "exit_px": 9.16,
+            "outcome": "time",
+            "net_pct": 0.9123,
+            "pnl_usd": 9.12
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          },
+          {
+            "signal_idx": 46,
+            "signal_entry_bar": 313101,
+            "entry_date": "2026-08-06",
+            "entry_px": 6.447,
+            "exit_px": 6.437,
+            "outcome": "time",
+            "net_pct": -0.2351,
+            "pnl_usd": -2.35
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 229.98,
+        "limit_net_usd": 231.5,
+        "limit_minus_market_usd": 1.52
+      },
+      "good": true,
+      "neighbour_count": 5,
+      "good_neighbour_count": 5,
+      "neighbour_avg_net_usd": 237.98,
+      "good_neighbour_avg_net_usd": 237.98,
+      "class": "hill"
+    },
+    "0.25/10": {
+      "label": "limit_below_0.25pct_wait_10m",
+      "limit_below_trigger_pct": 0.25,
+      "window_min": 10,
+      "raw_signals": 48,
+      "fills": 27,
+      "misses": 9,
+      "skipped_position_open": 12,
+      "fill_rate": 0.75,
+      "raw_fills": 37,
+      "fills_on_next_bar": 10,
+      "open_below_limit": 9,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 27,
+        "wins": 20,
+        "losses": 7,
+        "win_rate": 0.7407,
+        "total_net_usd": 255.7,
+        "mean_net_pct": 0.9471,
+        "mean_net_usd": 9.47,
+        "avg_win_usd": 18.21,
+        "avg_loss_usd": -15.49,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1255.7048,
+        "worst_balance": 987.4187,
+        "outcomes": {
+          "time": 20,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 991.38,
+        "min_worst_balance": 964.99
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1157.185,
+        "worst_balance": 987.4187,
+        "worst_drawdown_usd": 58.2771,
+        "trades_executed": 17,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1157.185
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 9,
+        "market_would_win": 7,
+        "market_would_lose": 2,
+        "market_net_usd": 42.83,
+        "market_mean_usd": 4.76,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 24,
+            "signal_entry_bar": 76415,
+            "entry_date": "2026-02-23",
+            "entry_px": 8.46,
+            "exit_px": 8.42,
+            "outcome": "time",
+            "net_pct": -0.5528,
+            "pnl_usd": -5.53
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 30,
+            "signal_entry_bar": 197263,
+            "entry_date": "2026-05-17",
+            "entry_px": 9.07,
+            "exit_px": 9.16,
+            "outcome": "time",
+            "net_pct": 0.9123,
+            "pnl_usd": 9.12
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 242.05,
+        "limit_net_usd": 255.7,
+        "limit_minus_market_usd": 13.65
+      },
+      "good": true,
+      "neighbour_count": 5,
+      "good_neighbour_count": 5,
+      "neighbour_avg_net_usd": 249.22,
+      "good_neighbour_avg_net_usd": 249.22,
+      "class": "hill"
+    },
+    "0.25/12": {
+      "label": "limit_below_0.25pct_wait_12m",
+      "limit_below_trigger_pct": 0.25,
+      "window_min": 12,
+      "raw_signals": 48,
+      "fills": 28,
+      "misses": 8,
+      "skipped_position_open": 12,
+      "fill_rate": 0.7778,
+      "raw_fills": 38,
+      "fills_on_next_bar": 10,
+      "open_below_limit": 10,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 28,
+        "wins": 20,
+        "losses": 8,
+        "win_rate": 0.7143,
+        "total_net_usd": 252.67,
+        "mean_net_pct": 0.9024,
+        "mean_net_usd": 9.02,
+        "avg_win_usd": 18.21,
+        "avg_loss_usd": -13.93,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1252.6711,
+        "worst_balance": 987.4187,
+        "outcomes": {
+          "time": 21,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 991.18,
+        "min_worst_balance": 964.99
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1154.1513,
+        "worst_balance": 987.4187,
+        "worst_drawdown_usd": 58.2771,
+        "trades_executed": 18,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1154.1513
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 8,
+        "market_would_win": 7,
+        "market_would_lose": 1,
+        "market_net_usd": 48.36,
+        "market_mean_usd": 6.04,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 30,
+            "signal_entry_bar": 197263,
+            "entry_date": "2026-05-17",
+            "entry_px": 9.07,
+            "exit_px": 9.16,
+            "outcome": "time",
+            "net_pct": 0.9123,
+            "pnl_usd": 9.12
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 236.52,
+        "limit_net_usd": 252.67,
+        "limit_minus_market_usd": 16.15
+      },
+      "good": true,
+      "neighbour_count": 5,
+      "good_neighbour_count": 5,
+      "neighbour_avg_net_usd": 258.11,
+      "good_neighbour_avg_net_usd": 258.11,
+      "class": "hill"
+    },
+    "0.25/15": {
+      "label": "limit_below_0.25pct_wait_15m",
+      "limit_below_trigger_pct": 0.25,
+      "window_min": 15,
+      "raw_signals": 48,
+      "fills": 28,
+      "misses": 8,
+      "skipped_position_open": 12,
+      "fill_rate": 0.7778,
+      "raw_fills": 38,
+      "fills_on_next_bar": 10,
+      "open_below_limit": 10,
+      "stop_in_fill_bar": 0,
+      "full_tape": {
+        "trades": 28,
+        "wins": 20,
+        "losses": 8,
+        "win_rate": 0.7143,
+        "total_net_usd": 252.67,
+        "mean_net_pct": 0.9024,
+        "mean_net_usd": 9.02,
+        "avg_win_usd": 18.21,
+        "avg_loss_usd": -13.93,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1252.6711,
+        "worst_balance": 987.4187,
+        "outcomes": {
+          "time": 21,
+          "stop": 5,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "step_days": 5,
+        "pass_n": 30,
+        "pass_rate": 0.6667,
+        "resolved_starts": 31,
+        "resolved_pass_rate": 0.9677,
+        "median_days": 92.8097,
+        "best_days": 20.3097,
+        "worst_days": 154.1319,
+        "floor_touches": 1,
+        "no_target": 14,
+        "no_trades": 0,
+        "mean_worst_balance": 991.18,
+        "min_worst_balance": 964.99
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 154.1319,
+        "final_balance": 1154.1513,
+        "worst_balance": 987.4187,
+        "worst_drawdown_usd": 58.2771,
+        "trades_executed": 18,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 154,
+            "exit_minute": 221950,
+            "balance_after": 1154.1513
+          }
+        ]
+      },
+      "missed_signals": {
+        "count": 8,
+        "market_would_win": 7,
+        "market_would_lose": 1,
+        "market_net_usd": 48.36,
+        "market_mean_usd": 6.04,
+        "trades": [
+          {
+            "signal_idx": 0,
+            "signal_entry_bar": 25924,
+            "entry_date": "2026-01-19",
+            "entry_px": 12.48,
+            "exit_px": 12.55,
+            "outcome": "time",
+            "net_pct": 0.4809,
+            "pnl_usd": 4.81
+          },
+          {
+            "signal_idx": 3,
+            "signal_entry_bar": 41865,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.84,
+            "exit_px": 10.93,
+            "outcome": "time",
+            "net_pct": 0.7503,
+            "pnl_usd": 7.5
+          },
+          {
+            "signal_idx": 4,
+            "signal_entry_bar": 42867,
+            "entry_date": "2026-01-30",
+            "entry_px": 10.76,
+            "exit_px": 11.01,
+            "outcome": "time",
+            "net_pct": 2.2434,
+            "pnl_usd": 22.43
+          },
+          {
+            "signal_idx": 28,
+            "signal_entry_bar": 145571,
+            "entry_date": "2026-04-12",
+            "entry_px": 9.1,
+            "exit_px": 9.12,
+            "outcome": "time",
+            "net_pct": 0.1398,
+            "pnl_usd": 1.4
+          },
+          {
+            "signal_idx": 30,
+            "signal_entry_bar": 197263,
+            "entry_date": "2026-05-17",
+            "entry_px": 9.07,
+            "exit_px": 9.16,
+            "outcome": "time",
+            "net_pct": 0.9123,
+            "pnl_usd": 9.12
+          },
+          {
+            "signal_idx": 38,
+            "signal_entry_bar": 242883,
+            "entry_date": "2026-06-18",
+            "entry_px": 6.265,
+            "exit_px": 6.301,
+            "outcome": "time",
+            "net_pct": 0.4946,
+            "pnl_usd": 4.95
+          },
+          {
+            "signal_idx": 39,
+            "signal_entry_bar": 244485,
+            "entry_date": "2026-06-19",
+            "entry_px": 5.793,
+            "exit_px": 5.764,
+            "outcome": "time",
+            "net_pct": -0.5806,
+            "pnl_usd": -5.81
+          },
+          {
+            "signal_idx": 45,
+            "signal_entry_bar": 306419,
+            "entry_date": "2026-08-01",
+            "entry_px": 6.094,
+            "exit_px": 6.123,
+            "outcome": "time",
+            "net_pct": 0.3959,
+            "pnl_usd": 3.96
+          }
+        ]
+      },
+      "filled_signals_at_market": {
+        "market_net_usd": 236.52,
+        "limit_net_usd": 252.67,
+        "limit_minus_market_usd": 16.15
+      },
+      "good": true,
+      "neighbour_count": 3,
+      "good_neighbour_count": 3,
+      "neighbour_avg_net_usd": 257.3,
+      "good_neighbour_avg_net_usd": 257.3,
+      "class": "hill"
+    }
+  },
+  "winner": {
+    "limit_below_trigger_pct": 0.2,
+    "window_min": 10
+  },
+  "winner_analysis": {
+    "limit_below_trigger_pct": 0.2,
+    "window_min": 10,
+    "label": "limit_below_0.20pct_wait_10m",
+    "class": "hill",
+    "net_usd": 258.22,
+    "fills": 28,
+    "misses": 8,
+    "pass_n": 30,
+    "median_days": 92.8097,
+    "floor_touches": 1,
+    "good_neighbours": 8,
+    "neighbour_count": 8,
+    "neighbour_avg_net_usd": 248.87,
+    "neighbour_min_net_usd": 232.54,
+    "neighbour_max_net_usd": 262.96,
+    "net_above_neighbour_avg_usd": 9.35,
+    "net_above_neighbour_avg_pct": 3.76,
+    "neighbour_avg_passes": 30.0,
+    "neighbour_avg_floors": 1.0,
+    "neighbour_avg_median_days": 92.81,
+    "neighbour_avg_fills": 27.88,
+    "neighbour_avg_misses": 8.12,
+    "is_spike": false,
+    "is_in_hill": true,
+    "neighbours": [
+      {
+        "label": "limit_below_0.18pct_wait_8m",
+        "net_usd": 232.54,
+        "pass_n": 30,
+        "floor_touches": 1,
+        "median_days": 92.8097,
+        "fills": 27,
+        "misses": 9,
+        "class": "hill"
+      },
+      {
+        "label": "limit_below_0.18pct_wait_10m",
+        "net_usd": 254.95,
+        "pass_n": 30,
+        "floor_touches": 1,
+        "median_days": 92.8097,
+        "fills": 28,
+        "misses": 8,
+        "class": "hill"
+      },
+      {
+        "label": "limit_below_0.18pct_wait_12m",
+        "net_usd": 251.22,
+        "pass_n": 30,
+        "floor_touches": 1,
+        "median_days": 92.8097,
+        "fills": 29,
+        "misses": 7,
+        "class": "hill"
+      },
+      {
+        "label": "limit_below_0.20pct_wait_8m",
+        "net_usd": 235.61,
+        "pass_n": 30,
+        "floor_touches": 1,
+        "median_days": 92.8097,
+        "fills": 27,
+        "misses": 9,
+        "class": "hill"
+      },
+      {
+        "label": "limit_below_0.20pct_wait_12m",
+        "net_usd": 254.69,
+        "pass_n": 30,
+        "floor_touches": 1,
+        "median_days": 92.8097,
+        "fills": 29,
+        "misses": 7,
+        "class": "hill"
+      },
+      {
+        "label": "limit_below_0.22pct_wait_8m",
+        "net_usd": 239.36,
+        "pass_n": 30,
+        "floor_touches": 1,
+        "median_days": 92.8097,
+        "fills": 26,
+        "misses": 10,
+        "class": "hill"
+      },
+      {
+        "label": "limit_below_0.22pct_wait_10m",
+        "net_usd": 262.96,
+        "pass_n": 30,
+        "floor_touches": 1,
+        "median_days": 92.8097,
+        "fills": 28,
+        "misses": 8,
+        "class": "hill"
+      },
+      {
+        "label": "limit_below_0.22pct_wait_12m",
+        "net_usd": 259.62,
+        "pass_n": 30,
+        "floor_touches": 1,
+        "median_days": 92.8097,
+        "fills": 29,
+        "misses": 7,
+        "class": "hill"
+      }
+    ]
+  },
+  "steadier": {
+    "limit_below_trigger_pct": 0.22,
+    "window_min": 12,
+    "label": "limit_below_0.22pct_wait_12m",
+    "class": "hill",
+    "fills": 29,
+    "misses": 7,
+    "win_rate": 0.7241,
+    "mean_net_pct": 0.8952,
+    "net_usd": 259.62,
+    "worst_balance": 987.1216,
+    "pass_n": 30,
+    "median_days": 92.8097,
+    "floor_touches": 1,
+    "neighbour_avg_net_usd": 256.4,
+    "neighbourhood_avg_net_usd": 256.76,
+    "neighbourhood_avg_passes": 30.0,
+    "miss_count": 7,
+    "miss_market_net_usd": 39.24,
+    "same_fills_at_market_usd": 245.65,
+    "limit_minus_market_usd": 13.97
+  },
+  "top_net_cell": {
+    "label": "limit_below_0.22pct_wait_10m",
+    "net_usd": 262.96,
+    "pass_n": 30,
+    "median_days": 92.8097,
+    "floor_touches": 1,
+    "fills": 28,
+    "misses": 8
+  },
+  "market_rows": {
+    "market_no_delay": {
+      "label": "market_no_delay",
+      "delay_min": 0.0,
+      "slip_pct": 0.0,
+      "full_tape": {
+        "trades": 33,
+        "wins": 23,
+        "losses": 10,
+        "win_rate": 0.697,
+        "total_net_usd": 268.0,
+        "mean_net_pct": 0.8121,
+        "mean_net_usd": 8.12,
+        "avg_win_usd": 16.29,
+        "avg_loss_usd": -10.66,
+        "biggest_win_usd": 49.2,
+        "biggest_loss_usd": -20.8,
+        "final_balance": 1268.0006,
+        "worst_balance": 991.2817,
+        "outcomes": {
+          "time": 27,
+          "stop": 4,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "pass_n": 27,
+        "pass_rate": 0.6,
+        "resolved_starts": 28,
+        "resolved_pass_rate": 0.9643,
+        "median_days": 70.3097,
+        "best_days": 11.0257,
+        "worst_days": 130.3097,
+        "floor_touches": 1,
+        "no_target": 17,
+        "no_trades": 0,
+        "mean_worst_balance": 989.8,
+        "min_worst_balance": 962.53
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 36.0257,
+        "final_balance": 1132.4336,
+        "worst_balance": 991.2817,
+        "worst_drawdown_usd": 47.6948,
+        "trades_executed": 14,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 36,
+            "exit_minute": 51877,
+            "balance_after": 1132.4336
+          }
+        ]
+      }
+    },
+    "market_worse_fill_0.05pct": {
+      "label": "market_worse_fill_0.05pct",
+      "delay_min": 0.0,
+      "slip_pct": 0.05,
+      "full_tape": {
+        "trades": 33,
+        "wins": 22,
+        "losses": 11,
+        "win_rate": 0.6667,
+        "total_net_usd": 251.36,
+        "mean_net_pct": 0.7617,
+        "mean_net_usd": 7.62,
+        "avg_win_usd": 16.5,
+        "avg_loss_usd": -10.15,
+        "biggest_win_usd": 48.68,
+        "biggest_loss_usd": -21.29,
+        "final_balance": 1251.3618,
+        "worst_balance": 990.2858,
+        "outcomes": {
+          "time": 27,
+          "stop": 4,
+          "goal": 2
+        }
+      },
+      "judge_45_start": {
+        "starts": 45,
+        "pass_n": 25,
+        "pass_rate": 0.5556,
+        "resolved_starts": 26,
+        "resolved_pass_rate": 0.9615,
+        "median_days": 75.3097,
+        "best_days": 11.0257,
+        "worst_days": 130.3097,
+        "floor_touches": 1,
+        "no_target": 19,
+        "no_trades": 0,
+        "mean_worst_balance": 989.04,
+        "min_worst_balance": 961.55
+      },
+      "contest_walk_from_1000": {
+        "pass": true,
+        "result": "PASS",
+        "days": 36.0257,
+        "final_balance": 1125.3654,
+        "worst_balance": 990.2858,
+        "worst_drawdown_usd": 48.1711,
+        "trades_executed": 14,
+        "floor_touch": null,
+        "events": [
+          {
+            "kind": "target",
+            "exit_day": 36,
+            "exit_minute": 51877,
+            "balance_after": 1125.3654
+          }
+        ]
+      }
+    }
+  },
+  "answers": {
+    "q2_hill_or_spike": "0.20%/10m is inside a hill, not a spike (class=hill); lone spikes in the grid: none.",
+    "q3_steadier": "Steadiest setting is 0.22% below with a 12-minute wait (net $259.62, 30/45 passes). Top net cell is 0.22%/10m ($262.96).",
+    "q4_limit_worth": "- Plain answer: the limit is worth the missed signals only by a little. At 0.22% / 12m the limit makes $259.62 vs $251.36 for market at the push with a 0.05% worse fill ($8.26 higher over 224 days), and passes 30/45 starts vs 25/45. It gives up 7 missed signals that would have made $39.24 at the next open, and it passes slower (median 92.81 vs 75.31 days). The prior winner 0.20% / 10m makes $258.22 ($6.86 higher than market 0.05% worse fill) with 30/45 passes and 8 misses; the top net cell 0.22% / 10m makes $262.96 ($11.60 higher) with 30/45 passes and 8 misses. So the limit adds only about $7-$12 of net over 224 days and 5 more starts of 45; it is worth it if the order can be placed at the push and left to work, and it is not a big edge over simply paying market at the push if the fill is close to the push price."
+  },
+  "recommendation": "**Use a buy limit 0.22% below the trigger close with a 12-minute wait** (0.22% / 10m has the top net cell at $262.96; 0.20% / 10m is inside the same hill); the hill edges out paying market at the push with a 0.05% worse fill by about $7-$12 net over 224 days and 5 more 45-start passes while giving up 7-8 missed signals."
+}

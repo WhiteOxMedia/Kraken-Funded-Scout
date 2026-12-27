@@ -1,0 +1,1451 @@
+{
+  "auto": {
+    "10k": {
+      "tune_single_cost1p0": {
+        "starts": 1,
+        "paths": 15,
+        "wins": 2,
+        "losses": 13,
+        "floor_hits": 13,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 58,
+        "trade_wins": 46,
+        "trade_losses": 12,
+        "trade_win_rate": 0.7931,
+        "path_win_rate": 0.1333,
+        "days_per_win_mean": 11.8566,
+        "days_per_win_median": 11.8566,
+        "days_per_win_best": 6.691,
+        "worst_bal": 9411.95,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_single_cost2p0": {
+        "starts": 1,
+        "paths": 12,
+        "wins": 1,
+        "losses": 11,
+        "floor_hits": 11,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 23,
+        "trade_wins": 19,
+        "trade_losses": 4,
+        "trade_win_rate": 0.8261,
+        "path_win_rate": 0.0833,
+        "days_per_win_mean": 6.6931,
+        "days_per_win_median": 6.6931,
+        "days_per_win_best": 6.6931,
+        "worst_bal": 9407.93,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_multi_cost1p0": {
+        "starts": 30,
+        "paths": 284,
+        "wins": 14,
+        "losses": 270,
+        "floor_hits": 270,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 601,
+        "trade_wins": 462,
+        "trade_losses": 139,
+        "trade_win_rate": 0.7687,
+        "path_win_rate": 0.0493,
+        "days_per_win_mean": 12.8925,
+        "days_per_win_median": 12.4146,
+        "days_per_win_best": 6.691,
+        "worst_bal": 9411.95,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_multi_cost2p0": {
+        "starts": 30,
+        "paths": 299,
+        "wins": 10,
+        "losses": 289,
+        "floor_hits": 289,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 472,
+        "trade_wins": 354,
+        "trade_losses": 118,
+        "trade_win_rate": 0.75,
+        "path_win_rate": 0.0334,
+        "days_per_win_mean": 11.8783,
+        "days_per_win_median": 13.0799,
+        "days_per_win_best": 6.6931,
+        "worst_bal": 9407.93,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "learned_multi_cost1p0": {
+        "starts": 62,
+        "paths": 2258,
+        "wins": 151,
+        "losses": 2107,
+        "floor_hits": 2107,
+        "early_stops": 0,
+        "unfinished": 62,
+        "trades": 5638,
+        "trade_wins": 4147,
+        "trade_losses": 1491,
+        "trade_win_rate": 0.7355,
+        "path_win_rate": 0.0669,
+        "days_per_win_mean": 9.417,
+        "days_per_win_median": 9.6222,
+        "days_per_win_best": 2.1611,
+        "worst_bal": 8979.3,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "holdout_multi_cost1p0": {
+        "starts": 31,
+        "paths": 586,
+        "wins": 28,
+        "losses": 558,
+        "floor_hits": 558,
+        "early_stops": 0,
+        "unfinished": 31,
+        "trades": 672,
+        "trade_wins": 487,
+        "trade_losses": 185,
+        "trade_win_rate": 0.7247,
+        "path_win_rate": 0.0478,
+        "days_per_win_mean": 6.7428,
+        "days_per_win_median": 6.7049,
+        "days_per_win_best": 4.9507,
+        "worst_bal": 9409.49,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "coin_nets_learned": {
+        "ADAUSD": {
+          "net": 0.3175,
+          "trades": 129
+        },
+        "AVAXUSD": {
+          "net": 1.0256,
+          "trades": 126
+        },
+        "BTCUSD": {
+          "net": 0.121,
+          "trades": 11
+        },
+        "ETHUSD": {
+          "net": -0.1661,
+          "trades": 21
+        },
+        "HYPEUSD": {
+          "net": 0.7244,
+          "trades": 81
+        },
+        "NEARUSD": {
+          "net": 5.8511,
+          "trades": 788
+        },
+        "SOLUSD": {
+          "net": -0.0519,
+          "trades": 72
+        },
+        "SUIUSD": {
+          "net": 1.057,
+          "trades": 238
+        },
+        "TAOUSD": {
+          "net": 0.8015,
+          "trades": 196
+        },
+        "TRXUSD": {
+          "net": 0.0,
+          "trades": 0
+        },
+        "UNIUSD": {
+          "net": 2.6032,
+          "trades": 370
+        },
+        "XRPUSD": {
+          "net": 0.5504,
+          "trades": 149
+        },
+        "ZECUSD": {
+          "net": 2.5417,
+          "trades": 410
+        }
+      },
+      "top_coin_learned": "NEARUSD",
+      "elapsed_s": 16.37
+    },
+    "100k": {
+      "tune_single_cost1p0": {
+        "starts": 1,
+        "paths": 4,
+        "wins": 1,
+        "losses": 3,
+        "floor_hits": 3,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 308,
+        "trade_wins": 253,
+        "trade_losses": 55,
+        "trade_win_rate": 0.8214,
+        "path_win_rate": 0.25,
+        "days_per_win_mean": 25.8819,
+        "days_per_win_median": 25.8819,
+        "days_per_win_best": 25.8819,
+        "worst_bal": 96879.8,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_single_cost2p0": {
+        "starts": 1,
+        "paths": 4,
+        "wins": 1,
+        "losses": 3,
+        "floor_hits": 3,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 317,
+        "trade_wins": 261,
+        "trade_losses": 56,
+        "trade_win_rate": 0.8233,
+        "path_win_rate": 0.25,
+        "days_per_win_mean": 25.8896,
+        "days_per_win_median": 25.8896,
+        "days_per_win_best": 25.8896,
+        "worst_bal": 96852.36,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_multi_cost1p0": {
+        "starts": 30,
+        "paths": 14,
+        "wins": 2,
+        "losses": 12,
+        "floor_hits": 12,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 861,
+        "trade_wins": 696,
+        "trade_losses": 165,
+        "trade_win_rate": 0.8084,
+        "path_win_rate": 0.1429,
+        "days_per_win_mean": 25.9475,
+        "days_per_win_median": 25.9475,
+        "days_per_win_best": 25.8819,
+        "worst_bal": 96822.05,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_multi_cost2p0": {
+        "starts": 30,
+        "paths": 18,
+        "wins": 1,
+        "losses": 17,
+        "floor_hits": 17,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 759,
+        "trade_wins": 586,
+        "trade_losses": 173,
+        "trade_win_rate": 0.7721,
+        "path_win_rate": 0.0556,
+        "days_per_win_mean": 25.8896,
+        "days_per_win_median": 25.8896,
+        "days_per_win_best": 25.8896,
+        "worst_bal": 96799.6,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "learned_multi_cost1p0": {
+        "starts": 62,
+        "paths": 660,
+        "wins": 79,
+        "losses": 581,
+        "floor_hits": 581,
+        "early_stops": 0,
+        "unfinished": 62,
+        "trades": 29954,
+        "trade_wins": 21010,
+        "trade_losses": 8944,
+        "trade_win_rate": 0.7014,
+        "path_win_rate": 0.1197,
+        "days_per_win_mean": 13.0659,
+        "days_per_win_median": 13.2354,
+        "days_per_win_best": 3.0715,
+        "worst_bal": 96261.74,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "holdout_multi_cost1p0": {
+        "starts": 31,
+        "paths": 192,
+        "wins": 0,
+        "losses": 192,
+        "floor_hits": 192,
+        "early_stops": 0,
+        "unfinished": 31,
+        "trades": 1795,
+        "trade_wins": 966,
+        "trade_losses": 829,
+        "trade_win_rate": 0.5382,
+        "path_win_rate": 0.0,
+        "days_per_win_mean": null,
+        "days_per_win_median": null,
+        "days_per_win_best": null,
+        "worst_bal": 96727.6,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "coin_nets_learned": {
+        "ADAUSD": {
+          "net": 0.3175,
+          "trades": 129
+        },
+        "AVAXUSD": {
+          "net": 1.0256,
+          "trades": 126
+        },
+        "BTCUSD": {
+          "net": 0.121,
+          "trades": 11
+        },
+        "ETHUSD": {
+          "net": -0.1661,
+          "trades": 21
+        },
+        "HYPEUSD": {
+          "net": 0.7244,
+          "trades": 81
+        },
+        "NEARUSD": {
+          "net": 5.8511,
+          "trades": 788
+        },
+        "SOLUSD": {
+          "net": -0.0519,
+          "trades": 72
+        },
+        "SUIUSD": {
+          "net": 1.057,
+          "trades": 238
+        },
+        "TAOUSD": {
+          "net": 0.8015,
+          "trades": 196
+        },
+        "TRXUSD": {
+          "net": 0.0,
+          "trades": 0
+        },
+        "UNIUSD": {
+          "net": 2.6032,
+          "trades": 370
+        },
+        "XRPUSD": {
+          "net": 0.5504,
+          "trades": 149
+        },
+        "ZECUSD": {
+          "net": 2.5417,
+          "trades": 410
+        }
+      },
+      "top_coin_learned": "NEARUSD",
+      "elapsed_s": 15.07
+    },
+    "1k": {
+      "tune_single_cost1p0": {
+        "starts": 1,
+        "paths": 15,
+        "wins": 1,
+        "losses": 14,
+        "floor_hits": 14,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 10,
+        "trade_wins": 10,
+        "trade_losses": 0,
+        "trade_win_rate": 1.0,
+        "path_win_rate": 0.0667,
+        "days_per_win_mean": 6.6937,
+        "days_per_win_median": 6.6937,
+        "days_per_win_best": 6.6937,
+        "worst_bal": 932.79,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_single_cost2p0": {
+        "starts": 1,
+        "paths": 15,
+        "wins": 1,
+        "losses": 14,
+        "floor_hits": 14,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 10,
+        "trade_wins": 10,
+        "trade_losses": 0,
+        "trade_win_rate": 1.0,
+        "path_win_rate": 0.0667,
+        "days_per_win_mean": 6.6937,
+        "days_per_win_median": 6.6937,
+        "days_per_win_best": 6.6937,
+        "worst_bal": 932.39,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_multi_cost1p0": {
+        "starts": 30,
+        "paths": 361,
+        "wins": 2,
+        "losses": 359,
+        "floor_hits": 359,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 194,
+        "trade_wins": 152,
+        "trade_losses": 42,
+        "trade_win_rate": 0.7835,
+        "path_win_rate": 0.0055,
+        "days_per_win_mean": 6.6937,
+        "days_per_win_median": 6.6937,
+        "days_per_win_best": 6.6937,
+        "worst_bal": 932.79,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_multi_cost2p0": {
+        "starts": 30,
+        "paths": 292,
+        "wins": 2,
+        "losses": 290,
+        "floor_hits": 290,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 186,
+        "trade_wins": 148,
+        "trade_losses": 38,
+        "trade_win_rate": 0.7957,
+        "path_win_rate": 0.0068,
+        "days_per_win_mean": 6.6937,
+        "days_per_win_median": 6.6937,
+        "days_per_win_best": 6.6937,
+        "worst_bal": 932.39,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "learned_multi_cost1p0": {
+        "starts": 62,
+        "paths": 4151,
+        "wins": 155,
+        "losses": 3996,
+        "floor_hits": 3996,
+        "early_stops": 0,
+        "unfinished": 62,
+        "trades": 2988,
+        "trade_wins": 2201,
+        "trade_losses": 787,
+        "trade_win_rate": 0.7366,
+        "path_win_rate": 0.0373,
+        "days_per_win_mean": 6.8073,
+        "days_per_win_median": 6.2299,
+        "days_per_win_best": 2.0535,
+        "worst_bal": 837.45,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "holdout_multi_cost1p0": {
+        "starts": 31,
+        "paths": 799,
+        "wins": 23,
+        "losses": 776,
+        "floor_hits": 776,
+        "early_stops": 0,
+        "unfinished": 31,
+        "trades": 259,
+        "trade_wins": 212,
+        "trade_losses": 47,
+        "trade_win_rate": 0.8185,
+        "path_win_rate": 0.0288,
+        "days_per_win_mean": 5.7693,
+        "days_per_win_median": 5.1542,
+        "days_per_win_best": 5.0611,
+        "worst_bal": 937.85,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "coin_nets_learned": {
+        "ADAUSD": {
+          "net": 0.3168,
+          "trades": 129
+        },
+        "AVAXUSD": {
+          "net": 1.0093,
+          "trades": 124
+        },
+        "BTCUSD": {
+          "net": 0.1209,
+          "trades": 11
+        },
+        "ETHUSD": {
+          "net": -0.1671,
+          "trades": 21
+        },
+        "HYPEUSD": {
+          "net": 0.7147,
+          "trades": 80
+        },
+        "NEARUSD": {
+          "net": 5.8511,
+          "trades": 787
+        },
+        "SOLUSD": {
+          "net": -0.0529,
+          "trades": 72
+        },
+        "SUIUSD": {
+          "net": 1.1075,
+          "trades": 237
+        },
+        "TAOUSD": {
+          "net": 0.7969,
+          "trades": 196
+        },
+        "TRXUSD": {
+          "net": 0.0,
+          "trades": 0
+        },
+        "UNIUSD": {
+          "net": 2.603,
+          "trades": 369
+        },
+        "XRPUSD": {
+          "net": 0.5246,
+          "trades": 150
+        },
+        "ZECUSD": {
+          "net": 2.5909,
+          "trades": 408
+        }
+      },
+      "top_coin_learned": "NEARUSD",
+      "elapsed_s": 18.78
+    },
+    "25k": {
+      "tune_single_cost1p0": {
+        "starts": 1,
+        "paths": 14,
+        "wins": 1,
+        "losses": 13,
+        "floor_hits": 13,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 141,
+        "trade_wins": 110,
+        "trade_losses": 31,
+        "trade_win_rate": 0.7801,
+        "path_win_rate": 0.0714,
+        "days_per_win_mean": 20.5771,
+        "days_per_win_median": 20.5771,
+        "days_per_win_best": 20.5771,
+        "worst_bal": 24066.47,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_single_cost2p0": {
+        "starts": 1,
+        "paths": 14,
+        "wins": 1,
+        "losses": 13,
+        "floor_hits": 13,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 143,
+        "trade_wins": 111,
+        "trade_losses": 32,
+        "trade_win_rate": 0.7762,
+        "path_win_rate": 0.0714,
+        "days_per_win_mean": 20.5785,
+        "days_per_win_median": 20.5785,
+        "days_per_win_best": 20.5785,
+        "worst_bal": 24059.44,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_multi_cost1p0": {
+        "starts": 30,
+        "paths": 212,
+        "wins": 11,
+        "losses": 201,
+        "floor_hits": 201,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 1213,
+        "trade_wins": 944,
+        "trade_losses": 269,
+        "trade_win_rate": 0.7782,
+        "path_win_rate": 0.0519,
+        "days_per_win_mean": 17.0114,
+        "days_per_win_median": 17.0229,
+        "days_per_win_best": 13.8382,
+        "worst_bal": 23977.7,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_multi_cost2p0": {
+        "starts": 30,
+        "paths": 142,
+        "wins": 4,
+        "losses": 138,
+        "floor_hits": 138,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 720,
+        "trade_wins": 544,
+        "trade_losses": 176,
+        "trade_win_rate": 0.7556,
+        "path_win_rate": 0.0282,
+        "days_per_win_mean": 20.1564,
+        "days_per_win_median": 18.8004,
+        "days_per_win_best": 17.0125,
+        "worst_bal": 23987.02,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "learned_multi_cost1p0": {
+        "starts": 62,
+        "paths": 1691,
+        "wins": 158,
+        "losses": 1533,
+        "floor_hits": 1533,
+        "early_stops": 0,
+        "unfinished": 62,
+        "trades": 12719,
+        "trade_wins": 9547,
+        "trade_losses": 3172,
+        "trade_win_rate": 0.7506,
+        "path_win_rate": 0.0934,
+        "days_per_win_mean": 9.4865,
+        "days_per_win_median": 10.3712,
+        "days_per_win_best": 2.4382,
+        "worst_bal": 23536.19,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "holdout_multi_cost1p0": {
+        "starts": 31,
+        "paths": 1119,
+        "wins": 23,
+        "losses": 1096,
+        "floor_hits": 1096,
+        "early_stops": 0,
+        "unfinished": 31,
+        "trades": 1463,
+        "trade_wins": 1006,
+        "trade_losses": 457,
+        "trade_win_rate": 0.6876,
+        "path_win_rate": 0.0206,
+        "days_per_win_mean": 6.7569,
+        "days_per_win_median": 6.8833,
+        "days_per_win_best": 4.9431,
+        "worst_bal": 23959.57,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "coin_nets_learned": {
+        "ADAUSD": {
+          "net": 0.3175,
+          "trades": 129
+        },
+        "AVAXUSD": {
+          "net": 1.0256,
+          "trades": 126
+        },
+        "BTCUSD": {
+          "net": 0.121,
+          "trades": 11
+        },
+        "ETHUSD": {
+          "net": -0.1661,
+          "trades": 21
+        },
+        "HYPEUSD": {
+          "net": 0.7244,
+          "trades": 81
+        },
+        "NEARUSD": {
+          "net": 5.8511,
+          "trades": 788
+        },
+        "SOLUSD": {
+          "net": -0.0519,
+          "trades": 72
+        },
+        "SUIUSD": {
+          "net": 1.057,
+          "trades": 238
+        },
+        "TAOUSD": {
+          "net": 0.8015,
+          "trades": 196
+        },
+        "TRXUSD": {
+          "net": 0.0,
+          "trades": 0
+        },
+        "UNIUSD": {
+          "net": 2.6032,
+          "trades": 370
+        },
+        "XRPUSD": {
+          "net": 0.5504,
+          "trades": 149
+        },
+        "ZECUSD": {
+          "net": 2.5417,
+          "trades": 410
+        }
+      },
+      "top_coin_learned": "NEARUSD",
+      "elapsed_s": 19.06
+    }
+  },
+  "raw": {
+    "1k": {
+      "tune_single_cost1p0": {
+        "starts": 1,
+        "paths": 23,
+        "wins": 2,
+        "losses": 21,
+        "floor_hits": 21,
+        "early_stops": 0,
+        "unfinished": 0,
+        "trades": 20,
+        "trade_wins": 16,
+        "trade_losses": 4,
+        "trade_win_rate": 0.8,
+        "path_win_rate": 0.087,
+        "days_per_win_mean": 11.2715,
+        "days_per_win_median": 11.2715,
+        "days_per_win_best": 7.234,
+        "worst_bal": 937.2,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_single_cost2p0": {
+        "starts": 1,
+        "paths": 20,
+        "wins": 2,
+        "losses": 18,
+        "floor_hits": 18,
+        "early_stops": 0,
+        "unfinished": 0,
+        "trades": 22,
+        "trade_wins": 17,
+        "trade_losses": 5,
+        "trade_win_rate": 0.7727,
+        "path_win_rate": 0.1,
+        "days_per_win_mean": 11.876,
+        "days_per_win_median": 11.876,
+        "days_per_win_best": 7.234,
+        "worst_bal": 936.8,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_multi_cost1p0": {
+        "starts": 30,
+        "paths": 241,
+        "wins": 16,
+        "losses": 225,
+        "floor_hits": 225,
+        "early_stops": 0,
+        "unfinished": 15,
+        "trades": 236,
+        "trade_wins": 173,
+        "trade_losses": 63,
+        "trade_win_rate": 0.7331,
+        "path_win_rate": 0.0664,
+        "days_per_win_mean": 15.7296,
+        "days_per_win_median": 15.309,
+        "days_per_win_best": 6.8069,
+        "worst_bal": 937.2,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "tune_multi_cost2p0": {
+        "starts": 30,
+        "paths": 264,
+        "wins": 16,
+        "losses": 248,
+        "floor_hits": 248,
+        "early_stops": 0,
+        "unfinished": 10,
+        "trades": 274,
+        "trade_wins": 192,
+        "trade_losses": 82,
+        "trade_win_rate": 0.7007,
+        "path_win_rate": 0.0606,
+        "days_per_win_mean": 16.4097,
+        "days_per_win_median": 16.5181,
+        "days_per_win_best": 6.8069,
+        "worst_bal": 936.8,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "learned_multi_cost1p0": {
+        "starts": 62,
+        "paths": 2028,
+        "wins": 179,
+        "losses": 1849,
+        "floor_hits": 1849,
+        "early_stops": 0,
+        "unfinished": 62,
+        "trades": 2095,
+        "trade_wins": 1725,
+        "trade_losses": 370,
+        "trade_win_rate": 0.8234,
+        "path_win_rate": 0.0883,
+        "days_per_win_mean": 5.7464,
+        "days_per_win_median": 3.2368,
+        "days_per_win_best": 2.4535,
+        "worst_bal": 824.39,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "holdout_multi_cost1p0": {
+        "starts": 31,
+        "paths": 1550,
+        "wins": 24,
+        "losses": 1526,
+        "floor_hits": 1526,
+        "early_stops": 0,
+        "unfinished": 29,
+        "trades": 367,
+        "trade_wins": 284,
+        "trade_losses": 83,
+        "trade_win_rate": 0.7738,
+        "path_win_rate": 0.0155,
+        "days_per_win_mean": 7.4546,
+        "days_per_win_median": 7.3018,
+        "days_per_win_best": 6.116,
+        "worst_bal": 923.37,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "coin_nets_learned": {
+        "ADAUSD": {
+          "net": -0.6105,
+          "trades": 119
+        },
+        "AVAXUSD": {
+          "net": 0.8942,
+          "trades": 115
+        },
+        "BTCUSD": {
+          "net": 0.0323,
+          "trades": 15
+        },
+        "ETHUSD": {
+          "net": 1.0406,
+          "trades": 60
+        },
+        "HYPEUSD": {
+          "net": 0.4424,
+          "trades": 84
+        },
+        "NEARUSD": {
+          "net": 4.5043,
+          "trades": 635
+        },
+        "SOLUSD": {
+          "net": 0.1631,
+          "trades": 66
+        },
+        "SUIUSD": {
+          "net": 1.7977,
+          "trades": 219
+        },
+        "TAOUSD": {
+          "net": -0.2423,
+          "trades": 165
+        },
+        "TRXUSD": {
+          "net": 0.0,
+          "trades": 0
+        },
+        "UNIUSD": {
+          "net": 3.7965,
+          "trades": 389
+        },
+        "XRPUSD": {
+          "net": -0.1144,
+          "trades": 150
+        },
+        "ZECUSD": {
+          "net": 2.3326,
+          "trades": 488
+        }
+      },
+      "top_coin_learned": "NEARUSD",
+      "elapsed_s": 19.39
+    },
+    "10k": {
+      "tune_single_cost1p0": {
+        "starts": 1,
+        "paths": 9,
+        "wins": 1,
+        "losses": 8,
+        "floor_hits": 8,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 25,
+        "trade_wins": 20,
+        "trade_losses": 5,
+        "trade_win_rate": 0.8,
+        "path_win_rate": 0.1111,
+        "days_per_win_mean": 15.3674,
+        "days_per_win_median": 15.3674,
+        "days_per_win_best": 15.3674,
+        "worst_bal": 9428.2,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_single_cost2p0": {
+        "starts": 1,
+        "paths": 9,
+        "wins": 1,
+        "losses": 8,
+        "floor_hits": 8,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 25,
+        "trade_wins": 20,
+        "trade_losses": 5,
+        "trade_win_rate": 0.8,
+        "path_win_rate": 0.1111,
+        "days_per_win_mean": 15.3674,
+        "days_per_win_median": 15.3674,
+        "days_per_win_best": 15.3674,
+        "worst_bal": 9427.43,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_multi_cost1p0": {
+        "starts": 30,
+        "paths": 133,
+        "wins": 12,
+        "losses": 121,
+        "floor_hits": 121,
+        "early_stops": 0,
+        "unfinished": 19,
+        "trades": 358,
+        "trade_wins": 258,
+        "trade_losses": 100,
+        "trade_win_rate": 0.7207,
+        "path_win_rate": 0.0902,
+        "days_per_win_mean": 15.6199,
+        "days_per_win_median": 15.1539,
+        "days_per_win_best": 12.0222,
+        "worst_bal": 9428.2,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "tune_multi_cost2p0": {
+        "starts": 30,
+        "paths": 106,
+        "wins": 7,
+        "losses": 99,
+        "floor_hits": 99,
+        "early_stops": 0,
+        "unfinished": 20,
+        "trades": 285,
+        "trade_wins": 188,
+        "trade_losses": 97,
+        "trade_win_rate": 0.6596,
+        "path_win_rate": 0.066,
+        "days_per_win_mean": 19.4317,
+        "days_per_win_median": 20.8903,
+        "days_per_win_best": 14.9403,
+        "worst_bal": 9427.43,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "learned_multi_cost1p0": {
+        "starts": 62,
+        "paths": 1858,
+        "wins": 142,
+        "losses": 1716,
+        "floor_hits": 1716,
+        "early_stops": 0,
+        "unfinished": 62,
+        "trades": 4662,
+        "trade_wins": 3306,
+        "trade_losses": 1356,
+        "trade_win_rate": 0.7091,
+        "path_win_rate": 0.0764,
+        "days_per_win_mean": 6.2963,
+        "days_per_win_median": 3.3041,
+        "days_per_win_best": 2.5438,
+        "worst_bal": 9122.17,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "holdout_multi_cost1p0": {
+        "starts": 31,
+        "paths": 872,
+        "wins": 29,
+        "losses": 843,
+        "floor_hits": 843,
+        "early_stops": 0,
+        "unfinished": 29,
+        "trades": 766,
+        "trade_wins": 578,
+        "trade_losses": 188,
+        "trade_win_rate": 0.7546,
+        "path_win_rate": 0.0333,
+        "days_per_win_mean": 6.9412,
+        "days_per_win_median": 7.116,
+        "days_per_win_best": 3.0903,
+        "worst_bal": 9404.98,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "coin_nets_learned": {
+        "ADAUSD": {
+          "net": -0.6098,
+          "trades": 119
+        },
+        "AVAXUSD": {
+          "net": 0.8969,
+          "trades": 115
+        },
+        "BTCUSD": {
+          "net": 0.0327,
+          "trades": 15
+        },
+        "ETHUSD": {
+          "net": 1.0413,
+          "trades": 60
+        },
+        "HYPEUSD": {
+          "net": 0.4437,
+          "trades": 84
+        },
+        "NEARUSD": {
+          "net": 4.5083,
+          "trades": 636
+        },
+        "SOLUSD": {
+          "net": 0.1487,
+          "trades": 67
+        },
+        "SUIUSD": {
+          "net": 1.8082,
+          "trades": 219
+        },
+        "TAOUSD": {
+          "net": -0.2252,
+          "trades": 166
+        },
+        "TRXUSD": {
+          "net": 0.0,
+          "trades": 0
+        },
+        "UNIUSD": {
+          "net": 3.7778,
+          "trades": 390
+        },
+        "XRPUSD": {
+          "net": -0.1045,
+          "trades": 150
+        },
+        "ZECUSD": {
+          "net": 2.4111,
+          "trades": 491
+        }
+      },
+      "top_coin_learned": "NEARUSD",
+      "elapsed_s": 16.71
+    },
+    "25k": {
+      "tune_single_cost1p0": {
+        "starts": 1,
+        "paths": 6,
+        "wins": 1,
+        "losses": 5,
+        "floor_hits": 5,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 33,
+        "trade_wins": 27,
+        "trade_losses": 6,
+        "trade_win_rate": 0.8182,
+        "path_win_rate": 0.1667,
+        "days_per_win_mean": 14.8208,
+        "days_per_win_median": 14.8208,
+        "days_per_win_best": 14.8208,
+        "worst_bal": 24131.97,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_single_cost2p0": {
+        "starts": 1,
+        "paths": 6,
+        "wins": 1,
+        "losses": 5,
+        "floor_hits": 5,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 33,
+        "trade_wins": 26,
+        "trade_losses": 7,
+        "trade_win_rate": 0.7879,
+        "path_win_rate": 0.1667,
+        "days_per_win_mean": 14.8208,
+        "days_per_win_median": 14.8208,
+        "days_per_win_best": 14.8208,
+        "worst_bal": 24123.5,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_multi_cost1p0": {
+        "starts": 30,
+        "paths": 64,
+        "wins": 5,
+        "losses": 59,
+        "floor_hits": 59,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 336,
+        "trade_wins": 251,
+        "trade_losses": 85,
+        "trade_win_rate": 0.747,
+        "path_win_rate": 0.0781,
+        "days_per_win_mean": 18.4629,
+        "days_per_win_median": 19.891,
+        "days_per_win_best": 14.8208,
+        "worst_bal": 23999.15,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "tune_multi_cost2p0": {
+        "starts": 30,
+        "paths": 54,
+        "wins": 5,
+        "losses": 49,
+        "floor_hits": 49,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 298,
+        "trade_wins": 213,
+        "trade_losses": 85,
+        "trade_win_rate": 0.7148,
+        "path_win_rate": 0.0926,
+        "days_per_win_mean": 18.5388,
+        "days_per_win_median": 20.0174,
+        "days_per_win_best": 14.8208,
+        "worst_bal": 24058.97,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "learned_multi_cost1p0": {
+        "starts": 62,
+        "paths": 1761,
+        "wins": 125,
+        "losses": 1636,
+        "floor_hits": 1636,
+        "early_stops": 0,
+        "unfinished": 62,
+        "trades": 9733,
+        "trade_wins": 6998,
+        "trade_losses": 2735,
+        "trade_win_rate": 0.719,
+        "path_win_rate": 0.071,
+        "days_per_win_mean": 9.3233,
+        "days_per_win_median": 11.7625,
+        "days_per_win_best": 2.7521,
+        "worst_bal": 23517.47,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "holdout_multi_cost1p0": {
+        "starts": 31,
+        "paths": 406,
+        "wins": 15,
+        "losses": 391,
+        "floor_hits": 391,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 798,
+        "trade_wins": 599,
+        "trade_losses": 199,
+        "trade_win_rate": 0.7506,
+        "path_win_rate": 0.0369,
+        "days_per_win_mean": 7.6206,
+        "days_per_win_median": 6.3944,
+        "days_per_win_best": 6.3931,
+        "worst_bal": 23988.84,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "coin_nets_learned": {
+        "ADAUSD": {
+          "net": -0.6098,
+          "trades": 119
+        },
+        "AVAXUSD": {
+          "net": 0.8969,
+          "trades": 115
+        },
+        "BTCUSD": {
+          "net": 0.0327,
+          "trades": 15
+        },
+        "ETHUSD": {
+          "net": 1.0413,
+          "trades": 60
+        },
+        "HYPEUSD": {
+          "net": 0.4437,
+          "trades": 84
+        },
+        "NEARUSD": {
+          "net": 4.5083,
+          "trades": 636
+        },
+        "SOLUSD": {
+          "net": 0.1487,
+          "trades": 67
+        },
+        "SUIUSD": {
+          "net": 1.8082,
+          "trades": 219
+        },
+        "TAOUSD": {
+          "net": -0.2252,
+          "trades": 166
+        },
+        "TRXUSD": {
+          "net": 0.0,
+          "trades": 0
+        },
+        "UNIUSD": {
+          "net": 3.7778,
+          "trades": 390
+        },
+        "XRPUSD": {
+          "net": -0.1045,
+          "trades": 150
+        },
+        "ZECUSD": {
+          "net": 2.4111,
+          "trades": 491
+        }
+      },
+      "top_coin_learned": "NEARUSD",
+      "elapsed_s": 16.22
+    },
+    "100k": {
+      "tune_single_cost1p0": {
+        "starts": 1,
+        "paths": 0,
+        "wins": 0,
+        "losses": 0,
+        "floor_hits": 0,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "trade_win_rate": 0.0,
+        "path_win_rate": 0.0,
+        "days_per_win_mean": null,
+        "days_per_win_median": null,
+        "days_per_win_best": null,
+        "worst_bal": 100000.0,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "tune_single_cost2p0": {
+        "starts": 1,
+        "paths": 5,
+        "wins": 1,
+        "losses": 4,
+        "floor_hits": 4,
+        "early_stops": 0,
+        "unfinished": 1,
+        "trades": 165,
+        "trade_wins": 128,
+        "trade_losses": 37,
+        "trade_win_rate": 0.7758,
+        "path_win_rate": 0.2,
+        "days_per_win_mean": 20.1153,
+        "days_per_win_median": 20.1153,
+        "days_per_win_best": 20.1153,
+        "worst_bal": 96980.72,
+        "pass_trade_75": true,
+        "pass_path_75": false
+      },
+      "tune_multi_cost1p0": {
+        "starts": 30,
+        "paths": 11,
+        "wins": 1,
+        "losses": 10,
+        "floor_hits": 10,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 208,
+        "trade_wins": 149,
+        "trade_losses": 59,
+        "trade_win_rate": 0.7163,
+        "path_win_rate": 0.0909,
+        "days_per_win_mean": 20.7104,
+        "days_per_win_median": 20.7104,
+        "days_per_win_best": 20.7104,
+        "worst_bal": 96791.97,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "tune_multi_cost2p0": {
+        "starts": 30,
+        "paths": 16,
+        "wins": 2,
+        "losses": 14,
+        "floor_hits": 14,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 379,
+        "trade_wins": 273,
+        "trade_losses": 106,
+        "trade_win_rate": 0.7203,
+        "path_win_rate": 0.125,
+        "days_per_win_mean": 20.4136,
+        "days_per_win_median": 20.4136,
+        "days_per_win_best": 20.1153,
+        "worst_bal": 96859.8,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "learned_multi_cost1p0": {
+        "starts": 62,
+        "paths": 548,
+        "wins": 63,
+        "losses": 485,
+        "floor_hits": 485,
+        "early_stops": 0,
+        "unfinished": 62,
+        "trades": 21253,
+        "trade_wins": 15130,
+        "trade_losses": 6123,
+        "trade_win_rate": 0.7119,
+        "path_win_rate": 0.115,
+        "days_per_win_mean": 12.2358,
+        "days_per_win_median": 9.9972,
+        "days_per_win_best": 4.009,
+        "worst_bal": 96305.59,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "holdout_multi_cost1p0": {
+        "starts": 31,
+        "paths": 128,
+        "wins": 13,
+        "losses": 115,
+        "floor_hits": 115,
+        "early_stops": 0,
+        "unfinished": 30,
+        "trades": 2805,
+        "trade_wins": 2093,
+        "trade_losses": 712,
+        "trade_win_rate": 0.7462,
+        "path_win_rate": 0.1016,
+        "days_per_win_mean": 12.3697,
+        "days_per_win_median": 11.2035,
+        "days_per_win_best": 10.4229,
+        "worst_bal": 96743.58,
+        "pass_trade_75": false,
+        "pass_path_75": false
+      },
+      "coin_nets_learned": {
+        "ADAUSD": {
+          "net": -0.6098,
+          "trades": 119
+        },
+        "AVAXUSD": {
+          "net": 0.8969,
+          "trades": 115
+        },
+        "BTCUSD": {
+          "net": 0.0327,
+          "trades": 15
+        },
+        "ETHUSD": {
+          "net": 1.0413,
+          "trades": 60
+        },
+        "HYPEUSD": {
+          "net": 0.4437,
+          "trades": 84
+        },
+        "NEARUSD": {
+          "net": 4.5083,
+          "trades": 636
+        },
+        "SOLUSD": {
+          "net": 0.1487,
+          "trades": 67
+        },
+        "SUIUSD": {
+          "net": 1.8082,
+          "trades": 219
+        },
+        "TAOUSD": {
+          "net": -0.2252,
+          "trades": 166
+        },
+        "TRXUSD": {
+          "net": 0.0,
+          "trades": 0
+        },
+        "UNIUSD": {
+          "net": 3.7778,
+          "trades": 390
+        },
+        "XRPUSD": {
+          "net": -0.1045,
+          "trades": 150
+        },
+        "ZECUSD": {
+          "net": 2.4111,
+          "trades": 491
+        }
+      },
+      "top_coin_learned": "NEARUSD",
+      "elapsed_s": 16.38
+    }
+  },
+  "elapsed_s": 38.16,
+  "setting": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.025
+    },
+    "push_usd": 0.1,
+    "goal": null,
+    "stop": 0.05,
+    "trail": null,
+    "hold": 720,
+    "partial": "half1",
+    "ladder": "3step",
+    "risk_mode": "percent",
+    "risk_value": 0.05,
+    "gate": "none",
+    "floor_lock": "none",
+    "no_rotate": true
+  },
+  "note": "auto = simulator default timing='auto' (racer_coin_timing.json overrides thrust lookback/move/wait hours); raw = timing=None (live rule parameters used as written in racer_live.py)"
+}

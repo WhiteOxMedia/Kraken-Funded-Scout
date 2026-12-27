@@ -1,0 +1,6503 @@
+{
+ "weights": {
+  "missed": 1.0,
+  "giveback": 0.9,
+  "missed_exit": 1.513,
+  "early_exit": 1.298,
+  "system_burial": 2.5
+ },
+ "history": [
+  {
+   "date": "2026-12-06",
+   "rot": "00-04",
+   "score": 49.5,
+   "total_left": 281.85,
+   "system_left": 279.08,
+   "top_gate": "already-watched",
+   "realized_pnl": 4.81,
+   "balance_after": 5000.470932209387,
+   "ts": "2026-12-06T04:04:33.486201-07:00",
+   "system_pairs": [
+    {
+     "pair": "CRV/USD",
+     "gate": "breakout-gate",
+     "usd": 71.26
+    },
+    {
+     "pair": "BCH/USD",
+     "gate": "already-watched",
+     "usd": 67.99
+    },
+    {
+     "pair": "AAVE/USD",
+     "gate": "already-watched",
+     "usd": 63.18
+    },
+    {
+     "pair": "TAO/USD",
+     "gate": "worth-floor",
+     "usd": 76.65
+    }
+   ],
+   "system_duds": [],
+   "system_pending": [
+    {
+     "pair": "SOL/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.75
+    },
+    {
+     "pair": "HYPE/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.4
+    },
+    {
+     "pair": "S/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.69
+    },
+    {
+     "pair": "ETH/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.87
+    },
+    {
+     "pair": "NEAR/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 0.17
+    }
+   ],
+   "empty_pending": 5,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 73,
+   "expected_drift": 1.431,
+   "actual_drift": 1.624,
+   "expected_volatility": 1.268,
+   "actual_volatility": 3.019,
+   "score_confidence": "normal",
+   "verdict": "The funnel buried 4 paying candidates ($279 gross, net of 0 buried duds ($+0) = $279 net; gates: already-watched, breakout-gate, worth-floor) - the dial prices these gates from the journal's own payer/dud ratio (relief = n x sens, band 0.5..2.0): the journal opens the gates where they keep burying payers, and dud-heavy gates damp themselves.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "CRV/USD",
+     "BCH/USD",
+     "AAVE/USD",
+     "TAO/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "CRV/USD": 0.12493,
+     "BCH/USD": 168.04,
+     "AAVE/USD": 79.35,
+     "TAO/USD": 150.426
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 2.77,
+    "system_burial": 279.08
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "rot": "04-08",
+   "score": 60.0,
+   "total_left": 3.67,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": 7.14,
+   "balance_after": 5007.159681886045,
+   "ts": "2026-12-06T08:06:20.834086-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [
+    {
+     "pair": "ADA/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.03
+    },
+    {
+     "pair": "HYPE/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.71
+    },
+    {
+     "pair": "BNB/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 2.85
+    },
+    {
+     "pair": "PUMP/USD",
+     "gate": "climb-floor",
+     "horizon_left_h": 2.69
+    },
+    {
+     "pair": "FIL/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "climb-floor",
+     "horizon_left_h": 1.99
+    },
+    {
+     "pair": "NEAR/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.07
+    },
+    {
+     "pair": "PENGU/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.05
+    },
+    {
+     "pair": "SOL/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.02
+    },
+    {
+     "pair": "TIA/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 0.99
+    },
+    {
+     "pair": "UNI/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 0.99
+    },
+    {
+     "pair": "DOGE/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 0.98
+    },
+    {
+     "pair": "TAO/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.01
+    },
+    {
+     "pair": "BTC/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 0.97
+    },
+    {
+     "pair": "XRP/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.95
+    }
+   ],
+   "empty_pending": 15,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 85,
+   "expected_drift": 1.615,
+   "actual_drift": 2.003,
+   "expected_volatility": 1.512,
+   "actual_volatility": 2.859,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+7; weights hold.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [
+     "PUMP/USD",
+     "UNI/USD",
+     "NEAR/USD"
+    ],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {
+     "PUMP/USD": 0.002291,
+     "UNI/USD": 3.9568,
+     "NEAR/USD": 2.907
+    },
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0.01,
+    "missed_exit": 0,
+    "early_exit": 3.67,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "rot": "08-12",
+   "score": 55.8,
+   "total_left": 113.07,
+   "system_left": 111.96,
+   "top_gate": "already-watched",
+   "realized_pnl": 0.44,
+   "balance_after": 5008.057659202087,
+   "ts": "2026-12-06T14:34:40.491932-07:00",
+   "system_pairs": [
+    {
+     "pair": "GRASS/USD",
+     "gate": "already-watched",
+     "usd": 111.93
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "LINK/USD",
+     "gate": "already-watched",
+     "usd": 0.03,
+     "exit": "armed trail"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "SOL/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 0.27
+    },
+    {
+     "pair": "ETH/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 0.52
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 2.22
+    },
+    {
+     "pair": "ZEC/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.02
+    },
+    {
+     "pair": "TRUMP/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.87
+    },
+    {
+     "pair": "INJ/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.41
+    },
+    {
+     "pair": "SUI/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 1.55
+    },
+    {
+     "pair": "UNI/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 1.55
+    },
+    {
+     "pair": "POL/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 0.98
+    },
+    {
+     "pair": "RENDER/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 0.15
+    },
+    {
+     "pair": "TAO/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 0.26
+    },
+    {
+     "pair": "XRP/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 0.29
+    },
+    {
+     "pair": "AAVE/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 0.27
+    },
+    {
+     "pair": "BTC/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 0.26
+    }
+   ],
+   "empty_pending": 14,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 57,
+   "expected_drift": 1.76,
+   "actual_drift": 0.319,
+   "expected_volatility": 1.508,
+   "actual_volatility": 1.471,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 56 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold. Worst: the 'already-watched' gate buried 1 payer(s) of 2 (50% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [
+     "TIA/USD"
+    ],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "GRASS/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {
+     "TIA/USD": 0.2524
+    },
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "GRASS/USD": 0.253
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0.0,
+    "missed_exit": 0,
+    "early_exit": 1.11,
+    "system_burial": 111.96
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "rot": "12-16",
+   "score": 60.0,
+   "total_left": 0,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": -2.85,
+   "balance_after": 5005.203946595509,
+   "ts": "2026-12-06T16:01:04.749180-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [
+    {
+     "pair": "LINK/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.41
+    },
+    {
+     "pair": "XRP/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.41
+    },
+    {
+     "pair": "TAO/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.2
+    },
+    {
+     "pair": "BTC/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.12
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.07
+    },
+    {
+     "pair": "TRX/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.41
+    },
+    {
+     "pair": "SUI/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 0.22
+    }
+   ],
+   "empty_pending": 7,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.595,
+   "actual_drift": -0.028,
+   "expected_volatility": 1.451,
+   "actual_volatility": 1.237,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $3 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "rot": "16-20",
+   "score": 60.0,
+   "total_left": 3.39,
+   "system_left": 1.37,
+   "top_gate": null,
+   "realized_pnl": 0.39,
+   "balance_after": 5005.737466238488,
+   "ts": "2026-12-06T20:01:17.311353-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "S/USD",
+     "gate": "climb-floor",
+     "usd": 1.37,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "XPL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.95
+    },
+    {
+     "pair": "TRX/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.07
+    },
+    {
+     "pair": "STRK/USD",
+     "gate": "quality-floor",
+     "horizon_left_h": 2.06
+    },
+    {
+     "pair": "ZEC/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.19
+    },
+    {
+     "pair": "NEAR/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.19
+    },
+    {
+     "pair": "RENDER/USD",
+     "gate": "climb-floor",
+     "horizon_left_h": 0.73
+    },
+    {
+     "pair": "BNB/USD",
+     "gate": "climb-floor",
+     "horizon_left_h": 0.55
+    },
+    {
+     "pair": "FIL/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.03
+    }
+   ],
+   "empty_pending": 8,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 85,
+   "expected_drift": 1.429,
+   "actual_drift": 1.017,
+   "expected_volatility": 1.306,
+   "actual_volatility": 1.776,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 2.02,
+    "system_burial": 1.37
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "rot": "DAY",
+   "score": 57.1,
+   "total_left": 401.99,
+   "realized_pnl": 10.08,
+   "balance_after": 5005.737466238488,
+   "usd_left": {
+    "missed": 0.0,
+    "giveback": 0.01,
+    "missed_exit": 0.0,
+    "early_exit": 9.57,
+    "system_burial": 392.41
+   },
+   "top_gate": "already-watched",
+   "ts": "2026-12-06T20:02:06.081775-07:00",
+   "top_verdict": [
+    "stayed too long - gave back over half the peak",
+    13211.07
+   ],
+   "verdict_streak": {
+    "n": 8,
+    "name": "stayed too long",
+    "usd": 13142.94
+   },
+   "verdict_color_streak": {
+    "n": 8,
+    "color": "red",
+    "usd": 13142.94
+   },
+   "top_three": [
+    [
+     "stayed too long",
+     684,
+     13211.07
+    ],
+    [
+     "exited too soon",
+     615,
+     5915.61
+    ],
+    [
+     "bought the top",
+     305,
+     2610.63
+    ]
+   ],
+   "era_line": "the re-base week-one read: stayed too long costs 19 dollars a trade in the new era against 0 in the old \u2014 grew \u2014 684 trades against 0",
+   "forgave": {
+    "forgiven": 0.5,
+    "penalty": 0.681,
+    "relief_seen": 1.2,
+    "rot": "DAY",
+    "date": "2026-12-06"
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "rot": "20-24",
+   "score": 60.0,
+   "total_left": 0.78,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": 0.26,
+   "balance_after": 5005.8451115312555,
+   "ts": "2026-12-07T00:00:31.353232-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [],
+   "empty_pending": 0,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 69,
+   "expected_drift": 1.374,
+   "actual_drift": 0.532,
+   "expected_volatility": 1.2,
+   "actual_volatility": 1.408,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.78,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "rot": "00-04",
+   "score": 35.6,
+   "total_left": 112.16,
+   "system_left": 107.82,
+   "top_gate": "worth-floor",
+   "realized_pnl": -2.67,
+   "balance_after": 5003.18388178722,
+   "ts": "2026-12-07T04:01:44.011906-07:00",
+   "system_pairs": [
+    {
+     "pair": "STX/USD",
+     "gate": "worth-floor",
+     "usd": 107.67
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "HYPE/USD",
+     "gate": "worth-floor",
+     "usd": 0.15,
+     "exit": "armed trail"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "VIRTUAL/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.56
+    },
+    {
+     "pair": "PNUT/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.3
+    },
+    {
+     "pair": "ALGO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.16
+    },
+    {
+     "pair": "AVAX/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.51
+    },
+    {
+     "pair": "ADA/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.12
+    },
+    {
+     "pair": "INJ/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.58
+    },
+    {
+     "pair": "CRV/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.47
+    },
+    {
+     "pair": "TRUMP/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 0.99
+    },
+    {
+     "pair": "TAO/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.09
+    },
+    {
+     "pair": "MOODENG/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.01
+    },
+    {
+     "pair": "BTC/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.98
+    },
+    {
+     "pair": "SOL/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.43
+    },
+    {
+     "pair": "ARB/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.23
+    },
+    {
+     "pair": "FARTCOIN/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.03
+    },
+    {
+     "pair": "XRP/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.22
+    }
+   ],
+   "empty_pending": 16,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.634,
+   "actual_drift": -0.489,
+   "expected_volatility": 1.574,
+   "actual_volatility": 1.943,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $3 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'worth-floor' gate buried 1 payer(s) of 2 (50% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "STX/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "STX/USD": 0.2179
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 4.34,
+    "system_burial": 107.82
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "rot": "04-08",
+   "score": 50.0,
+   "total_left": 226.78,
+   "system_left": 226.78,
+   "top_gate": "deep-contranote",
+   "realized_pnl": -2.96,
+   "balance_after": 5000.228791551154,
+   "ts": "2026-12-07T09:41:37.879510-07:00",
+   "system_pairs": [
+    {
+     "pair": "LCX/USD",
+     "gate": "deep-contranote",
+     "usd": 146.01
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "breakout-gate",
+     "usd": 83.88
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "ADA/USD",
+     "gate": "already-watched",
+     "usd": -1.02,
+     "exit": "window end"
+    },
+    {
+     "pair": "SOL/USD",
+     "gate": "stale-move",
+     "usd": -2.09,
+     "exit": "hard stop"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "ARB/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.93
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.52
+    },
+    {
+     "pair": "JTO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.93
+    },
+    {
+     "pair": "HYPE/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.0
+    },
+    {
+     "pair": "ALGO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.01
+    },
+    {
+     "pair": "INJ/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.97
+    },
+    {
+     "pair": "KAITO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.89
+    },
+    {
+     "pair": "OP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.89
+    },
+    {
+     "pair": "POL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.89
+    },
+    {
+     "pair": "BNB/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.89
+    },
+    {
+     "pair": "DOT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.22
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.14
+    }
+   ],
+   "empty_pending": 12,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.777,
+   "actual_drift": -1.685,
+   "expected_volatility": 1.704,
+   "actual_volatility": 2.181,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $3 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'deep-contranote' gate buried 1 payer(s) of 1 (100% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "LCX/USD",
+     "XPL/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "LCX/USD": 0.02988,
+     "XPL/USD": 0.023
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 226.78
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "rot": "08-12",
+   "score": 48.3,
+   "total_left": 216.33,
+   "system_left": 215.88,
+   "top_gate": "blowoff-yesterday",
+   "realized_pnl": -0.15,
+   "balance_after": 5000.075525130192,
+   "ts": "2026-12-07T20:12:58.007450-07:00",
+   "system_pairs": [
+    {
+     "pair": "BTC/USD",
+     "gate": "worth-floor",
+     "usd": 74.28
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "blowoff-yesterday",
+     "usd": 141.6
+    }
+   ],
+   "system_duds": [],
+   "system_pending": [
+    {
+     "pair": "APT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.39
+    },
+    {
+     "pair": "ARB/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.39
+    },
+    {
+     "pair": "JUP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.39
+    },
+    {
+     "pair": "POL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.39
+    },
+    {
+     "pair": "UNI/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.04
+    },
+    {
+     "pair": "TIA/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.39
+    },
+    {
+     "pair": "FIL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.39
+    },
+    {
+     "pair": "POPCAT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.79
+    },
+    {
+     "pair": "SOL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.92
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.39
+    },
+    {
+     "pair": "PENGU/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.39
+    },
+    {
+     "pair": "S/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.39
+    }
+   ],
+   "empty_pending": 12,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 24,
+   "expected_drift": 2.101,
+   "actual_drift": -0.165,
+   "expected_volatility": 2.039,
+   "actual_volatility": 1.283,
+   "score_confidence": "discounted",
+   "verdict": "The funnel buried 2 paying candidates ($216 gross, net of 0 buried duds ($+0) = $216 net; gates: blowoff-yesterday, worth-floor) - the dial prices these gates from the journal's own payer/dud ratio (relief = n x sens, band 0.5..2.0): the journal opens the gates where they keep burying payers, and dud-heavy gates damp themselves.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "BTC/USD",
+     "GRASS/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "BTC/USD": 47462.2,
+     "GRASS/USD": 0.2737
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.45,
+    "system_burial": 215.88
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "rot": "DAY",
+   "score": 60.0,
+   "total_left": 0.0,
+   "realized_pnl": 0,
+   "balance_after": 5000.075525130192,
+   "usd_left": {
+    "missed": 0.0,
+    "giveback": 0.0,
+    "missed_exit": 0.0,
+    "early_exit": 0.0,
+    "system_burial": 0.0
+   },
+   "top_gate": null,
+   "ts": "2026-12-08T07:05:39.512382-07:00",
+   "top_verdict": [
+    "stayed too long - gave back over half the peak",
+    13223.2
+   ],
+   "verdict_streak": {
+    "n": 8,
+    "name": "stayed too long",
+    "usd": 13211.07
+   },
+   "verdict_color_streak": {
+    "n": 8,
+    "color": "red",
+    "usd": 13211.07
+   },
+   "top_three": [
+    [
+     "stayed too long",
+     696,
+     13223.2
+    ],
+    [
+     "exited too soon",
+     630,
+     5924.11
+    ],
+    [
+     "bought the top",
+     309,
+     2612.87
+    ]
+   ],
+   "era_line": "the re-base week-one read: stayed too long costs 19 dollars a trade in the new era against 0 in the old \u2014 grew \u2014 696 trades against 0",
+   "forgave": {
+    "forgiven": 0.0,
+    "penalty": 1.37,
+    "reason": "relief 0.00 < the 0.50 ask \u2014 the lesson has not yet been paid for"
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "rot": "00-04",
+   "score": 60.0,
+   "total_left": 0,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": 0,
+   "balance_after": 5000.646890035013,
+   "ts": "2026-12-08T07:08:11.779387-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [],
+   "empty_pending": 0,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 54,
+   "expected_drift": 1.647,
+   "actual_drift": 0.489,
+   "expected_volatility": 1.569,
+   "actual_volatility": 1.597,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "rot": "04-08",
+   "score": 60.0,
+   "total_left": 0,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": 0.57,
+   "balance_after": 5000.646890035013,
+   "ts": "2026-12-08T08:00:29.824460-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [
+    {
+     "pair": "ALGO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "LDO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    }
+   ],
+   "empty_pending": 2,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 39,
+   "expected_drift": 1.769,
+   "actual_drift": -0.091,
+   "expected_volatility": 1.667,
+   "actual_volatility": 2.335,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+1; weights hold.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "rot": "08-12",
+   "score": 50.0,
+   "total_left": 78.46,
+   "system_left": 78.46,
+   "top_gate": "breakout-gate",
+   "realized_pnl": 0.03,
+   "balance_after": 5000.6484760264675,
+   "ts": "2026-12-08T12:02:11.347630-07:00",
+   "system_pairs": [
+    {
+     "pair": "BTC/USD",
+     "gate": "breakout-gate",
+     "usd": 75.49
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "ETH/USD",
+     "gate": "breakout-gate",
+     "usd": 0.05,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "FARTCOIN/USD",
+     "gate": "breakout-gate",
+     "usd": 1.51,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "JUP/USD",
+     "gate": "breakout-gate",
+     "usd": 1.41,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "ALGO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.04
+    },
+    {
+     "pair": "JTO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.19
+    },
+    {
+     "pair": "LDO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.56
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.03
+    },
+    {
+     "pair": "PENGU/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.64
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.96
+    },
+    {
+     "pair": "FIL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.19
+    },
+    {
+     "pair": "AAVE/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 0.04
+    },
+    {
+     "pair": "ONDO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.88
+    },
+    {
+     "pair": "AIXBT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.04
+    },
+    {
+     "pair": "TRUMP/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.62
+    },
+    {
+     "pair": "SOL/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 0.03
+    },
+    {
+     "pair": "NEAR/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.13
+    },
+    {
+     "pair": "POL/USD",
+     "gate": "climb-floor",
+     "horizon_left_h": 0.44
+    },
+    {
+     "pair": "HYPE/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.03
+    },
+    {
+     "pair": "RAILS/USD",
+     "gate": "deep-contranote",
+     "horizon_left_h": 0.15
+    },
+    {
+     "pair": "STRK/USD",
+     "gate": "quality-floor",
+     "horizon_left_h": 0.03
+    }
+   ],
+   "empty_pending": 17,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 69,
+   "expected_drift": 2.134,
+   "actual_drift": 0.756,
+   "expected_volatility": 2.044,
+   "actual_volatility": 1.606,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 50 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold. Worst: the 'breakout-gate' gate buried 1 payer(s) of 4 (25% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "BTC/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "BTC/USD": 46887.5
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 78.46
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "rot": "12-16",
+   "score": 60.0,
+   "total_left": -3.98,
+   "system_left": -3.98,
+   "top_gate": null,
+   "realized_pnl": -0.47,
+   "balance_after": 5000.212713698251,
+   "ts": "2026-12-08T16:01:26.110732-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "AIXBT/USD",
+     "gate": "breakout-gate",
+     "usd": -3.1,
+     "exit": "window end"
+    },
+    {
+     "pair": "HYPE/USD",
+     "gate": "already-watched",
+     "usd": 0.46,
+     "exit": "window end"
+    },
+    {
+     "pair": "XRP/USD",
+     "gate": "already-watched",
+     "usd": -0.22,
+     "exit": "window end"
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "breakout-gate",
+     "usd": -1.12,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "XPL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "NEAR/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.8
+    },
+    {
+     "pair": "KAITO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.46
+    },
+    {
+     "pair": "JTO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.02
+    },
+    {
+     "pair": "LDO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    }
+   ],
+   "empty_pending": 5,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.551,
+   "actual_drift": -0.564,
+   "expected_volatility": 1.585,
+   "actual_volatility": 1.359,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": -3.98
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "rot": "16-20",
+   "score": 60.0,
+   "total_left": -3.46,
+   "system_left": -3.46,
+   "top_gate": null,
+   "realized_pnl": 0.01,
+   "balance_after": 5000.212713698251,
+   "ts": "2026-12-08T20:01:46.773459-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "LDO/USD",
+     "gate": "breakout-gate",
+     "usd": -1.65,
+     "exit": "window end"
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "breakout-gate",
+     "usd": -1.81,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "ALGO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.43
+    },
+    {
+     "pair": "KAITO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.25
+    },
+    {
+     "pair": "JTO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "AIXBT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.03
+    },
+    {
+     "pair": "S/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "OP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "STRK/USD",
+     "gate": "quality-floor",
+     "horizon_left_h": 0.19
+    },
+    {
+     "pair": "NEAR/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "STX/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "BCH/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    }
+   ],
+   "empty_pending": 11,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 45,
+   "expected_drift": 1.626,
+   "actual_drift": -0.824,
+   "expected_volatility": 1.555,
+   "actual_volatility": 1.478,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": -3.46
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "rot": "04-08",
+   "score": 47.7,
+   "total_left": 423.31,
+   "system_left": 421.65,
+   "top_gate": "climb-er",
+   "realized_pnl": -0.41,
+   "balance_after": 4999.811899107816,
+   "ts": "2026-12-09T08:02:08.639875-07:00",
+   "system_pairs": [
+    {
+     "pair": "AVAX/USD",
+     "gate": "tide-out",
+     "usd": 105.32
+    },
+    {
+     "pair": "KAITO/USD",
+     "gate": "breakout-gate",
+     "usd": 86.85
+    },
+    {
+     "pair": "UNI/USD",
+     "gate": "climb-er",
+     "usd": 132.56
+    },
+    {
+     "pair": "AAVE/USD",
+     "gate": "blowoff-yesterday",
+     "usd": 96.92
+    }
+   ],
+   "system_duds": [],
+   "system_pending": [
+    {
+     "pair": "WIF/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.29
+    },
+    {
+     "pair": "OP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.76
+    },
+    {
+     "pair": "FARTCOIN/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.29
+    },
+    {
+     "pair": "ONDO/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.04
+    },
+    {
+     "pair": "BCH/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "APT/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.08
+    },
+    {
+     "pair": "HBAR/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.0
+    },
+    {
+     "pair": "ZEC/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.03
+    }
+   ],
+   "empty_pending": 8,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 12,
+   "expected_drift": 1.775,
+   "actual_drift": -0.318,
+   "expected_volatility": 1.69,
+   "actual_volatility": 0.464,
+   "score_confidence": "discounted",
+   "verdict": "The funnel buried 4 paying candidates ($422 gross, net of 0 buried duds ($+0) = $422 net; gates: blowoff-yesterday, breakout-gate, climb-er, tide-out) - the dial prices these gates from the journal's own payer/dud ratio (relief = n x sens, band 0.5..2.0): the journal opens the gates where they keep burying payers, and dud-heavy gates damp themselves.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "AVAX/USD",
+     "KAITO/USD",
+     "UNI/USD",
+     "AAVE/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "AVAX/USD": 5.79,
+     "KAITO/USD": 0.1117,
+     "UNI/USD": 3.8836,
+     "AAVE/USD": 90.27
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 1.66,
+    "system_burial": 421.65
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "rot": "08-12",
+   "score": 50.0,
+   "total_left": 93.47,
+   "system_left": 93.47,
+   "top_gate": "tide-out",
+   "realized_pnl": 0.02,
+   "balance_after": 4999.833683277113,
+   "ts": "2026-12-09T12:04:06.200449-07:00",
+   "system_pairs": [
+    {
+     "pair": "DOT/USD",
+     "gate": "tide-out",
+     "usd": 111.51
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "TAO/USD",
+     "gate": "blowoff-yesterday",
+     "usd": -3.17,
+     "exit": "hard stop"
+    },
+    {
+     "pair": "TRUMP/USD",
+     "gate": "tide-out",
+     "usd": -1.6,
+     "exit": "window end"
+    },
+    {
+     "pair": "ZEC/USD",
+     "gate": "blowoff-yesterday",
+     "usd": -3.81,
+     "exit": "hard stop"
+    },
+    {
+     "pair": "BCH/USD",
+     "gate": "tide-out",
+     "usd": -2.08,
+     "exit": "window end"
+    },
+    {
+     "pair": "WLD/USD",
+     "gate": "tide-out",
+     "usd": -1.25,
+     "exit": "window end"
+    },
+    {
+     "pair": "ONDO/USD",
+     "gate": "tide-out",
+     "usd": -3.76,
+     "exit": "hard stop"
+    },
+    {
+     "pair": "ADA/USD",
+     "gate": "tide-out",
+     "usd": -0.69,
+     "exit": "window end"
+    },
+    {
+     "pair": "UNI/USD",
+     "gate": "tide-out",
+     "usd": -1.68,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "VIRTUAL/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.01
+    },
+    {
+     "pair": "DOGE/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.01
+    },
+    {
+     "pair": "HBAR/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.11
+    },
+    {
+     "pair": "LDO/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.64
+    },
+    {
+     "pair": "RENDER/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 1.01
+    },
+    {
+     "pair": "POL/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 2.51
+    },
+    {
+     "pair": "CRV/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 1.34
+    },
+    {
+     "pair": "SUI/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.26
+    },
+    {
+     "pair": "LTC/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.52
+    },
+    {
+     "pair": "ARB/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.02
+    },
+    {
+     "pair": "NEAR/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.01
+    },
+    {
+     "pair": "ALGO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.04
+    },
+    {
+     "pair": "S/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.01
+    },
+    {
+     "pair": "ETH/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 1.02
+    },
+    {
+     "pair": "ENA/USD",
+     "gate": "quality-floor",
+     "horizon_left_h": 0.19
+    },
+    {
+     "pair": "ASTER/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.21
+    }
+   ],
+   "empty_pending": 16,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 39,
+   "expected_drift": 2.142,
+   "actual_drift": 0.032,
+   "expected_volatility": 2.047,
+   "actual_volatility": 0.21,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 50 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold. Worst: the 'tide-out' gate buried 1 payer(s) of 7 (14% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "DOT/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "DOT/USD": 0.5369
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 93.47
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "rot": "12-16",
+   "score": 48.2,
+   "total_left": 252.31,
+   "system_left": 251.31,
+   "top_gate": "breakout-gate",
+   "realized_pnl": -0.11,
+   "balance_after": 4999.741652587503,
+   "ts": "2026-12-09T16:02:39.645704-07:00",
+   "system_pairs": [
+    {
+     "pair": "JTO/USD",
+     "gate": "breakout-gate",
+     "usd": 132.03
+    },
+    {
+     "pair": "ARB/USD",
+     "gate": "stale-move",
+     "usd": 118.58
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "BCH/USD",
+     "gate": "breakout-gate",
+     "usd": 0.04,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "APT/USD",
+     "gate": "breakout-gate",
+     "usd": 0.82,
+     "exit": "window end"
+    },
+    {
+     "pair": "TAO/USD",
+     "gate": "breakout-gate",
+     "usd": -0.16,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "ETH/USD",
+     "gate": "climb-floor",
+     "horizon_left_h": 1.29
+    },
+    {
+     "pair": "PENGU/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.12
+    },
+    {
+     "pair": "OP/USD",
+     "gate": "climb-clearance",
+     "horizon_left_h": 1.01
+    },
+    {
+     "pair": "ENA/USD",
+     "gate": "quality-floor",
+     "horizon_left_h": 1.86
+    },
+    {
+     "pair": "FARTCOIN/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.24
+    },
+    {
+     "pair": "ALGO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.58
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.5
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.39
+    },
+    {
+     "pair": "POPCAT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.28
+    },
+    {
+     "pair": "LDO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.5
+    },
+    {
+     "pair": "TIA/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.27
+    },
+    {
+     "pair": "ZEC/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.04
+    },
+    {
+     "pair": "PNUT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.27
+    },
+    {
+     "pair": "XRP/USD",
+     "gate": "climb-clearance",
+     "horizon_left_h": 2.0
+    },
+    {
+     "pair": "STX/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 1.38
+    },
+    {
+     "pair": "TRUMP/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.99
+    },
+    {
+     "pair": "KAITO/USD",
+     "gate": "climb-clearance",
+     "horizon_left_h": 1.0
+    },
+    {
+     "pair": "JUP/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.01
+    },
+    {
+     "pair": "SOL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.1
+    },
+    {
+     "pair": "HBAR/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.07
+    },
+    {
+     "pair": "AAVE/USD",
+     "gate": "climb-clearance",
+     "horizon_left_h": 0.42
+    },
+    {
+     "pair": "HYPE/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.07
+    },
+    {
+     "pair": "LINK/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.07
+    }
+   ],
+   "empty_pending": 23,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 18,
+   "expected_drift": 1.551,
+   "actual_drift": -0.068,
+   "expected_volatility": 1.585,
+   "actual_volatility": 0.555,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'stale-move' gate buried 1 payer(s) of 1 (100% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "JTO/USD",
+     "ARB/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "JTO/USD": 0.1483,
+     "ARB/USD": 0.101
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 1.0,
+    "system_burial": 251.31
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "rot": "16-20",
+   "score": 44.8,
+   "total_left": 96.66,
+   "system_left": 95.3,
+   "top_gate": "breakout-gate",
+   "realized_pnl": 0.12,
+   "balance_after": 4999.8650974000175,
+   "ts": "2026-12-09T20:01:25.546409-07:00",
+   "system_pairs": [
+    {
+     "pair": "WIF/USD",
+     "gate": "breakout-gate",
+     "usd": 100.08
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "INJ/USD",
+     "gate": "already-watched",
+     "usd": -1.68,
+     "exit": "window end"
+    },
+    {
+     "pair": "AAVE/USD",
+     "gate": "tide-out",
+     "usd": -0.32,
+     "exit": "window end"
+    },
+    {
+     "pair": "TRUMP/USD",
+     "gate": "tide-out",
+     "usd": -2.78,
+     "exit": "hard stop"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "TRX/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.96
+    },
+    {
+     "pair": "ZEC/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.22
+    },
+    {
+     "pair": "STX/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.02
+    },
+    {
+     "pair": "DOGE/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.09
+    },
+    {
+     "pair": "FIL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.09
+    },
+    {
+     "pair": "ONDO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.13
+    },
+    {
+     "pair": "POPCAT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.69
+    },
+    {
+     "pair": "ETC/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.13
+    },
+    {
+     "pair": "BNB/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.97
+    }
+   ],
+   "empty_pending": 9,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 39,
+   "expected_drift": 1.626,
+   "actual_drift": 0.179,
+   "expected_volatility": 1.555,
+   "actual_volatility": 0.249,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 45 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold. Worst: the 'breakout-gate' gate buried 1 payer(s) of 1 (100% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "WIF/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "WIF/USD": 0.114
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 1.36,
+    "system_burial": 95.3
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "rot": "DAY",
+   "score": 47.7,
+   "total_left": 865.75,
+   "realized_pnl": -0.38,
+   "balance_after": 4999.8650974000175,
+   "usd_left": {
+    "missed": 0.0,
+    "giveback": 0.0,
+    "missed_exit": 0.0,
+    "early_exit": 4.02,
+    "system_burial": 861.73
+   },
+   "top_gate": "breakout-gate",
+   "ts": "2026-12-09T20:01:54.634089-07:00",
+   "top_verdict": [
+    "stayed too long - gave back over half the peak",
+    13223.9
+   ],
+   "verdict_streak": {
+    "n": 7,
+    "name": "stayed too long",
+    "usd": 13223.2
+   },
+   "verdict_color_streak": {
+    "n": 7,
+    "color": "red",
+    "usd": 13223.2
+   },
+   "top_three": [
+    [
+     "stayed too long",
+     697,
+     13223.9
+    ],
+    [
+     "exited too soon",
+     630,
+     5924.26
+    ],
+    [
+     "bought the top",
+     312,
+     2613.23
+    ]
+   ],
+   "era_line": "the re-base week-one read: stayed too long costs 19 dollars a trade in the new era against 0 in the old \u2014 grew \u2014 697 trades against 0",
+   "forgave": {
+    "forgiven": 0.5,
+    "penalty": 0.02,
+    "relief_seen": 0.71,
+    "rot": "DAY",
+    "date": "2026-12-09"
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "rot": "20-24",
+   "score": 60.0,
+   "total_left": 0,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": 0,
+   "balance_after": 4999.8650974000175,
+   "ts": "2026-12-10T00:00:28.948138-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [],
+   "empty_pending": 0,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": null,
+   "expected_drift": 1.686,
+   "actual_drift": null,
+   "expected_volatility": 1.613,
+   "actual_volatility": null,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "rot": "00-04",
+   "score": 50.0,
+   "total_left": 117.76,
+   "system_left": 117.76,
+   "top_gate": "deep-contranote",
+   "realized_pnl": -1.51,
+   "balance_after": 4998.362498082467,
+   "ts": "2026-12-10T04:01:00.115074-07:00",
+   "system_pairs": [
+    {
+     "pair": "XTEN/USD",
+     "gate": "deep-contranote",
+     "usd": 117.76
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "ETH/USD",
+     "gate": "breakout-gate",
+     "usd": 0.0,
+     "exit": "armed trail"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "ZEC/USD",
+     "gate": "climb-er",
+     "horizon_left_h": 2.9
+    },
+    {
+     "pair": "JTO/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 3.0
+    },
+    {
+     "pair": "TAO/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 2.81
+    },
+    {
+     "pair": "SOL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.02
+    },
+    {
+     "pair": "TRUMP/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.64
+    },
+    {
+     "pair": "BTC/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.22
+    },
+    {
+     "pair": "DOGE/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "XRP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.14
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.22
+    },
+    {
+     "pair": "LINK/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.1
+    },
+    {
+     "pair": "JUP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.72
+    },
+    {
+     "pair": "POPCAT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "ARB/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.22
+    },
+    {
+     "pair": "MOODENG/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "PNUT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    }
+   ],
+   "empty_pending": 15,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 18,
+   "expected_drift": 1.647,
+   "actual_drift": -0.579,
+   "expected_volatility": 1.577,
+   "actual_volatility": 0.755,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $2 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'deep-contranote' gate buried 1 payer(s) of 1 (100% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "XTEN/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "XTEN/USD": 0.1563
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 117.76
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "rot": "04-08",
+   "score": 60.0,
+   "total_left": 0.75,
+   "system_left": -0.66,
+   "top_gate": null,
+   "realized_pnl": -0.09,
+   "balance_after": 4998.26874022771,
+   "ts": "2026-12-10T08:00:54.792241-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "XPL/USD",
+     "gate": "breakout-gate",
+     "usd": -0.66,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "ARB/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.13
+    },
+    {
+     "pair": "BCH/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.48
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.02
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "HYPE/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.26
+    },
+    {
+     "pair": "POPCAT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "EURC/USD",
+     "gate": "quality-floor",
+     "horizon_left_h": 0.0
+    },
+    {
+     "pair": "LINK/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    }
+   ],
+   "empty_pending": 8,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 12,
+   "expected_drift": 1.775,
+   "actual_drift": -0.141,
+   "expected_volatility": 1.69,
+   "actual_volatility": 0.327,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 1.41,
+    "system_burial": -0.66
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "rot": "08-12",
+   "score": 50.0,
+   "total_left": 357.65,
+   "system_left": 357.65,
+   "top_gate": "breakout-gate",
+   "realized_pnl": 0,
+   "balance_after": 4998.26874022771,
+   "ts": "2026-12-10T12:01:43.377482-07:00",
+   "system_pairs": [
+    {
+     "pair": "POPCAT/USD",
+     "gate": "breakout-gate",
+     "usd": 109.52
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "breakout-gate",
+     "usd": 137.78
+    },
+    {
+     "pair": "ALGO/USD",
+     "gate": "tide-out",
+     "usd": 112.2
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "DOGE/USD",
+     "gate": "breakout-gate",
+     "usd": 0.11,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "BNB/USD",
+     "gate": "breakout-gate",
+     "usd": 0.01,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "ONDO/USD",
+     "gate": "breakout-gate",
+     "usd": -1.03,
+     "exit": "window end"
+    },
+    {
+     "pair": "WLD/USD",
+     "gate": "breakout-gate",
+     "usd": -1.12,
+     "exit": "window end"
+    },
+    {
+     "pair": "ETH/USD",
+     "gate": "breakout-gate",
+     "usd": 0.34,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "XRP/USD",
+     "gate": "breakout-gate",
+     "usd": -0.16,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "AVAX/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.77
+    },
+    {
+     "pair": "ADA/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.89
+    },
+    {
+     "pair": "PNUT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.42
+    },
+    {
+     "pair": "LINK/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "ARB/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.17
+    },
+    {
+     "pair": "RENDER/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "APT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "AIXBT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.02
+    },
+    {
+     "pair": "UNI/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.01
+    },
+    {
+     "pair": "INJ/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.53
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "climb-out",
+     "horizon_left_h": 0.0
+    },
+    {
+     "pair": "MOODENG/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.97
+    },
+    {
+     "pair": "ZEC/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.94
+    },
+    {
+     "pair": "JUP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.13
+    },
+    {
+     "pair": "PORTAL/USD",
+     "gate": "quality-floor",
+     "horizon_left_h": 2.08
+    },
+    {
+     "pair": "HBAR/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "JTO/USD",
+     "gate": "climb-out",
+     "horizon_left_h": 1.71
+    },
+    {
+     "pair": "TRUMP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.32
+    },
+    {
+     "pair": "HYPE/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "PUMP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "SUI/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "VIRTUAL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.39
+    }
+   ],
+   "empty_pending": 22,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 0,
+   "expected_drift": 2.142,
+   "actual_drift": 0.0,
+   "expected_volatility": 2.047,
+   "actual_volatility": 0.0,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 50 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold. Worst: the 'breakout-gate' gate buried 2 payer(s) of 8 (25% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "POPCAT/USD",
+     "XPL/USD",
+     "ALGO/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "POPCAT/USD": 0.02406,
+     "XPL/USD": 0.02395,
+     "ALGO/USD": 0.09562
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 357.65
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "rot": "12-16",
+   "score": 60.0,
+   "total_left": 0.11,
+   "system_left": -0.54,
+   "top_gate": null,
+   "realized_pnl": 0.59,
+   "balance_after": 4998.858215159087,
+   "ts": "2026-12-10T16:02:20.696855-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "HYPE/USD",
+     "gate": "breakout-gate",
+     "usd": -0.71,
+     "exit": "window end"
+    },
+    {
+     "pair": "LTC/USD",
+     "gate": "tide-out",
+     "usd": 0.17,
+     "exit": "armed trail"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "HBAR/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "PNUT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.02
+    },
+    {
+     "pair": "ALGO/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.08
+    },
+    {
+     "pair": "ARB/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "ADA/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "CRV/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.03
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.11
+    },
+    {
+     "pair": "TRUMP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.02
+    },
+    {
+     "pair": "ONDO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "FIL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "XRP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 1.09
+    },
+    {
+     "pair": "JUP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "POPCAT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "AIXBT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "AVAX/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "STX/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.0
+    },
+    {
+     "pair": "DOGE/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.0
+    },
+    {
+     "pair": "AAVE/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "ATOM/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "APT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "LDO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "ETH/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.1
+    },
+    {
+     "pair": "KAITO/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "MOODENG/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "POL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.22
+    },
+    {
+     "pair": "OP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.15
+    },
+    {
+     "pair": "VIRTUAL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.0
+    }
+   ],
+   "empty_pending": 27,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 85,
+   "expected_drift": 1.551,
+   "actual_drift": 1.453,
+   "expected_volatility": 1.585,
+   "actual_volatility": 1.228,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+1; weights hold.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.65,
+    "system_burial": -0.54
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "rot": "16-20",
+   "score": 47.5,
+   "total_left": 41.89,
+   "system_left": 41.24,
+   "top_gate": "breakout-gate",
+   "realized_pnl": -1.17,
+   "balance_after": 4997.684473711371,
+   "ts": "2026-12-10T20:01:55.382371-07:00",
+   "system_pairs": [
+    {
+     "pair": "ETH/USD",
+     "gate": "breakout-gate",
+     "usd": 53.41
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "APT/USD",
+     "gate": "breakout-gate",
+     "usd": -0.49,
+     "exit": "window end"
+    },
+    {
+     "pair": "ADA/USD",
+     "gate": "breakout-gate",
+     "usd": 0.04,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "ARB/USD",
+     "gate": "breakout-gate",
+     "usd": -0.92,
+     "exit": "window end"
+    },
+    {
+     "pair": "FARTCOIN/USD",
+     "gate": "breakout-gate",
+     "usd": -2.48,
+     "exit": "window end"
+    },
+    {
+     "pair": "HBAR/USD",
+     "gate": "breakout-gate",
+     "usd": -0.58,
+     "exit": "window end"
+    },
+    {
+     "pair": "FIL/USD",
+     "gate": "breakout-gate",
+     "usd": -0.85,
+     "exit": "window end"
+    },
+    {
+     "pair": "JUP/USD",
+     "gate": "breakout-gate",
+     "usd": -1.47,
+     "exit": "window end"
+    },
+    {
+     "pair": "LDO/USD",
+     "gate": "breakout-gate",
+     "usd": -0.45,
+     "exit": "window end"
+    },
+    {
+     "pair": "OP/USD",
+     "gate": "breakout-gate",
+     "usd": 0.15,
+     "exit": "window end"
+    },
+    {
+     "pair": "ONDO/USD",
+     "gate": "breakout-gate",
+     "usd": -1.37,
+     "exit": "window end"
+    },
+    {
+     "pair": "POPCAT/USD",
+     "gate": "breakout-gate",
+     "usd": -0.9,
+     "exit": "window end"
+    },
+    {
+     "pair": "STX/USD",
+     "gate": "breakout-gate",
+     "usd": -1.95,
+     "exit": "window end"
+    },
+    {
+     "pair": "DOGE/USD",
+     "gate": "breakout-gate",
+     "usd": 0.05,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "VIRTUAL/USD",
+     "gate": "breakout-gate",
+     "usd": -0.95,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "PUMP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.98
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 2.73
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 0.03
+    }
+   ],
+   "empty_pending": 3,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.626,
+   "actual_drift": -0.601,
+   "expected_volatility": 1.555,
+   "actual_volatility": 1.94,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $1 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'breakout-gate' gate buried 1 payer(s) of 15 (7% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "ETH/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "ETH/USD": 1447.88
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.65,
+    "system_burial": 41.24
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "rot": "DAY",
+   "score": 53.5,
+   "total_left": 518.16,
+   "realized_pnl": -2.18,
+   "balance_after": 4997.684473711371,
+   "usd_left": {
+    "missed": 0.0,
+    "giveback": 0.0,
+    "missed_exit": 0.0,
+    "early_exit": 2.71,
+    "system_burial": 515.45
+   },
+   "top_gate": "breakout-gate",
+   "ts": "2026-12-10T20:02:26.164355-07:00",
+   "top_verdict": [
+    "stayed too long - gave back over half the peak",
+    13223.9
+   ],
+   "verdict_streak": {
+    "n": 7,
+    "name": "stayed too long",
+    "usd": 13223.9
+   },
+   "verdict_color_streak": {
+    "n": 7,
+    "color": "red",
+    "usd": 13223.9
+   },
+   "top_three": [
+    [
+     "stayed too long",
+     697,
+     13223.9
+    ],
+    [
+     "exited too soon",
+     630,
+     5924.26
+    ],
+    [
+     "bought the top",
+     312,
+     2613.23
+    ]
+   ],
+   "era_line": "the re-base week-one read: stayed too long costs 19 dollars a trade in the new era against 0 in the old \u2014 grew \u2014 697 trades against 0",
+   "forgave": {
+    "forgiven": 0.0,
+    "penalty": 1.75,
+    "reason": "relief 0.00 < the 0.50 ask \u2014 the lesson has not yet been paid for"
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "rot": "20-24",
+   "score": 60.0,
+   "total_left": 0.45,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": -0.42,
+   "balance_after": 4997.264582352277,
+   "ts": "2026-12-11T00:00:13.752396-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [],
+   "empty_pending": 0,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 24,
+   "expected_drift": 1.686,
+   "actual_drift": -0.854,
+   "expected_volatility": 1.613,
+   "actual_volatility": 0.854,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.45,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "rot": "00-04",
+   "score": 48.3,
+   "total_left": 276.89,
+   "system_left": 276.44,
+   "top_gate": "breakout-gate",
+   "realized_pnl": -0.3,
+   "balance_after": 4996.968500090515,
+   "ts": "2026-12-11T04:01:58.523686-07:00",
+   "system_pairs": [
+    {
+     "pair": "PENGU/USD",
+     "gate": "breakout-gate",
+     "usd": 84.63
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "breakout-gate",
+     "usd": 67.59
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "climb-floor",
+     "usd": 123.12
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "TIA/USD",
+     "gate": "breakout-gate",
+     "usd": 0.4,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "ASTER/USD",
+     "gate": "breakout-gate",
+     "usd": 0.01,
+     "exit": "window end"
+    },
+    {
+     "pair": "JTO/USD",
+     "gate": "breakout-gate",
+     "usd": 0.1,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "ARB/USD",
+     "gate": "breakout-gate",
+     "usd": 0.15,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "ONDO/USD",
+     "gate": "breakout-gate",
+     "usd": 0.22,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "VIRTUAL/USD",
+     "gate": "breakout-gate",
+     "usd": 0.06,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "FIL/USD",
+     "gate": "breakout-gate",
+     "usd": 0.16,
+     "exit": "armed trail"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "FARTCOIN/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.93
+    },
+    {
+     "pair": "S/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.52
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.93
+    },
+    {
+     "pair": "OP/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.72
+    },
+    {
+     "pair": "POPCAT/USD",
+     "gate": "breakout-gate",
+     "horizon_left_h": 2.64
+    },
+    {
+     "pair": "DOGE/USD",
+     "gate": "climb-floor",
+     "horizon_left_h": 2.15
+    },
+    {
+     "pair": "BABY/USD",
+     "gate": "deep-contranote",
+     "horizon_left_h": 0.19
+    },
+    {
+     "pair": "POL/USD",
+     "gate": "climb-er",
+     "horizon_left_h": 0.12
+    },
+    {
+     "pair": "AKE/USD",
+     "gate": "deep-contranote",
+     "horizon_left_h": 0.11
+    },
+    {
+     "pair": "DOT/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.03
+    }
+   ],
+   "empty_pending": 10,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.647,
+   "actual_drift": -1.469,
+   "expected_volatility": 1.577,
+   "actual_volatility": 1.469,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'breakout-gate' gate buried 2 payer(s) of 9 (22% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "PENGU/USD",
+     "XPL/USD",
+     "GRASS/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "PENGU/USD": 0.003162,
+     "XPL/USD": 0.02253,
+     "GRASS/USD": 0.3073
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.45,
+    "system_burial": 276.44
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "rot": "08-12",
+   "score": 18.0,
+   "total_left": 25.42,
+   "system_left": 23.2,
+   "top_gate": "tide-out",
+   "realized_pnl": -0.21,
+   "balance_after": 1000.5492090654308,
+   "ts": "2026-12-11T12:06:08.021180-07:00",
+   "system_pairs": [
+    {
+     "pair": "POPCAT/USD",
+     "gate": "tide-out",
+     "usd": 22.39
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "PENGU/USD",
+     "gate": "stale-move",
+     "usd": 0.39,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "TIA/USD",
+     "gate": "stale-move",
+     "usd": 0.02,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "ARB/USD",
+     "gate": "stale-move",
+     "usd": -0.09,
+     "exit": "window end"
+    },
+    {
+     "pair": "APT/USD",
+     "gate": "stale-move",
+     "usd": -0.16,
+     "exit": "window end"
+    },
+    {
+     "pair": "JUP/USD",
+     "gate": "already-watched",
+     "usd": 0.13,
+     "exit": "window end"
+    },
+    {
+     "pair": "WLD/USD",
+     "gate": "already-watched",
+     "usd": 0.26,
+     "exit": "window end"
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "worth-floor",
+     "usd": 0.13,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "ADA/USD",
+     "gate": "tide-out",
+     "usd": 0.04,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "KAITO/USD",
+     "gate": "climb-clearance",
+     "usd": -0.23,
+     "exit": "window end"
+    },
+    {
+     "pair": "FIL/USD",
+     "gate": "tide-out",
+     "usd": 0.32,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "LDO/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.04
+    },
+    {
+     "pair": "FARTCOIN/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.05
+    },
+    {
+     "pair": "ALGO/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.06
+    },
+    {
+     "pair": "S/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.99
+    },
+    {
+     "pair": "TAO/USD",
+     "gate": "climb-er",
+     "horizon_left_h": 1.04
+    }
+   ],
+   "empty_pending": 5,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 64,
+   "expected_drift": 2.16,
+   "actual_drift": 2.469,
+   "expected_volatility": 2.086,
+   "actual_volatility": 2.95,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'tide-out' gate buried 1 payer(s) of 3 (33% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "POPCAT/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "POPCAT/USD": 0.02426
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 2.22,
+    "system_burial": 23.2
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "rot": "12-16",
+   "score": 60.0,
+   "total_left": -0.6,
+   "system_left": -0.76,
+   "top_gate": null,
+   "realized_pnl": -0.91,
+   "balance_after": 999.657714236927,
+   "ts": "2026-12-11T16:03:11.564564-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "CRV/USD",
+     "gate": "worth-floor",
+     "usd": -0.09,
+     "exit": "window end"
+    },
+    {
+     "pair": "RIVER/USD",
+     "gate": "quality-floor",
+     "usd": -0.77,
+     "exit": "hard stop"
+    },
+    {
+     "pair": "PNUT/USD",
+     "gate": "already-watched",
+     "usd": 0.1,
+     "exit": "armed trail"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "GRASS/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.0
+    }
+   ],
+   "empty_pending": 1,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.55,
+   "actual_drift": -0.586,
+   "expected_volatility": 1.593,
+   "actual_volatility": 1.733,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $1 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.16,
+    "system_burial": -0.76
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "rot": "16-20",
+   "score": 60.0,
+   "total_left": -0.36,
+   "system_left": -0.43,
+   "top_gate": null,
+   "realized_pnl": -0.01,
+   "balance_after": 999.6438268256151,
+   "ts": "2026-12-11T20:01:12.991355-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "HYPE/USD",
+     "gate": "already-watched",
+     "usd": -0.1,
+     "exit": "window end"
+    },
+    {
+     "pair": "APT/USD",
+     "gate": "already-watched",
+     "usd": 0.02,
+     "exit": "window end"
+    },
+    {
+     "pair": "BCH/USD",
+     "gate": "already-watched",
+     "usd": -0.22,
+     "exit": "window end"
+    },
+    {
+     "pair": "POPCAT/USD",
+     "gate": "already-watched",
+     "usd": -0.13,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "AVAX/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.59
+    },
+    {
+     "pair": "BTC/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.08
+    },
+    {
+     "pair": "INJ/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.23
+    }
+   ],
+   "empty_pending": 3,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 42,
+   "expected_drift": 1.607,
+   "actual_drift": 0.031,
+   "expected_volatility": 1.56,
+   "actual_volatility": 1.202,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.07,
+    "system_burial": -0.43
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "rot": "DAY",
+   "score": 46.6,
+   "total_left": 301.35,
+   "realized_pnl": -0.82,
+   "balance_after": 999.6438268256151,
+   "usd_left": {
+    "missed": 0.0,
+    "giveback": 0.0,
+    "missed_exit": 0.0,
+    "early_exit": 2.9,
+    "system_burial": 298.45
+   },
+   "top_gate": "breakout-gate",
+   "ts": "2026-12-11T20:01:48.898721-07:00",
+   "top_verdict": [
+    "stayed too long - gave back over half the peak",
+    13259.31
+   ],
+   "verdict_streak": {
+    "n": 8,
+    "name": "stayed too long",
+    "usd": 13223.9
+   },
+   "verdict_color_streak": {
+    "n": 8,
+    "color": "red",
+    "usd": 13223.9
+   },
+   "top_three": [
+    [
+     "stayed too long",
+     742,
+     13259.31
+    ],
+    [
+     "exited too soon",
+     665,
+     5930.29
+    ],
+    [
+     "bought the top",
+     321,
+     2614.23
+    ]
+   ],
+   "era_line": "the re-base week-one read: stayed too long costs 18 dollars a trade in the new era against 0 in the old \u2014 grew \u2014 742 trades against 0",
+   "forgave": {
+    "forgiven": 0.0,
+    "penalty": 1.62,
+    "reason": "relief 0.00 < the 0.50 ask \u2014 the lesson has not yet been paid for"
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "rot": "20-24",
+   "score": 60.0,
+   "total_left": 0,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": -0.11,
+   "balance_after": 999.5387572865357,
+   "ts": "2026-12-12T00:00:06.232994-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [],
+   "empty_pending": 0,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 42,
+   "expected_drift": 1.677,
+   "actual_drift": 0.2,
+   "expected_volatility": 1.61,
+   "actual_volatility": 1.165,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "rot": "00-04",
+   "score": 60.0,
+   "total_left": 0.07,
+   "system_left": -0.06,
+   "top_gate": null,
+   "realized_pnl": -0.25,
+   "balance_after": 999.288585550801,
+   "ts": "2026-12-12T04:01:51.354875-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "CRV/USD",
+     "gate": "already-watched",
+     "usd": 0.02,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "PNUT/USD",
+     "gate": "stale-move",
+     "usd": -0.08,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "OP/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.96
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.08
+    },
+    {
+     "pair": "FARTCOIN/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.0
+    },
+    {
+     "pair": "LDO/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 1.23
+    },
+    {
+     "pair": "POL/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.8
+    },
+    {
+     "pair": "PENGU/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.7
+    },
+    {
+     "pair": "LTC/USD",
+     "gate": "climb-floor",
+     "horizon_left_h": 0.02
+    }
+   ],
+   "empty_pending": 7,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.427,
+   "actual_drift": -0.488,
+   "expected_volatility": 1.258,
+   "actual_volatility": 1.474,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.13,
+    "system_burial": -0.06
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "rot": "04-08",
+   "score": 35.5,
+   "total_left": 18.66,
+   "system_left": 17.89,
+   "top_gate": "already-watched",
+   "realized_pnl": 0.05,
+   "balance_after": 999.3299404492595,
+   "ts": "2026-12-12T08:01:14.024269-07:00",
+   "system_pairs": [
+    {
+     "pair": "LTC/USD",
+     "gate": "already-watched",
+     "usd": 17.9
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "FARTCOIN/USD",
+     "gate": "already-watched",
+     "usd": -0.03,
+     "exit": "window end"
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "already-watched",
+     "usd": 0.02,
+     "exit": "armed trail"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "TIA/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 2.02
+    },
+    {
+     "pair": "TRUMP/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.01
+    },
+    {
+     "pair": "ZEC/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 2.57
+    },
+    {
+     "pair": "VIRTUAL/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.01
+    },
+    {
+     "pair": "PENGU/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.16
+    },
+    {
+     "pair": "LCX/USD",
+     "gate": "deep-contranote",
+     "horizon_left_h": 2.12
+    },
+    {
+     "pair": "ALGO/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.93
+    },
+    {
+     "pair": "PNUT/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.0
+    },
+    {
+     "pair": "CRV/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.17
+    },
+    {
+     "pair": "JTO/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.13
+    },
+    {
+     "pair": "ETH/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.06
+    }
+   ],
+   "empty_pending": 11,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 57,
+   "expected_drift": 1.631,
+   "actual_drift": 0.352,
+   "expected_volatility": 1.562,
+   "actual_volatility": 1.1,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 36 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold. Worst: the 'already-watched' gate buried 1 payer(s) of 3 (33% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "LTC/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "LTC/USD": 38.92
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.77,
+    "system_burial": 17.89
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "rot": "08-12",
+   "score": 60.0,
+   "total_left": 0.04,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": -0.31,
+   "balance_after": 999.0092098309744,
+   "ts": "2026-12-12T12:03:14.691608-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [
+    {
+     "pair": "ALGO/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.04
+    },
+    {
+     "pair": "JUP/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.39
+    },
+    {
+     "pair": "ADA/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.66
+    },
+    {
+     "pair": "AIXBT/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.05
+    },
+    {
+     "pair": "PENGU/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.03
+    },
+    {
+     "pair": "INJ/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.03
+    },
+    {
+     "pair": "HYPE/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.28
+    }
+   ],
+   "empty_pending": 7,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.685,
+   "actual_drift": -0.007,
+   "expected_volatility": 1.547,
+   "actual_volatility": 1.499,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.04,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "rot": "12-16",
+   "score": 60.0,
+   "total_left": 0.46,
+   "system_left": 0.02,
+   "top_gate": null,
+   "realized_pnl": -0.48,
+   "balance_after": 998.5591835098885,
+   "ts": "2026-12-12T16:01:27.688591-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "ADA/USD",
+     "gate": "worth-floor",
+     "usd": 0.02,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "AIXBT/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.01
+    },
+    {
+     "pair": "ETC/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.07
+    }
+   ],
+   "empty_pending": 2,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 54,
+   "expected_drift": 1.594,
+   "actual_drift": 0.44,
+   "expected_volatility": 1.436,
+   "actual_volatility": 1.023,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.44,
+    "system_burial": 0.02
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "rot": "16-20",
+   "score": 50.6,
+   "total_left": 17.57,
+   "system_left": 17.5,
+   "top_gate": "deep-contranote",
+   "realized_pnl": -0.32,
+   "balance_after": 998.2287862460158,
+   "ts": "2026-12-12T20:01:36.164391-07:00",
+   "system_pairs": [
+    {
+     "pair": "UNI/USD",
+     "gate": "deep-contranote",
+     "usd": 17.57
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "GRASS/USD",
+     "gate": "stale-move",
+     "usd": -0.2,
+     "exit": "window end"
+    },
+    {
+     "pair": "FIL/USD",
+     "gate": "worth-floor",
+     "usd": 0.03,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "ADA/USD",
+     "gate": "worth-floor",
+     "usd": 0.1,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "MOODENG/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.7
+    },
+    {
+     "pair": "POPCAT/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.87
+    },
+    {
+     "pair": "DOT/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.23
+    }
+   ],
+   "empty_pending": 3,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 42,
+   "expected_drift": 1.405,
+   "actual_drift": 0.163,
+   "expected_volatility": 1.23,
+   "actual_volatility": 0.889,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'deep-contranote' gate buried 1 payer(s) of 1 (100% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "UNI/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "UNI/USD": 3.8577
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.07,
+    "system_burial": 17.5
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "rot": "DAY",
+   "score": 53.2,
+   "total_left": 36.8,
+   "realized_pnl": -1.31,
+   "balance_after": 998.2287862460158,
+   "usd_left": {
+    "missed": 0.0,
+    "giveback": 0.0,
+    "missed_exit": 0.0,
+    "early_exit": 1.45,
+    "system_burial": 35.35
+   },
+   "top_gate": "already-watched",
+   "ts": "2026-12-12T20:02:23.970773-07:00",
+   "top_verdict": [
+    "stayed too long - gave back over half the peak",
+    13263.12
+   ],
+   "verdict_streak": {
+    "n": 8,
+    "name": "stayed too long",
+    "usd": 13259.31
+   },
+   "verdict_color_streak": {
+    "n": 8,
+    "color": "red",
+    "usd": 13259.31
+   },
+   "top_three": [
+    [
+     "stayed too long",
+     762,
+     13263.12
+    ],
+    [
+     "exited too soon",
+     698,
+     5934.42
+    ],
+    [
+     "bought the top",
+     331,
+     2615.2
+    ]
+   ],
+   "era_line": "the re-base week-one read: stayed too long costs 17 dollars a trade in the new era against 0 in the old \u2014 grew \u2014 762 trades against 0",
+   "forgave": {
+    "forgiven": 0.5,
+    "penalty": 0.78,
+    "relief_seen": 2.0,
+    "rot": "DAY",
+    "date": "2026-12-12"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "rot": "20-24",
+   "score": 60.0,
+   "total_left": 0,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": 0,
+   "balance_after": 998.2287862460158,
+   "ts": "2026-12-13T00:00:08.709298-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [],
+   "empty_pending": 0,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 54,
+   "expected_drift": 1.284,
+   "actual_drift": 0.517,
+   "expected_volatility": 1.157,
+   "actual_volatility": 1.213,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "rot": "00-04",
+   "score": 60.0,
+   "total_left": 0.29,
+   "system_left": -0.02,
+   "top_gate": null,
+   "realized_pnl": -0.14,
+   "balance_after": 998.1071131886521,
+   "ts": "2026-12-13T04:00:46.864372-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "ARB/USD",
+     "gate": "already-watched",
+     "usd": -0.02,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "NEAR/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.99
+    },
+    {
+     "pair": "PIEVERSE/USD",
+     "gate": "deep-contranote",
+     "horizon_left_h": 2.37
+    },
+    {
+     "pair": "AAVE/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 1.04
+    },
+    {
+     "pair": "DOT/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.49
+    },
+    {
+     "pair": "HYPE/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.01
+    },
+    {
+     "pair": "PUMP/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.01
+    },
+    {
+     "pair": "ETC/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 2.18
+    },
+    {
+     "pair": "UNI/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.69
+    }
+   ],
+   "empty_pending": 8,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.397,
+   "actual_drift": -0.405,
+   "expected_volatility": 1.257,
+   "actual_volatility": 1.111,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.31,
+    "system_burial": -0.02
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "rot": "04-08",
+   "score": 60.0,
+   "total_left": 0,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": -0.08,
+   "balance_after": 998.0256288878242,
+   "ts": "2026-12-13T08:01:51.512530-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [
+    {
+     "pair": "PIEVERSE/USD",
+     "gate": "deep-contranote",
+     "horizon_left_h": 0.68
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.16
+    },
+    {
+     "pair": "ATOM/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.61
+    },
+    {
+     "pair": "BCH/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 2.03
+    },
+    {
+     "pair": "HYPE/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.12
+    },
+    {
+     "pair": "WLD/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.04
+    }
+   ],
+   "empty_pending": 6,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.603,
+   "actual_drift": -0.364,
+   "expected_volatility": 1.548,
+   "actual_volatility": 1.338,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "rot": "08-12",
+   "score": 60.0,
+   "total_left": 0.07,
+   "system_left": 0.03,
+   "top_gate": null,
+   "realized_pnl": -0.0,
+   "balance_after": 998.0330324610433,
+   "ts": "2026-12-13T12:02:01.096086-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "GRASS/USD",
+     "gate": "climb-floor",
+     "usd": 0.03,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "HYPE/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.23
+    },
+    {
+     "pair": "ETC/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.9
+    },
+    {
+     "pair": "ADA/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.3
+    },
+    {
+     "pair": "INJ/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.05
+    },
+    {
+     "pair": "BCH/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.95
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.3
+    },
+    {
+     "pair": "ALGO/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.06
+    }
+   ],
+   "empty_pending": 7,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.631,
+   "actual_drift": 0.0,
+   "expected_volatility": 1.441,
+   "actual_volatility": 1.102,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $-0; weights hold.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.04,
+    "system_burial": 0.03
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "rot": "12-16",
+   "score": 49.4,
+   "total_left": 28.76,
+   "system_left": 28.62,
+   "top_gate": "quality-floor",
+   "realized_pnl": -0.42,
+   "balance_after": 997.6197604111327,
+   "ts": "2026-12-13T16:01:34.662442-07:00",
+   "system_pairs": [
+    {
+     "pair": "INIT/USD",
+     "gate": "quality-floor",
+     "usd": 29.13
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "ETC/USD",
+     "gate": "already-watched",
+     "usd": -0.51,
+     "exit": "hard stop"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "UNI/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.62
+    },
+    {
+     "pair": "VVV/USD",
+     "gate": "deep-contranote",
+     "horizon_left_h": 1.75
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.1
+    },
+    {
+     "pair": "MOODENG/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.05
+    },
+    {
+     "pair": "PIEVERSE/USD",
+     "gate": "quality-floor",
+     "horizon_left_h": 0.45
+    },
+    {
+     "pair": "SUI/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.51
+    },
+    {
+     "pair": "ZEC/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.13
+    }
+   ],
+   "empty_pending": 7,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.59,
+   "actual_drift": -0.444,
+   "expected_volatility": 1.416,
+   "actual_volatility": 1.016,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'quality-floor' gate buried 1 payer(s) of 1 (100% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [
+     "XPL/USD"
+    ],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "INIT/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {
+     "XPL/USD": 0.02643
+    },
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "INIT/USD": 0.1823
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0.0,
+    "missed_exit": 0,
+    "early_exit": 0.14,
+    "system_burial": 28.62
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "rot": "16-20",
+   "score": 51.4,
+   "total_left": 26.48,
+   "system_left": 26.34,
+   "top_gate": "tide-out",
+   "realized_pnl": -0.01,
+   "balance_after": 997.568160243223,
+   "ts": "2026-12-13T20:01:26.043266-07:00",
+   "system_pairs": [
+    {
+     "pair": "XPL/USD",
+     "gate": "tide-out",
+     "usd": 16.34
+    },
+    {
+     "pair": "BTC/USD",
+     "gate": "worth-floor",
+     "usd": 9.95
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "WLD/USD",
+     "gate": "tide-out",
+     "usd": 0.05,
+     "exit": "armed trail"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "SUI/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.96
+    },
+    {
+     "pair": "EUL/USD",
+     "gate": "deep-contranote",
+     "horizon_left_h": 2.11
+    },
+    {
+     "pair": "PNUT/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.19
+    },
+    {
+     "pair": "AVAX/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.93
+    },
+    {
+     "pair": "ZEC/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.76
+    },
+    {
+     "pair": "INJ/USD",
+     "gate": "climb-clearance",
+     "horizon_left_h": 0.29
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "FARTCOIN/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.01
+    }
+   ],
+   "empty_pending": 8,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 70,
+   "expected_drift": 1.402,
+   "actual_drift": 1.013,
+   "expected_volatility": 1.232,
+   "actual_volatility": 1.679,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'worth-floor' gate buried 1 payer(s) of 1 (100% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "XPL/USD",
+     "BTC/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "XPL/USD": 0.02631,
+     "BTC/USD": 47128.4
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.14,
+    "system_burial": 26.34
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "rot": "DAY",
+   "score": 56.2,
+   "total_left": 55.6,
+   "realized_pnl": -0.69,
+   "balance_after": 997.568160243223,
+   "usd_left": {
+    "missed": 0.0,
+    "giveback": 0.0,
+    "missed_exit": 0.0,
+    "early_exit": 0.63,
+    "system_burial": 54.97
+   },
+   "top_gate": "quality-floor",
+   "ts": "2026-12-13T20:02:48.809176-07:00",
+   "top_verdict": [
+    "stayed too long - gave back over half the peak",
+    13267.93
+   ],
+   "verdict_streak": {
+    "n": 8,
+    "name": "stayed too long",
+    "usd": 13263.12
+   },
+   "verdict_color_streak": {
+    "n": 8,
+    "color": "red",
+    "usd": 13263.12
+   },
+   "top_three": [
+    [
+     "stayed too long",
+     782,
+     13267.93
+    ],
+    [
+     "exited too soon",
+     713,
+     5935.6
+    ],
+    [
+     "bought the top",
+     338,
+     2615.63
+    ]
+   ],
+   "era_line": "the re-base week-one read: stayed too long costs 17 dollars a trade in the new era against 0 in the old \u2014 grew \u2014 782 trades against 0",
+   "forgave": {
+    "forgiven": 0.5,
+    "penalty": 1.9,
+    "relief_seen": 0.75,
+    "rot": "DAY",
+    "date": "2026-12-13"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "rot": "20-24",
+   "score": 60.0,
+   "total_left": 0.18,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": -0.12,
+   "balance_after": 997.4852250450481,
+   "ts": "2026-12-14T00:00:28.313511-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [],
+   "empty_pending": 0,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.29,
+   "actual_drift": -0.071,
+   "expected_volatility": 1.141,
+   "actual_volatility": 1.058,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.18,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "rot": "00-04",
+   "score": 50.0,
+   "total_left": 17.55,
+   "system_left": 17.55,
+   "top_gate": "stale-move",
+   "realized_pnl": 0.01,
+   "balance_after": 997.5057652980453,
+   "ts": "2026-12-14T04:00:46.004924-07:00",
+   "system_pairs": [
+    {
+     "pair": "TRUMP/USD",
+     "gate": "stale-move",
+     "usd": 17.72
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "LINK/USD",
+     "gate": "already-watched",
+     "usd": -0.17,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "LTC/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.02
+    },
+    {
+     "pair": "PENGU/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 2.14
+    },
+    {
+     "pair": "ARB/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 1.01
+    },
+    {
+     "pair": "AVAX/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 1.39
+    },
+    {
+     "pair": "BTC/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.13
+    },
+    {
+     "pair": "ACT/USD",
+     "gate": "quality-floor",
+     "horizon_left_h": 1.01
+    },
+    {
+     "pair": "DOGE/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.89
+    },
+    {
+     "pair": "CRV/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 0.12
+    }
+   ],
+   "empty_pending": 8,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 45,
+   "expected_drift": 1.613,
+   "actual_drift": -0.986,
+   "expected_volatility": 1.577,
+   "actual_volatility": 1.651,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 50 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold. Worst: the 'stale-move' gate buried 1 payer(s) of 1 (100% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "TRUMP/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "TRUMP/USD": 0.771
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 17.55
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "rot": "04-08",
+   "score": 60.0,
+   "total_left": 0.24,
+   "system_left": 0.14,
+   "top_gate": null,
+   "realized_pnl": 0.03,
+   "balance_after": 997.5374712130973,
+   "ts": "2026-12-14T08:01:44.421805-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "TAO/USD",
+     "gate": "tide-out",
+     "usd": 0.14,
+     "exit": "armed trail"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "DOGE/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.84
+    },
+    {
+     "pair": "ETH/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.05
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.09
+    },
+    {
+     "pair": "TRUMP/USD",
+     "gate": "quality-floor",
+     "horizon_left_h": 0.11
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.4
+    }
+   ],
+   "empty_pending": 5,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 57,
+   "expected_drift": 1.841,
+   "actual_drift": 0.122,
+   "expected_volatility": 1.691,
+   "actual_volatility": 1.387,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.1,
+    "system_burial": 0.14
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "rot": "08-12",
+   "score": 48.0,
+   "total_left": 52.05,
+   "system_left": 51.94,
+   "top_gate": "deep-contranote",
+   "realized_pnl": -0.24,
+   "balance_after": 997.2873277063611,
+   "ts": "2026-12-14T12:02:29.585314-07:00",
+   "system_pairs": [
+    {
+     "pair": "ALGO/USD",
+     "gate": "already-watched",
+     "usd": 24.39
+    },
+    {
+     "pair": "ICNT/USD",
+     "gate": "deep-contranote",
+     "usd": 29.12
+    }
+   ],
+   "system_duds": [
+    {
+     "pair": "PUMP/USD",
+     "gate": "worth-floor",
+     "usd": -0.73,
+     "exit": "window end"
+    },
+    {
+     "pair": "ARB/USD",
+     "gate": "climb-clearance",
+     "usd": -0.23,
+     "exit": "window end"
+    },
+    {
+     "pair": "LDO/USD",
+     "gate": "tide-out",
+     "usd": -0.59,
+     "exit": "window end"
+    },
+    {
+     "pair": "HYPE/USD",
+     "gate": "climb-clearance",
+     "usd": 0.01,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "BCH/USD",
+     "gate": "worth-floor",
+     "usd": -0.03,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "OP/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 3.0
+    },
+    {
+     "pair": "NEAR/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.98
+    },
+    {
+     "pair": "AAVE/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 2.78
+    },
+    {
+     "pair": "JUP/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 1.06
+    },
+    {
+     "pair": "JTO/USD",
+     "gate": "climb-clearance",
+     "horizon_left_h": 2.99
+    },
+    {
+     "pair": "RENDER/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.3
+    },
+    {
+     "pair": "MOODENG/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.1
+    },
+    {
+     "pair": "ASTER/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "blowoff-yesterday",
+     "horizon_left_h": 0.02
+    },
+    {
+     "pair": "PENGU/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "SUI/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.23
+    },
+    {
+     "pair": "POPCAT/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.04
+    },
+    {
+     "pair": "INJ/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.16
+    },
+    {
+     "pair": "WLD/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 1.32
+    },
+    {
+     "pair": "DOT/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.11
+    },
+    {
+     "pair": "FIL/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.63
+    },
+    {
+     "pair": "POL/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "CRO/USD",
+     "gate": "deep-contranote",
+     "horizon_left_h": 0.71
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.39
+    }
+   ],
+   "empty_pending": 19,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 2.145,
+   "actual_drift": -1.68,
+   "expected_volatility": 2.096,
+   "actual_volatility": 2.035,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'already-watched' gate buried 1 payer(s) of 1 (100% payer-rate).",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "ALGO/USD",
+     "ICNT/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "ALGO/USD": 0.09173,
+     "ICNT/USD": 0.4019
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.11,
+    "system_burial": 51.94
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "rot": "12-16",
+   "score": 60.0,
+   "total_left": -1.26,
+   "system_left": -1.26,
+   "top_gate": null,
+   "realized_pnl": -1.01,
+   "balance_after": 996.2637033937885,
+   "ts": "2026-12-14T16:02:47.977220-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "LTC/USD",
+     "gate": "tide-out",
+     "usd": -0.38,
+     "exit": "hard stop"
+    },
+    {
+     "pair": "XRP/USD",
+     "gate": "climb-clearance",
+     "usd": -0.31,
+     "exit": "hard stop"
+    },
+    {
+     "pair": "UNI/USD",
+     "gate": "tide-out",
+     "usd": -0.57,
+     "exit": "hard stop"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "POL/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.07
+    },
+    {
+     "pair": "DOT/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.11
+    },
+    {
+     "pair": "FIL/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.56
+    },
+    {
+     "pair": "S/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.07
+    },
+    {
+     "pair": "SUI/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.07
+    },
+    {
+     "pair": "TRUST/USD",
+     "gate": "deep-contranote",
+     "horizon_left_h": 0.06
+    },
+    {
+     "pair": "AVAX/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.22
+    },
+    {
+     "pair": "BNB/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.96
+    },
+    {
+     "pair": "PNUT/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 0.08
+    },
+    {
+     "pair": "TIA/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.06
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "worth-floor",
+     "horizon_left_h": 1.06
+    }
+   ],
+   "empty_pending": 11,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.568,
+   "actual_drift": -1.72,
+   "expected_volatility": 1.57,
+   "actual_volatility": 1.989,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $1 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": -1.26
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "rot": "16-20",
+   "score": 60.0,
+   "total_left": -2.67,
+   "system_left": -2.95,
+   "top_gate": null,
+   "realized_pnl": -0.25,
+   "balance_after": 996.0115682839656,
+   "ts": "2026-12-14T20:03:39.145064-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "HBAR/USD",
+     "gate": "tide-out",
+     "usd": -0.15,
+     "exit": "window end"
+    },
+    {
+     "pair": "APT/USD",
+     "gate": "tide-out",
+     "usd": -0.28,
+     "exit": "window end"
+    },
+    {
+     "pair": "ADA/USD",
+     "gate": "tide-out",
+     "usd": -0.01,
+     "exit": "window end"
+    },
+    {
+     "pair": "ASTER/USD",
+     "gate": "tide-out",
+     "usd": -0.34,
+     "exit": "window end"
+    },
+    {
+     "pair": "CRV/USD",
+     "gate": "tide-out",
+     "usd": -0.14,
+     "exit": "window end"
+    },
+    {
+     "pair": "LDO/USD",
+     "gate": "tide-out",
+     "usd": -0.21,
+     "exit": "window end"
+    },
+    {
+     "pair": "PENGU/USD",
+     "gate": "tide-out",
+     "usd": -0.2,
+     "exit": "window end"
+    },
+    {
+     "pair": "POL/USD",
+     "gate": "tide-out",
+     "usd": 0.01,
+     "exit": "armed trail"
+    },
+    {
+     "pair": "PNUT/USD",
+     "gate": "already-watched",
+     "usd": -0.23,
+     "exit": "window end"
+    },
+    {
+     "pair": "S/USD",
+     "gate": "tide-out",
+     "usd": -0.49,
+     "exit": "window end"
+    },
+    {
+     "pair": "TIA/USD",
+     "gate": "worth-floor",
+     "usd": -0.05,
+     "exit": "window end"
+    },
+    {
+     "pair": "WIF/USD",
+     "gate": "tide-out",
+     "usd": -0.3,
+     "exit": "window end"
+    },
+    {
+     "pair": "XPL/USD",
+     "gate": "tide-out",
+     "usd": -0.56,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [
+    {
+     "pair": "ARB/USD",
+     "gate": "stale-move",
+     "horizon_left_h": 2.87
+    },
+    {
+     "pair": "ALGO/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.79
+    },
+    {
+     "pair": "FARTCOIN/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.0
+    },
+    {
+     "pair": "KAITO/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.73
+    },
+    {
+     "pair": "OP/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.41
+    },
+    {
+     "pair": "MOODENG/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.88
+    },
+    {
+     "pair": "POPCAT/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.74
+    },
+    {
+     "pair": "PUMP/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.01
+    },
+    {
+     "pair": "STX/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.03
+    },
+    {
+     "pair": "WLD/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 0.0
+    },
+    {
+     "pair": "VIRTUAL/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.85
+    },
+    {
+     "pair": "DOGE/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 2.48
+    },
+    {
+     "pair": "AIXBT/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.0
+    }
+   ],
+   "empty_pending": 13,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 30,
+   "expected_drift": 1.59,
+   "actual_drift": -0.39,
+   "expected_volatility": 1.554,
+   "actual_volatility": 1.155,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0.28,
+    "system_burial": -2.95
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "rot": "DAY",
+   "score": 55.6,
+   "total_left": 65.91,
+   "realized_pnl": -1.46,
+   "balance_after": 996.0115682839656,
+   "usd_left": {
+    "missed": 0.0,
+    "giveback": 0.0,
+    "missed_exit": 0.0,
+    "early_exit": 0.49,
+    "system_burial": 65.42
+   },
+   "top_gate": "deep-contranote",
+   "ts": "2026-12-14T20:05:24.484028-07:00",
+   "top_verdict": [
+    "stayed too long - gave back over half the peak",
+    13256.6
+   ],
+   "verdict_streak": {
+    "n": 8,
+    "name": "stayed too long",
+    "usd": 13267.93
+   },
+   "verdict_color_streak": {
+    "n": 8,
+    "color": "red",
+    "usd": 13267.93
+   },
+   "top_three": [
+    [
+     "stayed too long",
+     791,
+     13256.6
+    ],
+    [
+     "exited too soon",
+     741,
+     5937.17
+    ],
+    [
+     "bought the top",
+     355,
+     2616.65
+    ]
+   ],
+   "era_line": "the re-base week-one read: stayed too long costs 17 dollars a trade in the new era against 0 in the old \u2014 grew \u2014 791 trades against 0",
+   "forgave": {
+    "forgiven": 0.0,
+    "penalty": 0.005,
+    "reason": "relief 0.00 < the 0.50 ask \u2014 the lesson has not yet been paid for"
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "rot": "20-24",
+   "score": 60.0,
+   "total_left": -0.31,
+   "system_left": -0.31,
+   "top_gate": null,
+   "realized_pnl": 0.02,
+   "balance_after": 996.033374778899,
+   "ts": "2026-12-15T00:00:10.729323-07:00",
+   "system_pairs": [],
+   "system_duds": [
+    {
+     "pair": "STX/USD",
+     "gate": "already-watched",
+     "usd": -0.31,
+     "exit": "window end"
+    }
+   ],
+   "system_pending": [],
+   "empty_pending": 0,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 45,
+   "expected_drift": 1.698,
+   "actual_drift": -0.916,
+   "expected_volatility": 1.619,
+   "actual_volatility": 1.323,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": -0.31
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "rot": "00-04",
+   "score": 34.5,
+   "total_left": 77.76,
+   "system_left": 76.41,
+   "top_gate": "already-watched",
+   "realized_pnl": 0.42,
+   "balance_after": 996.472966861435,
+   "ts": "2026-12-15T04:01:31.157167-07:00",
+   "system_pairs": [
+    {
+     "pair": "FARTCOIN/USD",
+     "gate": "already-watched",
+     "usd": 15.86
+    },
+    {
+     "pair": "GRASS/USD",
+     "gate": "already-watched",
+     "usd": 25.61
+    },
+    {
+     "pair": "OP/USD",
+     "gate": "stale-move",
+     "usd": 12.53
+    },
+    {
+     "pair": "PUMP/USD",
+     "gate": "already-watched",
+     "usd": 22.41
+    }
+   ],
+   "system_duds": [],
+   "system_pending": [
+    {
+     "pair": "KAITO/USD",
+     "gate": "climb-floor",
+     "horizon_left_h": 1.99
+    },
+    {
+     "pair": "WLD/USD",
+     "gate": "climb-floor",
+     "horizon_left_h": 1.92
+    },
+    {
+     "pair": "STX/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 1.02
+    },
+    {
+     "pair": "ALGO/USD",
+     "gate": "tide-out",
+     "horizon_left_h": 1.03
+    },
+    {
+     "pair": "JUP/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 2.99
+    },
+    {
+     "pair": "XMR/USD",
+     "gate": "deep-contranote",
+     "horizon_left_h": 0.92
+    },
+    {
+     "pair": "POL/USD",
+     "gate": "already-watched",
+     "horizon_left_h": 0.28
+    }
+   ],
+   "empty_pending": 7,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": 85,
+   "expected_drift": 1.629,
+   "actual_drift": 1.543,
+   "expected_volatility": 1.584,
+   "actual_volatility": 1.916,
+   "score_confidence": "normal",
+   "verdict": "The funnel buried 4 paying candidates ($76 gross, net of 0 buried duds ($+0) = $76 net; gates: already-watched, stale-move) - the dial prices these gates from the journal's own payer/dud ratio (relief = n x sens, band 0.5..2.0): the journal opens the gates where they keep burying payers, and dud-heavy gates damp themselves.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": [
+     "FARTCOIN/USD",
+     "GRASS/USD",
+     "OP/USD",
+     "PUMP/USD"
+    ]
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {
+     "FARTCOIN/USD": 0.05356,
+     "GRASS/USD": 0.2853,
+     "OP/USD": 0.05833,
+     "PUMP/USD": 0.002259
+    }
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 1.35,
+    "system_burial": 76.41
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "rot": "12-16",
+   "score": 60.0,
+   "total_left": 0,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": -0.01,
+   "balance_after": 996.4577389372731,
+   "ts": "2026-12-15T16:00:31.183190-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [],
+   "empty_pending": 0,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": true,
+   "misaligned_success": false,
+   "profit_alignment_score": 18,
+   "expected_drift": 1.568,
+   "actual_drift": -0.005,
+   "expected_volatility": 1.57,
+   "actual_volatility": 0.498,
+   "score_confidence": "discounted",
+   "verdict": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "rot": "16-20",
+   "score": 60.0,
+   "total_left": 0,
+   "system_left": 0,
+   "top_gate": null,
+   "realized_pnl": 0,
+   "balance_after": 996.4577389372731,
+   "ts": "2026-12-15T20:00:47.926239-07:00",
+   "system_pairs": [],
+   "system_duds": [],
+   "system_pending": [],
+   "empty_pending": 0,
+   "empty_fire": true,
+   "capped_zero_zero": false,
+   "profit_negative": false,
+   "misaligned_success": false,
+   "profit_alignment_score": null,
+   "expected_drift": 1.59,
+   "actual_drift": null,
+   "expected_volatility": 1.554,
+   "actual_volatility": null,
+   "score_confidence": "normal",
+   "verdict": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold.",
+   "left_pairs": {
+    "missed": [],
+    "giveback": [],
+    "missed_exit": [],
+    "early_exit": [],
+    "system_burial": []
+   },
+   "left_entries": {
+    "missed": {},
+    "giveback": {},
+    "missed_exit": {},
+    "early_exit": {},
+    "system_burial": {}
+   },
+   "usd_left": {
+    "missed": 0,
+    "giveback": 0,
+    "missed_exit": 0,
+    "early_exit": 0,
+    "system_burial": 0
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "rot": "DAY",
+   "score": 51.5,
+   "total_left": 77.76,
+   "realized_pnl": 0.41,
+   "balance_after": 996.4577389372731,
+   "usd_left": {
+    "missed": 0.0,
+    "giveback": 0.0,
+    "missed_exit": 0.0,
+    "early_exit": 1.35,
+    "system_burial": 76.41
+   },
+   "top_gate": "already-watched",
+   "ts": "2026-12-15T20:02:17.572981-07:00",
+   "top_verdict": [
+    "stayed too long - gave back over half the peak",
+    13260.31
+   ],
+   "verdict_streak": {
+    "n": 8,
+    "name": "stayed too long",
+    "usd": 13256.6
+   },
+   "verdict_color_streak": {
+    "n": 8,
+    "color": "red",
+    "usd": 13256.6
+   },
+   "top_three": [
+    [
+     "stayed too long",
+     809,
+     13260.31
+    ],
+    [
+     "exited too soon",
+     747,
+     5937.55
+    ],
+    [
+     "bought the top",
+     356,
+     2616.65
+    ]
+   ],
+   "era_line": "the re-base week-one read: stayed too long costs 16 dollars a trade in the new era against 0 in the old \u2014 grew \u2014 809 trades against 0",
+   "forgave": {
+    "forgiven": 0.0,
+    "penalty": 2.43,
+    "reason": "relief 0.00 < the 0.50 ask \u2014 the lesson has not yet been paid for"
+   }
+  }
+ ],
+ "lessons": [
+  {
+   "ts": "2026-12-11T12:06:08.021180-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'tide-out' gate buried 1 payer(s) of 3 (33% payer-rate)."
+  },
+  {
+   "ts": "2026-12-11T16:03:11.564564-07:00",
+   "lesson": "No popups fired and the rotation lost $1 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-11T20:01:12.991355-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-11T20:01:26.867957-07:00",
+   "lesson": "No popups fired and the rotation lost $1 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-12T00:00:06.232994-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-12T04:01:51.354875-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-12T08:01:14.024269-07:00",
+   "lesson": "No popups fired \u2014 score capped at 36 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold. Worst: the 'already-watched' gate buried 1 payer(s) of 3 (33% payer-rate)."
+  },
+  {
+   "ts": "2026-12-12T12:03:14.691608-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-12T16:01:27.688591-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-12T20:01:36.164391-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'deep-contranote' gate buried 1 payer(s) of 1 (100% payer-rate)."
+  },
+  {
+   "ts": "2026-12-12T20:01:57.342440-07:00",
+   "lesson": "No popups fired and the rotation lost $1 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-13T00:00:08.709298-07:00",
+   "lesson": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold."
+  },
+  {
+   "ts": "2026-12-13T04:00:46.864372-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-13T08:01:51.512530-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-13T12:02:01.096086-07:00",
+   "lesson": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $-0; weights hold."
+  },
+  {
+   "ts": "2026-12-13T16:01:34.662442-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'quality-floor' gate buried 1 payer(s) of 1 (100% payer-rate)."
+  },
+  {
+   "ts": "2026-12-13T20:01:26.043266-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'worth-floor' gate buried 1 payer(s) of 1 (100% payer-rate)."
+  },
+  {
+   "ts": "2026-12-13T20:02:01.732393-07:00",
+   "lesson": "No popups fired and the rotation lost $1 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-14T00:00:28.313511-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-14T04:00:46.004924-07:00",
+   "lesson": "No popups fired \u2014 score capped at 50 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold. Worst: the 'stale-move' gate buried 1 payer(s) of 1 (100% payer-rate)."
+  },
+  {
+   "ts": "2026-12-14T08:01:44.421805-07:00",
+   "lesson": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold."
+  },
+  {
+   "ts": "2026-12-14T12:02:29.585314-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one. Worst: the 'already-watched' gate buried 1 payer(s) of 1 (100% payer-rate)."
+  },
+  {
+   "ts": "2026-12-14T16:02:47.977220-07:00",
+   "lesson": "No popups fired and the rotation lost $1 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-14T20:03:39.145064-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-14T20:04:19.406352-07:00",
+   "lesson": "No popups fired and the rotation lost $1 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-15T00:00:10.729323-07:00",
+   "lesson": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold."
+  },
+  {
+   "ts": "2026-12-15T04:01:31.157167-07:00",
+   "lesson": "The funnel buried 4 paying candidates ($76 gross, net of 0 buried duds ($+0) = $76 net; gates: already-watched, stale-move) - the dial prices these gates from the journal's own payer/dud ratio (relief = n x sens, band 0.5..2.0): the journal opens the gates where they keep burying payers, and dud-heavy gates damp themselves."
+  },
+  {
+   "ts": "2026-12-15T16:00:31.183190-07:00",
+   "lesson": "No popups fired and the rotation lost $0 - the funnel surfaced nothing worth taking while the account bled. A silent funnel is not a disciplined one."
+  },
+  {
+   "ts": "2026-12-15T20:00:47.926239-07:00",
+   "lesson": "No popups fired \u2014 score capped at 60 (the opportunity cost: a silent rotation cannot grade perfect). Realized $+0; weights hold."
+  },
+  {
+   "ts": "2026-12-15T20:01:34.224416-07:00",
+   "lesson": "The funnel buried 4 paying candidates ($0 gross, net of 0 buried duds ($+0) = $76 net; gates: already-watched, stale-move) - the dial prices these gates from the journal's own payer/dud ratio (relief = n x sens, band 0.5..2.0): the journal opens the gates where they keep burying payers, and dud-heavy gates damp themselves."
+  }
+ ],
+ "burial_ledger": [
+  {
+   "date": "2026-12-10",
+   "rot": "08-12",
+   "ts": "2026-12-10T12:01:43.377482-07:00",
+   "gates": {
+    "breakout-gate": {
+     "n": 2,
+     "usd": 247.3
+    },
+    "tide-out": {
+     "n": 1,
+     "usd": 112.2
+    }
+   },
+   "duds": {
+    "breakout-gate": 6
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "rot": "12-16",
+   "ts": "2026-12-10T16:02:20.696855-07:00",
+   "gates": {},
+   "duds": {
+    "breakout-gate": 1,
+    "tide-out": 1
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "rot": "16-20",
+   "ts": "2026-12-10T20:01:55.382371-07:00",
+   "gates": {
+    "breakout-gate": {
+     "n": 1,
+     "usd": 53.41
+    }
+   },
+   "duds": {
+    "breakout-gate": 14
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "rot": "20-24",
+   "ts": "2026-12-11T00:00:13.752396-07:00",
+   "gates": {},
+   "duds": {}
+  },
+  {
+   "date": "2026-12-11",
+   "rot": "00-04",
+   "ts": "2026-12-11T04:01:58.523686-07:00",
+   "gates": {
+    "breakout-gate": {
+     "n": 2,
+     "usd": 152.22
+    },
+    "climb-floor": {
+     "n": 1,
+     "usd": 123.12
+    }
+   },
+   "duds": {
+    "breakout-gate": 7
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "rot": "08-12",
+   "ts": "2026-12-11T12:06:08.021180-07:00",
+   "gates": {
+    "tide-out": {
+     "n": 1,
+     "usd": 22.39
+    }
+   },
+   "duds": {
+    "stale-move": 4,
+    "already-watched": 2,
+    "worth-floor": 1,
+    "tide-out": 2,
+    "climb-clearance": 1
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "rot": "12-16",
+   "ts": "2026-12-11T16:03:11.564564-07:00",
+   "gates": {},
+   "duds": {
+    "worth-floor": 1,
+    "quality-floor": 1,
+    "already-watched": 1
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "rot": "16-20",
+   "ts": "2026-12-11T20:01:12.991355-07:00",
+   "gates": {},
+   "duds": {
+    "already-watched": 4
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "rot": "20-24",
+   "ts": "2026-12-12T00:00:06.232994-07:00",
+   "gates": {},
+   "duds": {}
+  },
+  {
+   "date": "2026-12-12",
+   "rot": "00-04",
+   "ts": "2026-12-12T04:01:51.354875-07:00",
+   "gates": {},
+   "duds": {
+    "already-watched": 1,
+    "stale-move": 1
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "rot": "04-08",
+   "ts": "2026-12-12T08:01:14.024269-07:00",
+   "gates": {
+    "already-watched": {
+     "n": 1,
+     "usd": 17.9
+    }
+   },
+   "duds": {
+    "already-watched": 2
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "rot": "08-12",
+   "ts": "2026-12-12T12:03:14.691608-07:00",
+   "gates": {},
+   "duds": {}
+  },
+  {
+   "date": "2026-12-12",
+   "rot": "12-16",
+   "ts": "2026-12-12T16:01:27.688591-07:00",
+   "gates": {},
+   "duds": {
+    "worth-floor": 1
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "rot": "16-20",
+   "ts": "2026-12-12T20:01:36.164391-07:00",
+   "gates": {
+    "deep-contranote": {
+     "n": 1,
+     "usd": 17.57
+    }
+   },
+   "duds": {
+    "stale-move": 1,
+    "worth-floor": 2
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "rot": "20-24",
+   "ts": "2026-12-13T00:00:08.709298-07:00",
+   "gates": {},
+   "duds": {}
+  },
+  {
+   "date": "2026-12-13",
+   "rot": "00-04",
+   "ts": "2026-12-13T04:00:46.864372-07:00",
+   "gates": {},
+   "duds": {
+    "already-watched": 1
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "rot": "04-08",
+   "ts": "2026-12-13T08:01:51.512530-07:00",
+   "gates": {},
+   "duds": {}
+  },
+  {
+   "date": "2026-12-13",
+   "rot": "08-12",
+   "ts": "2026-12-13T12:02:01.096086-07:00",
+   "gates": {},
+   "duds": {
+    "climb-floor": 1
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "rot": "12-16",
+   "ts": "2026-12-13T16:01:34.662442-07:00",
+   "gates": {
+    "quality-floor": {
+     "n": 1,
+     "usd": 29.13
+    }
+   },
+   "duds": {
+    "already-watched": 1
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "rot": "16-20",
+   "ts": "2026-12-13T20:01:26.043266-07:00",
+   "gates": {
+    "tide-out": {
+     "n": 1,
+     "usd": 16.34
+    },
+    "worth-floor": {
+     "n": 1,
+     "usd": 9.95
+    }
+   },
+   "duds": {
+    "tide-out": 1
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "rot": "20-24",
+   "ts": "2026-12-14T00:00:28.313511-07:00",
+   "gates": {},
+   "duds": {}
+  },
+  {
+   "date": "2026-12-14",
+   "rot": "00-04",
+   "ts": "2026-12-14T04:00:46.004924-07:00",
+   "gates": {
+    "stale-move": {
+     "n": 1,
+     "usd": 17.72
+    }
+   },
+   "duds": {
+    "already-watched": 1
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "rot": "04-08",
+   "ts": "2026-12-14T08:01:44.421805-07:00",
+   "gates": {},
+   "duds": {
+    "tide-out": 1
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "rot": "08-12",
+   "ts": "2026-12-14T12:02:29.585314-07:00",
+   "gates": {
+    "already-watched": {
+     "n": 1,
+     "usd": 24.39
+    },
+    "deep-contranote": {
+     "n": 1,
+     "usd": 29.12
+    }
+   },
+   "duds": {
+    "worth-floor": 2,
+    "climb-clearance": 2,
+    "tide-out": 1
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "rot": "12-16",
+   "ts": "2026-12-14T16:02:47.977220-07:00",
+   "gates": {},
+   "duds": {
+    "tide-out": 2,
+    "climb-clearance": 1
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "rot": "16-20",
+   "ts": "2026-12-14T20:03:39.145064-07:00",
+   "gates": {},
+   "duds": {
+    "tide-out": 11,
+    "already-watched": 1,
+    "worth-floor": 1
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "rot": "20-24",
+   "ts": "2026-12-15T00:00:10.729323-07:00",
+   "gates": {},
+   "duds": {
+    "already-watched": 1
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "rot": "00-04",
+   "ts": "2026-12-15T04:01:31.157167-07:00",
+   "gates": {
+    "already-watched": {
+     "n": 3,
+     "usd": 63.879999999999995
+    },
+    "stale-move": {
+     "n": 1,
+     "usd": 12.53
+    }
+   },
+   "duds": {}
+  },
+  {
+   "date": "2026-12-15",
+   "rot": "12-16",
+   "ts": "2026-12-15T16:00:31.183190-07:00",
+   "gates": {},
+   "duds": {}
+  },
+  {
+   "date": "2026-12-15",
+   "rot": "16-20",
+   "ts": "2026-12-15T20:00:47.926239-07:00",
+   "gates": {},
+   "duds": {}
+  }
+ ],
+ "resolver_used_sales": [
+  "FIL/USD|2026-10-05T13:05:13.799298-06:00",
+  "APT/USD|2026-10-10T15:38:28.430077-06:00",
+  "S/USD|2026-10-13T06:10:32.555507-06:00",
+  "RENDER/USD|2026-10-20T15:57:17.229418-06:00",
+  "RENDER/USD|2026-10-20T10:52:57.190807-06:00",
+  "RENDER/USD|2026-10-21T11:04:20.359165-06:00",
+  "GRASS/USD|2026-10-21T10:09:06.481085-06:00",
+  "RENDER/USD|2026-10-21T12:51:14.513063-06:00",
+  "TRUMP/USD|2026-10-21T10:18:33.059738-06:00",
+  "RENDER/USD|2026-10-21T14:50:19.233128-06:00",
+  "POPCAT/USD|2026-10-22T03:33:38.110309-06:00"
+ ]
+}

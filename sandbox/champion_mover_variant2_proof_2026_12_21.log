@@ -1,0 +1,69 @@
+Champion mover variant 2 — proof log — 2026-12-21
+Paper only. No live config change. sent:false, phone_push:false.
+
+Command:
+  C:/Python314/python.exe -X utf8 champion_mover_variant2_2026_12_21.py --workers 10
+Output:
+  start variant2 eligible=30 dropped=12 wanted=30 workers=10 shuffles=20
+  done variant2 tested=30 elapsed=162.9s
+
+Universe:
+  Contest coins: 54
+  Full-window tested: 30 (>=90% real 5m bars in tune, >=90% in test, last bar in Dec 16)
+  Dropped incomplete: 12 (ARBUSD, HBARUSD, NEARUSD, PNUTUSD, SUSD, UNIUSD,
+    ALGOUSD, AIXBTUSD, FARTCOINUSD, HYPEUSD, PENGUUSD, PUMPUSD)
+  Not tested (pinned 5m only, no Jan-May): 12 (LINKUSD, BCHUSD, DOGEUSD,
+    AAVEUSD, BNBUSD, INJUSD, LTCUSD, WLDUSD, ATOMUSD, ONDOUSD, OPUSD, RENDERUSD)
+
+Rules:
+  6h move 1/2/3%, 5m trigger 0.5/1.0/1.5% up and dip; cooldown 60m or 240m;
+  selection all watched coins vs single strongest by absolute 6h move;
+  exits goal 3/5/8%, stop 1.5/2.5%, hold 120/240m, sell half at goal and
+  trail rest by the stop distance; 0.08% round trip; $1,000 size; $0.10 push;
+  console rotation window; tune Jan-Jun, test Jul-Dec 16; 20 day-block shuffles.
+  Selection on tune half only; tune floor 10 trades, fallback 1.
+  Survivor gates: tune net >0, test net >0, test net > 20-shuffle max.
+
+Survivors (3, all full-window 100% coins):
+  LDOUSD dip 1%/0.5% 6h/5m, cooldown 240m, g3 s1.5 h120 half+trail1.5:
+    tune $533.14 (233), test $85.79 (235), shuffle max $71.30
+  TRUMPUSD up 1%/1.0% 6h/5m, cooldown 240m, g8 s2.5 h240 half+trail2.5:
+    tune $338.22 (53), test $182.88 (83), shuffle max $69.52
+  ETCUSD dip 1%/1.0% 6h/5m, cooldown 60m, g5 s1.5 h240 half+trail1.5:
+    tune $190.68 (43), test $27.79 (47), shuffle max $24.63
+
+Strongest-only portfolio (same 30 coins, one watch/trade at a time):
+  up: entry up 2%/0.5%, cd 60m, g8 s2.5 h120 half+trail:
+    tune $1,382.52 (1404), test $206.30 (1264), shuffle max $728.64
+    matching all-watched test: 5,640 trades, -$2,681.56; dies: does_not_beat_shuffle
+  dip: entry dip 1%/0.5%, cd 60m, g5 s1.5 h240 half+trail:
+    tune $1,949.93 (1126), test -$759.75 (1076), shuffle max -$475.59
+    matching all-watched test: 7,859 trades, -$45.48; dies: test_not_positive, does_not_beat_shuffle
+  No strongest-only row passes both halves and beats the shuffle.
+
+Trade count:
+  All selected coin-family rows (60 rows): 8,357 test trades total, test net -$1,103.43.
+  Survivor books test trades: LDO 235, TRUMP 83, ETC 47 = 365 over 169 days = 2.16/day
+  across all three books (~66/month total). Realistic for a hand-trader with phone alerts.
+  Strongest-only selected rows: 1,264 and 1,076 test trades (~6.4-7.5/day) and fail shuffle.
+
+Runner extension checks:
+  py_compile watch_list_paper_books.py: OK
+  py_compile champion_mover_variant2_2026_12_21.py: OK
+  Partial+trail synthetic bar check: sweep exit idx 13, ratio 1.03705, trail True,
+    legs [('half_goal',0.5,103.0),('trail',0.5,104.41)] matched runner
+    check_exit_partial: partial at bar 11 px 103.0, trail stop 104.41, exit bar 13.
+  watch_list_paper_books.py --once --only-extra: exit 0, 4 books, fresh $1,000 each.
+  Loop runner alive: PID file 29660; old family runner 26080 and wide runner 30596 alive.
+
+Books:
+  Kept: champ_xrp_up_3pct_0p5pct_racer_exits (full-window variant 1)
+  Dropped: champ_susd_dip_2pct_0p25pct_g3_s1p5_h120 and
+    champ_aixbt_dip_3pct_0p5pct_g3_s1p5_h60 (data ends Oct 12; archived in
+    dropped_champion_books_2026_12_21/)
+  New:
+    champ_v2_ldo_dip_1pct_0p5pct_cd240_g3_s1p5_h120_half_trail
+    champ_v2_trump_up_1pct_1pct_cd240_g8_s2p5_h240_half_trail
+    champ_v2_etc_dip_1pct_1pct_cd60_g5_s1p5_h240_half_trail
+  Refill rule for SUSD/AIXBT: backfill 1m+5m from Oct 13 to now, add to live 1m
+    collector, rerun variant 2, restart only if row still passes gates.

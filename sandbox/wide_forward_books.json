@@ -1,0 +1,479 @@
+{
+  "wide_avax_hump_p010_w90_rule_c40": {
+    "coin": "AVAXUSD",
+    "pair": "AVAX/USD",
+    "relative": 5,
+    "model_id": "wide_avax_hump_p010_w90_rule_c40_paper",
+    "chart": "1h",
+    "chart_minutes": 60,
+    "bar_minutes": 5,
+    "hold_hours": 12,
+    "hold_bars5": 144,
+    "spacing_chart_bars": 13,
+    "params": {
+      "threshold": 0.009,
+      "bar": "1h"
+    },
+    "goal": 0.02,
+    "trail": 0.005,
+    "trail_mode": "rule",
+    "push_usd": 0.1,
+    "window_min": 90,
+    "conf_floor": 40.0,
+    "thin": false,
+    "setting": "wide hunt survivor (hump family, stage 4_confidence); push $0.10, 90m window, trail rule 0.5%, confidence 40%; On each closed 1h bar: rise-dip-rise hump 0.9% (relative-5 rule). goal 2%, hold 12h, 5% risk",
+    "entry_rule": "On each closed 1h bar: rise-dip-rise hump 0.9% (relative-5 rule). Add watch row at signal close if console confidence >= 40%. Push when watch net reaches $0.10; enter at push price inside 90m window, else no trade.",
+    "exit_rule": "Fixed goal +2%; rule trail 0.5% under high after +0.5%; stop = dip bar low x 0.999; max hold 12h; 5% risk size.",
+    "backtest": {
+      "tune_net": 6.62,
+      "tune_n": 4,
+      "test_net": 69.54,
+      "test_n": 12,
+      "shuffle_max": 41.0,
+      "shuffle_test_n": 12,
+      "selected_stage": "4_confidence",
+      "selected_variant": "conf_40",
+      "seed": null,
+      "window_tune": "2026-01-01..2026-06-30",
+      "window_test": "2026-07-01..2026-12-16"
+    },
+    "wide_hunt": {
+      "family": "hump",
+      "coin": "AVAXUSD",
+      "selected_stage": "4_confidence",
+      "selected_variant": "conf_40",
+      "variant": {
+        "key": "conf_40",
+        "push_usd": 0.1,
+        "window_cap_min": 90.0,
+        "trail_mode": "rule",
+        "conf_threshold": 40.0
+      },
+      "tune": {
+        "n": 4,
+        "wins": 4,
+        "win_rate": 1.0,
+        "net": 6.62
+      },
+      "test": {
+        "n": 12,
+        "wins": 10,
+        "win_rate": 0.8333,
+        "net": 69.54
+      },
+      "shuffle_max": 41.0,
+      "shuffle_map": null,
+      "hunt_json": "scout_path_wide_hunt_2026_12_21.json"
+    }
+  },
+  "wide_btc_hump_p100_wconsole_rule_cnone": {
+    "coin": "BTCUSD",
+    "pair": "BTC/USD",
+    "relative": 5,
+    "model_id": "wide_btc_hump_p100_wconsole_rule_cnone_paper",
+    "chart": "1h",
+    "chart_minutes": 60,
+    "bar_minutes": 5,
+    "hold_hours": 12,
+    "hold_bars5": 144,
+    "spacing_chart_bars": 13,
+    "params": {
+      "threshold": 0.009,
+      "bar": "1h"
+    },
+    "goal": 0.02,
+    "trail": 0.005,
+    "trail_mode": "rule",
+    "push_usd": 1.0,
+    "window_min": null,
+    "conf_floor": null,
+    "thin": false,
+    "setting": "wide hunt survivor (hump family, stage 1_push); push $1.00, console rotation window (4h Denver blocks, 60-180m), trail rule 0.5%, confidence off; On each closed 1h bar: rise-dip-rise hump 0.9% (relative-5 rule). goal 2%, hold 12h, 5% risk",
+    "entry_rule": "On each closed 1h bar: rise-dip-rise hump 0.9% (relative-5 rule). No confidence floor. Push when watch net reaches $1.00; enter at push price inside console rotation window (4h Denver blocks, 60-180m), else no trade.",
+    "exit_rule": "Fixed goal +2%; rule trail 0.5% under high after +0.5%; stop = dip bar low x 0.999; max hold 12h; 5% risk size.",
+    "backtest": {
+      "tune_net": 61.44,
+      "tune_n": 33,
+      "test_net": 113.81,
+      "test_n": 21,
+      "shuffle_max": 111.27,
+      "shuffle_test_n": 21,
+      "selected_stage": "1_push",
+      "selected_variant": "push_1.00",
+      "seed": null,
+      "window_tune": "2026-01-01..2026-06-30",
+      "window_test": "2026-07-01..2026-12-16"
+    },
+    "wide_hunt": {
+      "family": "hump",
+      "coin": "BTCUSD",
+      "selected_stage": "1_push",
+      "selected_variant": "push_1.00",
+      "variant": {
+        "key": "push_1.00",
+        "push_usd": 1.0,
+        "window_cap_min": null,
+        "trail_mode": "rule",
+        "conf_threshold": null
+      },
+      "tune": {
+        "n": 33,
+        "wins": 25,
+        "win_rate": 0.7576,
+        "net": 61.44
+      },
+      "test": {
+        "n": 21,
+        "wins": 17,
+        "win_rate": 0.8095,
+        "net": 113.81
+      },
+      "shuffle_max": 111.27,
+      "shuffle_map": null,
+      "hunt_json": "scout_path_wide_hunt_2026_12_21.json"
+    }
+  },
+  "wide_eth_dip_p025_w90_none_cnone": {
+    "coin": "ETHUSD",
+    "pair": "ETH/USD",
+    "relative": 2,
+    "model_id": "wide_eth_dip_p025_w90_none_cnone_paper",
+    "chart": "1h",
+    "chart_minutes": 60,
+    "bar_minutes": 5,
+    "hold_hours": 24,
+    "hold_bars5": 288,
+    "spacing_chart_bars": 25,
+    "params": {
+      "trend": "1d up",
+      "dip": 0.01,
+      "trigger": "hl",
+      "bar": "1h"
+    },
+    "goal": 0.03,
+    "trail": null,
+    "trail_mode": "none",
+    "push_usd": 0.25,
+    "window_min": 90,
+    "conf_floor": null,
+    "thin": false,
+    "setting": "wide hunt survivor (dip family, stage 3_trail); push $0.25, 90m window, trail none, confidence off; On each closed 1h bar: 1d trend up, prior hour high dipped 1%, first higher low (relative-2 rule). goal 3%, hold 24h, 5% risk",
+    "entry_rule": "On each closed 1h bar: 1d trend up, prior hour high dipped 1%, first higher low (relative-2 rule). No confidence floor. Push when watch net reaches $0.25; enter at push price inside 90m window, else no trade.",
+    "exit_rule": "Fixed goal +3%; NO trail (passing variant); stop = pullback low x 0.999; max hold 24h; 5% risk size.",
+    "backtest": {
+      "tune_net": 202.11,
+      "tune_n": 78,
+      "test_net": 255.86,
+      "test_n": 71,
+      "shuffle_max": 213.85,
+      "shuffle_test_n": 71,
+      "selected_stage": "3_trail",
+      "selected_variant": "trail_none",
+      "seed": null,
+      "window_tune": "2026-01-01..2026-06-30",
+      "window_test": "2026-07-01..2026-12-16"
+    },
+    "wide_hunt": {
+      "family": "dip",
+      "coin": "ETHUSD",
+      "selected_stage": "3_trail",
+      "selected_variant": "trail_none",
+      "variant": {
+        "key": "trail_none",
+        "push_usd": 0.25,
+        "window_cap_min": 90.0,
+        "trail_mode": "none",
+        "conf_threshold": null
+      },
+      "tune": {
+        "n": 78,
+        "wins": 33,
+        "win_rate": 0.4231,
+        "net": 202.11
+      },
+      "test": {
+        "n": 71,
+        "wins": 29,
+        "win_rate": 0.4085,
+        "net": 255.86
+      },
+      "shuffle_max": 213.85,
+      "shuffle_map": null,
+      "hunt_json": "scout_path_wide_hunt_2026_12_21.json"
+    }
+  },
+  "wide_hbar_dip_p050_w90_none_cnone": {
+    "coin": "HBARUSD",
+    "pair": "HBAR/USD",
+    "relative": 2,
+    "model_id": "wide_hbar_dip_p050_w90_none_cnone_paper",
+    "chart": "1h",
+    "chart_minutes": 60,
+    "bar_minutes": 5,
+    "hold_hours": 24,
+    "hold_bars5": 288,
+    "spacing_chart_bars": 25,
+    "params": {
+      "trend": "1d up",
+      "dip": 0.01,
+      "trigger": "hl",
+      "bar": "1h"
+    },
+    "goal": 0.03,
+    "trail": null,
+    "trail_mode": "none",
+    "push_usd": 0.5,
+    "window_min": 90,
+    "conf_floor": null,
+    "thin": false,
+    "setting": "wide hunt survivor (dip family, stage 3_trail); push $0.50, 90m window, trail none, confidence off; On each closed 1h bar: 1d trend up, prior hour high dipped 1%, first higher low (relative-2 rule). goal 3%, hold 24h, 5% risk",
+    "entry_rule": "On each closed 1h bar: 1d trend up, prior hour high dipped 1%, first higher low (relative-2 rule). No confidence floor. Push when watch net reaches $0.50; enter at push price inside 90m window, else no trade.",
+    "exit_rule": "Fixed goal +3%; NO trail (passing variant); stop = pullback low x 0.999; max hold 24h; 5% risk size.",
+    "backtest": {
+      "tune_net": 165.05,
+      "tune_n": 79,
+      "test_net": 100.38,
+      "test_n": 35,
+      "shuffle_max": 34.94,
+      "shuffle_test_n": 35,
+      "selected_stage": "3_trail",
+      "selected_variant": "trail_none",
+      "seed": null,
+      "window_tune": "2026-01-01..2026-06-30",
+      "window_test": "2026-07-01..2026-12-16"
+    },
+    "wide_hunt": {
+      "family": "dip",
+      "coin": "HBARUSD",
+      "selected_stage": "3_trail",
+      "selected_variant": "trail_none",
+      "variant": {
+        "key": "trail_none",
+        "push_usd": 0.5,
+        "window_cap_min": 90.0,
+        "trail_mode": "none",
+        "conf_threshold": null
+      },
+      "tune": {
+        "n": 79,
+        "wins": 31,
+        "win_rate": 0.3924,
+        "net": 165.05
+      },
+      "test": {
+        "n": 35,
+        "wins": 14,
+        "win_rate": 0.4,
+        "net": 100.38
+      },
+      "shuffle_max": 34.94,
+      "shuffle_map": null,
+      "hunt_json": "scout_path_wide_hunt_2026_12_21.json"
+    }
+  },
+  "wide_pump_dip_p100_w60_none_c40": {
+    "coin": "PUMPUSD",
+    "pair": "PUMP/USD",
+    "relative": 2,
+    "model_id": "wide_pump_dip_p100_w60_none_c40_paper",
+    "chart": "1h",
+    "chart_minutes": 60,
+    "bar_minutes": 5,
+    "hold_hours": 24,
+    "hold_bars5": 288,
+    "spacing_chart_bars": 25,
+    "params": {
+      "trend": "1d up",
+      "dip": 0.01,
+      "trigger": "hl",
+      "bar": "1h"
+    },
+    "goal": 0.03,
+    "trail": null,
+    "trail_mode": "none",
+    "push_usd": 1.0,
+    "window_min": 60,
+    "conf_floor": 40.0,
+    "thin": false,
+    "setting": "wide hunt survivor (dip family, stage 4_confidence); push $1.00, 60m window, trail none, confidence 40%; On each closed 1h bar: 1d trend up, prior hour high dipped 1%, first higher low (relative-2 rule). goal 3%, hold 24h, 5% risk",
+    "entry_rule": "On each closed 1h bar: 1d trend up, prior hour high dipped 1%, first higher low (relative-2 rule). Add watch row at signal close if console confidence >= 40%. Push when watch net reaches $1.00; enter at push price inside 60m window, else no trade.",
+    "exit_rule": "Fixed goal +3%; NO trail (passing variant); stop = pullback low x 0.999; max hold 24h; 5% risk size.",
+    "backtest": {
+      "tune_net": 87.06,
+      "tune_n": 13,
+      "test_net": 8.47,
+      "test_n": 10,
+      "shuffle_max": -2.03,
+      "shuffle_test_n": 10,
+      "selected_stage": "4_confidence",
+      "selected_variant": "conf_40",
+      "seed": null,
+      "window_tune": "2026-01-01..2026-06-30",
+      "window_test": "2026-07-01..2026-12-16"
+    },
+    "wide_hunt": {
+      "family": "dip",
+      "coin": "PUMPUSD",
+      "selected_stage": "4_confidence",
+      "selected_variant": "conf_40",
+      "variant": {
+        "key": "conf_40",
+        "push_usd": 1.0,
+        "window_cap_min": 60.0,
+        "trail_mode": "none",
+        "conf_threshold": 40.0
+      },
+      "tune": {
+        "n": 13,
+        "wins": 8,
+        "win_rate": 0.6154,
+        "net": 87.06
+      },
+      "test": {
+        "n": 10,
+        "wins": 5,
+        "win_rate": 0.5,
+        "net": 8.47
+      },
+      "shuffle_max": -2.03,
+      "shuffle_map": null,
+      "hunt_json": "scout_path_wide_hunt_2026_12_21.json"
+    }
+  },
+  "wide_sol_dip_p100_w120_rule_cnone": {
+    "coin": "SOLUSD",
+    "pair": "SOL/USD",
+    "relative": 2,
+    "model_id": "wide_sol_dip_p100_w120_rule_cnone_paper",
+    "chart": "1h",
+    "chart_minutes": 60,
+    "bar_minutes": 5,
+    "hold_hours": 24,
+    "hold_bars5": 288,
+    "spacing_chart_bars": 25,
+    "params": {
+      "trend": "1d up",
+      "dip": 0.01,
+      "trigger": "hl",
+      "bar": "1h"
+    },
+    "goal": 0.03,
+    "trail": 0.02,
+    "trail_mode": "rule",
+    "push_usd": 1.0,
+    "window_min": 120,
+    "conf_floor": null,
+    "thin": false,
+    "setting": "wide hunt survivor (dip family, stage 3_trail); push $1.00, 120m window, trail rule 2%, confidence off; On each closed 1h bar: 1d trend up, prior hour high dipped 1%, first higher low (relative-2 rule). goal 3%, hold 24h, 5% risk",
+    "entry_rule": "On each closed 1h bar: 1d trend up, prior hour high dipped 1%, first higher low (relative-2 rule). No confidence floor. Push when watch net reaches $1.00; enter at push price inside 120m window, else no trade.",
+    "exit_rule": "Fixed goal +3%; rule trail 2% under high after +2%; stop = pullback low x 0.999; max hold 24h; 5% risk size.",
+    "backtest": {
+      "tune_net": 295.75,
+      "tune_n": 83,
+      "test_net": 245.65,
+      "test_n": 73,
+      "shuffle_max": 222.41,
+      "shuffle_test_n": 73,
+      "selected_stage": "3_trail",
+      "selected_variant": "trail_rule",
+      "seed": null,
+      "window_tune": "2026-01-01..2026-06-30",
+      "window_test": "2026-07-01..2026-12-16"
+    },
+    "wide_hunt": {
+      "family": "dip",
+      "coin": "SOLUSD",
+      "selected_stage": "3_trail",
+      "selected_variant": "trail_rule",
+      "variant": {
+        "key": "trail_rule",
+        "push_usd": 1.0,
+        "window_cap_min": 120.0,
+        "trail_mode": "rule",
+        "conf_threshold": null
+      },
+      "tune": {
+        "n": 83,
+        "wins": 39,
+        "win_rate": 0.4699,
+        "net": 295.75
+      },
+      "test": {
+        "n": 73,
+        "wins": 34,
+        "win_rate": 0.4658,
+        "net": 245.65
+      },
+      "shuffle_max": 222.41,
+      "shuffle_map": null,
+      "hunt_json": "scout_path_wide_hunt_2026_12_21.json"
+    }
+  },
+  "wide_uni_hump_p100_w180_rule_c30": {
+    "coin": "UNIUSD",
+    "pair": "UNI/USD",
+    "relative": 5,
+    "model_id": "wide_uni_hump_p100_w180_rule_c30_paper",
+    "chart": "1h",
+    "chart_minutes": 60,
+    "bar_minutes": 5,
+    "hold_hours": 12,
+    "hold_bars5": 144,
+    "spacing_chart_bars": 13,
+    "params": {
+      "threshold": 0.009,
+      "bar": "1h"
+    },
+    "goal": 0.02,
+    "trail": 0.005,
+    "trail_mode": "rule",
+    "push_usd": 1.0,
+    "window_min": 180,
+    "conf_floor": 30.0,
+    "thin": false,
+    "setting": "wide hunt survivor (hump family, stage 4_confidence); push $1.00, 180m window, trail rule 0.5%, confidence 30%; On each closed 1h bar: rise-dip-rise hump 0.9% (relative-5 rule). goal 2%, hold 12h, 5% risk",
+    "entry_rule": "On each closed 1h bar: rise-dip-rise hump 0.9% (relative-5 rule). Add watch row at signal close if console confidence >= 30%. Push when watch net reaches $1.00; enter at push price inside 180m window, else no trade.",
+    "exit_rule": "Fixed goal +2%; rule trail 0.5% under high after +0.5%; stop = dip bar low x 0.999; max hold 12h; 5% risk size.",
+    "backtest": {
+      "tune_net": 28.18,
+      "tune_n": 13,
+      "test_net": 115.17,
+      "test_n": 29,
+      "shuffle_max": 71.35,
+      "shuffle_test_n": 29,
+      "selected_stage": "4_confidence",
+      "selected_variant": "conf_30",
+      "seed": null,
+      "window_tune": "2026-01-01..2026-06-30",
+      "window_test": "2026-07-01..2026-12-16"
+    },
+    "wide_hunt": {
+      "family": "hump",
+      "coin": "UNIUSD",
+      "selected_stage": "4_confidence",
+      "selected_variant": "conf_30",
+      "variant": {
+        "key": "conf_30",
+        "push_usd": 1.0,
+        "window_cap_min": 180.0,
+        "trail_mode": "rule",
+        "conf_threshold": 30.0
+      },
+      "tune": {
+        "n": 13,
+        "wins": 8,
+        "win_rate": 0.6154,
+        "net": 28.18
+      },
+      "test": {
+        "n": 29,
+        "wins": 22,
+        "win_rate": 0.7586,
+        "net": 115.17
+      },
+      "shuffle_max": 71.35,
+      "shuffle_map": null,
+      "hunt_json": "scout_path_wide_hunt_2026_12_21.json"
+    }
+  }
+}

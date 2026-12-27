@@ -1,0 +1,36 @@
+{
+ "recorded_at": "2026-12-23T02:39:33+00:00",
+ "book_key": "watchpath_fast_zec_sui_near_w24_x2p5_g1p5_s1_h180",
+ "coins": [
+  "ZECUSD",
+  "SUIUSD",
+  "NEARUSD"
+ ],
+ "rule": {
+  "window_min": 24,
+  "entry_move_pct": 2.5,
+  "push_usd": 0.1,
+  "wait_cap_min": 180,
+  "goal_pct": 1.5,
+  "stop_pct": 1.0,
+  "hold_min": 180,
+  "slot_usd": 1000.0
+ },
+ "slot_rule": "full $1,000 slot; one position; earliest push takes the slot; ZECUSD first on an exact tie",
+ "expected": {
+  "tape_days": 356,
+  "paychecks": 10,
+  "net_after_fees_usd": 740.95,
+  "quarters_held": "3 of 4",
+  "quarter_failed": "Q1 2026"
+ },
+ "paper_only": true,
+ "sent": false,
+ "phone_push": false,
+ "live_config_changed": false,
+ "coin_models": {
+  "ZECUSD": 1,
+  "SUIUSD": 2,
+  "NEARUSD": 1
+ }
+}

@@ -1,0 +1,6092 @@
+{
+  "format": "scout_cherry_picker_v2_score_v1",
+  "at": "2026-12-15T21:41:56.339470+00:00",
+  "unseen_window": "back tape 2026-01-01..2026-08-12, 224 start days, 4 tiers",
+  "rule": "reach +12% before balance touches -3%",
+  "labels": {
+    "pick": "raw coin reaches +1%/+2%/+4% before -3% within 120 min",
+    "primary_pick_target": 0.01,
+    "exit": "capture ratio = net kept / best 120-min gain; right >= 0.5"
+  },
+  "merge_check": {
+    "lines": 8,
+    "unique_versions": 8,
+    "duplicate_rows": 0,
+    "duplicate_versions": [],
+    "missing_versions": [],
+    "extra_versions": []
+  },
+  "baselines": {
+    "small": {
+      "version": "baseline_small_v2",
+      "tiers": {
+        "1k": {
+          "wins": 1141,
+          "losses": 7669,
+          "paths": 8810,
+          "path_win_rate": 0.1295,
+          "days_to_12pct_best": 1.2035,
+          "days_to_12pct_median": 4.6278,
+          "days_to_12pct_mean": 6.9685,
+          "trade_win_rate": 0.6211,
+          "trades": 61449,
+          "entries_kept": 6571,
+          "entries_window": 6571,
+          "entry_keep_rate": 1.0,
+          "worst_bal": 933.47,
+          "learner": null,
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 1077,
+                "RW": 2876,
+                "WR": 432,
+                "WW": 2186
+              },
+              "capture_n": 6256,
+              "low_sample_buckets": [],
+              "capture_mean": -1.7146
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 784,
+                "RW": 1503,
+                "WR": 725,
+                "WW": 3559
+              },
+              "capture_n": 6256,
+              "low_sample_buckets": [],
+              "capture_mean": -1.7146
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 257,
+                "RW": 582,
+                "WR": 1252,
+                "WW": 4480
+              },
+              "capture_n": 6256,
+              "low_sample_buckets": [],
+              "capture_mean": -1.7146
+            },
+            "observed_unique_picks": 6571,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "10k": {
+          "wins": 529,
+          "losses": 4557,
+          "paths": 5086,
+          "path_win_rate": 0.104,
+          "days_to_12pct_best": 1.2035,
+          "days_to_12pct_median": 4.0062,
+          "days_to_12pct_mean": 6.2515,
+          "trade_win_rate": 0.5991,
+          "trades": 87837,
+          "entries_kept": 6588,
+          "entries_window": 6588,
+          "entry_keep_rate": 1.0,
+          "worst_bal": 9470.32,
+          "learner": null,
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 1082,
+                "RW": 2880,
+                "WR": 431,
+                "WW": 2195
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [],
+              "capture_mean": -1.7209
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 785,
+                "RW": 1509,
+                "WR": 728,
+                "WW": 3566
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [],
+              "capture_mean": -1.7209
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 258,
+                "RW": 583,
+                "WR": 1255,
+                "WW": 4492
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [],
+              "capture_mean": -1.7209
+            },
+            "observed_unique_picks": 6588,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "25k": {
+          "wins": 334,
+          "losses": 1950,
+          "paths": 2284,
+          "path_win_rate": 0.1462,
+          "days_to_12pct_best": 1.3396,
+          "days_to_12pct_median": 17.2646,
+          "days_to_12pct_mean": 16.9383,
+          "trade_win_rate": 0.5946,
+          "trades": 163107,
+          "entries_kept": 6588,
+          "entries_window": 6588,
+          "entry_keep_rate": 1.0,
+          "worst_bal": 24099.75,
+          "learner": null,
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 1082,
+                "RW": 2880,
+                "WR": 431,
+                "WW": 2195
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [],
+              "capture_mean": -1.7209
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 785,
+                "RW": 1509,
+                "WR": 728,
+                "WW": 3566
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [],
+              "capture_mean": -1.7209
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 258,
+                "RW": 583,
+                "WR": 1255,
+                "WW": 4492
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [],
+              "capture_mean": -1.7209
+            },
+            "observed_unique_picks": 6588,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "100k": {
+          "wins": 1,
+          "losses": 148,
+          "paths": 149,
+          "path_win_rate": 0.0067,
+          "days_to_12pct_best": 148.6889,
+          "days_to_12pct_median": 148.6889,
+          "days_to_12pct_mean": 148.6889,
+          "trade_win_rate": 0.5765,
+          "trades": 26208,
+          "entries_kept": 6588,
+          "entries_window": 6588,
+          "entry_keep_rate": 1.0,
+          "worst_bal": 96854.35,
+          "learner": null,
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 1082,
+                "RW": 2880,
+                "WR": 431,
+                "WW": 2195
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [],
+              "capture_mean": -1.7209
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 785,
+                "RW": 1509,
+                "WR": 728,
+                "WW": 3566
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [],
+              "capture_mean": -1.7209
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 258,
+                "RW": 583,
+                "WR": 1255,
+                "WW": 4492
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [],
+              "capture_mean": -1.7209
+            },
+            "observed_unique_picks": 6588,
+            "unobserved_unique_picks": 0
+          }
+        }
+      },
+      "buckets_1k": {
+        "1pct": {
+          "pick_right_target": 0.01,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 1077,
+            "RW": 2876,
+            "WR": 432,
+            "WW": 2186
+          },
+          "capture_n": 6256,
+          "low_sample_buckets": [],
+          "capture_mean": -1.7146
+        },
+        "2pct": {
+          "pick_right_target": 0.02,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 784,
+            "RW": 1503,
+            "WR": 725,
+            "WW": 3559
+          },
+          "capture_n": 6256,
+          "low_sample_buckets": [],
+          "capture_mean": -1.7146
+        },
+        "4pct": {
+          "pick_right_target": 0.04,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 257,
+            "RW": 582,
+            "WR": 1252,
+            "WW": 4480
+          },
+          "capture_n": 6256,
+          "low_sample_buckets": [],
+          "capture_mean": -1.7146
+        },
+        "observed_unique_picks": 6571,
+        "unobserved_unique_picks": 0
+      },
+      "audit_100": {
+        "starts": 224,
+        "wins": 23,
+        "losses": 60267,
+        "paths": 60290,
+        "path_win_rate": 0.0004,
+        "days_to_12pct_best": 1.2035,
+        "days_to_12pct_median": 4.2153,
+        "trades": 1258,
+        "trade_wins": 731,
+        "trade_win_rate": 0.5811,
+        "blocked_min_ticket_entries": 188,
+        "min_order_fail_entries": 0,
+        "unfinished_starts": 188,
+        "worst_bal": 93.29,
+        "min_ticket_usd": 100.0,
+        "trade_pct": 99.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      }
+    },
+    "normal": {
+      "version": "baseline_normal_v2",
+      "tiers": {
+        "1k": {
+          "wins": 748,
+          "losses": 2211,
+          "paths": 2959,
+          "path_win_rate": 0.2528,
+          "days_to_12pct_best": 0.5208,
+          "days_to_12pct_median": 11.1542,
+          "days_to_12pct_mean": 12.1373,
+          "trade_win_rate": 0.7075,
+          "trades": 124106,
+          "entries_kept": 6571,
+          "entries_window": 6571,
+          "entry_keep_rate": 1.0,
+          "worst_bal": 956.15,
+          "learner": null,
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 120,
+                "RW": 3833,
+                "WR": 1109,
+                "WW": 1509
+              },
+              "capture_n": 6256,
+              "low_sample_buckets": [],
+              "capture_mean": -0.5869
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 0,
+                "RW": 2287,
+                "WR": 1229,
+                "WW": 3055
+              },
+              "capture_n": 6256,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.5869
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 0,
+                "RW": 839,
+                "WR": 1229,
+                "WW": 4503
+              },
+              "capture_n": 6256,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.5869
+            },
+            "observed_unique_picks": 6571,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "10k": {
+          "wins": 596,
+          "losses": 2372,
+          "paths": 2968,
+          "path_win_rate": 0.2008,
+          "days_to_12pct_best": 1.7875,
+          "days_to_12pct_median": 12.9451,
+          "days_to_12pct_mean": 12.2067,
+          "trade_win_rate": 0.8025,
+          "trades": 163500,
+          "entries_kept": 6588,
+          "entries_window": 6588,
+          "entry_keep_rate": 1.0,
+          "worst_bal": 9612.35,
+          "learner": null,
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 121,
+                "RW": 3841,
+                "WR": 1110,
+                "WW": 1516
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [],
+              "capture_mean": -0.5915
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 0,
+                "RW": 2294,
+                "WR": 1231,
+                "WW": 3063
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.5915
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 0,
+                "RW": 841,
+                "WR": 1231,
+                "WW": 4516
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.5915
+            },
+            "observed_unique_picks": 6588,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "25k": {
+          "wins": 223,
+          "losses": 822,
+          "paths": 1045,
+          "path_win_rate": 0.2134,
+          "days_to_12pct_best": 13.2396,
+          "days_to_12pct_median": 34.6618,
+          "days_to_12pct_mean": 38.6073,
+          "trade_win_rate": 0.8325,
+          "trades": 196627,
+          "entries_kept": 6588,
+          "entries_window": 6588,
+          "entry_keep_rate": 1.0,
+          "worst_bal": 24031.92,
+          "learner": null,
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 121,
+                "RW": 3841,
+                "WR": 1110,
+                "WW": 1516
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [],
+              "capture_mean": -0.5915
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 0,
+                "RW": 2294,
+                "WR": 1231,
+                "WW": 3063
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.5915
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 0,
+                "RW": 841,
+                "WR": 1231,
+                "WW": 4516
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.5915
+            },
+            "observed_unique_picks": 6588,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "100k": {
+          "wins": 0,
+          "losses": 95,
+          "paths": 95,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.8054,
+          "trades": 28382,
+          "entries_kept": 6588,
+          "entries_window": 6588,
+          "entry_keep_rate": 1.0,
+          "worst_bal": 96741.71,
+          "learner": null,
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 121,
+                "RW": 3841,
+                "WR": 1110,
+                "WW": 1516
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [],
+              "capture_mean": -0.5915
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 0,
+                "RW": 2294,
+                "WR": 1231,
+                "WW": 3063
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.5915
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 0,
+                "RW": 841,
+                "WR": 1231,
+                "WW": 4516
+              },
+              "capture_n": 6272,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.5915
+            },
+            "observed_unique_picks": 6588,
+            "unobserved_unique_picks": 0
+          }
+        }
+      },
+      "buckets_1k": {
+        "1pct": {
+          "pick_right_target": 0.01,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 120,
+            "RW": 3833,
+            "WR": 1109,
+            "WW": 1509
+          },
+          "capture_n": 6256,
+          "low_sample_buckets": [],
+          "capture_mean": -0.5869
+        },
+        "2pct": {
+          "pick_right_target": 0.02,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 0,
+            "RW": 2287,
+            "WR": 1229,
+            "WW": 3055
+          },
+          "capture_n": 6256,
+          "low_sample_buckets": [
+            "RR"
+          ],
+          "capture_mean": -0.5869
+        },
+        "4pct": {
+          "pick_right_target": 0.04,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 0,
+            "RW": 839,
+            "WR": 1229,
+            "WW": 4503
+          },
+          "capture_n": 6256,
+          "low_sample_buckets": [
+            "RR"
+          ],
+          "capture_mean": -0.5869
+        },
+        "observed_unique_picks": 6571,
+        "unobserved_unique_picks": 0
+      },
+      "audit_100": {
+        "starts": 224,
+        "wins": 14,
+        "losses": 0,
+        "paths": 14,
+        "path_win_rate": 1.0,
+        "days_to_12pct_best": 1.3181,
+        "days_to_12pct_median": 4.6167,
+        "trades": 1850,
+        "trade_wins": 1336,
+        "trade_win_rate": 0.7222,
+        "blocked_min_ticket_entries": 212,
+        "min_order_fail_entries": 0,
+        "unfinished_starts": 212,
+        "worst_bal": 97.98,
+        "min_ticket_usd": 100.0,
+        "trade_pct": 99.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      }
+    }
+  },
+  "versions": [
+    {
+      "version": "blame_learn_move_normal",
+      "strategy": "blame_learn_move",
+      "exit_set": "normal",
+      "feature": "move15",
+      "step": 0.005,
+      "tiers": {
+        "1k": {
+          "wins": 341,
+          "losses": 516,
+          "paths": 857,
+          "path_win_rate": 0.3979,
+          "days_to_12pct_best": 1.3361,
+          "days_to_12pct_median": 42.3701,
+          "days_to_12pct_mean": 37.6464,
+          "trade_win_rate": 0.538,
+          "trades": 39564,
+          "entries_kept": 1514,
+          "entries_window": 6571,
+          "entry_keep_rate": 0.2304,
+          "worst_bal": 949.43,
+          "learner": {
+            "feature": "move15",
+            "step": 0.005,
+            "picks": 1514,
+            "closed_observed": 1511,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0025,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0125,
+            "updates": 923,
+            "coin_drops": 93,
+            "global_drops": 18,
+            "good_feature_coin_counts": {
+              "ADAUSD": 13,
+              "AVAXUSD": 13,
+              "BTCUSD": 1,
+              "ETHUSD": 3,
+              "HYPEUSD": 21,
+              "NEARUSD": 30,
+              "SOLUSD": 15,
+              "SUIUSD": 13,
+              "TAOUSD": 22,
+              "TRXUSD": 0,
+              "UNIUSD": 19,
+              "XRPUSD": 9,
+              "ZECUSD": 29
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 1032,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "normal_base": 40,
+              "normal_g1_t15": 40,
+              "normal_g2_t2": 40,
+              "normal_g3_t3_h240": 40
+            },
+            "exit_selected": "normal_g1_t15",
+            "exit_switches": 40,
+            "exit_selection_history": [
+              {
+                "day": 137,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 141,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 149,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 152,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 153,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 154,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 156,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 159,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 166,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 168,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 175,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 180,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 185,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 190,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 195,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 196,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 210,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 211,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 214,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 221,
+                "candidate": "normal_g1_t15"
+              }
+            ],
+            "exit_mean_capture": {
+              "normal_base": 0.0752,
+              "normal_g1_t15": 0.1358,
+              "normal_g2_t2": 0.0693,
+              "normal_g3_t3_h240": -0.0056
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 188,
+                "RW": 774,
+                "WR": 89,
+                "WW": 463
+              },
+              "capture_n": 1443,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7068
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 59,
+                "RW": 504,
+                "WR": 218,
+                "WW": 733
+              },
+              "capture_n": 1443,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7068
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 5,
+                "RW": 241,
+                "WR": 272,
+                "WW": 996
+              },
+              "capture_n": 1443,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.7068
+            },
+            "observed_unique_picks": 1514,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "10k": {
+          "wins": 309,
+          "losses": 577,
+          "paths": 886,
+          "path_win_rate": 0.3488,
+          "days_to_12pct_best": 1.8826,
+          "days_to_12pct_median": 39.634,
+          "days_to_12pct_mean": 35.9014,
+          "trade_win_rate": 0.6055,
+          "trades": 46972,
+          "entries_kept": 1556,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.2362,
+          "worst_bal": 9624.55,
+          "learner": {
+            "feature": "move15",
+            "step": 0.005,
+            "picks": 1556,
+            "closed_observed": 1553,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0025,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0125,
+            "updates": 912,
+            "coin_drops": 78,
+            "global_drops": 20,
+            "good_feature_coin_counts": {
+              "ADAUSD": 16,
+              "AVAXUSD": 13,
+              "BTCUSD": 1,
+              "ETHUSD": 3,
+              "HYPEUSD": 22,
+              "NEARUSD": 30,
+              "SOLUSD": 16,
+              "SUIUSD": 8,
+              "TAOUSD": 21,
+              "TRXUSD": 0,
+              "UNIUSD": 15,
+              "XRPUSD": 9,
+              "ZECUSD": 30
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 1032,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "normal_base": 40,
+              "normal_g1_t15": 40,
+              "normal_g2_t2": 40,
+              "normal_g3_t3_h240": 40
+            },
+            "exit_selected": "normal_g1_t15",
+            "exit_switches": 40,
+            "exit_selection_history": [
+              {
+                "day": 131,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 132,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 134,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 137,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 139,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 141,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 149,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 152,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 154,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 156,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 158,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 165,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 166,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 167,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 168,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 170,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 177,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 185,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 195,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 221,
+                "candidate": "normal_g1_t15"
+              }
+            ],
+            "exit_mean_capture": {
+              "normal_base": 0.0137,
+              "normal_g1_t15": 0.036,
+              "normal_g2_t2": 0.032,
+              "normal_g3_t3_h240": -0.0277
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 202,
+                "RW": 794,
+                "WR": 104,
+                "WW": 456
+              },
+              "capture_n": 1483,
+              "low_sample_buckets": [],
+              "capture_mean": -0.6181
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 60,
+                "RW": 523,
+                "WR": 246,
+                "WW": 727
+              },
+              "capture_n": 1483,
+              "low_sample_buckets": [],
+              "capture_mean": -0.6181
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 10,
+                "RW": 226,
+                "WR": 296,
+                "WW": 1024
+              },
+              "capture_n": 1483,
+              "low_sample_buckets": [],
+              "capture_mean": -0.6181
+            },
+            "observed_unique_picks": 1556,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "25k": {
+          "wins": 151,
+          "losses": 218,
+          "paths": 369,
+          "path_win_rate": 0.4092,
+          "days_to_12pct_best": 1.8833,
+          "days_to_12pct_median": 56.7167,
+          "days_to_12pct_mean": 45.0748,
+          "trade_win_rate": 0.6373,
+          "trades": 32369,
+          "entries_kept": 1556,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.2362,
+          "worst_bal": 24170.61,
+          "learner": {
+            "feature": "move15",
+            "step": 0.005,
+            "picks": 1556,
+            "closed_observed": 1553,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0025,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0125,
+            "updates": 912,
+            "coin_drops": 78,
+            "global_drops": 20,
+            "good_feature_coin_counts": {
+              "ADAUSD": 16,
+              "AVAXUSD": 13,
+              "BTCUSD": 1,
+              "ETHUSD": 3,
+              "HYPEUSD": 22,
+              "NEARUSD": 30,
+              "SOLUSD": 16,
+              "SUIUSD": 8,
+              "TAOUSD": 21,
+              "TRXUSD": 0,
+              "UNIUSD": 15,
+              "XRPUSD": 9,
+              "ZECUSD": 30
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 1032,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "normal_base": 40,
+              "normal_g1_t15": 40,
+              "normal_g2_t2": 40,
+              "normal_g3_t3_h240": 40
+            },
+            "exit_selected": "normal_g1_t15",
+            "exit_switches": 40,
+            "exit_selection_history": [
+              {
+                "day": 131,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 132,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 134,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 137,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 139,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 141,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 149,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 152,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 154,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 156,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 158,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 165,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 166,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 167,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 168,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 170,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 177,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 185,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 195,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 221,
+                "candidate": "normal_g1_t15"
+              }
+            ],
+            "exit_mean_capture": {
+              "normal_base": 0.0137,
+              "normal_g1_t15": 0.036,
+              "normal_g2_t2": 0.032,
+              "normal_g3_t3_h240": -0.0277
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 202,
+                "RW": 794,
+                "WR": 104,
+                "WW": 456
+              },
+              "capture_n": 1483,
+              "low_sample_buckets": [],
+              "capture_mean": -0.6181
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 60,
+                "RW": 523,
+                "WR": 246,
+                "WW": 727
+              },
+              "capture_n": 1483,
+              "low_sample_buckets": [],
+              "capture_mean": -0.6181
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 10,
+                "RW": 226,
+                "WR": 296,
+                "WW": 1024
+              },
+              "capture_n": 1483,
+              "low_sample_buckets": [],
+              "capture_mean": -0.6181
+            },
+            "observed_unique_picks": 1556,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "100k": {
+          "wins": 0,
+          "losses": 0,
+          "paths": 0,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.0,
+          "trades": 0,
+          "entries_kept": 1556,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.2362,
+          "worst_bal": 100000.0,
+          "learner": {
+            "feature": "move15",
+            "step": 0.005,
+            "picks": 1556,
+            "closed_observed": 1553,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0025,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0125,
+            "updates": 912,
+            "coin_drops": 78,
+            "global_drops": 20,
+            "good_feature_coin_counts": {
+              "ADAUSD": 16,
+              "AVAXUSD": 13,
+              "BTCUSD": 1,
+              "ETHUSD": 3,
+              "HYPEUSD": 22,
+              "NEARUSD": 30,
+              "SOLUSD": 16,
+              "SUIUSD": 8,
+              "TAOUSD": 21,
+              "TRXUSD": 0,
+              "UNIUSD": 15,
+              "XRPUSD": 9,
+              "ZECUSD": 30
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 1032,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "normal_base": 40,
+              "normal_g1_t15": 40,
+              "normal_g2_t2": 40,
+              "normal_g3_t3_h240": 40
+            },
+            "exit_selected": "normal_g1_t15",
+            "exit_switches": 40,
+            "exit_selection_history": [
+              {
+                "day": 131,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 132,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 134,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 137,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 139,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 141,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 149,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 152,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 154,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 156,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 158,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 165,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 166,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 167,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 168,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 170,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 177,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 185,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 195,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 221,
+                "candidate": "normal_g1_t15"
+              }
+            ],
+            "exit_mean_capture": {
+              "normal_base": 0.0137,
+              "normal_g1_t15": 0.036,
+              "normal_g2_t2": 0.032,
+              "normal_g3_t3_h240": -0.0277
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 202,
+                "RW": 794,
+                "WR": 104,
+                "WW": 456
+              },
+              "capture_n": 1483,
+              "low_sample_buckets": [],
+              "capture_mean": -0.6181
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 60,
+                "RW": 523,
+                "WR": 246,
+                "WW": 727
+              },
+              "capture_n": 1483,
+              "low_sample_buckets": [],
+              "capture_mean": -0.6181
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 10,
+                "RW": 226,
+                "WR": 296,
+                "WW": 1024
+              },
+              "capture_n": 1483,
+              "low_sample_buckets": [],
+              "capture_mean": -0.6181
+            },
+            "observed_unique_picks": 1556,
+            "unobserved_unique_picks": 0
+          }
+        }
+      },
+      "baseline_version": "baseline_normal_v2",
+      "beats_tier1": false,
+      "beats_other_tiers": {
+        "10k": false,
+        "25k": false,
+        "100k": false
+      },
+      "no_collapse_other_tiers": {
+        "10k": false,
+        "25k": false,
+        "100k": true
+      },
+      "passes_guard": false,
+      "wins_delta_1k": -407,
+      "paths_delta_1k": -2102,
+      "median_days_delta_1k": 31.2159,
+      "buckets_1k": {
+        "1pct": {
+          "pick_right_target": 0.01,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 188,
+            "RW": 774,
+            "WR": 89,
+            "WW": 463
+          },
+          "capture_n": 1443,
+          "low_sample_buckets": [],
+          "capture_mean": -0.7068
+        },
+        "2pct": {
+          "pick_right_target": 0.02,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 59,
+            "RW": 504,
+            "WR": 218,
+            "WW": 733
+          },
+          "capture_n": 1443,
+          "low_sample_buckets": [],
+          "capture_mean": -0.7068
+        },
+        "4pct": {
+          "pick_right_target": 0.04,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 5,
+            "RW": 241,
+            "WR": 272,
+            "WW": 996
+          },
+          "capture_n": 1443,
+          "low_sample_buckets": [
+            "RR"
+          ],
+          "capture_mean": -0.7068
+        },
+        "observed_unique_picks": 1514,
+        "unobserved_unique_picks": 0
+      },
+      "audit_100": {
+        "starts": 224,
+        "wins": 32,
+        "losses": 0,
+        "paths": 32,
+        "path_win_rate": 1.0,
+        "days_to_12pct_best": 1.2937,
+        "days_to_12pct_median": 10.6361,
+        "trades": 1361,
+        "trade_wins": 764,
+        "trade_win_rate": 0.5614,
+        "blocked_min_ticket_entries": 221,
+        "min_order_fail_entries": 0,
+        "unfinished_starts": 221,
+        "worst_bal": 97.5,
+        "min_ticket_usd": 100.0,
+        "trade_pct": 99.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      },
+      "gap_checks": {
+        "features_prior_bars_only": true,
+        "labels_folded_only_after_close_and_day_start": true,
+        "pick_and_exit_labels_separated": true,
+        "cost_charged_once": true,
+        "cost_source": "per-coin spread cost in race_grid.Data.cost, subtracted once on exit",
+        "min_exit_tune_samples": 10,
+        "min_drop_samples": 5,
+        "low_bucket_count_flag": 10,
+        "threshold_bounded_with_recovery": true,
+        "merged_rows_dedup_by_version": true,
+        "min_ticket_usd": 100.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      }
+    },
+    {
+      "version": "blame_learn_move_small",
+      "strategy": "blame_learn_move",
+      "exit_set": "small",
+      "feature": "move15",
+      "step": 0.005,
+      "tiers": {
+        "1k": {
+          "wins": 550,
+          "losses": 5252,
+          "paths": 5802,
+          "path_win_rate": 0.0948,
+          "days_to_12pct_best": 1.9167,
+          "days_to_12pct_median": 5.8187,
+          "days_to_12pct_mean": 5.4314,
+          "trade_win_rate": 0.6831,
+          "trades": 36931,
+          "entries_kept": 1684,
+          "entries_window": 6571,
+          "entry_keep_rate": 0.2563,
+          "worst_bal": 936.55,
+          "learner": {
+            "feature": "move15",
+            "step": 0.005,
+            "picks": 1684,
+            "closed_observed": 1678,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0025,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0125,
+            "updates": 1007,
+            "coin_drops": 103,
+            "global_drops": 36,
+            "good_feature_coin_counts": {
+              "ADAUSD": 11,
+              "AVAXUSD": 9,
+              "BTCUSD": 0,
+              "ETHUSD": 7,
+              "HYPEUSD": 22,
+              "NEARUSD": 30,
+              "SOLUSD": 9,
+              "SUIUSD": 15,
+              "TAOUSD": 30,
+              "TRXUSD": 0,
+              "UNIUSD": 28,
+              "XRPUSD": 3,
+              "ZECUSD": 30
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 1281,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "small_base": 40,
+              "small_trail08": 40,
+              "small_arm10_trail08": 40,
+              "small_hold180": 40
+            },
+            "exit_selected": "small_arm10_trail08",
+            "exit_switches": 23,
+            "exit_selection_history": [
+              {
+                "day": 75,
+                "candidate": "small_base"
+              },
+              {
+                "day": 82,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 130,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 131,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 138,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 141,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 142,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 143,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 152,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 153,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 158,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 159,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 162,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 164,
+                "candidate": "small_base"
+              },
+              {
+                "day": 165,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 167,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 184,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 189,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 195,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 196,
+                "candidate": "small_arm10_trail08"
+              }
+            ],
+            "exit_mean_capture": {
+              "small_base": 0.1818,
+              "small_trail08": 0.1425,
+              "small_arm10_trail08": 0.2426,
+              "small_hold180": 0.0022
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 214,
+                "RW": 844,
+                "WR": 115,
+                "WW": 511
+              },
+              "capture_n": 1599,
+              "low_sample_buckets": [],
+              "capture_mean": -1.6189
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 137,
+                "RW": 491,
+                "WR": 192,
+                "WW": 864
+              },
+              "capture_n": 1599,
+              "low_sample_buckets": [],
+              "capture_mean": -1.6189
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 23,
+                "RW": 223,
+                "WR": 306,
+                "WW": 1132
+              },
+              "capture_n": 1599,
+              "low_sample_buckets": [],
+              "capture_mean": -1.6189
+            },
+            "observed_unique_picks": 1684,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "10k": {
+          "wins": 0,
+          "losses": 2471,
+          "paths": 2471,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.6274,
+          "trades": 53605,
+          "entries_kept": 1621,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.2461,
+          "worst_bal": 9520.85,
+          "learner": {
+            "feature": "move15",
+            "step": 0.005,
+            "picks": 1621,
+            "closed_observed": 1616,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0025,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0125,
+            "updates": 971,
+            "coin_drops": 106,
+            "global_drops": 29,
+            "good_feature_coin_counts": {
+              "ADAUSD": 9,
+              "AVAXUSD": 15,
+              "BTCUSD": 0,
+              "ETHUSD": 6,
+              "HYPEUSD": 23,
+              "NEARUSD": 30,
+              "SOLUSD": 2,
+              "SUIUSD": 16,
+              "TAOUSD": 25,
+              "TRXUSD": 0,
+              "UNIUSD": 14,
+              "XRPUSD": 2,
+              "ZECUSD": 30
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 1226,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "small_base": 40,
+              "small_trail08": 40,
+              "small_arm10_trail08": 40,
+              "small_hold180": 40
+            },
+            "exit_selected": "small_arm10_trail08",
+            "exit_switches": 24,
+            "exit_selection_history": [
+              {
+                "day": 72,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 79,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 83,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 84,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 91,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 130,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 131,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 138,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 143,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 153,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 154,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 157,
+                "candidate": "small_base"
+              },
+              {
+                "day": 159,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 161,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 165,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 172,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 175,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 177,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 195,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 196,
+                "candidate": "small_arm10_trail08"
+              }
+            ],
+            "exit_mean_capture": {
+              "small_base": 0.206,
+              "small_trail08": 0.18,
+              "small_arm10_trail08": 0.2612,
+              "small_hold180": 0.064
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 176,
+                "RW": 838,
+                "WR": 107,
+                "WW": 500
+              },
+              "capture_n": 1538,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5442
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 112,
+                "RW": 489,
+                "WR": 171,
+                "WW": 849
+              },
+              "capture_n": 1538,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5442
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 26,
+                "RW": 240,
+                "WR": 257,
+                "WW": 1098
+              },
+              "capture_n": 1538,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5442
+            },
+            "observed_unique_picks": 1621,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "25k": {
+          "wins": 0,
+          "losses": 1230,
+          "paths": 1230,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.6102,
+          "trades": 70521,
+          "entries_kept": 1621,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.2461,
+          "worst_bal": 24100.42,
+          "learner": {
+            "feature": "move15",
+            "step": 0.005,
+            "picks": 1621,
+            "closed_observed": 1616,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0025,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0125,
+            "updates": 971,
+            "coin_drops": 106,
+            "global_drops": 29,
+            "good_feature_coin_counts": {
+              "ADAUSD": 9,
+              "AVAXUSD": 15,
+              "BTCUSD": 0,
+              "ETHUSD": 6,
+              "HYPEUSD": 23,
+              "NEARUSD": 30,
+              "SOLUSD": 2,
+              "SUIUSD": 16,
+              "TAOUSD": 25,
+              "TRXUSD": 0,
+              "UNIUSD": 14,
+              "XRPUSD": 2,
+              "ZECUSD": 30
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 1226,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "small_base": 40,
+              "small_trail08": 40,
+              "small_arm10_trail08": 40,
+              "small_hold180": 40
+            },
+            "exit_selected": "small_arm10_trail08",
+            "exit_switches": 24,
+            "exit_selection_history": [
+              {
+                "day": 72,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 79,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 83,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 84,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 91,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 130,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 131,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 138,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 143,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 153,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 154,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 157,
+                "candidate": "small_base"
+              },
+              {
+                "day": 159,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 161,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 165,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 172,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 175,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 177,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 195,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 196,
+                "candidate": "small_arm10_trail08"
+              }
+            ],
+            "exit_mean_capture": {
+              "small_base": 0.206,
+              "small_trail08": 0.18,
+              "small_arm10_trail08": 0.2612,
+              "small_hold180": 0.064
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 176,
+                "RW": 838,
+                "WR": 107,
+                "WW": 500
+              },
+              "capture_n": 1538,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5442
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 112,
+                "RW": 489,
+                "WR": 171,
+                "WW": 849
+              },
+              "capture_n": 1538,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5442
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 26,
+                "RW": 240,
+                "WR": 257,
+                "WW": 1098
+              },
+              "capture_n": 1538,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5442
+            },
+            "observed_unique_picks": 1621,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "100k": {
+          "wins": 0,
+          "losses": 218,
+          "paths": 218,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.628,
+          "trades": 65029,
+          "entries_kept": 1621,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.2461,
+          "worst_bal": 96843.21,
+          "learner": {
+            "feature": "move15",
+            "step": 0.005,
+            "picks": 1621,
+            "closed_observed": 1616,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0025,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0125,
+            "updates": 971,
+            "coin_drops": 106,
+            "global_drops": 29,
+            "good_feature_coin_counts": {
+              "ADAUSD": 9,
+              "AVAXUSD": 15,
+              "BTCUSD": 0,
+              "ETHUSD": 6,
+              "HYPEUSD": 23,
+              "NEARUSD": 30,
+              "SOLUSD": 2,
+              "SUIUSD": 16,
+              "TAOUSD": 25,
+              "TRXUSD": 0,
+              "UNIUSD": 14,
+              "XRPUSD": 2,
+              "ZECUSD": 30
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 1226,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "small_base": 40,
+              "small_trail08": 40,
+              "small_arm10_trail08": 40,
+              "small_hold180": 40
+            },
+            "exit_selected": "small_arm10_trail08",
+            "exit_switches": 24,
+            "exit_selection_history": [
+              {
+                "day": 72,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 79,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 83,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 84,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 91,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 130,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 131,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 138,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 143,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 153,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 154,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 157,
+                "candidate": "small_base"
+              },
+              {
+                "day": 159,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 161,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 165,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 172,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 175,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 177,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 195,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 196,
+                "candidate": "small_arm10_trail08"
+              }
+            ],
+            "exit_mean_capture": {
+              "small_base": 0.206,
+              "small_trail08": 0.18,
+              "small_arm10_trail08": 0.2612,
+              "small_hold180": 0.064
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 176,
+                "RW": 838,
+                "WR": 107,
+                "WW": 500
+              },
+              "capture_n": 1538,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5442
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 112,
+                "RW": 489,
+                "WR": 171,
+                "WW": 849
+              },
+              "capture_n": 1538,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5442
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 26,
+                "RW": 240,
+                "WR": 257,
+                "WW": 1098
+              },
+              "capture_n": 1538,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5442
+            },
+            "observed_unique_picks": 1621,
+            "unobserved_unique_picks": 0
+          }
+        }
+      },
+      "baseline_version": "baseline_small_v2",
+      "beats_tier1": false,
+      "beats_other_tiers": {
+        "10k": false,
+        "25k": false,
+        "100k": false
+      },
+      "no_collapse_other_tiers": {
+        "10k": false,
+        "25k": false,
+        "100k": false
+      },
+      "passes_guard": false,
+      "wins_delta_1k": -591,
+      "paths_delta_1k": -3008,
+      "median_days_delta_1k": 1.1909,
+      "buckets_1k": {
+        "1pct": {
+          "pick_right_target": 0.01,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 214,
+            "RW": 844,
+            "WR": 115,
+            "WW": 511
+          },
+          "capture_n": 1599,
+          "low_sample_buckets": [],
+          "capture_mean": -1.6189
+        },
+        "2pct": {
+          "pick_right_target": 0.02,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 137,
+            "RW": 491,
+            "WR": 192,
+            "WW": 864
+          },
+          "capture_n": 1599,
+          "low_sample_buckets": [],
+          "capture_mean": -1.6189
+        },
+        "4pct": {
+          "pick_right_target": 0.04,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 23,
+            "RW": 223,
+            "WR": 306,
+            "WW": 1132
+          },
+          "capture_n": 1599,
+          "low_sample_buckets": [],
+          "capture_mean": -1.6189
+        },
+        "observed_unique_picks": 1684,
+        "unobserved_unique_picks": 0
+      },
+      "audit_100": {
+        "starts": 224,
+        "wins": 12,
+        "losses": 13719,
+        "paths": 13731,
+        "path_win_rate": 0.0009,
+        "days_to_12pct_best": 0.9604,
+        "days_to_12pct_median": 5.2028,
+        "trades": 1256,
+        "trade_wins": 833,
+        "trade_win_rate": 0.6632,
+        "blocked_min_ticket_entries": 194,
+        "min_order_fail_entries": 0,
+        "unfinished_starts": 194,
+        "worst_bal": 95.68,
+        "min_ticket_usd": 100.0,
+        "trade_pct": 99.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      },
+      "gap_checks": {
+        "features_prior_bars_only": true,
+        "labels_folded_only_after_close_and_day_start": true,
+        "pick_and_exit_labels_separated": true,
+        "cost_charged_once": true,
+        "cost_source": "per-coin spread cost in race_grid.Data.cost, subtracted once on exit",
+        "min_exit_tune_samples": 10,
+        "min_drop_samples": 5,
+        "low_bucket_count_flag": 10,
+        "threshold_bounded_with_recovery": true,
+        "merged_rows_dedup_by_version": true,
+        "min_ticket_usd": 100.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      }
+    },
+    {
+      "version": "blame_breakout_30_normal",
+      "strategy": "blame_breakout_30",
+      "exit_set": "normal",
+      "feature": "breakout30",
+      "step": 0.001,
+      "tiers": {
+        "1k": {
+          "wins": 121,
+          "losses": 173,
+          "paths": 294,
+          "path_win_rate": 0.4116,
+          "days_to_12pct_best": 27.4021,
+          "days_to_12pct_median": 62.1528,
+          "days_to_12pct_mean": 60.649,
+          "trade_win_rate": 0.5547,
+          "trades": 8987,
+          "entries_kept": 631,
+          "entries_window": 6571,
+          "entry_keep_rate": 0.096,
+          "worst_bal": 961.88,
+          "learner": {
+            "feature": "breakout30",
+            "step": 0.001,
+            "picks": 631,
+            "closed_observed": 630,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0005,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0005,
+            "updates": 642,
+            "coin_drops": 54,
+            "global_drops": 5,
+            "good_feature_coin_counts": {
+              "ADAUSD": 2,
+              "AVAXUSD": 2,
+              "BTCUSD": 0,
+              "ETHUSD": 1,
+              "HYPEUSD": 21,
+              "NEARUSD": 19,
+              "SOLUSD": 1,
+              "SUIUSD": 2,
+              "TAOUSD": 10,
+              "TRXUSD": 0,
+              "UNIUSD": 5,
+              "XRPUSD": 0,
+              "ZECUSD": 17
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 336,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "normal_base": 40,
+              "normal_g1_t15": 40,
+              "normal_g2_t2": 40,
+              "normal_g3_t3_h240": 40
+            },
+            "exit_selected": "normal_g2_t2",
+            "exit_switches": 28,
+            "exit_selection_history": [
+              {
+                "day": 60,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 72,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 74,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 77,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 89,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 94,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 103,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 121,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 122,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 134,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 138,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 142,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 151,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 152,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 154,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 156,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 157,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 160,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 161,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 216,
+                "candidate": "normal_g2_t2"
+              }
+            ],
+            "exit_mean_capture": {
+              "normal_base": -0.0232,
+              "normal_g1_t15": 0.0808,
+              "normal_g2_t2": 0.1465,
+              "normal_g3_t3_h240": -0.043
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 80,
+                "RW": 285,
+                "WR": 47,
+                "WW": 219
+              },
+              "capture_n": 597,
+              "low_sample_buckets": [],
+              "capture_mean": -0.6769
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 32,
+                "RW": 175,
+                "WR": 95,
+                "WW": 329
+              },
+              "capture_n": 597,
+              "low_sample_buckets": [],
+              "capture_mean": -0.6769
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 2,
+                "RW": 59,
+                "WR": 125,
+                "WW": 445
+              },
+              "capture_n": 597,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.6769
+            },
+            "observed_unique_picks": 631,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "10k": {
+          "wins": 0,
+          "losses": 444,
+          "paths": 444,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.4909,
+          "trades": 26483,
+          "entries_kept": 619,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.094,
+          "worst_bal": 9618.17,
+          "learner": {
+            "feature": "breakout30",
+            "step": 0.001,
+            "picks": 619,
+            "closed_observed": 618,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0,
+            "updates": 663,
+            "coin_drops": 67,
+            "global_drops": 11,
+            "good_feature_coin_counts": {
+              "ADAUSD": 1,
+              "AVAXUSD": 2,
+              "BTCUSD": 0,
+              "ETHUSD": 2,
+              "HYPEUSD": 11,
+              "NEARUSD": 28,
+              "SOLUSD": 1,
+              "SUIUSD": 0,
+              "TAOUSD": 12,
+              "TRXUSD": 0,
+              "UNIUSD": 13,
+              "XRPUSD": 0,
+              "ZECUSD": 23
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 370,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "normal_base": 40,
+              "normal_g1_t15": 40,
+              "normal_g2_t2": 40,
+              "normal_g3_t3_h240": 40
+            },
+            "exit_selected": "normal_g1_t15",
+            "exit_switches": 30,
+            "exit_selection_history": [
+              {
+                "day": 84,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 94,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 96,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 98,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 100,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 109,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 122,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 129,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 142,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 147,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 148,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 149,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 151,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 152,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 153,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 154,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 155,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 156,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 160,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 161,
+                "candidate": "normal_g1_t15"
+              }
+            ],
+            "exit_mean_capture": {
+              "normal_base": 0.0339,
+              "normal_g1_t15": 0.163,
+              "normal_g2_t2": 0.0697,
+              "normal_g3_t3_h240": -0.0447
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 93,
+                "RW": 253,
+                "WR": 44,
+                "WW": 229
+              },
+              "capture_n": 585,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7783
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 28,
+                "RW": 173,
+                "WR": 109,
+                "WW": 309
+              },
+              "capture_n": 585,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7783
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 5,
+                "RW": 63,
+                "WR": 132,
+                "WW": 419
+              },
+              "capture_n": 585,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.7783
+            },
+            "observed_unique_picks": 619,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "25k": {
+          "wins": 0,
+          "losses": 180,
+          "paths": 180,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.493,
+          "trades": 13411,
+          "entries_kept": 619,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.094,
+          "worst_bal": 24141.9,
+          "learner": {
+            "feature": "breakout30",
+            "step": 0.001,
+            "picks": 619,
+            "closed_observed": 618,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0,
+            "updates": 663,
+            "coin_drops": 67,
+            "global_drops": 11,
+            "good_feature_coin_counts": {
+              "ADAUSD": 1,
+              "AVAXUSD": 2,
+              "BTCUSD": 0,
+              "ETHUSD": 2,
+              "HYPEUSD": 11,
+              "NEARUSD": 28,
+              "SOLUSD": 1,
+              "SUIUSD": 0,
+              "TAOUSD": 12,
+              "TRXUSD": 0,
+              "UNIUSD": 13,
+              "XRPUSD": 0,
+              "ZECUSD": 23
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 370,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "normal_base": 40,
+              "normal_g1_t15": 40,
+              "normal_g2_t2": 40,
+              "normal_g3_t3_h240": 40
+            },
+            "exit_selected": "normal_g1_t15",
+            "exit_switches": 30,
+            "exit_selection_history": [
+              {
+                "day": 84,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 94,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 96,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 98,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 100,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 109,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 122,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 129,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 142,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 147,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 148,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 149,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 151,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 152,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 153,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 154,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 155,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 156,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 160,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 161,
+                "candidate": "normal_g1_t15"
+              }
+            ],
+            "exit_mean_capture": {
+              "normal_base": 0.0339,
+              "normal_g1_t15": 0.163,
+              "normal_g2_t2": 0.0697,
+              "normal_g3_t3_h240": -0.0447
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 93,
+                "RW": 253,
+                "WR": 44,
+                "WW": 229
+              },
+              "capture_n": 585,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7783
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 28,
+                "RW": 173,
+                "WR": 109,
+                "WW": 309
+              },
+              "capture_n": 585,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7783
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 5,
+                "RW": 63,
+                "WR": 132,
+                "WW": 419
+              },
+              "capture_n": 585,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.7783
+            },
+            "observed_unique_picks": 619,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "100k": {
+          "wins": 0,
+          "losses": 0,
+          "paths": 0,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.0,
+          "trades": 0,
+          "entries_kept": 619,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.094,
+          "worst_bal": 100000.0,
+          "learner": {
+            "feature": "breakout30",
+            "step": 0.001,
+            "picks": 619,
+            "closed_observed": 618,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0,
+            "updates": 663,
+            "coin_drops": 67,
+            "global_drops": 11,
+            "good_feature_coin_counts": {
+              "ADAUSD": 1,
+              "AVAXUSD": 2,
+              "BTCUSD": 0,
+              "ETHUSD": 2,
+              "HYPEUSD": 11,
+              "NEARUSD": 28,
+              "SOLUSD": 1,
+              "SUIUSD": 0,
+              "TAOUSD": 12,
+              "TRXUSD": 0,
+              "UNIUSD": 13,
+              "XRPUSD": 0,
+              "ZECUSD": 23
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 370,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "normal_base": 40,
+              "normal_g1_t15": 40,
+              "normal_g2_t2": 40,
+              "normal_g3_t3_h240": 40
+            },
+            "exit_selected": "normal_g1_t15",
+            "exit_switches": 30,
+            "exit_selection_history": [
+              {
+                "day": 84,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 94,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 96,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 98,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 100,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 109,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 122,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 129,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 142,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 147,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 148,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 149,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 151,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 152,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 153,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 154,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 155,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 156,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 160,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 161,
+                "candidate": "normal_g1_t15"
+              }
+            ],
+            "exit_mean_capture": {
+              "normal_base": 0.0339,
+              "normal_g1_t15": 0.163,
+              "normal_g2_t2": 0.0697,
+              "normal_g3_t3_h240": -0.0447
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 93,
+                "RW": 253,
+                "WR": 44,
+                "WW": 229
+              },
+              "capture_n": 585,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7783
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 28,
+                "RW": 173,
+                "WR": 109,
+                "WW": 309
+              },
+              "capture_n": 585,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7783
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 5,
+                "RW": 63,
+                "WR": 132,
+                "WW": 419
+              },
+              "capture_n": 585,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.7783
+            },
+            "observed_unique_picks": 619,
+            "unobserved_unique_picks": 0
+          }
+        }
+      },
+      "baseline_version": "baseline_normal_v2",
+      "beats_tier1": false,
+      "beats_other_tiers": {
+        "10k": false,
+        "25k": false,
+        "100k": false
+      },
+      "no_collapse_other_tiers": {
+        "10k": false,
+        "25k": false,
+        "100k": true
+      },
+      "passes_guard": false,
+      "wins_delta_1k": -627,
+      "paths_delta_1k": -2665,
+      "median_days_delta_1k": 50.9986,
+      "buckets_1k": {
+        "1pct": {
+          "pick_right_target": 0.01,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 80,
+            "RW": 285,
+            "WR": 47,
+            "WW": 219
+          },
+          "capture_n": 597,
+          "low_sample_buckets": [],
+          "capture_mean": -0.6769
+        },
+        "2pct": {
+          "pick_right_target": 0.02,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 32,
+            "RW": 175,
+            "WR": 95,
+            "WW": 329
+          },
+          "capture_n": 597,
+          "low_sample_buckets": [],
+          "capture_mean": -0.6769
+        },
+        "4pct": {
+          "pick_right_target": 0.04,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 2,
+            "RW": 59,
+            "WR": 125,
+            "WW": 445
+          },
+          "capture_n": 597,
+          "low_sample_buckets": [
+            "RR"
+          ],
+          "capture_mean": -0.6769
+        },
+        "observed_unique_picks": 631,
+        "unobserved_unique_picks": 0
+      },
+      "audit_100": {
+        "starts": 224,
+        "wins": 6,
+        "losses": 0,
+        "paths": 6,
+        "path_win_rate": 1.0,
+        "days_to_12pct_best": 17.8903,
+        "days_to_12pct_median": 32.2951,
+        "trades": 1356,
+        "trade_wins": 717,
+        "trade_win_rate": 0.5288,
+        "blocked_min_ticket_entries": 205,
+        "min_order_fail_entries": 0,
+        "unfinished_starts": 205,
+        "worst_bal": 98.52,
+        "min_ticket_usd": 100.0,
+        "trade_pct": 99.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      },
+      "gap_checks": {
+        "features_prior_bars_only": true,
+        "labels_folded_only_after_close_and_day_start": true,
+        "pick_and_exit_labels_separated": true,
+        "cost_charged_once": true,
+        "cost_source": "per-coin spread cost in race_grid.Data.cost, subtracted once on exit",
+        "min_exit_tune_samples": 10,
+        "min_drop_samples": 5,
+        "low_bucket_count_flag": 10,
+        "threshold_bounded_with_recovery": true,
+        "merged_rows_dedup_by_version": true,
+        "min_ticket_usd": 100.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      }
+    },
+    {
+      "version": "blame_breakout_60_normal",
+      "strategy": "blame_breakout_60",
+      "exit_set": "normal",
+      "feature": "breakout60",
+      "step": 0.001,
+      "tiers": {
+        "1k": {
+          "wins": 0,
+          "losses": 538,
+          "paths": 538,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.2981,
+          "trades": 6890,
+          "entries_kept": 222,
+          "entries_window": 6571,
+          "entry_keep_rate": 0.0338,
+          "worst_bal": 960.76,
+          "learner": {
+            "feature": "breakout60",
+            "step": 0.001,
+            "picks": 222,
+            "closed_observed": 222,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0005,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0005,
+            "updates": 367,
+            "coin_drops": 23,
+            "global_drops": 2,
+            "good_feature_coin_counts": {
+              "ADAUSD": 0,
+              "AVAXUSD": 0,
+              "BTCUSD": 0,
+              "ETHUSD": 0,
+              "HYPEUSD": 3,
+              "NEARUSD": 4,
+              "SOLUSD": 0,
+              "SUIUSD": 1,
+              "TAOUSD": 7,
+              "TRXUSD": 0,
+              "UNIUSD": 2,
+              "XRPUSD": 0,
+              "ZECUSD": 6
+            },
+            "good_feature_global_count": 23,
+            "repeat_picks": 80,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "normal_base": 40,
+              "normal_g1_t15": 40,
+              "normal_g2_t2": 40,
+              "normal_g3_t3_h240": 40
+            },
+            "exit_selected": "normal_g1_t15",
+            "exit_switches": 15,
+            "exit_selection_history": [
+              {
+                "day": 34,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 35,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 36,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 47,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 60,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 63,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 89,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 109,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 129,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 138,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 151,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 152,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 157,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 160,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 162,
+                "candidate": "normal_g1_t15"
+              }
+            ],
+            "exit_mean_capture": {
+              "normal_base": 0.0129,
+              "normal_g1_t15": 0.1214,
+              "normal_g2_t2": 0.0787,
+              "normal_g3_t3_h240": 0.0044
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 23,
+                "RW": 93,
+                "WR": 19,
+                "WW": 87
+              },
+              "capture_n": 210,
+              "low_sample_buckets": [],
+              "capture_mean": -1.114
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 5,
+                "RW": 59,
+                "WR": 37,
+                "WW": 121
+              },
+              "capture_n": 210,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -1.114
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 0,
+                "RW": 23,
+                "WR": 42,
+                "WW": 157
+              },
+              "capture_n": 210,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -1.114
+            },
+            "observed_unique_picks": 222,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "10k": {
+          "wins": 0,
+          "losses": 642,
+          "paths": 642,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.4864,
+          "trades": 21776,
+          "entries_kept": 392,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.0595,
+          "worst_bal": 9621.08,
+          "learner": {
+            "feature": "breakout60",
+            "step": 0.001,
+            "picks": 392,
+            "closed_observed": 392,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0005,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0005,
+            "updates": 507,
+            "coin_drops": 31,
+            "global_drops": 10,
+            "good_feature_coin_counts": {
+              "ADAUSD": 1,
+              "AVAXUSD": 8,
+              "BTCUSD": 0,
+              "ETHUSD": 1,
+              "HYPEUSD": 7,
+              "NEARUSD": 5,
+              "SOLUSD": 1,
+              "SUIUSD": 3,
+              "TAOUSD": 5,
+              "TRXUSD": 0,
+              "UNIUSD": 16,
+              "XRPUSD": 2,
+              "ZECUSD": 10
+            },
+            "good_feature_global_count": 59,
+            "repeat_picks": 258,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "normal_base": 40,
+              "normal_g1_t15": 40,
+              "normal_g2_t2": 40,
+              "normal_g3_t3_h240": 40
+            },
+            "exit_selected": "normal_g2_t2",
+            "exit_switches": 26,
+            "exit_selection_history": [
+              {
+                "day": 126,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 129,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 138,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 139,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 141,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 142,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 149,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 152,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 153,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 155,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 156,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 160,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 161,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 165,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 166,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 167,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 168,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 184,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 196,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 201,
+                "candidate": "normal_g2_t2"
+              }
+            ],
+            "exit_mean_capture": {
+              "normal_base": 0.0045,
+              "normal_g1_t15": 0.1158,
+              "normal_g2_t2": 0.1178,
+              "normal_g3_t3_h240": -0.0055
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 59,
+                "RW": 174,
+                "WR": 24,
+                "WW": 135
+              },
+              "capture_n": 379,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7935
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 10,
+                "RW": 119,
+                "WR": 73,
+                "WW": 190
+              },
+              "capture_n": 379,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7935
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 2,
+                "RW": 40,
+                "WR": 81,
+                "WW": 269
+              },
+              "capture_n": 379,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.7935
+            },
+            "observed_unique_picks": 392,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "25k": {
+          "wins": 0,
+          "losses": 93,
+          "paths": 93,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.4743,
+          "trades": 4938,
+          "entries_kept": 392,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.0595,
+          "worst_bal": 24023.14,
+          "learner": {
+            "feature": "breakout60",
+            "step": 0.001,
+            "picks": 392,
+            "closed_observed": 392,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0005,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0005,
+            "updates": 507,
+            "coin_drops": 31,
+            "global_drops": 10,
+            "good_feature_coin_counts": {
+              "ADAUSD": 1,
+              "AVAXUSD": 8,
+              "BTCUSD": 0,
+              "ETHUSD": 1,
+              "HYPEUSD": 7,
+              "NEARUSD": 5,
+              "SOLUSD": 1,
+              "SUIUSD": 3,
+              "TAOUSD": 5,
+              "TRXUSD": 0,
+              "UNIUSD": 16,
+              "XRPUSD": 2,
+              "ZECUSD": 10
+            },
+            "good_feature_global_count": 59,
+            "repeat_picks": 258,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "normal_base": 40,
+              "normal_g1_t15": 40,
+              "normal_g2_t2": 40,
+              "normal_g3_t3_h240": 40
+            },
+            "exit_selected": "normal_g2_t2",
+            "exit_switches": 26,
+            "exit_selection_history": [
+              {
+                "day": 126,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 129,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 138,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 139,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 141,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 142,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 149,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 152,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 153,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 155,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 156,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 160,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 161,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 165,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 166,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 167,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 168,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 184,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 196,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 201,
+                "candidate": "normal_g2_t2"
+              }
+            ],
+            "exit_mean_capture": {
+              "normal_base": 0.0045,
+              "normal_g1_t15": 0.1158,
+              "normal_g2_t2": 0.1178,
+              "normal_g3_t3_h240": -0.0055
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 59,
+                "RW": 174,
+                "WR": 24,
+                "WW": 135
+              },
+              "capture_n": 379,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7935
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 10,
+                "RW": 119,
+                "WR": 73,
+                "WW": 190
+              },
+              "capture_n": 379,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7935
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 2,
+                "RW": 40,
+                "WR": 81,
+                "WW": 269
+              },
+              "capture_n": 379,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.7935
+            },
+            "observed_unique_picks": 392,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "100k": {
+          "wins": 0,
+          "losses": 0,
+          "paths": 0,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.0,
+          "trades": 0,
+          "entries_kept": 392,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.0595,
+          "worst_bal": 100000.0,
+          "learner": {
+            "feature": "breakout60",
+            "step": 0.001,
+            "picks": 392,
+            "closed_observed": 392,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0005,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0005,
+            "updates": 507,
+            "coin_drops": 31,
+            "global_drops": 10,
+            "good_feature_coin_counts": {
+              "ADAUSD": 1,
+              "AVAXUSD": 8,
+              "BTCUSD": 0,
+              "ETHUSD": 1,
+              "HYPEUSD": 7,
+              "NEARUSD": 5,
+              "SOLUSD": 1,
+              "SUIUSD": 3,
+              "TAOUSD": 5,
+              "TRXUSD": 0,
+              "UNIUSD": 16,
+              "XRPUSD": 2,
+              "ZECUSD": 10
+            },
+            "good_feature_global_count": 59,
+            "repeat_picks": 258,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "normal_base": 40,
+              "normal_g1_t15": 40,
+              "normal_g2_t2": 40,
+              "normal_g3_t3_h240": 40
+            },
+            "exit_selected": "normal_g2_t2",
+            "exit_switches": 26,
+            "exit_selection_history": [
+              {
+                "day": 126,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 129,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 138,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 139,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 141,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 142,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 149,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 152,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 153,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 155,
+                "candidate": "normal_base"
+              },
+              {
+                "day": 156,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 160,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 161,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 165,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 166,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 167,
+                "candidate": "normal_g3_t3_h240"
+              },
+              {
+                "day": 168,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 184,
+                "candidate": "normal_g2_t2"
+              },
+              {
+                "day": 196,
+                "candidate": "normal_g1_t15"
+              },
+              {
+                "day": 201,
+                "candidate": "normal_g2_t2"
+              }
+            ],
+            "exit_mean_capture": {
+              "normal_base": 0.0045,
+              "normal_g1_t15": 0.1158,
+              "normal_g2_t2": 0.1178,
+              "normal_g3_t3_h240": -0.0055
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 59,
+                "RW": 174,
+                "WR": 24,
+                "WW": 135
+              },
+              "capture_n": 379,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7935
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 10,
+                "RW": 119,
+                "WR": 73,
+                "WW": 190
+              },
+              "capture_n": 379,
+              "low_sample_buckets": [],
+              "capture_mean": -0.7935
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 2,
+                "RW": 40,
+                "WR": 81,
+                "WW": 269
+              },
+              "capture_n": 379,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -0.7935
+            },
+            "observed_unique_picks": 392,
+            "unobserved_unique_picks": 0
+          }
+        }
+      },
+      "baseline_version": "baseline_normal_v2",
+      "beats_tier1": false,
+      "beats_other_tiers": {
+        "10k": false,
+        "25k": false,
+        "100k": false
+      },
+      "no_collapse_other_tiers": {
+        "10k": false,
+        "25k": false,
+        "100k": true
+      },
+      "passes_guard": false,
+      "wins_delta_1k": -748,
+      "paths_delta_1k": -2421,
+      "median_days_delta_1k": null,
+      "buckets_1k": {
+        "1pct": {
+          "pick_right_target": 0.01,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 23,
+            "RW": 93,
+            "WR": 19,
+            "WW": 87
+          },
+          "capture_n": 210,
+          "low_sample_buckets": [],
+          "capture_mean": -1.114
+        },
+        "2pct": {
+          "pick_right_target": 0.02,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 5,
+            "RW": 59,
+            "WR": 37,
+            "WW": 121
+          },
+          "capture_n": 210,
+          "low_sample_buckets": [
+            "RR"
+          ],
+          "capture_mean": -1.114
+        },
+        "4pct": {
+          "pick_right_target": 0.04,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 0,
+            "RW": 23,
+            "WR": 42,
+            "WW": 157
+          },
+          "capture_n": 210,
+          "low_sample_buckets": [
+            "RR"
+          ],
+          "capture_mean": -1.114
+        },
+        "observed_unique_picks": 222,
+        "unobserved_unique_picks": 0
+      },
+      "audit_100": {
+        "starts": 224,
+        "wins": 0,
+        "losses": 0,
+        "paths": 0,
+        "path_win_rate": 0.0,
+        "days_to_12pct_best": null,
+        "days_to_12pct_median": null,
+        "trades": 554,
+        "trade_wins": 234,
+        "trade_win_rate": 0.4224,
+        "blocked_min_ticket_entries": 203,
+        "min_order_fail_entries": 0,
+        "unfinished_starts": 203,
+        "worst_bal": 98.51,
+        "min_ticket_usd": 100.0,
+        "trade_pct": 99.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      },
+      "gap_checks": {
+        "features_prior_bars_only": true,
+        "labels_folded_only_after_close_and_day_start": true,
+        "pick_and_exit_labels_separated": true,
+        "cost_charged_once": true,
+        "cost_source": "per-coin spread cost in race_grid.Data.cost, subtracted once on exit",
+        "min_exit_tune_samples": 10,
+        "min_drop_samples": 5,
+        "low_bucket_count_flag": 10,
+        "threshold_bounded_with_recovery": true,
+        "merged_rows_dedup_by_version": true,
+        "min_ticket_usd": 100.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      }
+    },
+    {
+      "version": "blame_breakout_30_small",
+      "strategy": "blame_breakout_30",
+      "exit_set": "small",
+      "feature": "breakout30",
+      "step": 0.001,
+      "tiers": {
+        "1k": {
+          "wins": 126,
+          "losses": 1762,
+          "paths": 1888,
+          "path_win_rate": 0.0667,
+          "days_to_12pct_best": 8.9028,
+          "days_to_12pct_median": 58.425,
+          "days_to_12pct_mean": 48.7336,
+          "trade_win_rate": 0.6326,
+          "trades": 16622,
+          "entries_kept": 556,
+          "entries_window": 6571,
+          "entry_keep_rate": 0.0846,
+          "worst_bal": 939.43,
+          "learner": {
+            "feature": "breakout30",
+            "step": 0.001,
+            "picks": 556,
+            "closed_observed": 555,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0005,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0005,
+            "updates": 573,
+            "coin_drops": 42,
+            "global_drops": 8,
+            "good_feature_coin_counts": {
+              "ADAUSD": 1,
+              "AVAXUSD": 2,
+              "BTCUSD": 0,
+              "ETHUSD": 0,
+              "HYPEUSD": 5,
+              "NEARUSD": 27,
+              "SOLUSD": 1,
+              "SUIUSD": 4,
+              "TAOUSD": 10,
+              "TRXUSD": 0,
+              "UNIUSD": 7,
+              "XRPUSD": 1,
+              "ZECUSD": 18
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 294,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "small_base": 40,
+              "small_trail08": 40,
+              "small_arm10_trail08": 40,
+              "small_hold180": 40
+            },
+            "exit_selected": "small_arm10_trail08",
+            "exit_switches": 15,
+            "exit_selection_history": [
+              {
+                "day": 14,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 113,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 126,
+                "candidate": "small_base"
+              },
+              {
+                "day": 129,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 138,
+                "candidate": "small_base"
+              },
+              {
+                "day": 139,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 142,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 153,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 154,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 162,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 168,
+                "candidate": "small_base"
+              },
+              {
+                "day": 176,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 177,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 196,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 210,
+                "candidate": "small_arm10_trail08"
+              }
+            ],
+            "exit_mean_capture": {
+              "small_base": 0.0878,
+              "small_trail08": 0.0962,
+              "small_arm10_trail08": 0.2449,
+              "small_hold180": 0.1602
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 76,
+                "RW": 246,
+                "WR": 44,
+                "WW": 190
+              },
+              "capture_n": 520,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5678
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 50,
+                "RW": 137,
+                "WR": 70,
+                "WW": 299
+              },
+              "capture_n": 520,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5678
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 11,
+                "RW": 43,
+                "WR": 109,
+                "WW": 393
+              },
+              "capture_n": 520,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5678
+            },
+            "observed_unique_picks": 556,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "10k": {
+          "wins": 126,
+          "losses": 1196,
+          "paths": 1322,
+          "path_win_rate": 0.0953,
+          "days_to_12pct_best": 27.8771,
+          "days_to_12pct_median": 70.8111,
+          "days_to_12pct_mean": 62.3739,
+          "trade_win_rate": 0.6431,
+          "trades": 24246,
+          "entries_kept": 592,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.0899,
+          "worst_bal": 9552.2,
+          "learner": {
+            "feature": "breakout30",
+            "step": 0.001,
+            "picks": 592,
+            "closed_observed": 591,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0,
+            "updates": 601,
+            "coin_drops": 50,
+            "global_drops": 5,
+            "good_feature_coin_counts": {
+              "ADAUSD": 0,
+              "AVAXUSD": 2,
+              "BTCUSD": 0,
+              "ETHUSD": 1,
+              "HYPEUSD": 5,
+              "NEARUSD": 28,
+              "SOLUSD": 2,
+              "SUIUSD": 3,
+              "TAOUSD": 5,
+              "TRXUSD": 0,
+              "UNIUSD": 7,
+              "XRPUSD": 1,
+              "ZECUSD": 21
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 302,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "small_base": 40,
+              "small_trail08": 40,
+              "small_arm10_trail08": 40,
+              "small_hold180": 40
+            },
+            "exit_selected": "small_arm10_trail08",
+            "exit_switches": 14,
+            "exit_selection_history": [
+              {
+                "day": 14,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 29,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 34,
+                "candidate": "small_base"
+              },
+              {
+                "day": 36,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 126,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 128,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 138,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 142,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 145,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 151,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 152,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 153,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 170,
+                "candidate": "small_base"
+              },
+              {
+                "day": 176,
+                "candidate": "small_arm10_trail08"
+              }
+            ],
+            "exit_mean_capture": {
+              "small_base": 0.0576,
+              "small_trail08": 0.0664,
+              "small_arm10_trail08": 0.2378,
+              "small_hold180": 0.0583
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 75,
+                "RW": 272,
+                "WR": 48,
+                "WW": 197
+              },
+              "capture_n": 553,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5394
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 54,
+                "RW": 139,
+                "WR": 69,
+                "WW": 330
+              },
+              "capture_n": 553,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5394
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 14,
+                "RW": 42,
+                "WR": 109,
+                "WW": 427
+              },
+              "capture_n": 553,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5394
+            },
+            "observed_unique_picks": 592,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "25k": {
+          "wins": 0,
+          "losses": 449,
+          "paths": 449,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.6119,
+          "trades": 25104,
+          "entries_kept": 592,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.0899,
+          "worst_bal": 24069.8,
+          "learner": {
+            "feature": "breakout30",
+            "step": 0.001,
+            "picks": 592,
+            "closed_observed": 591,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0,
+            "updates": 601,
+            "coin_drops": 50,
+            "global_drops": 5,
+            "good_feature_coin_counts": {
+              "ADAUSD": 0,
+              "AVAXUSD": 2,
+              "BTCUSD": 0,
+              "ETHUSD": 1,
+              "HYPEUSD": 5,
+              "NEARUSD": 28,
+              "SOLUSD": 2,
+              "SUIUSD": 3,
+              "TAOUSD": 5,
+              "TRXUSD": 0,
+              "UNIUSD": 7,
+              "XRPUSD": 1,
+              "ZECUSD": 21
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 302,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "small_base": 40,
+              "small_trail08": 40,
+              "small_arm10_trail08": 40,
+              "small_hold180": 40
+            },
+            "exit_selected": "small_arm10_trail08",
+            "exit_switches": 14,
+            "exit_selection_history": [
+              {
+                "day": 14,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 29,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 34,
+                "candidate": "small_base"
+              },
+              {
+                "day": 36,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 126,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 128,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 138,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 142,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 145,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 151,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 152,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 153,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 170,
+                "candidate": "small_base"
+              },
+              {
+                "day": 176,
+                "candidate": "small_arm10_trail08"
+              }
+            ],
+            "exit_mean_capture": {
+              "small_base": 0.0576,
+              "small_trail08": 0.0664,
+              "small_arm10_trail08": 0.2378,
+              "small_hold180": 0.0583
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 75,
+                "RW": 272,
+                "WR": 48,
+                "WW": 197
+              },
+              "capture_n": 553,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5394
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 54,
+                "RW": 139,
+                "WR": 69,
+                "WW": 330
+              },
+              "capture_n": 553,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5394
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 14,
+                "RW": 42,
+                "WR": 109,
+                "WW": 427
+              },
+              "capture_n": 553,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5394
+            },
+            "observed_unique_picks": 592,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "100k": {
+          "wins": 0,
+          "losses": 43,
+          "paths": 43,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.6101,
+          "trades": 11245,
+          "entries_kept": 592,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.0899,
+          "worst_bal": 96859.74,
+          "learner": {
+            "feature": "breakout30",
+            "step": 0.001,
+            "picks": 592,
+            "closed_observed": 591,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0,
+            "updates": 601,
+            "coin_drops": 50,
+            "global_drops": 5,
+            "good_feature_coin_counts": {
+              "ADAUSD": 0,
+              "AVAXUSD": 2,
+              "BTCUSD": 0,
+              "ETHUSD": 1,
+              "HYPEUSD": 5,
+              "NEARUSD": 28,
+              "SOLUSD": 2,
+              "SUIUSD": 3,
+              "TAOUSD": 5,
+              "TRXUSD": 0,
+              "UNIUSD": 7,
+              "XRPUSD": 1,
+              "ZECUSD": 21
+            },
+            "good_feature_global_count": 60,
+            "repeat_picks": 302,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "small_base": 40,
+              "small_trail08": 40,
+              "small_arm10_trail08": 40,
+              "small_hold180": 40
+            },
+            "exit_selected": "small_arm10_trail08",
+            "exit_switches": 14,
+            "exit_selection_history": [
+              {
+                "day": 14,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 29,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 34,
+                "candidate": "small_base"
+              },
+              {
+                "day": 36,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 126,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 128,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 138,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 142,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 145,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 151,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 152,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 153,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 170,
+                "candidate": "small_base"
+              },
+              {
+                "day": 176,
+                "candidate": "small_arm10_trail08"
+              }
+            ],
+            "exit_mean_capture": {
+              "small_base": 0.0576,
+              "small_trail08": 0.0664,
+              "small_arm10_trail08": 0.2378,
+              "small_hold180": 0.0583
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 75,
+                "RW": 272,
+                "WR": 48,
+                "WW": 197
+              },
+              "capture_n": 553,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5394
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 54,
+                "RW": 139,
+                "WR": 69,
+                "WW": 330
+              },
+              "capture_n": 553,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5394
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 14,
+                "RW": 42,
+                "WR": 109,
+                "WW": 427
+              },
+              "capture_n": 553,
+              "low_sample_buckets": [],
+              "capture_mean": -1.5394
+            },
+            "observed_unique_picks": 592,
+            "unobserved_unique_picks": 0
+          }
+        }
+      },
+      "baseline_version": "baseline_small_v2",
+      "beats_tier1": false,
+      "beats_other_tiers": {
+        "10k": false,
+        "25k": false,
+        "100k": false
+      },
+      "no_collapse_other_tiers": {
+        "10k": false,
+        "25k": false,
+        "100k": false
+      },
+      "passes_guard": false,
+      "wins_delta_1k": -1015,
+      "paths_delta_1k": -6922,
+      "median_days_delta_1k": 53.7972,
+      "buckets_1k": {
+        "1pct": {
+          "pick_right_target": 0.01,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 76,
+            "RW": 246,
+            "WR": 44,
+            "WW": 190
+          },
+          "capture_n": 520,
+          "low_sample_buckets": [],
+          "capture_mean": -1.5678
+        },
+        "2pct": {
+          "pick_right_target": 0.02,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 50,
+            "RW": 137,
+            "WR": 70,
+            "WW": 299
+          },
+          "capture_n": 520,
+          "low_sample_buckets": [],
+          "capture_mean": -1.5678
+        },
+        "4pct": {
+          "pick_right_target": 0.04,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 11,
+            "RW": 43,
+            "WR": 109,
+            "WW": 393
+          },
+          "capture_n": 520,
+          "low_sample_buckets": [],
+          "capture_mean": -1.5678
+        },
+        "observed_unique_picks": 556,
+        "unobserved_unique_picks": 0
+      },
+      "audit_100": {
+        "starts": 224,
+        "wins": 4,
+        "losses": 3535,
+        "paths": 3539,
+        "path_win_rate": 0.0011,
+        "days_to_12pct_best": 8.9028,
+        "days_to_12pct_median": 10.4028,
+        "trades": 1034,
+        "trade_wins": 642,
+        "trade_win_rate": 0.6209,
+        "blocked_min_ticket_entries": 186,
+        "min_order_fail_entries": 0,
+        "unfinished_starts": 186,
+        "worst_bal": 94.86,
+        "min_ticket_usd": 100.0,
+        "trade_pct": 99.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      },
+      "gap_checks": {
+        "features_prior_bars_only": true,
+        "labels_folded_only_after_close_and_day_start": true,
+        "pick_and_exit_labels_separated": true,
+        "cost_charged_once": true,
+        "cost_source": "per-coin spread cost in race_grid.Data.cost, subtracted once on exit",
+        "min_exit_tune_samples": 10,
+        "min_drop_samples": 5,
+        "low_bucket_count_flag": 10,
+        "threshold_bounded_with_recovery": true,
+        "merged_rows_dedup_by_version": true,
+        "min_ticket_usd": 100.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      }
+    },
+    {
+      "version": "blame_breakout_60_small",
+      "strategy": "blame_breakout_60",
+      "exit_set": "small",
+      "feature": "breakout60",
+      "step": 0.001,
+      "tiers": {
+        "1k": {
+          "wins": 0,
+          "losses": 421,
+          "paths": 421,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.5771,
+          "trades": 7142,
+          "entries_kept": 207,
+          "entries_window": 6571,
+          "entry_keep_rate": 0.0315,
+          "worst_bal": 948.81,
+          "learner": {
+            "feature": "breakout60",
+            "step": 0.001,
+            "picks": 207,
+            "closed_observed": 207,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0005,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0005,
+            "updates": 356,
+            "coin_drops": 24,
+            "global_drops": 6,
+            "good_feature_coin_counts": {
+              "ADAUSD": 0,
+              "AVAXUSD": 0,
+              "BTCUSD": 0,
+              "ETHUSD": 0,
+              "HYPEUSD": 4,
+              "NEARUSD": 10,
+              "SOLUSD": 0,
+              "SUIUSD": 0,
+              "TAOUSD": 3,
+              "TRXUSD": 0,
+              "UNIUSD": 1,
+              "XRPUSD": 0,
+              "ZECUSD": 6
+            },
+            "good_feature_global_count": 24,
+            "repeat_picks": 81,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "small_base": 40,
+              "small_trail08": 40,
+              "small_arm10_trail08": 40,
+              "small_hold180": 40
+            },
+            "exit_selected": "small_arm10_trail08",
+            "exit_switches": 5,
+            "exit_selection_history": [
+              {
+                "day": 35,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 153,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 155,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 160,
+                "candidate": "small_trail08"
+              },
+              {
+                "day": 163,
+                "candidate": "small_arm10_trail08"
+              }
+            ],
+            "exit_mean_capture": {
+              "small_base": 0.1334,
+              "small_trail08": 0.1617,
+              "small_arm10_trail08": 0.2154,
+              "small_hold180": 0.0773
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 24,
+                "RW": 84,
+                "WR": 10,
+                "WW": 89
+              },
+              "capture_n": 198,
+              "low_sample_buckets": [],
+              "capture_mean": -2.4415
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 16,
+                "RW": 43,
+                "WR": 18,
+                "WW": 130
+              },
+              "capture_n": 198,
+              "low_sample_buckets": [],
+              "capture_mean": -2.4415
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 7,
+                "RW": 16,
+                "WR": 27,
+                "WW": 157
+              },
+              "capture_n": 198,
+              "low_sample_buckets": [
+                "RR"
+              ],
+              "capture_mean": -2.4415
+            },
+            "observed_unique_picks": 207,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "10k": {
+          "wins": 0,
+          "losses": 626,
+          "paths": 626,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.5722,
+          "trades": 13698,
+          "entries_kept": 277,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.042,
+          "worst_bal": 9558.88,
+          "learner": {
+            "feature": "breakout60",
+            "step": 0.001,
+            "picks": 277,
+            "closed_observed": 277,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0005,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0005,
+            "updates": 403,
+            "coin_drops": 30,
+            "global_drops": 6,
+            "good_feature_coin_counts": {
+              "ADAUSD": 1,
+              "AVAXUSD": 1,
+              "BTCUSD": 0,
+              "ETHUSD": 1,
+              "HYPEUSD": 4,
+              "NEARUSD": 19,
+              "SOLUSD": 0,
+              "SUIUSD": 1,
+              "TAOUSD": 1,
+              "TRXUSD": 0,
+              "UNIUSD": 7,
+              "XRPUSD": 0,
+              "ZECUSD": 8
+            },
+            "good_feature_global_count": 43,
+            "repeat_picks": 118,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "small_base": 40,
+              "small_trail08": 40,
+              "small_arm10_trail08": 40,
+              "small_hold180": 40
+            },
+            "exit_selected": "small_arm10_trail08",
+            "exit_switches": 4,
+            "exit_selection_history": [
+              {
+                "day": 35,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 138,
+                "candidate": "small_base"
+              },
+              {
+                "day": 147,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 154,
+                "candidate": "small_arm10_trail08"
+              }
+            ],
+            "exit_mean_capture": {
+              "small_base": -0.0323,
+              "small_trail08": 0.0129,
+              "small_arm10_trail08": 0.2265,
+              "small_hold180": -0.1208
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 43,
+                "RW": 109,
+                "WR": 21,
+                "WW": 104
+              },
+              "capture_n": 260,
+              "low_sample_buckets": [],
+              "capture_mean": -1.9607
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 27,
+                "RW": 56,
+                "WR": 37,
+                "WW": 157
+              },
+              "capture_n": 260,
+              "low_sample_buckets": [],
+              "capture_mean": -1.9607
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 11,
+                "RW": 21,
+                "WR": 53,
+                "WW": 192
+              },
+              "capture_n": 260,
+              "low_sample_buckets": [],
+              "capture_mean": -1.9607
+            },
+            "observed_unique_picks": 277,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "25k": {
+          "wins": 0,
+          "losses": 124,
+          "paths": 124,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.5439,
+          "trades": 6064,
+          "entries_kept": 277,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.042,
+          "worst_bal": 24110.91,
+          "learner": {
+            "feature": "breakout60",
+            "step": 0.001,
+            "picks": 277,
+            "closed_observed": 277,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0005,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0005,
+            "updates": 403,
+            "coin_drops": 30,
+            "global_drops": 6,
+            "good_feature_coin_counts": {
+              "ADAUSD": 1,
+              "AVAXUSD": 1,
+              "BTCUSD": 0,
+              "ETHUSD": 1,
+              "HYPEUSD": 4,
+              "NEARUSD": 19,
+              "SOLUSD": 0,
+              "SUIUSD": 1,
+              "TAOUSD": 1,
+              "TRXUSD": 0,
+              "UNIUSD": 7,
+              "XRPUSD": 0,
+              "ZECUSD": 8
+            },
+            "good_feature_global_count": 43,
+            "repeat_picks": 118,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "small_base": 40,
+              "small_trail08": 40,
+              "small_arm10_trail08": 40,
+              "small_hold180": 40
+            },
+            "exit_selected": "small_arm10_trail08",
+            "exit_switches": 4,
+            "exit_selection_history": [
+              {
+                "day": 35,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 138,
+                "candidate": "small_base"
+              },
+              {
+                "day": 147,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 154,
+                "candidate": "small_arm10_trail08"
+              }
+            ],
+            "exit_mean_capture": {
+              "small_base": -0.0323,
+              "small_trail08": 0.0129,
+              "small_arm10_trail08": 0.2265,
+              "small_hold180": -0.1208
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 43,
+                "RW": 109,
+                "WR": 21,
+                "WW": 104
+              },
+              "capture_n": 260,
+              "low_sample_buckets": [],
+              "capture_mean": -1.9607
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 27,
+                "RW": 56,
+                "WR": 37,
+                "WW": 157
+              },
+              "capture_n": 260,
+              "low_sample_buckets": [],
+              "capture_mean": -1.9607
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 11,
+                "RW": 21,
+                "WR": 53,
+                "WW": 192
+              },
+              "capture_n": 260,
+              "low_sample_buckets": [],
+              "capture_mean": -1.9607
+            },
+            "observed_unique_picks": 277,
+            "unobserved_unique_picks": 0
+          }
+        },
+        "100k": {
+          "wins": 0,
+          "losses": 0,
+          "paths": 0,
+          "path_win_rate": 0.0,
+          "days_to_12pct_best": null,
+          "days_to_12pct_median": null,
+          "days_to_12pct_mean": null,
+          "trade_win_rate": 0.0,
+          "trades": 0,
+          "entries_kept": 277,
+          "entries_window": 6588,
+          "entry_keep_rate": 0.042,
+          "worst_bal": 100000.0,
+          "learner": {
+            "feature": "breakout60",
+            "step": 0.001,
+            "picks": 277,
+            "closed_observed": 277,
+            "final_coin_thresholds": {
+              "ADAUSD": 0.0,
+              "AVAXUSD": 0.0,
+              "BTCUSD": 0.0,
+              "ETHUSD": 0.0,
+              "HYPEUSD": 0.0,
+              "NEARUSD": 0.0,
+              "SOLUSD": 0.0,
+              "SUIUSD": 0.0,
+              "TAOUSD": 0.0005,
+              "TRXUSD": 0.0,
+              "UNIUSD": 0.0,
+              "XRPUSD": 0.0,
+              "ZECUSD": 0.0
+            },
+            "final_global_threshold": 0.0005,
+            "updates": 403,
+            "coin_drops": 30,
+            "global_drops": 6,
+            "good_feature_coin_counts": {
+              "ADAUSD": 1,
+              "AVAXUSD": 1,
+              "BTCUSD": 0,
+              "ETHUSD": 1,
+              "HYPEUSD": 4,
+              "NEARUSD": 19,
+              "SOLUSD": 0,
+              "SUIUSD": 1,
+              "TAOUSD": 1,
+              "TRXUSD": 0,
+              "UNIUSD": 7,
+              "XRPUSD": 0,
+              "ZECUSD": 8
+            },
+            "good_feature_global_count": 43,
+            "repeat_picks": 118,
+            "exit_rw_events": 40,
+            "exit_stats_counts": {
+              "small_base": 40,
+              "small_trail08": 40,
+              "small_arm10_trail08": 40,
+              "small_hold180": 40
+            },
+            "exit_selected": "small_arm10_trail08",
+            "exit_switches": 4,
+            "exit_selection_history": [
+              {
+                "day": 35,
+                "candidate": "small_arm10_trail08"
+              },
+              {
+                "day": 138,
+                "candidate": "small_base"
+              },
+              {
+                "day": 147,
+                "candidate": "small_hold180"
+              },
+              {
+                "day": 154,
+                "candidate": "small_arm10_trail08"
+              }
+            ],
+            "exit_mean_capture": {
+              "small_base": -0.0323,
+              "small_trail08": 0.0129,
+              "small_arm10_trail08": 0.2265,
+              "small_hold180": -0.1208
+            }
+          },
+          "buckets": {
+            "1pct": {
+              "pick_right_target": 0.01,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 43,
+                "RW": 109,
+                "WR": 21,
+                "WW": 104
+              },
+              "capture_n": 260,
+              "low_sample_buckets": [],
+              "capture_mean": -1.9607
+            },
+            "2pct": {
+              "pick_right_target": 0.02,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 27,
+                "RW": 56,
+                "WR": 37,
+                "WW": 157
+              },
+              "capture_n": 260,
+              "low_sample_buckets": [],
+              "capture_mean": -1.9607
+            },
+            "4pct": {
+              "pick_right_target": 0.04,
+              "pick_stop": 0.03,
+              "window_min": 120,
+              "exit_capture_min": 0.5,
+              "buckets": {
+                "RR": 11,
+                "RW": 21,
+                "WR": 53,
+                "WW": 192
+              },
+              "capture_n": 260,
+              "low_sample_buckets": [],
+              "capture_mean": -1.9607
+            },
+            "observed_unique_picks": 277,
+            "unobserved_unique_picks": 0
+          }
+        }
+      },
+      "baseline_version": "baseline_small_v2",
+      "beats_tier1": false,
+      "beats_other_tiers": {
+        "10k": false,
+        "25k": false,
+        "100k": false
+      },
+      "no_collapse_other_tiers": {
+        "10k": false,
+        "25k": false,
+        "100k": false
+      },
+      "passes_guard": false,
+      "wins_delta_1k": -1141,
+      "paths_delta_1k": -8389,
+      "median_days_delta_1k": null,
+      "buckets_1k": {
+        "1pct": {
+          "pick_right_target": 0.01,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 24,
+            "RW": 84,
+            "WR": 10,
+            "WW": 89
+          },
+          "capture_n": 198,
+          "low_sample_buckets": [],
+          "capture_mean": -2.4415
+        },
+        "2pct": {
+          "pick_right_target": 0.02,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 16,
+            "RW": 43,
+            "WR": 18,
+            "WW": 130
+          },
+          "capture_n": 198,
+          "low_sample_buckets": [],
+          "capture_mean": -2.4415
+        },
+        "4pct": {
+          "pick_right_target": 0.04,
+          "pick_stop": 0.03,
+          "window_min": 120,
+          "exit_capture_min": 0.5,
+          "buckets": {
+            "RR": 7,
+            "RW": 16,
+            "WR": 27,
+            "WW": 157
+          },
+          "capture_n": 198,
+          "low_sample_buckets": [
+            "RR"
+          ],
+          "capture_mean": -2.4415
+        },
+        "observed_unique_picks": 207,
+        "unobserved_unique_picks": 0
+      },
+      "audit_100": {
+        "starts": 224,
+        "wins": 0,
+        "losses": 918,
+        "paths": 918,
+        "path_win_rate": 0.0,
+        "days_to_12pct_best": null,
+        "days_to_12pct_median": null,
+        "trades": 775,
+        "trade_wins": 394,
+        "trade_win_rate": 0.5084,
+        "blocked_min_ticket_entries": 192,
+        "min_order_fail_entries": 0,
+        "unfinished_starts": 192,
+        "worst_bal": 96.74,
+        "min_ticket_usd": 100.0,
+        "trade_pct": 99.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      },
+      "gap_checks": {
+        "features_prior_bars_only": true,
+        "labels_folded_only_after_close_and_day_start": true,
+        "pick_and_exit_labels_separated": true,
+        "cost_charged_once": true,
+        "cost_source": "per-coin spread cost in race_grid.Data.cost, subtracted once on exit",
+        "min_exit_tune_samples": 10,
+        "min_drop_samples": 5,
+        "low_bucket_count_flag": 10,
+        "threshold_bounded_with_recovery": true,
+        "merged_rows_dedup_by_version": true,
+        "min_ticket_usd": 100.0,
+        "min_order_amounts": {
+          "ADA": 20.0,
+          "AVAX": 0.5,
+          "BTC": 6e-05,
+          "ETH": 0.002,
+          "HYPE": 0.06,
+          "NEAR": 1.0,
+          "SOL": 0.05,
+          "SUI": 5.0,
+          "TAO": 0.025,
+          "TRX": 16.0,
+          "UNI": 0.7,
+          "XRP": 4.0,
+          "ZEC": 0.004
+        }
+      }
+    }
+  ],
+  "tier1_winners": [],
+  "full_winners": [],
+  "winner": null,
+  "decision": "no blame-separated version beat its same-exit all-coin baseline on unseen tier 1 and held the other tiers",
+  "live_setting_changed": false
+}

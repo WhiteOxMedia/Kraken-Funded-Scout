@@ -1,0 +1,23 @@
+leader NEARUSD  second UNIUSD
+combo                            U paths U wins U floor  U trade  U path  U days L wins  L trade  ok
+stop1.25_hold120                      51     29      22   0.8012  0.5686 22.8699      1   0.7609 YES
+stop1.25_hold120_switch3              60     29      31   0.7770  0.4833 22.8699      1   0.7609  no
+stop1.25_hold120_block3               38     24      14   0.8084  0.6316 30.4094      1   0.8750 YES
+stop1.25_hold120_block2               50     29      21   0.8029  0.5800 28.7762      1   0.8750 YES
+stop1.25_hold120_switch3_block3       38     24      14   0.8068  0.6316 30.4094      1   0.8750 YES
+hold120_switch3                       48     24      24   0.7438  0.5000 24.2327      2   0.8009  no
+stop1.25_switch3                      69     27      42   0.7932  0.3913 25.3553      1   0.7985  no
+stop1.25_hold120_size0.25             68     29      39   0.7499  0.4265 25.4264      1   0.7658  no
+
+ hold U paths U wins U floor  U trade  U path  U days L wins  L trade  ok
+   60      51     30      21   0.7537  0.5882 28.4084      1   0.8151 YES
+   90      52     30      22   0.8025  0.5769 26.3598      0   0.0000  no
+  120      51     29      22   0.8012  0.5686 22.8699      1   0.7609 YES
+  150      52     29      23   0.8382  0.5577 22.7619      1   0.8487 YES
+  180      45     27      18   0.8580  0.6000 24.4009      1   0.8065 YES
+  240      47     27      20   0.8651  0.5745 25.3553      1   0.7985 YES
+  360      51     29      22   0.8571  0.5686 24.9363      1   0.8206 YES
+  480      52     30      22   0.8647  0.5769 26.6119      0   0.7875  no
+
+best combo: stop1.25_hold120
+best hold: 150

@@ -1,0 +1,655 @@
+{
+  "tiers": {
+    "1k": {
+      "0": "NEARUSD",
+      "1": "UNIUSD",
+      "2": "UNIUSD",
+      "3": "NEARUSD",
+      "4": "NEARUSD",
+      "5": "NEARUSD",
+      "6": "NEARUSD",
+      "7": "NEARUSD",
+      "8": "UNIUSD",
+      "9": "UNIUSD",
+      "10": "UNIUSD",
+      "11": "UNIUSD",
+      "12": "NEARUSD",
+      "13": "NEARUSD",
+      "14": "NEARUSD",
+      "15": "NEARUSD",
+      "16": "NEARUSD",
+      "17": "NEARUSD",
+      "18": "NEARUSD",
+      "19": "NEARUSD",
+      "20": "NEARUSD",
+      "21": "NEARUSD",
+      "22": "NEARUSD",
+      "23": "NEARUSD",
+      "24": "NEARUSD",
+      "25": "NEARUSD",
+      "26": "NEARUSD",
+      "27": "NEARUSD",
+      "28": "NEARUSD",
+      "29": "NEARUSD",
+      "31": "NEARUSD",
+      "33": "NEARUSD",
+      "34": "UNIUSD",
+      "35": "UNIUSD",
+      "36": "NEARUSD",
+      "37": "NEARUSD",
+      "38": "NEARUSD",
+      "39": "NEARUSD",
+      "40": "NEARUSD",
+      "41": "UNIUSD",
+      "42": "UNIUSD",
+      "43": "UNIUSD",
+      "44": "UNIUSD",
+      "45": "NEARUSD",
+      "46": "NEARUSD",
+      "47": "NEARUSD",
+      "48": "NEARUSD",
+      "49": "NEARUSD",
+      "50": "NEARUSD",
+      "51": "NEARUSD",
+      "52": "NEARUSD",
+      "53": "NEARUSD",
+      "54": "NEARUSD",
+      "55": "NEARUSD",
+      "56": "NEARUSD",
+      "57": "NEARUSD",
+      "58": "NEARUSD",
+      "59": "NEARUSD",
+      "60": "NEARUSD",
+      "61": "NEARUSD",
+      "62": "NEARUSD",
+      "64": "NEARUSD",
+      "101": "NEARUSD",
+      "102": "NEARUSD"
+    },
+    "10k": {
+      "0": "NEARUSD",
+      "1": "UNIUSD",
+      "2": "UNIUSD",
+      "3": "NEARUSD",
+      "4": "NEARUSD",
+      "5": "NEARUSD",
+      "6": "NEARUSD",
+      "7": "NEARUSD",
+      "8": "UNIUSD",
+      "9": "UNIUSD",
+      "10": "UNIUSD",
+      "11": "UNIUSD",
+      "12": "NEARUSD",
+      "13": "NEARUSD",
+      "14": "UNIUSD",
+      "15": "NEARUSD",
+      "16": "NEARUSD",
+      "17": "NEARUSD",
+      "18": "NEARUSD",
+      "19": "NEARUSD",
+      "20": "NEARUSD",
+      "21": "NEARUSD",
+      "22": "NEARUSD",
+      "23": "NEARUSD",
+      "24": "NEARUSD",
+      "25": "NEARUSD",
+      "26": "NEARUSD",
+      "27": "NEARUSD",
+      "28": "NEARUSD",
+      "29": "NEARUSD",
+      "31": "NEARUSD",
+      "33": "NEARUSD",
+      "34": "UNIUSD",
+      "35": "UNIUSD",
+      "36": "NEARUSD",
+      "37": "NEARUSD",
+      "38": "NEARUSD",
+      "39": "NEARUSD",
+      "40": "NEARUSD",
+      "41": "UNIUSD",
+      "42": "UNIUSD",
+      "43": "UNIUSD",
+      "44": "UNIUSD",
+      "45": "NEARUSD",
+      "46": "NEARUSD",
+      "47": "UNIUSD",
+      "48": "NEARUSD",
+      "49": "NEARUSD",
+      "50": "NEARUSD",
+      "51": "NEARUSD",
+      "52": "NEARUSD",
+      "53": "NEARUSD",
+      "54": "NEARUSD",
+      "55": "NEARUSD",
+      "56": "NEARUSD",
+      "57": "NEARUSD",
+      "58": "NEARUSD",
+      "59": "NEARUSD",
+      "60": "NEARUSD",
+      "61": "NEARUSD",
+      "62": "NEARUSD",
+      "64": "NEARUSD",
+      "101": "NEARUSD",
+      "102": "NEARUSD"
+    },
+    "25k": {
+      "0": "NEARUSD",
+      "1": "UNIUSD",
+      "2": "UNIUSD",
+      "3": "NEARUSD",
+      "4": "NEARUSD",
+      "5": "NEARUSD",
+      "6": "NEARUSD",
+      "7": "NEARUSD",
+      "8": "UNIUSD",
+      "9": "UNIUSD",
+      "10": "UNIUSD",
+      "11": "UNIUSD",
+      "12": "NEARUSD",
+      "13": "NEARUSD",
+      "14": "UNIUSD",
+      "15": "NEARUSD",
+      "16": "NEARUSD",
+      "17": "NEARUSD",
+      "18": "NEARUSD",
+      "19": "NEARUSD",
+      "20": "NEARUSD",
+      "21": "NEARUSD",
+      "22": "NEARUSD",
+      "23": "NEARUSD",
+      "24": "NEARUSD",
+      "25": "NEARUSD",
+      "26": "NEARUSD",
+      "27": "NEARUSD",
+      "28": "NEARUSD",
+      "29": "NEARUSD",
+      "31": "NEARUSD",
+      "33": "NEARUSD",
+      "34": "UNIUSD",
+      "35": "UNIUSD",
+      "36": "NEARUSD",
+      "37": "NEARUSD",
+      "38": "NEARUSD",
+      "39": "NEARUSD",
+      "40": "NEARUSD",
+      "41": "UNIUSD",
+      "42": "UNIUSD",
+      "43": "UNIUSD",
+      "44": "UNIUSD",
+      "45": "NEARUSD",
+      "46": "NEARUSD",
+      "47": "UNIUSD",
+      "48": "NEARUSD",
+      "49": "NEARUSD",
+      "50": "NEARUSD",
+      "51": "NEARUSD",
+      "52": "NEARUSD",
+      "53": "NEARUSD",
+      "54": "NEARUSD",
+      "55": "NEARUSD",
+      "56": "NEARUSD",
+      "57": "NEARUSD",
+      "58": "NEARUSD",
+      "59": "NEARUSD",
+      "60": "NEARUSD",
+      "61": "NEARUSD",
+      "62": "NEARUSD",
+      "64": "NEARUSD",
+      "101": "NEARUSD",
+      "102": "NEARUSD"
+    },
+    "100k": {
+      "0": "NEARUSD",
+      "1": "UNIUSD",
+      "2": "UNIUSD",
+      "3": "NEARUSD",
+      "4": "NEARUSD",
+      "5": "NEARUSD",
+      "6": "NEARUSD",
+      "7": "NEARUSD",
+      "8": "UNIUSD",
+      "9": "UNIUSD",
+      "10": "UNIUSD",
+      "11": "UNIUSD",
+      "12": "NEARUSD",
+      "13": "NEARUSD",
+      "14": "UNIUSD",
+      "15": "NEARUSD",
+      "16": "NEARUSD",
+      "17": "NEARUSD",
+      "18": "NEARUSD",
+      "19": "NEARUSD",
+      "20": "NEARUSD",
+      "21": "NEARUSD",
+      "22": "NEARUSD",
+      "23": "NEARUSD",
+      "24": "NEARUSD",
+      "25": "NEARUSD",
+      "26": "NEARUSD",
+      "27": "NEARUSD",
+      "28": "NEARUSD",
+      "29": "NEARUSD",
+      "31": "NEARUSD",
+      "33": "NEARUSD",
+      "34": "UNIUSD",
+      "35": "UNIUSD",
+      "36": "NEARUSD",
+      "37": "NEARUSD",
+      "38": "NEARUSD",
+      "39": "NEARUSD",
+      "40": "NEARUSD",
+      "41": "UNIUSD",
+      "42": "UNIUSD",
+      "43": "UNIUSD",
+      "44": "UNIUSD",
+      "45": "NEARUSD",
+      "46": "NEARUSD",
+      "47": "UNIUSD",
+      "48": "NEARUSD",
+      "49": "NEARUSD",
+      "50": "NEARUSD",
+      "51": "NEARUSD",
+      "52": "NEARUSD",
+      "53": "NEARUSD",
+      "54": "NEARUSD",
+      "55": "NEARUSD",
+      "56": "NEARUSD",
+      "57": "NEARUSD",
+      "58": "NEARUSD",
+      "59": "NEARUSD",
+      "60": "NEARUSD",
+      "61": "NEARUSD",
+      "62": "NEARUSD",
+      "64": "NEARUSD",
+      "101": "NEARUSD",
+      "102": "NEARUSD"
+    }
+  },
+  "leader_by_candidate": {
+    "0": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "1": {
+      "1k": "UNIUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "2": {
+      "1k": "UNIUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "3": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "4": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "5": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "6": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "7": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "8": {
+      "1k": "UNIUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "9": {
+      "1k": "UNIUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "10": {
+      "1k": "UNIUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "11": {
+      "1k": "UNIUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "12": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "13": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "14": {
+      "1k": "NEARUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "15": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "16": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "17": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "18": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "19": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "20": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "21": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "22": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "23": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "24": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "25": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "26": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "27": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "28": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "29": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "31": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "33": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "34": {
+      "1k": "UNIUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "35": {
+      "1k": "UNIUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "36": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "37": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "38": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "39": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "40": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "41": {
+      "1k": "UNIUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "42": {
+      "1k": "UNIUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "43": {
+      "1k": "UNIUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "44": {
+      "1k": "UNIUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "45": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "46": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "47": {
+      "1k": "NEARUSD",
+      "10k": "UNIUSD",
+      "25k": "UNIUSD",
+      "100k": "UNIUSD"
+    },
+    "48": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "49": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "50": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "51": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "52": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "53": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "54": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "55": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "56": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "57": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "58": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "59": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "60": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "61": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "62": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "64": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "101": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    },
+    "102": {
+      "1k": "NEARUSD",
+      "10k": "NEARUSD",
+      "25k": "NEARUSD",
+      "100k": "NEARUSD"
+    }
+  },
+  "elapsed_s": 76.85
+}

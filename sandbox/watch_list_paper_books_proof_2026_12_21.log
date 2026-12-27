@@ -1,0 +1,40 @@
+Watch-list paper-forward books proof
+Generated: 2026-12-21T19:05:56+00:00
+Paper only: sent:false phone_push:false live_config_changed:false
+Runner PID file: 26080
+Runner loop/heartbeat interval: 15 seconds (same as eight family books)
+Existing eight-book runner PID file: 25072
+Existing eight-book tally still has 8 books: 8
+
+BOOK watchpath_uni_p100_w180_c30
+  coin=UNIUSD settings={'push_usd': 1.0, 'window_min': 180, 'trail_mode': 'rule', 'trail': 0.005, 'conf_floor': 30.0, 'goal': 0.02, 'hold_hours': 12, 'risk_pct': 0.05, 'chart': '1h'} thin=False
+  started_at=2026-12-21T19:00:04+00:00 started_ts=1797879603.7138376
+  balance=1000.0 start_balance=1000.0 closed_trades=0 status=paper_forward
+  heartbeat=logs/paper_forward_watchpath_uni_p100_w180_c30.hb hb_timestamp=1797879942.612855 hb_age_s=13.6 last_check_at=2026-12-21T19:05:42+00:00
+  last_5m_bar_ts=1797879600 last_price=4.2696
+  forward_score={"status": "pending", "closed_trades": 0, "min_closed_trades": 20, "first_half_trades": 0, "second_half_trades": 0, "first_half_net": 0.0, "second_half_net": 0.0, "both_halves_pay": null, "total_net": 0, "book_net_per_trade": null, "shuffle_benchmark_per_trade": 3.7159, "shuffle_benchmark_total_for_closed_trades": 0.0, "beats_shuffle": null, "passes": false, "fail_reasons": ["needs 20 more closed trades"]}
+  pass_rule={"text": "Pass only when ALL are true after at least 20 closed trades: (1) both halves of the closed trades pay (first floor(n/2) trades net > 0 and remaining trades net > 0); (2) the book's net per closed trade beats the 20-shuffle test maximum per trade from its backtest. Any 3 consecutive losing closed trades moves the book to watch-list only with no size (watch_only=true, size_enabled=false) until manually reset.", "min_closed_trades": 20, "halves": "first floor(n/2) closed trades vs remaining closed trades; both net > 0", "shuffle_benchmark_per_trade": 3.7159, "shuffle_benchmark_source": "backtest 20-shuffle test max / backtest test trade count", "backtest_shuffle_max_usd": 107.76, "backtest_shuffle_test_n": 29, "consecutive_loss_limit": 3, "watch_only_action": "watch list only, no size (no new position opens)"}
+  counters={'watch_added': 0, 'no_push': 0, 'rejected_conf': 0, 'skipped_active': 0} watch_only=False size_enabled=True loss_streak=0
+
+BOOK watchpath_ondo_p050_w60_c40
+  coin=ONDOUSD settings={'push_usd': 0.5, 'window_min': 60, 'trail_mode': 'rule', 'trail': None, 'conf_floor': 40.0, 'goal': 0.03, 'hold_hours': 1, 'risk_pct': 0.05, 'chart': '5m'} thin=True
+  started_at=2026-12-21T19:00:05+00:00 started_ts=1797879604.8836806
+  balance=1000.0 start_balance=1000.0 closed_trades=0 status=paper_forward
+  heartbeat=logs/paper_forward_watchpath_ondo_p050_w60_c40.hb hb_timestamp=1797879942.679051 hb_age_s=13.6 last_check_at=2026-12-21T19:05:42+00:00
+  last_5m_bar_ts=1797879600 last_price=0.15721
+  forward_score={"status": "pending", "closed_trades": 0, "min_closed_trades": 20, "first_half_trades": 0, "second_half_trades": 0, "first_half_net": 0.0, "second_half_net": 0.0, "both_halves_pay": null, "total_net": 0, "book_net_per_trade": null, "shuffle_benchmark_per_trade": 15.73, "shuffle_benchmark_total_for_closed_trades": 0.0, "beats_shuffle": null, "passes": false, "fail_reasons": ["needs 20 more closed trades"]}
+  pass_rule={"text": "Pass only when ALL are true after at least 20 closed trades: (1) both halves of the closed trades pay (first floor(n/2) trades net > 0 and remaining trades net > 0); (2) the book's net per closed trade beats the 20-shuffle test maximum per trade from its backtest. Any 3 consecutive losing closed trades moves the book to watch-list only with no size (watch_only=true, size_enabled=false) until manually reset.", "min_closed_trades": 20, "halves": "first floor(n/2) closed trades vs remaining closed trades; both net > 0", "shuffle_benchmark_per_trade": 15.73, "shuffle_benchmark_source": "backtest 20-shuffle test max / backtest test trade count", "backtest_shuffle_max_usd": 15.73, "backtest_shuffle_test_n": 1, "consecutive_loss_limit": 3, "watch_only_action": "watch list only, no size (no new position opens)"}
+  counters={'watch_added': 0, 'no_push': 0, 'rejected_conf': 0, 'skipped_active': 0} watch_only=False size_enabled=True loss_streak=0
+
+BOOK watchpath_sol_p100_w120_notrail
+  coin=SOLUSD settings={'push_usd': 1.0, 'window_min': 120, 'trail_mode': 'none', 'trail': None, 'conf_floor': None, 'goal': 0.03, 'hold_hours': 24, 'risk_pct': 0.05, 'chart': '1h'} thin=False
+  started_at=2026-12-21T19:00:06+00:00 started_ts=1797879605.958001
+  balance=1000.0 start_balance=1000.0 closed_trades=0 status=paper_forward
+  heartbeat=logs/paper_forward_watchpath_sol_p100_w120_notrail.hb hb_timestamp=1797879942.7396498 hb_age_s=13.5 last_check_at=2026-12-21T19:05:42+00:00
+  last_5m_bar_ts=1797879600 last_price=57.18
+  forward_score={"status": "pending", "closed_trades": 0, "min_closed_trades": 20, "first_half_trades": 0, "second_half_trades": 0, "first_half_net": 0.0, "second_half_net": 0.0, "both_halves_pay": null, "total_net": 0, "book_net_per_trade": null, "shuffle_benchmark_per_trade": 2.5695, "shuffle_benchmark_total_for_closed_trades": 0.0, "beats_shuffle": null, "passes": false, "fail_reasons": ["needs 20 more closed trades"]}
+  pass_rule={"text": "Pass only when ALL are true after at least 20 closed trades: (1) both halves of the closed trades pay (first floor(n/2) trades net > 0 and remaining trades net > 0); (2) the book's net per closed trade beats the 20-shuffle test maximum per trade from its backtest. Any 3 consecutive losing closed trades moves the book to watch-list only with no size (watch_only=true, size_enabled=false) until manually reset.", "min_closed_trades": 20, "halves": "first floor(n/2) closed trades vs remaining closed trades; both net > 0", "shuffle_benchmark_per_trade": 2.5695, "shuffle_benchmark_source": "backtest 20-shuffle test max / backtest test trade count", "backtest_shuffle_max_usd": 187.57, "backtest_shuffle_test_n": 73, "consecutive_loss_limit": 3, "watch_only_action": "watch list only, no size (no new position opens)"}
+  counters={'watch_added': 0, 'no_push': 0, 'rejected_conf': 0, 'skipped_active': 0} watch_only=False size_enabled=True loss_streak=0
+
+Live score location: each paper_forward_<key>_tally.json (balance, realized_pnl, closed_trades, wins, losses, win_rate, loss_streak, forward_score.status, forward_score.passes) and combined watch_list_paper_books_tally.json. The console does not read these paper books.
+Note: ONDOUSD is marked thin because its backtest had 1 test trade. SOLUSD uses trail=none (passing variant), confidence floor off.

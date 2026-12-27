@@ -1,0 +1,886 @@
+{
+  "format": "scout_daily_calibration_result_v1",
+  "at": "2026-12-25T02:43:13.104398+00:00",
+  "tuning_tape": {
+    "file": "race_bars_tune_2026_12_21.npz",
+    "t0_iso": "2026-12-21T00:00:00+00:00",
+    "last_bar_utc": "2026-12-24T23:59:00+00:00",
+    "days": 4,
+    "minutes": 5760,
+    "days_added": 0,
+    "start_days": 4,
+    "meaningful_start_days": 31,
+    "start_days_remaining": 27,
+    "enough_to_mean_something": false
+  },
+  "holdout_isolated": true,
+  "scoring": {
+    "starts": "every UTC day 0..days-1 on the tuning tape, each run to tape end",
+    "tiers": [
+      "1k",
+      "10k",
+      "25k",
+      "100k"
+    ],
+    "entry": "immediate entry at signal minute close for the live filtered rule; live filter fields applied on the tape",
+    "rank_rule": "most contest path wins across all tiers; then net USD from closed trades; then closed-trade win rate; then trade wins",
+    "cost": "spread_table cost (default 0.08% when table is absent)"
+  },
+  "live_setting": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.02601
+    },
+    "push_usd": 0.5,
+    "goal": 0.03022,
+    "stop": 0.02671,
+    "trail": null,
+    "hold": 1127,
+    "partial": "none",
+    "ladder": "none",
+    "risk_mode": "percent",
+    "risk_value": 0.05,
+    "gate": "none",
+    "floor_lock": "none",
+    "no_rotate": true,
+    "filters": {
+      "avg_1h": "above",
+      "trend_5m": "down",
+      "spread_cap_pct": 2.5,
+      "cooldown_min": 14,
+      "hour_start": 0,
+      "hour_len": 24
+    }
+  },
+  "live_setting_sha256": "4ceb58119a59a6c7d97c7e3d31f6080c1c9aedd05b95e5ffdd3e79a2e7d6a52b",
+  "live_score": {
+    "tiers": {
+      "1k": {
+        "starts": 4,
+        "paths": 2,
+        "wins": 2,
+        "losses": 0,
+        "unfinished_starts": 4,
+        "trades": 18,
+        "trade_wins": 16,
+        "trade_losses": 2,
+        "trade_win_rate": 0.8889,
+        "path_win_rate": 1.0,
+        "net_usd": 326.11,
+        "worst_bal": 974.33
+      },
+      "10k": {
+        "starts": 4,
+        "paths": 0,
+        "wins": 0,
+        "losses": 0,
+        "unfinished_starts": 4,
+        "trades": 24,
+        "trade_wins": 20,
+        "trade_losses": 4,
+        "trade_win_rate": 0.8333,
+        "path_win_rate": 0.0,
+        "net_usd": 1957.01,
+        "worst_bal": 9736.39
+      },
+      "25k": {
+        "starts": 4,
+        "paths": 0,
+        "wins": 0,
+        "losses": 0,
+        "unfinished_starts": 4,
+        "trades": 26,
+        "trade_wins": 22,
+        "trade_losses": 4,
+        "trade_win_rate": 0.8462,
+        "path_win_rate": 0.0,
+        "net_usd": 2255.39,
+        "worst_bal": 24728.73
+      },
+      "100k": {
+        "starts": 4,
+        "paths": 0,
+        "wins": 0,
+        "losses": 0,
+        "unfinished_starts": 4,
+        "trades": 26,
+        "trade_wins": 22,
+        "trade_losses": 4,
+        "trade_win_rate": 0.8462,
+        "path_win_rate": 0.0,
+        "net_usd": 2255.39,
+        "worst_bal": 99728.73
+      }
+    },
+    "totals": {
+      "starts": 4,
+      "paths": 2,
+      "wins": 2,
+      "losses": 0,
+      "unfinished_starts": 16,
+      "trades": 94,
+      "trade_wins": 80,
+      "trade_losses": 14,
+      "trade_win_rate": 0.8511,
+      "path_win_rate": 1.0,
+      "net_usd": 6793.9,
+      "worst_bal": 974.33
+    }
+  },
+  "best": {
+    "id": "c34",
+    "origin": "entry_mv_neighbor",
+    "is_live": false,
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.023
+      },
+      "push_usd": 0.5,
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "trail": null,
+      "hold": 1127,
+      "partial": "none",
+      "ladder": "none",
+      "risk_mode": "percent",
+      "risk_value": 0.05,
+      "gate": "none",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "filters": {
+        "avg_1h": "above",
+        "trend_5m": "down",
+        "spread_cap_pct": 2.5,
+        "cooldown_min": 14,
+        "hour_start": 0,
+        "hour_len": 24
+      }
+    },
+    "setting_sha256": "c70a19471b0b4738fa7405067e9dfe0c6be5681be27a7809f132aa93ca1e9c8c",
+    "score": {
+      "tiers": {
+        "1k": {
+          "starts": 4,
+          "paths": 2,
+          "wins": 2,
+          "losses": 0,
+          "unfinished_starts": 4,
+          "trades": 22,
+          "trade_wins": 20,
+          "trade_losses": 2,
+          "trade_win_rate": 0.9091,
+          "path_win_rate": 1.0,
+          "net_usd": 452.13,
+          "worst_bal": 979.57
+        },
+        "10k": {
+          "starts": 4,
+          "paths": 2,
+          "wins": 2,
+          "losses": 0,
+          "unfinished_starts": 4,
+          "trades": 30,
+          "trade_wins": 28,
+          "trade_losses": 2,
+          "trade_win_rate": 0.9333,
+          "path_win_rate": 1.0,
+          "net_usd": 3447.69,
+          "worst_bal": 9808.41
+        },
+        "25k": {
+          "starts": 4,
+          "paths": 0,
+          "wins": 0,
+          "losses": 0,
+          "unfinished_starts": 4,
+          "trades": 38,
+          "trade_wins": 34,
+          "trade_losses": 4,
+          "trade_win_rate": 0.8947,
+          "path_win_rate": 0.0,
+          "net_usd": 4078.4,
+          "worst_bal": 24704.92
+        },
+        "100k": {
+          "starts": 4,
+          "paths": 0,
+          "wins": 0,
+          "losses": 0,
+          "unfinished_starts": 4,
+          "trades": 42,
+          "trade_wins": 38,
+          "trade_losses": 4,
+          "trade_win_rate": 0.9048,
+          "path_win_rate": 0.0,
+          "net_usd": 4680.67,
+          "worst_bal": 99701.15
+        }
+      },
+      "totals": {
+        "starts": 4,
+        "paths": 4,
+        "wins": 4,
+        "losses": 0,
+        "unfinished_starts": 16,
+        "trades": 132,
+        "trade_wins": 120,
+        "trade_losses": 12,
+        "trade_win_rate": 0.9091,
+        "path_win_rate": 1.0,
+        "net_usd": 12658.89,
+        "worst_bal": 979.57
+      }
+    },
+    "beats_live": {
+      "wins_delta": 2,
+      "losses_delta": 0,
+      "net_usd_delta": 5864.99,
+      "trades_delta": 38,
+      "trade_win_rate_delta": 0.058,
+      "per_tier_wins_delta": {
+        "1k": 0,
+        "10k": 2,
+        "25k": 0,
+        "100k": 0
+      },
+      "per_tier_net_usd_delta": {
+        "1k": 126.02,
+        "10k": 1490.68,
+        "25k": 1823.01,
+        "100k": 2425.28
+      }
+    }
+  },
+  "best_challenger": {
+    "id": "c34",
+    "origin": "entry_mv_neighbor",
+    "setting": {
+      "family": "thrust",
+      "params": {
+        "mins": 24,
+        "mv": 0.023
+      },
+      "push_usd": 0.5,
+      "goal": 0.03022,
+      "stop": 0.02671,
+      "trail": null,
+      "hold": 1127,
+      "partial": "none",
+      "ladder": "none",
+      "risk_mode": "percent",
+      "risk_value": 0.05,
+      "gate": "none",
+      "floor_lock": "none",
+      "no_rotate": true,
+      "filters": {
+        "avg_1h": "above",
+        "trend_5m": "down",
+        "spread_cap_pct": 2.5,
+        "cooldown_min": 14,
+        "hour_start": 0,
+        "hour_len": 24
+      }
+    },
+    "score": {
+      "tiers": {
+        "1k": {
+          "starts": 4,
+          "paths": 2,
+          "wins": 2,
+          "losses": 0,
+          "unfinished_starts": 4,
+          "trades": 22,
+          "trade_wins": 20,
+          "trade_losses": 2,
+          "trade_win_rate": 0.9091,
+          "path_win_rate": 1.0,
+          "net_usd": 452.13,
+          "worst_bal": 979.57
+        },
+        "10k": {
+          "starts": 4,
+          "paths": 2,
+          "wins": 2,
+          "losses": 0,
+          "unfinished_starts": 4,
+          "trades": 30,
+          "trade_wins": 28,
+          "trade_losses": 2,
+          "trade_win_rate": 0.9333,
+          "path_win_rate": 1.0,
+          "net_usd": 3447.69,
+          "worst_bal": 9808.41
+        },
+        "25k": {
+          "starts": 4,
+          "paths": 0,
+          "wins": 0,
+          "losses": 0,
+          "unfinished_starts": 4,
+          "trades": 38,
+          "trade_wins": 34,
+          "trade_losses": 4,
+          "trade_win_rate": 0.8947,
+          "path_win_rate": 0.0,
+          "net_usd": 4078.4,
+          "worst_bal": 24704.92
+        },
+        "100k": {
+          "starts": 4,
+          "paths": 0,
+          "wins": 0,
+          "losses": 0,
+          "unfinished_starts": 4,
+          "trades": 42,
+          "trade_wins": 38,
+          "trade_losses": 4,
+          "trade_win_rate": 0.9048,
+          "path_win_rate": 0.0,
+          "net_usd": 4680.67,
+          "worst_bal": 99701.15
+        }
+      },
+      "totals": {
+        "starts": 4,
+        "paths": 4,
+        "wins": 4,
+        "losses": 0,
+        "unfinished_starts": 16,
+        "trades": 132,
+        "trade_wins": 120,
+        "trade_losses": 12,
+        "trade_win_rate": 0.9091,
+        "path_win_rate": 1.0,
+        "net_usd": 12658.89,
+        "worst_bal": 979.57
+      }
+    },
+    "beats_live": {
+      "wins_delta": 2,
+      "losses_delta": 0,
+      "net_usd_delta": 5864.99,
+      "trades_delta": 38,
+      "trade_win_rate_delta": 0.058,
+      "per_tier_wins_delta": {
+        "1k": 0,
+        "10k": 2,
+        "25k": 0,
+        "100k": 0
+      },
+      "per_tier_net_usd_delta": {
+        "1k": 126.02,
+        "10k": 1490.68,
+        "25k": 1823.01,
+        "100k": 2425.28
+      }
+    }
+  },
+  "beat_live": {
+    "wins_delta": 2,
+    "losses_delta": 0,
+    "net_usd_delta": 5864.99,
+    "trades_delta": 38,
+    "trade_win_rate_delta": 0.058,
+    "per_tier_wins_delta": {
+      "1k": 0,
+      "10k": 2,
+      "25k": 0,
+      "100k": 0
+    },
+    "per_tier_net_usd_delta": {
+      "1k": 126.02,
+      "10k": 1490.68,
+      "25k": 1823.01,
+      "100k": 2425.28
+    }
+  },
+  "candidate_count": 42,
+  "top": [
+    {
+      "id": "c34",
+      "origin": "entry_mv_neighbor",
+      "is_live": false,
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.023
+        },
+        "push_usd": 0.5,
+        "goal": 0.03022,
+        "stop": 0.02671,
+        "trail": null,
+        "hold": 1127,
+        "partial": "none",
+        "ladder": "none",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "filters": {
+          "avg_1h": "above",
+          "trend_5m": "down",
+          "spread_cap_pct": 2.5,
+          "cooldown_min": 14,
+          "hour_start": 0,
+          "hour_len": 24
+        }
+      },
+      "totals": {
+        "starts": 4,
+        "paths": 4,
+        "wins": 4,
+        "losses": 0,
+        "unfinished_starts": 16,
+        "trades": 132,
+        "trade_wins": 120,
+        "trade_losses": 12,
+        "trade_win_rate": 0.9091,
+        "path_win_rate": 1.0,
+        "net_usd": 12658.89,
+        "worst_bal": 979.57
+      },
+      "net_usd_vs_live": 5864.99,
+      "wins_vs_live": 2
+    },
+    {
+      "id": "c05",
+      "origin": "goal_neighbor",
+      "is_live": false,
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.02601
+        },
+        "push_usd": 0.5,
+        "goal": 0.05,
+        "stop": 0.02671,
+        "trail": null,
+        "hold": 1127,
+        "partial": "none",
+        "ladder": "none",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "filters": {
+          "avg_1h": "above",
+          "trend_5m": "down",
+          "spread_cap_pct": 2.5,
+          "cooldown_min": 14,
+          "hour_start": 0,
+          "hour_len": 24
+        }
+      },
+      "totals": {
+        "starts": 4,
+        "paths": 4,
+        "wins": 4,
+        "losses": 0,
+        "unfinished_starts": 16,
+        "trades": 88,
+        "trade_wins": 74,
+        "trade_losses": 14,
+        "trade_win_rate": 0.8409,
+        "path_win_rate": 1.0,
+        "net_usd": 11482.44,
+        "worst_bal": 974.33
+      },
+      "net_usd_vs_live": 4688.54,
+      "wins_vs_live": 2
+    },
+    {
+      "id": "c38",
+      "origin": "filter_trend_5m_off",
+      "is_live": false,
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.02601
+        },
+        "push_usd": 0.5,
+        "goal": 0.03022,
+        "stop": 0.02671,
+        "trail": null,
+        "hold": 1127,
+        "partial": "none",
+        "ladder": "none",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "filters": {
+          "avg_1h": "above",
+          "trend_5m": "none",
+          "spread_cap_pct": 2.5,
+          "cooldown_min": 14,
+          "hour_start": 0,
+          "hour_len": 24
+        }
+      },
+      "totals": {
+        "starts": 4,
+        "paths": 6,
+        "wins": 3,
+        "losses": 3,
+        "unfinished_starts": 16,
+        "trades": 248,
+        "trade_wins": 146,
+        "trade_losses": 102,
+        "trade_win_rate": 0.5887,
+        "path_win_rate": 0.5,
+        "net_usd": 6644.83,
+        "worst_bal": 946.15
+      },
+      "net_usd_vs_live": -149.07,
+      "wins_vs_live": 1
+    },
+    {
+      "id": "c32",
+      "origin": "entry_mins_neighbor",
+      "is_live": false,
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 36,
+          "mv": 0.02601
+        },
+        "push_usd": 0.5,
+        "goal": 0.03022,
+        "stop": 0.02671,
+        "trail": null,
+        "hold": 1127,
+        "partial": "none",
+        "ladder": "none",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "filters": {
+          "avg_1h": "above",
+          "trend_5m": "down",
+          "spread_cap_pct": 2.5,
+          "cooldown_min": 14,
+          "hour_start": 0,
+          "hour_len": 24
+        }
+      },
+      "totals": {
+        "starts": 4,
+        "paths": 2,
+        "wins": 2,
+        "losses": 0,
+        "unfinished_starts": 16,
+        "trades": 140,
+        "trade_wins": 124,
+        "trade_losses": 16,
+        "trade_win_rate": 0.8857,
+        "path_win_rate": 1.0,
+        "net_usd": 12728.76,
+        "worst_bal": 981.3
+      },
+      "net_usd_vs_live": 5934.86,
+      "wins_vs_live": 0
+    },
+    {
+      "id": "c04",
+      "origin": "goal_neighbor",
+      "is_live": false,
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.02601
+        },
+        "push_usd": 0.5,
+        "goal": 0.04,
+        "stop": 0.02671,
+        "trail": null,
+        "hold": 1127,
+        "partial": "none",
+        "ladder": "none",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "filters": {
+          "avg_1h": "above",
+          "trend_5m": "down",
+          "spread_cap_pct": 2.5,
+          "cooldown_min": 14,
+          "hour_start": 0,
+          "hour_len": 24
+        }
+      },
+      "totals": {
+        "starts": 4,
+        "paths": 2,
+        "wins": 2,
+        "losses": 0,
+        "unfinished_starts": 16,
+        "trades": 92,
+        "trade_wins": 78,
+        "trade_losses": 14,
+        "trade_win_rate": 0.8478,
+        "path_win_rate": 1.0,
+        "net_usd": 9375.26,
+        "worst_bal": 974.33
+      },
+      "net_usd_vs_live": 2581.36,
+      "wins_vs_live": 0
+    },
+    {
+      "id": "c31",
+      "origin": "entry_mins_neighbor",
+      "is_live": false,
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 30,
+          "mv": 0.02601
+        },
+        "push_usd": 0.5,
+        "goal": 0.03022,
+        "stop": 0.02671,
+        "trail": null,
+        "hold": 1127,
+        "partial": "none",
+        "ladder": "none",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "filters": {
+          "avg_1h": "above",
+          "trend_5m": "down",
+          "spread_cap_pct": 2.5,
+          "cooldown_min": 14,
+          "hour_start": 0,
+          "hour_len": 24
+        }
+      },
+      "totals": {
+        "starts": 4,
+        "paths": 2,
+        "wins": 2,
+        "losses": 0,
+        "unfinished_starts": 16,
+        "trades": 134,
+        "trade_wins": 104,
+        "trade_losses": 30,
+        "trade_win_rate": 0.7761,
+        "path_win_rate": 1.0,
+        "net_usd": 8301.71,
+        "worst_bal": 970.72
+      },
+      "net_usd_vs_live": 1507.81,
+      "wins_vs_live": 0
+    },
+    {
+      "id": "c00",
+      "origin": "live_active",
+      "is_live": true,
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.02601
+        },
+        "push_usd": 0.5,
+        "goal": 0.03022,
+        "stop": 0.02671,
+        "trail": null,
+        "hold": 1127,
+        "partial": "none",
+        "ladder": "none",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "filters": {
+          "avg_1h": "above",
+          "trend_5m": "down",
+          "spread_cap_pct": 2.5,
+          "cooldown_min": 14,
+          "hour_start": 0,
+          "hour_len": 24
+        }
+      },
+      "totals": {
+        "starts": 4,
+        "paths": 2,
+        "wins": 2,
+        "losses": 0,
+        "unfinished_starts": 16,
+        "trades": 94,
+        "trade_wins": 80,
+        "trade_losses": 14,
+        "trade_win_rate": 0.8511,
+        "path_win_rate": 1.0,
+        "net_usd": 6793.9,
+        "worst_bal": 974.33
+      },
+      "net_usd_vs_live": 0.0,
+      "wins_vs_live": 0
+    },
+    {
+      "id": "c09",
+      "origin": "stop_neighbor",
+      "is_live": false,
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.02601
+        },
+        "push_usd": 0.5,
+        "goal": 0.03022,
+        "stop": 0.026,
+        "trail": null,
+        "hold": 1127,
+        "partial": "none",
+        "ladder": "none",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "filters": {
+          "avg_1h": "above",
+          "trend_5m": "down",
+          "spread_cap_pct": 2.5,
+          "cooldown_min": 14,
+          "hour_start": 0,
+          "hour_len": 24
+        }
+      },
+      "totals": {
+        "starts": 4,
+        "paths": 2,
+        "wins": 2,
+        "losses": 0,
+        "unfinished_starts": 16,
+        "trades": 94,
+        "trade_wins": 80,
+        "trade_losses": 14,
+        "trade_win_rate": 0.8511,
+        "path_win_rate": 1.0,
+        "net_usd": 6793.9,
+        "worst_bal": 974.33
+      },
+      "net_usd_vs_live": 0.0,
+      "wins_vs_live": 0
+    },
+    {
+      "id": "c14",
+      "origin": "hold_neighbor",
+      "is_live": false,
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.02601
+        },
+        "push_usd": 0.5,
+        "goal": 0.03022,
+        "stop": 0.02671,
+        "trail": null,
+        "hold": 480,
+        "partial": "none",
+        "ladder": "none",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "filters": {
+          "avg_1h": "above",
+          "trend_5m": "down",
+          "spread_cap_pct": 2.5,
+          "cooldown_min": 14,
+          "hour_start": 0,
+          "hour_len": 24
+        }
+      },
+      "totals": {
+        "starts": 4,
+        "paths": 2,
+        "wins": 2,
+        "losses": 0,
+        "unfinished_starts": 16,
+        "trades": 94,
+        "trade_wins": 80,
+        "trade_losses": 14,
+        "trade_win_rate": 0.8511,
+        "path_win_rate": 1.0,
+        "net_usd": 6793.9,
+        "worst_bal": 974.33
+      },
+      "net_usd_vs_live": 0.0,
+      "wins_vs_live": 0
+    },
+    {
+      "id": "c15",
+      "origin": "hold_neighbor",
+      "is_live": false,
+      "setting": {
+        "family": "thrust",
+        "params": {
+          "mins": 24,
+          "mv": 0.02601
+        },
+        "push_usd": 0.5,
+        "goal": 0.03022,
+        "stop": 0.02671,
+        "trail": null,
+        "hold": 720,
+        "partial": "none",
+        "ladder": "none",
+        "risk_mode": "percent",
+        "risk_value": 0.05,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": true,
+        "filters": {
+          "avg_1h": "above",
+          "trend_5m": "down",
+          "spread_cap_pct": 2.5,
+          "cooldown_min": 14,
+          "hour_start": 0,
+          "hour_len": 24
+        }
+      },
+      "totals": {
+        "starts": 4,
+        "paths": 2,
+        "wins": 2,
+        "losses": 0,
+        "unfinished_starts": 16,
+        "trades": 94,
+        "trade_wins": 80,
+        "trade_losses": 14,
+        "trade_win_rate": 0.8511,
+        "path_win_rate": 1.0,
+        "net_usd": 6793.9,
+        "worst_bal": 974.33
+      },
+      "net_usd_vs_live": 0.0,
+      "wins_vs_live": 0
+    }
+  ],
+  "summary_line": "Daily calibration 2026-12-25 on 4 new tuning days: best c34 (entry_mv_neighbor) beats the live rule by +2 path wins, $+5864.99 net USD and +5.80% closed-trade win rate.",
+  "note": "Read-only on live state. Does not write racer_config.json or proven_ranges. Uses the tuning tape only; the separate fresh holdout tape is never read or written.",
+  "elapsed_s": 5.17
+}

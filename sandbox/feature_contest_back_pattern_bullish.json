@@ -1,0 +1,101 @@
+{
+  "candidate": "pattern_bullish_required",
+  "setting": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.025
+    },
+    "push_usd": 0.1,
+    "goal": 0.005,
+    "stop": 0.0075,
+    "trail": null,
+    "hold": 180,
+    "partial": "half1",
+    "ladder": "3step",
+    "risk_mode": "last_shot",
+    "risk_value": 0.5,
+    "gate": "pattern_bullish_required",
+    "floor_lock": "none",
+    "no_rotate": true,
+    "coin_rule": "learned_leader",
+    "streak_pause_count": 3,
+    "streak_pause_hours": 8
+  },
+  "tape": {
+    "file": "race_bars_back.npz",
+    "unseen_days": 224
+  },
+  "read_days_92_122": false,
+  "tiers": {
+    "1k": {
+      "starts": 224,
+      "paths": 1517,
+      "wins": 153,
+      "failed_paths": 1364,
+      "floor_hits": 1364,
+      "early_stops": 0,
+      "unfinished": 224,
+      "trades": 46765,
+      "trade_wins": 30198,
+      "trade_win_rate": 0.6457,
+      "path_win_rate": 0.1009,
+      "days_per_win_mean": 8.1181,
+      "unfinished_trades": 1043,
+      "unfinished_trade_win_rate": 0.8006,
+      "leader_from_front_learned": "NEARUSD"
+    },
+    "10k": {
+      "starts": 224,
+      "paths": 1835,
+      "wins": 178,
+      "failed_paths": 1657,
+      "floor_hits": 1657,
+      "early_stops": 0,
+      "unfinished": 224,
+      "trades": 71229,
+      "trade_wins": 57115,
+      "trade_win_rate": 0.8019,
+      "path_win_rate": 0.097,
+      "days_per_win_mean": 21.6795,
+      "unfinished_trades": 2165,
+      "unfinished_trade_win_rate": 0.8236,
+      "leader_from_front_learned": "NEARUSD"
+    },
+    "25k": {
+      "starts": 224,
+      "paths": 404,
+      "wins": 196,
+      "failed_paths": 208,
+      "floor_hits": 208,
+      "early_stops": 0,
+      "unfinished": 224,
+      "trades": 63996,
+      "trade_wins": 56228,
+      "trade_win_rate": 0.8786,
+      "path_win_rate": 0.4851,
+      "days_per_win_mean": 57.1842,
+      "unfinished_trades": 31779,
+      "unfinished_trade_win_rate": 0.8346,
+      "leader_from_front_learned": "NEARUSD"
+    },
+    "100k": {
+      "starts": 224,
+      "paths": 0,
+      "wins": 0,
+      "failed_paths": 0,
+      "floor_hits": 0,
+      "early_stops": 0,
+      "unfinished": 224,
+      "trades": 0,
+      "trade_wins": 0,
+      "trade_win_rate": 0.0,
+      "path_win_rate": 0.0,
+      "days_per_win_mean": null,
+      "unfinished_trades": 99406,
+      "unfinished_trade_win_rate": 0.8651,
+      "leader_from_front_learned": "NEARUSD"
+    }
+  },
+  "elapsed_s": 50.8
+}

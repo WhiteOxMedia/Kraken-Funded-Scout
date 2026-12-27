@@ -1,0 +1,555 @@
+{
+  "at": "2026-12-16T00:06:51.678232+00:00",
+  "active_setting": {
+    "family": "thrust",
+    "params": {
+      "mins": 24,
+      "mv": 0.025
+    },
+    "push_usd": 0.1,
+    "goal": 0.005,
+    "stop": 0.0075,
+    "trail": null,
+    "hold": 180,
+    "partial": "half1",
+    "ladder": "3step",
+    "risk_mode": "last_shot",
+    "risk_value": 0.5,
+    "gate": "btc_trend",
+    "floor_lock": "none",
+    "no_rotate": true,
+    "coin_rule": "learned_leader",
+    "streak_pause_count": 3,
+    "streak_pause_hours": 8
+  },
+  "best_gate": "btc_trend",
+  "current_gate": "btc_trend",
+  "gates": {
+    "none": {
+      "pass_n": 2,
+      "worst_bal": 96731.43142102832,
+      "blocked": 0,
+      "entries": 19320,
+      "tune": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 966.74,
+        "worst_winning_path": null,
+        "trades": 38,
+        "trade_wins": 20,
+        "trade_losses": 18,
+        "win_rate": 0.5263,
+        "leader": "NEARUSD"
+      },
+      "tiers": {
+        "1k": {
+          "pass_n": 0,
+          "worst_bal": 943.1264803793695,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4818,
+          "blocked": 0
+        },
+        "10k": {
+          "pass_n": 2,
+          "worst_bal": 9132.72625725174,
+          "best_days": 9.92013888888889,
+          "median_days": 10.419791666666667,
+          "worst_passing_bal": 9870.55840104063,
+          "first_pass_attempt": 50,
+          "attempts": 4834,
+          "blocked": 0
+        },
+        "25k": {
+          "pass_n": 0,
+          "worst_bal": 24004.43848232667,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 0
+        },
+        "100k": {
+          "pass_n": 0,
+          "worst_bal": 96731.43142102832,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 0
+        }
+      }
+    },
+    "depth": {
+      "pass_n": 0,
+      "worst_bal": 96742.67683626337,
+      "blocked": 8888,
+      "entries": 19320,
+      "tune": {
+        "wins": 0,
+        "losses": 2,
+        "attempts": 2,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.12,
+        "worst_winning_path": null,
+        "trades": 30,
+        "trade_wins": 16,
+        "trade_losses": 14,
+        "win_rate": 0.5333,
+        "leader": "NEARUSD"
+      },
+      "tiers": {
+        "1k": {
+          "pass_n": 0,
+          "worst_bal": 942.1869380589907,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4818,
+          "blocked": 782
+        },
+        "10k": {
+          "pass_n": 0,
+          "worst_bal": 9585.20756107317,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 2702
+        },
+        "25k": {
+          "pass_n": 0,
+          "worst_bal": 23998.361315022066,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 2702
+        },
+        "100k": {
+          "pass_n": 0,
+          "worst_bal": 96742.67683626337,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 2702
+        }
+      }
+    },
+    "loudest_hours": {
+      "pass_n": 26,
+      "worst_bal": 96771.28724879785,
+      "blocked": 15770,
+      "entries": 19320,
+      "tune": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "UNIUSD"
+      },
+      "tiers": {
+        "1k": {
+          "pass_n": 12,
+          "worst_bal": 962.0446309366853,
+          "best_days": 16.707638888888887,
+          "median_days": 22.167361111111113,
+          "worst_passing_bal": 983.0222463326105,
+          "first_pass_attempt": 1,
+          "attempts": 4818,
+          "blocked": 3932
+        },
+        "10k": {
+          "pass_n": 14,
+          "worst_bal": 9625.80025437198,
+          "best_days": 17.6875,
+          "median_days": 30.1875,
+          "worst_passing_bal": 9714.601035580736,
+          "first_pass_attempt": 1,
+          "attempts": 4834,
+          "blocked": 3946
+        },
+        "25k": {
+          "pass_n": 0,
+          "worst_bal": 24004.56481502773,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 3946
+        },
+        "100k": {
+          "pass_n": 0,
+          "worst_bal": 96771.28724879785,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 3946
+        }
+      }
+    },
+    "btc_trend": {
+      "pass_n": 22,
+      "worst_bal": 96861.14011116339,
+      "blocked": 6913,
+      "entries": 19320,
+      "tune": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 969.45,
+        "worst_winning_path": null,
+        "trades": 21,
+        "trade_wins": 12,
+        "trade_losses": 9,
+        "win_rate": 0.5714,
+        "leader": "NEARUSD"
+      },
+      "tiers": {
+        "1k": {
+          "pass_n": 10,
+          "worst_bal": 956.1444723807234,
+          "best_days": 4.434722222222222,
+          "median_days": 6.679513888888889,
+          "worst_passing_bal": 972.2845753427632,
+          "first_pass_attempt": 14,
+          "attempts": 4818,
+          "blocked": 1723
+        },
+        "10k": {
+          "pass_n": 3,
+          "worst_bal": 9178.221656027998,
+          "best_days": 11.2125,
+          "median_days": 20.233333333333334,
+          "worst_passing_bal": 9711.26964929614,
+          "first_pass_attempt": 13,
+          "attempts": 4834,
+          "blocked": 1730
+        },
+        "25k": {
+          "pass_n": 9,
+          "worst_bal": 23934.19789865445,
+          "best_days": 17.00625,
+          "median_days": 22.34861111111111,
+          "worst_passing_bal": 24253.873653665894,
+          "first_pass_attempt": 9,
+          "attempts": 4834,
+          "blocked": 1730
+        },
+        "100k": {
+          "pass_n": 0,
+          "worst_bal": 96861.14011116339,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 1730
+        }
+      }
+    },
+    "vol_confirm": {
+      "pass_n": 4,
+      "worst_bal": 96739.52122774982,
+      "blocked": 8383,
+      "entries": 19320,
+      "tune": {
+        "wins": 0,
+        "losses": 1,
+        "attempts": 1,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 967.81,
+        "worst_winning_path": null,
+        "trades": 12,
+        "trade_wins": 6,
+        "trade_losses": 6,
+        "win_rate": 0.5,
+        "leader": "UNIUSD"
+      },
+      "tiers": {
+        "1k": {
+          "pass_n": 0,
+          "worst_bal": 960.6107607096195,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4818,
+          "blocked": 2086
+        },
+        "10k": {
+          "pass_n": 0,
+          "worst_bal": 9477.430887616525,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 2099
+        },
+        "25k": {
+          "pass_n": 4,
+          "worst_bal": 24010.71286855626,
+          "best_days": 9.500694444444445,
+          "median_days": 17.00138888888889,
+          "worst_passing_bal": 24592.62755737562,
+          "first_pass_attempt": 20,
+          "attempts": 4834,
+          "blocked": 2099
+        },
+        "100k": {
+          "pass_n": 0,
+          "worst_bal": 96739.52122774982,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 2099
+        }
+      }
+    },
+    "spread_filter": {
+      "pass_n": 0,
+      "worst_bal": 96769.55689684594,
+      "blocked": 14221,
+      "entries": 19320,
+      "tune": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "XRPUSD"
+      },
+      "tiers": {
+        "1k": {
+          "pass_n": 0,
+          "worst_bal": 948.5318004478395,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4818,
+          "blocked": 3547
+        },
+        "10k": {
+          "pass_n": 0,
+          "worst_bal": 9573.398083874286,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 3558
+        },
+        "25k": {
+          "pass_n": 0,
+          "worst_bal": 24007.891131190037,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 3558
+        },
+        "100k": {
+          "pass_n": 0,
+          "worst_bal": 96769.55689684594,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 3558
+        }
+      }
+    },
+    "anti_chase": {
+      "pass_n": 0,
+      "worst_bal": 96716.69240813226,
+      "blocked": 10021,
+      "entries": 19320,
+      "tune": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "ADAUSD"
+      },
+      "tiers": {
+        "1k": {
+          "pass_n": 0,
+          "worst_bal": 964.0627642262131,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4818,
+          "blocked": 2503
+        },
+        "10k": {
+          "pass_n": 0,
+          "worst_bal": 9543.82722230767,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 2506
+        },
+        "25k": {
+          "pass_n": 0,
+          "worst_bal": 23984.32806533094,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 2506
+        },
+        "100k": {
+          "pass_n": 0,
+          "worst_bal": 96716.69240813226,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 2506
+        }
+      }
+    },
+    "session_open": {
+      "pass_n": 0,
+      "worst_bal": 96769.52374455957,
+      "blocked": 15979,
+      "entries": 19320,
+      "tune": {
+        "wins": 0,
+        "losses": 0,
+        "attempts": 0,
+        "reached_12pct": false,
+        "first_win_attempt": null,
+        "first_win_days": null,
+        "best_days": null,
+        "median_days": null,
+        "worst_bal_all": 1000.0,
+        "worst_winning_path": null,
+        "trades": 0,
+        "trade_wins": 0,
+        "trade_losses": 0,
+        "win_rate": 0.0,
+        "leader": "NEARUSD"
+      },
+      "tiers": {
+        "1k": {
+          "pass_n": 0,
+          "worst_bal": 959.4833534670388,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4818,
+          "blocked": 3982
+        },
+        "10k": {
+          "pass_n": 0,
+          "worst_bal": 9619.997200390151,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 3999
+        },
+        "25k": {
+          "pass_n": 0,
+          "worst_bal": 23999.693831436172,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 3999
+        },
+        "100k": {
+          "pass_n": 0,
+          "worst_bal": 96769.52374455957,
+          "best_days": null,
+          "median_days": null,
+          "worst_passing_bal": null,
+          "first_pass_attempt": null,
+          "attempts": 4834,
+          "blocked": 3999
+        }
+      }
+    }
+  },
+  "selection_window": [
+    89280,
+    132480
+  ],
+  "holdout_used_to_choose": false,
+  "old_arming_gate": "inactive: archived; no measured gain; not read in this path"
+}

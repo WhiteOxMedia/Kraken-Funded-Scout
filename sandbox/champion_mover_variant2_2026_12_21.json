@@ -1,0 +1,7702 @@
+{
+ "kind": "champion_mover_variant2_2026_12_21",
+ "written_at": "2026-12-21T21:29:49+00:00",
+ "started_at": "2026-12-21T21:27:06+00:00",
+ "finished_at": "2026-12-21T21:29:49+00:00",
+ "elapsed_s": 162.9,
+ "paper_only": true,
+ "sent": false,
+ "phone_push": false,
+ "live_config_changed": false,
+ "contest_coins": [
+  "BTCUSD",
+  "ETHUSD",
+  "LINKUSD",
+  "BCHUSD",
+  "DOGEUSD",
+  "ARBUSD",
+  "AAVEUSD",
+  "AVAXUSD",
+  "BNBUSD",
+  "CRVUSD",
+  "DOTUSD",
+  "FILUSD",
+  "GRASSUSD",
+  "ADAUSD",
+  "HBARUSD",
+  "INJUSD",
+  "KAITOUSD",
+  "LDOUSD",
+  "LTCUSD",
+  "MOODENGUSD",
+  "NEARUSD",
+  "PNUTUSD",
+  "SOLUSD",
+  "SUSD",
+  "TRUMPUSD",
+  "UNIUSD",
+  "WLDUSD",
+  "XRPUSD",
+  "ALGOUSD",
+  "APTUSD",
+  "ATOMUSD",
+  "ETCUSD",
+  "JTOUSD",
+  "JUPUSD",
+  "ONDOUSD",
+  "OPUSD",
+  "POLUSD",
+  "POPCATUSD",
+  "RENDERUSD",
+  "STXUSD",
+  "SUIUSD",
+  "TAOUSD",
+  "TIAUSD",
+  "TRXUSD",
+  "WIFUSD",
+  "AIXBTUSD",
+  "ASTERUSD",
+  "FARTCOINUSD",
+  "HYPEUSD",
+  "PENGUUSD",
+  "PUMPUSD",
+  "VIRTUALUSD",
+  "XPLUSD",
+  "ZECUSD"
+ ],
+ "eligible_coins": [
+  "BTCUSD",
+  "ETHUSD",
+  "AVAXUSD",
+  "CRVUSD",
+  "DOTUSD",
+  "FILUSD",
+  "GRASSUSD",
+  "ADAUSD",
+  "KAITOUSD",
+  "LDOUSD",
+  "MOODENGUSD",
+  "SOLUSD",
+  "TRUMPUSD",
+  "XRPUSD",
+  "APTUSD",
+  "ETCUSD",
+  "JTOUSD",
+  "JUPUSD",
+  "POLUSD",
+  "POPCATUSD",
+  "STXUSD",
+  "SUIUSD",
+  "TAOUSD",
+  "TIAUSD",
+  "TRXUSD",
+  "WIFUSD",
+  "ASTERUSD",
+  "VIRTUALUSD",
+  "XPLUSD",
+  "ZECUSD"
+ ],
+ "eligible_detail": [
+  {
+   "coin": "BTCUSD",
+   "source": "race_tape",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "ETHUSD",
+   "source": "race_tape",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "AVAXUSD",
+   "source": "race_tape",
+   "tune_pct": 94.5,
+   "test_pct": 97.3,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "CRVUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "DOTUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "FILUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "GRASSUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "ADAUSD",
+   "source": "race_tape",
+   "tune_pct": 99.6,
+   "test_pct": 99.7,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "KAITOUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "LDOUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "MOODENGUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "SOLUSD",
+   "source": "race_tape",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "TRUMPUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "XRPUSD",
+   "source": "race_tape",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "APTUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "ETCUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "JTOUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "JUPUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "POLUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "POPCATUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "STXUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "SUIUSD",
+   "source": "race_tape",
+   "tune_pct": 98.0,
+   "test_pct": 98.4,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "TAOUSD",
+   "source": "race_tape",
+   "tune_pct": 99.3,
+   "test_pct": 99.1,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "TIAUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "TRXUSD",
+   "source": "race_tape",
+   "tune_pct": 99.5,
+   "test_pct": 99.7,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "WIFUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "ASTERUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "VIRTUALUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "XPLUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 100.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  },
+  {
+   "coin": "ZECUSD",
+   "source": "race_tape",
+   "tune_pct": 98.9,
+   "test_pct": 99.0,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": true
+  }
+ ],
+ "dropped_coins": [
+  {
+   "coin": "ARBUSD",
+   "source": "cheap_tape+db_1m",
+   "tune_pct": 100.0,
+   "test_pct": 45.2,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": false
+  },
+  {
+   "coin": "HBARUSD",
+   "source": "cheap_tape+db_1m",
+   "tune_pct": 100.0,
+   "test_pct": 45.2,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": false
+  },
+  {
+   "coin": "NEARUSD",
+   "source": "race_tape",
+   "tune_pct": 86.6,
+   "test_pct": 96.2,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": false
+  },
+  {
+   "coin": "PNUTUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 94.2,
+   "last_ok_ts": 1796625300,
+   "last_ok": "2026-12-07T06:35:00+00:00",
+   "full_window": false
+  },
+  {
+   "coin": "SUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 61.4,
+   "last_ok_ts": 1791825300,
+   "last_ok": "2026-10-12T17:15:00+00:00",
+   "full_window": false
+  },
+  {
+   "coin": "UNIUSD",
+   "source": "race_tape",
+   "tune_pct": 80.7,
+   "test_pct": 95.2,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": false
+  },
+  {
+   "coin": "ALGOUSD",
+   "source": "cheap_tape+db_1m",
+   "tune_pct": 100.0,
+   "test_pct": 45.1,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": false
+  },
+  {
+   "coin": "AIXBTUSD",
+   "source": "db_5m",
+   "tune_pct": 100.0,
+   "test_pct": 61.4,
+   "last_ok_ts": 1791825300,
+   "last_ok": "2026-10-12T17:15:00+00:00",
+   "full_window": false
+  },
+  {
+   "coin": "FARTCOINUSD",
+   "source": "cheap_tape+db_1m",
+   "tune_pct": 100.0,
+   "test_pct": 44.4,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": false
+  },
+  {
+   "coin": "HYPEUSD",
+   "source": "race_tape",
+   "tune_pct": 82.3,
+   "test_pct": 99.8,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": false
+  },
+  {
+   "coin": "PENGUUSD",
+   "source": "cheap_tape+db_1m",
+   "tune_pct": 100.0,
+   "test_pct": 45.2,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": false
+  },
+  {
+   "coin": "PUMPUSD",
+   "source": "cheap_tape+db_1m",
+   "tune_pct": 100.0,
+   "test_pct": 45.1,
+   "last_ok_ts": 1797465300,
+   "last_ok": "2026-12-16T23:55:00+00:00",
+   "full_window": false
+  }
+ ],
+ "push_usd": 0.1,
+ "size": 1000.0,
+ "cost_rt_pct": 0.08,
+ "windows": {
+  "tune": "2026-01-01..2026-06-30 UTC (181 days)",
+  "test": "2026-07-01..2026-12-16 UTC (169 days)"
+ },
+ "entries": {
+  "up_t6_1_t5_0.5": {
+   "key": "up_t6_1_t5_0.5",
+   "direction": "up",
+   "t6": 0.01,
+   "t5": 0.005,
+   "label": "up 1% over 6h, then up 0.5% in 5m"
+  },
+  "up_t6_1_t5_1": {
+   "key": "up_t6_1_t5_1",
+   "direction": "up",
+   "t6": 0.01,
+   "t5": 0.01,
+   "label": "up 1% over 6h, then up 1% in 5m"
+  },
+  "up_t6_1_t5_1.5": {
+   "key": "up_t6_1_t5_1.5",
+   "direction": "up",
+   "t6": 0.01,
+   "t5": 0.015,
+   "label": "up 1% over 6h, then up 1.5% in 5m"
+  },
+  "up_t6_2_t5_0.5": {
+   "key": "up_t6_2_t5_0.5",
+   "direction": "up",
+   "t6": 0.02,
+   "t5": 0.005,
+   "label": "up 2% over 6h, then up 0.5% in 5m"
+  },
+  "up_t6_2_t5_1": {
+   "key": "up_t6_2_t5_1",
+   "direction": "up",
+   "t6": 0.02,
+   "t5": 0.01,
+   "label": "up 2% over 6h, then up 1% in 5m"
+  },
+  "up_t6_2_t5_1.5": {
+   "key": "up_t6_2_t5_1.5",
+   "direction": "up",
+   "t6": 0.02,
+   "t5": 0.015,
+   "label": "up 2% over 6h, then up 1.5% in 5m"
+  },
+  "up_t6_3_t5_0.5": {
+   "key": "up_t6_3_t5_0.5",
+   "direction": "up",
+   "t6": 0.03,
+   "t5": 0.005,
+   "label": "up 3% over 6h, then up 0.5% in 5m"
+  },
+  "up_t6_3_t5_1": {
+   "key": "up_t6_3_t5_1",
+   "direction": "up",
+   "t6": 0.03,
+   "t5": 0.01,
+   "label": "up 3% over 6h, then up 1% in 5m"
+  },
+  "up_t6_3_t5_1.5": {
+   "key": "up_t6_3_t5_1.5",
+   "direction": "up",
+   "t6": 0.03,
+   "t5": 0.015,
+   "label": "up 3% over 6h, then up 1.5% in 5m"
+  },
+  "dip_t6_1_t5_0.5": {
+   "key": "dip_t6_1_t5_0.5",
+   "direction": "dip",
+   "t6": 0.01,
+   "t5": 0.005,
+   "label": "down 1% over 6h, then down 0.5% in 5m"
+  },
+  "dip_t6_1_t5_1": {
+   "key": "dip_t6_1_t5_1",
+   "direction": "dip",
+   "t6": 0.01,
+   "t5": 0.01,
+   "label": "down 1% over 6h, then down 1% in 5m"
+  },
+  "dip_t6_1_t5_1.5": {
+   "key": "dip_t6_1_t5_1.5",
+   "direction": "dip",
+   "t6": 0.01,
+   "t5": 0.015,
+   "label": "down 1% over 6h, then down 1.5% in 5m"
+  },
+  "dip_t6_2_t5_0.5": {
+   "key": "dip_t6_2_t5_0.5",
+   "direction": "dip",
+   "t6": 0.02,
+   "t5": 0.005,
+   "label": "down 2% over 6h, then down 0.5% in 5m"
+  },
+  "dip_t6_2_t5_1": {
+   "key": "dip_t6_2_t5_1",
+   "direction": "dip",
+   "t6": 0.02,
+   "t5": 0.01,
+   "label": "down 2% over 6h, then down 1% in 5m"
+  },
+  "dip_t6_2_t5_1.5": {
+   "key": "dip_t6_2_t5_1.5",
+   "direction": "dip",
+   "t6": 0.02,
+   "t5": 0.015,
+   "label": "down 2% over 6h, then down 1.5% in 5m"
+  },
+  "dip_t6_3_t5_0.5": {
+   "key": "dip_t6_3_t5_0.5",
+   "direction": "dip",
+   "t6": 0.03,
+   "t5": 0.005,
+   "label": "down 3% over 6h, then down 0.5% in 5m"
+  },
+  "dip_t6_3_t5_1": {
+   "key": "dip_t6_3_t5_1",
+   "direction": "dip",
+   "t6": 0.03,
+   "t5": 0.01,
+   "label": "down 3% over 6h, then down 1% in 5m"
+  },
+  "dip_t6_3_t5_1.5": {
+   "key": "dip_t6_3_t5_1.5",
+   "direction": "dip",
+   "t6": 0.03,
+   "t5": 0.015,
+   "label": "down 3% over 6h, then down 1.5% in 5m"
+  }
+ },
+ "exits": {
+  "g3_s1.5_h120_half_trail": {
+   "key": "g3_s1.5_h120_half_trail",
+   "goal": 0.03,
+   "stop": 0.015,
+   "hold_min": 120,
+   "hold_bars": 24,
+   "trail": 0.015,
+   "label": "goal 3%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%"
+  },
+  "g3_s1.5_h240_half_trail": {
+   "key": "g3_s1.5_h240_half_trail",
+   "goal": 0.03,
+   "stop": 0.015,
+   "hold_min": 240,
+   "hold_bars": 48,
+   "trail": 0.015,
+   "label": "goal 3%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%"
+  },
+  "g3_s2.5_h120_half_trail": {
+   "key": "g3_s2.5_h120_half_trail",
+   "goal": 0.03,
+   "stop": 0.025,
+   "hold_min": 120,
+   "hold_bars": 24,
+   "trail": 0.025,
+   "label": "goal 3%, stop 2.5%, hold 120m, sell half at goal, trail rest 2.5%"
+  },
+  "g3_s2.5_h240_half_trail": {
+   "key": "g3_s2.5_h240_half_trail",
+   "goal": 0.03,
+   "stop": 0.025,
+   "hold_min": 240,
+   "hold_bars": 48,
+   "trail": 0.025,
+   "label": "goal 3%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%"
+  },
+  "g5_s1.5_h120_half_trail": {
+   "key": "g5_s1.5_h120_half_trail",
+   "goal": 0.05,
+   "stop": 0.015,
+   "hold_min": 120,
+   "hold_bars": 24,
+   "trail": 0.015,
+   "label": "goal 5%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%"
+  },
+  "g5_s1.5_h240_half_trail": {
+   "key": "g5_s1.5_h240_half_trail",
+   "goal": 0.05,
+   "stop": 0.015,
+   "hold_min": 240,
+   "hold_bars": 48,
+   "trail": 0.015,
+   "label": "goal 5%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%"
+  },
+  "g5_s2.5_h120_half_trail": {
+   "key": "g5_s2.5_h120_half_trail",
+   "goal": 0.05,
+   "stop": 0.025,
+   "hold_min": 120,
+   "hold_bars": 24,
+   "trail": 0.025,
+   "label": "goal 5%, stop 2.5%, hold 120m, sell half at goal, trail rest 2.5%"
+  },
+  "g5_s2.5_h240_half_trail": {
+   "key": "g5_s2.5_h240_half_trail",
+   "goal": 0.05,
+   "stop": 0.025,
+   "hold_min": 240,
+   "hold_bars": 48,
+   "trail": 0.025,
+   "label": "goal 5%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%"
+  },
+  "g8_s1.5_h120_half_trail": {
+   "key": "g8_s1.5_h120_half_trail",
+   "goal": 0.08,
+   "stop": 0.015,
+   "hold_min": 120,
+   "hold_bars": 24,
+   "trail": 0.015,
+   "label": "goal 8%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%"
+  },
+  "g8_s1.5_h240_half_trail": {
+   "key": "g8_s1.5_h240_half_trail",
+   "goal": 0.08,
+   "stop": 0.015,
+   "hold_min": 240,
+   "hold_bars": 48,
+   "trail": 0.015,
+   "label": "goal 8%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%"
+  },
+  "g8_s2.5_h120_half_trail": {
+   "key": "g8_s2.5_h120_half_trail",
+   "goal": 0.08,
+   "stop": 0.025,
+   "hold_min": 120,
+   "hold_bars": 24,
+   "trail": 0.025,
+   "label": "goal 8%, stop 2.5%, hold 120m, sell half at goal, trail rest 2.5%"
+  },
+  "g8_s2.5_h240_half_trail": {
+   "key": "g8_s2.5_h240_half_trail",
+   "goal": 0.08,
+   "stop": 0.025,
+   "hold_min": 240,
+   "hold_bars": 48,
+   "trail": 0.025,
+   "label": "goal 8%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%"
+  }
+ },
+ "cooldowns_min": [
+  60,
+  240
+ ],
+ "shuffle_runs": 20,
+ "coins": {
+  "BTCUSD": {
+   "coin": "BTCUSD",
+   "pair": "BTC/USD",
+   "source": "race_tape",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "BTCUSD",
+     "family": "up",
+     "entry": "up_t6_3_t5_0.5",
+     "exit": "g8_s2.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 3% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 8%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 12,
+      "wins": 9,
+      "net": 84.82,
+      "win_rate": 0.75,
+      "partials": 0,
+      "why": {
+       "stop": 0,
+       "trail": 0,
+       "hold": 12
+      }
+     },
+     "test": {
+      "n": 16,
+      "wins": 8,
+      "net": -47.08,
+      "win_rate": 0.5,
+      "partials": 0,
+      "why": {
+       "stop": 6,
+       "trail": 0,
+       "hold": 10
+      }
+     },
+     "shuffle_nets": [
+      -48.9,
+      -72.26,
+      -52.99,
+      -54.74,
+      -66.58,
+      -75.07,
+      -63.73,
+      -47.05,
+      -42.82,
+      -63.74,
+      -66.83,
+      -41.37,
+      -75.74,
+      -67.68,
+      -60.99,
+      -65.83,
+      -56.32,
+      -70.85,
+      -58.92,
+      -43.18
+     ],
+     "shuffle_max": -41.37,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 1,
+       "net": -8.42,
+       "wins": 0
+      },
+      "2026-08": {
+       "n": 4,
+       "net": -7.49,
+       "wins": 2
+      },
+      "2026-09": {
+       "n": 2,
+       "net": 15.1,
+       "wins": 2
+      },
+      "2026-11": {
+       "n": 3,
+       "net": -27.45,
+       "wins": 1
+      },
+      "2026-12": {
+       "n": 6,
+       "net": -18.82,
+       "wins": 3
+      }
+     },
+     "tune_n": 12,
+     "tune_net": 84.82,
+     "test_n": 16,
+     "test_net": -47.08
+    },
+    "dip": {
+     "coin": "BTCUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_1",
+     "exit": "g8_s2.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 1% over 6h, then down 1% in 5m",
+     "exit_label": "goal 8%, stop 2.5%, hold 120m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 15,
+      "wins": 10,
+      "net": 143.24,
+      "win_rate": 0.6667,
+      "partials": 1,
+      "why": {
+       "stop": 1,
+       "trail": 0,
+       "hold": 14
+      }
+     },
+     "test": {
+      "n": 19,
+      "wins": 10,
+      "net": -22.38,
+      "win_rate": 0.5263,
+      "partials": 0,
+      "why": {
+       "stop": 6,
+       "trail": 0,
+       "hold": 13
+      }
+     },
+     "shuffle_nets": [
+      -20.96,
+      -26.66,
+      -28.16,
+      -23.58,
+      -23.91,
+      -29.04,
+      -24.28,
+      -17.1,
+      -22.07,
+      -22.23,
+      -24.46,
+      -19.11,
+      -25.42,
+      -26.44,
+      -22.05,
+      -20.35,
+      -23.87,
+      -24.89,
+      -19.08,
+      -30.09
+     ],
+     "shuffle_max": -17.1,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-09": {
+       "n": 1,
+       "net": -8.04,
+       "wins": 0
+      },
+      "2026-10": {
+       "n": 2,
+       "net": 5.22,
+       "wins": 1
+      },
+      "2026-11": {
+       "n": 4,
+       "net": -30.4,
+       "wins": 2
+      },
+      "2026-12": {
+       "n": 12,
+       "net": 10.83,
+       "wins": 7
+      }
+     },
+     "tune_n": 15,
+     "tune_net": 143.24,
+     "test_n": 19,
+     "test_net": -22.38
+    }
+   },
+   "seconds": 2.7
+  },
+  "ETHUSD": {
+   "coin": "ETHUSD",
+   "pair": "ETH/USD",
+   "source": "race_tape",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "ETHUSD",
+     "family": "up",
+     "entry": "up_t6_3_t5_0.5",
+     "exit": "g5_s2.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 3% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 5%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 39,
+      "wins": 24,
+      "net": 228.52,
+      "win_rate": 0.6154,
+      "partials": 3,
+      "why": {
+       "stop": 3,
+       "trail": 1,
+       "hold": 35
+      }
+     },
+     "test": {
+      "n": 28,
+      "wins": 13,
+      "net": 37.17,
+      "win_rate": 0.4643,
+      "partials": 3,
+      "why": {
+       "stop": 4,
+       "trail": 2,
+       "hold": 22
+      }
+     },
+     "shuffle_nets": [
+      -27.22,
+      -10.04,
+      -9.26,
+      30.12,
+      60.86,
+      74.78,
+      22.37,
+      -0.21,
+      -6.03,
+      22.15,
+      -6.24,
+      4.24,
+      14.5,
+      23.02,
+      -8.6,
+      13.69,
+      3.37,
+      40.86,
+      49.7,
+      -15.85
+     ],
+     "shuffle_max": 74.78,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 4,
+       "net": -0.29,
+       "wins": 2
+      },
+      "2026-08": {
+       "n": 6,
+       "net": 40.91,
+       "wins": 3
+      },
+      "2026-09": {
+       "n": 5,
+       "net": -25.84,
+       "wins": 2
+      },
+      "2026-10": {
+       "n": 1,
+       "net": -11.22,
+       "wins": 0
+      },
+      "2026-11": {
+       "n": 6,
+       "net": -46.39,
+       "wins": 1
+      },
+      "2026-12": {
+       "n": 6,
+       "net": 80.0,
+       "wins": 5
+      }
+     },
+     "tune_n": 39,
+     "tune_net": 228.52,
+     "test_n": 28,
+     "test_net": 37.17
+    },
+    "dip": {
+     "coin": "ETHUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_1",
+     "exit": "g8_s2.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 1% over 6h, then down 1% in 5m",
+     "exit_label": "goal 8%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 50,
+      "wins": 25,
+      "net": 124.77,
+      "win_rate": 0.5,
+      "partials": 2,
+      "why": {
+       "stop": 15,
+       "trail": 2,
+       "hold": 33
+      }
+     },
+     "test": {
+      "n": 38,
+      "wins": 20,
+      "net": -75.44,
+      "win_rate": 0.5263,
+      "partials": 1,
+      "why": {
+       "stop": 13,
+       "trail": 0,
+       "hold": 25
+      }
+     },
+     "shuffle_nets": [
+      -52.69,
+      -50.94,
+      -58.37,
+      -64.99,
+      -44.51,
+      -56.41,
+      -28.77,
+      -49.9,
+      -61.18,
+      -40.9,
+      -90.37,
+      -68.25,
+      -61.07,
+      -62.87,
+      -46.91,
+      -62.1,
+      -75.76,
+      -59.75,
+      -62.6,
+      -47.19
+     ],
+     "shuffle_max": -28.77,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 3,
+       "net": 31.59,
+       "wins": 2
+      },
+      "2026-08": {
+       "n": 3,
+       "net": 6.57,
+       "wins": 2
+      },
+      "2026-09": {
+       "n": 3,
+       "net": 8.38,
+       "wins": 1
+      },
+      "2026-10": {
+       "n": 5,
+       "net": -24.58,
+       "wins": 3
+      },
+      "2026-11": {
+       "n": 16,
+       "net": -110.18,
+       "wins": 8
+      },
+      "2026-12": {
+       "n": 8,
+       "net": 12.78,
+       "wins": 4
+      }
+     },
+     "tune_n": 50,
+     "tune_net": 124.77,
+     "test_n": 38,
+     "test_net": -75.44
+    }
+   },
+   "seconds": 3.6
+  },
+  "AVAXUSD": {
+   "coin": "AVAXUSD",
+   "pair": "AVAX/USD",
+   "source": "race_tape",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "AVAXUSD",
+     "family": "up",
+     "entry": "up_t6_3_t5_0.5",
+     "exit": "g8_s2.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 3% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 8%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 56,
+      "wins": 25,
+      "net": 109.44,
+      "win_rate": 0.4464,
+      "partials": 1,
+      "why": {
+       "stop": 6,
+       "trail": 1,
+       "hold": 49
+      }
+     },
+     "test": {
+      "n": 58,
+      "wins": 23,
+      "net": 5.61,
+      "win_rate": 0.3966,
+      "partials": 2,
+      "why": {
+       "stop": 12,
+       "trail": 2,
+       "hold": 44
+      }
+     },
+     "shuffle_nets": [
+      -40.93,
+      56.4,
+      -10.56,
+      -15.31,
+      29.85,
+      -34.98,
+      2.32,
+      -34.07,
+      -37.44,
+      20.16,
+      -59.16,
+      97.03,
+      46.58,
+      -56.68,
+      -28.1,
+      7.3,
+      -12.61,
+      -16.22,
+      115.35,
+      0.58
+     ],
+     "shuffle_max": 115.35,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 3,
+       "net": 17.39,
+       "wins": 1
+      },
+      "2026-08": {
+       "n": 8,
+       "net": 77.88,
+       "wins": 5
+      },
+      "2026-09": {
+       "n": 25,
+       "net": -20.92,
+       "wins": 9
+      },
+      "2026-10": {
+       "n": 7,
+       "net": -47.2,
+       "wins": 3
+      },
+      "2026-11": {
+       "n": 7,
+       "net": 4.82,
+       "wins": 3
+      },
+      "2026-12": {
+       "n": 8,
+       "net": -26.36,
+       "wins": 2
+      }
+     },
+     "tune_n": 56,
+     "tune_net": 109.44,
+     "test_n": 58,
+     "test_net": 5.61
+    },
+    "dip": {
+     "coin": "AVAXUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_0.5",
+     "exit": "g3_s1.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 1% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 258,
+      "wins": 136,
+      "net": 138.77,
+      "win_rate": 0.5271,
+      "partials": 17,
+      "why": {
+       "stop": 69,
+       "trail": 10,
+       "hold": 179
+      }
+     },
+     "test": {
+      "n": 223,
+      "wins": 110,
+      "net": 13.13,
+      "win_rate": 0.4933,
+      "partials": 11,
+      "why": {
+       "stop": 66,
+       "trail": 4,
+       "hold": 153
+      }
+     },
+     "shuffle_nets": [
+      -27.33,
+      -177.4,
+      -30.44,
+      68.87,
+      -269.78,
+      -44.58,
+      -91.02,
+      -153.36,
+      -155.25,
+      -45.41,
+      -72.98,
+      -252.83,
+      53.08,
+      -23.2,
+      -15.9,
+      -109.88,
+      -91.12,
+      -136.85,
+      -64.2,
+      -107.39
+     ],
+     "shuffle_max": 68.87,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 11,
+       "net": 36.54,
+       "wins": 8
+      },
+      "2026-08": {
+       "n": 26,
+       "net": -132.8,
+       "wins": 8
+      },
+      "2026-09": {
+       "n": 52,
+       "net": 295.0,
+       "wins": 35
+      },
+      "2026-10": {
+       "n": 48,
+       "net": -175.45,
+       "wins": 15
+      },
+      "2026-11": {
+       "n": 56,
+       "net": 0.96,
+       "wins": 30
+      },
+      "2026-12": {
+       "n": 30,
+       "net": -11.13,
+       "wins": 14
+      }
+     },
+     "tune_n": 258,
+     "tune_net": 138.77,
+     "test_n": 223,
+     "test_net": 13.13
+    }
+   },
+   "seconds": 5.1
+  },
+  "CRVUSD": {
+   "coin": "CRVUSD",
+   "pair": "CRV/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "CRVUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_1",
+     "exit": "g3_s1.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 1% over 6h, then up 1% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 75,
+      "wins": 34,
+      "net": 74.63,
+      "win_rate": 0.4533,
+      "partials": 15,
+      "why": {
+       "stop": 33,
+       "trail": 13,
+       "hold": 29
+      }
+     },
+     "test": {
+      "n": 95,
+      "wins": 33,
+      "net": -182.59,
+      "win_rate": 0.3474,
+      "partials": 20,
+      "why": {
+       "stop": 56,
+       "trail": 17,
+       "hold": 22
+      }
+     },
+     "shuffle_nets": [
+      -253.93,
+      -163.62,
+      -168.89,
+      -288.77,
+      -108.72,
+      -175.93,
+      -208.21,
+      -198.61,
+      -145.07,
+      -129.32,
+      -236.19,
+      -184.45,
+      -200.84,
+      -198.24,
+      -210.29,
+      -206.92,
+      -176.65,
+      -212.81,
+      -134.51,
+      -150.68
+     ],
+     "shuffle_max": -108.72,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 9,
+       "net": -62.2,
+       "wins": 2
+      },
+      "2026-08": {
+       "n": 22,
+       "net": 119.17,
+       "wins": 12
+      },
+      "2026-09": {
+       "n": 37,
+       "net": -235.43,
+       "wins": 8
+      },
+      "2026-10": {
+       "n": 14,
+       "net": 55.0,
+       "wins": 6
+      },
+      "2026-11": {
+       "n": 7,
+       "net": 12.56,
+       "wins": 4
+      },
+      "2026-12": {
+       "n": 6,
+       "net": -71.68,
+       "wins": 1
+      }
+     },
+     "tune_n": 75,
+     "tune_net": 74.63,
+     "test_n": 95,
+     "test_net": -182.59
+    },
+    "dip": {
+     "coin": "CRVUSD",
+     "family": "dip",
+     "entry": "dip_t6_2_t5_0.5",
+     "exit": "g3_s1.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 2% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 221,
+      "wins": 105,
+      "net": 270.02,
+      "win_rate": 0.4751,
+      "partials": 40,
+      "why": {
+       "stop": 81,
+       "trail": 26,
+       "hold": 114
+      }
+     },
+     "test": {
+      "n": 206,
+      "wins": 90,
+      "net": 95.5,
+      "win_rate": 0.4369,
+      "partials": 39,
+      "why": {
+       "stop": 96,
+       "trail": 27,
+       "hold": 83
+      }
+     },
+     "shuffle_nets": [
+      316.47,
+      178.6,
+      125.74,
+      314.18,
+      245.58,
+      139.91,
+      408.86,
+      56.09,
+      319.17,
+      179.12,
+      58.51,
+      102.39,
+      289.82,
+      167.47,
+      170.21,
+      125.41,
+      139.06,
+      205.12,
+      269.24,
+      275.7
+     ],
+     "shuffle_max": 408.86,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 13,
+       "net": 33.33,
+       "wins": 7
+      },
+      "2026-08": {
+       "n": 30,
+       "net": 3.37,
+       "wins": 13
+      },
+      "2026-09": {
+       "n": 44,
+       "net": 25.9,
+       "wins": 19
+      },
+      "2026-10": {
+       "n": 41,
+       "net": 4.52,
+       "wins": 18
+      },
+      "2026-11": {
+       "n": 43,
+       "net": 14.11,
+       "wins": 19
+      },
+      "2026-12": {
+       "n": 35,
+       "net": 14.27,
+       "wins": 14
+      }
+     },
+     "tune_n": 221,
+     "tune_net": 270.02,
+     "test_n": 206,
+     "test_net": 95.5
+    }
+   },
+   "seconds": 11.5
+  },
+  "DOTUSD": {
+   "coin": "DOTUSD",
+   "pair": "DOT/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "DOTUSD",
+     "family": "up",
+     "entry": "up_t6_3_t5_0.5",
+     "exit": "g8_s1.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "up 3% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 8%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 71,
+      "wins": 30,
+      "net": 280.22,
+      "win_rate": 0.4225,
+      "partials": 4,
+      "why": {
+       "stop": 27,
+       "trail": 4,
+       "hold": 40
+      }
+     },
+     "test": {
+      "n": 79,
+      "wins": 27,
+      "net": -177.33,
+      "win_rate": 0.3418,
+      "partials": 2,
+      "why": {
+       "stop": 46,
+       "trail": 1,
+       "hold": 32
+      }
+     },
+     "shuffle_nets": [
+      -196.4,
+      -149.51,
+      -159.19,
+      -210.99,
+      -197.1,
+      -286.86,
+      -206.42,
+      -289.22,
+      -306.18,
+      -272.69,
+      -241.83,
+      -60.08,
+      -155.06,
+      -264.79,
+      -103.56,
+      -203.45,
+      -196.55,
+      -172.2,
+      -222.39,
+      -218.13
+     ],
+     "shuffle_max": -60.08,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 3,
+       "net": -5.26,
+       "wins": 2
+      },
+      "2026-08": {
+       "n": 9,
+       "net": 10.53,
+       "wins": 4
+      },
+      "2026-09": {
+       "n": 30,
+       "net": -61.79,
+       "wins": 8
+      },
+      "2026-10": {
+       "n": 23,
+       "net": -76.13,
+       "wins": 8
+      },
+      "2026-11": {
+       "n": 4,
+       "net": -28.81,
+       "wins": 1
+      },
+      "2026-12": {
+       "n": 10,
+       "net": -15.87,
+       "wins": 4
+      }
+     },
+     "tune_n": 71,
+     "tune_net": 280.22,
+     "test_n": 79,
+     "test_net": -177.33
+    },
+    "dip": {
+     "coin": "DOTUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_0.5",
+     "exit": "g3_s1.5_h120_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "down 1% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 217,
+      "wins": 111,
+      "net": 152.69,
+      "win_rate": 0.5115,
+      "partials": 13,
+      "why": {
+       "stop": 41,
+       "trail": 9,
+       "hold": 167
+      }
+     },
+     "test": {
+      "n": 169,
+      "wins": 75,
+      "net": -273.02,
+      "win_rate": 0.4438,
+      "partials": 5,
+      "why": {
+       "stop": 47,
+       "trail": 4,
+       "hold": 118
+      }
+     },
+     "shuffle_nets": [
+      -194.02,
+      -38.79,
+      -321.77,
+      -197.5,
+      -281.84,
+      -295.97,
+      -117.56,
+      -33.12,
+      -240.11,
+      -140.5,
+      -390.13,
+      -179.43,
+      -199.68,
+      -285.41,
+      -129.2,
+      -219.11,
+      -142.82,
+      -210.16,
+      -236.21,
+      -157.47
+     ],
+     "shuffle_max": -33.12,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 18,
+       "net": 52.43,
+       "wins": 12
+      },
+      "2026-08": {
+       "n": 13,
+       "net": -93.98,
+       "wins": 3
+      },
+      "2026-09": {
+       "n": 46,
+       "net": 52.32,
+       "wins": 23
+      },
+      "2026-10": {
+       "n": 38,
+       "net": -116.16,
+       "wins": 16
+      },
+      "2026-11": {
+       "n": 32,
+       "net": -67.97,
+       "wins": 14
+      },
+      "2026-12": {
+       "n": 22,
+       "net": -99.65,
+       "wins": 7
+      }
+     },
+     "tune_n": 217,
+     "tune_net": 152.69,
+     "test_n": 169,
+     "test_net": -273.02
+    }
+   },
+   "seconds": 8.1
+  },
+  "FILUSD": {
+   "coin": "FILUSD",
+   "pair": "FIL/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "FILUSD",
+     "family": "up",
+     "entry": "up_t6_3_t5_0.5",
+     "exit": "g8_s1.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 3% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 8%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 141,
+      "wins": 54,
+      "net": 174.49,
+      "win_rate": 0.383,
+      "partials": 6,
+      "why": {
+       "stop": 53,
+       "trail": 5,
+       "hold": 83
+      }
+     },
+     "test": {
+      "n": 144,
+      "wins": 57,
+      "net": -22.55,
+      "win_rate": 0.3958,
+      "partials": 5,
+      "why": {
+       "stop": 65,
+       "trail": 4,
+       "hold": 75
+      }
+     },
+     "shuffle_nets": [
+      40.78,
+      -144.72,
+      -21.92,
+      -12.84,
+      -80.58,
+      35.53,
+      -130.3,
+      -18.8,
+      -66.24,
+      -44.01,
+      -35.0,
+      -112.04,
+      -13.8,
+      -42.91,
+      88.51,
+      -92.14,
+      -62.39,
+      -85.52,
+      -38.55,
+      -182.7
+     ],
+     "shuffle_max": 88.51,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 3,
+       "net": -14.01,
+       "wins": 1
+      },
+      "2026-08": {
+       "n": 14,
+       "net": 48.87,
+       "wins": 6
+      },
+      "2026-09": {
+       "n": 61,
+       "net": 2.8,
+       "wins": 23
+      },
+      "2026-10": {
+       "n": 39,
+       "net": 92.26,
+       "wins": 18
+      },
+      "2026-11": {
+       "n": 14,
+       "net": -85.91,
+       "wins": 4
+      },
+      "2026-12": {
+       "n": 13,
+       "net": -66.57,
+       "wins": 5
+      }
+     },
+     "tune_n": 141,
+     "tune_net": 174.49,
+     "test_n": 144,
+     "test_net": -22.55
+    },
+    "dip": {
+     "coin": "FILUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_1",
+     "exit": "g8_s1.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "down 1% over 6h, then down 1% in 5m",
+     "exit_label": "goal 8%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 86,
+      "wins": 43,
+      "net": 295.21,
+      "win_rate": 0.5,
+      "partials": 1,
+      "why": {
+       "stop": 35,
+       "trail": 1,
+       "hold": 50
+      }
+     },
+     "test": {
+      "n": 92,
+      "wins": 42,
+      "net": -60.33,
+      "win_rate": 0.4565,
+      "partials": 1,
+      "why": {
+       "stop": 43,
+       "trail": 0,
+       "hold": 49
+      }
+     },
+     "shuffle_nets": [
+      -123.08,
+      -5.01,
+      -59.77,
+      -85.45,
+      -131.81,
+      -79.27,
+      -43.43,
+      -57.25,
+      -136.46,
+      -81.88,
+      -31.34,
+      -85.91,
+      -128.74,
+      -42.05,
+      -154.15,
+      -67.8,
+      -166.57,
+      -140.16,
+      -26.59,
+      -104.93
+     ],
+     "shuffle_max": -5.01,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 8,
+       "net": 114.81,
+       "wins": 7
+      },
+      "2026-08": {
+       "n": 13,
+       "net": -11.49,
+       "wins": 7
+      },
+      "2026-09": {
+       "n": 20,
+       "net": 44.83,
+       "wins": 10
+      },
+      "2026-10": {
+       "n": 22,
+       "net": -79.06,
+       "wins": 6
+      },
+      "2026-11": {
+       "n": 19,
+       "net": 17.02,
+       "wins": 9
+      },
+      "2026-12": {
+       "n": 10,
+       "net": -146.43,
+       "wins": 3
+      }
+     },
+     "tune_n": 86,
+     "tune_net": 295.21,
+     "test_n": 92,
+     "test_net": -60.33
+    }
+   },
+   "seconds": 9.4
+  },
+  "GRASSUSD": {
+   "coin": "GRASSUSD",
+   "pair": "GRASS/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "GRASSUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_0.5",
+     "exit": "g8_s2.5_h120_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "up 1% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 8%, stop 2.5%, hold 120m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 401,
+      "wins": 186,
+      "net": 1034.48,
+      "win_rate": 0.4638,
+      "partials": 11,
+      "why": {
+       "stop": 81,
+       "trail": 7,
+       "hold": 313
+      }
+     },
+     "test": {
+      "n": 345,
+      "wins": 143,
+      "net": -506.89,
+      "win_rate": 0.4145,
+      "partials": 6,
+      "why": {
+       "stop": 74,
+       "trail": 5,
+       "hold": 266
+      }
+     },
+     "shuffle_nets": [
+      -556.87,
+      83.3,
+      43.4,
+      -93.6,
+      -45.33,
+      31.98,
+      -230.97,
+      136.73,
+      -413.35,
+      75.4,
+      13.71,
+      125.75,
+      -122.74,
+      -107.13,
+      145.73,
+      -163.77,
+      -174.13,
+      -25.99,
+      -288.75,
+      -211.33
+     ],
+     "shuffle_max": 145.73,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 66,
+       "net": -75.91,
+       "wins": 24
+      },
+      "2026-08": {
+       "n": 58,
+       "net": -209.41,
+       "wins": 30
+      },
+      "2026-09": {
+       "n": 66,
+       "net": 56.3,
+       "wins": 24
+      },
+      "2026-10": {
+       "n": 75,
+       "net": -68.41,
+       "wins": 34
+      },
+      "2026-11": {
+       "n": 47,
+       "net": -109.32,
+       "wins": 20
+      },
+      "2026-12": {
+       "n": 33,
+       "net": -100.14,
+       "wins": 11
+      }
+     },
+     "tune_n": 401,
+     "tune_net": 1034.48,
+     "test_n": 345,
+     "test_net": -506.89
+    },
+    "dip": {
+     "coin": "GRASSUSD",
+     "family": "dip",
+     "entry": "dip_t6_2_t5_0.5",
+     "exit": "g5_s1.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 2% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 5%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 437,
+      "wins": 179,
+      "net": 871.64,
+      "win_rate": 0.4096,
+      "partials": 48,
+      "why": {
+       "stop": 215,
+       "trail": 41,
+       "hold": 181
+      }
+     },
+     "test": {
+      "n": 346,
+      "wins": 142,
+      "net": 711.91,
+      "win_rate": 0.4104,
+      "partials": 46,
+      "why": {
+       "stop": 177,
+       "trail": 40,
+       "hold": 129
+      }
+     },
+     "shuffle_nets": [
+      470.37,
+      748.84,
+      478.36,
+      333.36,
+      478.58,
+      229.52,
+      498.87,
+      470.92,
+      711.37,
+      500.27,
+      494.73,
+      588.47,
+      722.75,
+      296.46,
+      781.7,
+      578.75,
+      679.72,
+      703.05,
+      -130.73,
+      643.13
+     ],
+     "shuffle_max": 781.7,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 54,
+       "net": 70.55,
+       "wins": 23
+      },
+      "2026-08": {
+       "n": 45,
+       "net": 145.66,
+       "wins": 20
+      },
+      "2026-09": {
+       "n": 59,
+       "net": 153.06,
+       "wins": 22
+      },
+      "2026-10": {
+       "n": 74,
+       "net": 363.81,
+       "wins": 33
+      },
+      "2026-11": {
+       "n": 69,
+       "net": 98.93,
+       "wins": 27
+      },
+      "2026-12": {
+       "n": 45,
+       "net": -120.09,
+       "wins": 17
+      }
+     },
+     "tune_n": 437,
+     "tune_net": 871.64,
+     "test_n": 346,
+     "test_net": 711.91
+    }
+   },
+   "seconds": 14.2
+  },
+  "ADAUSD": {
+   "coin": "ADAUSD",
+   "pair": "ADA/USD",
+   "source": "race_tape",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "ADAUSD",
+     "family": "up",
+     "entry": "up_t6_3_t5_0.5",
+     "exit": "g8_s1.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "up 3% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 8%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 62,
+      "wins": 27,
+      "net": 117.26,
+      "win_rate": 0.4355,
+      "partials": 1,
+      "why": {
+       "stop": 26,
+       "trail": 1,
+       "hold": 35
+      }
+     },
+     "test": {
+      "n": 80,
+      "wins": 31,
+      "net": -106.94,
+      "win_rate": 0.3875,
+      "partials": 2,
+      "why": {
+       "stop": 40,
+       "trail": 2,
+       "hold": 38
+      }
+     },
+     "shuffle_nets": [
+      -291.75,
+      -268.26,
+      -105.82,
+      -164.36,
+      -189.88,
+      -178.97,
+      -168.95,
+      -338.38,
+      -158.21,
+      -197.0,
+      -302.13,
+      -173.91,
+      -161.52,
+      -233.15,
+      -126.52,
+      -137.07,
+      -182.68,
+      -136.34,
+      -70.73,
+      -281.65
+     ],
+     "shuffle_max": -70.73,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 17,
+       "net": -20.73,
+       "wins": 5
+      },
+      "2026-08": {
+       "n": 20,
+       "net": 131.33,
+       "wins": 11
+      },
+      "2026-09": {
+       "n": 18,
+       "net": -101.26,
+       "wins": 6
+      },
+      "2026-10": {
+       "n": 9,
+       "net": -17.04,
+       "wins": 5
+      },
+      "2026-11": {
+       "n": 8,
+       "net": -49.86,
+       "wins": 2
+      },
+      "2026-12": {
+       "n": 8,
+       "net": -49.39,
+       "wins": 2
+      }
+     },
+     "tune_n": 62,
+     "tune_net": 117.26,
+     "test_n": 80,
+     "test_net": -106.94
+    },
+    "dip": {
+     "coin": "ADAUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_1",
+     "exit": "g5_s1.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "down 1% over 6h, then down 1% in 5m",
+     "exit_label": "goal 5%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 57,
+      "wins": 27,
+      "net": 125.77,
+      "win_rate": 0.4737,
+      "partials": 4,
+      "why": {
+       "stop": 26,
+       "trail": 2,
+       "hold": 29
+      }
+     },
+     "test": {
+      "n": 48,
+      "wins": 23,
+      "net": -61.39,
+      "win_rate": 0.4792,
+      "partials": 1,
+      "why": {
+       "stop": 20,
+       "trail": 1,
+       "hold": 27
+      }
+     },
+     "shuffle_nets": [
+      -54.49,
+      -94.05,
+      -28.04,
+      -97.32,
+      -38.98,
+      -97.47,
+      -47.52,
+      -43.52,
+      -64.19,
+      2.27,
+      -86.56,
+      -52.42,
+      54.03,
+      -65.66,
+      -60.99,
+      -31.56,
+      -109.18,
+      -95.47,
+      -97.91,
+      -120.02
+     ],
+     "shuffle_max": 54.03,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 2,
+       "net": -8.18,
+       "wins": 1
+      },
+      "2026-08": {
+       "n": 9,
+       "net": -16.96,
+       "wins": 4
+      },
+      "2026-09": {
+       "n": 6,
+       "net": -52.74,
+       "wins": 2
+      },
+      "2026-10": {
+       "n": 14,
+       "net": 89.53,
+       "wins": 9
+      },
+      "2026-11": {
+       "n": 13,
+       "net": -24.57,
+       "wins": 7
+      },
+      "2026-12": {
+       "n": 4,
+       "net": -48.47,
+       "wins": 0
+      }
+     },
+     "tune_n": 57,
+     "tune_net": 125.77,
+     "test_n": 48,
+     "test_net": -61.39
+    }
+   },
+   "seconds": 5.5
+  },
+  "KAITOUSD": {
+   "coin": "KAITOUSD",
+   "pair": "KAITO/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "KAITOUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_0.5",
+     "exit": "g3_s1.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 1% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 323,
+      "wins": 141,
+      "net": 302.87,
+      "win_rate": 0.4365,
+      "partials": 69,
+      "why": {
+       "stop": 142,
+       "trail": 62,
+       "hold": 119
+      }
+     },
+     "test": {
+      "n": 349,
+      "wins": 136,
+      "net": 49.86,
+      "win_rate": 0.3897,
+      "partials": 96,
+      "why": {
+       "stop": 177,
+       "trail": 84,
+       "hold": 88
+      }
+     },
+     "shuffle_nets": [
+      155.53,
+      180.4,
+      121.6,
+      -82.54,
+      56.0,
+      145.36,
+      179.19,
+      87.63,
+      28.16,
+      89.56,
+      47.3,
+      104.43,
+      51.25,
+      76.55,
+      -119.4,
+      -47.8,
+      60.88,
+      123.93,
+      98.89,
+      83.35
+     ],
+     "shuffle_max": 180.4,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 139,
+       "net": 244.56,
+       "wins": 57
+      },
+      "2026-08": {
+       "n": 73,
+       "net": -215.08,
+       "wins": 24
+      },
+      "2026-09": {
+       "n": 49,
+       "net": 0.33,
+       "wins": 21
+      },
+      "2026-10": {
+       "n": 19,
+       "net": 11.77,
+       "wins": 6
+      },
+      "2026-11": {
+       "n": 32,
+       "net": -17.08,
+       "wins": 13
+      },
+      "2026-12": {
+       "n": 37,
+       "net": 25.35,
+       "wins": 15
+      }
+     },
+     "tune_n": 323,
+     "tune_net": 302.87,
+     "test_n": 349,
+     "test_net": 49.86
+    },
+    "dip": {
+     "coin": "KAITOUSD",
+     "family": "dip",
+     "entry": "dip_t6_3_t5_0.5",
+     "exit": "g3_s2.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 3% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 3%, stop 2.5%, hold 120m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 142,
+      "wins": 80,
+      "net": 309.46,
+      "win_rate": 0.5634,
+      "partials": 22,
+      "why": {
+       "stop": 18,
+       "trail": 6,
+       "hold": 118
+      }
+     },
+     "test": {
+      "n": 225,
+      "wins": 113,
+      "net": -58.32,
+      "win_rate": 0.5022,
+      "partials": 45,
+      "why": {
+       "stop": 64,
+       "trail": 13,
+       "hold": 148
+      }
+     },
+     "shuffle_nets": [
+      9.06,
+      107.25,
+      23.13,
+      -74.3,
+      -103.42,
+      -57.18,
+      -192.05,
+      -40.0,
+      22.75,
+      -287.93,
+      5.68,
+      -44.36,
+      -45.98,
+      -2.24,
+      49.24,
+      169.65,
+      26.44,
+      -9.75,
+      61.48,
+      109.47
+     ],
+     "shuffle_max": 169.65,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 64,
+       "net": 211.51,
+       "wins": 35
+      },
+      "2026-08": {
+       "n": 69,
+       "net": -280.45,
+       "wins": 32
+      },
+      "2026-09": {
+       "n": 19,
+       "net": 1.18,
+       "wins": 9
+      },
+      "2026-10": {
+       "n": 22,
+       "net": 7.96,
+       "wins": 14
+      },
+      "2026-11": {
+       "n": 24,
+       "net": -49.72,
+       "wins": 11
+      },
+      "2026-12": {
+       "n": 27,
+       "net": 51.21,
+       "wins": 12
+      }
+     },
+     "tune_n": 142,
+     "tune_net": 309.46,
+     "test_n": 225,
+     "test_net": -58.32
+    }
+   },
+   "seconds": 14.5
+  },
+  "LDOUSD": {
+   "coin": "LDOUSD",
+   "pair": "LDO/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "LDOUSD",
+     "family": "up",
+     "entry": "up_t6_3_t5_0.5",
+     "exit": "g8_s1.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 3% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 8%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 108,
+      "wins": 40,
+      "net": 137.53,
+      "win_rate": 0.3704,
+      "partials": 4,
+      "why": {
+       "stop": 52,
+       "trail": 4,
+       "hold": 52
+      }
+     },
+     "test": {
+      "n": 145,
+      "wins": 53,
+      "net": -257.81,
+      "win_rate": 0.3655,
+      "partials": 1,
+      "why": {
+       "stop": 78,
+       "trail": 1,
+       "hold": 66
+      }
+     },
+     "shuffle_nets": [
+      -219.13,
+      -150.56,
+      -284.61,
+      -344.13,
+      -307.75,
+      -191.44,
+      -256.06,
+      -360.75,
+      -420.21,
+      -293.18,
+      -218.01,
+      -248.38,
+      -355.95,
+      -402.56,
+      -357.95,
+      -264.16,
+      -235.4,
+      -313.0,
+      -308.02,
+      -297.55
+     ],
+     "shuffle_max": -150.56,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 38,
+       "net": -121.08,
+       "wins": 12
+      },
+      "2026-08": {
+       "n": 24,
+       "net": 49.12,
+       "wins": 9
+      },
+      "2026-09": {
+       "n": 34,
+       "net": 11.99,
+       "wins": 15
+      },
+      "2026-10": {
+       "n": 26,
+       "net": -13.45,
+       "wins": 11
+      },
+      "2026-11": {
+       "n": 15,
+       "net": -132.77,
+       "wins": 4
+      },
+      "2026-12": {
+       "n": 8,
+       "net": -51.62,
+       "wins": 2
+      }
+     },
+     "tune_n": 108,
+     "tune_net": 137.53,
+     "test_n": 145,
+     "test_net": -257.81
+    },
+    "dip": {
+     "coin": "LDOUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_0.5",
+     "exit": "g3_s1.5_h120_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "down 1% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 233,
+      "wins": 120,
+      "net": 533.14,
+      "win_rate": 0.515,
+      "partials": 28,
+      "why": {
+       "stop": 55,
+       "trail": 17,
+       "hold": 161
+      }
+     },
+     "test": {
+      "n": 235,
+      "wins": 116,
+      "net": 85.79,
+      "win_rate": 0.4936,
+      "partials": 21,
+      "why": {
+       "stop": 72,
+       "trail": 9,
+       "hold": 154
+      }
+     },
+     "shuffle_nets": [
+      16.35,
+      -109.18,
+      -44.85,
+      -178.3,
+      14.09,
+      -12.16,
+      -39.29,
+      36.96,
+      -45.94,
+      -79.62,
+      -133.76,
+      -132.16,
+      71.3,
+      -90.52,
+      55.54,
+      68.89,
+      -105.99,
+      -52.13,
+      -137.58,
+      -153.04
+     ],
+     "shuffle_max": 71.3,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": true
+     },
+     "survivor": true,
+     "full_window": true,
+     "fail_reasons": [],
+     "monthly": {
+      "2026-07": {
+       "n": 37,
+       "net": 15.82,
+       "wins": 17
+      },
+      "2026-08": {
+       "n": 40,
+       "net": 64.78,
+       "wins": 23
+      },
+      "2026-09": {
+       "n": 51,
+       "net": -45.86,
+       "wins": 23
+      },
+      "2026-10": {
+       "n": 50,
+       "net": -22.74,
+       "wins": 24
+      },
+      "2026-11": {
+       "n": 35,
+       "net": -8.02,
+       "wins": 16
+      },
+      "2026-12": {
+       "n": 22,
+       "net": 81.81,
+       "wins": 13
+      }
+     },
+     "tune_n": 233,
+     "tune_net": 533.14,
+     "test_n": 235,
+     "test_net": 85.79
+    }
+   },
+   "seconds": 9.6
+  },
+  "MOODENGUSD": {
+   "coin": "MOODENGUSD",
+   "pair": "MOODENG/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "MOODENGUSD",
+     "family": "up",
+     "entry": "up_t6_3_t5_0.5",
+     "exit": "g8_s1.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "up 3% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 8%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 148,
+      "wins": 64,
+      "net": 694.08,
+      "win_rate": 0.4324,
+      "partials": 11,
+      "why": {
+       "stop": 73,
+       "trail": 11,
+       "hold": 64
+      }
+     },
+     "test": {
+      "n": 107,
+      "wins": 36,
+      "net": -216.23,
+      "win_rate": 0.3364,
+      "partials": 3,
+      "why": {
+       "stop": 59,
+       "trail": 3,
+       "hold": 45
+      }
+     },
+     "shuffle_nets": [
+      -161.72,
+      36.11,
+      18.44,
+      -23.21,
+      -67.28,
+      -126.83,
+      -43.33,
+      -67.6,
+      48.25,
+      -130.98,
+      -52.03,
+      -159.78,
+      -188.1,
+      20.72,
+      -22.87,
+      -65.07,
+      -175.6,
+      66.05,
+      48.42,
+      -35.75
+     ],
+     "shuffle_max": 66.05,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 10,
+       "net": -54.31,
+       "wins": 4
+      },
+      "2026-08": {
+       "n": 26,
+       "net": 19.23,
+       "wins": 10
+      },
+      "2026-09": {
+       "n": 28,
+       "net": 52.82,
+       "wins": 10
+      },
+      "2026-10": {
+       "n": 15,
+       "net": -103.46,
+       "wins": 4
+      },
+      "2026-11": {
+       "n": 18,
+       "net": -158.19,
+       "wins": 3
+      },
+      "2026-12": {
+       "n": 10,
+       "net": 27.68,
+       "wins": 5
+      }
+     },
+     "tune_n": 148,
+     "tune_net": 694.08,
+     "test_n": 107,
+     "test_net": -216.23
+    },
+    "dip": {
+     "coin": "MOODENGUSD",
+     "family": "dip",
+     "entry": "dip_t6_3_t5_1",
+     "exit": "g8_s1.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "down 3% over 6h, then down 1% in 5m",
+     "exit_label": "goal 8%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 80,
+      "wins": 34,
+      "net": 264.42,
+      "win_rate": 0.425,
+      "partials": 2,
+      "why": {
+       "stop": 39,
+       "trail": 2,
+       "hold": 39
+      }
+     },
+     "test": {
+      "n": 37,
+      "wins": 15,
+      "net": -150.6,
+      "win_rate": 0.4054,
+      "partials": 0,
+      "why": {
+       "stop": 22,
+       "trail": 0,
+       "hold": 15
+      }
+     },
+     "shuffle_nets": [
+      -205.59,
+      -116.2,
+      -196.58,
+      -185.77,
+      -103.97,
+      -114.13,
+      -99.81,
+      -18.49,
+      -166.98,
+      -126.05,
+      -202.61,
+      -107.72,
+      -125.05,
+      -73.63,
+      -169.49,
+      -187.45,
+      -227.4,
+      -81.88,
+      -120.37,
+      -74.53
+     ],
+     "shuffle_max": -18.49,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 5,
+       "net": 61.28,
+       "wins": 4
+      },
+      "2026-08": {
+       "n": 7,
+       "net": -43.19,
+       "wins": 2
+      },
+      "2026-09": {
+       "n": 3,
+       "net": -15.18,
+       "wins": 1
+      },
+      "2026-10": {
+       "n": 8,
+       "net": -55.35,
+       "wins": 3
+      },
+      "2026-11": {
+       "n": 9,
+       "net": 28.25,
+       "wins": 4
+      },
+      "2026-12": {
+       "n": 5,
+       "net": -126.41,
+       "wins": 1
+      }
+     },
+     "tune_n": 80,
+     "tune_net": 264.42,
+     "test_n": 37,
+     "test_net": -150.6
+    }
+   },
+   "seconds": 15.1
+  },
+  "SOLUSD": {
+   "coin": "SOLUSD",
+   "pair": "SOL/USD",
+   "source": "race_tape",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "SOLUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_1",
+     "exit": "g5_s1.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "up 1% over 6h, then up 1% in 5m",
+     "exit_label": "goal 5%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 41,
+      "wins": 17,
+      "net": 36.41,
+      "win_rate": 0.4146,
+      "partials": 2,
+      "why": {
+       "stop": 14,
+       "trail": 2,
+       "hold": 25
+      }
+     },
+     "test": {
+      "n": 32,
+      "wins": 12,
+      "net": -64.85,
+      "win_rate": 0.375,
+      "partials": 0,
+      "why": {
+       "stop": 14,
+       "trail": 0,
+       "hold": 18
+      }
+     },
+     "shuffle_nets": [
+      15.73,
+      -67.02,
+      -28.41,
+      -2.75,
+      -32.09,
+      -0.38,
+      -35.38,
+      -30.63,
+      -80.44,
+      -24.43,
+      -43.93,
+      -80.4,
+      -109.96,
+      -60.71,
+      -48.34,
+      -77.12,
+      -28.29,
+      -74.54,
+      -78.12,
+      -59.42
+     ],
+     "shuffle_max": 15.73,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 3,
+       "net": -4.59,
+       "wins": 1
+      },
+      "2026-08": {
+       "n": 8,
+       "net": 38.79,
+       "wins": 6
+      },
+      "2026-09": {
+       "n": 8,
+       "net": -22.45,
+       "wins": 2
+      },
+      "2026-10": {
+       "n": 1,
+       "net": -1.42,
+       "wins": 0
+      },
+      "2026-11": {
+       "n": 8,
+       "net": -38.06,
+       "wins": 3
+      },
+      "2026-12": {
+       "n": 4,
+       "net": -37.11,
+       "wins": 0
+      }
+     },
+     "tune_n": 41,
+     "tune_net": 36.41,
+     "test_n": 32,
+     "test_net": -64.85
+    },
+    "dip": {
+     "coin": "SOLUSD",
+     "family": "dip",
+     "entry": "dip_t6_3_t5_0.5",
+     "exit": "g3_s1.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 3% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 92,
+      "wins": 43,
+      "net": 114.68,
+      "win_rate": 0.4674,
+      "partials": 18,
+      "why": {
+       "stop": 39,
+       "trail": 11,
+       "hold": 42
+      }
+     },
+     "test": {
+      "n": 58,
+      "wins": 23,
+      "net": -75.44,
+      "win_rate": 0.3966,
+      "partials": 9,
+      "why": {
+       "stop": 27,
+       "trail": 8,
+       "hold": 23
+      }
+     },
+     "shuffle_nets": [
+      -34.64,
+      -80.09,
+      -96.29,
+      -152.94,
+      -20.8,
+      -63.64,
+      -129.05,
+      -71.27,
+      -99.85,
+      -106.8,
+      -48.38,
+      -67.8,
+      -97.81,
+      -92.78,
+      -35.62,
+      -59.63,
+      -57.52,
+      -71.08,
+      -108.37,
+      -37.89
+     ],
+     "shuffle_max": -20.8,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 2,
+       "net": -7.11,
+       "wins": 0
+      },
+      "2026-08": {
+       "n": 4,
+       "net": 7.41,
+       "wins": 2
+      },
+      "2026-09": {
+       "n": 2,
+       "net": 17.74,
+       "wins": 2
+      },
+      "2026-10": {
+       "n": 9,
+       "net": -90.71,
+       "wins": 2
+      },
+      "2026-11": {
+       "n": 17,
+       "net": 2.2,
+       "wins": 8
+      },
+      "2026-12": {
+       "n": 24,
+       "net": -4.96,
+       "wins": 9
+      }
+     },
+     "tune_n": 92,
+     "tune_net": 114.68,
+     "test_n": 58,
+     "test_net": -75.44
+    }
+   },
+   "seconds": 3.6
+  },
+  "TRUMPUSD": {
+   "coin": "TRUMPUSD",
+   "pair": "TRUMP/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "TRUMPUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_1",
+     "exit": "g8_s2.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "up 1% over 6h, then up 1% in 5m",
+     "exit_label": "goal 8%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 53,
+      "wins": 24,
+      "net": 338.22,
+      "win_rate": 0.4528,
+      "partials": 5,
+      "why": {
+       "stop": 12,
+       "trail": 5,
+       "hold": 36
+      }
+     },
+     "test": {
+      "n": 83,
+      "wins": 30,
+      "net": 182.88,
+      "win_rate": 0.3614,
+      "partials": 11,
+      "why": {
+       "stop": 34,
+       "trail": 11,
+       "hold": 38
+      }
+     },
+     "shuffle_nets": [
+      -234.1,
+      -107.22,
+      -85.37,
+      -47.35,
+      -53.16,
+      -98.23,
+      -142.83,
+      69.52,
+      -130.72,
+      30.87,
+      -5.51,
+      -157.23,
+      -127.07,
+      -68.73,
+      -236.0,
+      -72.25,
+      -188.71,
+      -146.76,
+      -158.68,
+      -174.16
+     ],
+     "shuffle_max": 69.52,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": true
+     },
+     "survivor": true,
+     "full_window": true,
+     "fail_reasons": [],
+     "monthly": {
+      "2026-07": {
+       "n": 6,
+       "net": -12.49,
+       "wins": 3
+      },
+      "2026-08": {
+       "n": 27,
+       "net": 358.83,
+       "wins": 10
+      },
+      "2026-09": {
+       "n": 18,
+       "net": -210.15,
+       "wins": 4
+      },
+      "2026-10": {
+       "n": 3,
+       "net": -8.71,
+       "wins": 2
+      },
+      "2026-11": {
+       "n": 10,
+       "net": -138.21,
+       "wins": 2
+      },
+      "2026-12": {
+       "n": 19,
+       "net": 193.61,
+       "wins": 9
+      }
+     },
+     "tune_n": 53,
+     "tune_net": 338.22,
+     "test_n": 83,
+     "test_net": 182.88
+    },
+    "dip": {
+     "coin": "TRUMPUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_0.5",
+     "exit": "g3_s1.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "down 1% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 213,
+      "wins": 107,
+      "net": 244.38,
+      "win_rate": 0.5023,
+      "partials": 28,
+      "why": {
+       "stop": 72,
+       "trail": 23,
+       "hold": 118
+      }
+     },
+     "test": {
+      "n": 265,
+      "wins": 114,
+      "net": -257.83,
+      "win_rate": 0.4302,
+      "partials": 43,
+      "why": {
+       "stop": 120,
+       "trail": 34,
+       "hold": 111
+      }
+     },
+     "shuffle_nets": [
+      -17.3,
+      -313.44,
+      -209.38,
+      -11.26,
+      -311.13,
+      18.94,
+      -219.89,
+      -49.96,
+      -304.61,
+      -153.1,
+      -183.73,
+      -1.45,
+      -137.25,
+      -67.82,
+      -110.73,
+      -27.89,
+      -159.83,
+      -364.0,
+      -362.41,
+      -227.11
+     ],
+     "shuffle_max": 18.94,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 29,
+       "net": 37.54,
+       "wins": 15
+      },
+      "2026-08": {
+       "n": 40,
+       "net": -120.69,
+       "wins": 14
+      },
+      "2026-09": {
+       "n": 57,
+       "net": -2.68,
+       "wins": 27
+      },
+      "2026-10": {
+       "n": 32,
+       "net": -146.19,
+       "wins": 12
+      },
+      "2026-11": {
+       "n": 65,
+       "net": -170.26,
+       "wins": 25
+      },
+      "2026-12": {
+       "n": 42,
+       "net": 144.45,
+       "wins": 21
+      }
+     },
+     "tune_n": 213,
+     "tune_net": 244.38,
+     "test_n": 265,
+     "test_net": -257.83
+    }
+   },
+   "seconds": 10.3
+  },
+  "XRPUSD": {
+   "coin": "XRPUSD",
+   "pair": "XRP/USD",
+   "source": "race_tape",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "XRPUSD",
+     "family": "up",
+     "entry": "up_t6_2_t5_0.5",
+     "exit": "g8_s1.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "up 2% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 8%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 74,
+      "wins": 33,
+      "net": 216.17,
+      "win_rate": 0.4459,
+      "partials": 1,
+      "why": {
+       "stop": 25,
+       "trail": 1,
+       "hold": 48
+      }
+     },
+     "test": {
+      "n": 67,
+      "wins": 23,
+      "net": 106.23,
+      "win_rate": 0.3433,
+      "partials": 3,
+      "why": {
+       "stop": 29,
+       "trail": 2,
+       "hold": 36
+      }
+     },
+     "shuffle_nets": [
+      10.95,
+      29.47,
+      42.44,
+      44.65,
+      71.43,
+      -38.33,
+      72.48,
+      9.14,
+      132.93,
+      64.08,
+      43.99,
+      -27.9,
+      110.75,
+      60.0,
+      81.13,
+      103.51,
+      -39.53,
+      23.18,
+      110.89,
+      52.27
+     ],
+     "shuffle_max": 132.93,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 4,
+       "net": -17.7,
+       "wins": 1
+      },
+      "2026-08": {
+       "n": 20,
+       "net": 329.07,
+       "wins": 10
+      },
+      "2026-09": {
+       "n": 21,
+       "net": -98.35,
+       "wins": 7
+      },
+      "2026-10": {
+       "n": 4,
+       "net": -28.02,
+       "wins": 1
+      },
+      "2026-11": {
+       "n": 10,
+       "net": -65.58,
+       "wins": 2
+      },
+      "2026-12": {
+       "n": 8,
+       "net": -13.2,
+       "wins": 2
+      }
+     },
+     "tune_n": 74,
+     "tune_net": 216.17,
+     "test_n": 67,
+     "test_net": 106.23
+    },
+    "dip": {
+     "coin": "XRPUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_1.5",
+     "exit": "g8_s2.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "down 1% over 6h, then down 1.5% in 5m",
+     "exit_label": "goal 8%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 10,
+      "wins": 7,
+      "net": 98.07,
+      "win_rate": 0.7,
+      "partials": 1,
+      "why": {
+       "stop": 3,
+       "trail": 1,
+       "hold": 6
+      }
+     },
+     "test": {
+      "n": 11,
+      "wins": 4,
+      "net": -99.52,
+      "win_rate": 0.3636,
+      "partials": 0,
+      "why": {
+       "stop": 6,
+       "trail": 0,
+       "hold": 5
+      }
+     },
+     "shuffle_nets": [
+      -83.72,
+      -87.57,
+      -74.67,
+      -79.42,
+      -77.81,
+      -86.65,
+      -95.78,
+      -87.28,
+      -79.08,
+      -83.21,
+      -84.96,
+      -87.13,
+      -81.38,
+      -93.51,
+      -97.53,
+      -87.97,
+      -87.58,
+      -83.78,
+      -75.47,
+      -88.35
+     ],
+     "shuffle_max": -74.67,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-08": {
+       "n": 2,
+       "net": -13.72,
+       "wins": 1
+      },
+      "2026-09": {
+       "n": 3,
+       "net": -56.45,
+       "wins": 0
+      },
+      "2026-10": {
+       "n": 3,
+       "net": -1.34,
+       "wins": 2
+      },
+      "2026-11": {
+       "n": 2,
+       "net": -2.21,
+       "wins": 1
+      },
+      "2026-12": {
+       "n": 1,
+       "net": -25.8,
+       "wins": 0
+      }
+     },
+     "tune_n": 10,
+     "tune_net": 98.07,
+     "test_n": 11,
+     "test_net": -99.52
+    }
+   },
+   "seconds": 5.4
+  },
+  "APTUSD": {
+   "coin": "APTUSD",
+   "pair": "APT/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "APTUSD",
+     "family": "up",
+     "entry": "up_t6_3_t5_1",
+     "exit": "g8_s2.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 3% over 6h, then up 1% in 5m",
+     "exit_label": "goal 8%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 33,
+      "wins": 15,
+      "net": 85.56,
+      "win_rate": 0.4545,
+      "partials": 2,
+      "why": {
+       "stop": 10,
+       "trail": 2,
+       "hold": 21
+      }
+     },
+     "test": {
+      "n": 41,
+      "wins": 18,
+      "net": 33.16,
+      "win_rate": 0.439,
+      "partials": 2,
+      "why": {
+       "stop": 13,
+       "trail": 2,
+       "hold": 26
+      }
+     },
+     "shuffle_nets": [
+      -13.26,
+      -41.39,
+      -26.27,
+      -74.98,
+      12.42,
+      23.43,
+      -103.29,
+      -109.14,
+      -37.67,
+      -25.23,
+      45.02,
+      19.58,
+      66.96,
+      -71.3,
+      -50.98,
+      32.75,
+      -17.45,
+      46.46,
+      -211.58,
+      120.5
+     ],
+     "shuffle_max": 120.5,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 2,
+       "net": -22.15,
+       "wins": 0
+      },
+      "2026-08": {
+       "n": 4,
+       "net": 22.47,
+       "wins": 3
+      },
+      "2026-09": {
+       "n": 21,
+       "net": 30.67,
+       "wins": 9
+      },
+      "2026-10": {
+       "n": 8,
+       "net": 48.94,
+       "wins": 4
+      },
+      "2026-11": {
+       "n": 3,
+       "net": -48.1,
+       "wins": 0
+      },
+      "2026-12": {
+       "n": 3,
+       "net": 1.32,
+       "wins": 2
+      }
+     },
+     "tune_n": 33,
+     "tune_net": 85.56,
+     "test_n": 41,
+     "test_net": 33.16
+    },
+    "dip": {
+     "coin": "APTUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_1",
+     "exit": "g5_s1.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "down 1% over 6h, then down 1% in 5m",
+     "exit_label": "goal 5%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 84,
+      "wins": 40,
+      "net": 301.69,
+      "win_rate": 0.4762,
+      "partials": 6,
+      "why": {
+       "stop": 36,
+       "trail": 4,
+       "hold": 44
+      }
+     },
+     "test": {
+      "n": 68,
+      "wins": 26,
+      "net": -58.9,
+      "win_rate": 0.3824,
+      "partials": 3,
+      "why": {
+       "stop": 34,
+       "trail": 1,
+       "hold": 33
+      }
+     },
+     "shuffle_nets": [
+      -163.5,
+      -139.97,
+      -194.17,
+      -106.24,
+      -132.16,
+      -99.73,
+      -187.06,
+      -144.13,
+      -120.57,
+      -178.05,
+      -79.19,
+      -45.33,
+      -233.21,
+      -195.39,
+      -276.16,
+      -161.55,
+      -130.16,
+      -209.34,
+      -117.65,
+      -59.96
+     ],
+     "shuffle_max": -45.33,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 5,
+       "net": 33.84,
+       "wins": 2
+      },
+      "2026-08": {
+       "n": 6,
+       "net": 4.01,
+       "wins": 2
+      },
+      "2026-09": {
+       "n": 15,
+       "net": 5.97,
+       "wins": 6
+      },
+      "2026-10": {
+       "n": 18,
+       "net": -35.65,
+       "wins": 6
+      },
+      "2026-11": {
+       "n": 17,
+       "net": 63.01,
+       "wins": 9
+      },
+      "2026-12": {
+       "n": 7,
+       "net": -130.08,
+       "wins": 1
+      }
+     },
+     "tune_n": 84,
+     "tune_net": 301.69,
+     "test_n": 68,
+     "test_net": -58.9
+    }
+   },
+   "seconds": 12.6
+  },
+  "ETCUSD": {
+   "coin": "ETCUSD",
+   "pair": "ETC/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "ETCUSD",
+     "family": "up",
+     "entry": "up_t6_2_t5_1",
+     "exit": "g3_s2.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 2% over 6h, then up 1% in 5m",
+     "exit_label": "goal 3%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 22,
+      "wins": 11,
+      "net": 66.59,
+      "win_rate": 0.5,
+      "partials": 7,
+      "why": {
+       "stop": 4,
+       "trail": 3,
+       "hold": 15
+      }
+     },
+     "test": {
+      "n": 28,
+      "wins": 15,
+      "net": 16.08,
+      "win_rate": 0.5357,
+      "partials": 10,
+      "why": {
+       "stop": 7,
+       "trail": 8,
+       "hold": 13
+      }
+     },
+     "shuffle_nets": [
+      -30.71,
+      -6.04,
+      -7.68,
+      -17.29,
+      -6.86,
+      18.79,
+      8.41,
+      -13.0,
+      -53.41,
+      -20.93,
+      -30.4,
+      -21.55,
+      -6.72,
+      10.47,
+      -0.92,
+      7.8,
+      -30.13,
+      8.66,
+      -11.74,
+      -16.31
+     ],
+     "shuffle_max": 18.79,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 1,
+       "net": -16.99,
+       "wins": 0
+      },
+      "2026-08": {
+       "n": 5,
+       "net": 25.0,
+       "wins": 3
+      },
+      "2026-09": {
+       "n": 13,
+       "net": 7.43,
+       "wins": 7
+      },
+      "2026-11": {
+       "n": 4,
+       "net": -8.83,
+       "wins": 2
+      },
+      "2026-12": {
+       "n": 5,
+       "net": 9.47,
+       "wins": 3
+      }
+     },
+     "tune_n": 22,
+     "tune_net": 66.59,
+     "test_n": 28,
+     "test_net": 16.08
+    },
+    "dip": {
+     "coin": "ETCUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_1",
+     "exit": "g5_s1.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 1% over 6h, then down 1% in 5m",
+     "exit_label": "goal 5%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 43,
+      "wins": 24,
+      "net": 190.68,
+      "win_rate": 0.5581,
+      "partials": 2,
+      "why": {
+       "stop": 16,
+       "trail": 1,
+       "hold": 26
+      }
+     },
+     "test": {
+      "n": 47,
+      "wins": 22,
+      "net": 27.79,
+      "win_rate": 0.4681,
+      "partials": 2,
+      "why": {
+       "stop": 17,
+       "trail": 2,
+       "hold": 28
+      }
+     },
+     "shuffle_nets": [
+      5.53,
+      -50.27,
+      5.42,
+      2.06,
+      -27.38,
+      11.7,
+      -11.87,
+      -25.83,
+      24.63,
+      -9.2,
+      -24.24,
+      -50.63,
+      -5.8,
+      -12.67,
+      -23.89,
+      2.85,
+      -31.0,
+      -4.08,
+      -24.79,
+      4.06
+     ],
+     "shuffle_max": 24.63,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": true
+     },
+     "survivor": true,
+     "full_window": true,
+     "fail_reasons": [],
+     "monthly": {
+      "2026-07": {
+       "n": 2,
+       "net": 24.47,
+       "wins": 1
+      },
+      "2026-08": {
+       "n": 4,
+       "net": 13.59,
+       "wins": 2
+      },
+      "2026-09": {
+       "n": 11,
+       "net": -15.97,
+       "wins": 5
+      },
+      "2026-10": {
+       "n": 9,
+       "net": 59.63,
+       "wins": 6
+      },
+      "2026-11": {
+       "n": 10,
+       "net": -18.62,
+       "wins": 4
+      },
+      "2026-12": {
+       "n": 11,
+       "net": -35.31,
+       "wins": 4
+      }
+     },
+     "tune_n": 43,
+     "tune_net": 190.68,
+     "test_n": 47,
+     "test_net": 27.79
+    }
+   },
+   "seconds": 12.9
+  },
+  "JTOUSD": {
+   "coin": "JTOUSD",
+   "pair": "JTO/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "JTOUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_0.5",
+     "exit": "g8_s2.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "up 1% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 8%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 346,
+      "wins": 153,
+      "net": 1449.32,
+      "win_rate": 0.4422,
+      "partials": 31,
+      "why": {
+       "stop": 117,
+       "trail": 26,
+       "hold": 203
+      }
+     },
+     "test": {
+      "n": 289,
+      "wins": 115,
+      "net": -587.29,
+      "win_rate": 0.3979,
+      "partials": 4,
+      "why": {
+       "stop": 68,
+       "trail": 3,
+       "hold": 218
+      }
+     },
+     "shuffle_nets": [
+      -373.39,
+      -463.35,
+      -289.46,
+      -368.46,
+      -628.27,
+      -324.13,
+      -234.93,
+      -550.74,
+      -124.27,
+      -410.68,
+      -329.71,
+      -320.08,
+      -280.39,
+      -347.16,
+      -430.42,
+      -610.58,
+      -298.22,
+      -368.09,
+      -525.36,
+      -745.13
+     ],
+     "shuffle_max": -124.27,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 55,
+       "net": 37.84,
+       "wins": 21
+      },
+      "2026-08": {
+       "n": 46,
+       "net": -173.69,
+       "wins": 16
+      },
+      "2026-09": {
+       "n": 67,
+       "net": -106.76,
+       "wins": 29
+      },
+      "2026-10": {
+       "n": 56,
+       "net": -81.74,
+       "wins": 27
+      },
+      "2026-11": {
+       "n": 37,
+       "net": -144.69,
+       "wins": 11
+      },
+      "2026-12": {
+       "n": 28,
+       "net": -118.27,
+       "wins": 11
+      }
+     },
+     "tune_n": 346,
+     "tune_net": 1449.32,
+     "test_n": 289,
+     "test_net": -587.29
+    },
+    "dip": {
+     "coin": "JTOUSD",
+     "family": "dip",
+     "entry": "dip_t6_3_t5_0.5",
+     "exit": "g3_s1.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "down 3% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 183,
+      "wins": 84,
+      "net": 411.31,
+      "win_rate": 0.459,
+      "partials": 50,
+      "why": {
+       "stop": 87,
+       "trail": 43,
+       "hold": 53
+      }
+     },
+     "test": {
+      "n": 157,
+      "wins": 56,
+      "net": -264.45,
+      "win_rate": 0.3567,
+      "partials": 30,
+      "why": {
+       "stop": 85,
+       "trail": 17,
+       "hold": 55
+      }
+     },
+     "shuffle_nets": [
+      -248.54,
+      -132.2,
+      -68.49,
+      -232.93,
+      -292.76,
+      -340.69,
+      -206.92,
+      -120.04,
+      -399.6,
+      -351.11,
+      -191.51,
+      -362.8,
+      -456.64,
+      -213.4,
+      -348.66,
+      -244.94,
+      -297.71,
+      -289.32,
+      -306.5,
+      -182.41
+     ],
+     "shuffle_max": -68.49,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 29,
+       "net": -110.68,
+       "wins": 9
+      },
+      "2026-08": {
+       "n": 21,
+       "net": -96.84,
+       "wins": 6
+      },
+      "2026-09": {
+       "n": 29,
+       "net": 27.61,
+       "wins": 13
+      },
+      "2026-10": {
+       "n": 34,
+       "net": 129.61,
+       "wins": 16
+      },
+      "2026-11": {
+       "n": 25,
+       "net": -74.76,
+       "wins": 8
+      },
+      "2026-12": {
+       "n": 19,
+       "net": -139.4,
+       "wins": 4
+      }
+     },
+     "tune_n": 183,
+     "tune_net": 411.31,
+     "test_n": 157,
+     "test_net": -264.45
+    }
+   },
+   "seconds": 25.6
+  },
+  "JUPUSD": {
+   "coin": "JUPUSD",
+   "pair": "JUP/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "JUPUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_0.5",
+     "exit": "g3_s1.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "up 1% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 298,
+      "wins": 132,
+      "net": 356.19,
+      "win_rate": 0.443,
+      "partials": 65,
+      "why": {
+       "stop": 128,
+       "trail": 49,
+       "hold": 121
+      }
+     },
+     "test": {
+      "n": 268,
+      "wins": 115,
+      "net": 400.33,
+      "win_rate": 0.4291,
+      "partials": 65,
+      "why": {
+       "stop": 112,
+       "trail": 51,
+       "hold": 105
+      }
+     },
+     "shuffle_nets": [
+      435.87,
+      446.76,
+      337.3,
+      457.33,
+      304.35,
+      366.95,
+      384.5,
+      372.81,
+      375.0,
+      475.14,
+      300.01,
+      487.72,
+      445.18,
+      224.47,
+      333.74,
+      544.05,
+      445.41,
+      369.11,
+      326.32,
+      309.89
+     ],
+     "shuffle_max": 544.05,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 37,
+       "net": -32.16,
+       "wins": 15
+      },
+      "2026-08": {
+       "n": 37,
+       "net": 18.85,
+       "wins": 14
+      },
+      "2026-09": {
+       "n": 72,
+       "net": 108.18,
+       "wins": 31
+      },
+      "2026-10": {
+       "n": 48,
+       "net": 173.07,
+       "wins": 20
+      },
+      "2026-11": {
+       "n": 52,
+       "net": 142.29,
+       "wins": 26
+      },
+      "2026-12": {
+       "n": 22,
+       "net": -9.9,
+       "wins": 9
+      }
+     },
+     "tune_n": 298,
+     "tune_net": 356.19,
+     "test_n": 268,
+     "test_net": 400.33
+    },
+    "dip": {
+     "coin": "JUPUSD",
+     "family": "dip",
+     "entry": "dip_t6_2_t5_0.5",
+     "exit": "g8_s1.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 2% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 8%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 227,
+      "wins": 102,
+      "net": 473.4,
+      "win_rate": 0.4493,
+      "partials": 3,
+      "why": {
+       "stop": 102,
+       "trail": 3,
+       "hold": 122
+      }
+     },
+     "test": {
+      "n": 234,
+      "wins": 99,
+      "net": 100.23,
+      "win_rate": 0.4231,
+      "partials": 4,
+      "why": {
+       "stop": 104,
+       "trail": 4,
+       "hold": 126
+      }
+     },
+     "shuffle_nets": [
+      -0.02,
+      200.28,
+      142.55,
+      66.09,
+      158.37,
+      127.28,
+      -63.32,
+      69.47,
+      81.46,
+      -129.87,
+      -41.02,
+      236.66,
+      -140.84,
+      -62.69,
+      62.49,
+      -53.09,
+      -64.43,
+      15.46,
+      -49.09,
+      -6.21
+     ],
+     "shuffle_max": 236.66,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 25,
+       "net": 19.42,
+       "wins": 13
+      },
+      "2026-08": {
+       "n": 28,
+       "net": 71.48,
+       "wins": 12
+      },
+      "2026-09": {
+       "n": 48,
+       "net": 96.77,
+       "wins": 24
+      },
+      "2026-10": {
+       "n": 53,
+       "net": 82.03,
+       "wins": 22
+      },
+      "2026-11": {
+       "n": 45,
+       "net": 79.36,
+       "wins": 19
+      },
+      "2026-12": {
+       "n": 35,
+       "net": -248.82,
+       "wins": 9
+      }
+     },
+     "tune_n": 227,
+     "tune_net": 473.4,
+     "test_n": 234,
+     "test_net": 100.23
+    }
+   },
+   "seconds": 12.6
+  },
+  "POLUSD": {
+   "coin": "POLUSD",
+   "pair": "POL/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "POLUSD",
+     "family": "up",
+     "entry": "up_t6_3_t5_0.5",
+     "exit": "g3_s2.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 3% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 3%, stop 2.5%, hold 120m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 82,
+      "wins": 45,
+      "net": 188.67,
+      "win_rate": 0.5488,
+      "partials": 18,
+      "why": {
+       "stop": 12,
+       "trail": 11,
+       "hold": 59
+      }
+     },
+     "test": {
+      "n": 76,
+      "wins": 30,
+      "net": -36.6,
+      "win_rate": 0.3947,
+      "partials": 12,
+      "why": {
+       "stop": 15,
+       "trail": 8,
+       "hold": 53
+      }
+     },
+     "shuffle_nets": [
+      -87.74,
+      -129.3,
+      -151.75,
+      -160.41,
+      -175.35,
+      11.79,
+      -121.56,
+      -104.17,
+      -152.69,
+      -123.54,
+      -99.4,
+      -142.74,
+      -138.98,
+      -115.61,
+      -169.11,
+      -16.86,
+      -19.46,
+      -131.18,
+      -93.83,
+      -88.08
+     ],
+     "shuffle_max": 11.79,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 3,
+       "net": -11.31,
+       "wins": 0
+      },
+      "2026-08": {
+       "n": 28,
+       "net": 168.91,
+       "wins": 16
+      },
+      "2026-09": {
+       "n": 28,
+       "net": -111.69,
+       "wins": 9
+      },
+      "2026-10": {
+       "n": 7,
+       "net": -73.64,
+       "wins": 1
+      },
+      "2026-11": {
+       "n": 7,
+       "net": -15.93,
+       "wins": 2
+      },
+      "2026-12": {
+       "n": 3,
+       "net": 7.06,
+       "wins": 2
+      }
+     },
+     "tune_n": 82,
+     "tune_net": 188.67,
+     "test_n": 76,
+     "test_net": -36.6
+    },
+    "dip": {
+     "coin": "POLUSD",
+     "family": "dip",
+     "entry": "dip_t6_2_t5_0.5",
+     "exit": "g3_s1.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 2% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 152,
+      "wins": 69,
+      "net": 232.12,
+      "win_rate": 0.4539,
+      "partials": 27,
+      "why": {
+       "stop": 63,
+       "trail": 17,
+       "hold": 72
+      }
+     },
+     "test": {
+      "n": 121,
+      "wins": 58,
+      "net": 47.41,
+      "win_rate": 0.4793,
+      "partials": 14,
+      "why": {
+       "stop": 48,
+       "trail": 9,
+       "hold": 64
+      }
+     },
+     "shuffle_nets": [
+      76.56,
+      -6.64,
+      -64.43,
+      -1.2,
+      76.35,
+      -15.52,
+      47.12,
+      101.02,
+      90.83,
+      -33.34,
+      -10.79,
+      3.04,
+      66.32,
+      177.47,
+      35.38,
+      125.38,
+      -29.89,
+      41.31,
+      -53.25,
+      23.86
+     ],
+     "shuffle_max": 177.47,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 5,
+       "net": 7.01,
+       "wins": 3
+      },
+      "2026-08": {
+       "n": 27,
+       "net": 46.45,
+       "wins": 11
+      },
+      "2026-09": {
+       "n": 26,
+       "net": 74.53,
+       "wins": 14
+      },
+      "2026-10": {
+       "n": 28,
+       "net": 80.23,
+       "wins": 16
+      },
+      "2026-11": {
+       "n": 20,
+       "net": -39.81,
+       "wins": 9
+      },
+      "2026-12": {
+       "n": 15,
+       "net": -121.0,
+       "wins": 5
+      }
+     },
+     "tune_n": 152,
+     "tune_net": 232.12,
+     "test_n": 121,
+     "test_net": 47.41
+    }
+   },
+   "seconds": 9.2
+  },
+  "POPCATUSD": {
+   "coin": "POPCATUSD",
+   "pair": "POPCAT/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "POPCATUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_1.5",
+     "exit": "g3_s1.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 1% over 6h, then up 1.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 56,
+      "wins": 24,
+      "net": 41.23,
+      "win_rate": 0.4286,
+      "partials": 15,
+      "why": {
+       "stop": 28,
+       "trail": 14,
+       "hold": 14
+      }
+     },
+     "test": {
+      "n": 29,
+      "wins": 11,
+      "net": -13.85,
+      "win_rate": 0.3793,
+      "partials": 7,
+      "why": {
+       "stop": 11,
+       "trail": 7,
+       "hold": 11
+      }
+     },
+     "shuffle_nets": [
+      -58.54,
+      -29.65,
+      -6.25,
+      -70.35,
+      -7.2,
+      -54.06,
+      -70.35,
+      3.46,
+      -58.54,
+      -45.45,
+      -43.88,
+      -35.13,
+      8.62,
+      -8.12,
+      -86.15,
+      -70.35,
+      -33.65,
+      -22.05,
+      -26.94,
+      -22.05
+     ],
+     "shuffle_max": 8.62,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 6,
+       "net": -5.55,
+       "wins": 2
+      },
+      "2026-08": {
+       "n": 7,
+       "net": 28.51,
+       "wins": 4
+      },
+      "2026-09": {
+       "n": 6,
+       "net": -49.18,
+       "wins": 1
+      },
+      "2026-11": {
+       "n": 6,
+       "net": -4.26,
+       "wins": 2
+      },
+      "2026-12": {
+       "n": 4,
+       "net": 16.63,
+       "wins": 2
+      }
+     },
+     "tune_n": 56,
+     "tune_net": 41.23,
+     "test_n": 29,
+     "test_net": -13.85
+    },
+    "dip": {
+     "coin": "POPCATUSD",
+     "family": "dip",
+     "entry": "dip_t6_3_t5_1.5",
+     "exit": "g8_s1.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "down 3% over 6h, then down 1.5% in 5m",
+     "exit_label": "goal 8%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 35,
+      "wins": 18,
+      "net": 478.97,
+      "win_rate": 0.5143,
+      "partials": 3,
+      "why": {
+       "stop": 15,
+       "trail": 3,
+       "hold": 17
+      }
+     },
+     "test": {
+      "n": 24,
+      "wins": 13,
+      "net": 189.91,
+      "win_rate": 0.5417,
+      "partials": 1,
+      "why": {
+       "stop": 10,
+       "trail": 1,
+       "hold": 13
+      }
+     },
+     "shuffle_nets": [
+      192.55,
+      97.43,
+      121.13,
+      176.84,
+      81.95,
+      119.96,
+      90.27,
+      23.0,
+      138.94,
+      135.05,
+      145.82,
+      133.54,
+      70.76,
+      137.93,
+      146.86,
+      136.01,
+      165.5,
+      117.81,
+      165.96,
+      102.62
+     ],
+     "shuffle_max": 192.55,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 3,
+       "net": 69.57,
+       "wins": 3
+      },
+      "2026-08": {
+       "n": 1,
+       "net": -15.8,
+       "wins": 0
+      },
+      "2026-09": {
+       "n": 4,
+       "net": 83.58,
+       "wins": 3
+      },
+      "2026-10": {
+       "n": 8,
+       "net": 105.14,
+       "wins": 5
+      },
+      "2026-11": {
+       "n": 6,
+       "net": -20.98,
+       "wins": 2
+      },
+      "2026-12": {
+       "n": 2,
+       "net": -31.6,
+       "wins": 0
+      }
+     },
+     "tune_n": 35,
+     "tune_net": 478.97,
+     "test_n": 24,
+     "test_net": 189.91
+    }
+   },
+   "seconds": 16.4
+  },
+  "STXUSD": {
+   "coin": "STXUSD",
+   "pair": "STX/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "STXUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_0.5",
+     "exit": "g8_s1.5_h120_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "up 1% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 8%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 202,
+      "wins": 97,
+      "net": 387.67,
+      "win_rate": 0.4802,
+      "partials": 2,
+      "why": {
+       "stop": 50,
+       "trail": 2,
+       "hold": 150
+      }
+     },
+     "test": {
+      "n": 270,
+      "wins": 113,
+      "net": 43.96,
+      "win_rate": 0.4185,
+      "partials": 3,
+      "why": {
+       "stop": 92,
+       "trail": 3,
+       "hold": 175
+      }
+     },
+     "shuffle_nets": [
+      26.23,
+      -90.07,
+      53.21,
+      -69.27,
+      167.86,
+      27.74,
+      131.04,
+      53.47,
+      -108.25,
+      48.98,
+      -159.83,
+      201.05,
+      58.07,
+      4.23,
+      115.89,
+      163.74,
+      3.55,
+      164.87,
+      68.63,
+      -4.92
+     ],
+     "shuffle_max": 201.05,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 30,
+       "net": -29.22,
+       "wins": 13
+      },
+      "2026-08": {
+       "n": 48,
+       "net": 192.55,
+       "wins": 20
+      },
+      "2026-09": {
+       "n": 59,
+       "net": 67.88,
+       "wins": 29
+      },
+      "2026-10": {
+       "n": 64,
+       "net": -79.65,
+       "wins": 23
+      },
+      "2026-11": {
+       "n": 43,
+       "net": -70.29,
+       "wins": 19
+      },
+      "2026-12": {
+       "n": 26,
+       "net": -37.31,
+       "wins": 9
+      }
+     },
+     "tune_n": 202,
+     "tune_net": 387.67,
+     "test_n": 270,
+     "test_net": 43.96
+    },
+    "dip": {
+     "coin": "STXUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_0.5",
+     "exit": "g5_s1.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 1% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 5%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 284,
+      "wins": 131,
+      "net": 92.45,
+      "win_rate": 0.4613,
+      "partials": 3,
+      "why": {
+       "stop": 73,
+       "trail": 3,
+       "hold": 208
+      }
+     },
+     "test": {
+      "n": 356,
+      "wins": 161,
+      "net": 146.83,
+      "win_rate": 0.4522,
+      "partials": 13,
+      "why": {
+       "stop": 119,
+       "trail": 6,
+       "hold": 231
+      }
+     },
+     "shuffle_nets": [
+      -102.8,
+      73.49,
+      87.37,
+      22.04,
+      -69.48,
+      -131.63,
+      -40.21,
+      19.04,
+      212.02,
+      93.19,
+      213.13,
+      108.17,
+      -7.67,
+      -203.23,
+      -105.73,
+      -8.93,
+      209.62,
+      272.8,
+      177.05,
+      187.78
+     ],
+     "shuffle_max": 272.8,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 15,
+       "net": 38.25,
+       "wins": 10
+      },
+      "2026-08": {
+       "n": 55,
+       "net": 132.49,
+       "wins": 25
+      },
+      "2026-09": {
+       "n": 65,
+       "net": 118.56,
+       "wins": 30
+      },
+      "2026-10": {
+       "n": 90,
+       "net": 80.58,
+       "wins": 39
+      },
+      "2026-11": {
+       "n": 74,
+       "net": -19.98,
+       "wins": 35
+      },
+      "2026-12": {
+       "n": 57,
+       "net": -203.06,
+       "wins": 22
+      }
+     },
+     "tune_n": 284,
+     "tune_net": 92.45,
+     "test_n": 356,
+     "test_net": 146.83
+    }
+   },
+   "seconds": 14.8
+  },
+  "SUIUSD": {
+   "coin": "SUIUSD",
+   "pair": "SUI/USD",
+   "source": "race_tape",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "SUIUSD",
+     "family": "up",
+     "entry": "up_t6_2_t5_1",
+     "exit": "g8_s1.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 2% over 6h, then up 1% in 5m",
+     "exit_label": "goal 8%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 54,
+      "wins": 24,
+      "net": 199.3,
+      "win_rate": 0.4444,
+      "partials": 2,
+      "why": {
+       "stop": 19,
+       "trail": 2,
+       "hold": 33
+      }
+     },
+     "test": {
+      "n": 46,
+      "wins": 17,
+      "net": -60.0,
+      "win_rate": 0.3696,
+      "partials": 1,
+      "why": {
+       "stop": 25,
+       "trail": 1,
+       "hold": 20
+      }
+     },
+     "shuffle_nets": [
+      -51.49,
+      -41.58,
+      -80.64,
+      -35.5,
+      -76.65,
+      -83.61,
+      -73.01,
+      -29.64,
+      -58.7,
+      -1.07,
+      -50.8,
+      -62.41,
+      3.12,
+      -27.29,
+      -26.48,
+      -83.68,
+      -103.75,
+      -39.26,
+      -54.99,
+      -92.13
+     ],
+     "shuffle_max": 3.12,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 1,
+       "net": -15.8,
+       "wins": 0
+      },
+      "2026-08": {
+       "n": 11,
+       "net": -33.89,
+       "wins": 4
+      },
+      "2026-09": {
+       "n": 22,
+       "net": 101.32,
+       "wins": 11
+      },
+      "2026-10": {
+       "n": 3,
+       "net": -47.4,
+       "wins": 0
+      },
+      "2026-11": {
+       "n": 4,
+       "net": -22.93,
+       "wins": 1
+      },
+      "2026-12": {
+       "n": 5,
+       "net": -41.3,
+       "wins": 1
+      }
+     },
+     "tune_n": 54,
+     "tune_net": 199.3,
+     "test_n": 46,
+     "test_net": -60.0
+    },
+    "dip": {
+     "coin": "SUIUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_0.5",
+     "exit": "g3_s2.5_h120_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "down 1% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 3%, stop 2.5%, hold 120m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 255,
+      "wins": 130,
+      "net": 171.79,
+      "win_rate": 0.5098,
+      "partials": 25,
+      "why": {
+       "stop": 26,
+       "trail": 4,
+       "hold": 225
+      }
+     },
+     "test": {
+      "n": 197,
+      "wins": 94,
+      "net": -265.0,
+      "win_rate": 0.4772,
+      "partials": 7,
+      "why": {
+       "stop": 31,
+       "trail": 5,
+       "hold": 161
+      }
+     },
+     "shuffle_nets": [
+      -342.89,
+      -323.07,
+      -315.12,
+      -295.37,
+      -236.84,
+      -197.36,
+      -387.61,
+      -355.16,
+      -255.31,
+      -389.85,
+      -346.09,
+      -342.12,
+      -315.26,
+      -359.41,
+      -364.25,
+      -354.74,
+      -204.68,
+      -159.88,
+      -359.32,
+      -491.16
+     ],
+     "shuffle_max": -159.88,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 20,
+       "net": 11.43,
+       "wins": 9
+      },
+      "2026-08": {
+       "n": 24,
+       "net": -148.42,
+       "wins": 9
+      },
+      "2026-09": {
+       "n": 45,
+       "net": 56.51,
+       "wins": 24
+      },
+      "2026-10": {
+       "n": 44,
+       "net": -26.98,
+       "wins": 23
+      },
+      "2026-11": {
+       "n": 36,
+       "net": -218.76,
+       "wins": 13
+      },
+      "2026-12": {
+       "n": 28,
+       "net": 61.23,
+       "wins": 16
+      }
+     },
+     "tune_n": 255,
+     "tune_net": 171.79,
+     "test_n": 197,
+     "test_net": -265.0
+    }
+   },
+   "seconds": 13.5
+  },
+  "TAOUSD": {
+   "coin": "TAOUSD",
+   "pair": "TAO/USD",
+   "source": "race_tape",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "TAOUSD",
+     "family": "up",
+     "entry": "up_t6_3_t5_0.5",
+     "exit": "g3_s1.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 3% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 245,
+      "wins": 112,
+      "net": 545.18,
+      "win_rate": 0.4571,
+      "partials": 60,
+      "why": {
+       "stop": 94,
+       "trail": 47,
+       "hold": 104
+      }
+     },
+     "test": {
+      "n": 120,
+      "wins": 53,
+      "net": -36.48,
+      "win_rate": 0.4417,
+      "partials": 17,
+      "why": {
+       "stop": 39,
+       "trail": 11,
+       "hold": 70
+      }
+     },
+     "shuffle_nets": [
+      -11.04,
+      -88.61,
+      -74.49,
+      -22.03,
+      -46.19,
+      -8.52,
+      -25.47,
+      -79.02,
+      -77.65,
+      -41.93,
+      -51.23,
+      21.6,
+      -12.52,
+      -20.44,
+      11.25,
+      -72.09,
+      -31.72,
+      -56.49,
+      -4.81,
+      9.67
+     ],
+     "shuffle_max": 21.6,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 9,
+       "net": -35.21,
+       "wins": 2
+      },
+      "2026-08": {
+       "n": 26,
+       "net": 52.41,
+       "wins": 14
+      },
+      "2026-09": {
+       "n": 46,
+       "net": 54.51,
+       "wins": 22
+      },
+      "2026-10": {
+       "n": 10,
+       "net": -23.91,
+       "wins": 5
+      },
+      "2026-11": {
+       "n": 15,
+       "net": -55.56,
+       "wins": 5
+      },
+      "2026-12": {
+       "n": 14,
+       "net": -28.72,
+       "wins": 5
+      }
+     },
+     "tune_n": 245,
+     "tune_net": 545.18,
+     "test_n": 120,
+     "test_net": -36.48
+    },
+    "dip": {
+     "coin": "TAOUSD",
+     "family": "dip",
+     "entry": "dip_t6_3_t5_0.5",
+     "exit": "g8_s2.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "down 3% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 8%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 161,
+      "wins": 85,
+      "net": 556.8,
+      "win_rate": 0.528,
+      "partials": 6,
+      "why": {
+       "stop": 34,
+       "trail": 5,
+       "hold": 122
+      }
+     },
+     "test": {
+      "n": 94,
+      "wins": 52,
+      "net": 36.17,
+      "win_rate": 0.5532,
+      "partials": 0,
+      "why": {
+       "stop": 22,
+       "trail": 0,
+       "hold": 72
+      }
+     },
+     "shuffle_nets": [
+      116.44,
+      188.44,
+      252.23,
+      270.18,
+      139.59,
+      66.68,
+      115.55,
+      79.5,
+      281.01,
+      107.04,
+      180.59,
+      -61.52,
+      59.47,
+      236.35,
+      161.14,
+      77.24,
+      107.08,
+      57.41,
+      203.19,
+      6.61
+     ],
+     "shuffle_max": 281.01,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 8,
+       "net": 42.54,
+       "wins": 7
+      },
+      "2026-08": {
+       "n": 12,
+       "net": -13.16,
+       "wins": 8
+      },
+      "2026-09": {
+       "n": 21,
+       "net": 3.64,
+       "wins": 11
+      },
+      "2026-10": {
+       "n": 18,
+       "net": -33.78,
+       "wins": 7
+      },
+      "2026-11": {
+       "n": 22,
+       "net": 78.77,
+       "wins": 14
+      },
+      "2026-12": {
+       "n": 13,
+       "net": -41.84,
+       "wins": 5
+      }
+     },
+     "tune_n": 161,
+     "tune_net": 556.8,
+     "test_n": 94,
+     "test_net": 36.17
+    }
+   },
+   "seconds": 11.2
+  },
+  "TIAUSD": {
+   "coin": "TIAUSD",
+   "pair": "TIA/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "TIAUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_0.5",
+     "exit": "g3_s1.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 1% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 426,
+      "wins": 198,
+      "net": 624.05,
+      "win_rate": 0.4648,
+      "partials": 62,
+      "why": {
+       "stop": 132,
+       "trail": 43,
+       "hold": 251
+      }
+     },
+     "test": {
+      "n": 428,
+      "wins": 190,
+      "net": -195.85,
+      "win_rate": 0.4439,
+      "partials": 52,
+      "why": {
+       "stop": 155,
+       "trail": 36,
+       "hold": 237
+      }
+     },
+     "shuffle_nets": [
+      90.28,
+      -128.46,
+      -169.2,
+      59.25,
+      -220.14,
+      -144.58,
+      -273.1,
+      -121.69,
+      17.59,
+      -273.2,
+      -156.78,
+      11.65,
+      -389.62,
+      -255.71,
+      -366.23,
+      -32.09,
+      -173.24,
+      -126.14,
+      -305.75,
+      -47.19
+     ],
+     "shuffle_max": 90.28,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 57,
+       "net": -174.3,
+       "wins": 22
+      },
+      "2026-08": {
+       "n": 39,
+       "net": 129.31,
+       "wins": 23
+      },
+      "2026-09": {
+       "n": 107,
+       "net": -105.4,
+       "wins": 49
+      },
+      "2026-10": {
+       "n": 123,
+       "net": 37.35,
+       "wins": 53
+      },
+      "2026-11": {
+       "n": 60,
+       "net": -11.65,
+       "wins": 24
+      },
+      "2026-12": {
+       "n": 42,
+       "net": -71.17,
+       "wins": 19
+      }
+     },
+     "tune_n": 426,
+     "tune_net": 624.05,
+     "test_n": 428,
+     "test_net": -195.85
+    },
+    "dip": {
+     "coin": "TIAUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_1.5",
+     "exit": "g3_s2.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 1% over 6h, then down 1.5% in 5m",
+     "exit_label": "goal 3%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 40,
+      "wins": 27,
+      "net": 370.65,
+      "win_rate": 0.675,
+      "partials": 20,
+      "why": {
+       "stop": 10,
+       "trail": 9,
+       "hold": 21
+      }
+     },
+     "test": {
+      "n": 47,
+      "wins": 25,
+      "net": 52.36,
+      "win_rate": 0.5319,
+      "partials": 14,
+      "why": {
+       "stop": 17,
+       "trail": 7,
+       "hold": 23
+      }
+     },
+     "shuffle_nets": [
+      106.63,
+      99.81,
+      132.69,
+      44.3,
+      -12.14,
+      51.76,
+      67.59,
+      31.52,
+      58.6,
+      69.2,
+      40.88,
+      134.98,
+      87.0,
+      51.93,
+      38.87,
+      103.6,
+      57.17,
+      82.89,
+      -4.23,
+      58.93
+     ],
+     "shuffle_max": 134.98,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 4,
+       "net": 100.24,
+       "wins": 4
+      },
+      "2026-08": {
+       "n": 2,
+       "net": 40.83,
+       "wins": 2
+      },
+      "2026-09": {
+       "n": 5,
+       "net": 26.2,
+       "wins": 4
+      },
+      "2026-10": {
+       "n": 18,
+       "net": -42.36,
+       "wins": 7
+      },
+      "2026-11": {
+       "n": 9,
+       "net": 0.85,
+       "wins": 4
+      },
+      "2026-12": {
+       "n": 9,
+       "net": -73.42,
+       "wins": 4
+      }
+     },
+     "tune_n": 40,
+     "tune_net": 370.65,
+     "test_n": 47,
+     "test_net": 52.36
+    }
+   },
+   "seconds": 17.2
+  },
+  "TRXUSD": {
+   "coin": "TRXUSD",
+   "pair": "TRX/USD",
+   "source": "race_tape",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "TRXUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_0.5",
+     "exit": "g3_s1.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 1% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 2,
+      "wins": 2,
+      "net": 14.0,
+      "win_rate": 1.0,
+      "partials": 0,
+      "why": {
+       "stop": 0,
+       "trail": 0,
+       "hold": 2
+      }
+     },
+     "test": {
+      "n": 8,
+      "wins": 2,
+      "net": -56.38,
+      "win_rate": 0.25,
+      "partials": 1,
+      "why": {
+       "stop": 5,
+       "trail": 1,
+       "hold": 2
+      }
+     },
+     "shuffle_nets": [
+      -69.73,
+      -53.93,
+      -53.93,
+      -53.93,
+      -69.73,
+      -53.93,
+      -53.93,
+      -53.93,
+      -53.93,
+      -52.31,
+      -69.73,
+      -53.93,
+      -53.93,
+      -36.51,
+      -53.93,
+      -69.73,
+      -54.49,
+      -53.93,
+      -53.93,
+      -53.93
+     ],
+     "shuffle_max": -36.51,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-08": {
+       "n": 1,
+       "net": -15.8,
+       "wins": 0
+      },
+      "2026-09": {
+       "n": 2,
+       "net": -23.96,
+       "wins": 0
+      },
+      "2026-10": {
+       "n": 3,
+       "net": -6.89,
+       "wins": 1
+      },
+      "2026-11": {
+       "n": 2,
+       "net": -9.73,
+       "wins": 1
+      }
+     },
+     "tune_n": 2,
+     "tune_net": 14.0,
+     "test_n": 8,
+     "test_net": -56.38
+    },
+    "dip": {
+     "coin": "TRXUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_0.5",
+     "exit": "g3_s1.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 1% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 10,
+      "wins": 3,
+      "net": -10.32,
+      "win_rate": 0.3,
+      "partials": 0,
+      "why": {
+       "stop": 0,
+       "trail": 0,
+       "hold": 10
+      }
+     },
+     "test": {
+      "n": 22,
+      "wins": 6,
+      "net": -87.57,
+      "win_rate": 0.2727,
+      "partials": 2,
+      "why": {
+       "stop": 6,
+       "trail": 2,
+       "hold": 14
+      }
+     },
+     "shuffle_nets": [
+      -121.68,
+      -119.15,
+      -120.19,
+      -92.37,
+      -95.2,
+      -90.59,
+      -94.1,
+      -103.35,
+      -99.59,
+      -99.21,
+      -99.59,
+      -93.97,
+      -111.4,
+      -95.27,
+      -91.07,
+      -120.78,
+      -125.26,
+      -104.48,
+      -101.29,
+      -112.85
+     ],
+     "shuffle_max": -90.59,
+     "gates": {
+      "tune_positive": false,
+      "test_positive": false,
+      "beats_shuffle": true
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "tune_not_positive",
+      "test_not_positive"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 1,
+       "net": -2.83,
+       "wins": 0
+      },
+      "2026-09": {
+       "n": 1,
+       "net": -3.82,
+       "wins": 0
+      },
+      "2026-10": {
+       "n": 11,
+       "net": -78.64,
+       "wins": 2
+      },
+      "2026-11": {
+       "n": 2,
+       "net": 24.06,
+       "wins": 2
+      },
+      "2026-12": {
+       "n": 7,
+       "net": -26.34,
+       "wins": 2
+      }
+     },
+     "tune_n": 10,
+     "tune_net": -10.32,
+     "test_n": 22,
+     "test_net": -87.57
+    }
+   },
+   "seconds": 3.2
+  },
+  "WIFUSD": {
+   "coin": "WIFUSD",
+   "pair": "WIF/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "WIFUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_0.5",
+     "exit": "g5_s1.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 1% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 5%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 377,
+      "wins": 165,
+      "net": 497.35,
+      "win_rate": 0.4377,
+      "partials": 15,
+      "why": {
+       "stop": 126,
+       "trail": 13,
+       "hold": 238
+      }
+     },
+     "test": {
+      "n": 313,
+      "wins": 140,
+      "net": 32.56,
+      "win_rate": 0.4473,
+      "partials": 13,
+      "why": {
+       "stop": 104,
+       "trail": 10,
+       "hold": 199
+      }
+     },
+     "shuffle_nets": [
+      117.21,
+      164.97,
+      -116.47,
+      65.66,
+      48.2,
+      -16.43,
+      110.43,
+      28.87,
+      -63.57,
+      54.55,
+      132.91,
+      121.72,
+      35.81,
+      155.25,
+      295.66,
+      -7.99,
+      51.23,
+      264.71,
+      -57.71,
+      132.15
+     ],
+     "shuffle_max": 295.66,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 32,
+       "net": -68.93,
+       "wins": 14
+      },
+      "2026-08": {
+       "n": 59,
+       "net": 235.86,
+       "wins": 29
+      },
+      "2026-09": {
+       "n": 92,
+       "net": -7.88,
+       "wins": 35
+      },
+      "2026-10": {
+       "n": 44,
+       "net": -11.04,
+       "wins": 22
+      },
+      "2026-11": {
+       "n": 46,
+       "net": -78.66,
+       "wins": 20
+      },
+      "2026-12": {
+       "n": 40,
+       "net": -36.79,
+       "wins": 20
+      }
+     },
+     "tune_n": 377,
+     "tune_net": 497.35,
+     "test_n": 313,
+     "test_net": 32.56
+    },
+    "dip": {
+     "coin": "WIFUSD",
+     "family": "dip",
+     "entry": "dip_t6_2_t5_0.5",
+     "exit": "g5_s2.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 2% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 5%, stop 2.5%, hold 120m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 262,
+      "wins": 128,
+      "net": 324.65,
+      "win_rate": 0.4885,
+      "partials": 6,
+      "why": {
+       "stop": 35,
+       "trail": 2,
+       "hold": 225
+      }
+     },
+     "test": {
+      "n": 201,
+      "wins": 104,
+      "net": 438.28,
+      "win_rate": 0.5174,
+      "partials": 7,
+      "why": {
+       "stop": 29,
+       "trail": 4,
+       "hold": 168
+      }
+     },
+     "shuffle_nets": [
+      283.15,
+      259.3,
+      503.19,
+      445.04,
+      438.63,
+      486.35,
+      474.73,
+      288.46,
+      501.38,
+      403.82,
+      390.18,
+      333.87,
+      471.21,
+      300.46,
+      405.75,
+      180.64,
+      458.03,
+      336.24,
+      359.68,
+      524.78
+     ],
+     "shuffle_max": 524.78,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 21,
+       "net": 58.07,
+       "wins": 14
+      },
+      "2026-08": {
+       "n": 29,
+       "net": 49.3,
+       "wins": 15
+      },
+      "2026-09": {
+       "n": 46,
+       "net": 306.05,
+       "wins": 27
+      },
+      "2026-10": {
+       "n": 37,
+       "net": -28.84,
+       "wins": 17
+      },
+      "2026-11": {
+       "n": 40,
+       "net": 28.71,
+       "wins": 18
+      },
+      "2026-12": {
+       "n": 28,
+       "net": 24.99,
+       "wins": 13
+      }
+     },
+     "tune_n": 262,
+     "tune_net": 324.65,
+     "test_n": 201,
+     "test_net": 438.28
+    }
+   },
+   "seconds": 15.3
+  },
+  "ASTERUSD": {
+   "coin": "ASTERUSD",
+   "pair": "ASTER/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "ASTERUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_1",
+     "exit": "g5_s1.5_h120_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "up 1% over 6h, then up 1% in 5m",
+     "exit_label": "goal 5%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 62,
+      "wins": 21,
+      "net": 49.24,
+      "win_rate": 0.3387,
+      "partials": 6,
+      "why": {
+       "stop": 23,
+       "trail": 5,
+       "hold": 34
+      }
+     },
+     "test": {
+      "n": 18,
+      "wins": 7,
+      "net": -23.63,
+      "win_rate": 0.3889,
+      "partials": 1,
+      "why": {
+       "stop": 9,
+       "trail": 1,
+       "hold": 8
+      }
+     },
+     "shuffle_nets": [
+      28.3,
+      28.3,
+      28.3,
+      27.93,
+      20.54,
+      28.3,
+      7.22,
+      28.3,
+      28.3,
+      41.99,
+      7.22,
+      28.3,
+      28.3,
+      68.7,
+      57.79,
+      28.3,
+      57.79,
+      28.3,
+      -23.66,
+      28.3
+     ],
+     "shuffle_max": 68.7,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-08": {
+       "n": 6,
+       "net": 22.43,
+       "wins": 3
+      },
+      "2026-09": {
+       "n": 4,
+       "net": 12.63,
+       "wins": 1
+      },
+      "2026-11": {
+       "n": 5,
+       "net": -11.3,
+       "wins": 3
+      },
+      "2026-12": {
+       "n": 3,
+       "net": -47.4,
+       "wins": 0
+      }
+     },
+     "tune_n": 62,
+     "tune_net": 49.24,
+     "test_n": 18,
+     "test_net": -23.63
+    },
+    "dip": {
+     "coin": "ASTERUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_1",
+     "exit": "g3_s2.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 1% over 6h, then down 1% in 5m",
+     "exit_label": "goal 3%, stop 2.5%, hold 120m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 76,
+      "wins": 54,
+      "net": 431.32,
+      "win_rate": 0.7105,
+      "partials": 11,
+      "why": {
+       "stop": 9,
+       "trail": 4,
+       "hold": 63
+      }
+     },
+     "test": {
+      "n": 51,
+      "wins": 28,
+      "net": -6.92,
+      "win_rate": 0.549,
+      "partials": 5,
+      "why": {
+       "stop": 12,
+       "trail": 1,
+       "hold": 38
+      }
+     },
+     "shuffle_nets": [
+      -13.91,
+      11.9,
+      -14.63,
+      -37.99,
+      -42.46,
+      -80.74,
+      -25.45,
+      -24.96,
+      17.63,
+      -0.78,
+      -21.06,
+      -67.21,
+      -7.92,
+      -31.93,
+      -57.35,
+      -58.27,
+      -12.66,
+      -83.9,
+      -11.1,
+      -57.2
+     ],
+     "shuffle_max": 17.63,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 2,
+       "net": 4.96,
+       "wins": 1
+      },
+      "2026-08": {
+       "n": 9,
+       "net": 3.76,
+       "wins": 5
+      },
+      "2026-09": {
+       "n": 9,
+       "net": 33.35,
+       "wins": 5
+      },
+      "2026-10": {
+       "n": 6,
+       "net": 31.14,
+       "wins": 4
+      },
+      "2026-11": {
+       "n": 15,
+       "net": 10.19,
+       "wins": 8
+      },
+      "2026-12": {
+       "n": 10,
+       "net": -90.32,
+       "wins": 5
+      }
+     },
+     "tune_n": 76,
+     "tune_net": 431.32,
+     "test_n": 51,
+     "test_net": -6.92
+    }
+   },
+   "seconds": 9.5
+  },
+  "VIRTUALUSD": {
+   "coin": "VIRTUALUSD",
+   "pair": "VIRTUAL/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "VIRTUALUSD",
+     "family": "up",
+     "entry": "up_t6_2_t5_1.5",
+     "exit": "g8_s1.5_h120_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "up 2% over 6h, then up 1.5% in 5m",
+     "exit_label": "goal 8%, stop 1.5%, hold 120m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 43,
+      "wins": 19,
+      "net": 211.53,
+      "win_rate": 0.4419,
+      "partials": 2,
+      "why": {
+       "stop": 23,
+       "trail": 2,
+       "hold": 18
+      }
+     },
+     "test": {
+      "n": 21,
+      "wins": 7,
+      "net": -97.2,
+      "win_rate": 0.3333,
+      "partials": 0,
+      "why": {
+       "stop": 14,
+       "trail": 0,
+       "hold": 7
+      }
+     },
+     "shuffle_nets": [
+      -74.97,
+      -81.4,
+      -81.4,
+      -81.4,
+      -90.77,
+      -81.4,
+      -60.2,
+      -90.77,
+      -72.33,
+      -81.4,
+      -97.2,
+      -65.6,
+      -88.13,
+      -65.6,
+      -60.2,
+      -97.2,
+      -81.4,
+      -97.2,
+      -65.9,
+      -81.4
+     ],
+     "shuffle_max": -60.2,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 5,
+       "net": 9.52,
+       "wins": 2
+      },
+      "2026-08": {
+       "n": 6,
+       "net": 12.78,
+       "wins": 3
+      },
+      "2026-09": {
+       "n": 7,
+       "net": -110.6,
+       "wins": 0
+      },
+      "2026-10": {
+       "n": 1,
+       "net": 5.6,
+       "wins": 1
+      },
+      "2026-11": {
+       "n": 2,
+       "net": -14.49,
+       "wins": 1
+      }
+     },
+     "tune_n": 43,
+     "tune_net": 211.53,
+     "test_n": 21,
+     "test_net": -97.2
+    },
+    "dip": {
+     "coin": "VIRTUALUSD",
+     "family": "dip",
+     "entry": "dip_t6_2_t5_1",
+     "exit": "g5_s2.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "down 2% over 6h, then down 1% in 5m",
+     "exit_label": "goal 5%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 86,
+      "wins": 50,
+      "net": 710.35,
+      "win_rate": 0.5814,
+      "partials": 15,
+      "why": {
+       "stop": 21,
+       "trail": 9,
+       "hold": 56
+      }
+     },
+     "test": {
+      "n": 52,
+      "wins": 25,
+      "net": 9.47,
+      "win_rate": 0.4808,
+      "partials": 3,
+      "why": {
+       "stop": 14,
+       "trail": 1,
+       "hold": 37
+      }
+     },
+     "shuffle_nets": [
+      57.54,
+      -54.17,
+      -18.08,
+      -59.3,
+      -11.35,
+      -18.56,
+      -1.74,
+      22.37,
+      38.47,
+      18.44,
+      17.08,
+      48.92,
+      -41.6,
+      -83.14,
+      -5.47,
+      -11.59,
+      12.06,
+      -18.8,
+      46.79,
+      -38.41
+     ],
+     "shuffle_max": 57.54,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 4,
+       "net": 62.82,
+       "wins": 4
+      },
+      "2026-08": {
+       "n": 7,
+       "net": -29.44,
+       "wins": 2
+      },
+      "2026-09": {
+       "n": 8,
+       "net": 28.36,
+       "wins": 4
+      },
+      "2026-10": {
+       "n": 13,
+       "net": 83.17,
+       "wins": 8
+      },
+      "2026-11": {
+       "n": 12,
+       "net": 22.88,
+       "wins": 6
+      },
+      "2026-12": {
+       "n": 8,
+       "net": -158.31,
+       "wins": 1
+      }
+     },
+     "tune_n": 86,
+     "tune_net": 710.35,
+     "test_n": 52,
+     "test_net": 9.47
+    }
+   },
+   "seconds": 11.1
+  },
+  "XPLUSD": {
+   "coin": "XPLUSD",
+   "pair": "XPL/USD",
+   "source": "db_5m",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "XPLUSD",
+     "family": "up",
+     "entry": "up_t6_3_t5_1.5",
+     "exit": "g5_s2.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "up 3% over 6h, then up 1.5% in 5m",
+     "exit_label": "goal 5%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 73,
+      "wins": 37,
+      "net": 596.15,
+      "win_rate": 0.5068,
+      "partials": 20,
+      "why": {
+       "stop": 29,
+       "trail": 18,
+       "hold": 26
+      }
+     },
+     "test": {
+      "n": 49,
+      "wins": 21,
+      "net": -83.85,
+      "win_rate": 0.4286,
+      "partials": 12,
+      "why": {
+       "stop": 23,
+       "trail": 12,
+       "hold": 14
+      }
+     },
+     "shuffle_nets": [
+      29.51,
+      -63.53,
+      -69.21,
+      -89.45,
+      -49.35,
+      -35.32,
+      -12.32,
+      -35.06,
+      -71.04,
+      79.43,
+      -39.91,
+      -96.65,
+      23.55,
+      47.2,
+      -99.85,
+      -115.5,
+      -28.82,
+      -44.63,
+      -27.9,
+      -46.85
+     ],
+     "shuffle_max": 79.43,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": false,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "test_not_positive",
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 7,
+       "net": -46.39,
+       "wins": 2
+      },
+      "2026-08": {
+       "n": 9,
+       "net": 42.63,
+       "wins": 5
+      },
+      "2026-09": {
+       "n": 18,
+       "net": -66.83,
+       "wins": 7
+      },
+      "2026-10": {
+       "n": 2,
+       "net": 47.05,
+       "wins": 2
+      },
+      "2026-11": {
+       "n": 4,
+       "net": -71.78,
+       "wins": 1
+      },
+      "2026-12": {
+       "n": 9,
+       "net": 11.48,
+       "wins": 4
+      }
+     },
+     "tune_n": 73,
+     "tune_net": 596.15,
+     "test_n": 49,
+     "test_net": -83.85
+    },
+    "dip": {
+     "coin": "XPLUSD",
+     "family": "dip",
+     "entry": "dip_t6_1_t5_0.5",
+     "exit": "g3_s1.5_h240_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 1% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 3%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+     "tune": {
+      "n": 587,
+      "wins": 260,
+      "net": 816.91,
+      "win_rate": 0.4429,
+      "partials": 161,
+      "why": {
+       "stop": 273,
+       "trail": 121,
+       "hold": 193
+      }
+     },
+     "test": {
+      "n": 440,
+      "wins": 192,
+      "net": 118.48,
+      "win_rate": 0.4364,
+      "partials": 92,
+      "why": {
+       "stop": 207,
+       "trail": 66,
+       "hold": 167
+      }
+     },
+     "shuffle_nets": [
+      226.16,
+      214.85,
+      251.57,
+      121.33,
+      340.26,
+      295.08,
+      153.57,
+      275.57,
+      342.24,
+      253.15,
+      230.25,
+      307.31,
+      205.13,
+      9.58,
+      128.26,
+      73.22,
+      271.75,
+      213.85,
+      127.59,
+      124.9
+     ],
+     "shuffle_max": 342.24,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 64,
+       "net": 167.96,
+       "wins": 35
+      },
+      "2026-08": {
+       "n": 63,
+       "net": -56.26,
+       "wins": 25
+      },
+      "2026-09": {
+       "n": 105,
+       "net": -7.89,
+       "wins": 43
+      },
+      "2026-10": {
+       "n": 61,
+       "net": 182.34,
+       "wins": 31
+      },
+      "2026-11": {
+       "n": 78,
+       "net": 32.37,
+       "wins": 36
+      },
+      "2026-12": {
+       "n": 69,
+       "net": -200.05,
+       "wins": 22
+      }
+     },
+     "tune_n": 587,
+     "tune_net": 816.91,
+     "test_n": 440,
+     "test_net": 118.48
+    }
+   },
+   "seconds": 19.2
+  },
+  "ZECUSD": {
+   "coin": "ZECUSD",
+   "pair": "ZEC/USD",
+   "source": "race_tape",
+   "full_window": true,
+   "family_selected": {
+    "up": {
+     "coin": "ZECUSD",
+     "family": "up",
+     "entry": "up_t6_1_t5_0.5",
+     "exit": "g8_s2.5_h240_half_trail",
+     "cooldown_min": 240,
+     "entry_label": "up 1% over 6h, then up 0.5% in 5m",
+     "exit_label": "goal 8%, stop 2.5%, hold 240m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 350,
+      "wins": 157,
+      "net": 790.14,
+      "win_rate": 0.4486,
+      "partials": 24,
+      "why": {
+       "stop": 99,
+       "trail": 16,
+       "hold": 235
+      }
+     },
+     "test": {
+      "n": 299,
+      "wins": 134,
+      "net": 479.02,
+      "win_rate": 0.4482,
+      "partials": 11,
+      "why": {
+       "stop": 88,
+       "trail": 7,
+       "hold": 204
+      }
+     },
+     "shuffle_nets": [
+      229.76,
+      291.16,
+      446.56,
+      293.16,
+      476.02,
+      338.09,
+      374.6,
+      177.29,
+      418.8,
+      335.36,
+      405.41,
+      512.91,
+      253.46,
+      407.96,
+      466.18,
+      471.74,
+      554.02,
+      655.77,
+      503.37,
+      227.73
+     ],
+     "shuffle_max": 655.77,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 42,
+       "net": 206.44,
+       "wins": 23
+      },
+      "2026-08": {
+       "n": 53,
+       "net": 358.98,
+       "wins": 26
+      },
+      "2026-09": {
+       "n": 63,
+       "net": 182.93,
+       "wins": 30
+      },
+      "2026-10": {
+       "n": 48,
+       "net": 32.6,
+       "wins": 19
+      },
+      "2026-11": {
+       "n": 60,
+       "net": -52.55,
+       "wins": 27
+      },
+      "2026-12": {
+       "n": 33,
+       "net": -249.37,
+       "wins": 9
+      }
+     },
+     "tune_n": 350,
+     "tune_net": 790.14,
+     "test_n": 299,
+     "test_net": 479.02
+    },
+    "dip": {
+     "coin": "ZECUSD",
+     "family": "dip",
+     "entry": "dip_t6_2_t5_0.5",
+     "exit": "g8_s2.5_h120_half_trail",
+     "cooldown_min": 60,
+     "entry_label": "down 2% over 6h, then down 0.5% in 5m",
+     "exit_label": "goal 8%, stop 2.5%, hold 120m, sell half at goal, trail rest 2.5%",
+     "tune": {
+      "n": 443,
+      "wins": 215,
+      "net": 532.55,
+      "win_rate": 0.4853,
+      "partials": 8,
+      "why": {
+       "stop": 79,
+       "trail": 7,
+       "hold": 357
+      }
+     },
+     "test": {
+      "n": 343,
+      "wins": 170,
+      "net": 26.96,
+      "win_rate": 0.4956,
+      "partials": 4,
+      "why": {
+       "stop": 69,
+       "trail": 2,
+       "hold": 272
+      }
+     },
+     "shuffle_nets": [
+      70.06,
+      -106.27,
+      22.43,
+      -85.64,
+      -151.75,
+      386.54,
+      -20.09,
+      80.73,
+      -24.25,
+      -103.36,
+      -192.03,
+      -166.94,
+      -11.53,
+      127.61,
+      138.4,
+      123.89,
+      -98.13,
+      -56.33,
+      189.47,
+      116.89
+     ],
+     "shuffle_max": 386.54,
+     "gates": {
+      "tune_positive": true,
+      "test_positive": true,
+      "beats_shuffle": false
+     },
+     "survivor": false,
+     "full_window": true,
+     "fail_reasons": [
+      "does_not_beat_shuffle"
+     ],
+     "monthly": {
+      "2026-07": {
+       "n": 32,
+       "net": 69.3,
+       "wins": 17
+      },
+      "2026-08": {
+       "n": 25,
+       "net": 24.81,
+       "wins": 15
+      },
+      "2026-09": {
+       "n": 55,
+       "net": 46.21,
+       "wins": 28
+      },
+      "2026-10": {
+       "n": 65,
+       "net": -213.12,
+       "wins": 26
+      },
+      "2026-11": {
+       "n": 105,
+       "net": -34.62,
+       "wins": 55
+      },
+      "2026-12": {
+       "n": 61,
+       "net": 134.38,
+       "wins": 29
+      }
+     },
+     "tune_n": 443,
+     "tune_net": 532.55,
+     "test_n": 343,
+     "test_net": 26.96
+    }
+   },
+   "seconds": 13.2
+  }
+ },
+ "strongest": {
+  "up": {
+   "selected": {
+    "family": "up",
+    "entry": "up_t6_2_t5_0.5",
+    "exit": "g8_s2.5_h120_half_trail",
+    "cooldown_min": 60,
+    "entry_label": "up 2% over 6h, then up 0.5% in 5m",
+    "exit_label": "goal 8%, stop 2.5%, hold 120m, sell half at goal, trail rest 2.5%",
+    "tune": {
+     "n": 1404,
+     "wins": 596,
+     "net": 1382.52,
+     "win_rate": 0.4245,
+     "partials": 63
+    },
+    "test": {
+     "n": 1264,
+     "wins": 565,
+     "net": 206.3,
+     "win_rate": 0.447,
+     "partials": 30
+    },
+    "shuffle_nets": [
+     -205.56,
+     -31.49,
+     284.15,
+     -175.98,
+     498.21,
+     38.51,
+     -88.63,
+     -13.77,
+     -191.26,
+     617.67,
+     -119.7,
+     -150.93,
+     728.64,
+     35.01,
+     -120.45,
+     253.37,
+     121.29,
+     150.85,
+     -328.35,
+     496.12
+    ],
+    "shuffle_max": 728.64,
+    "all_watched": {
+     "tune": {
+      "n": 6602,
+      "net": -2612.04
+     },
+     "test": {
+      "n": 5640,
+      "net": -2681.56
+     }
+    },
+    "monthly": {
+     "2026-07": {
+      "n": 243,
+      "net": -154.69,
+      "wins": 107
+     },
+     "2026-08": {
+      "n": 230,
+      "net": 132.03,
+      "wins": 103
+     },
+     "2026-09": {
+      "n": 273,
+      "net": 177.49,
+      "wins": 126
+     },
+     "2026-10": {
+      "n": 229,
+      "net": 224.39,
+      "wins": 110
+     },
+     "2026-11": {
+      "n": 173,
+      "net": -477.1,
+      "wins": 66
+     },
+     "2026-12": {
+      "n": 116,
+      "net": 304.18,
+      "wins": 53
+     }
+    },
+    "gates": {
+     "tune_positive": true,
+     "test_positive": true,
+     "beats_shuffle": false
+    },
+    "survivor": false,
+    "fail_reasons": [
+     "does_not_beat_shuffle"
+    ]
+   }
+  },
+  "dip": {
+   "selected": {
+    "family": "dip",
+    "entry": "dip_t6_1_t5_0.5",
+    "exit": "g5_s1.5_h240_half_trail",
+    "cooldown_min": 60,
+    "entry_label": "down 1% over 6h, then down 0.5% in 5m",
+    "exit_label": "goal 5%, stop 1.5%, hold 240m, sell half at goal, trail rest 1.5%",
+    "tune": {
+     "n": 1126,
+     "wins": 484,
+     "net": 1949.93,
+     "win_rate": 0.4298,
+     "partials": 103
+    },
+    "test": {
+     "n": 1076,
+     "wins": 423,
+     "net": -759.75,
+     "win_rate": 0.3931,
+     "partials": 76
+    },
+    "shuffle_nets": [
+     -790.15,
+     -739.32,
+     -479.09,
+     -842.09,
+     -550.2,
+     -1029.41,
+     -953.86,
+     -1215.58,
+     -475.59,
+     -652.64,
+     -1154.26,
+     -979.32,
+     -570.18,
+     -713.15,
+     -688.05,
+     -901.94,
+     -709.87,
+     -681.58,
+     -1136.69,
+     -857.63
+    ],
+    "shuffle_max": -475.59,
+    "all_watched": {
+     "tune": {
+      "n": 9137,
+      "net": -3552.67
+     },
+     "test": {
+      "n": 7859,
+      "net": -45.48
+     }
+    },
+    "monthly": {
+     "2026-07": {
+      "n": 192,
+      "net": 337.24,
+      "wins": 88
+     },
+     "2026-08": {
+      "n": 190,
+      "net": -172.12,
+      "wins": 77
+     },
+     "2026-09": {
+      "n": 183,
+      "net": 63.85,
+      "wins": 77
+     },
+     "2026-10": {
+      "n": 190,
+      "net": -375.95,
+      "wins": 74
+     },
+     "2026-11": {
+      "n": 193,
+      "net": -185.1,
+      "wins": 71
+     },
+     "2026-12": {
+      "n": 128,
+      "net": -427.66,
+      "wins": 36
+     }
+    },
+    "gates": {
+     "tune_positive": true,
+     "test_positive": false,
+     "beats_shuffle": false
+    },
+    "survivor": false,
+    "fail_reasons": [
+     "test_not_positive",
+     "does_not_beat_shuffle"
+    ]
+   }
+  }
+ },
+ "pinned_dropped_coins": [
+  {
+   "coin": "LINKUSD",
+   "pair": "LINK/USD",
+   "source": "pinned_5m_only",
+   "tune_bars": 13635,
+   "test_bars": 39934,
+   "tune_pct": 26.2,
+   "test_pct": 82.0,
+   "enough": false
+  },
+  {
+   "coin": "BCHUSD",
+   "pair": "BCH/USD",
+   "source": "pinned_5m_only",
+   "tune_bars": 13635,
+   "test_bars": 39934,
+   "tune_pct": 26.2,
+   "test_pct": 82.0,
+   "enough": false
+  },
+  {
+   "coin": "DOGEUSD",
+   "pair": "DOGE/USD",
+   "source": "pinned_5m_only",
+   "tune_bars": 13635,
+   "test_bars": 39934,
+   "tune_pct": 26.2,
+   "test_pct": 82.0,
+   "enough": false
+  },
+  {
+   "coin": "AAVEUSD",
+   "pair": "AAVE/USD",
+   "source": "pinned_5m_only",
+   "tune_bars": 13635,
+   "test_bars": 39934,
+   "tune_pct": 26.2,
+   "test_pct": 82.0,
+   "enough": false
+  },
+  {
+   "coin": "BNBUSD",
+   "pair": "BNB/USD",
+   "source": "pinned_5m_only",
+   "tune_bars": 13635,
+   "test_bars": 39934,
+   "tune_pct": 26.2,
+   "test_pct": 82.0,
+   "enough": false
+  },
+  {
+   "coin": "INJUSD",
+   "pair": "INJ/USD",
+   "source": "pinned_5m_only",
+   "tune_bars": 13635,
+   "test_bars": 39934,
+   "tune_pct": 26.2,
+   "test_pct": 82.0,
+   "enough": false
+  },
+  {
+   "coin": "LTCUSD",
+   "pair": "LTC/USD",
+   "source": "pinned_5m_only",
+   "tune_bars": 13635,
+   "test_bars": 39934,
+   "tune_pct": 26.2,
+   "test_pct": 82.0,
+   "enough": false
+  },
+  {
+   "coin": "WLDUSD",
+   "pair": "WLD/USD",
+   "source": "pinned_5m_only",
+   "tune_bars": 13635,
+   "test_bars": 39934,
+   "tune_pct": 26.2,
+   "test_pct": 82.0,
+   "enough": false
+  },
+  {
+   "coin": "ATOMUSD",
+   "pair": "ATOM/USD",
+   "source": "pinned_5m_only",
+   "tune_bars": 13635,
+   "test_bars": 39934,
+   "tune_pct": 26.2,
+   "test_pct": 82.0,
+   "enough": false
+  },
+  {
+   "coin": "ONDOUSD",
+   "pair": "ONDO/USD",
+   "source": "pinned_5m_only",
+   "tune_bars": 13635,
+   "test_bars": 39934,
+   "tune_pct": 26.2,
+   "test_pct": 82.0,
+   "enough": false
+  },
+  {
+   "coin": "OPUSD",
+   "pair": "OP/USD",
+   "source": "pinned_5m_only",
+   "tune_bars": 13635,
+   "test_bars": 39934,
+   "tune_pct": 26.2,
+   "test_pct": 82.0,
+   "enough": false
+  },
+  {
+   "coin": "RENDERUSD",
+   "pair": "RENDER/USD",
+   "source": "pinned_5m_only",
+   "tune_bars": 13635,
+   "test_bars": 39934,
+   "tune_pct": 26.2,
+   "test_pct": 82.0,
+   "enough": false
+  }
+ ],
+ "pooled_grid": [
+  {
+   "entry": "dip_t6_1_t5_0.5",
+   "cooldown": 60,
+   "tune_n": 112861,
+   "tune_net": -45377.16,
+   "test_n": 96418,
+   "test_net": -7572.48
+  },
+  {
+   "entry": "dip_t6_1_t5_0.5",
+   "cooldown": 240,
+   "tune_n": 85485,
+   "tune_net": -30472.59,
+   "test_n": 73302,
+   "test_net": -5448.78
+  },
+  {
+   "entry": "dip_t6_1_t5_1",
+   "cooldown": 60,
+   "tune_n": 34402,
+   "tune_net": 15802.26,
+   "test_n": 29892,
+   "test_net": -10016.78
+  },
+  {
+   "entry": "dip_t6_1_t5_1",
+   "cooldown": 240,
+   "tune_n": 29074,
+   "tune_net": 24869.97,
+   "test_n": 24864,
+   "test_net": -19243.68
+  },
+  {
+   "entry": "dip_t6_1_t5_1.5",
+   "cooldown": 60,
+   "tune_n": 12514,
+   "tune_net": 14312.36,
+   "test_n": 12088,
+   "test_net": -14763.33
+  },
+  {
+   "entry": "dip_t6_1_t5_1.5",
+   "cooldown": 240,
+   "tune_n": 11040,
+   "tune_net": 20164.91,
+   "test_n": 10716,
+   "test_net": -26236.69
+  },
+  {
+   "entry": "dip_t6_2_t5_0.5",
+   "cooldown": 60,
+   "tune_n": 79586,
+   "tune_net": -14662.55,
+   "test_n": 68798,
+   "test_net": 8656.58
+  },
+  {
+   "entry": "dip_t6_2_t5_0.5",
+   "cooldown": 240,
+   "tune_n": 60252,
+   "tune_net": 4647.16,
+   "test_n": 51804,
+   "test_net": 3222.54
+  },
+  {
+   "entry": "dip_t6_2_t5_1",
+   "cooldown": 60,
+   "tune_n": 28333,
+   "tune_net": 1481.57,
+   "test_n": 24848,
+   "test_net": -7821.04
+  },
+  {
+   "entry": "dip_t6_2_t5_1",
+   "cooldown": 240,
+   "tune_n": 23806,
+   "tune_net": 12726.18,
+   "test_n": 20532,
+   "test_net": -17167.73
+  },
+  {
+   "entry": "dip_t6_2_t5_1.5",
+   "cooldown": 60,
+   "tune_n": 11106,
+   "tune_net": 5464.64,
+   "test_n": 10836,
+   "test_net": -13674.08
+  },
+  {
+   "entry": "dip_t6_2_t5_1.5",
+   "cooldown": 240,
+   "tune_n": 9720,
+   "tune_net": 13732.88,
+   "test_n": 9564,
+   "test_net": -25282.92
+  },
+  {
+   "entry": "dip_t6_3_t5_0.5",
+   "cooldown": 60,
+   "tune_n": 52340,
+   "tune_net": -20437.75,
+   "test_n": 45551,
+   "test_net": 3573.12
+  },
+  {
+   "entry": "dip_t6_3_t5_0.5",
+   "cooldown": 240,
+   "tune_n": 38578,
+   "tune_net": -5794.54,
+   "test_n": 33564,
+   "test_net": -6250.12
+  },
+  {
+   "entry": "dip_t6_3_t5_1",
+   "cooldown": 60,
+   "tune_n": 21859,
+   "tune_net": -16046.43,
+   "test_n": 19457,
+   "test_net": -8999.41
+  },
+  {
+   "entry": "dip_t6_3_t5_1",
+   "cooldown": 240,
+   "tune_n": 18166,
+   "tune_net": -2507.01,
+   "test_n": 15756,
+   "test_net": -19367.87
+  },
+  {
+   "entry": "dip_t6_3_t5_1.5",
+   "cooldown": 60,
+   "tune_n": 9222,
+   "tune_net": -4918.59,
+   "test_n": 9214,
+   "test_net": -16557.26
+  },
+  {
+   "entry": "dip_t6_3_t5_1.5",
+   "cooldown": 240,
+   "tune_n": 7956,
+   "tune_net": 7172.86,
+   "test_n": 8016,
+   "test_net": -26453.77
+  },
+  {
+   "entry": "up_t6_1_t5_0.5",
+   "cooldown": 60,
+   "tune_n": 102474,
+   "tune_net": -35388.37,
+   "test_n": 90444,
+   "test_net": -45938.79
+  },
+  {
+   "entry": "up_t6_1_t5_0.5",
+   "cooldown": 240,
+   "tune_n": 80080,
+   "tune_net": -13013.9,
+   "test_n": 71405,
+   "test_net": -37796.88
+  },
+  {
+   "entry": "up_t6_1_t5_1",
+   "cooldown": 60,
+   "tune_n": 36889,
+   "tune_net": -27469.67,
+   "test_n": 29518,
+   "test_net": -20363.02
+  },
+  {
+   "entry": "up_t6_1_t5_1",
+   "cooldown": 240,
+   "tune_n": 30396,
+   "tune_net": -16525.36,
+   "test_n": 24670,
+   "test_net": -19394.57
+  },
+  {
+   "entry": "up_t6_1_t5_1.5",
+   "cooldown": 60,
+   "tune_n": 14122,
+   "tune_net": -5908.61,
+   "test_n": 10978,
+   "test_net": -22051.65
+  },
+  {
+   "entry": "up_t6_1_t5_1.5",
+   "cooldown": 240,
+   "tune_n": 12312,
+   "tune_net": -3777.02,
+   "test_n": 9612,
+   "test_net": -18223.27
+  },
+  {
+   "entry": "up_t6_2_t5_0.5",
+   "cooldown": 60,
+   "tune_n": 74538,
+   "tune_net": -18412.34,
+   "test_n": 63666,
+   "test_net": -35317.59
+  },
+  {
+   "entry": "up_t6_2_t5_0.5",
+   "cooldown": 240,
+   "tune_n": 57960,
+   "tune_net": -14422.7,
+   "test_n": 49853,
+   "test_net": -35655.46
+  },
+  {
+   "entry": "up_t6_2_t5_1",
+   "cooldown": 60,
+   "tune_n": 29859,
+   "tune_net": -13766.39,
+   "test_n": 24050,
+   "test_net": -17103.55
+  },
+  {
+   "entry": "up_t6_2_t5_1",
+   "cooldown": 240,
+   "tune_n": 24300,
+   "tune_net": -6742.23,
+   "test_n": 19870,
+   "test_net": -17231.64
+  },
+  {
+   "entry": "up_t6_2_t5_1.5",
+   "cooldown": 60,
+   "tune_n": 12260,
+   "tune_net": -3225.59,
+   "test_n": 9561,
+   "test_net": -16272.69
+  },
+  {
+   "entry": "up_t6_2_t5_1.5",
+   "cooldown": 240,
+   "tune_n": 10620,
+   "tune_net": -3318.81,
+   "test_n": 8316,
+   "test_net": -12910.59
+  },
+  {
+   "entry": "up_t6_3_t5_0.5",
+   "cooldown": 60,
+   "tune_n": 51376,
+   "tune_net": 6315.03,
+   "test_n": 44279,
+   "test_net": -43037.12
+  },
+  {
+   "entry": "up_t6_3_t5_0.5",
+   "cooldown": 240,
+   "tune_n": 39390,
+   "tune_net": 5933.32,
+   "test_n": 34234,
+   "test_net": -42982.93
+  },
+  {
+   "entry": "up_t6_3_t5_1",
+   "cooldown": 60,
+   "tune_n": 23751,
+   "tune_net": -3094.1,
+   "test_n": 19202,
+   "test_net": -15465.76
+  },
+  {
+   "entry": "up_t6_3_t5_1",
+   "cooldown": 240,
+   "tune_n": 19020,
+   "tune_net": 3389.31,
+   "test_n": 15682,
+   "test_net": -13222.95
+  },
+  {
+   "entry": "up_t6_3_t5_1.5",
+   "cooldown": 60,
+   "tune_n": 10173,
+   "tune_net": -3262.28,
+   "test_n": 8036,
+   "test_net": -11290.04
+  },
+  {
+   "entry": "up_t6_3_t5_1.5",
+   "cooldown": 240,
+   "tune_n": 8628,
+   "tune_net": -2744.43,
+   "test_n": 6924,
+   "test_net": -8420.51
+  }
+ ]
+}

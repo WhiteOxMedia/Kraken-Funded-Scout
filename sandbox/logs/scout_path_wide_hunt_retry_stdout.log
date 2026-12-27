@@ -1,0 +1,6 @@
+2026-12-21 20:15:59Z start wide hunt contest=54 eligible=19 dropped=35 tasks=4 shuffles=20 workers=3
+2026-12-21 20:18:25Z pair PENGUUSD|dip survivor=False stage=4_confidence tune=16.74 test=-19.45 shuf=31.05 error=None seconds=140.2
+2026-12-21 20:19:16Z pair PENGUUSD|hump survivor=False stage=4_confidence tune=110.49 test=-88.2 shuf=1.02 error=None seconds=191.4
+2026-12-21 20:20:53Z pair PUMPUSD|dip survivor=True stage=4_confidence tune=87.06 test=8.47 shuf=-2.03 error=None seconds=147.1
+2026-12-21 20:20:54Z pair PUMPUSD|hump survivor=False stage=4_confidence tune=116.92 test=46.95 shuf=106.34 error=None seconds=288.4
+2026-12-21 20:20:57Z done wide hunt pairs=4 survivors=1 elapsed=297.0s out=scout_path_wide_hunt_retry.md

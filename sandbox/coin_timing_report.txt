@@ -1,0 +1,14 @@
+ADAUSD   hours=21/24 cut=[2, 14, 15] mins=7 move=0.012068 wait=25 trail=0.11092 | off: ent=213 pass=0 worst=966.57 final=975.84 | on: ent=229 pass=0 best=None worst=903.29 final=978.26
+AVAXUSD  hours=21/24 cut=[2, 14, 15] mins=7 move=0.012068 wait=25 trail=0.11092 | off: ent=213 pass=0 worst=966.21 final=974.55 | on: ent=230 pass=60 best=31.0056 worst=965.59 final=1066.24
+BTCUSD   hours=21/24 cut=[2, 14, 15] mins=7 move=0.012068 wait=25 trail=0.11092 | off: ent=99 pass=0 worst=961.61 final=975.17 | on: ent=70 pass=0 best=None worst=964.63 final=974.71
+ETHUSD   hours=21/24 cut=[2, 14, 15] mins=7 move=0.012068 wait=25 trail=0.11092 | off: ent=168 pass=0 worst=966.18 final=976.25 | on: ent=94 pass=0 best=None worst=963.98 final=974.43
+HYPEUSD  hours=21/24 cut=[2, 14, 21] mins=7 move=0.012068 wait=25 trail=0.11092 | off: ent=335 pass=0 worst=966.68 final=979.16 | on: ent=323 pass=0 best=None worst=961.05 final=979.35
+NEARUSD  hours=21/24 cut=[3, 14, 15] mins=7 move=0.012068 wait=25 trail=0.11092 | off: ent=1032 pass=0 worst=953.45 final=975.82 | on: ent=1186 pass=44 best=5.5146 worst=956.96 final=1029.1
+SOLUSD   hours=21/24 cut=[2, 3, 14] mins=7 move=0.012068 wait=25 trail=0.11092 | off: ent=149 pass=0 worst=965.44 final=973.79 | on: ent=161 pass=0 best=None worst=967.03 final=974.09
+SUIUSD   hours=21/24 cut=[0, 14, 15] mins=7 move=0.012068 wait=25 trail=0.11092 | off: ent=359 pass=0 worst=960.82 final=988.81 | on: ent=366 pass=7 best=56.9062 worst=944.1 final=1005.05
+TAOUSD   hours=21/24 cut=[14, 15, 16] mins=7 move=0.012068 wait=25 trail=0.11092 | off: ent=278 pass=0 worst=965.12 final=973.53 | on: ent=318 pass=16 best=0.8535 worst=964.3 final=1011.98
+TRXUSD   hours=21/24 cut=[0, 21, 22] mins=7 move=0.012068 wait=25 trail=0.11092 | off: ent=34 pass=0 worst=1000.0 final=1000.0 | on: ent=22 pass=0 best=None worst=967.78 final=991.06
+UNIUSD   hours=21/24 cut=[2, 14, 15] mins=7 move=0.012068 wait=25 trail=0.11092 | off: ent=631 pass=0 worst=947.18 final=975.86 | on: ent=571 pass=10 best=3.1889 worst=965.1 final=986.63
+XRPUSD   hours=21/24 cut=[12, 14, 21] mins=7 move=0.012068 wait=25 trail=0.11092 | off: ent=241 pass=0 worst=967.19 final=974.76 | on: ent=235 pass=8 best=2.1056 worst=960.17 final=984.77
+ZECUSD   hours=21/24 cut=[14, 16, 19] mins=7 move=0.012068 wait=25 trail=0.11092 | off: ent=1103 pass=28 worst=960.58 final=1011.76 | on: ent=1013 pass=29 best=1.084 worst=918.88 final=1018.52
+wrote coin_timing_report.json

@@ -1,0 +1,76 @@
+{
+ "updated": "2026-12-14T18:13:30+00:00",
+ "calls": 46760,
+ "bars": 1973031,
+ "calls_per_second": 0.74,
+ "days_of_tape": 123.8,
+ "estimated_calls_left": 300,
+ "estimated_seconds_left": 407,
+ "pairs": {
+  "XRPUSD": {
+   "covered_days": 123.08,
+   "calls": 4517,
+   "calls_per_day": 36.7
+  },
+  "SOLUSD": {
+   "covered_days": 123.02,
+   "calls": 4770,
+   "calls_per_day": 38.8
+  },
+  "HYPEUSD": {
+   "covered_days": 123.05,
+   "calls": 2536,
+   "calls_per_day": 20.6
+  },
+  "SUIUSD": {
+   "covered_days": 123.1,
+   "calls": 1672,
+   "calls_per_day": 13.6
+  },
+  "AVAXUSD": {
+   "covered_days": 123.3,
+   "calls": 804,
+   "calls_per_day": 6.5
+  },
+  "UNIUSD": {
+   "covered_days": 123.19,
+   "calls": 1306,
+   "calls_per_day": 10.6
+  },
+  "ADAUSD": {
+   "covered_days": 123.03,
+   "calls": 1502,
+   "calls_per_day": 12.2
+  },
+  "NEARUSD": {
+   "covered_days": 123.12,
+   "calls": 2659,
+   "calls_per_day": 21.6
+  },
+  "TAOUSD": {
+   "covered_days": 123.21,
+   "calls": 1491,
+   "calls_per_day": 12.1
+  },
+  "TRXUSD": {
+   "covered_days": 123.07,
+   "calls": 566,
+   "calls_per_day": 4.6
+  },
+  "BTCUSD": {
+   "covered_days": 123.0,
+   "calls": 16585,
+   "calls_per_day": 134.8
+  },
+  "ETHUSD": {
+   "covered_days": 123.03,
+   "calls": 6114,
+   "calls_per_day": 49.7
+  },
+  "ZECUSD": {
+   "covered_days": 122.31,
+   "calls": 3722,
+   "calls_per_day": 30.4
+  }
+ }
+}

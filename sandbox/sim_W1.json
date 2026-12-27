@@ -1,0 +1,120 @@
+[
+ {
+  "window": "W1",
+  "variant": "a",
+  "coins": [
+   "XRPUSD",
+   "SOLUSD",
+   "HYPEUSD",
+   "SUIUSD",
+   "UNIUSD",
+   "AVAXUSD",
+   "ADAUSD",
+   "NEARUSD",
+   "TAOUSD",
+   "TRXUSD",
+   "BTCUSD",
+   "ETHUSD",
+   "ZECUSD"
+  ],
+  "days_with_bars": [
+   "2026-09-21",
+   "2026-09-22",
+   "2026-09-23",
+   "2026-09-24",
+   "2026-09-25",
+   "2026-09-26",
+   "2026-09-27",
+   "2026-09-28",
+   "2026-09-29",
+   "2026-09-30"
+  ],
+  "days_without_bars": [],
+  "all": {
+   "trades": 64,
+   "net": 116.46,
+   "win_rate": 46.9,
+   "worst": -1.5,
+   "loss_run": 6,
+   "max_dd": 8.21,
+   "end": 1116.46
+  },
+  "tune": {
+   "trades": 44,
+   "net": 82.07,
+   "win_rate": 45.5,
+   "worst": -1.5,
+   "loss_run": 6,
+   "max_dd": 8.21,
+   "end": 1082.07
+  },
+  "unseen": {
+   "trades": 20,
+   "net": 34.39,
+   "win_rate": 50.0,
+   "worst": -1.5,
+   "loss_run": 3,
+   "max_dd": 4.12,
+   "end": 1116.48
+  }
+ },
+ {
+  "window": "W1",
+  "variant": "b",
+  "coins": [
+   "XRPUSD",
+   "SOLUSD",
+   "HYPEUSD",
+   "SUIUSD",
+   "UNIUSD",
+   "AVAXUSD",
+   "ADAUSD",
+   "NEARUSD",
+   "TAOUSD",
+   "TRXUSD",
+   "BTCUSD",
+   "ETHUSD",
+   "ZECUSD"
+  ],
+  "days_with_bars": [
+   "2026-09-21",
+   "2026-09-22",
+   "2026-09-23",
+   "2026-09-24",
+   "2026-09-25",
+   "2026-09-26",
+   "2026-09-27",
+   "2026-09-28",
+   "2026-09-29",
+   "2026-09-30"
+  ],
+  "days_without_bars": [],
+  "all": {
+   "trades": 107,
+   "net": 347.0,
+   "win_rate": 62.6,
+   "worst": -0.94,
+   "loss_run": 4,
+   "max_dd": 3.72,
+   "end": 1347.0
+  },
+  "tune": {
+   "trades": 71,
+   "net": 277.34,
+   "win_rate": 64.8,
+   "worst": -0.89,
+   "loss_run": 3,
+   "max_dd": 2.67,
+   "end": 1277.34
+  },
+  "unseen": {
+   "trades": 36,
+   "net": 69.66,
+   "win_rate": 58.3,
+   "worst": -0.94,
+   "loss_run": 4,
+   "max_dd": 3.72,
+   "end": 1346.99
+  }
+ }
+]
