@@ -297,6 +297,18 @@ check("6.1 the push still fires only from the pending tick at the move (no pop-u
       and "_write_confirmed_buy_bridge(pair, pend.get(\"bridge_payload\")" in fire_src)
 check("6.2 a SELL title is still never held",
       not b._hold_buy_popup("OTHER/USD", "SELL OTHER NOW — GET OUT", "x", None))
+reset()
+b._hold_buy_popup("SMALL/USD", "BUY NOW - SMALL", "BUY SMALL", None,
+                  ref_price=20.0, size=1000.0)
+pend_l = b._PENDING_BUY_POPUPS["SMALL/USD"]
+for _k in ("popup_shown", "popup_wait_s", "popup_due_ts"):
+    pend_l.pop(_k, None)                 # a hold saved before this change
+reset()
+w_l = {"entry": 20.0, "size": 1000.0, "added": pend_l["popup_ts"], "high": 20.0}
+b._save_contest_watch({"SMALL/USD": w_l})
+act = b._pending_pick_tick("SMALL/USD", w_l, 20.06)
+check("6.3 a restored old-format hold never re-shows its pop-up; push at base works",
+      EVENTS == [] and act == "push" and len(PUSHES) == 1, (EVENTS, act, len(PUSHES)))
 
 fails = [n for n, okv in CHECKS if not okv]
 print()

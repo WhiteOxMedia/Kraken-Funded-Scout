@@ -5928,8 +5928,10 @@ def _pick_timing_note(pair: str, plan: dict) -> None:
 
 
 def _show_deferred_pick_popup(pair: str, pend: dict) -> bool:
-    """Show the local pick pop-up once the coin's learned wait has passed."""
-    if pend.get("popup_shown"):
+    """Show the local pick pop-up once the coin's learned wait has passed.
+    A hold from before the pick timing lesson (no popup_shown key) already
+    showed its pop-up at the pick — never show it twice."""
+    if "popup_shown" not in pend or pend.get("popup_shown"):
         return True
     if time.time() < float(pend.get("popup_due_ts") or 0.0):
         return False
@@ -6412,13 +6414,14 @@ def _pending_pick_tick(pair: str, w: dict, live) -> str | None:
     if not pend:
         return None
     need = float(pend.get("push_move_pct") or _scout_push_move_pct())
-    if not pend.get("popup_shown"):
-        _show_deferred_pick_popup(pair, pend)
+    _popup_pending = ("popup_shown" in pend) and not pend.get("popup_shown")
+    if _popup_pending and _show_deferred_pick_popup(pair, pend):
+        _popup_pending = False
     mv = _pending_move_pct(pend, live)
     if mv is not None and mv > float(pend.get("max_pct") or 0.0):
         pend["max_pct"] = round(mv, 4)
         _pending_buy_save()
-    if not pend.get("popup_shown"):
+    if _popup_pending:
         # THE PICK TIMING LESSON (Dec 27): the coin's pop-up waits its learned
         # pick_wait_s; no push fires before the pop-up has shown.
         if time.time() - float(pend.get("epoch") or 0) > _PENDING_BUY_TTL_S:
