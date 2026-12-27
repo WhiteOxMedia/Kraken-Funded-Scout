@@ -303,7 +303,9 @@ b._hold_buy_popup("SMALL/USD", "BUY NOW - SMALL", "BUY SMALL", None,
 pend_l = b._PENDING_BUY_POPUPS["SMALL/USD"]
 for _k in ("popup_shown", "popup_wait_s", "popup_due_ts"):
     pend_l.pop(_k, None)                 # a hold saved before this change
-reset()
+EVENTS.clear()
+PUSHES.clear()
+BRIDGE.clear()
 w_l = {"entry": 20.0, "size": 1000.0, "added": pend_l["popup_ts"], "high": 20.0}
 b._save_contest_watch({"SMALL/USD": w_l})
 act = b._pending_pick_tick("SMALL/USD", w_l, 20.06)
