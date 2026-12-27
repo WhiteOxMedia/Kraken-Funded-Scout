@@ -140,6 +140,8 @@ check("1.10 daily_health_check is in the Scout job list and enabled",
 
 # 2. AVAX matrix entry carries the exact discovery numbers.
 matrix_path = BASE.parent / "scout_sandbox" / "coin_prediction_models.json"
+if not matrix_path.is_file():
+    matrix_path = BASE / "sandbox" / "coin_prediction_models.json"
 matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
 avax_all = (matrix.get("models") or {}).get("AVAXUSD") or []
 if isinstance(avax_all, dict):
@@ -225,7 +227,35 @@ check("4.1 health panel reads the result file",
       any("OVERALL" in ln and "PASS" in ln for ln in health_lines)
       and any("process:scanner" in ln for ln in health_lines),
       health_lines[:3])
-book_lines = ns["_paper_books_lines"]()
+panel_sandbox = TP / "panel_sandbox"
+panel_sandbox.mkdir(exist_ok=True)
+_panel_keys = [
+    ("family_rel2_ethusd", "ETHUSD"),
+    ("watchpath_ondo_p050_w60_c40", "ONDOUSD"),
+    ("watchpath_fast_zec_sui_near_w24_x2p5_g1p5_s1_h180", "ZECUSD"),
+    ("watchpath_fast_zec_w24_x2p5_g1p5_s1_h180", "ZECUSD"),
+    ("watchpath_funded100k_10slot_13coin_w24_x2p5_g5_s1_h180", "ZECUSD"),
+    ("watchpath_avax_dip_w15_x2p5_p0p625_g12_s2_h90_cushion", "AVAXUSD"),
+    ("watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h90", "AVAXUSD"),
+    ("watchpath_wide_avax_hump_p010_w90_rule_c40", "AVAXUSD"),
+    ("watchpath_champ_xrp_up_3pct_0p5pct_racer_exits", "XRPUSD"),
+    ("watchpath_sol_p100_w120_notrail", "SOLUSD"),
+] + [(f"watchpath_filler_{i}", "SOLUSD") for i in range(1, 8)]
+for _key, _coin in _panel_keys:
+    (panel_sandbox / f"paper_forward_{_key}_tally.json").write_text(
+        json.dumps({"book": _key, "coins": [_coin], "balance": 1000.0,
+                    "closed_trades": 3, "win_rate": 0.5,
+                    "setting": {"window": 15}, "status": "paper_forward"}),
+        encoding="utf-8")
+_old_sbx_env = os.environ.get("SCOUT_SANDBOX")
+os.environ["SCOUT_SANDBOX"] = str(panel_sandbox)
+try:
+    book_lines = ns["_paper_books_lines"]()
+finally:
+    if _old_sbx_env is None:
+        os.environ.pop("SCOUT_SANDBOX", None)
+    else:
+        os.environ["SCOUT_SANDBOX"] = _old_sbx_env
 check("4.2 paper panel reads all 17 paper book tallies",
       book_lines and "17 paper forward books" in book_lines[0]
       and sum(1 for x in book_lines if "<b>" in x) == 17,

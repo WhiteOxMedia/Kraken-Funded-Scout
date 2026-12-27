@@ -34,10 +34,13 @@ def main():
           "kill_switch_bus.json" in src and "bot_breaker" in src
           and "BOT BREAKER" in src)
     bat = BASE.parent / "kraken_xrp_trading_bot" / "Launch Bot.bat"
-    btxt = bat.read_text(encoding="utf-8", errors="ignore") if bat.exists() else ""
-    check("12.6 Launch Bot.bat points to http://localhost:8501",
-          "http://localhost:8501" in btxt and "localhost:3000" not in btxt,
-          "missing or old URL")
+    if not bat.exists():
+        print("SKIP  12.6 Launch Bot.bat is in the sibling bot checkout, not this repo")
+    else:
+        btxt = bat.read_text(encoding="utf-8", errors="ignore")
+        check("12.6 Launch Bot.bat points to http://localhost:8501",
+              "http://localhost:8501" in btxt and "localhost:3000" not in btxt,
+              "missing or old URL")
     print(f"\nRESULT: {'ALL PASS' if not FAILS else str(len(FAILS)) + ' FAILED: ' + str(FAILS)}")
     raise SystemExit(1 if FAILS else 0)
 

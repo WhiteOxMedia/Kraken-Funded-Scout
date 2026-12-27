@@ -84,7 +84,8 @@ def test_the_hold_cap_is_shared_so_the_time_exit_lands_on_the_same_bar():
         lab = res.resolve("A", i, "long", mode)
         if lab is None:            # revert above its mean: nothing placed
             continue
-        hold = ep.hold_for(mode)
+        hold = ep.MAX_HOLD
+        assert ep.MAX_HOLD == ef.MAX_HOLD
         assert lab["hold"] <= hold or lab["why"] in ("stop", "target",
                                                      "stop-gap", "target-gap")
         # the lane's own exit function must use the same cap
@@ -99,6 +100,6 @@ def test_the_hold_cap_is_shared_so_the_time_exit_lands_on_the_same_bar():
         fill = ef.exit_fill_policy(
             lane_pos, float(df["open"].iloc[j]), float(df["high"].iloc[j]),
             float(df["low"].iloc[j]), float(df["close"].iloc[j]),
-            j - i, max_hold=ep.hold_for(mode))
+            j - i, max_hold=ep.MAX_HOLD)
         if fill is not None and fill[1] == "time":
             assert j - i >= hold

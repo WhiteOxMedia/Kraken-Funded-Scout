@@ -724,7 +724,9 @@ def _sandbox_dir() -> Path:
     p = os.environ.get("SCOUT_SANDBOX")
     if p:
         return Path(p)
-    return Path(__file__).resolve().parent.parent / "scout_sandbox"
+    here = Path(__file__).resolve().parent
+    sibling = here.parent / "scout_sandbox"
+    return sibling if sibling.is_dir() else here / "sandbox"
 
 
 def _paper_books_lines(sandbox=None) -> list[str]:

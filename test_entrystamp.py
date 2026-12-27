@@ -122,7 +122,7 @@ src = open("background_scanner.py", encoding="utf-8").read()
 check("6.1 the watch row is stamped at the fire",
       "**_entry_timing_stamp(pair, entry, exchange)" in src)
 check("6.2 the ledger row carries the stamp and the peak",
-      "**_timing_fields(w, _entry_x)" in src)
+      "**_timing_fields(w, _entry_x" in src)
 check("6.3 the stamp is computed from 5m candles with the forming bar dropped",
       'exchange.fetch_ohlcv(pair, timeframe="5m"' in src and "candles[:-1]" in src)
 

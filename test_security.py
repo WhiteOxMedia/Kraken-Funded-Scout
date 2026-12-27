@@ -20,6 +20,7 @@ REWRITTEN from a live-box scenario script into two layers:
 Prints "RESULT: N passed, M failed". Exit 1 only on real failures —
 an honest Layer-B skip is reported in the summary, not punished.
 """
+import os
 import sys
 import tempfile
 import time
@@ -109,7 +110,7 @@ def server_up():
         return False
 
 
-if server_up():
+if os.environ.get("SCOUT_LIVE_SERVER_TEST") == "1" and server_up():
     # B1: cookie flags ride a SUCCESSFUL login (a failed one sets no
     # cookie). The old script observed this with a real user's hardcoded
     # credentials — gone. A drive-owned probe account instead: register

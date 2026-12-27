@@ -151,6 +151,7 @@ check(2.9, jackpot_funding.DEFAULT_VRSC_USD != jackpot_funding.DEFAULT_XMR_USD,
       "be mistaken for the other's)")
 
 print("== 3. THE DOWNLOAD BRANCH ==")
+_ambient_stratum = os.environ.pop("XMRJ_VRSC_STRATUM", None)
 bat_us = client.get("/api/miner-download", headers={"cf-ipcountry": "US"})
 body = bat_us.text
 check(3.1, bat_us.status_code == 200

@@ -55,11 +55,14 @@ def test_floor_proof_leaves_the_band_above_the_death_line():
     assert pr["safe"] is True
 
 
-def test_the_tape_worst_is_measured_against_the_buffer_not_the_book():
+def test_the_tape_worst_is_measured_against_the_buffer_not_the_book(tmp_path):
     """The -$431.45 loss was 3.95% of the book but inside the buffer envelope."""
-    worst = df.tape_worst_buffer_frac(10000.0)
+    ledger = tmp_path / "contest_trades.jsonl"
+    ledger.write_text(json.dumps({"pnl_net": -431.45, "balance_after": 10481.55})
+                      + "\n", encoding="utf-8")
+    worst = df.tape_worst_buffer_frac(10000.0, path=ledger)
     assert 0.30 <= worst <= 0.40, worst
-    pr = df.floor_proof(10000.0, path=None)
+    pr = df.floor_proof(10000.0, path=ledger)
     assert pr["buffer_frac"] >= worst - 1e-9
     assert pr["margin_usd"] > 90.0, pr
 

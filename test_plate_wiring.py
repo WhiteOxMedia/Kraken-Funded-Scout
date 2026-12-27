@@ -241,7 +241,7 @@ else:
     os.environ["SCOUT_RACER_SUSPEND_FILE"] = _keep_susp_env
 _src = (BASE / "racer_live.py").read_text(encoding="utf-8")
 check("racer_live gates new signals and pending triggers when suspended",
-      "if susp is not None:\n                        continue" in _src
+      "if susp is not None or sit_out:" in _src
       and "state[\"pending_signals\"] = []" in _src
       and "state[\"suspended\"] =" in _src)
 

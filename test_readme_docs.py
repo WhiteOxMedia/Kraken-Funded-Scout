@@ -103,7 +103,7 @@ check(6, "githooks" in repo_names or (HERE / "githooks").is_dir(),
 
 # ── 4. the cross-repo references point at real files ────────────────
 scout = HERE.parent / "kraken_scout"
-if scout.is_dir():
+if scout.is_dir() and (scout / "app.py").is_file() and (scout / "edge_engine.py").is_file():
     check(7, (scout / "run_battery.py").exists()
           and (scout / "test_pool_prefs_live.py").exists(),
           "the README's Scout-side names (run_battery.py, "

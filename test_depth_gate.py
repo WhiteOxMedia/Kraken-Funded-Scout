@@ -76,7 +76,7 @@ def test_capacity_is_the_window():
     print("== 2 and 3. the capacity is the window's share, not one bar ==")
     now = 1797200000
     con = tape(flat(now))
-    turnover, windows = pb.depth_turnover(con, "FAKEUSD", 60, "median")
+    turnover, windows = pb.depth_turnover(con, "FAKEUSD", 60, "median", now)
     print(f"  60-minute median turnover ${turnover:,.2f} over {windows} windows")
     assert abs(turnover - 6000.0) < 1e-6, "100 dollars a minute is 6,000 an hour"
     cfg = {"title": "t", "depth_line_pct": {1000: 0.05},
@@ -127,8 +127,8 @@ def test_stat_is_the_one_named():
         price, v = 100.0, (10.0 if (i // 60) % 2 == 0 else 1.0)
         rows.append((now - (600 - 1 - i) * 60, price, v))
     con = tape(rows)
-    med, _ = pb.depth_turnover(con, "FAKEUSD", 60, "median")
-    p10, _ = pb.depth_turnover(con, "FAKEUSD", 60, "p10")
+    med, _ = pb.depth_turnover(con, "FAKEUSD", 60, "median", now)
+    p10, _ = pb.depth_turnover(con, "FAKEUSD", 60, "p10", now)
     print(f"  median hour ${med:,.2f}, thin hour ${p10:,.2f}")
     assert p10 < med, "the thin hour is the stricter number"
     bad = {"depth_line_pct": {1000: 0.05}, "depth_window_min": 60,

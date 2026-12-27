@@ -92,11 +92,13 @@ check("2.1 a test-context emit to the live path raises and changes nothing",
       _refused and _before == _after, (_refused, _before == _after))
 
 # ── 3. live guard backup exists and is prefix-compatible ────────────
-_g = tg.ensure_live_telemetry()
-check("3.1 the live guard backup exists and the live stream starts with it",
-      tg.GUARD_COPY.exists()
-      and (_live_path.read_bytes().startswith(tg.GUARD_COPY.read_bytes())
-           if _live_path.exists() else False), _g)
+if not _live_path.exists():
+    print("SKIP 3.1: no live telemetry stream in this clean checkout (runtime state)")
+else:
+    _g = tg.ensure_live_telemetry()
+    check("3.1 the live guard backup exists and the live stream starts with it",
+          tg.GUARD_COPY.exists()
+          and _live_path.read_bytes().startswith(tg.GUARD_COPY.read_bytes()), _g)
 
 # ── 4. git-side pins: ignored and untracked ─────────────────────────
 rel = "artifacts/auto_adjust/telemetry.jsonl"

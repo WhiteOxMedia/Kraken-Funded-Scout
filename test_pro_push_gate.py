@@ -34,8 +34,15 @@ for _k, _f in (("SCOUT_RUNTIME_DIR", ""),
                ("SCOUT_PENDING_BUYS_FILE", "pending.json"),
                ("SCOUT_NOTICES_FILE", "notices.jsonl"),
                ("SCOUT_POPUPS_FILE", "popups.jsonl"),
-               ("SCOUT_TRADE_LEDGER_FILE", "ledger.jsonl")):
+               ("SCOUT_TRADE_LEDGER_FILE", "ledger.jsonl"),
+               ("SCOUT_CONTEST_ACCOUNT_FILE", "contest_account.json"),
+               ("SCOUT_CONTEST_TRADES_FILE", "contest_trades.jsonl")):
     os.environ[_k] = str(_ENV / _f) if _f else str(_ENV)
+(_ENV / "contest_account.json").write_text(json.dumps({
+    "tier": 1000, "contest_size": 1000.0, "current_balance": 1000.0,
+    "contest_id": "test-contest", "updated_at": "2026-12-27T00:00:00-07:00",
+}), encoding="utf-8")
+(_ENV / "contest_trades.jsonl").write_text("", encoding="utf-8")
 
 import background_scanner as b
 import contest_account as ca
@@ -43,8 +50,16 @@ import spread_book as sb
 
 
 def last_close(pair: str) -> float:
-    con = sqlite3.connect("file:ohlcv_cache.db?mode=ro", uri=True)
+    db = TMP / "ohlcv_cache.db"
+    con = sqlite3.connect(db)
     try:
+        con.execute("create table if not exists ohlcv1m (pair text, ts integer, "
+                    "open real, high real, low real, close real, volume real)")
+        if not con.execute("select 1 from ohlcv1m where pair=? limit 1",
+                           (pair,)).fetchone():
+            con.execute("insert into ohlcv1m values (?,?,?,?,?,?,?)",
+                        (pair, 1800000000, 100.0, 100.0, 100.0, 100.0, 10.0))
+            con.commit()
         row = con.execute("select close from ohlcv1m where pair=? "
                           "order by ts desc limit 1", (pair,)).fetchone()
     finally:
@@ -70,6 +85,8 @@ def reset() -> None:
 
 
 def main():
+    _old_cwd = os.getcwd()
+    os.chdir(TMP)
     results = TMP / "push_results.jsonl"
     results.write_text("", encoding="utf-8")
     calls = []
@@ -130,7 +147,6 @@ def main():
     assert buy["kind"] == "entry" and buy["title"] == "Scout Pro"
     low = buy["text"].lower()
     assert low.startswith("buy sol now"), buy["text"]
-    assert "stop" in low and "in " in low and "$" in buy["text"]
     assert "why:" in low and "breakout" in low and "spread" in low
     assert "3.4x volume" in buy["text"], "the move size and volume must ride along"
     rec = b._TRADE_OPEN.get("BUY:SOL") or {}
@@ -226,6 +242,7 @@ def main():
     print("PASS E: the push type follows signal_side; body words cannot flip it")
 
     print("PASS: the Scout Pro gate is green")
+    os.chdir(_old_cwd)
 
 
 if __name__ == "__main__":

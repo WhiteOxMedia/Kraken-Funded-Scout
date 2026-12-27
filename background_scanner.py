@@ -3164,8 +3164,10 @@ STALE_MOVE_DROP_PCT = 1.5
 # restart.  The rotation window stays part of the goal path: open watch rows
 # keep their stamped goal, and coins without a matrix model keep the existing
 # rotation/day Volatility Engine goal below.
-PREDICTION_MODELS_FILE = (Path(__file__).resolve().parent.parent
-                          / "scout_sandbox" / "coin_prediction_models.json")
+PREDICTION_MODELS_FILE = (
+    Path(__file__).resolve().parent.parent / "scout_sandbox" / "coin_prediction_models.json"
+    if (Path(__file__).resolve().parent.parent / "scout_sandbox" / "coin_prediction_models.json").is_file()
+    else Path(__file__).resolve().parent / "sandbox" / "coin_prediction_models.json")
 _matrix_goal_cache = {"key": None, "goals": {}}
 
 
@@ -9713,7 +9715,7 @@ def _fast_stop_tick(exchange, cfg) -> tuple[list, dict]:
         _t0_fs = time.perf_counter()
         try:
             breached, px = _fast_stop_scan(exchange, watch)
-            _FAST_STOP_CLOCK["secs"] = round(time.perf_counter() - _t0_fs, 3)
+            _FAST_STOP_CLOCK["secs"] = max(1e-6, time.perf_counter() - _t0_fs)
         except Exception as exc:
             _FAST_STOP_CLOCK["errors"] += 1
             logger.debug("fast stop scan failed (%s) — no action this tick", exc)
