@@ -85,9 +85,14 @@ check("5. an unpriceable row is skipped, never guessed",
 
 # ── 2. the hold ────────────────────────────────────────────────────────
 bg._PENDING_BUY_POPUPS.clear()
+SENT.clear()
+_held_ok = bg._hold_buy_popup(PAIR, "BUY TESTONLY NOW — 92% SURE", "why...", None)
 check("6. a BUY popup is held for the bar",
-      bg._hold_buy_popup(PAIR, "BUY TESTONLY NOW — 92% SURE", "why...", None)
-      and PAIR in bg._PENDING_BUY_POPUPS, bg._PENDING_BUY_POPUPS)
+      _held_ok and PAIR in bg._PENDING_BUY_POPUPS, bg._PENDING_BUY_POPUPS)
+check("6b. the local pop-up fires on the pick — no phone push there (Dec 27)",
+      [s[0] for s in SENT] == ["popup", "journal"] and SENT[0][2] == "why..."
+      and bool(bg._PENDING_BUY_POPUPS[PAIR].get("popup_ts")),
+      SENT)
 check("7. a held popup keeps its payload and signal stamp",
       bg._PENDING_BUY_POPUPS[PAIR]["title"].startswith("BUY TESTONLY")
       and bool(bg._PENDING_BUY_POPUPS[PAIR]["ts"]))
@@ -105,15 +110,14 @@ bg._scout_push_usd = _before_fn
 SENT.clear()
 bg._fire_pending_buy(PAIR, w, stamp)
 _kinds = [s[0] for s in SENT]
-check("11. the crossing delivers the popup, the ledger row and the push",
-      _kinds == ["popup", "journal", "push"], SENT)
+check("11. the push trigger delivers the phone push only (the pop-up already fired on the pick)",
+      _kinds == ["push"], SENT)
 check("12. the phone push rides the Scout Pro title",
-      SENT[2][1] == "Scout Pro"
-      and SENT[2][2].splitlines()[0] == "Buy TESTONLY Now",
-      SENT[2])
-check("13. the push says why it fired; the popup carries the buy",
-      "why:" in SENT[2][2] and "spread" in SENT[2][2]
-      and SENT[0][2] == "Buy TESTONLY Now",
+      SENT[0][1] == "Scout Pro"
+      and SENT[0][2].splitlines()[0] == "Buy TESTONLY Now",
+      SENT[0])
+check("13. the push says why it fired",
+      "why:" in SENT[0][2] and "spread" in SENT[0][2],
       (SENT, stamp))
 check("14. the held call is consumed once",
       PAIR not in bg._PENDING_BUY_POPUPS)
