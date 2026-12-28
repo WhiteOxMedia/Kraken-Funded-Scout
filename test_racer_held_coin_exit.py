@@ -308,7 +308,9 @@ def _run_goal_trend_exit(pair: str):
             assert isinstance(wrow, dict) and wrow.get("stay_close") is True, watch
             assert wrow.get("source") == "racer", wrow
             assert wrow.get("racer_trade_id") == f"BUY:{pair[:-3]}-{T}", wrow
-            # Next bar: no stop hit, trend turns -> shared scanner rule sells.
+            # Next bar: no stop hit, trend turns -> FIRST confirming pass only.
+            # The trade stays open and the first-pass stamp is persisted on
+            # the position in racer_live_state.json (restart-safe).
             con.execute("INSERT INTO ohlcv1m VALUES (?,?,?,?,?,?,?)",
                         (pair, T + 120, 1.0, 1.021, 0.999, 1.005, 10.0))
             con.commit()
@@ -316,8 +318,30 @@ def _run_goal_trend_exit(pair: str):
             st2 = rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db_p,
                                now=T + 120 + 61, send_fn=fake_send,
                                trend_exchange=fx)
-            assert not st2["open"], st2
+            assert len(st2["open"]) == 1, st2
+            pos2 = st2["open"][0]
+            assert pos2.get("trend_confirm_count") == 1, pos2
+            assert pos2.get("trend_confirm_first_ts"), pos2
+            assert not any("GET OUT NOW" in x.upper() for x in sent), sent
             assert fx.calls == [(pair[:-3] + "/USD", "1h", 200)], fx.calls
+            saved = json.loads(st_p.read_text(encoding="utf-8"))
+            assert saved["open"][0].get("trend_confirm_count") == 1, saved
+            assert saved["open"][0].get("trend_confirm_first_ts"), saved
+            td_before = [json.loads(x) for x in
+                         trades_p.read_text(encoding="utf-8").splitlines()
+                         if x.strip()]
+            assert len(td_before) == closes_before, td_before
+            # Simulated restart/next scan pass (~60s later): trend still broken
+            # -> second consecutive confirming pass fires GET OUT and closes.
+            con.execute("INSERT INTO ohlcv1m VALUES (?,?,?,?,?,?,?)",
+                        (pair, T + 180, 1.0, 1.021, 0.999, 1.004, 10.0))
+            con.commit()
+            sent.clear()
+            st3 = rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db_p,
+                               now=T + 180 + 61, send_fn=fake_send,
+                               trend_exchange=fx)
+            assert not st3["open"], st3
+            assert fx.calls == [(pair[:-3] + "/USD", "1h", 200)] * 2, fx.calls
             trend_pushes = [x for x in sent if "GET OUT NOW" in x.upper()]
             assert len(trend_pushes) == 1, sent
             ttxt = trend_pushes[0]
@@ -330,11 +354,24 @@ def _run_goal_trend_exit(pair: str):
             assert len(td_rows) == closes_before + 1, td_rows
             row = td_rows[-1]
             assert row["closed_by"] == "racer_trend", row
-            assert abs(row["exit"] - 1.005) < 1e-9, row
+            assert abs(row["exit"] - 1.004) < 1e-9, row
             watch2 = json.loads((_TD / "contest_watch.json").read_text(encoding="utf-8"))
             assert watch2.get(wkey) is None, watch2
+            # A further scan after the close must not double-fire any push.
+            sent.clear()
+            st4 = rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db_p,
+                               now=T + 240 + 61, send_fn=fake_send,
+                               trend_exchange=fx)
+            assert not st4["open"], st4
+            assert not any("GET OUT NOW" in x.upper() or "SELL " in x.upper()
+                           for x in sent), sent
+            td_after = [json.loads(x) for x in
+                        trades_p.read_text(encoding="utf-8").splitlines()
+                        if x.strip()]
+            assert len(td_after) == closes_before + 1, td_after
             print(f"PASS {pair}: goal hit -> stay_close hold (watcher kept, no gap); "
-                  f"trend turn -> GET OUT NOW sell via shared scanner rule")
+                  f"2-check trend turn (first pass persisted, second fires) "
+                  f"-> GET OUT NOW sell via shared scanner rule, no double-fire")
             return row
         finally:
             rl._load_champion = old_champ
