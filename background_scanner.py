@@ -16035,9 +16035,8 @@ def main():
             import survival_guard as _sg_cycle
             _guard_cycle = _sg_cycle.entry_gate()
             if _guard_cycle.get("blocked"):
-                logger.warning("  SURVIVABILITY GUARD: PAUSED — %s "
-                               "(ADVISORY: a fire still lands at 10% size; the popup is not blocked)",
-                               _guard_cycle.get("reason"))
+                logger.warning(f"  SURVIVABILITY GUARD: PAUSED — {_guard_cycle.get('reason')} "
+                               "(ADVISORY: a fire still lands at 10% size; the popup is not blocked)")
         except Exception as _sg_cycle_exc:
             _guard_cycle = {}
             logger.debug("cycle guard read failed: %s", _sg_cycle_exc)
