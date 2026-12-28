@@ -87,57 +87,62 @@ def test_flatten_calls_name_every_tracked_row():
 
 
 # ── THE SCANNER ENFORCES IT (not only the harness) ────────────────────
-def test_scanner_gate_refuses_inside_the_band():
+def test_scanner_gate_refuses_at_the_death_line_watch():
     import background_scanner as bs
 
     st = bs.death_floor_gate({"start_balance": 10000.0,
-                              "current_balance": 9840.0})
+                              "current_balance": 9700.0})
+    assert st["watch_tripped"] is True
     assert st["halted"] is True
-    assert st["halt_line"] == 9850.0
+    assert st["watch_threshold"] == 9700.0
+    assert st["real_death_line"] == 9700.0
+    assert st["entry_blocked"] is True
 
 
-def test_scanner_gate_allows_just_outside_the_band():
+def test_scanner_gate_allows_just_above_the_watch():
     import background_scanner as bs
 
     st = bs.death_floor_gate({"start_balance": 10000.0,
-                              "current_balance": 9850.01})
-    assert st["halted"] is False
+                              "current_balance": 9700.01})
+    assert st["watch_tripped"] is False
+    assert st["entry_blocked"] is False
 
 
-def test_scanner_watch_line_inside_the_band_is_advisory():
+def test_scanner_watch_line_is_a_hard_veto():
     import background_scanner as bs
 
     msg = bs.death_floor_refusal("TRX", {"start_balance": 10000.0,
-                                         "current_balance": 9840.0})
-    assert "DEATH FLOOR WATCH" in msg and "TRX" in msg
-    assert "Entries stay open" in msg
-    assert "refused" not in msg
-    assert "NO new risk" not in msg
+                                         "current_balance": 9700.0})
+    assert "DEATH-LINE WATCH" in msg and "TRX" in msg
+    assert "VETOED" in msg
+    assert "Entries stay open" not in msg
 
 
-def test_the_floor_is_watch_only_for_entries_and_names_the_get_out():
+def test_the_watch_trips_at_the_watch_threshold_and_vetoes_entries():
     import live_death_guard as guard
 
     verdict = guard.assess(
         {"start_balance": 10000.0, "current_balance": 10000.0},
         {"XBT/USD": {"entry": 100.0, "size": 1000.0}},
-        {"XBT/USD": 85.0},   # equity 9850, exactly the halt line
+        {"XBT/USD": 70.0},   # equity 9700, exactly the death-line watch
     )
-    assert verdict["halted"] is True           # the floor state is real
-    assert verdict["entry_blocked"] is False    # but it does not veto a BUY
-    assert verdict["new_risk_allowed"] is True
+    assert verdict["watch_tripped"] is True
+    assert verdict["halted"] is True
+    assert verdict["entry_blocked"] is True
+    assert verdict["new_risk_allowed"] is False
     assert verdict["close_only"] is False
     assert verdict["exit_warning"] is True
     assert verdict["exit_urgency"] == "GET OUT NOW"
-    assert "halt line" in verdict["exit_reason"]
+    assert "death line" in verdict["exit_reason"]
+    assert verdict["watch_threshold"] == verdict["real_death_line"] == 9700.0
 
 
 def test_the_floor_warns_get_out_when_holding_can_cross_the_line():
     import live_death_guard as guard
 
     # $9,860 equity with a $7,000 row: a 2.5% adverse move gives up $175 and
-    # projects $9,685, below the $9,700 line.  The floor must call GET OUT
-    # before the halt line, not only after it.
+    # projects $9,685, below the $9,700 watch.  The watch must call GET OUT
+    # before the actual trip, never allow a buy that re-triggers it.
     verdict = guard.assess(
         {"start_balance": 10000.0, "current_balance": 9860.0},
         {"XBT/USD": {"entry": 100.0, "size": 7000.0}},
@@ -145,26 +150,23 @@ def test_the_floor_warns_get_out_when_holding_can_cross_the_line():
     )
     assert verdict["halted"] is False
     assert verdict["exit_warning"] is True
+    assert verdict["entry_blocked"] is True
     assert verdict["exit_urgency"] == "GET OUT NOW"
     assert verdict["projected_equity_after_stress"] == 9685.0
-    assert "death line" in verdict["exit_reason"]
+    assert "death-line watch" in verdict["exit_reason"]
 
 
-def test_the_floor_warns_before_the_halt_line_when_holding_eats_the_band():
+def test_no_985_band_warning_remains():
     import live_death_guard as guard
 
-    # $9,860 with a $1,000 row: a 2.5% adverse move gives up $25 and projects
-    # $9,835, inside the $9,850 halt band.  The warning must lead the halt.
+    # $9,860 flat is $160 above the death-line watch; the old $9,850 halt
+    # band is gone, so there is no GET OUT warning here.
     verdict = guard.assess(
-        {"start_balance": 10000.0, "current_balance": 9860.0},
-        {"XBT/USD": {"entry": 100.0, "size": 1000.0}},
-        {"XBT/USD": 100.0},
-    )
+        {"start_balance": 10000.0, "current_balance": 9860.0}, {}, {})
     assert verdict["halted"] is False
-    assert verdict["exit_warning"] is True
-    assert verdict["projected_equity_after_stress"] == 9835.0
-    assert "halt line" in verdict["exit_reason"]
-    assert "death line" in verdict["exit_reason"]
+    assert verdict["watch_threshold"] == 9700.0
+    assert verdict["exit_warning"] is False
+    assert verdict["entry_blocked"] is False
 
 
 def test_a_flat_clear_book_has_no_get_out_warning():
@@ -176,19 +178,23 @@ def test_a_flat_clear_book_has_no_get_out_warning():
     assert verdict["exit_reason"] == ""
 
 
-def test_scanner_refusal_is_none_just_outside_the_band():
+def test_scanner_refusal_is_none_just_outside_the_watch():
     import background_scanner as bs
 
     assert bs.death_floor_refusal("TRX", {"start_balance": 10000.0,
-                                          "current_balance": 9850.01}) is None
+                                          "current_balance": 9700.01}) is None
 
 
-def test_send_alert_refuses_before_sizing():
-    """The live path itself: the refusal sits ahead of sizing, ahead of gates."""
+def test_send_alert_hard_veto_runs_before_any_entry_route():
+    """The live path itself: the hard BUY veto sits ahead of every route."""
     import inspect
     import background_scanner as bs
 
     src = inspect.getsource(bs)
-    body = src[src.index("def send_alert("):src.index("def send_alert(") + 1500]
-    assert "death_floor_refusal" in body
-    assert body.index("death_floor_refusal") < body.index("compute_position_sizing")
+    start = src.index("def send_alert(")
+    rest = src[start + 10:]
+    nxt = rest.find("\n    def ")
+    body = rest[:nxt] if nxt > 0 else rest
+    assert "death_line_watch_veto" in body
+    assert "HARD BUY VETO" in body
+    assert body.index("death_line_watch_veto") < body.index("auto_track_popup")

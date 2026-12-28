@@ -933,7 +933,7 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
     rem_usd = notional * max(0.0, remaining_before)
     stop_frac = float(stop if stop is not None else 0.05)
     hold_min = int(hold if hold is not None else 720)
-    if kind in ("stop", "time", "trend"):
+    if kind in ("stop", "time", "trend", "watch"):
         if kind == "stop":
             if stop_frac < 0:
                 word = f"STOP HIT (entry +{_pct(-stop_frac)})"
@@ -941,9 +941,11 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
                 word = f"STOP HIT (-{_pct(stop_frac)})"
         elif kind == "time":
             word = f"HOLD LIMIT {hold_min / 60:g}H ({hold_min} min)"
+        elif kind == "watch":
+            word = "DEATH-LINE WATCH TRIPPED"
         else:
             word = "TREND BROKE"
-        head = (f"GET OUT NOW — SELL {c}: {word}" if kind == "trend"
+        head = (f"GET OUT NOW — SELL {c}: {word}" if kind in ("trend", "watch")
                 else f"SELL {c} NOW — {word}")
         lines = [head, f"Sell 100% of what is left = {_usd(rem_usd)}",
                  f"100% of your remaining position ({_usd(rem_usd)})"]
@@ -1259,6 +1261,8 @@ def _queue_sell_close(state: dict, pos: dict, why: str, last_px: float,
             why_txt = f"the -{_pct(stop_frac)} stop was hit"
     elif kind == "trend":
         why_txt = reason or ("the trend turned — the scanner's trend exit")
+    elif kind == "watch":
+        why_txt = reason or ("the death-line watch tripped — flattening open exposure once")
     else:
         why_txt = f"the {hold_min} min hold limit was reached"
     text = format_sell_step_push(
@@ -1466,9 +1470,57 @@ def _stay_close_trend_exit(pos: dict, live: float, trend_exchange=None, diag=Non
     return bs.trend_turn_exit(ex, pair, live, cfg=None, diag=diag)
 
 
+def _death_watch_context(state: dict, bars_by_pair: dict, account: dict):
+    """Whole other book back to the context for the death-line WATCH."""
+    import background_scanner as _bs
+    try:
+        raw = _bs._load_contest_watch() or {}
+    except Exception:
+        raw = {}
+    pending = getattr(_bs, "_PENDING_BUY_POPUPS", {})
+    watch = {}
+    for p, r in list(raw.items()):
+        if not isinstance(r, dict):
+            continue
+        if p in pending or r.get("pick_pending"):
+            continue
+        watch[p] = r
+    for pos in state.get("open") or []:
+        p = pos.get("pair")
+        if p and p not in watch and p not in pending:
+            watch[p] = {
+                "entry": float(pos.get("entry_price") or 0.0),
+                "size": float(pos.get("notional") or 0.0),
+                "added": pos.get("opened_at"),
+            }
+    marks = {}
+    for p, r in watch.items():
+        try:
+            px = float(r.get("last_px") or 0.0)
+        except (TypeError, ValueError):
+            px = 0.0
+        for key in (p, _pair_db(p), str(p).replace("/", "")):
+            bar = bars_by_pair.get(key)
+            if bar is not None and len(bar) >= 5:
+                try:
+                    px = float(bar[4])
+                except (TypeError, ValueError):
+                    pass
+                break
+        if px <= 0:
+            for pos in state.get("open") or []:
+                if pos.get("pair") == p:
+                    px = float(pos.get("last_px") or pos.get("entry_price") or 0.0)
+                    break
+        if px > 0:
+            marks[p] = px
+    return watch, marks
+
+
 def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                   now: float, push_figure: float | None = None,
-                  trend_exchange=None, allow_trend: bool = True):
+                  trend_exchange=None, allow_trend: bool = True,
+                  account: dict | None = None):
     """Check one minute's bar for every open position; queue sell pushes.
 
     Safer order: a stop closes the remainder first; then the hold limit;
@@ -1483,6 +1535,24 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
     close push so the dollar amount is never the original size.
     """
     keep_open = []
+    _watch_trip = None
+    if account is not None and allow_trend and (state.get("open") or []):
+        try:
+            import live_death_guard as _ldg
+            _w, _m = _death_watch_context(state, bars_by_pair, account)
+            _wv = _ldg.assess(account, _w, _m)
+            if _wv.get("watch_tripped"):
+                _watch_trip = _wv
+                logger.warning(
+                    "racer live DEATH-LINE WATCH TRIPPED: equity $%.2f <= watch "
+                    "$%.2f (real death line $%.2f) — flattening open exposure "
+                    "once, then hard buy veto stays on",
+                    float(_wv.get("equity") or 0.0),
+                    float(_wv.get("watch_threshold") or 0.0),
+                    float(_wv.get("real_death_line") or 0.0))
+        except Exception as _wv_exc:
+            logger.warning("racer live death-line watch check failed: %s",
+                           _wv_exc)
     for pos in state.get("open") or []:
         # Each open push keeps the goal, stop and hold it was opened with.
         pset = _pos_setting(pos, setting)
@@ -1551,6 +1621,22 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
             rem = 0.0
             closed = True
             close_kind = "stop"
+        elif rem > 1e-9 and _watch_trip is not None:
+            # DEATH-LINE WATCH TRIPPED: flatten open exposure once. Entry
+            # veto blocks new buys; this can never loop buy -> instant sell.
+            pos["remaining_frac"] = rem
+            _w_why = (f"death-line watch tripped: equity "
+                      f"${float(_watch_trip.get('equity') or 0.0):,.2f} <= "
+                      f"watch ${float(_watch_trip.get('watch_threshold') or 0.0):,.2f} "
+                      f"(real death line "
+                      f"${float(_watch_trip.get('real_death_line') or 0.0):,.2f}) "
+                      f"— flattening open exposure once")
+            _record_exit_leg(pos, rem, cl, "watch", now)
+            _queue_sell_close(state, pos, "watch", cl, now, "watch",
+                              setting=pset, reason=_w_why)
+            rem = 0.0
+            closed = True
+            close_kind = "watch"
         elif (rem > 1e-9 and not pos.get("stay_close")
               and goal is not None and hi >= goal_px):
             # GOAL HIT = STAY CLOSE. No sell, no exit leg, no close row:
@@ -1749,6 +1835,27 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
             notional = _cap
             risk_d = float(risk_d) * _ratio
     if notional <= 0:
+        return False
+    # HARD BUY VETO (Dec 28): the death-line WATCH blocks a new racer entry
+    # when equity is at/below the watch or the entry would re-trigger it.
+    try:
+        import background_scanner as _bs_dw
+        _dw_w, _dw_m = _death_watch_context(state, {}, account)
+        # The pending entry's price is the current mark for its own projected
+        # stress; existing rows keep their stored/bar marks.
+        if entry > 0:
+            _dw_m[display_pair] = float(entry)
+        _dw_veto = _bs_dw.death_line_watch_veto(
+            display_pair, acct=account, watch=_dw_w, marks=_dw_m,
+            extra_size_usd=float(notional), pair=display_pair,
+            mark=float(entry))
+        if _dw_veto.get("blocked"):
+            # death_line_watch_veto already logged the skip with equity,
+            # watch threshold, real floor and reason; do not duplicate it.
+            return False
+    except Exception as _dw_exc:
+        logger.warning("racer live death-line watch veto failed for %s (%s) "
+                       "— fail closed", display_pair, _dw_exc)
         return False
     steps = plan_steps(setting)
     pos = {
@@ -2034,7 +2141,10 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 _advance_open(state, setting, bars_here, ts_bar, ts_now,
                               push_figure=push_figure,
                               trend_exchange=trend_exchange,
-                              allow_trend=not past)
+                              allow_trend=not past, account=account)
+                # Fresh after any watch flatten close so a same-bar entry
+                # cannot use a stale pre-close balance for its hard veto.
+                account = _account_state()
                 if pvp_state is not None:
                     try:
                         pvp_bars = {p: b for p, b in bars_here.items()

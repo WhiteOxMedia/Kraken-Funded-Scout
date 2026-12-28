@@ -1388,6 +1388,13 @@ def contest_loss_check(acct=None) -> dict:
         tier=int(s.get("tier") or _ca.DEFAULT_TIER), cause=cause, detail=detail)
     new = out.get("new") or {}
     if not already and not seen_marker:
+        logger.warning(
+            "CONTEST FLOOR HIT: attempt %s ended at the real Kraken death "
+            "line $%s — final balance $%s | logged floor_hit, reset sim "
+            "cleanly to $%s",
+            cid or "(no id)", f"{float(st['death_line']):,.2f}",
+            f"{float(s.get('current_balance') or 0):,.2f}",
+            f"{float(new.get('current_balance') or 0):,.2f}")
         try:
             import contest_watchdog as _cw2
             if isinstance(rec, dict) and rec:
@@ -1398,7 +1405,7 @@ def contest_loss_check(acct=None) -> dict:
                     logger.warning("📉 LOSS MISTAKE: %s", _miss)
         except Exception as _lr_exc:
             logger.debug("loss report log skipped: %s", _lr_exc)
-        logger.warning("CONTEST LOST: %s", cause)
+        logger.warning("CONTEST LOST (FLOOR HIT): %s", cause)
         logger.warning("  CONTEST RESTARTED AT TIER START: %s -> $%s | "
                        "start $%s | win $%s (+%.0f%%) | death $%s (-%.0f%%)",
                        _ca.TIERS[int(new.get("tier") or 1000)]["label"],
@@ -1430,8 +1437,8 @@ def contest_loss_check(acct=None) -> dict:
         except Exception as _ls_exc:
             logger.warning("loss marker write failed (%s) — the history "
                            "record is the primary dedupe", _ls_exc)
-    return {"recorded": not already, "lost": True, "cause": cause,
-            "new": new, "tally": out.get("tally")}
+    return {"recorded": not already, "lost": True, "floor_hit": True,
+            "cause": cause, "new": new, "tally": out.get("tally")}
 
 
 _DEATH_FLOOR_SEEN = {"halted": None}
@@ -1454,11 +1461,8 @@ def death_floor_gate(acct: dict | None = None, watch: dict | None = None,
     try:
         import contest_account as _ca_df
         _acct = acct or _ca_df.load_state()
-        if watch is not None or marks is not None:
-            import live_death_guard as _ldg
-            return _ldg.assess(_acct, watch or {}, marks or {})
-        import death_floor as _df
-        return _df.state(_acct)
+        import live_death_guard as _ldg
+        return _ldg.assess(_acct, watch or {}, marks or {})
     except Exception as exc:
         logger.error("death floor read failed (%s) — refusing (fail closed)", exc)
         return {"halted": True, "why": f"death floor read failed: {exc}",
@@ -1477,12 +1481,106 @@ def death_floor_refusal(asset: str, acct: dict | None = None,
     ledger form remains for callers that have no watch snapshot.
     """
     st = death_floor_gate(acct, watch, marks)
-    if st.get("halted"):
-        _exit = st.get("exit_reason") or st.get("why") or "the floor is hot"
-        return ("  DEATH FLOOR WATCH: %s — %s. Entries stay open; the exit "
-                "monitor owns the GET OUT call and will flatten on risk."
+    if st.get("entry_blocked") or st.get("exit_warning"):
+        _exit = st.get("exit_reason") or st.get("why") or "the watch is hot"
+        return ("  DEATH-LINE WATCH: %s — %s. New entries are VETOED while "
+                "the watch is hot; the exit monitor owns the GET OUT call."
                 % (asset, _exit))
     return None
+
+
+def _death_watch_snapshot(exchange=None, acct=None, watch=None, marks=None,
+                          pair=None, mark=None):
+    """Return (account, watch_rows, marks) for the live death-line WATCH.
+
+    Only real open rows count as exposure: unpushed picks/pending BUY rows are
+    not positions yet and must not inflate the projected stress.
+    """
+    import contest_account as _ca_dw
+    if acct is None:
+        acct = _ca_dw.load_state()
+    if watch is None:
+        try:
+            watch = _load_contest_watch() or {}
+        except Exception:
+            watch = {}
+    open_watch = {}
+    for _p, _r in list(watch.items()):
+        if not isinstance(_r, dict):
+            continue
+        if _p in _PENDING_BUY_POPUPS or _r.get("pick_pending"):
+            continue
+        open_watch[_p] = _r
+    out_marks = dict(marks or {})
+    for _p, _r in open_watch.items():
+        try:
+            _px = float(_r.get("last_px") or 0.0)
+        except (TypeError, ValueError):
+            _px = 0.0
+        if _px > 0:
+            out_marks.setdefault(_p, _px)
+    if pair is not None:
+        try:
+            _pm = float(mark) if mark is not None else 0.0
+        except (TypeError, ValueError):
+            _pm = 0.0
+        if _pm > 0:
+            out_marks[pair] = _pm
+    if exchange is not None:
+        for _p in list(open_watch):
+            if _p == pair and pair in out_marks:
+                continue
+            try:
+                _v = float((exchange.fetch_ticker(_p) or {}).get("last") or 0.0)
+                if _v > 0:
+                    out_marks[_p] = _v
+            except Exception:
+                pass
+        if pair is not None and pair not in out_marks:
+            try:
+                _pv = float(mark) if mark is not None else 0.0
+                if _pv > 0:
+                    out_marks[pair] = _pv
+            except (TypeError, ValueError):
+                pass
+    return acct, open_watch, out_marks
+
+
+def death_line_watch_veto(asset: str, acct=None, watch=None, marks=None,
+                          extra_size_usd: float = 0.0, exchange=None,
+                          pair=None, mark=None) -> dict:
+    """HARD BUY VETO against the death-line WATCH (not the real floor).
+
+    Returns the entry_veto verdict.  When blocked, logs the skip with equity,
+    watch threshold, real death line, projected equity and reason.
+    """
+    try:
+        import live_death_guard as _ldg
+        if acct is None or watch is None or marks is None:
+            acct, watch, marks = _death_watch_snapshot(
+                exchange=exchange, acct=acct, watch=watch, marks=marks,
+                pair=pair, mark=mark)
+        _v = _ldg.entry_veto(acct, watch, marks,
+                             extra_size_usd=extra_size_usd)
+        if _v.get("blocked"):
+            logger.warning(
+                "HARD BUY VETO skipped_deathline_watch: %s — equity=$%.2f "
+                "watch_threshold=$%.2f real_death_line=$%.2f projected=$%.2f "
+                "extra_stress=$%.2f reason=%s",
+                asset, float(_v.get("equity") or 0.0),
+                float(_v.get("watch_threshold") or 0.0),
+                float(_v.get("real_death_line") or 0.0),
+                float(_v.get("projected_with_new_equity") or 0.0),
+                float(_v.get("extra_risk_usd") or 0.0),
+                _v.get("reason"))
+        return _v
+    except Exception as _dw_exc:
+        logger.warning("death-line watch hard veto read failed for %s (%s) "
+                       "— fail closed", asset, _dw_exc)
+        return {"blocked": True, "reason": "death_line_watch_read_failed",
+                "equity": 0.0, "watch_threshold": 0.0,
+                "real_death_line": 0.0, "projected_with_new_equity": 0.0,
+                "extra_risk_usd": 0.0, "error": str(_dw_exc)}
 
 
 def death_floor_boot() -> dict:
@@ -6331,6 +6429,37 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None,
         except (TypeError, ValueError):
             push_price = None
     asset = pair.split("/")[0]
+    # HARD BUY VETO (Dec 28): never open a new contest entry when equity is
+    # at/below the death-line WATCH, or when the entry would immediately
+    # re-trigger it. This breaks the buy-then-instant-sell churn loop.
+    _dw_veto = death_line_watch_veto(
+        asset, extra_size_usd=float(pend.get("size") or w.get("size") or 0.0),
+        exchange=exchange, pair=pair,
+        mark=push_price if push_price is not None else live)
+    if _dw_veto.get("blocked"):
+        _dw_why = (
+            f"skipped_deathline_watch: equity="
+            f"${float(_dw_veto.get('equity') or 0.0):.2f} "
+            f"watch_threshold=${float(_dw_veto.get('watch_threshold') or 0.0):.2f} "
+            f"real_death_line=${float(_dw_veto.get('real_death_line') or 0.0):.2f} "
+            f"projected=${float(_dw_veto.get('projected_with_new_equity') or 0.0):.2f} "
+            f"reason={_dw_veto.get('reason')}")
+        _drop_held_buy(pair, _dw_why, force=True)
+        _remove_pick_row(pair)
+        w.pop("pick_pending", None)
+        _PENDING_BUY_HISTORY.append({
+            "pair": pair, "fired": False,
+            "delivery": "skipped_deathline_watch",
+            "skipped_deathline_watch": True,
+            "equity": _dw_veto.get("equity"),
+            "watch_threshold": _dw_veto.get("watch_threshold"),
+            "real_death_line": _dw_veto.get("real_death_line"),
+            "reason": _dw_veto.get("reason"),
+            "armed_at": pend.get("armed_at"),
+            "popup_ts": pend.get("popup_ts") or pend.get("ts"),
+        })
+        _pending_buy_save()
+        return "skipped_deathline_watch"
     # PRE-BUY TREND DOUBLE-CHECK (Dec 28): exact shared trend_turn_exit rule
     # with current live data, immediately before the BUY push and entry.
     _pb_allow, _pb_info = _pre_buy_trend_gate(
@@ -6581,6 +6710,8 @@ def _pending_pick_tick(pair: str, w: dict, live, exchange=None, cfg=None) -> str
             return "skipped_trend_broken"
         if _fire_res == "skipped_anti_whipsaw":
             return "skipped_anti_whipsaw"
+        if _fire_res == "skipped_deathline_watch":
+            return "skipped_deathline_watch"
         return "push"
     if time.time() - float(pend.get("epoch") or 0) > _PENDING_BUY_TTL_S:
         _drop_held_buy(
@@ -9329,11 +9460,13 @@ def auto_track_popup(pair: str, entry: float, size: float, goal_pct: float,
                         (exchange.fetch_ticker(_at_pair) or {}).get("last") or 0.0)
                 except Exception:
                     pass
-        _at_refusal = death_floor_refusal(
-            pair.split("/")[0], watch=_at_watch, marks=_at_marks)
-        if _at_refusal:
-            # ADVISORY ONLY: never silently drop a row the operator can judge.
-            logger.warning("%s (advisory — the row still tracks)", _at_refusal)
+        _at_veto = death_line_watch_veto(
+            pair.split("/")[0], watch=_at_watch, marks=_at_marks,
+            extra_size_usd=float(size or 0.0), pair=pair, mark=entry)
+        if _at_veto.get("blocked"):
+            logger.info("AUTO-TRACK BUY VETO: %s — %s; no row added",
+                        pair, _at_veto.get("reason"))
+            return False
     except Exception as _at_exc:
         logger.warning("auto-track death-floor read failed for %s (%s) — "
                        "refusing the row (fail closed)", pair, _at_exc)
@@ -10766,6 +10899,8 @@ def contest_light(exchange, cfg):
         for _fp, _fr in list(watch.items()):
             if not isinstance(_fr, dict):
                 continue
+            if _fp in _PENDING_BUY_POPUPS or _fr.get("pick_pending"):
+                continue  # unpushed pick: not open exposure yet
             _floor_watch[_fp] = _fr
             try:
                 _fm = float(_fr.get("last_px") or 0.0)
@@ -10914,7 +11049,8 @@ def contest_light(exchange, cfg):
             if _pk_act is not None:
                 dirty = True
                 if _pk_act in ("expired", "skipped_trend_broken",
-                               "skipped_anti_whipsaw"):
+                               "skipped_anti_whipsaw",
+                               "skipped_deathline_watch"):
                     watch[pair] = None
                 continue
             if w.get("pick_pending"):
@@ -10941,7 +11077,8 @@ def contest_light(exchange, cfg):
                         continue
                     _spro_res = _fire_pending_buy(
                         pair, w, _spro, live, exchange=exchange, cfg=cfg)
-                    if _spro_res == "skipped_trend_broken":
+                    if _spro_res in ("skipped_trend_broken",
+                                     "skipped_deathline_watch"):
                         watch[pair] = None
                         dirty = True
                         continue
@@ -12349,6 +12486,15 @@ def main():
                    pair: str | None = None, ref_price=None, size=None,
                    estimate_text: str = "", rules=None, bridge_payload=None,
                    signal_side: str | None = None):
+        # HARD BUY VETO (Dec 28): the death-line WATCH blocks a new BUY popup
+        # before any hold/pending row, popup or phone push can fire.
+        _nb_veto = death_line_watch_veto(
+            (pair or title or "popup"), extra_size_usd=float(size or 0.0),
+            exchange=exchange, pair=pair, mark=ref_price)
+        if _nb_veto.get("blocked"):
+            logger.info("POPUP BUY VETO: %s — %s; no popup, no entry",
+                        pair or title, _nb_veto.get("reason"))
+            return
         # ── THE SCOUT PRO HOLD (Nov 25 user rule): the row is already
         # tracked at signal time; the BUY popup and its phone push wait for
         # the coin's real net PnL to reach the tier figure (contest_light
@@ -12358,24 +12504,6 @@ def main():
                            estimate_text=estimate_text, rules=rules,
                            bridge_payload=bridge_payload):
             return
-        # THE DEATH FLOOR is advisory for popups: it never silences a BUY.
-        # At/below the halt line it says its piece and the signal still lands.
-        try:
-            _nb_watch = _load_contest_watch() or {}
-            _nb_marks = {}
-            for _nb_pair in list(_nb_watch):
-                try:
-                    _nb_marks[_nb_pair] = float(
-                        (exchange.fetch_ticker(_nb_pair) or {}).get("last") or 0.0)
-                except Exception:
-                    pass
-            _nb_refusal = death_floor_refusal(
-                "popup", watch=_nb_watch, marks=_nb_marks)
-            if _nb_refusal:
-                # ADVISORY ONLY: show the line, still show the signal.
-                logger.warning("%s (advisory — the popup still fires)", _nb_refusal)
-        except Exception as _nb_exc:
-            logger.debug("popup death-floor read failed: %s", _nb_exc)
         """Desktop alert that STAYS until you read it — plus Zira says the
         WHOLE call out loud (user directive: she speaks why/when/how-long,
         not just the coin name — the bare 'BUY PENGU' morning taught us).
@@ -12448,26 +12576,26 @@ def main():
         # ── THE DEATH FLOOR (Nov 11): the deterministic refusal. At/below the
         #    halt line the book raises NO new risk at all — ahead of sizing,
         #    ahead of every gate, ahead of the bridge.
-        try:
-            _df_watch = _load_contest_watch() or {}
-            _df_marks = {}
-            for _df_pair in list(_df_watch):
-                try:
-                    _df_marks[_df_pair] = float(
-                        (exchange.fetch_ticker(_df_pair) or {}).get("last") or 0.0)
-                except Exception:
-                    pass
-            _df_msg = death_floor_refusal(
-                asset, watch=_df_watch, marks=_df_marks)
-        except Exception as _df_exc:
-            logger.debug("death-floor mark snapshot unavailable: %s", _df_exc)
-            _df_msg = death_floor_refusal(asset)
-        if _df_msg:
-            # ADVISORY ONLY (Nov 12, user rule: the operator makes the final
-            # trade decision). The line is shown in the log and console; it is
-            # not allowed to bury the signal by itself.
-            logger.warning("%s (advisory — the signal still lands)", _df_msg)
         sizing = compute_position_sizing(signal, cfg)
+        _sa_size = float(getattr(sizing, "position_size_usd", 0.0) or 0.0)
+        # HARD BUY VETO (Dec 28): the death-line WATCH blocks a new contest
+        # entry when equity is at/below the watch, or the proposed size would
+        # immediately re-trigger it. Logged with equity, threshold and reason.
+        _sa_veto = death_line_watch_veto(
+            asset, extra_size_usd=_sa_size, exchange=exchange, pair=pair,
+            mark=float(signal.entry_price or 0.0))
+        if _sa_veto.get("blocked"):
+            try:
+                _log_suppression(
+                    pair, "death-line-watch",
+                    f"HARD BUY VETO: equity="
+                    f"${float(_sa_veto.get('equity') or 0.0):.2f} "
+                    f"watch_threshold=${float(_sa_veto.get('watch_threshold') or 0.0):.2f} "
+                    f"reason={_sa_veto.get('reason')}",
+                    quick=float(signal.confidence))
+            except Exception:
+                pass
+            return
         is_buy = signal.action == "buy"
 
         # ── LONG-ONLY mandate: the tournament hunts bull runs. Short signals
