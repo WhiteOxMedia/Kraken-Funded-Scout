@@ -75,31 +75,22 @@ check("4.4 the record counts are consistent",
       u["pairs_in"] == 4 and u["pairs_fillable"] == 2
       and sorted(u["kept"]) == ["BTC/USD", "ETH/USD"], u)
 
-print("== 5. the wiring: judged before the bracket, config-driven ==")
+print("== 5. the scanner wiring was retired by 371a73c; the module stays pure ==")
 import config
 cfg = config.TradingConfig()
-check("5.1 ships ON", getattr(cfg, "liquid_universe_enabled", None) is True,
-      getattr(cfg, "liquid_universe_enabled", None))
-check("5.2 ships at the $2,400 order",
-      float(getattr(cfg, "liquid_universe_order_usd", 0)) == 2400.0,
-      getattr(cfg, "liquid_universe_order_usd", None))
+check("5.1 config carries no retired liquid-universe switch",
+      not hasattr(cfg, "liquid_universe_enabled")
+      and not hasattr(cfg, "liquid_universe_order_usd"),
+      (getattr(cfg, "liquid_universe_enabled", None),
+       getattr(cfg, "liquid_universe_order_usd", None)))
 
 src = open("scanner.py", encoding="utf-8").read()
-check("5.3 both per-pair evaluations run the gate",
-      src.count("liquid_universe_enabled") == 2, src.count("liquid_universe_enabled"))
-check("5.4 an unfillable pair is demoted to hold with the reason",
-      src.count("order is more than 1% of") == 2
-      or src.count("order is more than") == 2, src.count("order is more than"))
-check("5.5 the score is carried on the ScanResult",
-      "entry_capacity" in src)
+check("5.2 scanner no longer imports or applies the retired gate",
+      "liquid_universe" not in src and "entry_capacity" not in src)
 
 bg = open("background_scanner.py", encoding="utf-8").read()
-check("5.6 the running loop filters the universe before the bracket",
-      bg.find("_liquid_universe.universe(all_data") < bg.find("_cyc = crown_cycle(exchange, results, all_data")
-      if "_liquid_universe.universe(all_data" in bg else False,
-      bg.find("_liquid_universe.universe(all_data"))
-check("5.7 and logs what it dropped instead of shrinking silently",
-      "can fill a" in bg)
+check("5.3 running loop no longer filters the universe through it",
+      "liquid_universe" not in bg)
 
 print(f"RESULT: {sum(results)} passed, {len(results) - sum(results)} failed")
 raise SystemExit(0 if all(results) else 1)

@@ -43,6 +43,7 @@ def _no_real_push(monkeypatch):
 @pytest.fixture
 def env(tmp_path, monkeypatch):
     state = {"tier": 10000, "start_balance": 10000.0,
+             "contest_size": 10000.0,
              "current_balance": LIVE_BAL, "contest_id": "live-c1",
              "updated_at": "2026-11-11T00:00:00"}
     sf = tmp_path / "contest_account.json"
@@ -75,7 +76,7 @@ def _state(sf: Path) -> dict:
 
 def test_standing_is_anchored_to_the_contest_start(env):
     st = ca.standing(_state(env))
-    assert st["start_balance"] == 10000.0
+    assert st["contest_size"] == 10000.0
     assert st["win_line"] == 11200.0          # +12% of the CONTEST start
     assert st["death_line"] == 9700.0         # -3% of the same start
     assert st["current_balance"] == LIVE_BAL
@@ -133,7 +134,7 @@ def test_crossing_logs_exactly_one_prompt_and_reanchors(env, caplog):
     assert "new win $12,544.00" in caplog.text      # +12% of the NEW baseline
     assert "new death $10,864.00" in caplog.text    # -3% of the NEW baseline
     after = _state(env)
-    assert after["start_balance"] == 11200.00
+    assert after["contest_size"] == 11200.00
     assert after["contest_id"] != "live-c1"
     hist = ca.CONTEST_HISTORY_FILE.read_text(encoding="utf-8").strip().splitlines()
     assert len(hist) == 1
@@ -143,9 +144,9 @@ def test_crossing_logs_exactly_one_prompt_and_reanchors(env, caplog):
     line = bs.contest_standing_text(after)
     assert "start $11,200.00" in line and "win $12,544.00" in line
     # AFTER the re-anchor the standing is the NEW contest and must not claim
-    # the win it just took; the survival verdict names the open window.
-    assert "WON" not in line
-    assert "ALIVE" in line and "30 days left" in line
+    # the win it just took; the standing names the new open window.
+    assert "NOT WON" in line and "CONTEST WON" not in line
+    assert "to go" in line
 
 
 def test_one_prompt_per_contest_not_per_cycle(env, caplog):
@@ -187,7 +188,7 @@ def test_the_next_contest_can_win_again(env, caplog):
     assert r["prompted"] is True
     assert caplog.text.count("PAYCHECK: CONTEST WON") == 2
     final = _state(env)
-    assert final["start_balance"] == 12544.00
+    assert final["contest_size"] == 12544.00
     assert ca.standing(final)["win_line"] == round(12544.0 * 1.12, 2)
     assert ca.standing(final)["death_line"] == round(12544.0 * 0.97, 2)
 
@@ -196,7 +197,7 @@ def test_reanchor_refuses_below_the_win_line(env):
     s = _state(env)
     with pytest.raises(ValueError):
         ca.reanchor_after_win(s)
-    assert _state(env)["start_balance"] == 10000.0
+    assert _state(env)["contest_size"] == 10000.0
 
 
 # ── THE PUSH IS BEST-EFFORT, AND THE PAYCHECK IS NOT (Nov 11) ──────────
@@ -235,7 +236,7 @@ def test_prompt_reanchor_and_marker_survive_a_raising_push(env, caplog,
     assert r["prompted"] is True                 # the prompt stands
     assert "paycheck phone alert failed" in caplog.text
     after = _state(env)
-    assert after["start_balance"] == 11200.00    # the re-anchor landed
+    assert after["contest_size"] == 11200.00    # the re-anchor landed
     marker = json.loads(Path(bs.CONTEST_PAYCHECK_STATE).read_text(encoding="utf-8"))
     assert marker["contest_id"] == "live-c1"     # the dedupe marker landed
 
@@ -245,7 +246,7 @@ def test_prompt_survives_a_refused_push(env, monkeypatch):
     s = _state(env)
     s["current_balance"] = 11200.00
     assert bs.contest_paycheck_check(s)["prompted"] is True
-    assert _state(env)["start_balance"] == 11200.00
+    assert _state(env)["contest_size"] == 11200.00
     marker = json.loads(Path(bs.CONTEST_PAYCHECK_STATE).read_text(encoding="utf-8"))
     assert marker["contest_id"] == "live-c1"
 
@@ -269,7 +270,7 @@ def test_missing_topic_is_loud_at_startup_and_still_prompts(env, caplog,
     s["current_balance"] = 11200.00
     assert bs.contest_paycheck_check(s)["prompted"] is True
     assert "phone push skipped" in caplog.text
-    assert _state(env)["start_balance"] == 11200.00
+    assert _state(env)["contest_size"] == 11200.00
 
 
 def test_prompt_survives_a_watchdog_failure(env, caplog, monkeypatch):
@@ -283,5 +284,5 @@ def test_prompt_survives_a_watchdog_failure(env, caplog, monkeypatch):
     s["current_balance"] = 11200.00
     assert bs.contest_paycheck_check(s)["prompted"] is True
     assert "watchdog contest report failed" in caplog.text
-    assert _state(env)["start_balance"] == 11200.00      # re-anchor landed
+    assert _state(env)["contest_size"] == 11200.00      # re-anchor landed
     assert Path(bs.CONTEST_PAYCHECK_STATE).exists()      # marker landed

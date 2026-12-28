@@ -124,6 +124,9 @@ def test_catalog_has_no_one_minute_burst_rule():
 
 
 def test_tape_is_the_pinned_aligned_5m_tape():
+    from plan_loop import config as _C
+    if not Path(_C.TAPE_PATH).is_file():
+        pytest.skip("pinned 5m tape is not present (scratch/ is gitignored runtime data)")
     tape = load_tape()
     assert len(tape.pairs) == 29
     assert tape.n_bars == 52705

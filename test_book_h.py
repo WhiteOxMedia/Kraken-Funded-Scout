@@ -217,11 +217,18 @@ def test_depth_gate():
         pass
     else:
         raise AssertionError("a line without a window must raise")
-    con = sqlite3.connect("file:ohlcv_cache.db?mode=ro", uri=True)
-    caps = {p: round(pb.depth_capacity(p, cfg, 1000, con=con)[1] or 0.0, 2)
+    import time as _time
+    con = sqlite3.connect(":memory:")
+    con.execute("create table ohlcv1m (pair text, ts integer, close real, volume real)")
+    _now = int(_time.time())
+    rows = [(coin, _now - i * 60, 100.0, 10.0)
+            for coin in cfg["coins"] for i in range(180)]
+    con.executemany("insert into ohlcv1m values (?,?,?,?)", rows)
+    con.commit()
+    caps = {p: round(pb.depth_capacity(p, cfg, 1000, con=con, now=_now)[1] or 0.0, 2)
             for p in cfg["coins"]}
-    print(f"  capacity on the live tape: {caps}")
-    assert pb.depth_ok("NOSUCHUSD", 1000.0, cfg, 1000, con=con)[0] is False, \
+    print(f"  capacity on a measured tape: {caps}")
+    assert pb.depth_ok("NOSUCHUSD", 1000.0, cfg, 1000, con=con, now=_now)[0] is False, \
         "a coin with no measured hour is refused"
     assert abs(pb.push_figure(cfg, 1000.0) - 0.10) < 1e-9, "push still ten cents"
     print("PASS: the gate is a windowed line, AVAX is out, the push is still $0.10")

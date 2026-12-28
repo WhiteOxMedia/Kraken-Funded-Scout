@@ -35,6 +35,11 @@ THE STORE (coin_history.json, beside this module):
          "history": [{"day": "...", "median_bar_usd": ..., "capacity_usd": ...,
                       "bars": 2000, "source": "tape", "tape_max_ts": iso,
                       "cost_rt_pct": ...}],
+         "overwatch": {                   # per-coin split dial + cooldown inputs
+             "judged_picks": 12, "trades": 9, "wins": 6, "stops": 2,
+             "outcomes": ["goal", "win", "stop"],
+             "pushed": 8, "unfilled": 4, "gap_s_median": 180.0,
+             "late_entries": 1, "late_exits": 2, "updated_at": iso},
          "updated_at": iso}}}
 
 WHY THE HISTORY DECIDES, NOT THE MOMENT (the same rule `spread_table` lives
@@ -203,6 +208,43 @@ def _fold(table: dict, measures: dict, costs: dict, dkey: str,
             "updated_at": stamp.isoformat(),
         })
     table["updated_at"] = stamp.isoformat()
+
+
+OVERWATCH_KEYS = ("judged_picks", "trades", "wins", "stops", "outcomes",
+                 "pushed", "unfilled", "unfilled_share", "gap_s_median",
+                 "late_entries", "late_exits", "regime")
+
+
+def observe_overwatch(pair: str | None, stats: dict,
+                      path: Path | str | None = None) -> dict | None:
+    """Fold one coin's Overwatch split-dial/cooldown stats into its record.
+
+    The `overwatch` block sits beside the capacity fields and never rewrites
+    them: capacity answers "can this coin absorb the order"; the overwatch
+    block answers "what push move and cooldown did this coin's own history
+    earn" (read by overwatch_percoin in shadow mode)."""
+    p = _clean(pair or "")
+    if not p:
+        return None
+    table = load(path)
+    coins = table.setdefault("coins", {})
+    rec = coins.setdefault(p, {"history": []})
+    ow = dict(rec.get("overwatch") or {})
+    for k, v in (stats or {}).items():
+        if k in OVERWATCH_KEYS:
+            ow[k] = v
+    ow["updated_at"] = _now().isoformat()
+    rec["overwatch"] = ow
+    table["updated_at"] = ow["updated_at"]
+    save(table, path)
+    return dict(ow)
+
+
+def overwatch_stats(pair: str | None, table: dict | None = None) -> dict:
+    """The coin's folded Overwatch stats, or {} when none were recorded."""
+    rec = coin(pair, table)
+    ow = (rec or {}).get("overwatch")
+    return dict(ow) if isinstance(ow, dict) else {}
 
 
 def observe(measures: dict, costs: dict | None = None,

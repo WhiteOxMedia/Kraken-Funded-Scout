@@ -26,7 +26,9 @@ import health_check
 
 ROOT = Path(__file__).resolve().parent
 BOT_DIR = ROOT.parent / "kraken_xrp_trading_bot"
-SANDBOX = ROOT.parent / "scout_sandbox"
+SANDBOX = (ROOT.parent / "scout_sandbox"
+           if (ROOT.parent / "scout_sandbox").is_dir()
+           else ROOT / "sandbox")
 RESULT_FILE = ROOT / "daily_health_check.json"
 STATE_FILE = ROOT / "daily_health_check_state.json"
 HEARTBEAT_FILE = ROOT / "logs" / "daily_health_check.hb"

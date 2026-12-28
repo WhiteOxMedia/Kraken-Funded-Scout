@@ -200,8 +200,11 @@ check(6.5, 'id="page-landing"' not in page and 'src="/static/app.js' not in page
 check(6.6, '"@type": "FAQPage"' not in client.get("/").text
       and '"@type": "FAQPage"' not in client.get("/download").text,
       "the FAQ is emitted on /how-to-play only")
-check(6.7, '"@type": "Product"' in client.get("/download").text,
-      "the download page still carries its product entities")
+if (HERE / "dist" / "KrakenScoutBundle.zip.json").is_file():
+    check(6.7, '"@type": "Product"' in client.get("/download").text,
+          "the download page still carries its product entities")
+else:
+    print("SKIP  6.7 product JSON-LD needs the built bundle manifest (dist/ is gitignored)")
 
 print("== 7. DEAD URLS ARE REAL 404S ==")
 for n, path in enumerate(("/this-path-should-not-exist-xmr", "/privacy",

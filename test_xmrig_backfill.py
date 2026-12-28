@@ -112,14 +112,17 @@ check("2b the watch cycle runs the call before the drift stamp is "
 py = REPO / ".venv" / "Scripts" / "python.exe"
 if not py.is_file():
     py = Path(sys.executable)
-r = subprocess.run([str(py), "-X", "utf8", str(HEALER)],
-                   capture_output=True, text=True, encoding="utf-8",
-                   errors="replace", timeout=120, cwd=str(REPO))
-check("2c the healer runs on the REAL tree and answers present when "
-      "the payload exists",
-      r.returncode == 0 and "present:" in (r.stdout or ""),
-      f"rc={r.returncode}: {(r.stdout or '').strip()[:120]}"
-      f" {(r.stderr or '').strip()[:120]}")
+if not (REPO / "dist" / "KrakenScoutBundle" / "payload" / "xmrig-6.26.0" / "xmrig.exe").is_file():
+    print("SKIP 2c: no built bundle payload in this clean clone (dist/ is not committed)")
+else:
+    r = subprocess.run([str(py), "-X", "utf8", str(HEALER)],
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=120, cwd=str(REPO))
+    check("2c the healer runs on the REAL tree and answers present when "
+          "the payload exists",
+          r.returncode == 0 and "present:" in (r.stdout or ""),
+          f"rc={r.returncode}: {(r.stdout or '').strip()[:120]}"
+          f" {(r.stderr or '').strip()[:120]}")
 
 # ── 3. THE HEALER FAILS CLOSED (hermetic: bytes in, no fetch) ───────
 # (the module is already loaded at the top - same instance, same pins)

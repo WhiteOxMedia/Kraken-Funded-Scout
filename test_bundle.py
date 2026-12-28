@@ -100,6 +100,11 @@ check(3.5, "install.ps1" in _bb and "README.txt" in _bb
       and "Install Kraken Scout.bat" in _bb and "Uninstall Kraken Scout.bat" in _bb,
       "the bundle root carries the one-click wrappers, install.ps1, and the README")
 
+if not (HERE.parent / "kraken_scout" / "app.py").is_file():
+    print("SKIP 4-5: sibling kraken_scout checkout not present in this clean clone")
+    print("RESULT: live bundle build not run in a clean clone (no sibling checkout)")
+    sys.exit(0)
+
 print("== 4. LIVE: build a real bundle from the real repos ==")
 _tmp = Path(tempfile.mkdtemp(prefix="jp_bundle_live_"))
 _r = _ps(INSTALLER / "build_bundle.ps1", timeout=600)

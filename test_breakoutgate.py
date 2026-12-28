@@ -17,6 +17,8 @@ import background_scanner as bs
 import breakout_gate as bg
 import config
 import scanner as sc
+import near_miss as _nm
+_nm.PATH = pathlib.Path(tempfile.mkdtemp(prefix="bg_nm_")) / "near_miss.jsonl"
 
 PASS = FAIL = 0
 lines = []
