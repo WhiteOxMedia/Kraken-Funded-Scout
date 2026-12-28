@@ -239,12 +239,13 @@ pend_u["popup_due_ts"] = time.time() - 1.0
 pend_u["epoch"] = time.time() - b._PENDING_BUY_TTL_S - 5
 w_u = {"entry": 100.0, "size": 1000.0, "added": pend_u["popup_ts"], "high": 100.0}
 b._save_contest_watch({"EARLY/USD": w_u})
-act = b._pending_pick_tick("EARLY/USD", w_u, 100.10)
+act = b._pending_pick_tick("EARLY/USD", w_u, 100.02)
 check("4.1 the expired pick is unfilled: no push, row removed from the book",
       act == "expired" and PUSHES == [] and "EARLY/USD" not in b._load_contest_watch()
       and "EARLY/USD" not in b._PENDING_BUY_POPUPS, (act, PUSHES))
 unf = [r for r in journal_rows()
-       if r.get("outcome") == "unfilled" and r.get("max_move_pct") == 0.1]
+       if r.get("outcome") == "unfilled"
+       and abs(float(r.get("max_move_pct") or 0.0) - 0.02) < 0.005]
 check("4.2 the unfilled row carries no PnL, no fee (picker early only)",
       bool(unf) and not any(k in unf[-1] for k in
                             ("pnl", "net_pnl_usd", "fee", "pnl_usd", "result_usd"))
