@@ -182,7 +182,7 @@ check("2.2 the pick's pop-up WAITS for the learned pick_wait_s (no pop-up yet)",
       and EVENTS == [] and PUSHES == [], (pend.get("popup_shown"), EVENTS))
 check("2.3 the hold carries the coined push move",
       abs(float(pend.get("push_move_pct")) - float(pt_early["push_move_pct"])) < 1e-9
-      and abs(float(pend.get("push_move_pct")) - 0.28) < 0.011, pend.get("push_move_pct"))
+      and float(pend.get("push_move_pct")) > base, pend.get("push_move_pct"))
 w = {"entry": 100.0, "size": 1000.0, "added": pend["popup_ts"], "high": 100.0}
 b._save_contest_watch({"EARLY/USD": w})
 check("2.4 no push before the pop-up has shown (even at +0.40%)",
@@ -197,11 +197,12 @@ check("2.5 once the wait is spent the watchdog shows the pop-up (once, no push)"
       (act, EVENTS))
 check("2.6 the pop-up time is the shown time, later than the arm time",
       pend.get("popup_ts") != pend.get("armed_at"), pend.get("popup_ts"))
-act = b._pending_pick_tick("EARLY/USD", w, 100.27)   # +0.27% < coined 0.28%
-check("2.7 at +0.27% the early coin does NOT push (base 0.25% would have)",
-      act == "wait" and PUSHES == [] and 0.25 <= 0.27 < float(pend["push_move_pct"]),
-      (act, pend["push_move_pct"]))
-act = b._pending_pick_tick("EARLY/USD", w, 100.29)   # +0.29% >= coined 0.28%
+_mid_pct = (base + float(pend["push_move_pct"])) / 2.0
+act = b._pending_pick_tick("EARLY/USD", w, 100.0 * (1.0 + _mid_pct / 100.0))
+check("2.7 between base and the coined move the early coin does NOT push",
+      act == "wait" and PUSHES == [] and base < _mid_pct < float(pend["push_move_pct"]),
+      (act, _mid_pct, pend["push_move_pct"]))
+act = b._pending_pick_tick("EARLY/USD", w, 100.29)   # well above the coined move
 check("2.8 at +0.29% the early coin pushes at its coined move",
       act == "push" and len(PUSHES) == 1
       and abs(float(w.get("entry")) - 100.29) < 1e-9, (act, len(PUSHES)))
@@ -225,8 +226,8 @@ check("3.2 the small-count pick shows its pop-up at once",
       EVENTS)
 w_s = {"entry": 50.0, "size": 1000.0, "added": pend_s["popup_ts"], "high": 50.0}
 b._save_contest_watch({"SMALL/USD": w_s})
-act = b._pending_pick_tick("SMALL/USD", w_s, 50.13)   # +0.26% >= base 0.25%
-check("3.3 the small-count coin still pushes at the base +0.25%",
+act = b._pending_pick_tick("SMALL/USD", w_s, 50.13)   # +0.26% >= base 0.05%
+check("3.3 the small-count coin still pushes above the base move",
       act == "push" and len(PUSHES) == 1, (act, len(PUSHES)))
 
 # ── 4. an unfilled pick is "picker early", never a contest loss ────────

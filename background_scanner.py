@@ -5649,6 +5649,9 @@ _PENDING_BUY_TTL_S = 6 * 3600    # a held call nobody ever priced is not news
 # Set False to keep only the trailing-stop check live inside the window
 # (stops always live). Not enabled live without the owner's OK.
 EXIT_CHECK_COOLDOWN_SKIP_TRAILING = True
+# EXIT-CHECK WAIT (Dec 27 approved stack): the post-buy exit-check wait is
+# OFF (0 min). Exits are live from entry; hard stops are always live.
+EXIT_CHECK_COOLDOWN_MIN = 0
 _PENDING_BUY_GRACE_S = 120        # hold -> track is two steps; let them land
 
 _PENDING_BUY_STATE_FILE = os.environ.get("SCOUT_PENDING_BUYS_FILE") or os.path.join(
@@ -5720,7 +5723,7 @@ def _popup_box(title: str, message: str) -> None:
 # waits until the picked coin trades +PUSH_MOVE_PCT above the pick price —
 # the push time and the push price ARE the contest entry. A pick that
 # never reaches the move is an UNFILLED PICK: never pushed, never counted.
-PUSH_MOVE_PCT_DEFAULT = 0.25
+PUSH_MOVE_PCT_DEFAULT = 0.05
 
 
 def _alert_times_path() -> str:
@@ -5740,7 +5743,7 @@ def _alert_times_path() -> str:
 def _scout_push_move_pct() -> float:
     """The push move %, live: env SCOUT_PUSH_MOVE_PCT > console_state.json
     push_move_pct (the console dial) > config TradingConfig.push_move_pct
-    (default 0.25). Never raises."""
+    (default 0.05). Never raises."""
     raw = os.environ.get("SCOUT_PUSH_MOVE_PCT")
     if raw not in (None, ""):
         try:
@@ -15592,7 +15595,7 @@ def main():
                                 exec_time = exec_time.replace(tzinfo=_tz.utc)
                             _now_cd = now if now.tzinfo is not None else now.replace(tzinfo=_tz.utc)
                             minutes_since_buy = (_now_cd - exec_time).total_seconds() / 60
-                            if minutes_since_buy < 30:
+                            if minutes_since_buy < EXIT_CHECK_COOLDOWN_MIN:
                                 if EXIT_CHECK_COOLDOWN_SKIP_TRAILING:
                                     logger.debug("  %s bought %.0f min ago — exit check on cooldown (30 min)", pair.split("/")[0], minutes_since_buy)
                                     continue

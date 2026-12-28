@@ -96,7 +96,7 @@ class TradingConfig:
     # that push time and push price become the contest entry. The live
     # value comes from the console dial (console_state.json push_move_pct)
     # or env SCOUT_PUSH_MOVE_PCT; this is the default.
-    push_move_pct: float = 0.25
+    push_move_pct: float = 0.05
 
     # ── Entry timing as a decision (Nov 15) ────────────────────────────
     # DEFAULT OFF, and deliberately so: the bracket records a shadow verdict on

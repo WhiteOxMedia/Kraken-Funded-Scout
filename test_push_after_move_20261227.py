@@ -1,7 +1,7 @@
 """The pop-up / push split (Dec 27, Anthony).
 
 The local pop-up fires on the pick (watchdog path). The phone push does NOT
-fire there: it fires later, when the watched coin is +0.25% (console/config
+fire there: it fires later, when the watched coin is +0.05% (console/config
 setting) above the pick price. The push time and the push price are the
 contest entry: PnL and the tier stamp count only from the push. A pick that
 never reaches the move is an UNFILLED PICK: never pushed, never counted in
@@ -89,11 +89,11 @@ def read_journal():
     return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
-# ── 1. the +0.25% setting is real and wired ───────────────────────────
-check("1.1 default push move is 0.25%",
-      abs(b._scout_push_move_pct() - 0.25) < 1e-12, b._scout_push_move_pct())
-check("1.2 config carries push_move_pct = 0.25",
-      abs(float(__import__("config").TradingConfig().push_move_pct) - 0.25) < 1e-12)
+# ── 1. the +0.05% setting is real and wired ───────────────────────────
+check("1.1 default push move is 0.05%",
+      abs(b._scout_push_move_pct() - 0.05) < 1e-12, b._scout_push_move_pct())
+check("1.2 config carries push_move_pct = 0.05",
+      abs(float(__import__("config").TradingConfig().push_move_pct) - 0.05) < 1e-12)
 (TD / "console_state.json").write_text('{"push_move_pct": 0.30}', encoding="utf-8")
 check("1.3 the console setting (console_state.json) drives it live",
       abs(b._scout_push_move_pct() - 0.30) < 1e-12, b._scout_push_move_pct())
@@ -133,20 +133,20 @@ w = {"entry": PICK, "size": SIZE, "added": POPUP_TS, "high": PICK}
 b._save_contest_watch({PAIR: w})
 
 # ── 3. short of the move: watch only, no push, no book change ─────────
-act = b._pending_pick_tick(PAIR, w, 100.20)
-check("3.1 +0.20% is short of +0.25%: no push, pick stays pending",
+act = b._pending_pick_tick(PAIR, w, 100.04)
+check("3.1 +0.04% is short of +0.05%: no push, pick stays pending",
       act == "wait" and PUSHES == [] and PAIR in b._PENDING_BUY_POPUPS
-      and abs(pend.get("max_pct") - 0.20) < 0.01, (act, pend.get("max_pct")))
-act = b._pending_pick_tick(PAIR, w, 100.12)
+      and abs(pend.get("max_pct") - 0.04) < 0.01, (act, pend.get("max_pct")))
+act = b._pending_pick_tick(PAIR, w, 100.02)
 check("3.2 a lower tick keeps the peak move, still no push",
-      act == "wait" and abs(pend.get("max_pct") - 0.20) < 0.01
+      act == "wait" and abs(pend.get("max_pct") - 0.04) < 0.01
       and w.get("entry") == PICK and w["added"] == POPUP_TS,
       (act, pend.get("max_pct"), w))
 
 # ── 4. push at the move; push time/price = contest entry ──────────────
 PUSH_PX = 100.26                      # +0.26% above the pick
 act = b._pending_pick_tick(PAIR, w, PUSH_PX)
-check("4.1 at +0.25% the phone push fires (once)",
+check("4.1 at +0.26% (over +0.05%) the phone push fires (once)",
       act == "push" and len(PUSHES) == 1, (act, PUSHES))
 p = PUSHES[0] if PUSHES else {}
 check("4.2 the push is the Scout Pro BUY push with the same text rules",
@@ -240,7 +240,7 @@ j = read_journal()
 unf = [r for r in j if r.get("outcome") == "unfilled" and r.get("pair") == PAIR3]
 check("7.4 the unfilled pick is logged with how far it got (peak % and needed %)",
       bool(unf) and abs(float(unf[-1].get("max_move_pct")) - 0.12) < 0.01
-      and abs(float(unf[-1].get("needed_pct")) - 0.25) < 1e-9
+      and abs(float(unf[-1].get("needed_pct")) - 0.05) < 1e-9
       and unf[-1].get("coin") == "LTC", unf)
 hist = [h for h in b._PENDING_BUY_HISTORY if h.get("pair") == PAIR3]
 check("7.5 the hold history says fired False with the peak move",

@@ -11059,14 +11059,14 @@ def render_auto_watch(cfg: TradingConfig, kraken):
     # entry. The scanner reads push_move_pct live from console_state.json.
     _pm_key = "push_move_pct"
     if _pm_key not in st.session_state:
-        st.session_state[_pm_key] = float(_cs.get(_pm_key, 0.25))
+        st.session_state[_pm_key] = float(_cs.get(_pm_key, 0.05))
     push_move_pct = st.number_input(
         "📲 Buy push move % above the pick", min_value=0.05, max_value=10.0,
         step=0.05, format="%.2f", key=_pm_key,
         help="The local pop-up fires on the pick. The phone push fires when "
              "the coin is +this % above the pick price; the push time and "
              "price become the contest entry.")
-    if abs(float(push_move_pct) - float(_cs.get(_pm_key, 0.25))) > 1e-9:
+    if abs(float(push_move_pct) - float(_cs.get(_pm_key, 0.05))) > 1e-9:
         _cs[_pm_key] = round(float(push_move_pct), 3)
         _save_console_state(_cs)
     # ⏱ THE PICK TIMING LESSON (Dec 27): the applied per-coin pick timing the

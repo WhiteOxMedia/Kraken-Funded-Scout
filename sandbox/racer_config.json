@@ -58,7 +58,10 @@
     "risk_value": 0.05,
     "gate": "none",
     "floor_lock": "none",
-    "no_rotate": true
+    "no_rotate": true,
+    "filters": {
+      "cooldown_min": 60
+    }
   },
   "proven_ranges": {
     "note": "Updated by the weekly sweep. The daily job may move a value only inside these bounds.",

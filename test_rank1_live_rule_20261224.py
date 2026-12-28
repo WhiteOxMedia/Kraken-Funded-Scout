@@ -30,7 +30,7 @@ def test_config_matches_approved_rank1():
     assert f["avg_1h"] == "above"
     assert f["trend_5m"] == "down"
     assert f["spread_cap_pct"] == 2.5
-    assert f["cooldown_min"] == 14
+    assert f["cooldown_min"] == 60
     assert f["hour_len"] == 24
     assert s["goal"] == 0.03022
     assert s["stop"] == 0.02671
@@ -87,7 +87,7 @@ def test_push_text_carries_exact_levels():
     assert "price above 1h avg" in text, text
     assert "5m trend down" in text, text
     assert "spread <= 2.5%" in text, text
-    assert "cooldown 14m" in text, text
+    assert "cooldown 60m" in text, text
     assert "54 contest coins" in text, text
     # Old open trade keeps its own old push levels.
     old = {"family": "thrust", "params": {"mins": 24, "mv": 0.025},
@@ -172,10 +172,10 @@ def test_filters_and_cooldown_semantics():
     _add_minutes(con, pair, start - 3600, ts_b, px_high_avg)
     assert _signal(con, pair, ts_b, f, spreads) is None
 
-    # cooldown: 13m since last entry fails, 14m passes.
-    state = {"coin_last_entry": {pair: ts_b - 13 * 60}}
+    # cooldown: 59m since last entry fails, 60m passes.
+    state = {"coin_last_entry": {pair: ts_b - 59 * 60}}
     assert not rl._cooldown_ok(state, pair, ts_b, s)
-    state = {"coin_last_entry": {pair: ts_b - 14 * 60}}
+    state = {"coin_last_entry": {pair: ts_b - 60 * 60}}
     assert rl._cooldown_ok(state, pair, ts_b, s)
 
     # Old unfiltered rule still requires a green bar and uses no cooldown.
