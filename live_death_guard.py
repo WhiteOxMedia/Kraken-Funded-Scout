@@ -1,32 +1,29 @@
-"""The live contest death-floor guard.
+"""The live death-line WATCH guard.
 
-This is the guard used by the running phone console, not the paper lane.  It
-deliberately uses **mark-to-market equity** for tracked contest positions, not
-just the realized balance in ``contest_account.json``: an open position can
-lose enough to touch the platform line while the realized ledger still shows
-the previous balance.
+This module owns the early-warning WATCH only.  It is separate from the real
+Kraken contest death line that ends a contest and resets the sim in
+``contest_account``.
 
-The line is the same platform rule the scanner already uses:
+The two thresholds are deliberately not derived from one constant:
 
-    death line = start_balance * 0.97
-    halt line  = start_balance * 0.985   # $150 above the line on a $10k tier
+* DEATH-LINE WATCH = the early-warning threshold used by the live monitor
+  and the hard BUY veto ($970 on a $1,000 plan).
+* REAL KRAKEN DEATH LINE = the fixed platform floor that ends a contest
+  (``contest_account.kraken_death_line``; $970 on a $1,000 plan because
+  Kraken's published max loss is 3% of the start).  The sim reset/log path
+  reads only the real floor.
 
-The guard is **watch-only for entries**.  It never vetoes a BUY signal: the
-scanner keeps firing popups, and sizing is the only thing the floor touches.
-What the floor does own is the exit:
+The watch uses **mark-to-market equity** = realized account balance plus
+unrealized P&L on tracked contest positions.  It does not just read the
+realized ledger, because an open position can drag equity below the watch
+while the ledger still shows the previous balance.
 
-* at or below the halt line, ``exit_warning`` is true and ``exit_urgency`` is
-  ``GET OUT NOW`` -- the scanner turns that into the normal popup -> push ->
-  auto-close path,
-* before the halt line, a projected 2.5% adverse move across the open book is
-  priced too: if holding through it would put equity at/below the halt band
-  (or the death line), the same GET OUT warning fires,
-* every tracked row gets an exact flatten call (pair, size, base volume),
-* missing marks are named instead of assuming the position is flat; they do
-  not invent an exit from an unknown price.
+When the watch trips:
+* open exposure gets a GET OUT warning / flatten call once, and
+* new entries are blocked while equity is at/below the watch or would
+  immediately re-trigger it (hard BUY veto).
 
-The module only produces decisions and order instructions.  It never places an
-order by itself; the caller decides whether to execute the flatten calls.
+Hard stops remain live and are owned by the scanner/racer exit paths.
 """
 from __future__ import annotations
 
@@ -36,17 +33,70 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Mapping
 
-DEATH_PCT = 3.0
-HALT_BAND_PCT = 1.5
+# THE DEATH-LINE WATCH — its own constant (do not share with the real floor).
+DEATH_LINE_WATCH_PCT = 3.0
 STAYING_RISK_PCT = 2.5   # adverse move priced across the open book
 SCHEMA = 1
 
 
-def lines(start_balance: float, band_pct: float = HALT_BAND_PCT) -> tuple[float, float]:
+def death_line_watch(start_balance: float) -> float:
+    """Early-warning watch threshold for a contest start ($970 on $1,000)."""
     start = float(start_balance or 0.0)
-    death = round(start * (1.0 - DEATH_PCT / 100.0), 2)
-    halt = round(start * (1.0 - (DEATH_PCT - float(band_pct)) / 100.0), 2)
-    return death, halt
+    return round(start * (1.0 - DEATH_LINE_WATCH_PCT / 100.0), 2)
+
+
+def _account_start(acct: Mapping[str, Any] | None) -> float:
+    """Contest start for the live watch, with safe read-only fallbacks."""
+    a = acct or {}
+    for key in ("start_balance", "contest_size"):
+        try:
+            v = float(a.get(key) or 0.0)
+        except (TypeError, ValueError):
+            v = 0.0
+        if v > 0:
+            return v
+    try:
+        tier = int(a.get("tier") or 0)
+        import contest_account as _ca
+        if tier in _ca.TIERS:
+            return float(_ca.TIERS[tier]["start"])
+    except Exception:
+        pass
+    # Last resort for callers/tests that pass a bare balance snapshot: the
+    # watch is measured from the balance they gave, never from $0.
+    try:
+        return float(a.get("current_balance") or 0.0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def real_death_line(account: Mapping[str, Any] | None = None,
+                    start_balance: float | None = None) -> float:
+    """The real Kraken contest death line (the floor that ends a contest).
+
+    Reads the one owner in ``contest_account`` when available.  Falls back to
+    the fixed -3% platform rule only if the account module cannot be read
+    (tests/tools); this is never the watch constant.
+    """
+    acct = account or {}
+    if start_balance is None:
+        start_balance = _account_start(acct)
+    try:
+        import contest_account as _ca
+        line = float(_ca.kraken_death_line(dict(acct) if acct else None))
+        if line > 0:
+            return round(line, 2)
+    except Exception:
+        pass
+    return round(float(start_balance or 0.0) * 0.97, 2)
+
+
+def lines(start_balance: float,
+          band_pct: float | None = None) -> tuple[float, float]:
+    """Legacy helper: (real_death_line, death_line_watch)."""
+    start = float(start_balance or 0.0)
+    return (real_death_line({"start_balance": start}, start),
+            death_line_watch(start))
 
 
 def _rows(watch: Mapping[str, Any] | None) -> list[tuple[str, dict]]:
@@ -62,21 +112,22 @@ def assess(
     watch: Mapping[str, Any] | None = None,
     marks: Mapping[str, float] | None = None,
     *,
-    band_pct: float = HALT_BAND_PCT,
+    band_pct: float | None = None,
 ) -> dict:
-    """Return the live floor verdict for one account/watch/mark snapshot.
+    """Return the live death-line WATCH verdict for one snapshot.
 
     ``equity`` = realized account balance + unrealized P&L on tracked rows.
     A tracked row without a usable mark is not assumed flat: the verdict says
     ``marks_ok=False`` and the row still gets a flatten call so an operator can
-    act.  ``exit_warning`` is the GET OUT call; entries are never blocked.
+    act.  ``watch_tripped`` is true when equity is at/below the watch
+    threshold; ``real_breached`` is true only at/below the real death line.
     """
     acct = account or {}
-    start = float(acct.get("start_balance")
-                  or acct.get("contest_size") or 0.0)
+    start = _account_start(acct)
     balance = float(acct.get("current_balance") or 0.0)
     marks = marks or {}
-    death, halt = lines(start, band_pct)
+    watch_line = death_line_watch(start)
+    real_line = real_death_line(acct, start)
     rows = _rows(watch)
 
     unrealized = 0.0
@@ -112,11 +163,12 @@ def assess(
 
     equity = round(balance + unrealized, 2)
     marks_ok = not missing
-    halted = bool((start <= 0) or (equity <= halt) or not marks_ok)
-    breached = bool((start > 0) and (equity <= death))
+    watch_tripped = bool(start > 0 and equity <= watch_line)
+    real_breached = bool(start > 0 and equity <= real_line)
+
     # What the open book can still lose if it is held through a normal adverse
-    # move.  This is the exit monitor's arithmetic: entries may land, but the
-    # book is not allowed to sit still while that projection crosses the line.
+    # move.  This is the exit monitor's arithmetic and also the entry veto's
+    # projection: a new entry must not be able to re-trigger the watch.
     risk_if_held = 0.0
     for _pair, _row in rows:
         try:
@@ -127,41 +179,44 @@ def assess(
             risk_if_held += _size * STAYING_RISK_PCT / 100.0
     risk_if_held = round(risk_if_held, 2)
     projected_equity = round(equity - risk_if_held, 2)
-    # The halt line is the risk boundary, not just the death line: if one
-    # normal adverse move would put the book at/below the halt band, staying
-    # in is already too risky.  The death line is the harder outcome and gets
-    # its own sentence below.
+
     exit_warning = bool(start > 0 and marks_ok and (
-        equity <= halt or projected_equity <= halt))
+        equity <= watch_line or projected_equity <= watch_line))
+    # Missing marks never silently block a healthy entry: the watch uses the
+    # available marks + realized balance, while risk_if_held still prices the
+    # open rows.  A missing/zero account start still fails closed.
+    entry_blocked = bool((start <= 0) or exit_warning)
+    new_risk_allowed = not entry_blocked
+
     if not start:
-        why = "account start balance is missing — guard cannot establish a line"
-    elif breached:
-        why = (f"equity ${equity:,.2f} is at/below the ${death:,.2f} death line")
-    elif halted and missing:
+        why = "account start balance is missing — the death-line watch cannot establish a threshold"
+    elif real_breached:
+        why = (f"equity ${equity:,.2f} is at/below the real death line "
+               f"${real_line:,.2f} (watch threshold ${watch_line:,.2f})")
+    elif not marks_ok:
         why = (f"mark-to-market equity unavailable for {', '.join(missing)}; "
-               f"the halt line is ${halt:,.2f}")
-    elif halted:
-        why = (f"equity ${equity:,.2f} is at/below the ${halt:,.2f} halt line "
-               f"({band_pct:g}% above the ${death:,.2f} death line)")
+               f"the death-line watch threshold is ${watch_line:,.2f}")
+    elif watch_tripped:
+        why = (f"equity ${equity:,.2f} is at/below the death-line watch "
+               f"${watch_line:,.2f} (real death line ${real_line:,.2f})")
     else:
-        why = f"equity ${equity:,.2f} is ${equity - halt:,.2f} above the halt line"
-    if breached:
-        exit_reason = (f"equity ${equity:,.2f} has reached the ${death:,.2f} "
-                       f"death line — get out now")
-    elif exit_warning and equity <= halt:
-        exit_reason = (f"equity ${equity:,.2f} is at/below the ${halt:,.2f} "
-                       f"halt line — get out before the ${death:,.2f} death line")
-    elif exit_warning and projected_equity <= death:
-        exit_reason = (
-            f"holding the open book through a {STAYING_RISK_PCT:g}% adverse "
-            f"move projects ${projected_equity:,.2f}, at/below the "
-            f"${death:,.2f} death line — get out now")
+        why = (f"equity ${equity:,.2f} is ${equity - watch_line:,.2f} above "
+               f"the death-line watch ${watch_line:,.2f} "
+               f"(real death line ${real_line:,.2f})")
+
+    if real_breached:
+        exit_reason = (f"equity ${equity:,.2f} has reached the real death line "
+                       f"${real_line:,.2f} — get out now")
+    elif exit_warning and equity <= watch_line:
+        exit_reason = (f"equity ${equity:,.2f} is at/below the death-line watch "
+                       f"${watch_line:,.2f} — get out now "
+                       f"(real death line ${real_line:,.2f})")
     elif exit_warning:
         exit_reason = (
             f"holding the open book through a {STAYING_RISK_PCT:g}% adverse "
-            f"move projects ${projected_equity:,.2f}, at/below the "
-            f"${halt:,.2f} halt line — get out before the "
-            f"${death:,.2f} death line")
+            f"move projects ${projected_equity:,.2f}, at/below the death-line "
+            f"watch ${watch_line:,.2f} — get out now "
+            f"(real death line ${real_line:,.2f})")
     else:
         exit_reason = ""
 
@@ -171,20 +226,27 @@ def assess(
         "balance": round(balance, 2),
         "unrealized_pnl": round(unrealized, 2),
         "equity": equity,
-        "death_line": death,
-        "halt_line": halt,
-        "halted": halted,
-        # The floor no longer blocks entries.  `halted` remains a state flag for
-        # the exit monitor and the flatten list; these two fields keep callers
-        # from reviving the old close-only veto.
+        # Separated names: the watch threshold is NOT the real death line.
+        "watch_threshold": watch_line,
+        "death_line_watch": watch_line,
+        "real_death_line": real_line,
+        # Legacy/readout aliases kept for old callers; never the watch source.
+        "halt_line": watch_line,
+        "death_line": real_line,
+        "watch_tripped": watch_tripped,
+        "halted": watch_tripped,
+        "real_breached": real_breached,
+        "breached": real_breached,
         "close_only": False,
-        "entry_blocked": False,
-        "breached": breached,
-        "new_risk_allowed": True,
+        "entry_blocked": entry_blocked,
+        "new_risk_allowed": new_risk_allowed,
         "risk_if_held_usd": risk_if_held,
         "projected_equity_after_stress": projected_equity,
-        "headroom_to_death_usd": round(equity - death, 2),
-        "headroom_to_halt_usd": round(equity - halt, 2),
+        "headroom_to_watch_usd": round(equity - watch_line, 2),
+        "headroom_to_real_death_usd": round(equity - real_line, 2),
+        # Legacy aliases kept for old tests/readouts.
+        "headroom_to_halt_usd": round(equity - watch_line, 2),
+        "headroom_to_death_usd": round(equity - real_line, 2),
         "exit_warning": exit_warning,
         "exit_urgency": "GET OUT NOW" if exit_warning else "",
         "exit_reason": exit_reason,
@@ -193,6 +255,60 @@ def assess(
         "why": why,
         "flatten_calls": flatten,
     }
+
+
+def entry_veto(
+    account: Mapping[str, Any] | None,
+    watch: Mapping[str, Any] | None = None,
+    marks: Mapping[str, float] | None = None,
+    *,
+    extra_size_usd: float = 0.0,
+    extra_risk_pct: float = STAYING_RISK_PCT,
+) -> dict:
+    """HARD BUY VETO for the death-line watch.
+
+    Blocks a new contest entry when:
+    1. equity is at/below the death-line watch threshold, or
+    2. the open book is already warning / a normal adverse move on the open
+       book plus the proposed new size would immediately re-trigger the
+       watch, or
+    3. the watch read cannot establish equity safely (fail closed).
+
+    Returns the assess() dict plus ``blocked``, ``reason``, ``extra_risk_usd``
+    and ``projected_with_new_equity``.  The caller logs the skip with equity,
+    threshold and reason.
+    """
+    verdict = assess(account, watch, marks)
+    try:
+        extra = max(0.0, float(extra_size_usd or 0.0))
+    except (TypeError, ValueError):
+        extra = 0.0
+    extra_risk = round(extra * float(extra_risk_pct) / 100.0, 2)
+    base_projected = float(verdict.get("projected_equity_after_stress")
+                           if verdict.get("projected_equity_after_stress") is not None
+                           else verdict.get("equity") or 0.0)
+    projected_with_new = round(base_projected - extra_risk, 2)
+    watch_line = float(verdict.get("watch_threshold") or 0.0)
+    equity = float(verdict.get("equity") or 0.0)
+    blocked = False
+    reason = ""
+    if float(verdict.get("start_balance") or 0.0) <= 0:
+        blocked = True
+        reason = "death_line_watch_start_missing"
+    elif equity <= watch_line:
+        blocked = True
+        reason = "equity_at_or_below_death_line_watch"
+    elif verdict.get("exit_warning") or projected_with_new <= watch_line:
+        blocked = True
+        reason = "entry_would_retrigger_death_line_watch"
+    out = dict(verdict)
+    out.update({
+        "blocked": blocked,
+        "reason": reason,
+        "extra_risk_usd": extra_risk,
+        "projected_with_new_equity": projected_with_new,
+    })
+    return out
 
 
 def persist(path: str | os.PathLike[str], verdict: Mapping[str, Any]) -> None:

@@ -72,7 +72,10 @@ TIERS = {
 FUNDED_TIERS = (1000, 10000, 25000, 100000)   # the sizes the selector offers
 DEFAULT_TIER = 10000          # user, Sep 1: "set the default around the 10k contest"
 
-MAX_LOSS_PCT = 3.0            # the death line: -3% from start, never moves
+# THE REAL KRAKEN CONTEST DEATH LINE (separate from live_death_guard's
+# death-line WATCH constant): the fixed platform floor that ends a contest.
+KRAKEN_REAL_DEATH_LOSS_PCT = 3.0
+MAX_LOSS_PCT = KRAKEN_REAL_DEATH_LOSS_PCT   # legacy alias used by sizing/readouts
 PROFIT_TARGET_PCT = 12.0      # the challenge target: +12% from start
 WEEKLY_GOAL_PCT = 12.0        # the user's pace: 12%/week ($1,200 on 10k)
 # THE DAILY PROFIT LOCK — REMOVED (user rule, Sep 5: "remove the daily
@@ -775,7 +778,7 @@ def standing(state: dict | None = None) -> dict:
     start = float(s.get("contest_size") or s.get("start_balance") or 0.0)
     now = float(s["current_balance"])
     win = round(start * (1.0 + PROFIT_TARGET_PCT / 100.0), 2)
-    dead = round(start * (1.0 - MAX_LOSS_PCT / 100.0), 2)
+    dead = round(start * (1.0 - KRAKEN_REAL_DEATH_LOSS_PCT / 100.0), 2)
     prog = ((now / start - 1.0) * 100.0) if start > 0 else 0.0
     high = _contest_high_of(s)
     window_days = 30
@@ -1204,6 +1207,8 @@ def score_loss_and_restart(tier: int | None = None, *, cause=None,
         "win_line": round(win_line(s), 2),
         "death_line": st["death_line"],
         "result": "lost",
+        "floor_hit": True,
+        "attempt_outcome": "floor_hit",
         "pnl_usd": round(bal - start, 2),
         "pnl_pct": round(100.0 * (bal / start - 1.0), 4) if start else None,
         "cause": cause if cause is not None else "reached the death line",
@@ -2031,12 +2036,22 @@ def _start_of_state(s: dict | None) -> float:
     return 0.0
 
 
-def death_line(state: dict | None = None) -> float:
-    """The fixed floor: contest start -3%, funded 0.97 * P. Never moves."""
+def kraken_death_line(state: dict | None = None) -> float:
+    """THE REAL KRAKEN CONTEST DEATH LINE: the fixed floor that ends a contest.
+
+    Contest start -3% (Kraken's published max loss); funded 0.97 * P. It never
+    moves. This is NOT the live death-line WATCH threshold (owned separately by
+    ``live_death_guard``).
+    """
     s = state or load_state()
     if account_phase(s) == PHASE_FUNDED:
         return funded_floor(s)
-    return _start_of_state(s) * (1.0 - MAX_LOSS_PCT / 100.0)
+    return _start_of_state(s) * (1.0 - KRAKEN_REAL_DEATH_LOSS_PCT / 100.0)
+
+
+def death_line(state: dict | None = None) -> float:
+    """Legacy alias for the real Kraken floor (kept for existing callers)."""
+    return kraken_death_line(state)
 
 
 def buffer(state: dict | None = None) -> float:
@@ -2046,7 +2061,7 @@ def buffer(state: dict | None = None) -> float:
         bal = float((s or {}).get("current_balance") or 0.0)
     except (TypeError, ValueError):
         bal = 0.0
-    return bal - death_line(s)
+    return bal - kraken_death_line(s)
 
 
 def daily_pace_usd(state: dict | None = None) -> float:

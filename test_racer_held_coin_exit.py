@@ -49,6 +49,16 @@ TIER = {"start": 1000, "slot_usd": 1000, "slots": 1, "push_usd": 0.1,
 T = 1800000000  # minute aligned
 
 
+def _reset_contest() -> None:
+    """Fresh $1,000 contest + clean watch per case (no loss carry-over)."""
+    (_TD / "contest_account.json").write_text(json.dumps({
+        "tier": 1000, "contest_size": 1000.0, "current_balance": 1000.0,
+        "contest_id": "test-contest",
+    }), encoding="utf-8")
+    (_TD / "contest_trades.jsonl").write_text("", encoding="utf-8")
+    (_TD / "contest_watch.json").write_text("{}", encoding="utf-8")
+
+
 def _cfg(d: Path) -> Path:
     cfg = json.loads((Path(__file__).parent / "racer_config.json").read_text(encoding="utf-8"))
     cfg["active_setting"] = SETTING
@@ -93,6 +103,7 @@ def _state(pair: str) -> dict:
 
 
 def _run_case(pair: str, bars: list[tuple], cause: str, sent_needle: str):
+    _reset_contest()
     with tempfile.TemporaryDirectory() as td:
         d = Path(td)
         cfg_p = _cfg(d)
@@ -147,6 +158,7 @@ def _bar(pair: str, dt: int, hi: float, lo: float, close: float, open_: float = 
 def _run_goal_stay_close(pair: str):
     """Goal bar -> stay_close hold push, no sell, book open; then a stop bar
     still exits the held trade and closes the contest book."""
+    _reset_contest()
     with tempfile.TemporaryDirectory() as td:
         d = Path(td)
         cfg_p = _cfg(d)
@@ -237,6 +249,7 @@ def _run_goal_trend_exit(pair: str):
     """Goal bar -> stay-close hold; next bar the shared scanner trend-turn
     rule fires -> racer sells GET OUT NOW and closes the contest book.
     Runs for PENGU (outside the old 13-coin list) and a listed coin."""
+    _reset_contest()
     import types
     import strategy as _strategy
 
@@ -409,6 +422,7 @@ def test_inside_13_coin_unchanged():
 
 
 def test_outside_held_coin_no_bar_logs_gap_and_stays_open():
+    _reset_contest()
     with tempfile.TemporaryDirectory() as td:
         d = Path(td)
         cfg_p = _cfg(d)

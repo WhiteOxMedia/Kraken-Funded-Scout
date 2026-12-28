@@ -64,6 +64,8 @@ check("4.1 app.py builds the contest panel from contest_truth() only",
 
 # and the numbers MOVE with the contest: a changed state changes the panel
 tmp = pathlib.Path("contest_account.json")
+_watch_tmp = pathlib.Path("contest_watch.json")
+_had_watch = _watch_tmp.exists()
 # a clean checkout has no live state; build one, and remove it after
 made = not tmp.exists()
 if made:
@@ -82,6 +84,8 @@ finally:
     tmp.write_text(before, encoding="utf-8")
     if made:
         tmp.unlink(missing_ok=True)
+        if not _had_watch:
+            _watch_tmp.unlink(missing_ok=True)
 
 print(f"\nRESULT: {PASS} passed, {FAIL} failed")
 raise SystemExit(1 if FAIL else 0)
