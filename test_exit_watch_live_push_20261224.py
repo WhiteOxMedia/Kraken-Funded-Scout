@@ -394,21 +394,36 @@ def test_trend_turn_after_goal():
           (raw_watch().get("LTC/USD") or {}).get("stay_close") is True,
           raw_watch().get("LTC/USD"))
     old_eval = strategy.evaluate_strategy
+    old_gap = b.TREND_EXIT_CONFIRM_MIN_GAP_S
     strategy.evaluate_strategy = lambda df, cfg: types.SimpleNamespace(
         action="sell", confidence=80, reasons=["test trend turn"])
     try:
+        # First confirming pass: no exit yet, count + first pass stored on row.
+        run_light({"LTC/USD": 100.80})
+        wrow1 = raw_watch().get("LTC/USD") or {}
+        ex0 = [r for r in ledger_rows() if r.get("side") == "exit"
+               and r.get("trade_id") == buy["trade_id"]]
+        check("2b.0a first trend pass does NOT exit (2-check confirmation)",
+              not ex0 and wrow1.get("trend_confirm_count") == 1
+              and bool(wrow1.get("trend_confirm_first_ts")), (ex0, wrow1))
+        sent0 = [r for r in result_rows()
+                 if r.get("ok") and r.get("kind") == "exit-trend"]
+        check("2b.0b first trend pass sends NO GET OUT push", not sent0, sent0)
+        # Second confirming pass (as after a restart: row came from disk).
+        b.TREND_EXIT_CONFIRM_MIN_GAP_S = 0.0
         run_light({"LTC/USD": 100.80})
     finally:
         strategy.evaluate_strategy = old_eval
+        b.TREND_EXIT_CONFIRM_MIN_GAP_S = old_gap
     ex = [r for r in ledger_rows() if r.get("side") == "exit"
           and r.get("trade_id") == buy["trade_id"]]
-    check("2b.1 trend turn writes the exit row (TREND BROKE)",
+    check("2b.1 second trend pass writes the exit row (TREND BROKE)",
           len(ex) == 1 and ex[0].get("kind") == "exit-trend"
           and "TREND BROKE" in str(ex[0].get("rule_detail") or ""), ex)
     sent = [r for r in result_rows()
             if r.get("ok") and r.get("kind") == "exit-trend"]
     stxt = str(sent[0].get("text") or "").upper() if sent else ""
-    check("2b.2 GET OUT NOW sell push sent on the trend turn",
+    check("2b.2 GET OUT NOW sell push sent on the second trend pass",
           len(sent) == 1 and "SELL LTC" in stxt and "TREND BROKE" in stxt,
           result_rows()[-2:])
     rows = trade_rows()

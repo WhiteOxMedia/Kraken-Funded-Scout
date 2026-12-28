@@ -1039,6 +1039,8 @@ def _default_send(text: str, prio: str, attempt: str, **kw) -> bool:
     if not isinstance(res, dict):
         return False
     if res.get("skipped"):
+        if res.get("skipped") == "anti_whipsaw":
+            return False  # held by the shared churn guard — retry later
         return True  # already claimed/sent through the shared push path
     return bool(res.get("ok") or res.get("confirmed")
                 or res.get("delivery") in ("sent", "dry_run", "retry_queued"))
@@ -1439,7 +1441,7 @@ def _trend_exchange():
     return _TREND_EXCHANGE["ex"]
 
 
-def _stay_close_trend_exit(pos: dict, live: float, trend_exchange=None):
+def _stay_close_trend_exit(pos: dict, live: float, trend_exchange=None, diag=None):
     """THE scanner's trend-turn exit, called for a stay-close racer trade.
 
     Same helper the scanner's contest_light calls
@@ -1453,11 +1455,15 @@ def _stay_close_trend_exit(pos: dict, live: float, trend_exchange=None):
     except Exception as exc:
         logger.warning("racer live trend exit helper unavailable for %s: %s",
                        pair, exc)
+        if isinstance(diag, dict):
+            diag.update(ok=False, error=f"helper unavailable: {exc}")
         return None
     ex = trend_exchange if trend_exchange is not None else _trend_exchange()
     if ex is None:
+        if isinstance(diag, dict):
+            diag.update(ok=False, error="no trend exchange")
         return None
-    return bs.trend_turn_exit(ex, pair, live, cfg=None)
+    return bs.trend_turn_exit(ex, pair, live, cfg=None, diag=diag)
 
 
 def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
@@ -1575,15 +1581,63 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
         elif rem > 1e-9 and pos.get("stay_close"):
             # Catch-up replay of past bars does not ask the exchange now:
             # the live bar (allow_trend=True) makes the one trend read.
-            _tt = _stay_close_trend_exit(pos, cl, trend_exchange)                 if allow_trend else None
-            if _tt:
-                pos["remaining_frac"] = rem
-                _record_exit_leg(pos, rem, cl, "trend", now)
-                _queue_sell_close(state, pos, "trend", cl, now, "trend",
-                                  setting=pset, reason=_tt.get("reason"))
-                rem = 0.0
-                closed = True
-                close_kind = "trend"
+            # TWO-CHECK TREND EXIT (Dec 28): TREND BROKE needs 2 consecutive
+            # confirming passes (about one minute apart); the first pass is
+            # stored on the position in racer_live_state.json. A pass that
+            # shows the trend no longer broken clears the count. Hard stop
+            # above stays instant and never passes through this confirmation.
+            import background_scanner as _bs_tc
+            _tt_diag = {}
+            _tt = (_stay_close_trend_exit(pos, cl, trend_exchange, diag=_tt_diag)
+                   if allow_trend else None)
+            if not allow_trend:
+                pass  # catch-up bar: not a live confirming pass; keep count
+            elif isinstance(_tt_diag, dict) and _tt_diag and not _tt_diag.get("ok"):
+                logger.info("racer live TREND CONFIRM %s trend read unavailable "
+                            "(%s) — count kept", pair, _tt_diag.get("error"))
+            elif _tt:
+                _tc_passes = int(_bs_tc._churn_setting(
+                    None, "trend_exit_confirm_passes",
+                    _bs_tc.TREND_EXIT_CONFIRM_PASSES))
+                _tc_changed, _tc_ready = _bs_tc._trend_confirm_update(
+                    pos, True, now, reason=str(_tt.get("reason") or ""),
+                    trade_id=str(pos.get("trade_id") or ""))
+                if _tc_changed:
+                    logger.info(
+                        "racer live TREND CONFIRM %s %d/%d: %s",
+                        _coin_short(pair),
+                        int(pos.get("trend_confirm_count") or 0),
+                        _tc_passes, _tt.get("reason"))
+                if _tc_ready:
+                    _aw_rem = _bs_tc._anti_whipsaw_remaining(pair, pos, now)
+                    if _aw_rem > 0:
+                        _aw_win = _bs_tc._churn_setting(
+                            None, "anti_whipsaw_after_buy_s",
+                            _bs_tc.ANTI_WHIPSAW_AFTER_BUY_S)
+                        logger.info(
+                            "racer live ANTI-WHIPSAW HOLD %s — trend exit "
+                            "confirmed but the confirmed BUY push was %.0fs "
+                            "ago; holds %.0fs more", pair,
+                            max(0.0, _aw_win - _aw_rem), _aw_rem)
+                    else:
+                        pos["remaining_frac"] = rem
+                        _record_exit_leg(pos, rem, cl, "trend", now)
+                        _queue_sell_close(state, pos, "trend", cl, now, "trend",
+                                          setting=pset,
+                                          reason=_tt.get("reason"))
+                        rem = 0.0
+                        closed = True
+                        close_kind = "trend"
+                else:
+                    logger.info("racer live TREND CONFIRM %s — exit waits for "
+                                "the next confirming pass", pair)
+            else:
+                _tc_changed, _ = _bs_tc._trend_confirm_update(
+                    pos, False, now,
+                    trade_id=str(pos.get("trade_id") or ""))
+                if _tc_changed:
+                    logger.info("racer live TREND CONFIRM RESET %s — trend no "
+                                "longer broken; count cleared", pair)
         elif rem > 1e-9 and time_hit:
             pos["remaining_frac"] = rem
             _record_exit_leg(pos, rem, cl, "time", now)
