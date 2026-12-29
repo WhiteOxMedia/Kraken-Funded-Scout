@@ -1,0 +1,56 @@
+loaded extended tape 72.6 s {'original_minutes_T': 198797, 'original_end_utc': '2026-12-29T01:16:00+00:00', 'real_extension_start_utc': '2026-12-29T01:17:00+00:00', 'real_extension_end_utc': '2026-12-29T18:10:00+00:00', 'real_extension_end_ts': 1798567800, 'real_extension_minutes': 1014, 'real_extension_missing_bars_forward_filled': 0, 'real_extension_rows_in_db': 588120, 'combined_minutes_N0': 199811, 'snapshot_note': 'fixed to the same real-extension end timestamp as paper_extension_bootstrap_2026_12_29', 'paper': True, 'sent': False, 'phone_push': False}
+PHASE live 1k orig 38 95 5 real 0 0 5 unres 5 tasks 100 sec 9.2
+PHASE live 10k orig 25 101 12 real 0 0 12 unres 12 tasks 240 sec 5.0
+PHASE live 25k orig 1 100 37 real 0 0 37 unres 37 tasks 740 sec 14.1
+PHASE live 100k orig 0 2 136 real 0 0 136 unres 136 tasks 2720 sec 71.6
+PHASE solved_slot 1k orig 28 109 1 real 0 0 1 unres 1 tasks 20 sec 0.5
+PHASE solved_slot 10k orig 64 64 10 real 0 0 10 unres 10 tasks 200 sec 2.7
+PHASE solved_slot 25k orig 54 8 76 real 0 0 76 unres 76 tasks 1520 sec 13.2
+PHASE solved_slot 100k orig 0 0 138 real 0 0 138 unres 138 tasks 2760 sec 17.3
+BOOT tasks 8300 workers 8 prep sec 0.6
+ BOOT done 400 / 8300 elapsed 4.2
+ BOOT done 800 / 8300 elapsed 10.1
+ BOOT done 1200 / 8300 elapsed 28.3
+ BOOT done 1600 / 8300 elapsed 64.3
+ BOOT done 2000 / 8300 elapsed 120.5
+ BOOT done 2400 / 8300 elapsed 171.2
+ BOOT done 2800 / 8300 elapsed 209.4
+ BOOT done 3200 / 8300 elapsed 258.8
+ BOOT done 3600 / 8300 elapsed 297.0
+ BOOT done 4000 / 8300 elapsed 319.4
+ BOOT done 4400 / 8300 elapsed 322.9
+ BOOT done 4800 / 8300 elapsed 327.0
+ BOOT done 5200 / 8300 elapsed 332.5
+ BOOT done 5600 / 8300 elapsed 341.2
+ BOOT done 6000 / 8300 elapsed 384.1
+ BOOT done 6400 / 8300 elapsed 437.8
+ BOOT done 6800 / 8300 elapsed 488.1
+ BOOT done 7200 / 8300 elapsed 535.1
+ BOOT done 7600 / 8300 elapsed 593.1
+ BOOT done 8000 / 8300 elapsed 653.4
+BOOT all done 8300 sec 689.6
+FINAL live 1k pass 803/2760=29.09% floor 70.91% cap 0.00% median 60.004167 orig 38/95/5
+FINAL live 10k pass 651/2760=23.59% floor 76.41% cap 0.00% median 12.620139 orig 25/101/12
+FINAL live 25k pass 414/2760=15.00% floor 85.00% cap 0.00% median 40.28993 orig 1/100/37
+FINAL live 100k pass 681/2760=24.67% floor 75.33% cap 0.00% median 128.757639 orig 0/2/136
+FINAL solved_slot 1k pass 570/2760=20.65% floor 79.35% cap 0.00% median 1.470833 orig 28/109/1
+FINAL solved_slot 10k pass 1416/2760=51.30% floor 48.70% cap 0.00% median 19.438194 orig 64/64/10
+FINAL solved_slot 25k pass 2241/2760=81.20% floor 18.80% cap 0.00% median 64.798611 orig 54/8/76
+FINAL solved_slot 100k pass 1951/2760=70.69% floor 17.36% cap 11.96% median 260.757639 orig 0/0/138
+CHECK live 1k p=29.09% BE=17.35% clears True delta 11.75
+CHECK live 10k p=23.59% BE=18.77% clears True delta 4.82
+CHECK live 25k p=15.00% BE=19.07% clears False delta -4.07
+CHECK live 100k p=24.67% BE=29.72% clears False delta -5.04
+CHECK solved_slot 1k p=20.65% BE=17.35% clears True delta 3.31
+ VALID {'tier': '1k', 'rule': 'solved_slot', 'prior_original': [28, 109, 1], 'now_original': [28, 109, 1], 'matches_original': True, 'prior_final_pass_share': 0.20652174, 'now_final_pass_share': 0.20652174, 'matches_final': True, 'paper': True, 'sent': False, 'phone_push': False}
+CHECK solved_slot 10k p=51.30% BE=18.77% clears True delta 32.54
+ VALID {'tier': '10k', 'rule': 'solved_slot', 'prior_original': [64, 64, 10], 'now_original': [64, 64, 10], 'matches_original': True, 'prior_final_pass_share': 0.51304348, 'now_final_pass_share': 0.51304348, 'matches_final': False, 'paper': True, 'sent': False, 'phone_push': False}
+CHECK solved_slot 25k p=81.20% BE=19.07% clears True delta 62.12
+ VALID {'tier': '25k', 'rule': 'solved_slot', 'prior_original': [54, 8, 76], 'now_original': [54, 8, 76], 'matches_original': True, 'prior_final_pass_share': 0.81195652, 'now_final_pass_share': 0.81195652, 'matches_final': False, 'paper': True, 'sent': False, 'phone_push': False}
+CHECK solved_slot 100k p=70.69% BE=29.72% clears True delta 40.97
+LADDER live worst 100k total_days_funded100k 4266.27 net_external 11702.62
+LADDER solved_slot worst 100k total_days_funded100k 2427.55 net_external -4992.81
+CLEARANCE live {'rule': 'live', 'every_rung_clears': False, 'failing_rungs': [{'tier': '25k', 'pass_share_pct': 15.0, 'break_even_pct': 19.0713, 'shortfall_points': 4.0713, 'paper': True, 'sent': False, 'phone_push': False}, {'tier': '100k', 'pass_share_pct': 24.6739, 'break_even_pct': 29.7158, 'shortfall_points': 5.0419, 'paper': True, 'sent': False, 'phone_push': False}], 'paper': True, 'sent': False, 'phone_push': False}
+CLEARANCE solved_slot {'rule': 'solved_slot', 'every_rung_clears': True, 'failing_rungs': [], 'paper': True, 'sent': False, 'phone_push': False}
+WROTE paper_extension_bootstrap_liverule_2026_12_29.json paper_extension_bootstrap_liverule_2026_12_29_journal.jsonl paper_extension_bootstrap_liverule_2026_12_29_report.md elapsed 896.2 s
+EXIT:0
