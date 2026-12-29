@@ -11125,6 +11125,31 @@ def render_auto_watch(cfg: TradingConfig, kraken):
                             f"regime {_r.get('regime')} · {_r.get('reason')}")
     except Exception:
         pass
+    # ── 6 CONTEST RULES (Dec 29): each switch ON by default; live scanner and
+    # racer read console_state.json on every decision. Turning one OFF makes
+    # that rule stand down; all other rules stay on.
+    with st.expander("⚙️ 6 contest rules (LIVE switches — all ON by default)",
+                     expanded=True):
+        _r6_defs = [
+            ("rule1_cushion_on", "1. Cushion sizing — risk 20% of equity above floor"),
+            ("rule2_coast_on", "2. Coast near finish — size just to reach target"),
+            ("rule3_breakeven_on", "3. Break-even stop — stop to entry +0.34% after +2.5%"),
+            ("rule4_streak_on", "4. Losing-streak breaker — pause after 2 stops, paper-track"),
+            ("rule5_filter_on", "5. Coin + BTC 1h filter — skip poor coins / BTC downtrend"),
+            ("rule6_one_open_on", "6. Max 1 open trade across scanner + racer"),
+        ]
+        for _r6_key, _r6_label in _r6_defs:
+            _r6_sess = f"_ui_{_r6_key}"
+            if _r6_sess not in st.session_state:
+                st.session_state[_r6_sess] = bool(_cs.get(_r6_key, True))
+            _r6_val = st.checkbox(_r6_label, key=_r6_sess)
+            if bool(_r6_val) != bool(_cs.get(_r6_key, True)):
+                _cs[_r6_key] = bool(_r6_val)
+                _save_console_state(_cs)
+        _r6_on = [str(_r6_label.split(".", 1)[0])
+                  for _r6_key, _r6_label in _r6_defs
+                  if bool(_cs.get(_r6_key, True))]
+        st.caption("Rules ON: " + (", ".join(_r6_on) if _r6_on else "none"))
     st.caption("🔔 AUTO-WATCH · 🎯 GOAL CALL · 🔊 HER VOICE — always on "
                "(critical to the system; the switches are retired)")
     interval_s = interval   # the widget stores SECONDS directly

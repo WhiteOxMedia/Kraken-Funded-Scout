@@ -2,15 +2,43 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import tempfile
 from pathlib import Path
+
+import pytest
 
 import config
 import racer_live as rl
 
 
 ROOT = Path(__file__).resolve().parent
+_RULES6_OFF = {
+    "rule1_cushion_on": False, "rule2_coast_on": False,
+    "rule3_breakeven_on": False, "rule4_streak_on": False,
+    "rule5_filter_on": False, "rule6_one_open_on": False,
+}
+
+
+def _isolate_rules6(base: Path | None = None) -> None:
+    """Keep these rank-1 baseline checks independent of the live 6 rules
+    and the live BTC / coin-matrix / account state (clean clones lack them)."""
+    d = base or Path(tempfile.mkdtemp(prefix="rank1_rules6_"))
+    p = d / "console_state.json"
+    p.write_text(json.dumps(_RULES6_OFF), encoding="utf-8")
+    os.environ["SCOUT_CONSOLE_STATE"] = str(p)
+    os.environ["SCOUT_RULES6_JOURNAL"] = str(d / "contest_rules6_journal.jsonl")
+    os.environ["SCOUT_RULES6_STATE"] = str(d / "contest_rules6_state.json")
+
+
+@pytest.fixture(autouse=True)
+def _rules6_off(monkeypatch, tmp_path):
+    p = tmp_path / "console_state.json"
+    p.write_text(json.dumps(_RULES6_OFF), encoding="utf-8")
+    monkeypatch.setenv("SCOUT_CONSOLE_STATE", str(p))
+    monkeypatch.setenv("SCOUT_RULES6_JOURNAL", str(tmp_path / "contest_rules6_journal.jsonl"))
+    monkeypatch.setenv("SCOUT_RULES6_STATE", str(tmp_path / "contest_rules6_state.json"))
 
 
 def _cfg():
@@ -321,6 +349,7 @@ def test_one_k_entry_is_25pct_of_book():
 
 
 def main():
+    _isolate_rules6()
     test_config_matches_approved_rank1()
     test_open_trade_keeps_old_setting()
     test_push_text_carries_exact_levels()

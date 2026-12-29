@@ -234,7 +234,10 @@ def _run_goal_stay_close(pair: str):
             assert len(td_rows2) == closes_before + 1, td_rows2
             row = td_rows2[-1]
             assert row["closed_by"] == "racer_stop", row
-            assert abs(row["exit"] - 0.985) < 1e-9, row
+            # Rule 3 (on by default): the goal bar high 1.025 reached +2.5%,
+            # moving the stop to entry + 0.34% = 1.0034; the still-instant stop
+            # exits there instead of the old 1.5% stop.
+            assert abs(row["exit"] - 1.0034) < 1e-9, row
             watch2 = json.loads((_TD / "contest_watch.json").read_text(encoding="utf-8"))
             assert watch2.get(pair[:-3] + "/USD") is None, watch2
             print(f"PASS {pair}: goal hit -> stay_close hold push, no sell, book open; "
@@ -324,8 +327,10 @@ def _run_goal_trend_exit(pair: str):
             # Next bar: no stop hit, trend turns -> FIRST confirming pass only.
             # The trade stays open and the first-pass stamp is persisted on
             # the position in racer_live_state.json (restart-safe).
+            # Low stays above the rule-3 break-even stop (1.0034) so this
+            # bar is the first trend-confirming pass, not a stop exit.
             con.execute("INSERT INTO ohlcv1m VALUES (?,?,?,?,?,?,?)",
-                        (pair, T + 120, 1.0, 1.021, 0.999, 1.005, 10.0))
+                        (pair, T + 120, 1.0, 1.021, 1.004, 1.005, 10.0))
             con.commit()
             sent.clear()
             st2 = rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db_p,
@@ -347,7 +352,7 @@ def _run_goal_trend_exit(pair: str):
             # Simulated restart/next scan pass (~60s later): trend still broken
             # -> second consecutive confirming pass fires GET OUT and closes.
             con.execute("INSERT INTO ohlcv1m VALUES (?,?,?,?,?,?,?)",
-                        (pair, T + 180, 1.0, 1.021, 0.999, 1.004, 10.0))
+                        (pair, T + 180, 1.0, 1.021, 1.004, 1.004, 10.0))
             con.commit()
             sent.clear()
             st3 = rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db_p,

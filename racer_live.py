@@ -21,6 +21,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import scout_push as sp
+import contest_rules6 as _rules6
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "racer_config.json"
@@ -1365,6 +1366,15 @@ def _record_contest_close(pos: dict, setting: dict, now: float,
     )
     pos["contest_closed"] = True
     pos["contest_close_balance"] = res.get("balance")
+    try:
+        _rules6.record_exit(
+            path="racer", pair=pos["pair"], closed_by=closed_by,
+            reason=f"racer_live {closed_by}",
+            trade_id=str(pos.get("trade_id") or ""),
+            pnl_net=(res.get("row") or {}).get("pnl_net"),
+            exit_px=float(exit_px), now=now)
+    except Exception as _r6_rx_e:
+        logger.debug("racer live rules6 record_exit failed: %s", _r6_rx_e)
     logger.info("racer live contest ledger EXIT %s exit %.6f net %s balance %s applied=%s",
                 pos.get("trade_id"), exit_px,
                 (res.get("row") or {}).get("pnl_net"), res.get("balance"),
@@ -1612,6 +1622,23 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
         rem = float(pos.get("remaining_frac") if pos.get("remaining_frac") is not None else 1.0)
         rem = max(0.0, min(1.0, rem))
         stop_px = float(pos.get("stop_px") or (entry * (1.0 - stop)))
+        # ── RULE 3 (Dec 29): once the trade trades +2.5%, move the stop to
+        # entry + 0.34%.  The new stop applies from the NEXT bar; the current
+        # bar still checks the old stop first (stops stay instant, no same-bar
+        # high-then-low lookahead).
+        _be_new_stop = None
+        if rem > 1e-9:
+            try:
+                _hi_max = max(float(pos.get("high_px") or 0.0), float(hi))
+                pos["high_px"] = _hi_max
+                _be_res = _rules6.breakeven_stop_update(
+                    entry, _hi_max, stop_px, path="racer", pair=pair,
+                    trade_id=pos.get("trade_id"), now=now)
+                if _be_res.get("moved"):
+                    _be_new_stop = float(_be_res["stop_px"])
+            except Exception as _be_exc:
+                logger.debug("racer live rules6 break-even stop failed for %s: %s",
+                             pair, _be_exc)
         # ITEM 4: stayed-too-long -> one-step stall tighten (dial OFF by default)
         if (_plate_dial_on("stalled_exit_wired") and rem > 1e-9
                 and not pos.get("stall_tightened")):
@@ -1809,6 +1836,11 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                     logger.warning("racer live watch close failed for %s: %s",
                                    pair, exc)
         else:
+            if _be_new_stop is not None:
+                pos["stop_px"] = float(_be_new_stop)
+                pos["be_stop"] = True
+                pos["be_stop_ts"] = _now_iso(now)
+                stop_px = float(_be_new_stop)
             pos["remaining_frac"] = rem
             keep_open.append(pos)
         pos["last_bar_ts"] = ts_bar
@@ -1832,6 +1864,22 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
     balance = float(account.get("current_balance") or tier.get("start") or 0.0)
     if balance <= 0:
         return False
+    # ── RULES 4+5+6 (Dec 29): streak pause, coin/BTC filter, one open across
+    # scanner + racer.
+    try:
+        _r6_gate = _rules6.entry_gate(
+            path="racer", pair=display_pair, price=float(entry),
+            goal_pct=float(setting.get("goal") or 0.05) * 100.0,
+            stop_pct=float(setting.get("stop") or 0.05) * 100.0,
+            hold_min=float(setting.get("hold") or 720),
+            trade_id=f"BUY:{_coin_short(pair)}-{int(ts_bar)}", now=now)
+        if not _r6_gate.get("allowed"):
+            logger.info("racer live RULES6 GATE skip %s — %s",
+                        display_pair, _r6_gate.get("reason"))
+            return False
+    except Exception as _r6_g_exc:
+        logger.warning("racer live rules6 gate failed for %s (%s) — entry proceeds",
+                       display_pair, _r6_g_exc)
     risk_d, notional, _stop = _risk_values(setting, tier, balance)
     # ITEM 5: unfavorable current tide cuts size into 0.5-1.0 (dial OFF by
     # default).  A filtered live rule is exact: no extra tide bar/size step.
@@ -1868,6 +1916,39 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
             risk_d = float(risk_d) * _ratio
     if notional <= 0:
         return False
+    # ── RULES 1+2 (Dec 29): cushion sizing and coast-to-finish. Existing
+    # slot/size_frac caps stay the ceiling; these rules only shrink size.
+    try:
+        import contest_account as _ca_r6
+        _r6_acct = _ca_r6.load_state()
+        # The balance passed in is the account this entry is sized against;
+        # the state file supplies the floor/target lines when the account dict
+        # carries only a balance.
+        _r6_eq = float(account.get("current_balance") or
+                       _r6_acct.get("current_balance") or balance)
+        _r6_line_state = account if account.get("contest_size") else _r6_acct
+        _r6_floor = float(_ca_r6.death_line(_r6_line_state))
+        _r6_target = float(_ca_r6.win_line(_r6_line_state))
+        _r6_sz = _rules6.apply_entry_sizing(
+            path="racer", pair=display_pair,
+            trade_id=f"BUY:{_coin_short(pair)}-{int(ts_bar)}",
+            equity=_r6_eq, floor=_r6_floor, target=_r6_target,
+            goal_pct=float(setting.get("goal") or 0.0) * 100.0,
+            stop_pct=float(setting.get("stop") or 0.0) * 100.0,
+            size=float(notional), now=now)
+        if _r6_sz.get("blocked") or float(_r6_sz.get("size") or 0.0) <= 0.0:
+            logger.info("racer live RULES6 sizing blocked %s", display_pair)
+            return False
+        _r6_new = float(_r6_sz.get("size") or 0.0)
+        if _r6_new < float(notional) - 1e-9:
+            _r6_ratio = _r6_new / float(notional) if notional > 0 else 0.0
+            logger.info("racer live RULES6 SIZED %s $%.2f -> $%.2f",
+                        display_pair, float(notional), _r6_new)
+            notional = _r6_new
+            risk_d = float(risk_d) * _r6_ratio
+    except Exception as _r6_s_exc:
+        logger.warning("racer live rules6 sizing failed for %s (%s) — existing size kept",
+                       display_pair, _r6_s_exc)
     # HARD BUY VETO (Dec 28): the death-line WATCH blocks a new racer entry
     # when equity is at/below the watch or the entry would re-trigger it.
     try:
@@ -2370,6 +2451,10 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 except Exception as _pvp_exc:
                     logger.warning("racer live pick_vs_pick save failed: %s",
                                    _pvp_exc)
+            try:
+                _rules6.tick_paper_picks_from_db(now=ts_now)
+            except Exception as _r6_p_e:
+                logger.debug("racer live rules6 paper tick skipped: %s", _r6_p_e)
             state["last_scan_at"] = _now_iso(ts_now)
             _save_state(state)
             _save_cursor(state, ts_now)

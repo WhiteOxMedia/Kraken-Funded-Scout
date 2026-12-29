@@ -56,6 +56,7 @@ _MOVER_BRIDGE_ROUTE = "mover-bridge"                 # journalled by the gate an
 from entry_timing import apply as _entry_timing_apply    # noqa: E402
 from spend_capacity import SPEND_STAMP_VERSION         # noqa: E402
 import timing_feedback as _tf                          # noqa: E402
+import contest_rules6 as _rules6                       # noqa: E402
 
 # the drive asserts these exist on the scanner module (0.1): the seam
 # callable + the guard marker that says the wiring is live
@@ -78,6 +79,19 @@ def _hard_stop_breached(w: dict, live: float) -> tuple[bool, str]:
         size = float(w.get("size") or 0.0)
         if entry <= 0 or size <= 0 or live is None or float(live) <= 0:
             return False, ""
+        _be_px = w.get("be_stop_px")
+        if _be_px is not None:
+            try:
+                _be_f = float(_be_px)
+            except (TypeError, ValueError):
+                _be_f = 0.0
+            if _be_f > 0 and float(live) <= _be_f:
+                _be_pct = (float(live) / entry - 1.0) * 100.0
+                return True, (
+                    f"STOPPED OUT — BREAK-EVEN STOP: the trade traded +2.5% "
+                    f"and the stop moved to entry + 0.34% (${_be_f:.8g}); "
+                    f"now {_be_pct:+.2f}%. The trade failed — get out, wait "
+                    f"for the next one.")
         import contest_account as _ca_hs
         _acct = _ca_hs.load_state()
         _usd = (float(live) / entry - 1.0) * size
@@ -6496,6 +6510,44 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None,
         })
         _pending_buy_save()
         return "skipped_trend_broken"
+    # ── RULES 4+5+6 AT PUSH CONFIRMATION (Dec 29): re-check the entry gate
+    # right before the BUY push so a pause, BTC flip or a racer trade opened
+    # after the pick cannot create a real entry.  A pending pick's own watch
+    # row is ignored by rule 6 so it cannot block itself.
+    try:
+        _pb_rule_price = float(
+            push_price if push_price is not None
+            else (live if live is not None
+                  else (pend.get("pick_price") or w.get("entry") or 0.0)))
+        _pb_gate = _rules6.entry_gate(
+            path="scanner_push", pair=pair, price=_pb_rule_price,
+            goal_pct=float(w.get("goal_pct") or 5.0),
+            stop_pct=float(w.get("stop_pct") or 2.9),
+            hold_min=float(w.get("window_min") or 240.0),
+            trade_id=str(w.get("trade_id") or f"BUY:{asset}-{int(time.time())}"),
+            ignore_watch_pair=pair)
+        if not _pb_gate.get("allowed"):
+            _pb_gate_reason = str(_pb_gate.get("reason") or "rule blocked")
+            logger.info("PUSH CONFIRM RULES6 SKIP %s — %s",
+                        pair, _pb_gate_reason)
+            _drop_held_buy(pair, f"skipped_rules6: {_pb_gate_reason}",
+                           force=True)
+            _remove_pick_row(pair)
+            w.pop("pick_pending", None)
+            _PENDING_BUY_HISTORY.append({
+                "pair": pair, "fired": False,
+                "delivery": "skipped_rules6",
+                "skipped_rules6": True,
+                "rules6_rule": _pb_gate.get("rule"),
+                "reason": _pb_gate_reason,
+                "armed_at": pend.get("armed_at"),
+                "popup_ts": pend.get("popup_ts") or pend.get("ts"),
+            })
+            _pending_buy_save()
+            return "skipped_rules6"
+    except Exception as _pbg_exc:
+        logger.warning("PRE-PUSH RULES6 GATE %s failed (%s) — fail-open",
+                       pair, _pbg_exc)
     if push_price is not None:
         w["push_price"] = round(push_price, 10)
     w["signal_entry"] = (w.get("signal_entry") or pend.get("pick_price")
@@ -10854,6 +10906,11 @@ def contest_light(exchange, cfg):
         logger.warning("auto-adjust canary hook failed (%s) — the "
                        "rotation boundary proceeds without it", _aa_exc)
     watch = _load_contest_watch()
+    # ── RULE 4 (Dec 29): tick open paper picks so a paper goal resumes entries.
+    try:
+        _rules6.tick_paper_picks_live(exchange)
+    except Exception as _r6p_exc:
+        logger.debug("contest rules6 paper pick tick skipped: %s", _r6p_exc)
     # ── EVERY OPEN LIVE PUSH IS WATCHED (Dec 24): the live push ledger is the
     # source of truth for live entries; a coin absent from the watch list (or
     # tombstoned) is still adopted here so its hold end, stop and goal fire.
@@ -11102,6 +11159,29 @@ def contest_light(exchange, cfg):
         # the committed fixed rules)
         should_exit = False
         reason = ""
+        # ── RULE 3 (Dec 29): break-even stop after +2.5%; hard stop instant.
+        _be_stop_hit = False
+        if not _stale_record_only:
+            try:
+                _be_res = _rules6.scanner_breakeven_update(
+                    w, pair=pair, entry=entry, high=high,
+                    trade_id=w.get("trade_id") or w.get("racer_trade_id"))
+                if _be_res.get("moved"):
+                    dirty = True
+                _be_px_now = w.get("be_stop_px")
+                if _be_px_now and float(live) <= float(_be_px_now):
+                    _be_pct_now = ((float(live) / float(entry) - 1.0) * 100.0
+                                   if entry else 0.0)
+                    should_exit = True
+                    _be_stop_hit = True
+                    reason = (
+                        f"STOPPED OUT — BREAK-EVEN STOP: the trade traded +2.5% "
+                        f"and the stop moved to entry + 0.34% "
+                        f"(${float(_be_px_now):.8g}); now {_be_pct_now:+.2f}%. "
+                        f"The trade failed — get out, wait for the next one.")
+            except Exception as _be_exc:
+                logger.debug("rules6 break-even stop skipped for %s: %s",
+                             pair, _be_exc)
         if _stale_record_only:
             _stale_age = _age_minutes_from_iso(w.get("added") or w.get("opened_ts"))
             if _stale_age is None:
@@ -11290,7 +11370,8 @@ def contest_light(exchange, cfg):
             except Exception as exc:
                 logger.debug("trail cap (lock window) skipped: %s", exc)
             _trail = min(_trail, _cap)
-        if high > entry and live <= high * (1 - _trail / 100):
+        if (not _be_stop_hit and high > entry
+                and live <= high * (1 - _trail / 100)):
             _peak_usd = (high / entry - 1.0) * size
             should_exit = True
             reason = (f"PROFIT GUARD FIRED — dropped {(high - live) / high * 100:.1f}% from the peak "
@@ -11609,7 +11690,7 @@ def contest_light(exchange, cfg):
                     reason = _hs_tf_reason
                 _tf_exit = _tf.exit_timing_check(
                     pair, w, live, entry, high, str(reason),
-                    now=time.time(), hard_stop=_hs_tf,
+                    now=time.time(), hard_stop=(_hs_tf or _be_stop_hit),
                     floor_exit=bool(_floor.get("exit_warning")))
                 if not _tf_exit.get("allow"):
                     if _tf_exit.get("pending_changed"):
@@ -11653,7 +11734,7 @@ def contest_light(exchange, cfg):
             _floor_exit = bool(_floor.get("exit_warning"))
             if _stale_record_only:
                 v_ext, why_ext = "exit", "stale adoption — record only"
-            elif _hs_breach or _floor_exit:
+            elif _be_stop_hit or _hs_breach or _floor_exit:
                 v_ext, why_ext = "exit", (
                     "death-floor bypass — the GET OUT warning outranks every "
                     "hold window" if _floor_exit else
@@ -11917,6 +11998,17 @@ def contest_light(exchange, cfg):
                     except Exception:
                         pass
                     _journaled = True   # the receipt is on disk — the row may go
+                    try:
+                        _rules6.record_exit(
+                            path="scanner", pair=pair,
+                            closed_by=str(w.get("closed_by") or "getout"),
+                            reason=str(reason),
+                            trade_id=str(w.get("trade_id")
+                                         or w.get("racer_trade_id") or ""),
+                            pnl_net=float(_net or 0.0),
+                            exit_px=float(_live_x or 0.0))
+                    except Exception as _r6x_e:
+                        logger.debug("rules6 record_exit failed: %s", _r6x_e)
                     # THE PACE GOVERNOR RECOMPUTES ON THE CLOSE ANNOTATION:
                     # ETA, checkpoint and any 3-loss micro gate tune update
                     # from the row just written, before the next scan.
@@ -14621,6 +14713,37 @@ def main():
                             asset, _book_advisory)
                 _min_size_weaken(_book_advisory.split(":", 1)[0],
                                  _book_advisory.split(":", 1)[-1].strip())
+            # ── RULES 1+2 (Dec 29): cushion sizing and coast-to-finish. The
+            # existing slot/cap size is the ceiling; these only shrink it.
+            if is_buy:
+                try:
+                    import contest_account as _ca_r6
+                    _r6_acct = _ca_r6.load_state()
+                    _r6_eq = float(_bal or _r6_acct.get("current_balance") or 0.0)
+                    _r6_floor = float(_ca_r6.death_line(_r6_acct))
+                    _r6_target = float(_ca_r6.win_line(_r6_acct))
+                    _r6_entry = float(signal.entry_price or 0.0)
+                    _r6_stop_px = float(signal.stop_loss or 0.0)
+                    _r6_stop_pct = (abs(_r6_entry - _r6_stop_px) / _r6_entry * 100.0
+                                    if _r6_entry > 0 and _r6_stop_px > 0 else 2.9)
+                    _r6_goal_pct = float(_goal_pct or 0.0)
+                    _r6_sz = _rules6.apply_entry_sizing(
+                        path="scanner", pair=pair, trade_id=None,
+                        equity=_r6_eq, floor=_r6_floor, target=_r6_target,
+                        goal_pct=_r6_goal_pct, stop_pct=_r6_stop_pct,
+                        size=float(_spend or 0.0))
+                    if _r6_sz.get("blocked") or float(_r6_sz.get("size") or 0.0) <= 0.0:
+                        logger.info("  RULES6: %s entry blocked by sizing (size %.2f)",
+                                    pair, float(_r6_sz.get("size") or 0.0))
+                        return
+                    _r6_new = float(_r6_sz.get("size") or 0.0)
+                    if _r6_new < float(_spend or 0.0) - 1e-9:
+                        logger.info("  RULES6 SIZED: %s $%.2f -> $%.2f",
+                                    pair, float(_spend or 0.0), _r6_new)
+                        _spend = _r6_new
+                except Exception as _r6s_exc:
+                    logger.warning("  RULES6 sizing failed for %s (%s) — existing size kept",
+                                   pair, _r6s_exc)
             # ONE PATH FOR PUSH AND BRIDGE: build the payload now, but do NOT
             # write the bridge row here. _fire_pending_buy writes it only after
             # the buy push succeeds, with the same trade_key and push_ts.
@@ -14719,6 +14842,29 @@ def main():
         # or a GET OUT auto-close fires fresh as always.
         # (the strict-fire gate ran ABOVE, before the bridge write and the
         # message build — one decision, then both side effects)
+        # ── RULES 4+5+6 (Dec 29): streak pause, coin/BTC filter, one open.
+        if is_buy:
+            try:
+                _r6_gen = float(signal.entry_price or 0.0)
+                _r6_gsp = float(signal.stop_loss or 0.0)
+                _r6_stop_pct_g = (abs(_r6_gen - _r6_gsp) / _r6_gen * 100.0
+                                  if _r6_gen > 0 and _r6_gsp > 0 else 2.9)
+                _r6_gate = _rules6.entry_gate(
+                    path="scanner", pair=pair, price=_r6_gen,
+                    goal_pct=float(_goal_pct or 0.0),
+                    stop_pct=_r6_stop_pct_g,
+                    hold_min=float(_win_min or 0.0),
+                    trade_id=f"PICK:{asset}-{int(time.time())}")
+                if not _r6_gate.get("allowed"):
+                    logger.info("  RULES6 GATE: %s skipped — %s",
+                                pair, _r6_gate.get("reason"))
+                    _log_suppression(pair, "rules6",
+                                     str(_r6_gate.get("reason") or "rule blocked"),
+                                     quick=float(signal.confidence))
+                    return
+            except Exception as _r6_g_exc:
+                logger.warning("  RULES6 gate failed for %s (%s) — entry proceeds",
+                               pair, _r6_g_exc)
         if _popup_already_watched(pair):
             return
         notify_big(title, message, spoken=_spoken if is_buy else None,
