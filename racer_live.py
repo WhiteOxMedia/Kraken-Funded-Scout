@@ -559,6 +559,14 @@ def _close_at(con: sqlite3.Connection, pair: str, ts: int):
     return float(row[0]) if row and row[0] is not None else None
 
 
+def _bar_at(con: sqlite3.Connection, pair: str, ts: int):
+    """Exact 1m bar from the collector's ohlcv1m table (same source as scans)."""
+    return con.execute(
+        "SELECT ts, open, high, low, close, volume FROM ohlcv1m "
+        "WHERE pair=? AND ts=?", (pair, int(ts))
+    ).fetchone()
+
+
 def _last_trade_bar(con: sqlite3.Connection, pair: str, ts: int):
     """Latest real trade bar at or before ts; fall back to any priced bar."""
     row = con.execute(
@@ -1520,7 +1528,8 @@ def _death_watch_context(state: dict, bars_by_pair: dict, account: dict):
 def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                   now: float, push_figure: float | None = None,
                   trend_exchange=None, allow_trend: bool = True,
-                  account: dict | None = None):
+                  account: dict | None = None,
+                  con: sqlite3.Connection | None = None):
     """Check one minute's bar for every open position; queue sell pushes.
 
     Safer order: a stop closes the remainder first; then the hold limit;
@@ -1561,10 +1570,27 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
         goal = pset.get("goal")
         goal = None if goal is None else float(goal)
         pair = pos.get("pair")
+        db_pair = _pair_db(pair)
+        last_bar = int(pos.get("last_bar_ts") or 0)
+        if int(ts) <= last_bar:
+            # This timestamp was already checked for the held trade; another
+            # coin's catch-up bar must not look like a held-coin gap.
+            keep_open.append(pos)
+            continue
         bar = bars_by_pair.get(pair)
         if bar is None:
-            bar = bars_by_pair.get(_pair_db(pair))
+            bar = bars_by_pair.get(db_pair)
+        if bar is None and con is not None:
+            bar = _bar_at(con, db_pair, int(ts))
         if bar is None:
+            latest = 0
+            if con is not None:
+                latest = _latest_closed_ts(con, db_pair, int(ts))
+            if latest and int(ts) - int(latest) < 120:
+                # A held coin in the collector's slow lane can be one closed
+                # minute behind; wait for the next scan instead of a gap.
+                keep_open.append(pos)
+                continue
             _note_data_gap(state, pos, ts, now, "no bar at scan timestamp")
             keep_open.append(pos)
             continue
@@ -1605,6 +1631,12 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                         "stop moved to entry + 2x cost %.6f",
                         pair, age_min, max_fav * 100.0, new_stop)
         goal_px = entry * (1.0 + goal) if goal is not None else None
+        held_min = max(0.0, (float(ts_bar) - float(pos.get("entry_ts") or ts_bar)) / 60.0)
+        logger.info(
+            "racer live HELD BAR %s %s bar %s close %s stop %s goal %s held %.0fm",
+            db_pair, pos.get("trade_id") or "?", _utc(int(ts_bar)),
+            sp.px(cl), sp.px(stop_px),
+            sp.px(goal_px) if goal_px is not None else "none", held_min)
         time_hit = ts_bar >= int(pos["entry_ts"]) + hold_min * 60
         closed = False
         close_kind = None
@@ -2090,7 +2122,9 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 if not opair or new_by_pair.get(opair):
                     continue
                 anchor = int(pos.get("last_bar_ts") or pos.get("entry_ts") or 0)
-                if cutoff >= anchor + 60:
+                # One late minute is the collector's normal cadence; a real
+                # gap is two or more closed minutes without a bar.
+                if cutoff >= anchor + 120:
                     _note_data_gap(state, pos, cutoff, ts_now,
                                    "no bar returned for held coin")
             by_ts: dict[int, dict[str, tuple]] = {}
@@ -2141,7 +2175,8 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 _advance_open(state, setting, bars_here, ts_bar, ts_now,
                               push_figure=push_figure,
                               trend_exchange=trend_exchange,
-                              allow_trend=not past, account=account)
+                              allow_trend=not past, account=account,
+                              con=con)
                 # Fresh after any watch flatten close so a same-bar entry
                 # cannot use a stale pre-close balance for its hard veto.
                 account = _account_state()
