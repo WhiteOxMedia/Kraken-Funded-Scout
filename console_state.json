@@ -1,0 +1,15 @@
+{
+ "tier": "$5,000",
+ "watch_on": true,
+ "climb_strictness": 1.0,
+ "voice_volume": 100,
+ "exit_checks": 4,
+ "push_move_pct": 0.05,
+ "worth_floor_frac": 0.0,
+ "rule1_cushion_on": true,
+ "rule2_coast_on": true,
+ "rule3_breakeven_on": true,
+ "rule4_streak_on": true,
+ "rule5_filter_on": false,
+ "rule6_one_open_on": true
+}
