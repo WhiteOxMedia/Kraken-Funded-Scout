@@ -1,5 +1,7 @@
 # Contest extension under live rule vs per-tier solved slot rule - 2026-12-29 (PAPER ONLY)
 
+> **VOID NOTICE (2026-12-29):** Any ladder comparison built on the old 1k pass share **49.28%** as the live contest rule is **VOID**. That 49.28% came from goal +5.0% / stop -2.6% / hold 240m, which is not the live rule. The live contest rule is autopilot setting `4ceb5811`: goal +3.022%, stop -2.671%, hold 1127 min, sizes 25%/50%/20%/5%. This report's live-rule ladder uses the live-rule numbers (1k 27.54% on the original tape and 29.09% extended), not 49.28%. The file is kept as a record with this VOID marker.
+
 Paper only. No live change. No rule change. No restart. Old extension files untouched. Every data row has `paper:true`, `sent:false`, `phone_push:false`.
 
 **Honest engine:** 1-minute real bars; stops first; stop fill `min(open, stop)`; goal fill `max(open, goal)`; no future lows; zero contest fees; spread once on exit; floor checked inside every trade; compounding.
