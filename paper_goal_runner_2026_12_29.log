@@ -1,0 +1,102 @@
+COST 54 mean 0.3385 median 0.2694
+RULE5 poor-coin snapshot: 3 of 54 ['JTOUSD', 'PNUTUSD', 'SUSD']
+loaded extended tape 132.3 s {'original_minutes_T': 198797, 'original_end_utc': '2026-12-29T01:16:00+00:00', 'real_extension_start_utc': '2026-12-29T01:17:00+00:00', 'real_extension_end_utc': '2026-12-29T18:10:00+00:00', 'real_extension_end_ts': 1798567800, 'real_extension_minutes': 1014, 'real_extension_missing_bars_forward_filled': 0, 'real_extension_rows_in_db': 588120, 'combined_minutes_N0': 199811, 'snapshot_note': 'fixed to the same real-extension end timestamp as paper_extension_bootstrap_2026_12_29', 'paper': True, 'sent': False, 'phone_push': False}
+BTC 1h down share 55.35 % sec 0.0
+BREAKEVEN {'1k': 17.3454, '10k': 18.767, '25k': 19.0713, '100k': 29.7158}
+PHASE baseline 1k orig 12 0 126 real 0 0 126 sec 4.2 runner_det {'goal_wins': 1053, 'runner_created': 0, 'no_runner_goal_wins': 0, 'stop': 0, 'hold': 0, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 273767, 'rule1_cuts': 5205, 'real_entries': 5205, 'hold_exits': 926, 'rule3_be_moves': 2856, 'be_stops': 1528, 'stops': 1688, 'rule4_pauses': 1367, 'paper_picks': 11734, 'rule5_skip_poor_coin': 73031, 'paper_goals': 1579, 'rule4_resumes': 1367, 'goals': 1053, 'rule2_coasts': 652}
+PHASE baseline 10k orig 4 0 134 real 0 0 134 sec 5.1 runner_det {'goal_wins': 1156, 'runner_created': 0, 'no_runner_goal_wins': 0, 'stop': 0, 'hold': 0, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 308212, 'rule1_cuts': 4755, 'real_entries': 5838, 'hold_exits': 1056, 'rule3_be_moves': 3218, 'be_stops': 1755, 'stops': 1869, 'rule4_pauses': 1542, 'paper_picks': 13123, 'rule5_skip_poor_coin': 79153, 'paper_goals': 1768, 'rule4_resumes': 1542, 'goals': 1156, 'rule2_coasts': 391}
+PHASE baseline 25k orig 0 0 138 real 0 0 138 sec 8.2 runner_det {'goal_wins': 1167, 'runner_created': 0, 'no_runner_goal_wins': 0, 'stop': 0, 'hold': 0, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 312125, 'real_entries': 5924, 'hold_exits': 1071, 'rule1_cuts': 1039, 'rule3_be_moves': 3262, 'be_stops': 1784, 'stops': 1902, 'rule4_pauses': 1570, 'paper_picks': 13425, 'rule5_skip_poor_coin': 81279, 'paper_goals': 1800, 'rule4_resumes': 1570, 'goals': 1167}
+PHASE baseline 100k orig 0 0 138 real 0 0 138 sec 7.2 runner_det {'goal_wins': 1167, 'runner_created': 0, 'no_runner_goal_wins': 0, 'stop': 0, 'hold': 0, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 312125, 'real_entries': 5924, 'hold_exits': 1071, 'rule3_be_moves': 3262, 'be_stops': 1784, 'stops': 1902, 'rule4_pauses': 1570, 'paper_picks': 13425, 'rule5_skip_poor_coin': 81279, 'paper_goals': 1800, 'rule4_resumes': 1570, 'goals': 1167}
+PHASE runner20_a 1k orig 17 0 121 real 0 0 121 sec 6.0 runner_det {'goal_wins': 1081, 'runner_created': 900, 'no_runner_goal_wins': 181, 'stop': 863, 'hold': 37, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 265526, 'rule1_cuts': 5301, 'real_entries': 5301, 'hold_exits': 993, 'rule3_be_moves': 2935, 'be_stops': 1549, 'stops': 1699, 'rule4_pauses': 1366, 'paper_picks': 11562, 'rule5_skip_poor_coin': 70195, 'paper_goals': 1559, 'rule4_resumes': 1366, 'goals': 1081, 'runner_created': 900, 'runner_stops': 863, 'rule2_coasts': 948}
+PHASE runner20_a 10k orig 6 0 132 real 0 0 132 sec 5.0 runner_det {'goal_wins': 1149, 'runner_created': 996, 'no_runner_goal_wins': 153, 'stop': 957, 'hold': 39, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 307792, 'rule1_cuts': 4357, 'real_entries': 5810, 'hold_exits': 1065, 'rule3_be_moves': 3255, 'be_stops': 1796, 'stops': 1836, 'rule4_pauses': 1546, 'paper_picks': 13227, 'rule5_skip_poor_coin': 78221, 'paper_goals': 1750, 'rule4_resumes': 1546, 'goals': 1149, 'runner_created': 996, 'runner_stops': 957, 'rule2_coasts': 612}
+PHASE runner20_a 25k orig 0 0 138 real 0 0 138 sec 6.3 runner_det {'goal_wins': 1146, 'runner_created': 1092, 'no_runner_goal_wins': 54, 'stop': 1053, 'hold': 39, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 312125, 'real_entries': 5868, 'hold_exits': 1063, 'rule1_cuts': 887, 'rule3_be_moves': 3298, 'be_stops': 1841, 'stops': 1857, 'rule4_pauses': 1583, 'paper_picks': 13668, 'rule5_skip_poor_coin': 81265, 'paper_goals': 1793, 'rule4_resumes': 1583, 'goals': 1146, 'runner_created': 1092, 'runner_stops': 1053}
+PHASE runner20_a 100k orig 0 0 138 real 0 0 138 sec 7.4 runner_det {'goal_wins': 1143, 'runner_created': 1143, 'no_runner_goal_wins': 0, 'stop': 1104, 'hold': 39, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 312125, 'real_entries': 5865, 'hold_exits': 1060, 'rule3_be_moves': 3301, 'be_stops': 1847, 'stops': 1854, 'rule4_pauses': 1586, 'paper_picks': 13692, 'rule5_skip_poor_coin': 81265, 'paper_goals': 1796, 'rule4_resumes': 1586, 'goals': 1143, 'runner_created': 1143, 'runner_stops': 1104}
+PHASE runner20_b 1k orig 10 0 128 real 0 0 128 sec 6.9 runner_det {'goal_wins': 1112, 'runner_created': 997, 'no_runner_goal_wins': 115, 'stop': 997, 'hold': 0, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 302087, 'rule1_cuts': 5730, 'real_entries': 5730, 'hold_exits': 1008, 'rule3_be_moves': 3139, 'be_stops': 1722, 'stops': 1885, 'rule4_pauses': 1551, 'paper_picks': 13045, 'rule5_skip_poor_coin': 76110, 'paper_goals': 1768, 'rule4_resumes': 1551, 'goals': 1112, 'runner_created': 997, 'runner_stops': 997, 'rule2_coasts': 669}
+PHASE runner20_b 10k orig 0 0 138 real 0 0 138 sec 7.3 runner_det {'goal_wins': 1131, 'runner_created': 1099, 'no_runner_goal_wins': 32, 'stop': 1099, 'hold': 0, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 312125, 'rule1_cuts': 5480, 'real_entries': 5896, 'hold_exits': 1025, 'rule3_be_moves': 3222, 'be_stops': 1780, 'stops': 1960, 'rule4_pauses': 1616, 'paper_picks': 13758, 'rule5_skip_poor_coin': 81279, 'paper_goals': 1845, 'rule4_resumes': 1616, 'goals': 1131, 'runner_created': 1099, 'runner_stops': 1099, 'rule2_coasts': 169}
+PHASE runner20_b 25k orig 0 0 138 real 0 0 138 sec 6.2 runner_det {'goal_wins': 1128, 'runner_created': 1128, 'no_runner_goal_wins': 0, 'stop': 1128, 'hold': 0, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 312125, 'real_entries': 5893, 'hold_exits': 1022, 'rule1_cuts': 1351, 'rule3_be_moves': 3219, 'be_stops': 1780, 'stops': 1963, 'rule4_pauses': 1619, 'paper_picks': 13788, 'rule5_skip_poor_coin': 81279, 'paper_goals': 1848, 'rule4_resumes': 1619, 'goals': 1128, 'runner_created': 1128, 'runner_stops': 1128}
+PHASE runner20_b 100k orig 0 0 138 real 0 0 138 sec 5.0 runner_det {'goal_wins': 1128, 'runner_created': 1128, 'no_runner_goal_wins': 0, 'stop': 1128, 'hold': 0, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 312125, 'real_entries': 5893, 'hold_exits': 1022, 'rule3_be_moves': 3219, 'be_stops': 1780, 'stops': 1963, 'rule4_pauses': 1619, 'paper_picks': 13788, 'rule5_skip_poor_coin': 81279, 'paper_goals': 1848, 'rule4_resumes': 1619, 'goals': 1128, 'runner_created': 1128, 'runner_stops': 1128}
+PHASE runner25_a 1k orig 17 0 121 real 0 0 121 sec 4.8 runner_det {'goal_wins': 1082, 'runner_created': 900, 'no_runner_goal_wins': 182, 'stop': 863, 'hold': 37, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 264892, 'rule1_cuts': 5299, 'real_entries': 5299, 'hold_exits': 993, 'rule3_be_moves': 2931, 'be_stops': 1544, 'stops': 1701, 'rule4_pauses': 1364, 'paper_picks': 11561, 'rule5_skip_poor_coin': 70287, 'paper_goals': 1558, 'rule4_resumes': 1364, 'goals': 1082, 'runner_created': 900, 'runner_stops': 863, 'rule2_coasts': 936}
+PHASE runner25_a 10k orig 6 0 132 real 0 0 132 sec 6.1 runner_det {'goal_wins': 1149, 'runner_created': 1010, 'no_runner_goal_wins': 139, 'stop': 971, 'hold': 39, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 308104, 'rule1_cuts': 4438, 'real_entries': 5816, 'hold_exits': 1065, 'rule3_be_moves': 3261, 'be_stops': 1799, 'stops': 1839, 'rule4_pauses': 1549, 'paper_picks': 13305, 'rule5_skip_poor_coin': 78497, 'paper_goals': 1756, 'rule4_resumes': 1549, 'goals': 1149, 'runner_created': 1010, 'runner_stops': 971, 'rule2_coasts': 594}
+PHASE runner25_a 25k orig 0 0 138 real 0 0 138 sec 4.9 runner_det {'goal_wins': 1146, 'runner_created': 1099, 'no_runner_goal_wins': 47, 'stop': 1060, 'hold': 39, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 312125, 'real_entries': 5868, 'hold_exits': 1063, 'rule1_cuts': 889, 'rule3_be_moves': 3298, 'be_stops': 1841, 'stops': 1857, 'rule4_pauses': 1583, 'paper_picks': 13668, 'rule5_skip_poor_coin': 81265, 'paper_goals': 1793, 'rule4_resumes': 1583, 'goals': 1146, 'runner_created': 1099, 'runner_stops': 1060}
+PHASE runner25_a 100k orig 0 0 138 real 0 0 138 sec 6.0 runner_det {'goal_wins': 1143, 'runner_created': 1143, 'no_runner_goal_wins': 0, 'stop': 1104, 'hold': 39, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 312125, 'real_entries': 5865, 'hold_exits': 1060, 'rule3_be_moves': 3301, 'be_stops': 1847, 'stops': 1854, 'rule4_pauses': 1586, 'paper_picks': 13692, 'rule5_skip_poor_coin': 81265, 'paper_goals': 1796, 'rule4_resumes': 1586, 'goals': 1143, 'runner_created': 1143, 'runner_stops': 1104}
+PHASE runner25_b 1k orig 10 0 128 real 0 0 128 sec 5.7 runner_det {'goal_wins': 1113, 'runner_created': 1003, 'no_runner_goal_wins': 110, 'stop': 1003, 'hold': 0, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 302087, 'rule1_cuts': 5732, 'real_entries': 5732, 'hold_exits': 1008, 'rule3_be_moves': 3139, 'be_stops': 1722, 'stops': 1886, 'rule4_pauses': 1551, 'paper_picks': 13045, 'rule5_skip_poor_coin': 76110, 'paper_goals': 1768, 'rule4_resumes': 1551, 'goals': 1113, 'runner_created': 1003, 'runner_stops': 1003, 'rule2_coasts': 659}
+PHASE runner25_b 10k orig 0 0 138 real 0 0 138 sec 5.2 runner_det {'goal_wins': 1131, 'runner_created': 1102, 'no_runner_goal_wins': 29, 'stop': 1102, 'hold': 0, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 312125, 'rule1_cuts': 5491, 'real_entries': 5896, 'hold_exits': 1025, 'rule3_be_moves': 3222, 'be_stops': 1780, 'stops': 1960, 'rule4_pauses': 1616, 'paper_picks': 13758, 'rule5_skip_poor_coin': 81279, 'paper_goals': 1845, 'rule4_resumes': 1616, 'goals': 1131, 'runner_created': 1102, 'runner_stops': 1102, 'rule2_coasts': 165}
+PHASE runner25_b 25k orig 0 0 138 real 0 0 138 sec 5.3 runner_det {'goal_wins': 1128, 'runner_created': 1128, 'no_runner_goal_wins': 0, 'stop': 1128, 'hold': 0, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 312125, 'real_entries': 5893, 'hold_exits': 1022, 'rule1_cuts': 1405, 'rule3_be_moves': 3219, 'be_stops': 1780, 'stops': 1963, 'rule4_pauses': 1619, 'paper_picks': 13788, 'rule5_skip_poor_coin': 81279, 'paper_goals': 1848, 'rule4_resumes': 1619, 'goals': 1128, 'runner_created': 1128, 'runner_stops': 1128}
+PHASE runner25_b 100k orig 0 0 138 real 0 0 138 sec 6.1 runner_det {'goal_wins': 1128, 'runner_created': 1128, 'no_runner_goal_wins': 0, 'stop': 1128, 'hold': 0, 'target': 0, 'floor': 0, 'open_end': 0} events {'rule5_skip_btc_down': 312125, 'real_entries': 5893, 'hold_exits': 1022, 'rule3_be_moves': 3219, 'be_stops': 1780, 'stops': 1963, 'rule4_pauses': 1619, 'paper_picks': 13788, 'rule5_skip_poor_coin': 81279, 'paper_goals': 1848, 'rule4_resumes': 1619, 'goals': 1128, 'runner_created': 1128, 'runner_stops': 1128}
+BOOT tasks 53560 workers 8 prep sec 1.1
+ BOOT done 1000 / 53560 elapsed 31.3
+ BOOT done 2000 / 53560 elapsed 61.3
+ BOOT done 3000 / 53560 elapsed 83.6
+ BOOT done 4000 / 53560 elapsed 115.4
+ BOOT done 5000 / 53560 elapsed 148.4
+ BOOT done 6000 / 53560 elapsed 187.2
+ BOOT done 7000 / 53560 elapsed 233.7
+ BOOT done 8000 / 53560 elapsed 290.8
+ BOOT done 9000 / 53560 elapsed 467.5
+ BOOT done 10000 / 53560 elapsed 618.9
+ BOOT done 11000 / 53560 elapsed 749.8
+ BOOT done 12000 / 53560 elapsed 773.6
+ BOOT done 13000 / 53560 elapsed 801.1
+ BOOT done 14000 / 53560 elapsed 830.2
+ BOOT done 15000 / 53560 elapsed 858.0
+ BOOT done 16000 / 53560 elapsed 895.0
+ BOOT done 17000 / 53560 elapsed 948.2
+ BOOT done 18000 / 53560 elapsed 997.3
+ BOOT done 19000 / 53560 elapsed 1095.4
+ BOOT done 20000 / 53560 elapsed 1285.0
+ BOOT done 21000 / 53560 elapsed 1409.7
+ BOOT done 22000 / 53560 elapsed 1474.4
+ BOOT done 23000 / 53560 elapsed 1497.8
+ BOOT done 24000 / 53560 elapsed 1523.9
+ BOOT done 25000 / 53560 elapsed 1556.3
+ BOOT done 26000 / 53560 elapsed 1592.7
+ BOOT done 27000 / 53560 elapsed 1644.4
+ BOOT done 28000 / 53560 elapsed 1691.3
+ BOOT done 29000 / 53560 elapsed 1738.4
+ BOOT done 30000 / 53560 elapsed 1853.9
+ BOOT done 31000 / 53560 elapsed 1990.6
+ BOOT done 32000 / 53560 elapsed 2133.1
+ BOOT done 33000 / 53560 elapsed 2169.9
+ BOOT done 34000 / 53560 elapsed 2189.4
+ BOOT done 35000 / 53560 elapsed 2209.4
+ BOOT done 36000 / 53560 elapsed 2232.6
+ BOOT done 37000 / 53560 elapsed 2258.9
+ BOOT done 38000 / 53560 elapsed 2293.7
+ BOOT done 39000 / 53560 elapsed 2336.9
+ BOOT done 40000 / 53560 elapsed 2384.0
+ BOOT done 41000 / 53560 elapsed 2575.2
+ BOOT done 42000 / 53560 elapsed 2729.3
+ BOOT done 43000 / 53560 elapsed 2845.1
+ BOOT done 44000 / 53560 elapsed 2868.0
+ BOOT done 45000 / 53560 elapsed 2891.2
+ BOOT done 46000 / 53560 elapsed 2916.9
+ BOOT done 47000 / 53560 elapsed 2945.9
+ BOOT done 48000 / 53560 elapsed 2974.3
+ BOOT done 49000 / 53560 elapsed 3016.0
+ BOOT done 50000 / 53560 elapsed 3056.4
+ BOOT done 51000 / 53560 elapsed 3116.5
+ BOOT done 52000 / 53560 elapsed 3227.4
+ BOOT done 53000 / 53560 elapsed 3342.0
+BOOT all done 53560 sec 3428.4
+CELL baseline 1k pass 1022/2760=37.03% floor_surv 37.03% cap 0.00% median 106.632987 BE 17.35% clears True runner_wins_w 0 mfe_mean None extra_mean$ None 
+CELL baseline 10k pass 908/2760=32.90% floor_surv 32.90% cap 0.00% median 147.007986 BE 18.77% clears True runner_wins_w 0 mfe_mean None extra_mean$ None 
+CELL baseline 25k pass 853/2760=30.91% floor_surv 30.94% cap 0.04% median 243.865972 BE 19.07% clears True runner_wins_w 0 mfe_mean None extra_mean$ None 
+CELL baseline 100k pass 127/2760=4.60% floor_surv 42.03% cap 37.43% median 830.653472 BE 29.72% clears False runner_wins_w 0 mfe_mean None extra_mean$ None FLAG
+CELL runner20_a 1k pass 952/2760=34.49% floor_surv 34.49% cap 0.00% median 89.757639 BE 17.35% clears True runner_wins_w 76604 mfe_mean 1.6612 extra_mean$ -0.0756 
+CELL runner20_a 10k pass 971/2760=35.18% floor_surv 35.18% cap 0.00% median 154.403472 BE 18.77% clears True runner_wins_w 93523 mfe_mean 1.6749 extra_mean$ -1.031 
+CELL runner20_a 25k pass 928/2760=33.62% floor_surv 33.77% cap 0.14% median 262.529167 BE 19.07% clears True runner_wins_w 141385 mfe_mean 1.7691 extra_mean$ -1.8394 
+CELL runner20_a 100k pass 93/2760=3.37% floor_surv 45.65% cap 42.28% median 859.682639 BE 29.72% clears False runner_wins_w 582930 mfe_mean 1.8472 extra_mean$ -2.2134 FLAG
+CELL runner20_b 1k pass 742/2760=26.88% floor_surv 26.88% cap 0.00% median 112.925 BE 17.35% clears True runner_wins_w 92277 mfe_mean 1.2959 extra_mean$ -0.0595 
+CELL runner20_b 10k pass 430/2760=15.58% floor_surv 15.62% cap 0.04% median 140.911111 BE 18.77% clears False runner_wins_w 125426 mfe_mean 1.4096 extra_mean$ -0.6101 
+CELL runner20_b 25k pass 429/2760=15.54% floor_surv 15.62% cap 0.07% median 269.757639 BE 19.07% clears False runner_wins_w 168561 mfe_mean 1.4514 extra_mean$ -1.3655 
+CELL runner20_b 100k pass 18/2760=0.65% floor_surv 23.04% cap 22.39% median 877.073959 BE 29.72% clears False runner_wins_w 502142 mfe_mean 1.5102 extra_mean$ -1.9617 FLAG
+CELL runner25_a 1k pass 941/2760=34.09% floor_surv 34.09% cap 0.00% median 90.01875 BE 17.35% clears True runner_wins_w 76971 mfe_mean 1.6628 extra_mean$ -0.0942 
+CELL runner25_a 10k pass 956/2760=34.64% floor_surv 34.64% cap 0.00% median 154.922916 BE 18.77% clears True runner_wins_w 94883 mfe_mean 1.675 extra_mean$ -1.2776 
+CELL runner25_a 25k pass 912/2760=33.04% floor_surv 33.22% cap 0.18% median 264.497222 BE 19.07% clears True runner_wins_w 141517 mfe_mean 1.7673 extra_mean$ -2.2981 
+CELL runner25_a 100k pass 86/2760=3.12% floor_surv 45.25% cap 42.14% median 866.499652 BE 29.72% clears False runner_wins_w 581723 mfe_mean 1.8489 extra_mean$ -2.7667 FLAG
+CELL runner25_b 1k pass 730/2760=26.45% floor_surv 26.45% cap 0.00% median 112.925 BE 17.35% clears True runner_wins_w 92893 mfe_mean 1.2947 extra_mean$ -0.0749 
+CELL runner25_b 10k pass 421/2760=15.25% floor_surv 15.29% cap 0.04% median 143.126389 BE 18.77% clears False runner_wins_w 125533 mfe_mean 1.4128 extra_mean$ -0.7707 
+CELL runner25_b 25k pass 414/2760=15.00% floor_surv 15.07% cap 0.07% median 269.076736 BE 19.07% clears False runner_wins_w 168412 mfe_mean 1.4535 extra_mean$ -1.7009 
+CELL runner25_b 100k pass 17/2760=0.62% floor_surv 21.70% cap 21.09% median 869.757639 BE 29.72% clears False runner_wins_w 496407 mfe_mean 1.5091 extra_mean$ -2.4495 FLAG
+WROTE paper_goal_runner_2026_12_29.json paper_goal_runner_2026_12_29_journal.jsonl paper_goal_runner_2026_12_29_report.md elapsed 3686.7 s
+EXIT:0
