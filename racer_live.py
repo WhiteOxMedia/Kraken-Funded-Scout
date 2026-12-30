@@ -2145,16 +2145,19 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 cfg["active_regime"] = regime_name
                 cfg["active_phase"] = phase
             # Chosen champion from the scanner tournament: an additional entry
-            # reason for the old unfiltered rule.  A filtered live rule (the
-            # approved rank 1 setting) admits only its own filtered signals on
-            # the 54 contest pairs, so the champion shortcut is off there.
+            # reason beside the racer's own entries. A filtered live rule
+            # keeps its own filters and entries; the champion-only pending
+            # path is a separate entry reason and runs beside them.
             filt = _entry_filters(setting)
             filtered_rule = bool(filt)
             if filtered_rule:
                 # A filtered rule enters only at its own signal close, never
-                # from an old pending trigger or a champion shortcut.
-                state["pending_signals"] = []
-            champ = None if filtered_rule else _load_champion(ts_now)
+                # from an old filtered pending trigger. Keep champion-only
+                # pending triggers across scans until they expire or fire.
+                state["pending_signals"] = [
+                    p for p in (state.get("pending_signals") or [])
+                    if isinstance(p, dict) and p.get("champion_only")]
+            champ = _load_champion(ts_now)
             pvp = None
             pvp_state = None
             try:
