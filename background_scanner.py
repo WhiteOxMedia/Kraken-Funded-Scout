@@ -12359,6 +12359,50 @@ def contest_light(exchange, cfg):
         _speak_server(_all_good_lead() + ". " + ". ".join(voice_updates) + ".")
 
 
+_HINDSIGHT_ENSURE_AT = 0.0
+
+
+def _ensure_hindsight_service(force: bool = False) -> dict | None:
+    """Fail-soft: keep hindsight_api serving 127.0.0.1:8785.
+
+    Runs at scanner boot and once per cycle window.  The service itself
+    answers GET /api/hindsight/rotation/:id/summary and /gates; start()
+    probes first, so a live service is left alone and a dead one is
+    spawned detached with its own log.
+    """
+    global _HINDSIGHT_ENSURE_AT
+    now = time.time()
+    if not force and now - _HINDSIGHT_ENSURE_AT < 300.0:
+        return None
+    _HINDSIGHT_ENSURE_AT = now
+    try:
+        import contextlib as _ctx
+        import io as _io
+        import hindsight_service as _hs
+        buf = _io.StringIO()
+        with _ctx.redirect_stdout(buf):
+            rc = _hs.start()
+        lines = [l for l in buf.getvalue().splitlines() if l.strip()]
+        try:
+            res = json.loads(lines[-1]) if lines else {}
+        except Exception:
+            res = {}
+        if rc == 0:
+            if res.get("already_up"):
+                logger.debug("  HINDSIGHT SERVICE: already up on port %s",
+                             res.get("port"))
+            else:
+                logger.info("  HINDSIGHT SERVICE: started on 127.0.0.1:%s "
+                            "(pid %s)", res.get("port"), res.get("pid"))
+        else:
+            logger.warning("  HINDSIGHT SERVICE: not serving (%s)",
+                           res.get("error") or res)
+        return res
+    except Exception as exc:
+        logger.debug("  HINDSIGHT SERVICE: ensure failed: %s", exc)
+        return None
+
+
 def main():
     import ccxt
     import pandas as pd
@@ -12432,6 +12476,7 @@ def main():
                     _tg_res.get("action"), _tg_res.get("rows"))
     except Exception as _tg_exc:
         logger.warning("  TELEMETRY GUARD: unavailable (%s)", _tg_exc)
+    _ensure_hindsight_service(force=True)
     # ── THE RISK ENVELOPE (Nov 6, the getout-cascade review): the boot
     #    line that names which funnel THIS process runs. The dial is
     #    invisible otherwise — a strict refusal and a dial-off skip look
@@ -16993,6 +17038,7 @@ def main():
         _process_push_retries()   # GET OUT try 2, ~60s after try 1
         _process_daily_canary()   # one pipe-alive push per day at/after 09:00 MST
         _popup_famine_guard()     # flags silence the DEATH LINE is causing
+        _ensure_hindsight_service()   # keep the burial hindsight API up
         time.sleep(30)
 
 

@@ -650,13 +650,20 @@ def _operator_factor() -> float | None:
 
 def guard_factor(pair: str, w: dict | None = None,
                  when: datetime | None = None,
-                 respect_override: bool = True) -> dict:
+                 respect_override: bool = True,
+                 respect_stored: bool = True) -> dict:
     """The full composite with every part named. The slow halves of the
     learning loop (EnvScore, DiscMod, MLT_Corr) read yesterday's stored
     context when the live read is unreadable — the loop's whole point is
     that yesterday's performance carries today — and `readable` is False
     only when BOTH the live loop halves and any stored factor are gone,
-    in which case the exit watch keeps the committed fixed rules."""
+    in which case the exit watch keeps the committed fixed rules.
+
+    THE STORED DOCK (Dec 30): when the loop is readable and the state
+    file holds a docked factor (nightly self_adjust or the giveback /
+    auto-adjust write), that stored factor IS the effective factor —
+    the scanner uses the same value the Learning plate shows. self_adjust
+    passes respect_stored=False to recompute fresh from the parts."""
     env = env_score(when)
     dm = disc_mod_from_penalty(discipline_penalty(when))
     mlt = mlt_corr(when)
@@ -678,11 +685,13 @@ def guard_factor(pair: str, w: dict | None = None,
 
     loop_readable = env is not None or mlt is not None
     carried = None
+    stored = None
+    st = _state() if (not loop_readable or respect_stored) else {}
+    sf = st.get("factor")
+    _ao = str(st.get("adjusted_on") or "")
     if not loop_readable:
-        st = _state()
-        sf = st.get("factor")
-        _ao = str(st.get("adjusted_on") or "")
-        if isinstance(sf, (int, float)) and sf > 0 and _ao:
+        if (isinstance(sf, (int, float)) and not isinstance(sf, bool)
+                and sf > 0 and _ao):
             try:   # carry only a FRESH factor (<= 2 days old) — the loop
                    # references yesterday, not last month
                 _today = (when or _now_mst()).date()
@@ -690,8 +699,14 @@ def guard_factor(pair: str, w: dict | None = None,
                     carried = (_ao, float(sf))
             except Exception:
                 carried = None
+    elif (respect_stored and isinstance(sf, (int, float))
+          and not isinstance(sf, bool) and math.isfinite(float(sf))
+          and sf > 0):
+        stored = (_ao, float(sf))
     if carried:
         factor = carried[1]
+    elif stored:
+        factor = round(max(GUARD_CLAMP[0], min(GUARD_CLAMP[1], stored[1])), 3)
     else:
         # EnvScore normalized to its neutral (see ENV_NEUTRAL); (1 +
         # MLT_Corr): an unreadable MLT is NO correction (neutral 0), not
@@ -721,10 +736,12 @@ def guard_factor(pair: str, w: dict | None = None,
     except Exception:
         _rail_lo = DECAY_FLOOR
     return {"factor": factor,
-            "readable": loop_readable or bool(carried)
+            "readable": loop_readable or bool(carried) or bool(stored)
             or override is not None,
             "operator_override": override,
             "carried_from": carried[0] if carried else None,
+            "stored_dock": stored[1] if stored else None,
+            "stored_from": stored[0] if stored else None,
             "env": env, "disc_mod": dm, "mlt_corr": mlt, "vol_mod":
             (round(max(VOL_MOD_CLAMP[0], min(VOL_MOD_CLAMP[1], vr)), 3)
              if vr is not None else None),
@@ -932,7 +949,8 @@ def self_adjust(now: datetime | None = None) -> dict | None:
     st = _state()
     if st.get("adjusted_on") == today:
         return None
-    res = guard_factor("", None, when=now, respect_override=False)
+    res = guard_factor("", None, when=now, respect_override=False,
+                       respect_stored=False)
     # (CodeRabbit minor) a CARRIED factor is not today's adjustment: if
     # the loop halves are unreadable the stored factor renews itself
     # every night, and the 2-day freshness check could never expire.

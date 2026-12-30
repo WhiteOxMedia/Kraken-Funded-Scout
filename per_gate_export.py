@@ -181,7 +181,12 @@ def run_ratios_sql(con: sqlite3.Connection,
                    rotation_id: str,
                    goal_pct: float = DEFAULT_GOAL_PCT) -> list[dict]:
     """Execute sql/per_gate_ratios.sql verbatim; list of row dicts."""
-    sql = SQL_PATH.read_text(encoding="utf-8")
+    sql_path = SQL_PATH
+    if not sql_path.exists():
+        # The root wiring tree can lack sql/; the tracked copy lives in
+        # scout/engine/sql/. Read that copy without changing the caller.
+        sql_path = ROOT / "scout" / "engine" / "sql" / "per_gate_ratios.sql"
+    sql = sql_path.read_text(encoding="utf-8")
     cur = con.execute(sql, {"rotation_id": rotation_id,
                             "goal_pct": goal_pct})
     cols = [d[0] for d in cur.description]

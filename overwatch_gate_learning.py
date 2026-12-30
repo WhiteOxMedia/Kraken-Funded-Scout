@@ -519,14 +519,17 @@ def choose_proposal(stats, min_windows=MIN_WINDOWS,
 
 
 def causal_tuning_inputs(now=None, events=None, telemetry_path=None):
-    """Causal gate-quality and window payer-ratio values for the auto-tune.
+    """Causal gate-quality, window payer-ratio and capture-ratio inputs.
 
     Uses only closed 7-hour windows, read-only.  Gate quality is the pooled
     would-be-payer share of refusals over the trailing week; it is poor when
     that share is at least GAP_MIN above the R_BAR (0.25) bar.  The window
     payer ratio is the causal EWMA over the last 6 complete windows (need 5+)
-    and is low when its Wilson upper bound is below R_BAR.  Fail-open: a
-    missing or small sample is reported as unavailable and changes nothing.
+    and is low when its Wilson upper bound is below R_BAR.  capture_ratio is
+    the Learning plate's median-payer capture (same rows and fill math the
+    plate shows), so the number on screen is the input the tuner receives.
+    Fail-open: a missing or small sample is reported as unavailable and
+    changes nothing.
     """
     now = _now_aware(now)
     key = None
@@ -580,12 +583,18 @@ def causal_tuning_inputs(now=None, events=None, telemetry_path=None):
         "low_persist": low,
         "size_multiplier": round(size_mult, 4),
     }
+    try:
+        capture = plate_capture_ratio(now=now)
+    except Exception:
+        capture = {"available": False, "capture_ratio": 1.0,
+                   "n_payers": 0, "source": "learning_plate"}
     doc = {
         "causal": True,
         "closed_window_h": HORIZON_H,
         "as_of": now.isoformat(),
         "gate_quality": gate_quality,
         "payer_ratio": payer_ratio,
+        "capture_ratio": capture,
     }
     if key is not None:
         with _LOCK:
@@ -1221,13 +1230,100 @@ def causal_capture_ratio(now=None, ledger_paths=None, ohlcv_path=None,
             "as_of": now.isoformat()}
 
 
+def plate_capture_ratio(now=None, ledger_paths=None, ohlcv_path=None,
+                        limit=400):
+    """The Learning plate's median-payer capture, read-only.
+
+    Mirrors app._burial_hindsight's fill_model exactly: the last `limit`
+    suppression rows, first refusal per (pair, rot), spread and round-trip
+    fee priced in, payers only (peak >= 1.5%), and the lower-middle payer
+    chosen by capture.  The plate shows this value and the gate-learning
+    input / alpha fill scaling receive the same number.
+    """
+    now = _now_aware(now)
+    paths = ledger_paths or (ROOT / "popup_suppressions.jsonl",)
+    rows = []
+    for path in paths:
+        try:
+            with open(path, "r", encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        row = json.loads(line)
+                    except ValueError:
+                        continue
+                    if isinstance(row, dict):
+                        rows.append(row)
+        except OSError:
+            continue
+    rows = [r for r in rows if r.get("pair")][-int(limit):]
+    first = {}
+    for row in rows:
+        first.setdefault((str(row.get("pair")),
+                          str(row.get("rot") or "day")), row)
+    ohlcv = _load_ohlcv(ohlcv_path or OHLCV_PATH)
+    stats = []
+    for row in first.values():
+        ts = _parse_ts(row.get("ts"))
+        if ts is None:
+            continue
+        pair = str(row.get("pair"))
+        arr = ohlcv.get(pair) or ohlcv.get(pair.replace("/", ""))
+        if not arr:
+            continue
+        ts_list, highs, _lows, closes = arr
+        ts_ms = int(ts.timestamp() * 1000)
+        end_ms = ts_ms + HORIZON_H * 3_600_000
+        i = bisect_left(ts_list, ts_ms)
+        if i <= 0 or not closes[i - 1] or closes[i - 1] <= 0:
+            continue
+        pre = closes[i - 1]
+        hi = None
+        j = i
+        while j < len(ts_list) and ts_list[j] <= end_ms:
+            h = highs[j]
+            if hi is None or h > hi:
+                hi = h
+            j += 1
+        if hi is None:
+            continue
+        peak = (hi / pre - 1.0) * 100.0
+        fill_entry = pre * (1.0 + 0.001 * 0.5)
+        fill_exit = hi * (1.0 - 0.001 * 0.5)
+        fill = (fill_exit / fill_entry - 1.0) * 100.0 - 0.26
+        stats.append({"run": peak, "fill": max(fill, 0.0),
+                      "capture": (round(max(fill, 0.0) / peak, 2)
+                                  if peak > 0 else 0.0)})
+    pays = sorted((s for s in stats if s["run"] >= GOAL_PCT),
+                  key=lambda s: s["capture"])
+    rep = pays[(len(pays) - 1) // 2] if pays else None
+    if rep is None:
+        return {"available": False, "capture_ratio": 1.0,
+                "n_payers": 0, "median_capture": 0.0,
+                "median_run": 0.0, "median_fill_run": 0.0,
+                "as_of": now.isoformat(), "source": "learning_plate"}
+    return {"available": True,
+            "capture_ratio": round(float(rep["capture"]), 2),
+            "n_payers": len(pays),
+            "median_capture": round(float(rep["capture"]), 2),
+            "median_run": round(float(rep["run"]), 2),
+            "median_fill_run": round(float(rep["fill"]), 2),
+            "as_of": now.isoformat(), "source": "learning_plate"}
+
+
 def live_capture_ratio(now=None, ledger_paths=None, ohlcv_path=None):
-    """Live capture ratio: 1.0 unless capture_ratio_wired is ON."""
+    """Live capture ratio: 1.0 unless capture_ratio_wired is ON.
+
+    Uses the Learning plate's shown median-payer capture so the number
+    on screen is the ratio that scales the auto-adjust tuner.
+    """
     if not _dial_on("capture_ratio_wired"):
         return 1.0
     try:
-        doc = causal_capture_ratio(ledger_paths=ledger_paths,
-                                   ohlcv_path=ohlcv_path, now=now)
+        doc = plate_capture_ratio(now=now, ledger_paths=ledger_paths,
+                                  ohlcv_path=ohlcv_path)
         if not doc.get("available"):
             return 1.0
         return max(0.10, min(1.0, float(doc.get("capture_ratio") or 1.0)))

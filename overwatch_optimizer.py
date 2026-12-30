@@ -48,6 +48,8 @@ SIZE_MAX = 1.50
 GATE_QUALITY_CONF_STEP = 0.5
 GATE_QUALITY_SIZE_MULT = 0.9
 PAYER_RATIO_CONF_STEP = 0.5
+CAPTURE_RATIO_CONF_STEP = 0.5
+CAPTURE_RATIO_SIZE_FLOOR = 0.8
 RESULT_MIN_CLOSES = 3        # closes after a change before it is graded
 ADJUSTMENTS_KEPT = 500       # the state keeps its whole recent history
 STATE_FILE = Path(__file__).with_name("overwatch_state.json")
@@ -976,6 +978,18 @@ def apply_gate_learning_tune(conf, size, inputs=None, dials=None):
             f"window payer ratio low (EWMA upper {pr.get('ewma_upper')} "
             f"below bar {pr.get('bar')}): entry +{PAYER_RATIO_CONF_STEP:.1f} "
             f"pt, size x{mult:.2f}")
+    cr = inputs.get("capture_ratio") or {}
+    if dials.get("capture_ratio_wired") and cr.get("available"):
+        cap = max(0.10, min(1.0, float(cr.get("capture_ratio") or 1.0)))
+        if cap < 1.0:
+            tight = 1.0 - cap
+            conf = _clamp(conf + CAPTURE_RATIO_CONF_STEP * tight,
+                          CONFIDENCE_MIN, CONFIDENCE_MAX)
+            mult = max(CAPTURE_RATIO_SIZE_FLOOR, cap)
+            size = _clamp(size * mult, SIZE_MIN, SIZE_MAX)
+            notes.append(
+                f"median payer capture {cap:.0%} below 100%: entry "
+                f"+{CAPTURE_RATIO_CONF_STEP * tight:.2f} pt, size x{mult:.2f}")
     # READOUT GROUP (2026-12-21): each wired console field feeds the same
     # entry bar and size multiplier behind its own ON dial.  Dial OFF keeps
     # the exact old output.  The existing rails stay the only clamp.
