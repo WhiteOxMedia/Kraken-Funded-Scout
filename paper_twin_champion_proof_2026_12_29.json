@@ -1,0 +1,312 @@
+{
+ "created_at_utc": "2026-12-30T15:34:11+00:00",
+ "live_rule_state_now": {
+  "active_setting_family": "thrust",
+  "entry_filters": {
+   "avg_1h": "above",
+   "trend_5m": "down",
+   "spread_cap_pct": 2.5,
+   "cooldown_min": 60,
+   "hour_start": 0,
+   "hour_len": 24
+  },
+  "carries_entry_filters": true,
+  "filtered_rule": true,
+  "champion_path": "OFF",
+  "why": "racer_live.scan_once sets champ = None if filtered_rule; the active setting has filters, so the champion shortcut is off live",
+  "champion_state": {
+   "pair": "BNB/USD",
+   "source": "MOMENTUM",
+   "confidence": 79.0,
+   "entry_price": 460.93,
+   "ts": "2026-12-30T15:28:07.261990+00:00"
+  },
+  "racer_live_state": {
+   "open_pairs": [
+    "ZECUSD"
+   ],
+   "open_champion_reasons": [
+    false
+   ],
+   "pending_signals": 0
+  }
+ },
+ "twin_rule_state_now": {
+  "champion_path_enabled": false,
+  "filtered_rule": true,
+  "rule_state": "OFF (active_setting carries entry filters)",
+  "schedule_writes": 544,
+  "active_minutes": 0,
+  "matches_live_filter_gate": true
+ },
+ "champion_entries_same_window": {
+  "window_utc": [
+   "2026-12-25 01:04:28 UTC",
+   "2026-12-29 18:11:00 UTC"
+  ],
+  "window_note": "live racer log coverage on tape (starts 2026-12-25 01:04 UTC local midnight); live filters were added 2026-12-25 00:00 UTC",
+  "live_armed": [],
+  "live_armed_count": 0,
+  "twin_armed": [],
+  "twin_armed_count": 0,
+  "twin_champion_entries": 0,
+  "all_live_champion_entries_matched_same_coin_minute": true,
+  "all_live_racer_log_armed_count": 0,
+  "all_live_racer_log_armed_range_utc": [],
+  "disagreement": "none: live filtered -> champion OFF; twin filtered -> champion OFF"
+ },
+ "tournament": {
+  "blocks_run": 316,
+  "seconds": 190.0,
+  "bars": "1m tape aggregated to 200 1h candles per coin up to each live full-scan start; live TradingConfig (mtf/stability off) + live evaluate_strategy",
+  "live_momentum_champion_lines": 219,
+  "twin_momentum_coin_matches": 93,
+  "twin_momentum_confidence_matches": 54,
+  "twin_momentum_both_match": 43,
+  "live_champion_state_writes": 219,
+  "live_momentum_source_writes": 208,
+  "twin_champion_state_matches_momentum_source": 91,
+  "live_bounce_source_writes": 11,
+  "live_breakout_veto_blocks": 0,
+  "twin_breakout_veto_blocks": 0,
+  "unmatched_sample": [
+   {
+    "scan": "2026-12-27 00:30",
+    "live_mom": "SUI",
+    "live_conf": 66.0,
+    "twin_mom": "ETHUSD",
+    "twin_conf": 84.0,
+    "live_champ": "SUI",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 00:46",
+    "live_mom": "SOL",
+    "live_conf": 74.0,
+    "twin_mom": "ZECUSD",
+    "twin_conf": 79.0,
+    "live_champ": "SOL",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 01:32",
+    "live_mom": "SOL",
+    "live_conf": 74.0,
+    "twin_mom": "BTCUSD",
+    "twin_conf": 79.0,
+    "live_champ": "SOL",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 02:33",
+    "live_mom": "AAVE",
+    "live_conf": 71.0,
+    "twin_mom": "AVAXUSD",
+    "twin_conf": 84.0,
+    "live_champ": "AAVE",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 02:48",
+    "live_mom": "BNB",
+    "live_conf": 79.0,
+    "twin_mom": "AVAXUSD",
+    "twin_conf": 84.0,
+    "live_champ": "BNB",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 03:49",
+    "live_mom": "HBAR",
+    "live_conf": 71.0,
+    "twin_mom": "BTCUSD",
+    "twin_conf": 79.0,
+    "live_champ": "HBAR",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 04:51",
+    "live_mom": "SOL",
+    "live_conf": 79.0,
+    "twin_mom": "AVAXUSD",
+    "twin_conf": 79.0,
+    "live_champ": "SOL",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 06:54",
+    "live_mom": "TRX",
+    "live_conf": 92.0,
+    "twin_mom": "INJUSD",
+    "twin_conf": 77.0,
+    "live_champ": "TRX",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 07:09",
+    "live_mom": "NEAR",
+    "live_conf": 72.0,
+    "twin_mom": "NEARUSD",
+    "twin_conf": 84.0,
+    "live_champ": "NEAR",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 07:25",
+    "live_mom": "NEAR",
+    "live_conf": 92.0,
+    "twin_mom": "NEARUSD",
+    "twin_conf": 84.0,
+    "live_champ": "NEAR",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 08:17",
+    "live_mom": "PUMP",
+    "live_conf": 84.0,
+    "twin_mom": "PUMPUSD",
+    "twin_conf": 92.0,
+    "live_champ": "PUMP",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 09:50",
+    "live_mom": "BNB",
+    "live_conf": 64.0,
+    "twin_mom": "ARBUSD",
+    "twin_conf": 57.8,
+    "live_champ": "BNB",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 09:57",
+    "live_mom": "HYPE",
+    "live_conf": 84.0,
+    "twin_mom": "ARBUSD",
+    "twin_conf": 57.8,
+    "live_champ": "HYPE",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 10:37",
+    "live_mom": "HYPE",
+    "live_conf": 79.0,
+    "twin_mom": "HYPEUSD",
+    "twin_conf": 84.0,
+    "live_champ": "HYPE",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 10:44",
+    "live_mom": "HYPE",
+    "live_conf": 79.0,
+    "twin_mom": "HYPEUSD",
+    "twin_conf": 84.0,
+    "live_champ": "HYPE",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 11:36",
+    "live_mom": "BNB",
+    "live_conf": 84.0,
+    "twin_mom": "LINKUSD",
+    "twin_conf": 92.0,
+    "live_champ": "BNB",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 11:49",
+    "live_mom": "BTC",
+    "live_conf": 97.0,
+    "twin_mom": "LINKUSD",
+    "twin_conf": 92.0,
+    "live_champ": "BTC",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 11:57",
+    "live_mom": "BTC",
+    "live_conf": 97.0,
+    "twin_mom": "LINKUSD",
+    "twin_conf": 92.0,
+    "live_champ": "BTC",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 12:18",
+    "live_mom": "AVAX",
+    "live_conf": 54.0,
+    "twin_mom": null,
+    "twin_conf": null,
+    "live_champ": "AVAX",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 12:31",
+    "live_mom": "ONDO",
+    "live_conf": 92.0,
+    "twin_mom": "ONDOUSD",
+    "twin_conf": 89.0,
+    "live_champ": "ONDO",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 12:43",
+    "live_mom": "ONDO",
+    "live_conf": 92.0,
+    "twin_mom": "ONDOUSD",
+    "twin_conf": 89.0,
+    "live_champ": "ONDO",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 12:55",
+    "live_mom": "ONDO",
+    "live_conf": 92.0,
+    "twin_mom": "ONDOUSD",
+    "twin_conf": 89.0,
+    "live_champ": "ONDO",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 13:06",
+    "live_mom": "TAO",
+    "live_conf": 64.0,
+    "twin_mom": null,
+    "twin_conf": null,
+    "live_champ": "TAO",
+    "live_source": "BOUNCE"
+   },
+   {
+    "scan": "2026-12-27 13:28",
+    "live_mom": "BNB",
+    "live_conf": 87.0,
+    "twin_mom": "BNBUSD",
+    "twin_conf": 76.0,
+    "live_champ": "BNB",
+    "live_source": "MOMENTUM"
+   },
+   {
+    "scan": "2026-12-27 13:39",
+    "live_mom": "BNB",
+    "live_conf": 87.0,
+    "twin_mom": "BNBUSD",
+    "twin_conf": 76.0,
+    "live_champ": "BNB",
+    "live_source": "MOMENTUM"
+   }
+  ],
+  "bounce_note": "Live full tournaments also run the bounce tournament on yesterday's Kraken losers and head-to-head it against the momentum champion. The twin proof runs the momentum crown on the same bars; bounce-source writes are reported separately (not modelled because the loser universe ticker fetch is not in the tape)."
+ },
+ "separate_paper_forward_rule71_evidence": {
+  "note": "Isolated paper-forward process using racer_live code, NOT the live racer process and NOT counted as live-side armed entries.",
+  "champion_armed_lines": 1498,
+  "range_local": [
+   "2026-12-22 08:14:32",
+   "2026-12-25 00:53:47"
+  ]
+ },
+ "paper": true,
+ "sent": false,
+ "phone_push": false
+}

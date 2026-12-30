@@ -1,0 +1,516 @@
+{
+ "created_at_utc": "2026-12-30T15:27:47+00:00",
+ "coverage": {
+  "tape_start_utc": "2026-08-13 00:00:00 UTC",
+  "tape_end_utc": "2026-12-29 18:11:00 UTC",
+  "covered_segments": [
+   {
+    "name": "pre_hold_popups",
+    "start_utc": "2026-09-21 21:08:40 UTC",
+    "end_utc": "2026-11-25 02:49:36 UTC",
+    "picks": 2656
+   },
+   {
+    "name": "scanner_logs_and_alert_journal",
+    "start_utc": "2026-12-17 16:31:00 UTC",
+    "end_utc": "2026-12-29 15:44:31 UTC",
+    "picks": 1001
+   }
+  ],
+  "uncovered_gap_utc": [
+   "2026-11-25 02:50:00 UTC",
+   "2026-12-17 16:30:00 UTC"
+  ],
+  "uncovered_reason": "Scout Pro hold (Nov 25) hid BUY popups until the push figure; scanner.log rotation only reaches Dec 16 (zero picks Dec 16); no complete pick journal exists for Nov 25-Dec 16.",
+  "before_first_record": "Tape starts 2026-08-13; no real pick record before 2026-09-21 21:08:40 UTC. Must be cut from any proven window."
+ },
+ "record_inventory": [
+  {
+   "record": "scout_alert_times.jsonl",
+   "rows": 208,
+   "rows_in_tape": 206,
+   "range_utc": [
+    "2026-12-27 07:01:02 UTC",
+    "2026-12-30 00:23:25 UTC"
+   ],
+   "kind": "pick + push journal (exact pick_ts, pick_price, needed_pct)"
+  },
+  {
+   "record": "popups.jsonl scanner BUY popups pre-hold",
+   "rows": 2658,
+   "rows_in_tape": 2656,
+   "range_utc": [
+    "2026-09-21 21:08:40 UTC",
+    "2026-11-25 02:49:36 UTC"
+   ],
+   "kind": "pick (immediate BUY popup before Nov 25 hold); no push threshold recorded",
+   "unsupported_coins": 2
+  },
+  {
+   "record": "popups.jsonl scanner BUY popups after Nov 25 hold",
+   "rows": 317,
+   "kind": "popup/push qualification ledger (hold hides popups until push figure) \u2014 not a complete pick set"
+  },
+  {
+   "record": "scanner.log.2026-12-16..29 BUY NOW HELD",
+   "rows": 995,
+   "rows_in_tape": 993,
+   "rows_added_after_alert_dedupe": 795,
+   "duplicates_of_alert_within_300s": 198,
+   "rows_after_tape_end": 2,
+   "range_utc": [
+    "2026-12-17 16:31:00 UTC",
+    "2026-12-29 15:44:00 UTC"
+   ],
+   "added_range_utc": [
+    "2026-12-17 16:31:00 UTC",
+    "2026-12-27 14:43:00 UTC"
+   ],
+   "kind": "real scanner picks at minute resolution; push threshold not recorded before Dec 27"
+  },
+  {
+   "record": "contest_gate_log.jsonl",
+   "rows": 4101,
+   "range_utc": [
+    "2026-11-15 14:22:39 UTC",
+    "2026-12-30 15:25:13 UTC"
+   ],
+   "kind": "breakout gate decision journal (routes standard/champion/mover-bridge), not a complete pick set; days Nov 15 and Dec 21-30 only"
+  },
+  {
+   "record": "contest_trades.jsonl signal_simulation",
+   "rows": 189,
+   "rows_with_popup_ts": 142,
+   "rows_with_popup_ts_in_tape": 140,
+   "popup_ts_range_utc": [
+    "2026-12-27 07:01:02 UTC",
+    "2026-12-30 00:23:25 UTC"
+   ],
+   "kind": "trade rows; only Dec 27+ rows carry popup_ts/pick_price; earlier rows have push_ts only"
+  }
+ ],
+ "excluded_real_popups": [
+  {
+   "coin": "TESTMIRA",
+   "ts_utc": "2026-10-09 18:27:44 UTC"
+  },
+  {
+   "coin": "TESTMIRA",
+   "ts_utc": "2026-10-09 18:29:41 UTC"
+  }
+ ],
+ "pick_source": "real live pick records (pre-hold popups Sep21-Nov24, scanner BUY NOW HELD logs Dec17-26, alert journal Dec27-29) in covered segments; old racer_live.signal_strength fallback outside",
+ "live_pick_overlay": {
+  "enabled": true,
+  "sources": [
+   "C:\\Users\\birds\\Workspace\\kraken_scout\\scout_alert_times.jsonl",
+   "C:\\Users\\birds\\Workspace\\kraken_scout\\popups.jsonl",
+   "scanner.log.2026-12-16..29"
+  ],
+  "segments": [
+   {
+    "name": "pre_hold_popups",
+    "start_g": 57428,
+    "end_g": 149930,
+    "picks": 2656
+   },
+   {
+    "name": "scanner_logs_and_alert_journal",
+    "start_g": 182431,
+    "end_g": 199811,
+    "picks": 1001
+   }
+  ],
+  "pick_start_g": 57428,
+  "pick_end_g": 199665,
+  "start_ts": 1790024880,
+  "end_ts": 1798559100,
+  "journal_popups": 208,
+  "alert_picks_in_tape": 206,
+  "scanner_log_picks_seen": 993,
+  "scanner_log_duplicates_of_alert": 198,
+  "scanner_log_picks_added": 795,
+  "popup_picks_seen_in_tape": 2656,
+  "popup_picks_added": 2656,
+  "popup_unsupported_coins": 2,
+  "overlay_picks": 3657,
+  "overlay_pushed": 183,
+  "overlay_unfilled": 21,
+  "overlay_open_at_tape_end": 2,
+  "pick_only_records": 3451,
+  "historical_thresholds": {
+   "0.25": 59,
+   "0.05": 145,
+   "0.06": 2
+  },
+  "same_minute_push": 0
+ },
+ "pick_set": {
+  "real_popups": 3657,
+  "twin_picks": 3657,
+  "matched_picks_exact_coin_and_minute": 3657,
+  "distinct_pair_minute_keys": 3650,
+  "missed_real_picks": 0,
+  "invented_twin_picks": 0,
+  "pick_multiset_equal": true,
+  "by_source": {
+   "live_popups_pre_hold": {
+    "real": 2656,
+    "twin": 2656,
+    "matched": 2656,
+    "missed": 0,
+    "invented": 0,
+    "pick_utc_min": "2026-09-21 21:08:40 UTC",
+    "pick_utc_max": "2026-11-25 02:49:36 UTC"
+   },
+   "scanner_log_buy_now_held": {
+    "real": 795,
+    "twin": 795,
+    "matched": 795,
+    "missed": 0,
+    "invented": 0,
+    "pick_utc_min": "2026-12-17 16:31:00 UTC",
+    "pick_utc_max": "2026-12-27 14:43:00 UTC"
+   },
+   "live_scout_alert_times": {
+    "real": 206,
+    "twin": 206,
+    "matched": 206,
+    "missed": 0,
+    "invented": 0,
+    "pick_utc_min": "2026-12-27 07:01:02 UTC",
+    "pick_utc_max": "2026-12-29 15:44:31 UTC"
+   }
+  }
+ },
+ "push_replay_on_same_picks": {
+  "window_utc": [
+   "2026-12-27 07:01:00 UTC",
+   "2026-12-29 18:11:00 UTC"
+  ],
+  "note": "Only the alert journal (Dec 27+) records pick_price and needed_pct. Pre-Dec-27 pick records are pick-level only; no push threshold was journaled.",
+  "real_pushed": 161,
+  "real_unfilled": 45,
+  "twin_pushed_on_real_pushed": 160,
+  "real_pushed_missed_by_twin": 1,
+  "twin_pushed_on_real_unfilled_extra": 23,
+  "matched_exact_minute": 89,
+  "matched_within_1_minute": 143,
+  "minute_delta_twin_minus_real": {
+   "median": 0.0,
+   "mean": -1.363,
+   "min": -104,
+   "max": 5,
+   "hist": {
+    "-104": 1,
+    "-37": 1,
+    "-19": 1,
+    "-18": 1,
+    "-14": 1,
+    "-11": 1,
+    "-9": 1,
+    "-7": 1,
+    "-5": 1,
+    "-4": 2,
+    "-3": 3,
+    "-2": 1,
+    "-1": 18,
+    "0": 89,
+    "1": 36,
+    "2": 1,
+    "5": 1
+   }
+  },
+  "price_abs_diff_pct": {
+   "median": 0.0,
+   "mean": 0.108,
+   "max": 9.86708
+  },
+  "top_price_gaps": [
+   {
+    "pair": "PNUT/USD",
+    "popup_utc": "2026-12-27 07:01:02 UTC",
+    "real_push_price": 0.01956,
+    "twin_push_price": 0.01763,
+    "price_diff_pct": -9.8671,
+    "minute_delta": 0
+   },
+   {
+    "pair": "WIF/USD",
+    "popup_utc": "2026-12-28 16:14:04 UTC",
+    "real_push_price": 0.1089,
+    "twin_push_price": 0.1083,
+    "price_diff_pct": -0.551,
+    "minute_delta": 0
+   },
+   {
+    "pair": "ALGO/USD",
+    "popup_utc": "2026-12-27 11:14:46 UTC",
+    "real_push_price": 0.11029,
+    "twin_push_price": 0.1099141,
+    "price_diff_pct": -0.3408,
+    "minute_delta": -18
+   },
+   {
+    "pair": "ZEC/USD",
+    "popup_utc": "2026-12-29 00:02:16 UTC",
+    "real_push_price": 816.4,
+    "twin_push_price": 819.17999268,
+    "price_diff_pct": 0.3405,
+    "minute_delta": -5
+   },
+   {
+    "pair": "GRASS/USD",
+    "popup_utc": "2026-12-29 07:32:05 UTC",
+    "real_push_price": 0.3069,
+    "twin_push_price": 0.30790001,
+    "price_diff_pct": 0.3258,
+    "minute_delta": 1
+   },
+   {
+    "pair": "CRV/USD",
+    "popup_utc": "2026-12-28 13:02:27 UTC",
+    "real_push_price": 0.12877,
+    "twin_push_price": 0.12836415,
+    "price_diff_pct": -0.3152,
+    "minute_delta": 0
+   },
+   {
+    "pair": "XPL/USD",
+    "popup_utc": "2026-12-28 22:50:08 UTC",
+    "real_push_price": 0.02326,
+    "twin_push_price": 0.02319,
+    "price_diff_pct": -0.3009,
+    "minute_delta": -11
+   },
+   {
+    "pair": "XPL/USD",
+    "popup_utc": "2026-12-28 11:33:18 UTC",
+    "real_push_price": 0.02322,
+    "twin_push_price": 0.02316,
+    "price_diff_pct": -0.2584,
+    "minute_delta": 0
+   }
+  ],
+  "missed_detail": [
+   {
+    "pair": "SOL/USD",
+    "popup_utc": "2026-12-27 16:42:18 UTC",
+    "real_push_utc": "2026-12-27 16:42:18 UTC",
+    "popup_to_push_seconds": 0.093,
+    "needed_pct": 0.25,
+    "twin_outcome": "unfilled",
+    "reason": "real push happened in the same minute as the popup; twin push search starts at the next 1m bar and tape never re-triggered inside TTL"
+   }
+  ],
+  "extra_push_detail": [
+   {
+    "pair": "HYPE/USD",
+    "popup_utc": "2026-12-27 17:01:23 UTC",
+    "needed_pct": 0.25,
+    "twin_push_utc": "2026-12-27 17:49:00 UTC",
+    "twin_push_price": 69.86000061,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "PUMP/USD",
+    "popup_utc": "2026-12-27 20:58:19 UTC",
+    "needed_pct": 0.25,
+    "twin_push_utc": "2026-12-27 21:00:00 UTC",
+    "twin_push_price": 0.00341,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "S/USD",
+    "popup_utc": "2026-12-27 22:37:44 UTC",
+    "needed_pct": 0.25,
+    "twin_push_utc": "2026-12-27 22:47:00 UTC",
+    "twin_push_price": 0.02549,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "S/USD",
+    "popup_utc": "2026-12-27 22:49:41 UTC",
+    "needed_pct": 0.25,
+    "twin_push_utc": "2026-12-27 22:50:00 UTC",
+    "twin_push_price": 0.02549,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "BCH/USD",
+    "popup_utc": "2026-12-28 02:52:26 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-28 03:50:00 UTC",
+    "twin_push_price": 183.88000488,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "TIA/USD",
+    "popup_utc": "2026-12-28 11:21:15 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-28 11:22:00 UTC",
+    "twin_push_price": 0.23100001,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "S/USD",
+    "popup_utc": "2026-12-28 16:22:06 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-28 16:32:00 UTC",
+    "twin_push_price": 0.02456,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "S/USD",
+    "popup_utc": "2026-12-28 16:38:06 UTC",
+    "needed_pct": 0.06,
+    "twin_push_utc": "2026-12-28 16:39:00 UTC",
+    "twin_push_price": 0.02461,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "OP/USD",
+    "popup_utc": "2026-12-28 14:55:45 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-28 18:57:00 UTC",
+    "twin_push_price": 0.05984,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "JTO/USD",
+    "popup_utc": "2026-12-28 15:43:47 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-28 21:24:00 UTC",
+    "twin_push_price": 0.1665,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "MOODENG/USD",
+    "popup_utc": "2026-12-28 15:47:29 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-28 21:27:00 UTC",
+    "twin_push_price": 0.02325,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "ALGO/USD",
+    "popup_utc": "2026-12-28 20:26:36 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-28 22:36:00 UTC",
+    "twin_push_price": 0.10602,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "FIL/USD",
+    "popup_utc": "2026-12-28 20:47:47 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-28 21:16:00 UTC",
+    "twin_push_price": 0.41429999,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "S/USD",
+    "popup_utc": "2026-12-28 21:00:45 UTC",
+    "needed_pct": 0.06,
+    "twin_push_utc": "2026-12-28 21:16:00 UTC",
+    "twin_push_price": 0.02479,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "SOL/USD",
+    "popup_utc": "2026-12-29 01:56:43 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-29 01:57:00 UTC",
+    "twin_push_price": 59.95999908,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "ADA/USD",
+    "popup_utc": "2026-12-29 02:46:10 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-29 03:03:00 UTC",
+    "twin_push_price": 0.124349,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "GRASS/USD",
+    "popup_utc": "2026-12-29 07:52:35 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-29 08:05:00 UTC",
+    "twin_push_price": 0.30700001,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "PENGU/USD",
+    "popup_utc": "2026-12-29 08:47:04 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-29 09:25:00 UTC",
+    "twin_push_price": 0.003249,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "FIL/USD",
+    "popup_utc": "2026-12-29 10:41:43 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-29 11:24:00 UTC",
+    "twin_push_price": 0.43430001,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "PENGU/USD",
+    "popup_utc": "2026-12-29 13:14:13 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-29 13:15:00 UTC",
+    "twin_push_price": 0.003333,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "PENGU/USD",
+    "popup_utc": "2026-12-29 13:16:32 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-29 13:47:00 UTC",
+    "twin_push_price": 0.003342,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "JTO/USD",
+    "popup_utc": "2026-12-29 14:54:14 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-29 15:04:00 UTC",
+    "twin_push_price": 0.17422999,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   },
+   {
+    "pair": "PENGU/USD",
+    "popup_utc": "2026-12-29 15:34:15 UTC",
+    "needed_pct": 0.05,
+    "twin_push_utc": "2026-12-29 15:53:00 UTC",
+    "twin_push_price": 0.00345573,
+    "reason": "real live pick stayed unfilled; twin tape bar high crossed the trigger"
+   }
+  ]
+ },
+ "contest_trades": {
+  "unique_push_rows": 154,
+  "by_entry_source": {
+   "racer_live_push_price": {
+    "unique_pushes": 14,
+    "note": "Separate racer_live thrust/hump entries, not scanner alert popups; twin pick map follows scanner alerts, so these are outside the pick overlay."
+   },
+   "signal_simulation": {
+    "unique_pushes": 140,
+    "matched_twin_exact_minute": 79
+   }
+  }
+ },
+ "pnuts_feed_gap": {
+  "real_racer_entry_2026_12_27_15_40_utc": 0.02045,
+  "tape_1m_bar_close_15_39_to_15_55_utc": 0.022,
+  "tape_px_series_at_15_39_to_15_55_utc": 0.02045,
+  "gap_pct_tape_bar_vs_real_entry": 7.5795,
+  "split": "Local DB ohlcv1m/tape OHLC bars are flat 0.022 with volume 0 from 15:34-15:59 UTC. The live racer saw 0.02045 (matches tape PX last volume-backed price), not the flat OHLC close. Racer log confirms entry 0.02045 at 08:40 local and a data-gap warning for 15:39Z. So the tape bar feed and the live racer entry feed are not the same series."
+ },
+ "paper": true,
+ "sent": false,
+ "phone_push": false
+}

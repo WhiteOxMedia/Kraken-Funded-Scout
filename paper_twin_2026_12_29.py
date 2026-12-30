@@ -29,6 +29,7 @@ import math
 import multiprocessing as mp
 import os
 import random
+import re
 import shutil
 import sqlite3
 import statistics
@@ -37,7 +38,7 @@ import tempfile
 import time
 import traceback
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from multiprocessing import shared_memory
 from pathlib import Path
 
@@ -65,6 +66,9 @@ CACHE_META = SB / "paper_twin_2026_12_29_cache_meta.json"
 
 LIVE_CFG_PATH = LIVE / "racer_config.json"
 LIVE_DB = LIVE / "ohlcv_cache.db"
+LIVE_ALERT_TIMES = LIVE / "scout_alert_times.jsonl"
+LIVE_POPUPS = LIVE / "popups.jsonl"
+LIVE_SCANNER_LOG_GLOB = "scanner.log.2026-12-*"
 OLD_COST_JSON = SB / "paper_ladder_livematch_2026_12_29.json"
 PRIOR_SETTLED = SB / "paper_ladder_settled_2026_12_29.json"
 PRIOR_LADDER6 = SB / "paper_ladder_rules6_2026_12_29.json"
@@ -225,6 +229,295 @@ def _find_push_bar(bs, O, H, ci, pick_g, ref_price, need, n_total):
     return None
 
 
+def _live_pick_overlay(START_TS, N0, O, H, C, PX, bs):
+    """Replay every real live pick record that can be placed on the tape.
+
+    Sources (no invented history):
+      - popups.jsonl scanner BUY popups before the Nov 25 Scout Pro hold
+        (2026-09-21 21:08 UTC -> 2026-11-25 02:49 UTC); pick-level only, no
+        recorded push threshold;
+      - scanner.log.2026-12-16..29 BUY NOW HELD lines (2026-12-17 16:31 UTC ->
+        tape end); pick-level only before Dec 27;
+      - scout_alert_times.jsonl (2026-12-27 07:01 UTC -> tape end); exact
+        pick price and needed_pct, full push replay.
+
+    The Nov 25 -> Dec 17 segment has no complete pick journal (the hold hides
+    popups until the push figure) and is not covered here.
+    """
+    cov_end = int(START_TS) + int(N0) * 60
+    records = []
+    need_by_pair = {}
+    same_minute = 0
+    alert_rows = []
+    alert_times = defaultdict(list)
+    if LIVE_ALERT_TIMES.exists():
+        for line in LIVE_ALERT_TIMES.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if r.get("popup_ts"):
+                alert_rows.append(r)
+                coin = str(r.get("coin") or "").upper() or str(r.get("pair") or "").upper().split("/")[0]
+                alert_times[coin].append(datetime.fromisoformat(r["popup_ts"]).timestamp())
+    for r in alert_rows:
+        pick_ts = datetime.fromisoformat(r["popup_ts"]).timestamp()
+        if not (int(START_TS) <= pick_ts < cov_end):
+            continue
+        pair = str(r.get("pair") or "").upper()
+        coin = str(r.get("coin") or "").upper()
+        if not coin:
+            coin = pair.split("/")[0]
+        db = ("XDGUSD" if coin == "DOGE" else coin + "USD")
+        ci = CI.get(db)
+        if ci is None:
+            continue
+        g = int((pick_ts - START_TS) // 60)
+        if g < 1 or g >= int(N0):
+            continue
+        ref = float(r.get("pick_price") or 0.0)
+        if ref <= 0.0:
+            ref = float(C[ci, g])
+        need = r.get("needed_pct")
+        if need is None:
+            need = bs._pick_timing_for(pair).get("push_move_pct") or bs._scout_push_move_pct()
+        need = float(need)
+        strength = 0.05
+        if g >= 24 and float(C[ci, g - 24]) > 0.0 and float(PX[ci, g]) > 0.0:
+            strength = max(0.05, float(PX[ci, g]) / float(C[ci, g - 24]) - 1.0)
+        rec = {
+            "pair": pair, "db": db, "ci": int(ci),
+            "pick_g": int(g), "pick_ts": int(START_TS) + int(g) * 60,
+            "pick_price": float(ref), "strength": float(strength),
+            "needed_pct": need, "used": "live_alert",
+            "source": "live_scout_alert_times",
+            "live_outcome": str(r.get("outcome") or ""),
+        }
+        hit = _find_push_bar(bs, O, H, int(ci), int(g), float(ref), need, int(N0))
+        if hit is None:
+            ttl_bars = int(float(bs._PENDING_BUY_TTL_S) // 60)
+            rec["outcome"] = ("open_at_tape_end" if int(g) + ttl_bars >= int(N0)
+                              else "unfilled")
+        else:
+            g2, push_px, trigger = hit
+            rec.update({
+                "outcome": "pushed", "push_g": int(g2),
+                "push_ts": int(START_TS) + int(g2) * 60,
+                "push_price": float(push_px), "trigger_price": float(trigger),
+            })
+            if int(g2) == int(g):
+                same_minute += 1
+        records.append(rec)
+        need_by_pair[pair] = need
+
+    # Scanner log picks (BUY NOW HELD).  Log timestamps are local MST UTC-7.
+    local_mst = timezone(-timedelta(hours=7))
+    log_all = 0
+    log_dup = 0
+    log_added = 0
+    log_files = sorted(LIVE.glob(LIVE_SCANNER_LOG_GLOB))
+    for fn in log_files:
+        mday = re.search(r"(\d{4}-\d{2}-\d{2})$", fn.name)
+        if not mday:
+            continue
+        day_s = mday.group(1)
+        for line in fn.read_text(encoding="utf-8", errors="ignore").splitlines():
+            if "BUY NOW HELD" not in line:
+                continue
+            mm = re.search(r"^(\d\d):(\d\d) (AM|PM).*BUY NOW HELD.*?: ([A-Z0-9]+)/USD", line)
+            if not mm:
+                continue
+            h = int(mm.group(1)) % 12 + (12 if mm.group(3) == "PM" else 0)
+            try:
+                dt_log = datetime.fromisoformat(f"{day_s}T{h:02d}:{mm.group(2)}:00").replace(tzinfo=local_mst)
+            except ValueError:
+                continue
+            ts_log = int(dt_log.timestamp())
+            if not (int(START_TS) <= ts_log < cov_end):
+                continue
+            coin = mm.group(4).upper()
+            db = ("XDGUSD" if coin == "DOGE" else coin + "USD")
+            ci = CI.get(db)
+            if ci is None:
+                continue
+            log_all += 1
+            ats = alert_times.get(coin) or []
+            if any(abs(ts_log - a) <= 300 for a in ats):
+                log_dup += 1
+                continue
+            g = int((ts_log - START_TS) // 60)
+            if g < 1 or g >= int(N0):
+                continue
+            records.append({
+                "pair": _pair_display_from_db(db), "db": db, "ci": int(ci),
+                "pick_g": int(g), "pick_ts": int(START_TS) + int(g) * 60,
+                "pick_price": 0.0, "strength": 0.05,
+                "needed_pct": None, "used": "scanner_log_pick",
+                "source": "scanner_log_buy_now_held",
+                "outcome": "pick_only_no_push_threshold",
+            })
+            log_added += 1
+
+    # Pre-hold popup ledger (BUY popups were immediate picks before Nov 25).
+    pop_all = 0
+    pop_added = 0
+    pop_unsupported = 0
+    pop_cutoff = datetime(2026, 11, 25, 0, 0, tzinfo=local_mst).timestamp()
+    if LIVE_POPUPS.exists():
+        for line in LIVE_POPUPS.read_text(encoding="utf-8", errors="ignore").splitlines():
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            title = str(r.get("title") or "")
+            if r.get("kind") != "BUY" or not title.startswith("🟢 BUY"):
+                continue
+            try:
+                ts_pop = datetime.fromisoformat(str(r.get("ts"))).timestamp()
+            except Exception:
+                continue
+            if ts_pop >= pop_cutoff:
+                continue
+            mc = re.match(r"^🟢 BUY ([A-Z0-9]+)", title)
+            if not mc:
+                continue
+            coin = mc.group(1).upper()
+            db = ("XDGUSD" if coin == "DOGE" else coin + "USD")
+            ci = CI.get(db)
+            if ci is None:
+                pop_unsupported += 1
+                continue
+            if not (int(START_TS) <= ts_pop < cov_end):
+                continue
+            pop_all += 1
+            g = int((ts_pop - START_TS) // 60)
+            if g < 1 or g >= int(N0):
+                continue
+            pm = re.search(r"ENTER: .*? at \$([0-9.eE+-]+)", str(r.get("text") or ""))
+            price = float(pm.group(1)) if pm else None
+            records.append({
+                "pair": _pair_display_from_db(db), "db": db, "ci": int(ci),
+                "pick_g": int(g), "pick_ts": int(START_TS) + int(g) * 60,
+                "pick_price": price, "strength": 0.05,
+                "needed_pct": None, "used": "popup_pick_pre_hold",
+                "source": "live_popups_pre_hold",
+                "outcome": "pick_only_no_push_threshold",
+            })
+            pop_added += 1
+
+    records.sort(key=lambda r: (int(r["pick_g"]), int(r["ci"])))
+    # Covered segments: pre-hold popups, and scanner logs + alert journal.
+    pop_gs = [int(r["pick_g"]) for r in records
+              if r.get("source") == "live_popups_pre_hold"]
+    late_gs = [int(r["pick_g"]) for r in records
+               if r.get("source") in ("scanner_log_buy_now_held", "live_scout_alert_times")]
+    segments = []
+    if pop_gs:
+        segments.append({
+            "name": "pre_hold_popups",
+            "start_g": int(min(pop_gs)), "end_g": int(max(pop_gs) + 1),
+            "picks": sum(1 for r in records if r.get("source") == "live_popups_pre_hold"),
+        })
+    if late_gs:
+        segments.append({
+            "name": "scanner_logs_and_alert_journal",
+            "start_g": int(min(late_gs)), "end_g": int(N0),
+            "picks": sum(1 for r in records if r.get("source") in
+                         ("scanner_log_buy_now_held", "live_scout_alert_times")),
+        })
+    ranges = [(s["start_g"], s["end_g"]) for s in segments]
+    if not records:
+        return [], {}, [], {"enabled": False, "reason": "no live pick records"}
+    stats = {
+        "enabled": True,
+        "sources": [str(LIVE_ALERT_TIMES), str(LIVE_POPUPS), "scanner.log.2026-12-16..29"],
+        "segments": segments,
+        "pick_start_g": int(min(int(r["pick_g"]) for r in records)),
+        "pick_end_g": int(max(int(r["pick_g"]) for r in records) + 1),
+        "start_ts": int(START_TS) + int(min(int(r["pick_g"]) for r in records)) * 60,
+        "end_ts": int(START_TS) + int(max(int(r["pick_g"]) for r in records) + 1) * 60,
+        "journal_popups": len(alert_rows),
+        "alert_picks_in_tape": sum(1 for r in records if r.get("source") == "live_scout_alert_times"),
+        "scanner_log_picks_seen": log_all,
+        "scanner_log_duplicates_of_alert": log_dup,
+        "scanner_log_picks_added": log_added,
+        "popup_picks_seen_in_tape": pop_all,
+        "popup_picks_added": pop_added,
+        "popup_unsupported_coins": pop_unsupported,
+        "overlay_picks": len(records),
+        "overlay_pushed": sum(1 for x in records if x.get("outcome") == "pushed"),
+        "overlay_unfilled": sum(1 for x in records if x.get("outcome") == "unfilled"),
+        "overlay_open_at_tape_end": sum(1 for x in records if x.get("outcome") == "open_at_tape_end"),
+        "pick_only_records": sum(1 for x in records if x.get("outcome") == "pick_only_no_push_threshold"),
+        "historical_thresholds": dict(Counter(str(x["needed_pct"]) for x in records
+                                               if x.get("needed_pct") is not None)),
+        "same_minute_push": same_minute,
+    }
+    return records, need_by_pair, ranges, stats
+
+
+def _champion_schedule_from_logs():
+    """Read the live scanner's CHAMPION STATE write lines (Dec 21 -> now).
+
+    This is the live champion timeline (the tournament winner the racer
+    loads from champion_state.json).  The twin tournament proof checks the
+    momentum pick independently on the same 1h bars.
+    """
+    local_mst = timezone(-timedelta(hours=7))
+    writes = []
+    for fn in sorted(LIVE.glob("scanner.log.2026-12-*")):
+        mday = re.search(r"(\d{4}-\d{2}-\d{2})$", fn.name)
+        if not mday:
+            continue
+        day_s = mday.group(1)
+        mom_coin = None
+        mom_conf = 0.0
+        cvc_confs = {}
+        for line in fn.read_text(encoding="utf-8", errors="ignore").splitlines():
+            mt = re.match(r"^(\d\d):(\d\d) (AM|PM)", line)
+            if not mt:
+                continue
+            h = int(mt.group(1)) % 12 + (12 if mt.group(3) == "PM" else 0)
+            try:
+                ts_utc = datetime.fromisoformat(
+                    f"{day_s}T{h:02d}:{mt.group(2)}:00").replace(tzinfo=local_mst).timestamp()
+            except ValueError:
+                continue
+            if "Full tournament (" in line:
+                mom_coin = None; mom_conf = 0.0; cvc_confs = {}
+                continue
+            mm = re.search(r"Momentum Champion: buy ([A-Z0-9]+) \((\d+)%\)", line)
+            if mm:
+                mom_coin = mm.group(1).upper(); mom_conf = float(mm.group(2))
+                continue
+            mc = re.search(r"Champion vs Champion:.*?([A-Z0-9]+) buy\((\d+)%\)", line)
+            if mc:
+                cvc_confs[mc.group(1).upper()] = float(mc.group(2))
+                continue
+            mw = re.search(r"CHAMPION STATE: wrote ([A-Z0-9]+) \((MOMENTUM|BOUNCE)\)", line)
+            if not mw:
+                continue
+            coin = mw.group(1).upper(); src = mw.group(2).upper()
+            db = ("XDGUSD" if coin == "DOGE" else coin + "USD")
+            ci = CI.get(db)
+            if ci is None:
+                continue
+            conf = mom_conf if (src == "MOMENTUM" and coin == mom_coin) else cvc_confs.get(coin, mom_conf if coin == mom_coin else 0.0)
+            writes.append({
+                "pair": _pair_display_from_db(db), "db": db, "ci": int(ci),
+                "source": src, "confidence": float(conf),
+                "entry_price": None, "ts": int(ts_utc),
+                "ts_iso": datetime.fromtimestamp(ts_utc, timezone.utc).isoformat(),
+                "cvc_reason": "",
+            })
+    writes.sort(key=lambda x: x["ts"])
+    return writes
+
+
 def build_cache():
     t0 = time.time()
     cfg = load_live_config()
@@ -261,6 +554,20 @@ def build_cache():
 
     sys.path.insert(0, str(LIVE))
     import racer_live as rl
+    filt_rule = rl._entry_filters(setting)
+    filtered_rule = bool(filt_rule)
+    champion_path_enabled = not filtered_rule
+    champion_schedule = _champion_schedule_from_logs()
+    champion_active_by_g = {}
+    if champion_path_enabled:
+        for w in champion_schedule:
+            wts = int(w["ts"])
+            g0 = max(1, int((wts - START_TS) // 60))
+            g1 = min(int(N0), int((wts + 3600 - START_TS) // 60) + 1)
+            for gg in range(g0, g1):
+                # bar end time is the racer's scan time; allow the 300s skew
+                if int(START_TS) + gg * 60 + 60 >= wts - 300:
+                    champion_active_by_g[int(gg)] = dict(w)
     spreads = rl._load_spreads()
     con = sqlite3.connect(f"file:{LIVE_DB.as_posix()}?mode=ro", uri=True, timeout=10)
     signals_by_t = defaultdict(list)
@@ -338,12 +645,46 @@ def build_cache():
             events_by_t[int(g2)].append([int(ci), float(strength),
                                          float(push_px), str(used)])
             n_push += 1
-    for g in events_by_t:
-        events_by_t[g].sort(key=lambda x: x[0])
+    # Overlay the live scanner's own pick journal inside its coverage window.
+    # Outside that window the old detector remains as a fallback (not proof).
+    overlay_records, overlay_need, overlay_ranges, overlay_stats = _live_pick_overlay(
+        START_TS, N0, O, H, C, PX, bs)
+    if overlay_stats.get("enabled") and overlay_ranges:
+        def _covered(g):
+            g = int(g)
+            return any(lo_g <= g < hi_g for lo_g, hi_g in overlay_ranges)
+        push_records = [r for r in push_records if not _covered(r["pick_g"])]
+        push_records.extend(overlay_records)
+        push_records.sort(key=lambda r: (int(r["pick_g"]), int(r["ci"])))
+        need_by_pair.update(overlay_need)
+        # Rebuild entry events from the final push records so the old picks in
+        # the overlay window cannot leak into entries.
+        events_by_t = defaultdict(list)
+        for rec in push_records:
+            if rec.get("outcome") == "pushed":
+                events_by_t[int(rec["push_g"])].append([
+                    int(rec["ci"]), float(rec["strength"]),
+                    float(rec["push_price"]), str(rec.get("used") or "")])
+        for g in events_by_t:
+            events_by_t[g].sort(key=lambda x: x[0])
+        n_push = sum(1 for r in push_records if r.get("outcome") == "pushed")
+        n_unfilled = sum(1 for r in push_records if r.get("outcome") == "unfilled")
+        n_open_end = sum(1 for r in push_records if r.get("outcome") == "open_at_tape_end")
+    else:
+        for g in events_by_t:
+            events_by_t[g].sort(key=lambda x: x[0])
     print("build_cache: live signal check candidates", n_cand,
           "verified popup signals", n_sig, "push entries", n_push,
           "unfilled", n_unfilled, "open_at_tape_end", n_open_end,
           "push minutes", len(events_by_t), flush=True)
+    if overlay_stats.get("enabled"):
+        print("build_cache: live pick overlay", overlay_stats.get("overlay_picks"),
+              "picks", overlay_stats.get("overlay_pushed"), "pushed",
+              "pick_only", overlay_stats.get("pick_only_records"),
+              "thresholds", overlay_stats.get("historical_thresholds"), flush=True)
+    print("build_cache: champion path", "ON" if champion_path_enabled else "OFF",
+          "filters", filt_rule, "schedule_writes", len(champion_schedule),
+          "active_minutes", len(champion_active_by_g), flush=True)
 
     pre = _load_prehistory()
     # Hourly prehistory from DB: btc 15m prehistory + hourly each coin.
@@ -402,8 +743,24 @@ def build_cache():
         "signal_candidates": n_cand,
         "signals_verified_live": n_sig,
         "signal_minutes": len(signals_by_t),
+        "pick_source": ("real live pick records (pre-hold popups Sep21-Nov24, scanner BUY NOW HELD logs Dec17-26, alert journal Dec27-29) in covered segments; old racer_live.signal_strength fallback outside"
+                        if overlay_stats.get("enabled") else "racer_live.signal_strength (unverified)"),
+        "live_pick_overlay": overlay_stats,
+        "champion_path": {
+            "enabled": bool(champion_path_enabled),
+            "filtered_rule": bool(filtered_rule),
+            "entry_filters": dict(filt_rule),
+            "setting_family": str(setting.get("family") or ""),
+            "schedule_writes": len(champion_schedule),
+            "active_minutes": len(champion_active_by_g),
+            "source": "live scanner.log CHAMPION STATE writes (live tournament winner)",
+            "rule_state": ("ON (unfiltered live setting)" if champion_path_enabled
+                           else "OFF (active_setting carries entry filters)"),
+        },
+        "champion_schedule": champion_schedule,
+        "champion_active_by_g": {str(k): v for k, v in sorted(champion_active_by_g.items())},
         "entry_model": "push",
-        "push_gate": "background_scanner._pick_timing_for(pair)[push_move_pct] + _pending_move_pct >= need",
+        "push_gate": "live pick overlay uses recorded needed_pct only where recorded (Dec27+); pick-only records before Dec27 have no push threshold and are not entered; push test _pending_move_pct >= need; old picks use _pick_timing_for(pair)[push_move_pct]",
         "push_ttl_seconds": int(float(bs._PENDING_BUY_TTL_S)),
         "push_minutes": len(events_by_t),
         "push_events": n_push,
@@ -685,6 +1042,10 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         "live_consts": live_consts,
         "O": W["O"], "H": W["H"], "L": W["L"],
         "C": W["C"], "V": W["V"],
+        "champion_path_enabled": bool(live_consts.get("champion_path_enabled")),
+        "champion_active_by_g": {
+            int(k): v for k, v in (live_consts.get("champion_active_by_g") or {}).items()
+        },
     }
     sys.path.insert(0, str(LIVE))
     import racer_live as rl
@@ -919,6 +1280,7 @@ def _init_racer_state():
         "plan_announced": False,
         "suspended": None,
         "regime_sit_out": False,
+        "_champ_pending": None,
     }
 
 
@@ -1035,7 +1397,12 @@ def _global_of(j, idx_map, base_global):
 
 
 def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, counters):
-    """Process entry attempts at local minute j using live _open_position."""
+    """Process entry attempts at local minute j using live _open_position.
+
+    Includes live racer's champion-only second entry reason when the live
+    setting has no entry filters.  A filtered setting turns it off exactly
+    as racer_live.scan_once does (`champ = None if filtered_rule`).
+    """
     rl = _META["rl"]
     cfg = _META["cfg"]
     sett_profiles = _META["profiles"]
@@ -1049,7 +1416,8 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     now = float(ts_bar + 60)
     g = _global_of(j, idx_map, base_global)
     events = _META["events_by_t"].get(int(g)) or []
-    if not events:
+    champ_enabled = bool(_META.get("champion_path_enabled"))
+    if not events and not champ_enabled:
         return False
     reg = _META["regime_by_g"].get(int(g), "CHOP_RANGE")
     profile = sett_profiles.get(reg) or sett_profiles["CHOP_RANGE"]
@@ -1063,38 +1431,94 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
         return False
     mv_eff = float((profile.get("params") or {}).get("mv") or 0.0)
     entered = False
-    for ci, strength, sig_px, used in events:
-        if sit_out:
-            counters["autotune_sitout_skip"] = counters.get("autotune_sitout_skip", 0) + 1
-            continue
-        if float(strength) < mv_eff:
-            counters["autotune_threshold_skip"] = counters.get("autotune_threshold_skip", 0) + 1
-            continue
-        dbp = COINS[int(ci)]
-        disp = _pair_display_from_db(dbp)
-        if not rl._cooldown_ok(st, dbp, ts_bar, profile):
-            counters["cooldown_skip"] = counters.get("cooldown_skip", 0) + 1
-            continue
-        bar = (ts_bar, float(_META["O"][ci, g]), float(_META["H"][ci, g]),
-               float(_META["L"][ci, g]), float(_META["C"][ci, g]),
-               float(_META["V"][ci, g]))
-        pending = {
-            "pair": dbp, "signal_ts": ts_bar, "signal_px": float(sig_px),
-            "strength": float(strength), "trigger_px": float(sig_px),
-            "expires_ts": ts_bar, "entry_at_close": True,
-        }
-        ok = rl._open_position(st, pending, bar, cfg, profile, tier_key,
-                               tier, account, spreads, now)
-        if ok:
-            entered = True
-            pos = st["open"][-1]
-            counters["entries"] = counters.get("entries", 0) + 1
-            counters[f"entries_{reg}"] = counters.get(f"entries_{reg}", 0) + 1
-            counters[f"entry_size_{tier_key}"] = counters.get(f"entry_size_{tier_key}", 0)
-            counters[f"entry_size_{tier_key}"] += 1
-            break
-        else:
-            counters["entry_rejected"] = counters.get("entry_rejected", 0) + 1
+
+    def _count_entry(reg_name, champ_trade=False):
+        counters["entries"] = counters.get("entries", 0) + 1
+        counters[f"entries_{reg_name}"] = counters.get(f"entries_{reg_name}", 0) + 1
+        counters[f"entry_size_{tier_key}"] = counters.get(f"entry_size_{tier_key}", 0) + 1
+        if champ_trade:
+            counters["champion_entries"] = counters.get("champion_entries", 0) + 1
+            counters["entries_champion"] = counters.get("entries_champion", 0) + 1
+
+    # 1) pending champion-only trigger on this bar (live processes pending first)
+    if champ_enabled:
+        cp = st.get("_champ_pending")
+        if isinstance(cp, dict):
+            if ts_bar > int(cp.get("expires_ts") or 0):
+                st["_champ_pending"] = None
+                counters["champion_pending_expired"] = counters.get("champion_pending_expired", 0) + 1
+            else:
+                dbp = str(cp.get("pair") or "")
+                ci = CI.get(_pair_db_simple(dbp))
+                if ci is not None:
+                    bar = (ts_bar, float(_META["O"][ci, g]), float(_META["H"][ci, g]),
+                           float(_META["L"][ci, g]), float(_META["C"][ci, g]),
+                           float(_META["V"][ci, g]))
+                    if float(bar[2]) >= float(cp.get("trigger_px") or 0.0):
+                        st["_champ_pending"] = None
+                        ok = rl._open_position(st, dict(cp), bar, cfg, profile,
+                                               tier_key, tier, account, spreads, now)
+                        if ok:
+                            entered = True
+                            _count_entry(reg, champ_trade=True)
+                        else:
+                            counters["champion_entry_rejected"] = counters.get("champion_entry_rejected", 0) + 1
+    # 2) normal pick push entry events
+    if not entered:
+        for ci, strength, sig_px, used in events:
+            if sit_out:
+                counters["autotune_sitout_skip"] = counters.get("autotune_sitout_skip", 0) + 1
+                continue
+            if float(strength) < mv_eff:
+                counters["autotune_threshold_skip"] = counters.get("autotune_threshold_skip", 0) + 1
+                continue
+            dbp = COINS[int(ci)]
+            disp = _pair_display_from_db(dbp)
+            if not rl._cooldown_ok(st, dbp, ts_bar, profile):
+                counters["cooldown_skip"] = counters.get("cooldown_skip", 0) + 1
+                continue
+            bar = (ts_bar, float(_META["O"][ci, g]), float(_META["H"][ci, g]),
+                   float(_META["L"][ci, g]), float(_META["C"][ci, g]),
+                   float(_META["V"][ci, g]))
+            pending = {
+                "pair": dbp, "signal_ts": ts_bar, "signal_px": float(sig_px),
+                "strength": float(strength), "trigger_px": float(sig_px),
+                "expires_ts": ts_bar, "entry_at_close": True,
+            }
+            ok = rl._open_position(st, pending, bar, cfg, profile, tier_key,
+                                   tier, account, spreads, now)
+            if ok:
+                entered = True
+                _count_entry(reg)
+                break
+            else:
+                counters["entry_rejected"] = counters.get("entry_rejected", 0) + 1
+    # 3) champion-only entry reason arm (live racer lines 2411-2435)
+    if not entered and champ_enabled and not sit_out:
+        champ = (_META.get("champion_active_by_g") or {}).get(int(g))
+        if isinstance(champ, dict):
+            dbp = str(champ.get("db") or "")
+            ci = CI.get(dbp)
+            if ci is not None and dbp in COINS:
+                same_open = any(str(p.get("pair") or "").replace("/", "").replace("USD", "").upper()
+                                == str(dbp).replace("USD", "").upper()
+                                for p in (st.get("open") or []))
+                cp = st.get("_champ_pending")
+                same_pend = isinstance(cp, dict) and str(cp.get("pair") or "") == dbp
+                if not same_open and not same_pend:
+                    c_cl = float(_META["C"][ci, g])
+                    c_entry = float(champ.get("entry_price") or c_cl)
+                    champ_doc = {k: champ.get(k) for k in
+                                 ("pair", "source", "confidence", "entry_price",
+                                  "ts", "cvc_reason")}
+                    champ_doc["ts"] = champ.get("ts_iso") or champ.get("ts")
+                    st["_champ_pending"] = {
+                        "pair": dbp, "signal_ts": ts_bar, "signal_px": c_cl,
+                        "strength": 0.0, "trigger_px": c_entry,
+                        "expires_ts": ts_bar + 3600,
+                        "champion": champ_doc, "champion_only": True,
+                    }
+                    counters["champion_armed"] = counters.get("champion_armed", 0) + 1
     return entered
 
 
@@ -1424,8 +1848,16 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
             int(g - base_global) for g in _META["events_by_t"]
             if int(start_j) <= int(g - base_global) < int(end_j)
         )
+        if _META.get("champion_path_enabled"):
+            _champ_loc = [int(g - base_global) for g in _META.get("champion_active_by_g") or {}
+                          if int(start_j) <= int(g - base_global) < int(end_j)]
+            event_local = sorted(set(event_local) | set(_champ_loc))
     elif use_events and idx_map is not None:
         event_local = list(ext_events or [])
+        if _META.get("champion_path_enabled"):
+            _champ_loc = [int(g - base_global) for g in _META.get("champion_active_by_g") or {}
+                          if int(start_j) <= int(g - base_global) < int(end_j)]
+            event_local = sorted(set(event_local) | set(_champ_loc))
     else:
         event_local = list(range(int(start_j), int(end_j)))
     ev_pos = 0
@@ -1452,7 +1884,9 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
             if not st.get("open"):
                 # live scan checks new signals on the same bar after an exit
                 g_now = _global_of(j, idx_map, base_global)
-                if _META["events_by_t"].get(int(g_now)):
+                if (_META["events_by_t"].get(int(g_now))
+                        or (_META.get("champion_path_enabled")
+                            and int(g_now) in (_META.get("champion_active_by_g") or {}))):
                     _step_flat_entries(st, None, j, idx_map, base_global,
                                        ts_base, counters)
                     _tick_paper_picks(st, j, idx_map, base_global, ts_base)
@@ -1477,9 +1911,14 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
             # process this minute (may create a pick if event here)
             if use_events and idx_map is None:
                 g = _global_of(j, idx_map, base_global)
-                ev_here = bool(_META["events_by_t"].get(int(g)))
+                ev_here = bool(_META["events_by_t"].get(int(g))) or (
+                    bool(_META.get("champion_path_enabled"))
+                    and int(g) in (_META.get("champion_active_by_g") or {}))
             elif use_events and idx_map is not None:
-                ev_here = bool(_META["events_by_t"].get(int(_global_of(j, idx_map, base_global))))
+                _gg = _global_of(j, idx_map, base_global)
+                ev_here = bool(_META["events_by_t"].get(int(_gg))) or (
+                    bool(_META.get("champion_path_enabled"))
+                    and int(_gg) in (_META.get("champion_active_by_g") or {}))
             else:
                 ev_here = True
             if ev_here:
@@ -1535,13 +1974,21 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
 
 def _events_local_original(st, end, base_global):
     # events global g in [st,end)
-    return [int(g - base_global) for g in sorted(_META["events_by_t"])
-            if int(st) <= int(g - base_global) < int(end)]
+    out = [int(g - base_global) for g in sorted(_META["events_by_t"])
+           if int(st) <= int(g - base_global) < int(end)]
+    if _META.get("champion_path_enabled"):
+        out += [int(g - base_global) for g in _META.get("champion_active_by_g") or {}
+                if int(st) <= int(g - base_global) < int(end)]
+    return sorted(set(out))
 
 
 def _events_local_extension():
-    return [int(g - _META["T"]) for g in sorted(_META["events_by_t"])
-            if int(g) >= _META["T"]]
+    out = [int(g - _META["T"]) for g in sorted(_META["events_by_t"])
+           if int(g) >= _META["T"]]
+    if _META.get("champion_path_enabled"):
+        out += [int(g - _META["T"]) for g in _META.get("champion_active_by_g") or {}
+                if int(g) >= _META["T"]]
+    return sorted(set(out))
 
 
 def _day_events_bootstrap(allowed, days):
@@ -1753,8 +2200,34 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
     push_spread_cap = float(push_filters.get("spread_cap_pct") or 2.5)
     push_mins = int((sett.get("params") or {}).get("mins") or 24)
     pending_picks = []
+    _ov_segs = []
+    _ov_pushed = {}
+    try:
+        _cm = json.loads(CACHE_META.read_text(encoding="utf-8"))
+        _ov = _cm.get("live_pick_overlay") or {}
+        _ov_segs = [(int(s["start_g"]), int(s["end_g"])) for s in (_ov.get("segments") or [])]
+        for _rec in _cm.get("push_records") or []:
+            if (_rec.get("source") in ("live_popups_pre_hold", "scanner_log_buy_now_held",
+                                        "live_scout_alert_times")
+                    and _rec.get("outcome") == "pushed"):
+                _ov_pushed.setdefault(int(_rec["pick_g"]), []).append(_rec)
+    except Exception:
+        _ov_segs = []; _ov_pushed = {}
+    def _in_overlay(gp):
+        return any(lo <= int(gp) < hi for lo, hi in _ov_segs)
     def _scan_popups(gp):
         ts_b = int(base.START_TS) + int(gp) * 60
+        if _in_overlay(gp):
+            for _rec in _ov_pushed.get(int(gp), []):
+                pending_picks.append({
+                    "ci": int(_rec["ci"]), "pair": str(_rec["db"]),
+                    "disp": str(_rec["pair"]), "pick_g": int(gp),
+                    "ref_price": float(_rec["pick_price"]),
+                    "strength": float(_rec.get("strength") or 0.0),
+                    "needed_pct": float(_rec["needed_pct"]),
+                    "used": str(_rec.get("used") or ""),
+                })
+            return
         for ci, c in enumerate(COINS):
             disp = _pair_display_from_db(c)
             if rl._spread_pct(spreads, c) > push_spread_cap:
@@ -2081,10 +2554,20 @@ def _live_consts(tier_key, half_by_coin):
         tourn_mult = float(ft.live_size_multiplier())
     except Exception:
         tourn_mult = 1.0
+    _champ_enabled = not bool(rl._entry_filters(setting))
+    _champ_active = {}
+    try:
+        if _champ_enabled:
+            _cm = json.loads(CACHE_META.read_text(encoding="utf-8"))
+            _champ_active = {int(k): v for k, v in (_cm.get("champion_active_by_g") or {}).items()}
+    except Exception:
+        _champ_active = {}
     return {"base_setting": setting, "cfg": cfg, "tier_key": tier_key,
             "N0": int(_META_N0_GLOBAL[0] if "_META_N0_GLOBAL" in globals() else 0),
             "T": T, "E": 0, "tourn_mult": tourn_mult,
-            "suspended": susp, "half_by_coin": half_by_coin}
+            "suspended": susp, "half_by_coin": half_by_coin,
+            "champion_path_enabled": bool(_champ_enabled),
+            "champion_active_by_g": _champ_active if _champ_enabled else {}}
 
 
 # Global set by runner for worker init construction
