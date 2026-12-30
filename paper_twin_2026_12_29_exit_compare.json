@@ -1,0 +1,19 @@
+{
+  "status": "pending",
+  "reason": "Racer-enabled twin runs are about ten times slower than the old tape. The 1k tier alone took about 14 minutes on path 0, so the four full exit variants did not finish.",
+  "method_ready": {
+    "same_pick_set": true,
+    "path": 0,
+    "tiers": ["1k", "10k", "25k", "100k"],
+    "max_mult": 8,
+    "proven_picks_only": true,
+    "exit_modes": {
+      "A": "live exit: goal +3.022%, stop -2.671%, hold 1127 min, sizes 25/50/20/5",
+      "B": "sell half at +1%, trail second half 2% below peak, stop -5%, hold 720 min",
+      "C": "champion entries target +1.0%, stop -1.0%, hold 120 min; push and racer keep live exit",
+      "D": "champion size 0.5x/1.0x/1.5x by own running win rate; live exit for both"
+    }
+  },
+  "completed_outputs": [],
+  "note": "No exit comparison numbers are claimed. Re-run with paper_twin_2026_12_29.py --run --paths 0 --proven-picks-only --exit-mode A/B/C/D after the full run time is accepted."
+}

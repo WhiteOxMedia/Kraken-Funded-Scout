@@ -1,0 +1,472 @@
+{
+  "note": "Twin gate-allowed pushed records per UTC day against the real push log. Segment 1 real log includes 2 TESTMIRA pushes that cannot replay because TESTMIRA is not in the 54-coin tape.",
+  "proven_segments": [
+    {
+      "segment": 1,
+      "start_utc": "2026-09-21T21:08:00+00:00",
+      "end_utc": "2026-11-25T02:49:00+00:00"
+    },
+    {
+      "segment": 2,
+      "start_utc": "2026-12-17T16:31:00+00:00",
+      "end_utc": "2026-12-29T15:44:00+00:00"
+    }
+  ],
+  "segments": [
+    {
+      "segment": 1,
+      "start_utc": "2026-09-21T21:08:00+00:00",
+      "end_utc": "2026-11-25T02:49:00+00:00",
+      "twin_pushes": 2656,
+      "real_log_pushes": 2658,
+      "days_with_pushes": 46,
+      "sources": {
+        "(0, 'live_popups_pre_hold')": 2656
+      }
+    },
+    {
+      "segment": 2,
+      "start_utc": "2026-12-17T16:31:00+00:00",
+      "end_utc": "2026-12-29T15:44:00+00:00",
+      "twin_pushes": 218,
+      "real_log_pushes": 218,
+      "days_with_pushes": 13,
+      "sources": {
+        "(1, 'live_popups_push_dec')": 45,
+        "(1, 'push_results_mover')": 13,
+        "(1, 'live_scout_alert_times')": 160
+      }
+    }
+  ],
+  "unique_pushes_total": 2874,
+  "real_log_pushes_total": 2876,
+  "unsupported_proven_picks": [
+    {
+      "coin": "TESTMIRA",
+      "db": "TESTMIRAUSD",
+      "ts": "2026-10-09T12:27:44-06:00",
+      "reason": "coin not in 54-coin tape"
+    },
+    {
+      "coin": "TESTMIRA",
+      "db": "TESTMIRAUSD",
+      "ts": "2026-10-09T12:29:41-06:00",
+      "reason": "coin not in 54-coin tape"
+    }
+  ],
+  "days": [
+    {
+      "segment": 1,
+      "day_utc": "2026-09-21",
+      "twin_pushes": 1,
+      "real_log_pushes": 1,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-09-22",
+      "twin_pushes": 12,
+      "real_log_pushes": 12,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-09-23",
+      "twin_pushes": 1,
+      "real_log_pushes": 1,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-09-24",
+      "twin_pushes": 6,
+      "real_log_pushes": 6,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-09-25",
+      "twin_pushes": 10,
+      "real_log_pushes": 10,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-09-26",
+      "twin_pushes": 8,
+      "real_log_pushes": 8,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-09-27",
+      "twin_pushes": 6,
+      "real_log_pushes": 6,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-09-28",
+      "twin_pushes": 1,
+      "real_log_pushes": 1,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-09-29",
+      "twin_pushes": 4,
+      "real_log_pushes": 4,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-09-30",
+      "twin_pushes": 17,
+      "real_log_pushes": 17,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-02",
+      "twin_pushes": 10,
+      "real_log_pushes": 10,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-03",
+      "twin_pushes": 9,
+      "real_log_pushes": 9,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-04",
+      "twin_pushes": 7,
+      "real_log_pushes": 7,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-05",
+      "twin_pushes": 8,
+      "real_log_pushes": 8,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-08",
+      "twin_pushes": 2,
+      "real_log_pushes": 2,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-09",
+      "twin_pushes": 12,
+      "real_log_pushes": 14,
+      "difference": -2
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-10",
+      "twin_pushes": 155,
+      "real_log_pushes": 155,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-11",
+      "twin_pushes": 109,
+      "real_log_pushes": 109,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-12",
+      "twin_pushes": 241,
+      "real_log_pushes": 241,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-13",
+      "twin_pushes": 69,
+      "real_log_pushes": 69,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-14",
+      "twin_pushes": 205,
+      "real_log_pushes": 205,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-15",
+      "twin_pushes": 114,
+      "real_log_pushes": 114,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-16",
+      "twin_pushes": 127,
+      "real_log_pushes": 127,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-17",
+      "twin_pushes": 179,
+      "real_log_pushes": 179,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-18",
+      "twin_pushes": 189,
+      "real_log_pushes": 189,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-19",
+      "twin_pushes": 80,
+      "real_log_pushes": 80,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-20",
+      "twin_pushes": 160,
+      "real_log_pushes": 160,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-21",
+      "twin_pushes": 104,
+      "real_log_pushes": 104,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-22",
+      "twin_pushes": 118,
+      "real_log_pushes": 118,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-10-31",
+      "twin_pushes": 46,
+      "real_log_pushes": 46,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-01",
+      "twin_pushes": 54,
+      "real_log_pushes": 54,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-02",
+      "twin_pushes": 165,
+      "real_log_pushes": 165,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-03",
+      "twin_pushes": 105,
+      "real_log_pushes": 105,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-04",
+      "twin_pushes": 198,
+      "real_log_pushes": 198,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-05",
+      "twin_pushes": 76,
+      "real_log_pushes": 76,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-07",
+      "twin_pushes": 7,
+      "real_log_pushes": 7,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-08",
+      "twin_pushes": 9,
+      "real_log_pushes": 9,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-09",
+      "twin_pushes": 2,
+      "real_log_pushes": 2,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-10",
+      "twin_pushes": 1,
+      "real_log_pushes": 1,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-11",
+      "twin_pushes": 8,
+      "real_log_pushes": 8,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-12",
+      "twin_pushes": 12,
+      "real_log_pushes": 12,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-14",
+      "twin_pushes": 2,
+      "real_log_pushes": 2,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-15",
+      "twin_pushes": 3,
+      "real_log_pushes": 3,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-16",
+      "twin_pushes": 1,
+      "real_log_pushes": 1,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-19",
+      "twin_pushes": 1,
+      "real_log_pushes": 1,
+      "difference": 0
+    },
+    {
+      "segment": 1,
+      "day_utc": "2026-11-25",
+      "twin_pushes": 2,
+      "real_log_pushes": 2,
+      "difference": 0
+    },
+    {
+      "segment": 2,
+      "day_utc": "2026-12-17",
+      "twin_pushes": 1,
+      "real_log_pushes": 1,
+      "difference": 0
+    },
+    {
+      "segment": 2,
+      "day_utc": "2026-12-18",
+      "twin_pushes": 11,
+      "real_log_pushes": 11,
+      "difference": 0
+    },
+    {
+      "segment": 2,
+      "day_utc": "2026-12-19",
+      "twin_pushes": 10,
+      "real_log_pushes": 10,
+      "difference": 0
+    },
+    {
+      "segment": 2,
+      "day_utc": "2026-12-20",
+      "twin_pushes": 7,
+      "real_log_pushes": 7,
+      "difference": 0
+    },
+    {
+      "segment": 2,
+      "day_utc": "2026-12-21",
+      "twin_pushes": 1,
+      "real_log_pushes": 1,
+      "difference": 0
+    },
+    {
+      "segment": 2,
+      "day_utc": "2026-12-22",
+      "twin_pushes": 5,
+      "real_log_pushes": 5,
+      "difference": 0
+    },
+    {
+      "segment": 2,
+      "day_utc": "2026-12-23",
+      "twin_pushes": 8,
+      "real_log_pushes": 8,
+      "difference": 0
+    },
+    {
+      "segment": 2,
+      "day_utc": "2026-12-24",
+      "twin_pushes": 5,
+      "real_log_pushes": 5,
+      "difference": 0
+    },
+    {
+      "segment": 2,
+      "day_utc": "2026-12-25",
+      "twin_pushes": 2,
+      "real_log_pushes": 2,
+      "difference": 0
+    },
+    {
+      "segment": 2,
+      "day_utc": "2026-12-26",
+      "twin_pushes": 3,
+      "real_log_pushes": 3,
+      "difference": 0
+    },
+    {
+      "segment": 2,
+      "day_utc": "2026-12-27",
+      "twin_pushes": 40,
+      "real_log_pushes": 40,
+      "difference": 0
+    },
+    {
+      "segment": 2,
+      "day_utc": "2026-12-28",
+      "twin_pushes": 104,
+      "real_log_pushes": 104,
+      "difference": 0
+    },
+    {
+      "segment": 2,
+      "day_utc": "2026-12-29",
+      "twin_pushes": 21,
+      "real_log_pushes": 21,
+      "difference": 0
+    }
+  ]
+}
