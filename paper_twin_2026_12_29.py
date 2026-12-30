@@ -1863,7 +1863,7 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     cash = float(st["_cash"])
     src = str(pos.get("_source") or "push")
     mode = str(_META.get("exit_mode") or "A")
-    if mode != "A":
+    if mode == "B":
         skip_noop = False
     pset = rl._pos_setting(pos, sett)
     if mode == "C" and src == "champion":
@@ -2100,6 +2100,47 @@ def _find_pos(st, pos):
     return None
 
 
+def _try_skip_open_b(st, j, end_j, idx_map, base_global, ts_base, counters):
+    """Vectorised skip for B before the +1% half sale.
+
+    No B branch can fire on bars whose high is below +1% and low is above
+    -5% before the 720m hold.  Peak is irrelevant before the half sale.
+    """
+    if not st.get("open"):
+        return j
+    pos = st["open"][0]
+    if pos.get("_b_half_sold"):
+        return j
+    ci = CI[_pair_db_simple(pos["pair"])]
+    entry = float(pos["entry_price"])
+    hold_ts = int(pos.get("entry_ts") or 0) + 720 * 60
+    limit = int(end_j)
+    for jj in range(int(j), int(end_j)):
+        if int(ts_base) + jj * 60 >= hold_ts:
+            limit = jj
+            break
+    if limit <= j:
+        return j
+    if idx_map is None:
+        gs = np.arange(int(base_global) + int(j), int(base_global) + limit)
+    else:
+        gs = idx_map[int(j):int(limit)]
+    if len(gs) == 0:
+        return j
+    Hs = _META["H"][ci, gs]
+    Ls = _META["L"][ci, gs]
+    ok = (Hs >= entry * 1.01) | (Ls <= entry * 0.95)
+    hit = np.flatnonzero(ok)
+    if len(hit):
+        found = int(j) + int(hit[0])
+    else:
+        found = limit
+    if found > j:
+        pos["high_px"] = max(float(pos.get("high_px") or 0.0), float(Hs[:int(found - j)].max()))
+        counters["skip_open_b_bars"] = counters.get("skip_open_b_bars", 0) + int(found - j)
+    return found
+
+
 def _try_skip_open(st, j, end_j, idx_map, base_global, ts_base, ex, counters):
     """Skip a run of open-position bars where the live call is an exact no-op.
 
@@ -2247,7 +2288,14 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
     while j < end_j:
         # If open, process every minute bar by bar.
         if st.get("open"):
-            if skip_noop and check_log is None and str(_META.get("exit_mode") or "A") == "A":
+            if str(_META.get("exit_mode") or "A") == "B" and check_log is None:
+                nj = _try_skip_open_b(st, j, end_j, idx_map, base_global, ts_base, counters)
+                if nj > j:
+                    j = nj
+                    if j >= end_j:
+                        break
+                    continue
+            if skip_noop and check_log is None:
                 nj = _try_skip_open(st, j, end_j, idx_map, base_global, ts_base, ex, counters)
                 if nj > j:
                     j = nj
