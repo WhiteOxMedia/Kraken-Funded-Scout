@@ -1,5 +1,8 @@
 {
- "created_at_utc": "2026-12-30T15:34:11+00:00",
+ "created_at_utc": "2026-12-30T17:21:07+00:00",
+ "paper": true,
+ "sent": false,
+ "phone_push": false,
  "live_rule_state_now": {
   "active_setting_family": "thrust",
   "entry_filters": {
@@ -13,13 +16,13 @@
   "carries_entry_filters": true,
   "filtered_rule": true,
   "champion_path": "ON",
-  "why": "live champion gate removed 2026-12-30 (commit 9f644ed): scan_once loads the champion for filtered rules too and keeps champion-only pending triggers across scans; the racer keeps its own filters and entries",
+  "gate": "no filter gate (commit 9f644ed: scan_once loads champion for filtered rules and keeps champion-only pending)",
   "champion_state": {
-   "pair": "BNB/USD",
+   "pair": "ONDO/USD",
    "source": "MOMENTUM",
-   "confidence": 79.0,
-   "entry_price": 460.93,
-   "ts": "2026-12-30T15:28:07.261990+00:00"
+   "confidence": 92.0,
+   "entry_price": 0.14205,
+   "ts": "2026-12-30T17:17:12.106984+00:00"
   },
   "racer_live_state": {
    "open_pairs": [
@@ -28,296 +31,6929 @@
    "open_champion_reasons": [
     false
    ],
-   "pending_signals": 0
-  }
+   "pending_signals": 4
+  },
+  "expiry_seconds_live": 3600,
+  "live_expiry_literal_3600_found": true
  },
  "twin_rule_state_now": {
-  "champion_path_enabled": false,
+  "champion_path_enabled": true,
+  "gate": "no filter gate (matches live commit 9f644ed)",
   "filtered_rule": true,
-  "rule_state": "OFF (active_setting carries entry filters)",
+  "rule_state": "ON (no filter gate; matches live commit 9f644ed)",
   "schedule_writes": 544,
-  "active_minutes": 0,
-  "matches_live_filter_gate": false,
-  "matches_live_champion_entry": false
+  "active_minutes": 8856,
+  "matches_live_filter_gate": true,
+  "matches_live_champion_entry": true,
+  "expiry_seconds_twin": 3600,
+  "twin_expiry_literal_3600_found": true
  },
  "champion_entries_same_window": {
   "window_utc": [
-   "2026-12-25 01:04:28 UTC",
+   "2026-08-13 00:00:00 UTC",
    "2026-12-29 18:11:00 UTC"
   ],
-  "window_note": "live racer log coverage on tape (starts 2026-12-25 01:04 UTC local midnight); live filters were added 2026-12-25 00:00 UTC",
-  "live_armed": [],
-  "live_armed_count": 0,
-  "twin_armed": [],
-  "twin_armed_count": 0,
-  "twin_champion_entries": 0,
-  "all_live_champion_entries_matched_same_coin_minute": true,
-  "all_live_racer_log_armed_count": 0,
-  "all_live_racer_log_armed_range_utc": [],
-  "disagreement": "recorded mismatch outside the tape window: live filtered rule now has champion ON; twin filtered rule still has champion OFF",
-  "twin_champion_gate_removed": false
+  "live_scanner_champion_writes_total_219": 219,
+  "live_scanner_champion_writes_inside_tape_window": 185,
+  "twin_schedule_writes_in_tape_window": 510,
+  "live_writes_counted_by_scanner_write_minute": 185,
+  "twin_schedule_active_minutes_total": 8856,
+  "twin_arms_same_minute_as_live_scanner_write": 185,
+  "live_writes_missing_twin_same_minute": [],
+  "live_racer_log_champion_arms_on_tape_window": 0,
+  "live_racer_log_all_champion_arms_count": 24,
+  "live_racer_log_all_champion_arms_range_utc": [
+   "2026-12-30T16:23:52+00:00",
+   "2026-12-30T17:20:14+00:00"
+  ],
+  "note": "Live racer log has zero champion arms inside the Dec21-Dec29 tape window because the live racer gate was still active then; the live racer champion path was turned ON on 2026-12-30 (commit 9f644ed), and its first arm is 2026-12-30 16:23:52 UTC (09:23:52 local), outside the tape. On the window the twin arms at the exact minute of every live scanner CHAMPION STATE write (the live champion source), and both sides use the same 3600 s pending expiry.",
+  "all_live_scanner_writes_same_minute": true,
+  "expiry_match_3600s": true
+ },
+ "live_vs_twin_champion_mismatch": {
+  "recorded": false,
+  "status": "clean",
+  "live_champion_entry": "ON (no filter gate; commit 9f644ed)",
+  "twin_champion_entry": "ON (no filter gate; matches live)",
+  "why": "twin champion path enabled unconditionally; rules match live now"
+ },
+ "live_vs_tape_disagreement": {
+  "present": true,
+  "side_wrong": "twin_replay (historical 1h-bar replay), not live",
+  "why": "Kraken public OHLC interval=60 returns finalized bar values for each past hour (and only the latest 720 bars). Live scanned a partial forming candle at each block minute, so the replay sees close/high/low/volume from later in the hour that live did not see at scan time. Example: live 2026-12-30 09:23 local champion AAVE 100%; replay at that minute on the 16:00 UTC bar gives JUP 67%, and the 2026-12-27 07:30 UTC live SUI 66% block replays with SOL 74 / AAVE 71 / LINK 69 / SUI 66 because the finalized 07:00 UTC bar has the rest of the hour.",
+  "live_side_status": "not shown wrong; live uses exchange forming candle as intended",
+  "twin_side_status": "wrong for historical forming snapshot; final-bar replay cannot reproduce live forming candle",
+  "no_change_made_to_live_or_twin_rules_because_of_disagreement": true
  },
  "tournament": {
   "blocks_run": 316,
-  "seconds": 190.0,
-  "bars": "1m tape aggregated to 200 1h candles per coin up to each live full-scan start; live TradingConfig (mtf/stability off) + live evaluate_strategy",
+  "seconds": 257.4,
+  "bars": "real Kraken public OHLC 1h bars (interval=60) stored beside twin cache, including the current/forming hour bar; live TradingConfig (mtf/stability off) + live evaluate_strategy",
+  "bars_file": "paper_twin_2026_12_29_kraken_1h_bars.npz",
+  "bars_sha256": "0da00c6fdc89d0ee6004d2389a4d2b3d89ac9390e349b35ef3eb0a4de4f89690",
+  "bars_coverage_utc": {
+   "first": "2026-11-30T16:00:00+00:00",
+   "last": "2026-12-30T16:00:00+00:00",
+   "note": "Real exchange 1h OHLC including the current/forming candle and full exchange volume. Kraken public OHLC serves at most the latest 720 bars per call; older tape dates before the returned start are not available from this endpoint."
+  },
   "live_momentum_champion_lines": 219,
-  "twin_momentum_coin_matches": 93,
-  "twin_momentum_confidence_matches": 54,
-  "twin_momentum_both_match": 43,
+  "twin_momentum_coin_matches": 98,
+  "twin_momentum_confidence_matches": 60,
+  "twin_momentum_both_match": 52,
   "live_champion_state_writes": 219,
-  "live_momentum_source_writes": 208,
-  "twin_champion_state_matches_momentum_source": 91,
-  "live_bounce_source_writes": 11,
-  "live_breakout_veto_blocks": 0,
-  "twin_breakout_veto_blocks": 0,
-  "unmatched_sample": [
+  "twin_champion_write_coin_matches": 103,
+  "twin_champion_write_confidence_matches": 65,
+  "twin_champion_write_both_matches": 58,
+  "per_source": {
+   "MOMENTUM": {
+    "writes": 208,
+    "coin_matches": 95,
+    "confidence_matches": 59,
+    "both_matches": 52
+   },
+   "BOUNCE": {
+    "writes": 11,
+    "coin_matches": 8,
+    "confidence_matches": 6,
+    "both_matches": 6
+   }
+  },
+  "miss_count": 161,
+  "miss_reason_counts": {
+   "below_min_conf_or_rank_on_finalized_1h_bar": 7,
+   "bounce_confidence_differs_forming_bar": 1,
+   "bounce_confidence_differs_forming_bar+cvc_winner_differs": 1,
+   "bounce_loser_universe_differs_from_bars+cvc_winner_differs": 2,
+   "bounce_rank_differs_forming_bar+cvc_winner_differs": 1,
+   "confidence_differs_forming_bar": 43,
+   "rank_differs_forming_bar": 84,
+   "signal_hold_on_finalized_1h_bar": 22
+  },
+  "misses": [
    {
-    "scan": "2026-12-27 00:30",
-    "live_mom": "SUI",
-    "live_conf": 66.0,
-    "twin_mom": "ETHUSD",
-    "twin_conf": 84.0,
-    "live_champ": "SUI",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 00:30",
+    "scan_utc": "2026-12-27T07:30:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SUI",
+     "confidence": 66.0
+    },
+    "twin_match_candidate": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 74.0
+    },
+    "twin_momentum_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 74.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 74.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SUI is a twin buy at 66.0% but twin top is SOL (74.0%); finalized 1h bar changes the ranking vs live forming snapshot"
    },
    {
-    "scan": "2026-12-27 00:46",
-    "live_mom": "SOL",
-    "live_conf": 74.0,
-    "twin_mom": "ZECUSD",
-    "twin_conf": 79.0,
-    "live_champ": "SOL",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 01:17",
+    "scan_utc": "2026-12-27T08:17:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SOL",
+     "confidence": 74.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "twin_bounce_best": {
+     "coin": "TAOUSD",
+     "asset": "TAO",
+     "conf": 26.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SOL is a twin buy at 74.0% but twin top is ZEC (79.0%); finalized 1h bar changes the ranking vs live forming snapshot"
    },
    {
-    "scan": "2026-12-27 01:32",
-    "live_mom": "SOL",
-    "live_conf": 74.0,
-    "twin_mom": "BTCUSD",
-    "twin_conf": 79.0,
-    "live_champ": "SOL",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 01:32",
+    "scan_utc": "2026-12-27T08:32:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SOL",
+     "confidence": 74.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "twin_bounce_best": {
+     "coin": "TAOUSD",
+     "asset": "TAO",
+     "conf": 26.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SOL is a twin buy at 74.0% but twin top is ZEC (79.0%); finalized 1h bar changes the ranking vs live forming snapshot"
    },
    {
-    "scan": "2026-12-27 02:33",
-    "live_mom": "AAVE",
-    "live_conf": 71.0,
-    "twin_mom": "AVAXUSD",
-    "twin_conf": 84.0,
-    "live_champ": "AAVE",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 01:47",
+    "scan_utc": "2026-12-27T08:47:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SOL",
+     "confidence": 74.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "twin_bounce_best": {
+     "coin": "TAOUSD",
+     "asset": "TAO",
+     "conf": 26.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SOL is a twin buy at 74.0% but twin top is ZEC (79.0%); finalized 1h bar changes the ranking vs live forming snapshot"
    },
    {
-    "scan": "2026-12-27 02:48",
-    "live_mom": "BNB",
-    "live_conf": 79.0,
-    "twin_mom": "AVAXUSD",
-    "twin_conf": 84.0,
-    "live_champ": "BNB",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 02:33",
+    "scan_utc": "2026-12-27T09:33:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "AAVE",
+     "confidence": 71.0
+    },
+    "twin_match_candidate": {
+     "coin": "BNBUSD",
+     "asset": "BNB",
+     "conf": 79.0
+    },
+    "twin_momentum_best": {
+     "coin": "BNBUSD",
+     "asset": "BNB",
+     "conf": 79.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BNBUSD",
+     "asset": "BNB",
+     "conf": 79.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "below_min_conf_or_rank_on_finalized_1h_bar",
+    "reason": "live coin AAVE is buy 51.0% below block min_conf 55; twin top BNB (79.0%)"
    },
    {
-    "scan": "2026-12-27 03:49",
-    "live_mom": "HBAR",
-    "live_conf": 71.0,
-    "twin_mom": "BTCUSD",
-    "twin_conf": 79.0,
-    "live_champ": "HBAR",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 04:20",
+    "scan_utc": "2026-12-27T11:20:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ALGO",
+     "confidence": 97.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 89.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 89.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 97.0% on ALGO; finalized Kraken 1h bar gives hold 0.0% for ALGO"
    },
    {
-    "scan": "2026-12-27 04:51",
-    "live_mom": "SOL",
-    "live_conf": 79.0,
-    "twin_mom": "AVAXUSD",
-    "twin_conf": 79.0,
-    "live_champ": "SOL",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 04:51",
+    "scan_utc": "2026-12-27T11:51:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SOL",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 89.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 89.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SOL is a twin buy at 79.0% but twin top is TRX (89.0%); finalized 1h bar changes the ranking vs live forming snapshot"
    },
    {
-    "scan": "2026-12-27 06:54",
-    "live_mom": "TRX",
-    "live_conf": 92.0,
-    "twin_mom": "INJUSD",
-    "twin_conf": 77.0,
-    "live_champ": "TRX",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 06:40",
+    "scan_utc": "2026-12-27T13:40:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ALGO",
+     "confidence": 97.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 62.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 97.0% on ALGO; finalized Kraken 1h bar gives hold 50.0% for ALGO"
    },
    {
-    "scan": "2026-12-27 07:09",
-    "live_mom": "NEAR",
-    "live_conf": 72.0,
-    "twin_mom": "NEARUSD",
-    "twin_conf": 84.0,
-    "live_champ": "NEAR",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 07:09",
+    "scan_utc": "2026-12-27T14:09:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "NEAR",
+     "confidence": 72.0
+    },
+    "twin_match_candidate": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_momentum_best": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "XRP"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches NEAR; live forming conf 72.0% vs finalized 1h bar conf 82.0%"
    },
    {
-    "scan": "2026-12-27 07:25",
-    "live_mom": "NEAR",
-    "live_conf": 92.0,
-    "twin_mom": "NEARUSD",
-    "twin_conf": 84.0,
-    "live_champ": "NEAR",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 07:25",
+    "scan_utc": "2026-12-27T14:25:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "NEAR",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_momentum_best": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "XRP"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches NEAR; live forming conf 92.0% vs finalized 1h bar conf 82.0%"
    },
    {
-    "scan": "2026-12-27 08:17",
-    "live_mom": "PUMP",
-    "live_conf": 84.0,
-    "twin_mom": "PUMPUSD",
-    "twin_conf": 92.0,
-    "live_champ": "PUMP",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 07:40",
+    "scan_utc": "2026-12-27T14:40:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "LINK",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_momentum_best": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "XRP"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin LINK is a twin buy at 67.0% but twin top is NEAR (82.0%); finalized 1h bar changes the ranking vs live forming snapshot"
    },
    {
-    "scan": "2026-12-27 09:50",
-    "live_mom": "BNB",
-    "live_conf": 64.0,
-    "twin_mom": "ARBUSD",
-    "twin_conf": 57.8,
-    "live_champ": "BNB",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 07:55",
+    "scan_utc": "2026-12-27T14:55:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ETH",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_momentum_best": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "XRP"
+    ],
+    "reason_code": "below_min_conf_or_rank_on_finalized_1h_bar",
+    "reason": "live coin ETH is buy 52.0% below block min_conf 55; twin top NEAR (82.0%)"
    },
    {
-    "scan": "2026-12-27 09:57",
-    "live_mom": "HYPE",
-    "live_conf": 84.0,
-    "twin_mom": "ARBUSD",
-    "twin_conf": 57.8,
-    "live_champ": "HYPE",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 08:17",
+    "scan_utc": "2026-12-27T15:17:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "PUMP",
+     "confidence": 84.0
+    },
+    "twin_match_candidate": {
+     "coin": "HBARUSD",
+     "asset": "HBAR",
+     "conf": 92.0
+    },
+    "twin_momentum_best": {
+     "coin": "HBARUSD",
+     "asset": "HBAR",
+     "conf": 92.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "HBARUSD",
+     "asset": "HBAR",
+     "conf": 92.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "XRP"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 84.0% on PUMP; finalized Kraken 1h bar gives hold 0.0% for PUMP"
    },
    {
-    "scan": "2026-12-27 10:37",
-    "live_mom": "HYPE",
-    "live_conf": 79.0,
-    "twin_mom": "HYPEUSD",
-    "twin_conf": 84.0,
-    "live_champ": "HYPE",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 09:50",
+    "scan_utc": "2026-12-27T16:50:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "BNB",
+     "confidence": 64.0
+    },
+    "twin_match_candidate": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 84.0
+    },
+    "twin_momentum_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 84.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 84.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "TAO"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin BNB is a twin buy at 64.0% but twin top is HYPE (84.0%); finalized 1h bar changes the ranking vs live forming snapshot"
    },
    {
-    "scan": "2026-12-27 10:44",
-    "live_mom": "HYPE",
-    "live_conf": 79.0,
-    "twin_mom": "HYPEUSD",
-    "twin_conf": 84.0,
-    "live_champ": "HYPE",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 10:37",
+    "scan_utc": "2026-12-27T17:37:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "HYPE",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 79.0% on HYPE; finalized Kraken 1h bar gives hold 0.0% for HYPE"
    },
    {
-    "scan": "2026-12-27 11:36",
-    "live_mom": "BNB",
-    "live_conf": 84.0,
-    "twin_mom": "LINKUSD",
-    "twin_conf": 92.0,
-    "live_champ": "BNB",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 10:44",
+    "scan_utc": "2026-12-27T17:44:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "HYPE",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 79.0% on HYPE; finalized Kraken 1h bar gives hold 0.0% for HYPE"
    },
    {
-    "scan": "2026-12-27 11:49",
-    "live_mom": "BTC",
-    "live_conf": 97.0,
-    "twin_mom": "LINKUSD",
-    "twin_conf": 92.0,
-    "live_champ": "BTC",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 10:52",
+    "scan_utc": "2026-12-27T17:52:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "HYPE",
+     "confidence": 84.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 84.0% on HYPE; finalized Kraken 1h bar gives hold 0.0% for HYPE"
    },
    {
-    "scan": "2026-12-27 11:57",
-    "live_mom": "BTC",
-    "live_conf": 97.0,
-    "twin_mom": "LINKUSD",
-    "twin_conf": 92.0,
-    "live_champ": "BTC",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 11:04",
+    "scan_utc": "2026-12-27T18:04:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "AAVE",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin AAVE is a twin buy at 54.0% but twin top is BTC (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
    },
    {
-    "scan": "2026-12-27 12:18",
-    "live_mom": "AVAX",
-    "live_conf": 54.0,
-    "twin_mom": null,
-    "twin_conf": null,
-    "live_champ": "AVAX",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 11:13",
+    "scan_utc": "2026-12-27T18:13:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "LINK",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin LINK is a twin buy at 92.0% but twin top is BTC (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
    },
    {
-    "scan": "2026-12-27 12:31",
-    "live_mom": "ONDO",
-    "live_conf": 92.0,
-    "twin_mom": "ONDOUSD",
-    "twin_conf": 89.0,
-    "live_champ": "ONDO",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 11:22",
+    "scan_utc": "2026-12-27T18:22:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "LINK",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin LINK is a twin buy at 92.0% but twin top is BTC (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
    },
    {
-    "scan": "2026-12-27 12:43",
-    "live_mom": "ONDO",
-    "live_conf": 92.0,
-    "twin_mom": "ONDOUSD",
-    "twin_conf": 89.0,
-    "live_champ": "ONDO",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 11:36",
+    "scan_utc": "2026-12-27T18:36:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "BNB",
+     "confidence": 84.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin BNB is a twin buy at 84.0% but twin top is BTC (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
    },
    {
-    "scan": "2026-12-27 12:55",
-    "live_mom": "ONDO",
-    "live_conf": 92.0,
-    "twin_mom": "ONDOUSD",
-    "twin_conf": 89.0,
-    "live_champ": "ONDO",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 12:18",
+    "scan_utc": "2026-12-27T19:18:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "AVAX",
+     "confidence": 54.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 92.0
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 92.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 92.0
+    },
+    "bounce_losers_from_bars": [],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin AVAX is a twin buy at 79.0% but twin top is ONDO (92.0%); finalized 1h bar changes the ranking vs live forming snapshot"
    },
    {
-    "scan": "2026-12-27 13:06",
-    "live_mom": "TAO",
-    "live_conf": 64.0,
-    "twin_mom": null,
-    "twin_conf": null,
-    "live_champ": "TAO",
-    "live_source": "BOUNCE"
+    "scan_local": "2026-12-27 13:06",
+    "scan_utc": "2026-12-27T20:06:00+00:00",
+    "source": "BOUNCE",
+    "champion_state_write": {
+     "coin": "TAO",
+     "confidence": 64.0
+    },
+    "twin_match_candidate": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 61.5
+    },
+    "twin_momentum_best": {
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 61.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC"
+    ],
+    "reason_code": "bounce_loser_universe_differs_from_bars+cvc_winner_differs",
+    "reason": "live bounce coin TAO is not in the bar-derived loser list (UTC-day open pct negative and 24h quote volume >= $5M, top 20); bar signal for that coin: hold 20.2%; live forming ticker gave bounce 64.0%; twin CvC winner is MOMENTUM ADA 89.0% vs live BOUNCE TAO 64.0%"
    },
    {
-    "scan": "2026-12-27 13:28",
-    "live_mom": "BNB",
-    "live_conf": 87.0,
-    "twin_mom": "BNBUSD",
-    "twin_conf": 76.0,
-    "live_champ": "BNB",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 13:28",
+    "scan_utc": "2026-12-27T20:28:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "BNB",
+     "confidence": 87.0
+    },
+    "twin_match_candidate": {
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "twin_momentum_best": {
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 61.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 87.0% on BNB; finalized Kraken 1h bar gives hold 24.3% for BNB"
    },
    {
-    "scan": "2026-12-27 13:39",
-    "live_mom": "BNB",
-    "live_conf": 87.0,
-    "twin_mom": "BNBUSD",
-    "twin_conf": 76.0,
-    "live_champ": "BNB",
-    "live_source": "MOMENTUM"
+    "scan_local": "2026-12-27 13:39",
+    "scan_utc": "2026-12-27T20:39:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "BNB",
+     "confidence": 87.0
+    },
+    "twin_match_candidate": {
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "twin_momentum_best": {
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 61.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 87.0% on BNB; finalized Kraken 1h bar gives hold 24.3% for BNB"
+   },
+   {
+    "scan_local": "2026-12-27 14:00",
+    "scan_utc": "2026-12-27T21:00:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "CRV",
+     "confidence": 69.0
+    },
+    "twin_match_candidate": {
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "twin_momentum_best": {
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 66.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches CRV; live forming conf 69.0% vs finalized 1h bar conf 89.0%"
+   },
+   {
+    "scan_local": "2026-12-27 14:10",
+    "scan_utc": "2026-12-27T21:10:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "CRV",
+     "confidence": 69.0
+    },
+    "twin_match_candidate": {
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "twin_momentum_best": {
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 66.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches CRV; live forming conf 69.0% vs finalized 1h bar conf 89.0%"
+   },
+   {
+    "scan_local": "2026-12-27 14:20",
+    "scan_utc": "2026-12-27T21:20:00+00:00",
+    "source": "BOUNCE",
+    "champion_state_write": {
+     "coin": "XRP",
+     "confidence": 76.0
+    },
+    "twin_match_candidate": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 66.3
+    },
+    "twin_momentum_best": {
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 66.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC"
+    ],
+    "reason_code": "bounce_confidence_differs_forming_bar+cvc_winner_differs",
+    "reason": "bounce coin matches XRP; live forming conf 76.0% vs finalized 1h bar conf 66.3%; twin CvC winner is MOMENTUM CRV 89.0% vs live BOUNCE XRP 76.0%"
+   },
+   {
+    "scan_local": "2026-12-27 14:31",
+    "scan_utc": "2026-12-27T21:31:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "CRV",
+     "confidence": 84.0
+    },
+    "twin_match_candidate": {
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "twin_momentum_best": {
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 66.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches CRV; live forming conf 84.0% vs finalized 1h bar conf 89.0%"
+   },
+   {
+    "scan_local": "2026-12-27 14:41",
+    "scan_utc": "2026-12-27T21:41:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ADA",
+     "confidence": 89.0
+    },
+    "twin_match_candidate": {
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "twin_momentum_best": {
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 66.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "CRVUSD",
+     "asset": "CRV",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin ADA is a twin buy at 78.2% but twin top is CRV (89.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 15:02",
+    "scan_utc": "2026-12-27T22:02:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "CRV",
+     "confidence": 64.0
+    },
+    "twin_match_candidate": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin CRV is a twin buy at 79.0% but twin top is XRP (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 15:22",
+    "scan_utc": "2026-12-27T22:22:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "CRV",
+     "confidence": 54.0
+    },
+    "twin_match_candidate": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin CRV is a twin buy at 79.0% but twin top is XRP (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 15:39",
+    "scan_utc": "2026-12-27T22:39:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "LINK",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin LINK is a twin buy at 77.7% but twin top is XRP (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 15:57",
+    "scan_utc": "2026-12-27T22:57:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "LINK",
+     "confidence": 97.0
+    },
+    "twin_match_candidate": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin LINK is a twin buy at 77.7% but twin top is XRP (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 16:06",
+    "scan_utc": "2026-12-27T23:06:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "FIL",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "SUIUSD",
+     "asset": "SUI",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "SUIUSD",
+     "asset": "SUI",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 100.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "SUIUSD",
+     "asset": "SUI",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC",
+     "SOL",
+     "BTC",
+     "ETH"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin FIL is a twin buy at 79.0% but twin top is SUI (100.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 16:27",
+    "scan_utc": "2026-12-27T23:27:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOT",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "SUIUSD",
+     "asset": "SUI",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "SUIUSD",
+     "asset": "SUI",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 100.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "SUIUSD",
+     "asset": "SUI",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC",
+     "SOL",
+     "BTC",
+     "ETH"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin DOT is a twin buy at 100.0% but twin top is SUI (100.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 16:48",
+    "scan_utc": "2026-12-27T23:48:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOT",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "SUIUSD",
+     "asset": "SUI",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "SUIUSD",
+     "asset": "SUI",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 100.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "SUIUSD",
+     "asset": "SUI",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC",
+     "SOL",
+     "BTC",
+     "ETH"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin DOT is a twin buy at 100.0% but twin top is SUI (100.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 17:07",
+    "scan_utc": "2026-12-28T00:07:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOGE",
+     "confidence": 89.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 64.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "ZEC",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin DOGE is a twin buy at 78.9% but twin top is ONDO (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 17:12",
+    "scan_utc": "2026-12-28T00:12:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOGE",
+     "confidence": 89.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 64.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "ZEC",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin DOGE is a twin buy at 78.9% but twin top is ONDO (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 17:22",
+    "scan_utc": "2026-12-28T00:22:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "WLD",
+     "confidence": 94.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 64.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "ZEC",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin WLD is a twin buy at 94.0% but twin top is ONDO (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 17:32",
+    "scan_utc": "2026-12-28T00:32:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SUI",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 64.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "ZEC",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SUI is a twin buy at 97.0% but twin top is ONDO (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 17:42",
+    "scan_utc": "2026-12-28T00:42:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SUI",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 64.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "ZEC",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SUI is a twin buy at 97.0% but twin top is ONDO (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 17:52",
+    "scan_utc": "2026-12-28T00:52:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SUI",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 64.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "ZEC",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SUI is a twin buy at 97.0% but twin top is ONDO (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 18:03",
+    "scan_utc": "2026-12-28T01:03:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "LINK",
+     "confidence": 69.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "BTC",
+     "ETH",
+     "ZEC",
+     "XRP",
+     "SOL",
+     "HYPE"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 69.0% on LINK; finalized Kraken 1h bar gives hold 0.0% for LINK"
+   },
+   {
+    "scan_local": "2026-12-27 18:13",
+    "scan_utc": "2026-12-28T01:13:00+00:00",
+    "source": "BOUNCE",
+    "champion_state_write": {
+     "coin": "XRP",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "BTC",
+     "ETH",
+     "ZEC",
+     "XRP",
+     "SOL",
+     "HYPE"
+    ],
+    "reason_code": "bounce_rank_differs_forming_bar+cvc_winner_differs",
+    "reason": "live bounce coin XRP is twin buy 87.0% but twin bounce top is BTC 100.0%; twin CvC winner is BOUNCE BTC 100.0% vs live BOUNCE XRP 79.0%"
+   },
+   {
+    "scan_local": "2026-12-27 18:23",
+    "scan_utc": "2026-12-28T01:23:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "BNB",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "BTC",
+     "ETH",
+     "ZEC",
+     "XRP",
+     "SOL",
+     "HYPE"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin BNB is a twin buy at 97.0% but twin top is BTC (100.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 18:33",
+    "scan_utc": "2026-12-28T01:33:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "CRV",
+     "confidence": 94.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "BTC",
+     "ETH",
+     "ZEC",
+     "XRP",
+     "SOL",
+     "HYPE"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin CRV is a twin buy at 94.0% but twin top is BTC (100.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 19:04",
+    "scan_utc": "2026-12-28T02:04:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "BTC",
+     "confidence": 87.0
+    },
+    "twin_match_candidate": {
+     "coin": "BCHUSD",
+     "asset": "BCH",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BCHUSD",
+     "asset": "BCH",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 87.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BCHUSD",
+     "asset": "BCH",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "BTC",
+     "ETH",
+     "XRP",
+     "ZEC",
+     "SOL",
+     "HYPE"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin BTC is a twin buy at 87.0% but twin top is BCH (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 00:03",
+    "scan_utc": "2026-12-28T07:03:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ONDO",
+     "confidence": 66.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 94.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "ETH",
+     "XRP",
+     "BTC",
+     "ZEC",
+     "SOL",
+     "DOGE",
+     "HYPE"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin ONDO is a twin buy at 86.0% but twin top is TRX (94.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 00:22",
+    "scan_utc": "2026-12-28T07:22:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "HBAR",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 94.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "ETH",
+     "XRP",
+     "BTC",
+     "ZEC",
+     "SOL",
+     "DOGE",
+     "HYPE"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin HBAR is a twin buy at 92.0% but twin top is TRX (94.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 00:37",
+    "scan_utc": "2026-12-28T07:37:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOGE",
+     "confidence": 94.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 94.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "ETH",
+     "XRP",
+     "BTC",
+     "ZEC",
+     "SOL",
+     "DOGE",
+     "HYPE"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin DOGE is a twin buy at 94.0% but twin top is TRX (94.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 01:00",
+    "scan_utc": "2026-12-28T08:00:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "TRX",
+     "confidence": 74.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 79.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "ETH",
+     "XRP",
+     "DOGE",
+     "BTC",
+     "HYPE",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin TRX is a twin buy at 74.0% but twin top is ONDO (94.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 01:11",
+    "scan_utc": "2026-12-28T08:11:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOGE",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 79.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "ETH",
+     "XRP",
+     "DOGE",
+     "BTC",
+     "HYPE",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin DOGE is a twin buy at 79.0% but twin top is ONDO (94.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 01:28",
+    "scan_utc": "2026-12-28T08:28:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "HBAR",
+     "confidence": 84.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 79.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "ETH",
+     "XRP",
+     "DOGE",
+     "BTC",
+     "HYPE",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin HBAR is a twin buy at 84.0% but twin top is ONDO (94.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 02:33",
+    "scan_utc": "2026-12-28T09:33:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ONDO",
+     "confidence": 58.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 79.0
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 79.0
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 43.2
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 79.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "ETH",
+     "XRP",
+     "DOGE",
+     "BTC",
+     "ZEC",
+     "SOL",
+     "HYPE"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches ONDO; live forming conf 58.0% vs finalized 1h bar conf 79.0%"
+   },
+   {
+    "scan_local": "2026-12-28 02:50",
+    "scan_utc": "2026-12-28T09:50:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "TRX",
+     "confidence": 74.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 79.0
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 79.0
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 43.2
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 79.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "ETH",
+     "XRP",
+     "DOGE",
+     "BTC",
+     "ZEC",
+     "SOL",
+     "HYPE"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin TRX is a twin buy at 74.0% but twin top is ONDO (79.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 03:04",
+    "scan_utc": "2026-12-28T10:04:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ONDO",
+     "confidence": 56.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 58.8
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 58.8
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 50.2
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 58.8
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "ETH",
+     "XRP",
+     "BTC",
+     "ZEC",
+     "HYPE",
+     "DOGE",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches ONDO; live forming conf 56.0% vs finalized 1h bar conf 58.8%"
+   },
+   {
+    "scan_local": "2026-12-28 03:18",
+    "scan_utc": "2026-12-28T10:18:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "TRX",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 58.8
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 58.8
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 50.2
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 58.8
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "ETH",
+     "XRP",
+     "BTC",
+     "ZEC",
+     "HYPE",
+     "DOGE",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin TRX is a twin buy at 55.8% but twin top is ONDO (58.8%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 03:34",
+    "scan_utc": "2026-12-28T10:34:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ONDO",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 58.8
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 58.8
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 50.2
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 58.8
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "ETH",
+     "XRP",
+     "BTC",
+     "ZEC",
+     "HYPE",
+     "DOGE",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches ONDO; live forming conf 79.0% vs finalized 1h bar conf 58.8%"
+   },
+   {
+    "scan_local": "2026-12-28 03:50",
+    "scan_utc": "2026-12-28T10:50:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ONDO",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 58.8
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 58.8
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 50.2
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 58.8
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "ETH",
+     "XRP",
+     "BTC",
+     "ZEC",
+     "HYPE",
+     "DOGE",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches ONDO; live forming conf 79.0% vs finalized 1h bar conf 58.8%"
+   },
+   {
+    "scan_local": "2026-12-28 04:07",
+    "scan_utc": "2026-12-28T11:07:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ONDO",
+     "confidence": 57.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 79.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 79.0
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 48.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 79.0
+    },
+    "bounce_losers_from_bars": [
+     "ETH",
+     "TAO",
+     "XRP",
+     "ZEC",
+     "BTC",
+     "DOGE",
+     "SOL",
+     "HYPE"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin ONDO is a twin buy at 75.1% but twin top is TRX (79.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 04:22",
+    "scan_utc": "2026-12-28T11:22:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ONDO",
+     "confidence": 70.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 79.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 79.0
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 48.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 79.0
+    },
+    "bounce_losers_from_bars": [
+     "ETH",
+     "TAO",
+     "XRP",
+     "ZEC",
+     "BTC",
+     "DOGE",
+     "SOL",
+     "HYPE"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin ONDO is a twin buy at 75.1% but twin top is TRX (79.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 04:40",
+    "scan_utc": "2026-12-28T11:40:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ONDO",
+     "confidence": 74.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 79.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 79.0
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 48.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 79.0
+    },
+    "bounce_losers_from_bars": [
+     "ETH",
+     "TAO",
+     "XRP",
+     "ZEC",
+     "BTC",
+     "DOGE",
+     "SOL",
+     "HYPE"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin ONDO is a twin buy at 75.1% but twin top is TRX (79.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 06:02",
+    "scan_utc": "2026-12-28T13:02:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "TRX",
+     "confidence": 66.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 81.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 81.0
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 39.8
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 81.0
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "TAO",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "BTC",
+     "SOL",
+     "ZEC",
+     "HYPE"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches TRX; live forming conf 66.0% vs finalized 1h bar conf 81.0%"
+   },
+   {
+    "scan_local": "2026-12-28 07:03",
+    "scan_utc": "2026-12-28T14:03:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "TRX",
+     "confidence": 66.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 86.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 86.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 44.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 86.0
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "BTC",
+     "SOL",
+     "ZEC",
+     "HYPE"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches TRX; live forming conf 66.0% vs finalized 1h bar conf 86.0%"
+   },
+   {
+    "scan_local": "2026-12-28 07:18",
+    "scan_utc": "2026-12-28T14:18:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "TRX",
+     "confidence": 66.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 86.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 86.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 44.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 86.0
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "BTC",
+     "SOL",
+     "ZEC",
+     "HYPE"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches TRX; live forming conf 66.0% vs finalized 1h bar conf 86.0%"
+   },
+   {
+    "scan_local": "2026-12-28 07:33",
+    "scan_utc": "2026-12-28T14:33:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "TRX",
+     "confidence": 66.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 86.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 86.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 44.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 86.0
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "BTC",
+     "SOL",
+     "ZEC",
+     "HYPE"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches TRX; live forming conf 66.0% vs finalized 1h bar conf 86.0%"
+   },
+   {
+    "scan_local": "2026-12-28 07:50",
+    "scan_utc": "2026-12-28T14:50:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "TRX",
+     "confidence": 71.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 86.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 86.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 44.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 86.0
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "BTC",
+     "SOL",
+     "ZEC",
+     "HYPE"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches TRX; live forming conf 71.0% vs finalized 1h bar conf 86.0%"
+   },
+   {
+    "scan_local": "2026-12-28 08:02",
+    "scan_utc": "2026-12-28T15:02:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "JUP",
+     "confidence": 57.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 29.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "SOL",
+     "BTC",
+     "HYPE",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches JUP; live forming conf 57.0% vs finalized 1h bar conf 65.1%"
+   },
+   {
+    "scan_local": "2026-12-28 08:08",
+    "scan_utc": "2026-12-28T15:08:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ONDO",
+     "confidence": 58.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 29.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "SOL",
+     "BTC",
+     "HYPE",
+     "ZEC"
+    ],
+    "reason_code": "below_min_conf_or_rank_on_finalized_1h_bar",
+    "reason": "live coin ONDO is buy 51.9% below block min_conf 53; twin top JUP (65.1%)"
+   },
+   {
+    "scan_local": "2026-12-28 08:14",
+    "scan_utc": "2026-12-28T15:14:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "TRX",
+     "confidence": 54.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 29.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "SOL",
+     "BTC",
+     "HYPE",
+     "ZEC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin TRX is a twin buy at 58.7% but twin top is JUP (65.1%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 08:22",
+    "scan_utc": "2026-12-28T15:22:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ONDO",
+     "confidence": 57.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 29.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "SOL",
+     "BTC",
+     "HYPE",
+     "ZEC"
+    ],
+    "reason_code": "below_min_conf_or_rank_on_finalized_1h_bar",
+    "reason": "live coin ONDO is buy 51.9% below block min_conf 53; twin top JUP (65.1%)"
+   },
+   {
+    "scan_local": "2026-12-28 08:30",
+    "scan_utc": "2026-12-28T15:30:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "TRX",
+     "confidence": 54.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 29.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "SOL",
+     "BTC",
+     "HYPE",
+     "ZEC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin TRX is a twin buy at 58.7% but twin top is JUP (65.1%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 08:38",
+    "scan_utc": "2026-12-28T15:38:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "TRX",
+     "confidence": 54.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 29.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "SOL",
+     "BTC",
+     "HYPE",
+     "ZEC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin TRX is a twin buy at 58.7% but twin top is JUP (65.1%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 08:49",
+    "scan_utc": "2026-12-28T15:49:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "JUP",
+     "confidence": 77.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 29.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "SOL",
+     "BTC",
+     "HYPE",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches JUP; live forming conf 77.0% vs finalized 1h bar conf 65.1%"
+   },
+   {
+    "scan_local": "2026-12-28 08:59",
+    "scan_utc": "2026-12-28T15:59:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "JUP",
+     "confidence": 65.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "twin_bounce_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 29.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 65.1
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "SOL",
+     "BTC",
+     "HYPE",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches JUP; live forming conf 65.0% vs finalized 1h bar conf 65.1%"
+   },
+   {
+    "scan_local": "2026-12-28 09:30",
+    "scan_utc": "2026-12-28T16:30:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ADA",
+     "confidence": 66.0
+    },
+    "twin_match_candidate": {
+     "coin": "PENGUUSD",
+     "asset": "PENGU",
+     "conf": 60.0
+    },
+    "twin_momentum_best": {
+     "coin": "PENGUUSD",
+     "asset": "PENGU",
+     "conf": 60.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "PENGUUSD",
+     "asset": "PENGU",
+     "conf": 60.0
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "BTC",
+     "SOL",
+     "HYPE",
+     "ZEC"
+    ],
+    "reason_code": "below_min_conf_or_rank_on_finalized_1h_bar",
+    "reason": "live coin ADA is buy 35.6% below block min_conf 53; twin top PENGU (60.0%)"
+   },
+   {
+    "scan_local": "2026-12-28 09:47",
+    "scan_utc": "2026-12-28T16:47:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "PENGU",
+     "confidence": 62.0
+    },
+    "twin_match_candidate": {
+     "coin": "PENGUUSD",
+     "asset": "PENGU",
+     "conf": 60.0
+    },
+    "twin_momentum_best": {
+     "coin": "PENGUUSD",
+     "asset": "PENGU",
+     "conf": 60.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "PENGUUSD",
+     "asset": "PENGU",
+     "conf": 60.0
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "BTC",
+     "SOL",
+     "HYPE",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches PENGU; live forming conf 62.0% vs finalized 1h bar conf 60.0%"
+   },
+   {
+    "scan_local": "2026-12-28 09:53",
+    "scan_utc": "2026-12-28T16:53:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "PENGU",
+     "confidence": 57.0
+    },
+    "twin_match_candidate": {
+     "coin": "PENGUUSD",
+     "asset": "PENGU",
+     "conf": 60.0
+    },
+    "twin_momentum_best": {
+     "coin": "PENGUUSD",
+     "asset": "PENGU",
+     "conf": 60.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "PENGUUSD",
+     "asset": "PENGU",
+     "conf": 60.0
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "BTC",
+     "SOL",
+     "HYPE",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches PENGU; live forming conf 57.0% vs finalized 1h bar conf 60.0%"
+   },
+   {
+    "scan_local": "2026-12-28 10:09",
+    "scan_utc": "2026-12-28T17:09:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "CRV",
+     "confidence": 59.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "twin_bounce_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 28.2
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "HYPE",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin CRV is a twin buy at 56.2% but twin top is JUP (74.9%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 10:17",
+    "scan_utc": "2026-12-28T17:17:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "CRV",
+     "confidence": 64.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "twin_bounce_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 28.2
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "HYPE",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin CRV is a twin buy at 56.2% but twin top is JUP (74.9%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 10:25",
+    "scan_utc": "2026-12-28T17:25:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "CRV",
+     "confidence": 64.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "twin_bounce_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 28.2
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "HYPE",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin CRV is a twin buy at 56.2% but twin top is JUP (74.9%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 10:35",
+    "scan_utc": "2026-12-28T17:35:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "JUP",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "twin_bounce_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 28.2
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "HYPE",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches JUP; live forming conf 79.0% vs finalized 1h bar conf 74.9%"
+   },
+   {
+    "scan_local": "2026-12-28 10:44",
+    "scan_utc": "2026-12-28T17:44:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "FARTCOIN",
+     "confidence": 73.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "twin_bounce_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 28.2
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "HYPE",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin FARTCOIN is a twin buy at 58.5% but twin top is JUP (74.9%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 10:50",
+    "scan_utc": "2026-12-28T17:50:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "FARTCOIN",
+     "confidence": 71.0
+    },
+    "twin_match_candidate": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "twin_momentum_best": {
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "twin_bounce_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 28.2
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "JUPUSD",
+     "asset": "JUP",
+     "conf": 74.9
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "HYPE",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin FARTCOIN is a twin buy at 58.5% but twin top is JUP (74.9%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 11:05",
+    "scan_utc": "2026-12-28T18:05:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOT",
+     "confidence": 54.0
+    },
+    "twin_match_candidate": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_momentum_best": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_bounce_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 37.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "HYPE",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches DOT; live forming conf 54.0% vs finalized 1h bar conf 62.2%"
+   },
+   {
+    "scan_local": "2026-12-28 11:22",
+    "scan_utc": "2026-12-28T18:22:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOT",
+     "confidence": 67.0
+    },
+    "twin_match_candidate": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_momentum_best": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_bounce_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 37.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "HYPE",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches DOT; live forming conf 67.0% vs finalized 1h bar conf 62.2%"
+   },
+   {
+    "scan_local": "2026-12-28 11:28",
+    "scan_utc": "2026-12-28T18:28:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOT",
+     "confidence": 64.0
+    },
+    "twin_match_candidate": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_momentum_best": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_bounce_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 37.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "HYPE",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches DOT; live forming conf 64.0% vs finalized 1h bar conf 62.2%"
+   },
+   {
+    "scan_local": "2026-12-28 11:36",
+    "scan_utc": "2026-12-28T18:36:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOT",
+     "confidence": 57.0
+    },
+    "twin_match_candidate": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_momentum_best": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_bounce_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 37.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "HYPE",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches DOT; live forming conf 57.0% vs finalized 1h bar conf 62.2%"
+   },
+   {
+    "scan_local": "2026-12-28 11:43",
+    "scan_utc": "2026-12-28T18:43:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOT",
+     "confidence": 60.0
+    },
+    "twin_match_candidate": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_momentum_best": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_bounce_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 37.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "HYPE",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches DOT; live forming conf 60.0% vs finalized 1h bar conf 62.2%"
+   },
+   {
+    "scan_local": "2026-12-28 11:51",
+    "scan_utc": "2026-12-28T18:51:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOT",
+     "confidence": 67.0
+    },
+    "twin_match_candidate": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_momentum_best": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_bounce_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 37.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "HYPE",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches DOT; live forming conf 67.0% vs finalized 1h bar conf 62.2%"
+   },
+   {
+    "scan_local": "2026-12-28 11:58",
+    "scan_utc": "2026-12-28T18:58:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOT",
+     "confidence": 62.0
+    },
+    "twin_match_candidate": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_momentum_best": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "twin_bounce_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 37.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 62.2
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "ETH",
+     "DOGE",
+     "HYPE",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches DOT; live forming conf 62.0% vs finalized 1h bar conf 62.2%"
+   },
+   {
+    "scan_local": "2026-12-28 12:21",
+    "scan_utc": "2026-12-28T19:21:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "HBAR",
+     "confidence": 67.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRUMPUSD",
+     "asset": "TRUMP",
+     "conf": 82.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRUMPUSD",
+     "asset": "TRUMP",
+     "conf": 82.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRUMPUSD",
+     "asset": "TRUMP",
+     "conf": 82.0
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "DOGE",
+     "ETH",
+     "BTC",
+     "HYPE",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin HBAR is a twin buy at 70.1% but twin top is TRUMP (82.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 12:31",
+    "scan_utc": "2026-12-28T19:31:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "HBAR",
+     "confidence": 68.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRUMPUSD",
+     "asset": "TRUMP",
+     "conf": 82.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRUMPUSD",
+     "asset": "TRUMP",
+     "conf": 82.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRUMPUSD",
+     "asset": "TRUMP",
+     "conf": 82.0
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "DOGE",
+     "ETH",
+     "BTC",
+     "HYPE",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin HBAR is a twin buy at 70.1% but twin top is TRUMP (82.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 16:22",
+    "scan_utc": "2026-12-28T23:22:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "NEAR",
+     "confidence": 54.0
+    },
+    "twin_match_candidate": {
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 82.0
+    },
+    "twin_momentum_best": {
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 82.0
+    },
+    "twin_bounce_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 79.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 82.0
+    },
+    "bounce_losers_from_bars": [
+     "LTC",
+     "XRP",
+     "DOGE",
+     "BTC",
+     "HYPE",
+     "ETH"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 54.0% on NEAR; finalized Kraken 1h bar gives hold 0.0% for NEAR"
+   },
+   {
+    "scan_local": "2026-12-28 17:03",
+    "scan_utc": "2026-12-29T00:03:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "INJ",
+     "confidence": 82.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 72.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 72.0
+    },
+    "twin_bounce_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 72.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 72.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "SOL",
+     "ZEC",
+     "LTC",
+     "ETH",
+     "BTC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin INJ is a twin buy at 57.0% but twin top is ZEC (72.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 17:13",
+    "scan_utc": "2026-12-29T00:13:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "INJ",
+     "confidence": 57.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 72.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 72.0
+    },
+    "twin_bounce_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 72.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 72.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "SOL",
+     "ZEC",
+     "LTC",
+     "ETH",
+     "BTC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin INJ is a twin buy at 57.0% but twin top is ZEC (72.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 17:43",
+    "scan_utc": "2026-12-29T00:43:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SOL",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 72.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 72.0
+    },
+    "twin_bounce_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 72.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 72.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "SOL",
+     "ZEC",
+     "LTC",
+     "ETH",
+     "BTC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SOL is a twin buy at 67.0% but twin top is ZEC (72.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 18:20",
+    "scan_utc": "2026-12-29T01:20:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SOL",
+     "confidence": 89.0
+    },
+    "twin_match_candidate": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 92.0
+    },
+    "twin_momentum_best": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 92.0
+    },
+    "twin_bounce_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 92.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 92.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "SOL",
+     "ZEC",
+     "ETH",
+     "BTC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SOL is a twin buy at 92.0% but twin top is NEAR (92.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 18:42",
+    "scan_utc": "2026-12-29T01:42:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SOL",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 92.0
+    },
+    "twin_momentum_best": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 92.0
+    },
+    "twin_bounce_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 92.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 92.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "SOL",
+     "ZEC",
+     "ETH",
+     "BTC"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SOL is a twin buy at 92.0% but twin top is NEAR (92.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 19:41",
+    "scan_utc": "2026-12-29T02:41:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ADA",
+     "confidence": 82.0
+    },
+    "twin_match_candidate": {
+     "coin": "HBARUSD",
+     "asset": "HBAR",
+     "conf": 76.0
+    },
+    "twin_momentum_best": {
+     "coin": "HBARUSD",
+     "asset": "HBAR",
+     "conf": 76.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "HBARUSD",
+     "asset": "HBAR",
+     "conf": 76.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "BTC",
+     "SOL",
+     "ETH"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin ADA is a twin buy at 57.0% but twin top is HBAR (76.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-28 19:52",
+    "scan_utc": "2026-12-29T02:52:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ADA",
+     "confidence": 57.0
+    },
+    "twin_match_candidate": {
+     "coin": "HBARUSD",
+     "asset": "HBAR",
+     "conf": 76.0
+    },
+    "twin_momentum_best": {
+     "coin": "HBARUSD",
+     "asset": "HBAR",
+     "conf": 76.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "HBARUSD",
+     "asset": "HBAR",
+     "conf": 76.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "BTC",
+     "SOL",
+     "ETH"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin ADA is a twin buy at 57.0% but twin top is HBAR (76.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 00:01",
+    "scan_utc": "2026-12-29T07:01:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "UNI",
+     "confidence": 99.0
+    },
+    "twin_match_candidate": null,
+    "twin_momentum_best": null,
+    "twin_bounce_best": null,
+    "twin_cvc_winner": null,
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "LTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 99.0% on UNI; finalized Kraken 1h bar gives hold 27.8% for UNI"
+   },
+   {
+    "scan_local": "2026-12-29 00:15",
+    "scan_utc": "2026-12-29T07:15:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "NEAR",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": null,
+    "twin_momentum_best": null,
+    "twin_bounce_best": null,
+    "twin_cvc_winner": null,
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "LTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 100.0% on NEAR; finalized Kraken 1h bar gives hold 42.8% for NEAR"
+   },
+   {
+    "scan_local": "2026-12-29 03:34",
+    "scan_utc": "2026-12-29T10:34:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "FARTCOIN",
+     "confidence": 59.0
+    },
+    "twin_match_candidate": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 74.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL",
+     "LTC",
+     "ZEC"
+    ],
+    "reason_code": "below_min_conf_or_rank_on_finalized_1h_bar",
+    "reason": "live coin FARTCOIN is buy 44.0% below block min_conf 52; twin top DOGE (94.0%)"
+   },
+   {
+    "scan_local": "2026-12-29 04:05",
+    "scan_utc": "2026-12-29T11:05:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOGE",
+     "confidence": 87.0
+    },
+    "twin_match_candidate": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches DOGE; live forming conf 87.0% vs finalized 1h bar conf 100.0%"
+   },
+   {
+    "scan_local": "2026-12-29 04:20",
+    "scan_utc": "2026-12-29T11:20:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOGE",
+     "confidence": 87.0
+    },
+    "twin_match_candidate": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 97.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL",
+     "ZEC"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches DOGE; live forming conf 87.0% vs finalized 1h bar conf 100.0%"
+   },
+   {
+    "scan_local": "2026-12-29 05:08",
+    "scan_utc": "2026-12-29T12:08:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOGE",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 84.0
+    },
+    "twin_momentum_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 84.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 84.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 84.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin DOGE is a twin buy at 52.0% but twin top is XRP (84.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 05:24",
+    "scan_utc": "2026-12-29T12:24:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOGE",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 84.0
+    },
+    "twin_momentum_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 84.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 84.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 84.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin DOGE is a twin buy at 52.0% but twin top is XRP (84.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 06:26",
+    "scan_utc": "2026-12-29T13:26:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "PENGU",
+     "confidence": 67.0
+    },
+    "twin_match_candidate": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 76.0
+    },
+    "twin_momentum_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 76.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 76.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin PENGU is a twin buy at 67.0% but twin top is DOGE (76.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 06:42",
+    "scan_utc": "2026-12-29T13:42:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "BCH",
+     "confidence": 70.0
+    },
+    "twin_match_candidate": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 76.0
+    },
+    "twin_momentum_best": {
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 76.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "XDGUSD",
+     "asset": "DOGE",
+     "conf": 76.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin BCH is a twin buy at 57.2% but twin top is DOGE (76.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 07:42",
+    "scan_utc": "2026-12-29T14:42:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "POL",
+     "confidence": 64.0
+    },
+    "twin_match_candidate": {
+     "coin": "POLUSD",
+     "asset": "POL",
+     "conf": 63.2
+    },
+    "twin_momentum_best": {
+     "coin": "POLUSD",
+     "asset": "POL",
+     "conf": 63.2
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 47.7
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "POLUSD",
+     "asset": "POL",
+     "conf": 63.2
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches POL; live forming conf 64.0% vs finalized 1h bar conf 63.2%"
+   },
+   {
+    "scan_local": "2026-12-29 07:57",
+    "scan_utc": "2026-12-29T14:57:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "POL",
+     "confidence": 64.0
+    },
+    "twin_match_candidate": {
+     "coin": "POLUSD",
+     "asset": "POL",
+     "conf": 63.2
+    },
+    "twin_momentum_best": {
+     "coin": "POLUSD",
+     "asset": "POL",
+     "conf": 63.2
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 47.7
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "POLUSD",
+     "asset": "POL",
+     "conf": 63.2
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches POL; live forming conf 64.0% vs finalized 1h bar conf 63.2%"
+   },
+   {
+    "scan_local": "2026-12-29 08:14",
+    "scan_utc": "2026-12-29T15:14:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "POL",
+     "confidence": 82.0
+    },
+    "twin_match_candidate": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_momentum_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin POL is a twin buy at 72.0% but twin top is ETH (77.7%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 08:28",
+    "scan_utc": "2026-12-29T15:28:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "POL",
+     "confidence": 82.0
+    },
+    "twin_match_candidate": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_momentum_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin POL is a twin buy at 72.0% but twin top is ETH (77.7%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 08:37",
+    "scan_utc": "2026-12-29T15:37:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOGE",
+     "confidence": 75.0
+    },
+    "twin_match_candidate": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_momentum_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin DOGE is a twin buy at 76.6% but twin top is ETH (77.7%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 08:46",
+    "scan_utc": "2026-12-29T15:46:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOGE",
+     "confidence": 94.0
+    },
+    "twin_match_candidate": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_momentum_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin DOGE is a twin buy at 76.6% but twin top is ETH (77.7%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 08:53",
+    "scan_utc": "2026-12-29T15:53:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "POL",
+     "confidence": 82.0
+    },
+    "twin_match_candidate": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_momentum_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 77.7
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin POL is a twin buy at 72.0% but twin top is ETH (77.7%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 09:08",
+    "scan_utc": "2026-12-29T16:08:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "POL",
+     "confidence": 82.0
+    },
+    "twin_match_candidate": {
+     "coin": "LTCUSD",
+     "asset": "LTC",
+     "conf": 82.0
+    },
+    "twin_momentum_best": {
+     "coin": "LTCUSD",
+     "asset": "LTC",
+     "conf": 82.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 61.7
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "LTCUSD",
+     "asset": "LTC",
+     "conf": 82.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin POL is a twin buy at 82.0% but twin top is LTC (82.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 09:15",
+    "scan_utc": "2026-12-29T16:15:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "VIRTUAL",
+     "confidence": 86.0
+    },
+    "twin_match_candidate": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "twin_momentum_best": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 61.7
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches VIRTUAL; live forming conf 86.0% vs finalized 1h bar conf 84.0%"
+   },
+   {
+    "scan_local": "2026-12-29 09:23",
+    "scan_utc": "2026-12-29T16:23:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOGE",
+     "confidence": 77.0
+    },
+    "twin_match_candidate": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "twin_momentum_best": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 61.7
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin DOGE is a twin buy at 72.3% but twin top is VIRTUAL (84.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 09:30",
+    "scan_utc": "2026-12-29T16:30:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "DOGE",
+     "confidence": 77.0
+    },
+    "twin_match_candidate": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "twin_momentum_best": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 61.7
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin DOGE is a twin buy at 72.3% but twin top is VIRTUAL (84.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 09:38",
+    "scan_utc": "2026-12-29T16:38:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "VIRTUAL",
+     "confidence": 87.0
+    },
+    "twin_match_candidate": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "twin_momentum_best": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 61.7
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches VIRTUAL; live forming conf 87.0% vs finalized 1h bar conf 84.0%"
+   },
+   {
+    "scan_local": "2026-12-29 09:46",
+    "scan_utc": "2026-12-29T16:46:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "NEAR",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "twin_momentum_best": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 61.7
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 84.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin NEAR is a twin buy at 67.0% but twin top is VIRTUAL (84.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 10:02",
+    "scan_utc": "2026-12-29T17:02:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "NEAR",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 74.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 100.0% on NEAR; finalized Kraken 1h bar gives hold 25.0% for NEAR"
+   },
+   {
+    "scan_local": "2026-12-29 10:10",
+    "scan_utc": "2026-12-29T17:10:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "VIRTUAL",
+     "confidence": 77.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 74.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin VIRTUAL is a twin buy at 77.0% but twin top is TRX (92.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 10:17",
+    "scan_utc": "2026-12-29T17:17:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "VIRTUAL",
+     "confidence": 77.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 74.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin VIRTUAL is a twin buy at 77.0% but twin top is TRX (92.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 10:54",
+    "scan_utc": "2026-12-29T17:54:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "POL",
+     "confidence": 82.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 74.0
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin POL is a twin buy at 82.0% but twin top is TRX (92.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 11:01",
+    "scan_utc": "2026-12-29T18:01:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "NEAR",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 71.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 100.0% on NEAR; finalized Kraken 1h bar gives hold 25.0% for NEAR"
+   },
+   {
+    "scan_local": "2026-12-29 11:08",
+    "scan_utc": "2026-12-29T18:08:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "VIRTUAL",
+     "confidence": 77.0
+    },
+    "twin_match_candidate": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 71.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin VIRTUAL is a twin buy at 77.0% but twin top is AVAX (94.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 11:15",
+    "scan_utc": "2026-12-29T18:15:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "POL",
+     "confidence": 82.0
+    },
+    "twin_match_candidate": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 71.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin POL is a twin buy at 82.0% but twin top is AVAX (94.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 11:22",
+    "scan_utc": "2026-12-29T18:22:00+00:00",
+    "source": "BOUNCE",
+    "champion_state_write": {
+     "coin": "ZEC",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 71.3
+    },
+    "twin_momentum_best": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 71.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "bounce_loser_universe_differs_from_bars+cvc_winner_differs",
+    "reason": "live bounce coin ZEC is not in the bar-derived loser list (UTC-day open pct negative and 24h quote volume >= $5M, top 20); bar signal for that coin: hold 25.0%; live forming ticker gave bounce 100.0%; twin CvC winner is MOMENTUM AVAX 94.0% vs live BOUNCE ZEC 100.0%"
+   },
+   {
+    "scan_local": "2026-12-29 11:30",
+    "scan_utc": "2026-12-29T18:30:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "AVAX",
+     "confidence": 99.0
+    },
+    "twin_match_candidate": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 71.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches AVAX; live forming conf 99.0% vs finalized 1h bar conf 94.0%"
+   },
+   {
+    "scan_local": "2026-12-29 11:38",
+    "scan_utc": "2026-12-29T18:38:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "AVAX",
+     "confidence": 99.0
+    },
+    "twin_match_candidate": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 71.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches AVAX; live forming conf 99.0% vs finalized 1h bar conf 94.0%"
+   },
+   {
+    "scan_local": "2026-12-29 11:45",
+    "scan_utc": "2026-12-29T18:45:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "AVAX",
+     "confidence": 99.0
+    },
+    "twin_match_candidate": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 71.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches AVAX; live forming conf 99.0% vs finalized 1h bar conf 94.0%"
+   },
+   {
+    "scan_local": "2026-12-29 11:54",
+    "scan_utc": "2026-12-29T18:54:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "AVAX",
+     "confidence": 99.0
+    },
+    "twin_match_candidate": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_momentum_best": {
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "twin_bounce_best": {
+     "coin": "ETHUSD",
+     "asset": "ETH",
+     "conf": 71.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "AVAXUSD",
+     "asset": "AVAX",
+     "conf": 94.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches AVAX; live forming conf 99.0% vs finalized 1h bar conf 94.0%"
+   },
+   {
+    "scan_local": "2026-12-29 12:05",
+    "scan_utc": "2026-12-29T19:05:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ARB",
+     "confidence": 94.0
+    },
+    "twin_match_candidate": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin ARB is a twin buy at 94.0% but twin top is SOL (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 12:15",
+    "scan_utc": "2026-12-29T19:15:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ARB",
+     "confidence": 94.0
+    },
+    "twin_match_candidate": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin ARB is a twin buy at 94.0% but twin top is SOL (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 12:35",
+    "scan_utc": "2026-12-29T19:35:00+00:00",
+    "source": "BOUNCE",
+    "champion_state_write": {
+     "coin": "SOL",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "bounce_confidence_differs_forming_bar",
+    "reason": "bounce coin matches SOL; live forming conf 100.0% vs finalized 1h bar conf 97.0%"
+   },
+   {
+    "scan_local": "2026-12-29 12:46",
+    "scan_utc": "2026-12-29T19:46:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SUI",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SUI is a twin buy at 76.0% but twin top is SOL (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 12:56",
+    "scan_utc": "2026-12-29T19:56:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SUI",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_bounce_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "twin_cvc_winner": {
+     "source": "BOUNCE",
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SUI is a twin buy at 76.0% but twin top is SOL (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 13:06",
+    "scan_utc": "2026-12-29T20:06:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "JUP",
+     "confidence": 73.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 59.4
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin JUP is a twin buy at 74.0% but twin top is ZEC (100.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 13:17",
+    "scan_utc": "2026-12-29T20:17:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "PUMP",
+     "confidence": 72.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 59.4
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin PUMP is a twin buy at 92.0% but twin top is ZEC (100.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 13:27",
+    "scan_utc": "2026-12-29T20:27:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "PUMP",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 59.4
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin PUMP is a twin buy at 92.0% but twin top is ZEC (100.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 13:37",
+    "scan_utc": "2026-12-29T20:37:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ARB",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 59.4
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin ARB is a twin buy at 79.0% but twin top is ZEC (100.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 13:48",
+    "scan_utc": "2026-12-29T20:48:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "VIRTUAL",
+     "confidence": 87.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "twin_bounce_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 59.4
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 100.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin VIRTUAL is a twin buy at 87.0% but twin top is ZEC (100.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-29 14:08",
+    "scan_utc": "2026-12-29T21:08:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "NEAR",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "twin_momentum_best": {
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 100.0% on NEAR; finalized Kraken 1h bar gives sell 42.0% for NEAR"
+   },
+   {
+    "scan_local": "2026-12-29 14:19",
+    "scan_utc": "2026-12-29T21:19:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ARB",
+     "confidence": 55.0
+    },
+    "twin_match_candidate": {
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "twin_momentum_best": {
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches ARB; live forming conf 55.0% vs finalized 1h bar conf 62.8%"
+   },
+   {
+    "scan_local": "2026-12-29 14:29",
+    "scan_utc": "2026-12-29T21:29:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "PUMP",
+     "confidence": 64.0
+    },
+    "twin_match_candidate": {
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "twin_momentum_best": {
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 64.0% on PUMP; finalized Kraken 1h bar gives hold 32.8% for PUMP"
+   },
+   {
+    "scan_local": "2026-12-29 14:41",
+    "scan_utc": "2026-12-29T21:41:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "TRX",
+     "confidence": 77.0
+    },
+    "twin_match_candidate": {
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "twin_momentum_best": {
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 77.0% on TRX; finalized Kraken 1h bar gives sell 46.9% for TRX"
+   },
+   {
+    "scan_local": "2026-12-29 14:51",
+    "scan_utc": "2026-12-29T21:51:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SUI",
+     "confidence": 61.0
+    },
+    "twin_match_candidate": {
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "twin_momentum_best": {
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ARBUSD",
+     "asset": "ARB",
+     "conf": 62.8
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 61.0% on SUI; finalized Kraken 1h bar gives hold 20.0% for SUI"
+   },
+   {
+    "scan_local": "2026-12-29 15:43",
+    "scan_utc": "2026-12-29T22:43:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "NEAR",
+     "confidence": 64.0
+    },
+    "twin_match_candidate": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 59.0
+    },
+    "twin_momentum_best": {
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 59.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "DOTUSD",
+     "asset": "DOT",
+     "conf": 59.0
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 64.0% on NEAR; finalized Kraken 1h bar gives hold 25.0% for NEAR"
+   },
+   {
+    "scan_local": "2026-12-29 16:28",
+    "scan_utc": "2026-12-29T23:28:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "LTC",
+     "confidence": 59.0
+    },
+    "twin_match_candidate": {
+     "coin": "LTCUSD",
+     "asset": "LTC",
+     "conf": 54.6
+    },
+    "twin_momentum_best": {
+     "coin": "LTCUSD",
+     "asset": "LTC",
+     "conf": 54.6
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "LTCUSD",
+     "asset": "LTC",
+     "conf": 54.6
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches LTC; live forming conf 59.0% vs finalized 1h bar conf 54.6%"
+   },
+   {
+    "scan_local": "2026-12-29 16:48",
+    "scan_utc": "2026-12-29T23:48:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "LTC",
+     "confidence": 59.0
+    },
+    "twin_match_candidate": {
+     "coin": "LTCUSD",
+     "asset": "LTC",
+     "conf": 54.6
+    },
+    "twin_momentum_best": {
+     "coin": "LTCUSD",
+     "asset": "LTC",
+     "conf": 54.6
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "LTCUSD",
+     "asset": "LTC",
+     "conf": 54.6
+    },
+    "bounce_losers_from_bars": [
+     "HYPE",
+     "XRP",
+     "ETH",
+     "BTC",
+     "SOL"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches LTC; live forming conf 59.0% vs finalized 1h bar conf 54.6%"
+   },
+   {
+    "scan_local": "2026-12-29 17:19",
+    "scan_utc": "2026-12-30T00:19:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ALGO",
+     "confidence": 59.0
+    },
+    "twin_match_candidate": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 55.9
+    },
+    "twin_momentum_best": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 55.9
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 55.9
+    },
+    "bounce_losers_from_bars": [
+     "ALGO"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 59.0% on ALGO; finalized Kraken 1h bar gives sell 45.9% for ALGO"
+   },
+   {
+    "scan_local": "2026-12-29 17:29",
+    "scan_utc": "2026-12-30T00:29:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ALGO",
+     "confidence": 59.0
+    },
+    "twin_match_candidate": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 55.9
+    },
+    "twin_momentum_best": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 55.9
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 55.9
+    },
+    "bounce_losers_from_bars": [
+     "ALGO"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 59.0% on ALGO; finalized Kraken 1h bar gives sell 45.9% for ALGO"
+   },
+   {
+    "scan_local": "2026-12-29 17:48",
+    "scan_utc": "2026-12-30T00:48:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "VIRTUAL",
+     "confidence": 58.0
+    },
+    "twin_match_candidate": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 55.9
+    },
+    "twin_momentum_best": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 55.9
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 55.9
+    },
+    "bounce_losers_from_bars": [
+     "ALGO"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches VIRTUAL; live forming conf 58.0% vs finalized 1h bar conf 55.9%"
+   },
+   {
+    "scan_local": "2026-12-29 17:59",
+    "scan_utc": "2026-12-30T00:59:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "VIRTUAL",
+     "confidence": 56.0
+    },
+    "twin_match_candidate": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 55.9
+    },
+    "twin_momentum_best": {
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 55.9
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "VIRTUALUSD",
+     "asset": "VIRTUAL",
+     "conf": 55.9
+    },
+    "bounce_losers_from_bars": [
+     "ALGO"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches VIRTUAL; live forming conf 56.0% vs finalized 1h bar conf 55.9%"
+   },
+   {
+    "scan_local": "2026-12-29 18:09",
+    "scan_utc": "2026-12-30T01:09:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "NEAR",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 72.0
+    },
+    "twin_momentum_best": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 72.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 72.0
+    },
+    "bounce_losers_from_bars": [
+     "ALGO",
+     "XRP"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches NEAR; live forming conf 100.0% vs finalized 1h bar conf 72.0%"
+   },
+   {
+    "scan_local": "2026-12-29 19:20",
+    "scan_utc": "2026-12-30T02:20:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "VIRTUAL",
+     "confidence": 64.0
+    },
+    "twin_match_candidate": null,
+    "twin_momentum_best": null,
+    "twin_bounce_best": null,
+    "twin_cvc_winner": null,
+    "bounce_losers_from_bars": [
+     "ALGO"
+    ],
+    "reason_code": "below_min_conf_or_rank_on_finalized_1h_bar",
+    "reason": "live coin VIRTUAL is buy 42.7% below block min_conf 52; twin top None (None%)"
+   },
+   {
+    "scan_local": "2026-12-29 19:51",
+    "scan_utc": "2026-12-30T02:51:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "NEAR",
+     "confidence": 100.0
+    },
+    "twin_match_candidate": null,
+    "twin_momentum_best": null,
+    "twin_bounce_best": null,
+    "twin_cvc_winner": null,
+    "bounce_losers_from_bars": [
+     "ALGO"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 100.0% on NEAR; finalized Kraken 1h bar gives hold 10.0% for NEAR"
    }
   ],
-  "bounce_note": "Live full tournaments also run the bounce tournament on yesterday's Kraken losers and head-to-head it against the momentum champion. The twin proof runs the momentum crown on the same bars; bounce-source writes are reported separately (not modelled because the loser universe ticker fetch is not in the tape)."
+  "unmatched_sample": [
+   {
+    "scan_local": "2026-12-27 00:30",
+    "scan_utc": "2026-12-27T07:30:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SUI",
+     "confidence": 66.0
+    },
+    "twin_match_candidate": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 74.0
+    },
+    "twin_momentum_best": {
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 74.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "SOLUSD",
+     "asset": "SOL",
+     "conf": 74.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SUI is a twin buy at 66.0% but twin top is SOL (74.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 01:17",
+    "scan_utc": "2026-12-27T08:17:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SOL",
+     "confidence": 74.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "twin_bounce_best": {
+     "coin": "TAOUSD",
+     "asset": "TAO",
+     "conf": 26.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SOL is a twin buy at 74.0% but twin top is ZEC (79.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 01:32",
+    "scan_utc": "2026-12-27T08:32:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SOL",
+     "confidence": 74.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "twin_bounce_best": {
+     "coin": "TAOUSD",
+     "asset": "TAO",
+     "conf": 26.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SOL is a twin buy at 74.0% but twin top is ZEC (79.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 01:47",
+    "scan_utc": "2026-12-27T08:47:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SOL",
+     "confidence": 74.0
+    },
+    "twin_match_candidate": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "twin_momentum_best": {
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "twin_bounce_best": {
+     "coin": "TAOUSD",
+     "asset": "TAO",
+     "conf": 26.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ZECUSD",
+     "asset": "ZEC",
+     "conf": 79.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SOL is a twin buy at 74.0% but twin top is ZEC (79.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 02:33",
+    "scan_utc": "2026-12-27T09:33:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "AAVE",
+     "confidence": 71.0
+    },
+    "twin_match_candidate": {
+     "coin": "BNBUSD",
+     "asset": "BNB",
+     "conf": 79.0
+    },
+    "twin_momentum_best": {
+     "coin": "BNBUSD",
+     "asset": "BNB",
+     "conf": 79.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BNBUSD",
+     "asset": "BNB",
+     "conf": 79.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "below_min_conf_or_rank_on_finalized_1h_bar",
+    "reason": "live coin AAVE is buy 51.0% below block min_conf 55; twin top BNB (79.0%)"
+   },
+   {
+    "scan_local": "2026-12-27 04:20",
+    "scan_utc": "2026-12-27T11:20:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ALGO",
+     "confidence": 97.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 89.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 89.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 97.0% on ALGO; finalized Kraken 1h bar gives hold 0.0% for ALGO"
+   },
+   {
+    "scan_local": "2026-12-27 04:51",
+    "scan_utc": "2026-12-27T11:51:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "SOL",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 89.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 89.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin SOL is a twin buy at 79.0% but twin top is TRX (89.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 06:40",
+    "scan_utc": "2026-12-27T13:40:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ALGO",
+     "confidence": 97.0
+    },
+    "twin_match_candidate": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "twin_momentum_best": {
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 62.3
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "TRXUSD",
+     "asset": "TRX",
+     "conf": 92.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 97.0% on ALGO; finalized Kraken 1h bar gives hold 50.0% for ALGO"
+   },
+   {
+    "scan_local": "2026-12-27 07:09",
+    "scan_utc": "2026-12-27T14:09:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "NEAR",
+     "confidence": 72.0
+    },
+    "twin_match_candidate": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_momentum_best": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "XRP"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches NEAR; live forming conf 72.0% vs finalized 1h bar conf 82.0%"
+   },
+   {
+    "scan_local": "2026-12-27 07:25",
+    "scan_utc": "2026-12-27T14:25:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "NEAR",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_momentum_best": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "XRP"
+    ],
+    "reason_code": "confidence_differs_forming_bar",
+    "reason": "coin matches NEAR; live forming conf 92.0% vs finalized 1h bar conf 82.0%"
+   },
+   {
+    "scan_local": "2026-12-27 07:40",
+    "scan_utc": "2026-12-27T14:40:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "LINK",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_momentum_best": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "XRP"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin LINK is a twin buy at 67.0% but twin top is NEAR (82.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 07:55",
+    "scan_utc": "2026-12-27T14:55:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "ETH",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_momentum_best": {
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "NEARUSD",
+     "asset": "NEAR",
+     "conf": 82.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "XRP"
+    ],
+    "reason_code": "below_min_conf_or_rank_on_finalized_1h_bar",
+    "reason": "live coin ETH is buy 52.0% below block min_conf 55; twin top NEAR (82.0%)"
+   },
+   {
+    "scan_local": "2026-12-27 08:17",
+    "scan_utc": "2026-12-27T15:17:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "PUMP",
+     "confidence": 84.0
+    },
+    "twin_match_candidate": {
+     "coin": "HBARUSD",
+     "asset": "HBAR",
+     "conf": 92.0
+    },
+    "twin_momentum_best": {
+     "coin": "HBARUSD",
+     "asset": "HBAR",
+     "conf": 92.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "HBARUSD",
+     "asset": "HBAR",
+     "conf": 92.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO",
+     "XRP"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 84.0% on PUMP; finalized Kraken 1h bar gives hold 0.0% for PUMP"
+   },
+   {
+    "scan_local": "2026-12-27 09:50",
+    "scan_utc": "2026-12-27T16:50:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "BNB",
+     "confidence": 64.0
+    },
+    "twin_match_candidate": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 84.0
+    },
+    "twin_momentum_best": {
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 84.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "HYPEUSD",
+     "asset": "HYPE",
+     "conf": 84.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "TAO"
+    ],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin BNB is a twin buy at 64.0% but twin top is HYPE (84.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 10:37",
+    "scan_utc": "2026-12-27T17:37:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "HYPE",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 79.0% on HYPE; finalized Kraken 1h bar gives hold 0.0% for HYPE"
+   },
+   {
+    "scan_local": "2026-12-27 10:44",
+    "scan_utc": "2026-12-27T17:44:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "HYPE",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 79.0% on HYPE; finalized Kraken 1h bar gives hold 0.0% for HYPE"
+   },
+   {
+    "scan_local": "2026-12-27 10:52",
+    "scan_utc": "2026-12-27T17:52:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "HYPE",
+     "confidence": 84.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [
+     "TAO"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 84.0% on HYPE; finalized Kraken 1h bar gives hold 0.0% for HYPE"
+   },
+   {
+    "scan_local": "2026-12-27 11:04",
+    "scan_utc": "2026-12-27T18:04:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "AAVE",
+     "confidence": 79.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin AAVE is a twin buy at 54.0% but twin top is BTC (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 11:13",
+    "scan_utc": "2026-12-27T18:13:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "LINK",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin LINK is a twin buy at 92.0% but twin top is BTC (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 11:22",
+    "scan_utc": "2026-12-27T18:22:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "LINK",
+     "confidence": 92.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin LINK is a twin buy at 92.0% but twin top is BTC (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 11:36",
+    "scan_utc": "2026-12-27T18:36:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "BNB",
+     "confidence": 84.0
+    },
+    "twin_match_candidate": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_momentum_best": {
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "BTCUSD",
+     "asset": "BTC",
+     "conf": 97.0
+    },
+    "bounce_losers_from_bars": [],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin BNB is a twin buy at 84.0% but twin top is BTC (97.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 12:18",
+    "scan_utc": "2026-12-27T19:18:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "AVAX",
+     "confidence": 54.0
+    },
+    "twin_match_candidate": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 92.0
+    },
+    "twin_momentum_best": {
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 92.0
+    },
+    "twin_bounce_best": null,
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ONDOUSD",
+     "asset": "ONDO",
+     "conf": 92.0
+    },
+    "bounce_losers_from_bars": [],
+    "reason_code": "rank_differs_forming_bar",
+    "reason": "live coin AVAX is a twin buy at 79.0% but twin top is ONDO (92.0%); finalized 1h bar changes the ranking vs live forming snapshot"
+   },
+   {
+    "scan_local": "2026-12-27 13:06",
+    "scan_utc": "2026-12-27T20:06:00+00:00",
+    "source": "BOUNCE",
+    "champion_state_write": {
+     "coin": "TAO",
+     "confidence": 64.0
+    },
+    "twin_match_candidate": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 61.5
+    },
+    "twin_momentum_best": {
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 61.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC"
+    ],
+    "reason_code": "bounce_loser_universe_differs_from_bars+cvc_winner_differs",
+    "reason": "live bounce coin TAO is not in the bar-derived loser list (UTC-day open pct negative and 24h quote volume >= $5M, top 20); bar signal for that coin: hold 20.2%; live forming ticker gave bounce 64.0%; twin CvC winner is MOMENTUM ADA 89.0% vs live BOUNCE TAO 64.0%"
+   },
+   {
+    "scan_local": "2026-12-27 13:28",
+    "scan_utc": "2026-12-27T20:28:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "BNB",
+     "confidence": 87.0
+    },
+    "twin_match_candidate": {
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "twin_momentum_best": {
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 61.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 87.0% on BNB; finalized Kraken 1h bar gives hold 24.3% for BNB"
+   },
+   {
+    "scan_local": "2026-12-27 13:39",
+    "scan_utc": "2026-12-27T20:39:00+00:00",
+    "source": "MOMENTUM",
+    "champion_state_write": {
+     "coin": "BNB",
+     "confidence": 87.0
+    },
+    "twin_match_candidate": {
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "twin_momentum_best": {
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "twin_bounce_best": {
+     "coin": "XRPUSD",
+     "asset": "XRP",
+     "conf": 61.5
+    },
+    "twin_cvc_winner": {
+     "source": "MOMENTUM",
+     "coin": "ADAUSD",
+     "asset": "ADA",
+     "conf": 89.0
+    },
+    "bounce_losers_from_bars": [
+     "XRP",
+     "ZEC"
+    ],
+    "reason_code": "signal_hold_on_finalized_1h_bar",
+    "reason": "live saw forming candle buy 87.0% on BNB; finalized Kraken 1h bar gives hold 24.3% for BNB"
+   }
+  ],
+  "live_breakout_veto_blocks": 0,
+  "bounce_note": "BOUNCE replayed from loser lists derived from the same real 1h bars (UTC-day open percentage, 24h quote volume >= $5M, top 20 neg losers); live's cached daily loser universe can differ when the ticker refreshes or the UTC day rolls, and that is recorded as a named miss reason."
  },
  "separate_paper_forward_rule71_evidence": {
-  "note": "Isolated paper-forward process using racer_live code, NOT the live racer process and NOT counted as live-side armed entries.",
-  "champion_armed_lines": 1498,
-  "range_local": [
-   "2026-12-22 08:14:32",
-   "2026-12-25 00:53:47"
-  ]
- },
- "paper": true,
- "sent": false,
- "phone_push": false,
- "updated_at_utc": "2026-12-30T16:25:02+00:00",
- "live_vs_twin_champion_mismatch": {
-  "recorded": true,
-  "live_champion_entry": "ON (filtered racer entries plus champion-only pending beside them)",
-  "twin_champion_entry": "OFF (twin still gates the champion path off when the setting has entry filters)",
-  "why": "Live gate removed 2026-12-30 commit 9f644ed for the live contest; twin champion gate removal, real Kraken 1h bar champion match and twin check are scheduled for the next turn after shard 1",
-  "status": "recorded limit, not hidden",
-  "first_live_champion_arm_after_change_utc": "2026-12-30T16:23:52Z XLM (BOUNCE 93%)"
+  "note": "Isolated paper-forward process using racer_live code, NOT the live racer process."
  }
 }

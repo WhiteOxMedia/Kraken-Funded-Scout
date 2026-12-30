@@ -606,7 +606,10 @@ def build_cache():
     import racer_live as rl
     filt_rule = rl._entry_filters(setting)
     filtered_rule = bool(filt_rule)
-    champion_path_enabled = not filtered_rule
+    # Live champion gate removed 2026-12-30 (commit 9f644ed); the twin must
+    # match live: champion entry ON with no filter gate, even when the active
+    # setting still carries entry filters.
+    champion_path_enabled = True
     champion_schedule = _champion_schedule_from_logs()
     champion_active_by_g = {}
     if champion_path_enabled:
@@ -808,7 +811,9 @@ def build_cache():
             "schedule_writes": len(champion_schedule),
             "active_minutes": len(champion_active_by_g),
             "source": "live scanner.log CHAMPION STATE writes (live tournament winner)",
-            "rule_state": ("ON (unfiltered live setting)" if champion_path_enabled
+            "gate": "no filter gate (matches live commit 9f644ed)",
+            "rule_state": ("ON (no filter gate; matches live commit 9f644ed)"
+                           if champion_path_enabled
                            else "OFF (active_setting carries entry filters)"),
         },
         "champion_schedule": champion_schedule,
@@ -1497,6 +1502,10 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
         if champ_trade:
             counters["champion_entries"] = counters.get("champion_entries", 0) + 1
             counters["entries_champion"] = counters.get("entries_champion", 0) + 1
+        else:
+            counters["entries_push"] = counters.get("entries_push", 0) + 1
+        # entries_racer is always reported; the twin models no live racer
+        # filtered-signal entries, so this stays 0 unless a caller sets it.
 
     # 1) pending champion-only trigger on this bar (live processes pending first)
     if champ_enabled:
@@ -2185,7 +2194,7 @@ def worker_bootstrap(task):
         _cash0 = float(st.get("_cash") or _META["P"])
         if not st.get("open") and round(_cash0, 2) <= float(_META["floor"]) + 1e-9:
             end_idx = 0
-            days_total = (_META["N0"] + end_idx - int(start_day) * 1440) / 1440.0
+            days_total = (_META["T"] + end_idx - int(start_day) * 1440) / 1440.0
             return {"tier": tier_key, "path": int(path_idx),
                     "start_day": int(start_day), "outcome": "loss",
                     "days_total": round(float(days_total), 6),
@@ -2203,21 +2212,21 @@ def worker_bootstrap(task):
             end_idx = int(res["end_idx"])
             outcome = res["outcome"]
             at_cap = False
-            days_total = (_META["N0"] + end_idx - int(start_day) * 1440) / 1440.0
+            days_total = (_META["T"] + end_idx - int(start_day) * 1440) / 1440.0
         elif (not st.get("open") and
               round(float(st.get("_cash") or 0.0), 2) <=
               round(float(_META["floor"]), 2) + 1e-9):
             outcome = "loss"
             at_cap = False
             end_idx = int(allowed) - 1
-            days_total = (_META["N0"] + end_idx - int(start_day) * 1440) / 1440.0
+            days_total = (_META["T"] + end_idx - int(start_day) * 1440) / 1440.0
             counters["floor_hits"] = counters.get("floor_hits", 0) + 1
             counters["floor_guard_cents"] = counters.get("floor_guard_cents", 0) + 1
         else:
             outcome = "unresolved"
             at_cap = True
             end_idx = int(allowed) - 1
-            days_total = (_META["N0"] + end_idx - int(start_day) * 1440) / 1440.0
+            days_total = (_META["T"] + end_idx - int(start_day) * 1440) / 1440.0
         return {"tier": tier_key, "path": int(path_idx),
                 "start_day": int(start_day), "outcome": outcome,
                 "days_total": round(float(days_total), 6),
@@ -2253,7 +2262,7 @@ def worker_bootstrap_group(task):
                     r = dict(res_max)
                     r["start_day"] = int(sd)
                     r["days_total"] = round(
-                        (_META["N0"] + end_idx - int(sd) * 1440) / 1440.0, 6)
+                        (_META["T"] + end_idx - int(sd) * 1440) / 1440.0, 6)
                     r["counters"] = dict(res_max.get("counters") or {})
                     out.append(r)
                 else:
@@ -2673,7 +2682,9 @@ def _live_consts(tier_key, half_by_coin):
         tourn_mult = float(ft.live_size_multiplier())
     except Exception:
         tourn_mult = 1.0
-    _champ_enabled = not bool(rl._entry_filters(setting))
+    # Live champion gate removed 2026-12-30 (commit 9f644ed): champion entry
+    # is ON with no filter gate, exactly as live has it now.
+    _champ_enabled = True
     _champ_active = {}
     try:
         if _champ_enabled:
@@ -3126,6 +3137,31 @@ def _build_ladder_summary(detail_rows, tiers, paths, prior_solved, prior_ladder6
             "cap_unresolved_total": cap_total,
             "unfinished_at_tape_end_total": unfinished_total,
             "starts_total": starts_total,
+            "passes_total": sum(int(r.get("passes") or 0) for r in rows),
+            "resolved_total": sum(int(r.get("passes") or 0) + int(r.get("losses") or 0) for r in rows),
+            "floor_hits_total": sum(int(r.get("losses") or 0) for r in rows),
+            "unresolved_total": cap_total,
+            "pass_rate_all_starts_pct": round((sum(int(r.get("passes") or 0) for r in rows) / starts_total) * 100.0, 4)
+            if starts_total else None,
+            "pass_rate_resolved_only_pct": round((sum(int(r.get("passes") or 0) for r in rows) /
+                                                  sum(int(r.get("passes") or 0) + int(r.get("losses") or 0) for r in rows)) * 100.0, 4)
+            if sum(int(r.get("passes") or 0) + int(r.get("losses") or 0) for r in rows) else None,
+            "in_tape_passes_total": sum(int(r.get("in_tape_passes") or 0) for r in rows),
+            "extended_passes_total": sum(int(r.get("extended_passes") or 0) for r in rows),
+            "in_tape_median_days_to_pass_median": _pctile([r.get("median_days_to_pass_in_tape") for r in rows
+                                                            if r.get("median_days_to_pass_in_tape") is not None], 0.5)
+            if any(r.get("median_days_to_pass_in_tape") is not None for r in rows) else None,
+            "in_tape_mean_days_to_pass_mean": (sum(float(r.get("mean_days_to_pass_in_tape") or 0.0) * int(r.get("in_tape_passes") or 0)
+                                                    for r in rows) /
+                                                max(1, sum(int(r.get("in_tape_passes") or 0) for r in rows)))
+            if any(r.get("in_tape_passes") for r in rows) else None,
+            "extended_median_days_to_pass_median": _pctile([r.get("median_days_to_pass_extended") for r in rows
+                                                             if r.get("median_days_to_pass_extended") is not None], 0.5)
+            if any(r.get("median_days_to_pass_extended") is not None for r in rows) else None,
+            "extended_mean_days_to_pass_mean": (sum(float(r.get("mean_days_to_pass_extended") or 0.0) * int(r.get("extended_passes") or 0)
+                                                    for r in rows) /
+                                                max(1, sum(int(r.get("extended_passes") or 0) for r in rows)))
+            if any(r.get("extended_passes") for r in rows) else None,
             "cap_unresolved_weighted_pct": round(cap_weighted * 100.0, 4),
             "flagged_cap_unresolved_over_0_1pct": bool(cap_weighted > 0.001),
             "flagged_cap_unresolved_over_1pct": any(c > 1.01 for c in caps),
@@ -3170,16 +3206,16 @@ def _write_md_report(out, path):
     a("")
     a("## Days to pass each tier")
     a("")
-    a("| Tier | Pass median % | Pass p10 % | Pass p90 % | Break-even % | Days median | Days p10 | Days p90 | Cap unresolved weighted % | Unfinished starts | Cap flag >0.1% |")
-    a("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|")
+    a("| Tier | Starts | Resolved | Passes | Floor hits | Unresolved | Pass % all starts | Pass % resolved | In-tape median days | In-tape mean days | Extended median days | Extended mean days | Entries push | Entries racer | Entries champion |")
+    a("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for t in out.get("summary", {}).get("tiers") or []:
         ts = (out.get("tier_summaries") or {}).get(t) or {}
-        a(f"| {t} | {ts.get('pass_rate_median_pct')} | {ts.get('pass_rate_p10_pct')} | "
-          f"{ts.get('pass_rate_p90_pct')} | {ts.get('break_even_pass_rate_pct')} | "
-          f"{ts.get('median_days_to_pass_median')} | {ts.get('median_days_to_pass_p10')} | "
-          f"{ts.get('median_days_to_pass_p90')} | {ts.get('cap_unresolved_weighted_pct')} | "
-          f"{ts.get('unfinished_at_tape_end_total')} of {ts.get('starts_total')} | "
-          f"{ts.get('flagged_cap_unresolved_over_0_1pct')} |")
+        a(f"| {t} | {ts.get('starts_total')} | {ts.get('resolved_total')} | {ts.get('passes_total')} | "
+          f"{ts.get('floor_hits_total')} | {ts.get('unresolved_total')} | {ts.get('pass_rate_all_starts_pct')} | "
+          f"{ts.get('pass_rate_resolved_only_pct')} | {ts.get('in_tape_median_days_to_pass_median')} | "
+          f"{ts.get('in_tape_mean_days_to_pass_mean')} | {ts.get('extended_median_days_to_pass_median')} | "
+          f"{ts.get('extended_mean_days_to_pass_mean')} | {ts.get('entries_push')} | "
+          f"{ts.get('entries_racer')} | {ts.get('entries_champion')} |")
     a("")
     lp = out.get("ladder_paths") or []
     if lp:
@@ -3520,6 +3556,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             path_rows = []
             for pidx in paths:
                 pass_days = []
+                in_tape_pass_days = []
+                ext_pass_days = []
                 passes = losses = cap_unres = 0
                 for d in range(len(STARTS)):
                     r = det_by_day.get(d)
@@ -3529,6 +3567,10 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                     if r["outcome"] == "target":
                         passes += 1
                         pass_days.append(float(r["days"]))
+                        if str(r.get("phase") or "orig") == "orig":
+                            in_tape_pass_days.append(float(r["days"]))
+                        else:
+                            ext_pass_days.append(float(r["days"]))
                     elif r["outcome"] == "loss":
                         losses += 1
                     else:
@@ -3541,6 +3583,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                         elif br["outcome"] == "target":
                             passes += 1
                             pass_days.append(float(br["days_total"]))
+                            ext_pass_days.append(float(br["days_total"]))
                         elif br["outcome"] == "loss":
                             losses += 1
                         else:
@@ -3552,6 +3595,14 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                 floor_surv = 1.0 - loss_share
                 med_d = float(statistics.median(pass_days)) if pass_days else None
                 mean_d = float(statistics.mean(pass_days)) if pass_days else None
+                med_in = (float(statistics.median(in_tape_pass_days))
+                          if in_tape_pass_days else None)
+                mean_in = (float(statistics.mean(in_tape_pass_days))
+                           if in_tape_pass_days else None)
+                med_ext = (float(statistics.median(ext_pass_days))
+                           if ext_pass_days else None)
+                mean_ext = (float(statistics.mean(ext_pass_days))
+                            if ext_pass_days else None)
                 _boot_p = [float(b.get("runtime_sec") or 0.0) for b in boot_results
                            if int(b.get("path", -1)) == pidx]
                 _unf = [b for b in boot_results
@@ -3566,14 +3617,28 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                     "unfinished_cash_median": round(float(statistics.median(_uc)), 4) if _uc else None,
                     "unfinished_cash_max": round(max(_uc), 4) if _uc else None,
                     "passes": passes, "losses": losses,
-                    "cap_unresolved": cap_unres,
+                    "floor_hits": losses, "resolved": passes + losses,
+                    "cap_unresolved": cap_unres, "unresolved": cap_unres,
                     "unfinished_at_tape_end": cap_unres,
                     "pass_rate": round(pshare, 8),
+                    "pass_rate_all_starts": round(pshare, 8),
+                    "pass_rate_resolved_only": round(passes / (passes + losses), 8)
+                    if (passes + losses) else None,
                     "pass_rate_pct": round(pshare * 100.0, 4),
+                    "pass_rate_all_starts_pct": round(pshare * 100.0, 4),
+                    "pass_rate_resolved_only_pct": round(
+                        passes / (passes + losses) * 100.0, 4)
+                    if (passes + losses) else None,
                     "floor_survival_pct": round(floor_surv * 100.0, 4),
                     "cap_unresolved_pct": round(cap_share * 100.0, 4),
+                    "in_tape_passes": len(in_tape_pass_days),
+                    "extended_passes": len(ext_pass_days),
                     "median_days_to_pass": round(med_d, 6) if med_d is not None else None,
                     "mean_days_to_pass": round(mean_d, 6) if mean_d is not None else None,
+                    "median_days_to_pass_in_tape": round(med_in, 6) if med_in is not None else None,
+                    "mean_days_to_pass_in_tape": round(mean_in, 6) if mean_in is not None else None,
+                    "median_days_to_pass_extended": round(med_ext, 6) if med_ext is not None else None,
+                    "mean_days_to_pass_extended": round(mean_ext, 6) if mean_ext is not None else None,
                     "flagged_cap_unresolved_over_1pct": bool(cap_share > 0.01),
                     **flags(),
                 }
@@ -3601,6 +3666,10 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     for _tk in tiers:
         _c = tier_counters.get(_tk, {})
         tier_summaries[_tk].update({
+            "entries_total": int(_c.get("entries", 0)),
+            "entries_push": int(_c.get("entries_push", int(_c.get("entries", 0)) - int(_c.get("entries_champion", 0)))),
+            "entries_racer": int(_c.get("entries_racer", 0)),
+            "entries_champion": int(_c.get("entries_champion", 0)),
             "total_trades": int(_c.get("entries", 0)),
             "total_closed_trades": int(_c.get("trades", 0)),
             "pre_2026_12_27_push_trades": int(_c.get("entries_pre_1227_push", 0)),
