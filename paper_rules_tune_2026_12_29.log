@@ -1,0 +1,243 @@
+COST 54 mean 0.3385 median 0.2694
+loaded extended tape 83.5 s {'original_minutes_T': 198797, 'original_end_utc': '2026-12-29T01:16:00+00:00', 'real_extension_start_utc': '2026-12-29T01:17:00+00:00', 'real_extension_end_utc': '2026-12-29T18:10:00+00:00', 'real_extension_end_ts': 1798567800, 'real_extension_minutes': 1014, 'real_extension_missing_bars_forward_filled': 0, 'real_extension_rows_in_db': 588120, 'combined_minutes_N0': 199811, 'snapshot_note': 'fixed to the same real-extension end timestamp as paper_extension_bootstrap_2026_12_29', 'paper': True, 'sent': False, 'phone_push': False}
+BTC 1h below -1.0% share 3.32 %, below -1.5% share 1.35 %, 4h EMA-down share 60.3 % sec 0.0
+BREAKEVEN {'1k': 17.3454, '10k': 18.767, '25k': 19.0713, '100k': 29.7158}
+PHASE baseline_all_off 1k orig 23 113 2 real 0 0 2 sec 0.1 events {}
+PHASE baseline_all_off 10k orig 50 80 8 real 0 0 8 sec 0.4 events {}
+PHASE baseline_all_off 25k orig 35 13 90 real 0 0 90 sec 2.6 events {}
+PHASE baseline_all_off 100k orig 0 0 138 real 0 0 138 sec 3.2 events {}
+PHASE current_stack 1k orig 48 81 9 real 0 0 9 sec 5.9 events {'rule1_cuts': 18043, 'rule4_pauses': 3594, 'paper_picks': 25923, 'paper_goals': 5829, 'rule4_resumes': 3594, 'rule3_be_moves': 9072, 'be_stops': 3927, 'rule2_coasts': 2120}
+PHASE current_stack 10k orig 0 40 98 real 0 0 98 sec 8.9 events {'rule1_cuts': 23122, 'rule4_pauses': 4809, 'paper_picks': 31589, 'paper_goals': 7197, 'rule4_resumes': 4809, 'rule3_be_moves': 11264, 'be_stops': 4874, 'rule2_coasts': 26}
+PHASE current_stack 25k orig 0 27 111 real 0 0 111 sec 7.0 events {'rule4_pauses': 4923, 'paper_picks': 32017, 'paper_goals': 7311, 'rule4_resumes': 4923, 'rule1_cuts': 13649, 'rule3_be_moves': 11451, 'be_stops': 4952}
+PHASE current_stack 100k orig 0 0 138 real 0 0 138 sec 9.1 events {'rule4_pauses': 5139, 'paper_picks': 32854, 'paper_goals': 7527, 'rule4_resumes': 5139, 'rule3_be_moves': 11829, 'be_stops': 5114}
+PHASE rule1_off 1k orig 19 116 3 real 0 1 2 sec 0.4 events {'rule4_pauses': 286, 'paper_picks': 1958, 'paper_goals': 406, 'rule4_resumes': 283, 'rule3_be_moves': 786, 'be_stops': 330, 'rule2_coasts': 840}
+PHASE rule1_off 10k orig 31 78 29 real 0 0 29 sec 1.9 events {'rule4_pauses': 1487, 'paper_picks': 9932, 'paper_goals': 2398, 'rule4_resumes': 1478, 'rule3_be_moves': 3530, 'be_stops': 1543, 'rule2_coasts': 1476}
+PHASE rule1_off 25k orig 0 42 96 real 0 0 96 sec 3.8 events {'rule4_pauses': 3168, 'paper_picks': 20105, 'paper_goals': 4801, 'rule4_resumes': 3163, 'rule3_be_moves': 6962, 'be_stops': 3011}
+PHASE rule1_off 100k orig 0 0 138 real 0 0 138 sec 9.2 events {'rule4_pauses': 5139, 'paper_picks': 32854, 'paper_goals': 7527, 'rule4_resumes': 5139, 'rule3_be_moves': 11829, 'be_stops': 5114}
+PHASE rule2_off 1k orig 37 94 7 real 0 0 7 sec 7.3 events {'rule1_cuts': 17228, 'rule4_pauses': 3346, 'paper_picks': 23852, 'paper_goals': 5127, 'rule4_resumes': 3346, 'rule3_be_moves': 8626, 'be_stops': 3683}
+PHASE rule2_off 10k orig 0 41 97 real 0 0 97 sec 11.2 events {'rule1_cuts': 23094, 'rule4_pauses': 4801, 'paper_picks': 31558, 'paper_goals': 7189, 'rule4_resumes': 4801, 'rule3_be_moves': 11250, 'be_stops': 4868}
+PHASE rule2_off 25k orig 0 27 111 real 0 0 111 sec 9.0 events {'rule4_pauses': 4923, 'paper_picks': 32017, 'paper_goals': 7311, 'rule4_resumes': 4923, 'rule1_cuts': 13649, 'rule3_be_moves': 11451, 'be_stops': 4952}
+PHASE rule2_off 100k orig 0 0 138 real 0 0 138 sec 9.0 events {'rule4_pauses': 5139, 'paper_picks': 32854, 'paper_goals': 7527, 'rule4_resumes': 5139, 'rule3_be_moves': 11829, 'be_stops': 5114}
+PHASE rule3_off 1k orig 53 79 6 real 0 0 6 sec 5.2 events {'rule1_cuts': 21708, 'rule4_pauses': 2068, 'paper_picks': 17728, 'paper_goals': 4198, 'rule4_resumes': 2068, 'rule2_coasts': 1567}
+PHASE rule3_off 10k orig 46 49 43 real 0 0 43 sec 4.7 events {'rule1_cuts': 20932, 'rule4_pauses': 2398, 'paper_picks': 19451, 'paper_goals': 4493, 'rule4_resumes': 2398, 'rule2_coasts': 1667}
+PHASE rule3_off 25k orig 14 29 95 real 0 0 95 sec 5.0 events {'rule4_pauses': 2874, 'paper_picks': 21754, 'paper_goals': 5062, 'rule4_resumes': 2874, 'rule1_cuts': 12349, 'rule2_coasts': 490}
+PHASE rule3_off 100k orig 0 0 138 real 0 0 138 sec 5.3 events {'rule4_pauses': 3212, 'paper_picks': 23222, 'paper_goals': 5400, 'rule4_resumes': 3212}
+PHASE rule4_off 1k orig 4 125 9 real 0 0 9 sec 3.9 events {'rule1_cuts': 29255, 'rule3_be_moves': 14205, 'be_stops': 5672, 'rule2_coasts': 266}
+PHASE rule4_off 10k orig 9 27 102 real 0 0 102 sec 3.8 events {'rule1_cuts': 34404, 'rule3_be_moves': 16616, 'be_stops': 7049, 'rule2_coasts': 425}
+PHASE rule4_off 25k orig 1 4 133 real 0 0 133 sec 3.6 events {'rule1_cuts': 14421, 'rule3_be_moves': 17520, 'be_stops': 7551, 'rule2_coasts': 47}
+PHASE rule4_off 100k orig 0 0 138 real 0 0 138 sec 3.5 events {'rule3_be_moves': 17653, 'be_stops': 7629}
+PHASE rule6_off 1k orig 48 81 9 real 0 0 9 sec 5.6 events {'rule1_cuts': 18043, 'rule4_pauses': 3594, 'paper_picks': 25923, 'paper_goals': 5829, 'rule4_resumes': 3594, 'rule3_be_moves': 9072, 'be_stops': 3927, 'rule2_coasts': 2120}
+PHASE rule6_off 10k orig 0 40 98 real 0 0 98 sec 8.7 events {'rule1_cuts': 23122, 'rule4_pauses': 4809, 'paper_picks': 31589, 'paper_goals': 7197, 'rule4_resumes': 4809, 'rule3_be_moves': 11264, 'be_stops': 4874, 'rule2_coasts': 26}
+PHASE rule6_off 25k orig 0 27 111 real 0 0 111 sec 9.4 events {'rule4_pauses': 4923, 'paper_picks': 32017, 'paper_goals': 7311, 'rule4_resumes': 4923, 'rule1_cuts': 13649, 'rule3_be_moves': 11451, 'be_stops': 4952}
+PHASE rule6_off 100k orig 0 0 138 real 0 0 138 sec 10.1 events {'rule4_pauses': 5139, 'paper_picks': 32854, 'paper_goals': 7527, 'rule4_resumes': 5139, 'rule3_be_moves': 11829, 'be_stops': 5114}
+PHASE cushion_20 1k orig 48 81 9 real 0 0 9 sec 7.4 events {'rule1_cuts': 18043, 'rule4_pauses': 3594, 'paper_picks': 25923, 'paper_goals': 5829, 'rule4_resumes': 3594, 'rule3_be_moves': 9072, 'be_stops': 3927, 'rule2_coasts': 2120}
+PHASE cushion_20 10k orig 0 40 98 real 0 0 98 sec 8.2 events {'rule1_cuts': 23122, 'rule4_pauses': 4809, 'paper_picks': 31589, 'paper_goals': 7197, 'rule4_resumes': 4809, 'rule3_be_moves': 11264, 'be_stops': 4874, 'rule2_coasts': 26}
+PHASE cushion_20 25k orig 0 27 111 real 0 0 111 sec 8.0 events {'rule4_pauses': 4923, 'paper_picks': 32017, 'paper_goals': 7311, 'rule4_resumes': 4923, 'rule1_cuts': 13649, 'rule3_be_moves': 11451, 'be_stops': 4952}
+PHASE cushion_20 100k orig 0 0 138 real 0 0 138 sec 8.4 events {'rule4_pauses': 5139, 'paper_picks': 32854, 'paper_goals': 7527, 'rule4_resumes': 5139, 'rule3_be_moves': 11829, 'be_stops': 5114}
+PHASE cushion_30 1k orig 49 82 7 real 0 0 7 sec 5.8 events {'rule1_cuts': 17351, 'rule4_pauses': 3449, 'paper_picks': 25085, 'paper_goals': 5611, 'rule4_resumes': 3449, 'rule3_be_moves': 8882, 'be_stops': 3853, 'rule2_coasts': 2104}
+PHASE cushion_30 10k orig 10 69 59 real 0 0 59 sec 6.8 events {'rule1_cuts': 17405, 'rule4_pauses': 4352, 'paper_picks': 29727, 'paper_goals': 6710, 'rule4_resumes': 4352, 'rule3_be_moves': 10537, 'be_stops': 4574, 'rule2_coasts': 462}
+PHASE cushion_30 25k orig 0 42 96 real 0 0 96 sec 7.0 events {'rule4_pauses': 4751, 'paper_picks': 31419, 'paper_goals': 7139, 'rule4_resumes': 4751, 'rule3_be_moves': 11214, 'rule1_cuts': 10184, 'be_stops': 4862}
+PHASE cushion_30 100k orig 0 0 138 real 0 0 138 sec 8.7 events {'rule4_pauses': 5139, 'paper_picks': 32854, 'paper_goals': 7527, 'rule4_resumes': 5139, 'rule3_be_moves': 11829, 'be_stops': 5114}
+PHASE cushion_40 1k orig 40 92 6 real 0 0 6 sec 7.4 events {'rule1_cuts': 16973, 'rule4_pauses': 3351, 'paper_picks': 24431, 'paper_goals': 5452, 'rule4_resumes': 3348, 'rule3_be_moves': 8740, 'be_stops': 3779, 'rule2_coasts': 1711}
+PHASE cushion_40 10k orig 17 71 50 real 0 0 50 sec 8.7 events {'rule1_cuts': 15226, 'rule4_pauses': 4219, 'paper_picks': 29141, 'paper_goals': 6568, 'rule4_resumes': 4211, 'rule3_be_moves': 10368, 'be_stops': 4503, 'rule2_coasts': 854}
+PHASE cushion_40 25k orig 0 40 98 real 0 0 98 sec 9.9 events {'rule4_pauses': 4743, 'paper_picks': 31424, 'paper_goals': 7131, 'rule4_resumes': 4743, 'rule3_be_moves': 11231, 'be_stops': 4874, 'rule1_cuts': 9130}
+PHASE cushion_40 100k orig 0 0 138 real 0 0 138 sec 9.3 events {'rule4_pauses': 5139, 'paper_picks': 32854, 'paper_goals': 7527, 'rule4_resumes': 5139, 'rule3_be_moves': 11829, 'be_stops': 5114}
+PHASE cushion_50 1k orig 19 113 6 real 0 0 6 sec 4.5 events {'rule1_cuts': 11990, 'rule4_pauses': 2244, 'paper_picks': 15899, 'paper_goals': 3252, 'rule4_resumes': 2244, 'rule3_be_moves': 6076, 'be_stops': 2526, 'rule2_coasts': 827}
+PHASE cushion_50 10k orig 21 70 47 real 0 0 47 sec 4.7 events {'rule1_cuts': 10578, 'rule4_pauses': 3334, 'paper_picks': 22609, 'paper_goals': 4854, 'rule4_resumes': 3332, 'rule3_be_moves': 8477, 'be_stops': 3592, 'rule2_coasts': 1064}
+PHASE cushion_50 25k orig 0 40 98 real 0 0 98 sec 6.3 events {'rule4_pauses': 4249, 'paper_picks': 27738, 'paper_goals': 6067, 'rule4_resumes': 4249, 'rule3_be_moves': 10314, 'be_stops': 4378, 'rule1_cuts': 7015}
+PHASE cushion_50 100k orig 0 0 138 real 0 0 138 sec 9.0 events {'rule4_pauses': 5139, 'paper_picks': 32854, 'paper_goals': 7527, 'rule4_resumes': 5139, 'rule3_be_moves': 11829, 'be_stops': 5114}
+PHASE rule5a_coin_filter 1k orig 18 106 14 real 0 0 14 sec 9.2 events {'rule1_cuts': 12088, 'coin5a_paper_wins': 42914, 'coin5a_paper_losses': 146810, 'rule4_pauses': 2438, 'paper_picks': 17536, 'paper_goals': 3533, 'rule4_resumes': 2434, 'rule3_be_moves': 5885, 'be_stops': 2606, 'coin5a_skip': 108402, 'coin5a_recovers': 2968, 'rule2_coasts': 1028}
+PHASE rule5a_coin_filter 10k orig 1 35 102 real 0 0 102 sec 14.1 events {'rule1_cuts': 13620, 'coin5a_paper_wins': 57280, 'coin5a_paper_losses': 176876, 'rule4_pauses': 2997, 'paper_picks': 19199, 'paper_goals': 4031, 'rule4_resumes': 2926, 'rule3_be_moves': 6699, 'be_stops': 3085, 'coin5a_skip': 136684, 'coin5a_recovers': 3944, 'rule2_coasts': 86}
+PHASE rule5a_coin_filter 25k orig 0 12 126 real 0 0 126 sec 35.5 events {'coin5a_paper_wins': 61707, 'coin5a_paper_losses': 184966, 'rule4_pauses': 3152, 'paper_picks': 19556, 'paper_goals': 4176, 'rule4_resumes': 3057, 'rule1_cuts': 7032, 'rule3_be_moves': 6894, 'be_stops': 3231, 'coin5a_skip': 144797, 'coin5a_recovers': 4201}
+PHASE rule5a_coin_filter 100k orig 0 0 138 real 0 0 138 sec 23.9 events {'coin5a_paper_wins': 63762, 'coin5a_paper_losses': 188291, 'rule4_pauses': 3223, 'paper_picks': 19692, 'paper_goals': 4243, 'rule4_resumes': 3116, 'rule3_be_moves': 6971, 'be_stops': 3294, 'coin5a_skip': 148200, 'coin5a_recovers': 4316, 'rule1_cuts': 42}
+PHASE rule5b_btc1h_below_1p0pct 1k orig 25 104 9 real 0 0 9 sec 14.1 events {'rule1_cuts': 18423, 'rule4_pauses': 3831, 'paper_picks': 39537, 'paper_goals': 6889, 'rule4_resumes': 3831, 'rule3_be_moves': 8802, 'be_stops': 3883, 'btc5b_block_1p0': 12692, 'rule2_coasts': 1063}
+PHASE rule5b_btc1h_below_1p0pct 10k orig 1 92 45 real 0 0 45 sec 13.8 events {'rule1_cuts': 20421, 'rule4_pauses': 4282, 'paper_picks': 41492, 'paper_goals': 7376, 'rule4_resumes': 4282, 'rule3_be_moves': 9485, 'be_stops': 4169, 'btc5b_block_1p0': 13069, 'rule2_coasts': 45}
+PHASE rule5b_btc1h_below_1p0pct 25k orig 0 42 96 real 0 0 96 sec 12.8 events {'rule4_pauses': 4703, 'paper_picks': 43109, 'paper_goals': 7797, 'rule4_resumes': 4703, 'rule1_cuts': 15047, 'rule3_be_moves': 10206, 'be_stops': 4476, 'btc5b_block_1p0': 13240}
+PHASE rule5b_btc1h_below_1p0pct 100k orig 0 0 138 real 0 0 138 sec 15.7 events {'rule4_pauses': 5039, 'paper_picks': 44411, 'paper_goals': 8133, 'rule4_resumes': 5039, 'rule3_be_moves': 10794, 'be_stops': 4728, 'btc5b_block_1p0': 13366}
+PHASE rule5b_btc1h_below_1p5pct 1k orig 34 95 9 real 0 0 9 sec 12.0 events {'rule1_cuts': 18115, 'rule4_pauses': 3436, 'paper_picks': 34098, 'paper_goals': 7114, 'rule4_resumes': 3436, 'rule3_be_moves': 8798, 'be_stops': 3804, 'btc5b_block_1p5': 6903, 'rule2_coasts': 1465}
+PHASE rule5b_btc1h_below_1p5pct 10k orig 1 49 88 real 0 0 88 sec 13.5 events {'rule1_cuts': 23108, 'rule4_pauses': 4472, 'paper_picks': 39701, 'paper_goals': 8416, 'rule4_resumes': 4472, 'rule3_be_moves': 10716, 'be_stops': 4624, 'btc5b_block_1p5': 7305, 'rule2_coasts': 86}
+PHASE rule5b_btc1h_below_1p5pct 25k orig 0 33 105 real 0 0 105 sec 14.9 events {'rule4_pauses': 4654, 'paper_picks': 40631, 'paper_goals': 8632, 'rule4_resumes': 4654, 'rule1_cuts': 14438, 'rule3_be_moves': 11067, 'be_stops': 4773, 'btc5b_block_1p5': 7372}
+PHASE rule5b_btc1h_below_1p5pct 100k orig 0 0 138 real 0 0 138 sec 12.0 events {'rule4_pauses': 4918, 'paper_picks': 41654, 'paper_goals': 8896, 'rule4_resumes': 4918, 'rule3_be_moves': 11529, 'be_stops': 4971, 'btc5b_block_1p5': 7372}
+PHASE rule5b_btc4h_trend 1k orig 30 0 108 real 0 0 108 sec 4.4 events {'rule1_cuts': 7770, 'rule4_pauses': 1368, 'paper_picks': 7407, 'paper_goals': 1547, 'rule4_resumes': 1368, 'rule3_be_moves': 3388, 'be_stops': 1447, 'rule2_coasts': 1170, 'btc5b_block_4h': 389041}
+PHASE rule5b_btc4h_trend 10k orig 1 0 137 real 0 0 137 sec 4.9 events {'rule1_cuts': 8476, 'rule4_pauses': 1530, 'paper_picks': 8313, 'paper_goals': 1721, 'rule4_resumes': 1530, 'rule3_be_moves': 3818, 'be_stops': 1625, 'btc5b_block_4h': 413512, 'rule2_coasts': 59}
+PHASE rule5b_btc4h_trend 25k orig 0 0 138 real 0 0 138 sec 5.5 events {'rule4_pauses': 1542, 'paper_picks': 8382, 'paper_goals': 1733, 'rule4_resumes': 1542, 'rule1_cuts': 4155, 'rule3_be_moves': 3852, 'be_stops': 1642, 'btc5b_block_4h': 417494}
+PHASE rule5b_btc4h_trend 100k orig 0 0 138 real 0 0 138 sec 4.8 events {'rule4_pauses': 1542, 'paper_picks': 8382, 'paper_goals': 1733, 'rule4_resumes': 1542, 'rule3_be_moves': 3852, 'be_stops': 1642, 'btc5b_block_4h': 417494}
+PHASE rule5b_btc1h_halve_1p0pct 1k orig 11 118 9 real 0 0 9 sec 8.8 events {'rule1_cuts': 18546, 'rule4_pauses': 3685, 'paper_picks': 26099, 'paper_goals': 5884, 'rule4_resumes': 3685, 'rule3_be_moves': 9130, 'be_stops': 3957, 'btc5b_halve': 1550, 'rule2_coasts': 623}
+PHASE rule5b_btc1h_halve_1p0pct 10k orig 0 54 84 real 0 0 84 sec 13.4 events {'rule1_cuts': 23261, 'rule4_pauses': 4691, 'paper_picks': 31140, 'paper_goals': 7079, 'rule4_resumes': 4691, 'rule3_be_moves': 11065, 'be_stops': 4790, 'btc5b_halve': 1685, 'rule2_coasts': 22}
+PHASE rule5b_btc1h_halve_1p0pct 25k orig 0 38 100 real 0 0 100 sec 12.4 events {'rule4_pauses': 4835, 'paper_picks': 31676, 'paper_goals': 7223, 'rule4_resumes': 4835, 'rule1_cuts': 14110, 'rule3_be_moves': 11297, 'be_stops': 4886, 'btc5b_halve': 1693}
+PHASE rule5b_btc1h_halve_1p0pct 100k orig 0 0 138 real 0 0 138 sec 10.5 events {'rule4_pauses': 5139, 'paper_picks': 32854, 'paper_goals': 7527, 'rule4_resumes': 5139, 'rule3_be_moves': 11829, 'be_stops': 5114, 'btc5b_halve': 1693}
+BOOT tasks 106580 workers 12 prep sec 3.5
+ BOOT done 1000 / 106580 elapsed 9.2
+ BOOT done 2000 / 106580 elapsed 14.2
+ BOOT done 3000 / 106580 elapsed 44.0
+ BOOT done 4000 / 106580 elapsed 76.2
+ BOOT done 5000 / 106580 elapsed 96.6
+ BOOT done 6000 / 106580 elapsed 108.7
+ BOOT done 7000 / 106580 elapsed 122.4
+ BOOT done 8000 / 106580 elapsed 140.3
+ BOOT done 9000 / 106580 elapsed 156.8
+ BOOT done 10000 / 106580 elapsed 251.6
+ BOOT done 11000 / 106580 elapsed 384.5
+ BOOT done 12000 / 106580 elapsed 475.2
+ BOOT done 13000 / 106580 elapsed 483.7
+ BOOT done 14000 / 106580 elapsed 497.3
+ BOOT done 15000 / 106580 elapsed 558.1
+ BOOT done 16000 / 106580 elapsed 681.5
+ BOOT done 17000 / 106580 elapsed 784.8
+ BOOT done 18000 / 106580 elapsed 818.4
+ BOOT done 19000 / 106580 elapsed 831.0
+ BOOT done 20000 / 106580 elapsed 847.7
+ BOOT done 21000 / 106580 elapsed 866.7
+ BOOT done 22000 / 106580 elapsed 937.0
+ BOOT done 23000 / 106580 elapsed 1049.6
+ BOOT done 24000 / 106580 elapsed 1158.7
+ BOOT done 25000 / 106580 elapsed 1193.2
+ BOOT done 26000 / 106580 elapsed 1203.0
+ BOOT done 27000 / 106580 elapsed 1215.1
+ BOOT done 28000 / 106580 elapsed 1313.6
+ BOOT done 29000 / 106580 elapsed 1414.1
+ BOOT done 30000 / 106580 elapsed 1494.9
+ BOOT done 31000 / 106580 elapsed 1500.4
+ BOOT done 32000 / 106580 elapsed 1505.8
+ BOOT done 33000 / 106580 elapsed 1511.3
+ BOOT done 34000 / 106580 elapsed 1517.7
+ BOOT done 35000 / 106580 elapsed 1535.3
+ BOOT done 36000 / 106580 elapsed 1581.1
+ BOOT done 37000 / 106580 elapsed 1623.8
+ BOOT done 38000 / 106580 elapsed 1647.8
+ BOOT done 39000 / 106580 elapsed 1660.2
+ BOOT done 40000 / 106580 elapsed 1673.6
+ BOOT done 41000 / 106580 elapsed 1693.4
+ BOOT done 42000 / 106580 elapsed 1733.6
+ BOOT done 43000 / 106580 elapsed 1839.8
+ BOOT done 44000 / 106580 elapsed 1955.4
+ BOOT done 45000 / 106580 elapsed 2030.0
+ BOOT done 46000 / 106580 elapsed 2040.5
+ BOOT done 47000 / 106580 elapsed 2051.1
+ BOOT done 48000 / 106580 elapsed 2066.1
+ BOOT done 49000 / 106580 elapsed 2083.4
+ BOOT done 50000 / 106580 elapsed 2188.0
+ BOOT done 51000 / 106580 elapsed 2301.1
+ BOOT done 52000 / 106580 elapsed 2381.1
+ BOOT done 53000 / 106580 elapsed 2387.5
+ BOOT done 54000 / 106580 elapsed 2402.1
+ BOOT done 55000 / 106580 elapsed 2418.0
+ BOOT done 56000 / 106580 elapsed 2550.7
+ BOOT done 57000 / 106580 elapsed 2703.2
+ BOOT done 58000 / 106580 elapsed 2809.2
+ BOOT done 59000 / 106580 elapsed 2818.5
+ BOOT done 60000 / 106580 elapsed 2834.8
+ BOOT done 61000 / 106580 elapsed 2885.1
+ BOOT done 62000 / 106580 elapsed 2998.6
+ BOOT done 63000 / 106580 elapsed 3109.3
+ BOOT done 64000 / 106580 elapsed 3184.4
+ BOOT done 65000 / 106580 elapsed 3195.5
+ BOOT done 66000 / 106580 elapsed 3212.7
+ BOOT done 67000 / 106580 elapsed 3269.4
+ BOOT done 68000 / 106580 elapsed 3387.6
+ BOOT done 69000 / 106580 elapsed 3523.8
+ BOOT done 70000 / 106580 elapsed 3604.9
+ BOOT done 71000 / 106580 elapsed 3662.2
+ BOOT done 72000 / 106580 elapsed 3714.1
+ BOOT done 73000 / 106580 elapsed 3836.4
+ BOOT done 74000 / 106580 elapsed 3919.2
+ BOOT done 75000 / 106580 elapsed 4166.6
+ BOOT done 76000 / 106580 elapsed 4494.2
+ BOOT done 77000 / 106580 elapsed 4793.7
+ BOOT done 78000 / 106580 elapsed 4810.3
+ BOOT done 79000 / 106580 elapsed 4829.1
+ BOOT done 80000 / 106580 elapsed 4850.0
+ BOOT done 81000 / 106580 elapsed 4998.5
+ BOOT done 82000 / 106580 elapsed 5115.2
+ BOOT done 83000 / 106580 elapsed 5207.7
+ BOOT done 84000 / 106580 elapsed 5221.9
+ BOOT done 85000 / 106580 elapsed 5236.3
+ BOOT done 86000 / 106580 elapsed 5254.9
+ BOOT done 87000 / 106580 elapsed 5309.6
+ BOOT done 88000 / 106580 elapsed 5429.4
+ BOOT done 89000 / 106580 elapsed 5595.7
+ BOOT done 90000 / 106580 elapsed 5681.9
+ BOOT done 91000 / 106580 elapsed 5689.7
+ BOOT done 92000 / 106580 elapsed 5698.5
+ BOOT done 93000 / 106580 elapsed 5708.7
+ BOOT done 94000 / 106580 elapsed 5717.7
+ BOOT done 95000 / 106580 elapsed 5730.3
+ BOOT done 96000 / 106580 elapsed 5747.7
+ BOOT done 97000 / 106580 elapsed 5766.5
+ BOOT done 98000 / 106580 elapsed 5815.9
+ BOOT done 99000 / 106580 elapsed 5894.3
+ BOOT done 100000 / 106580 elapsed 5962.9
+ BOOT done 101000 / 106580 elapsed 5975.6
+ BOOT done 102000 / 106580 elapsed 5988.2
+ BOOT done 103000 / 106580 elapsed 6004.5
+ BOOT done 104000 / 106580 elapsed 6039.9
+ BOOT done 105000 / 106580 elapsed 6147.1
+ BOOT done 106000 / 106580 elapsed 6255.2
+BOOT all done 106580 sec 6313.0
+CELL baseline_all_off 1k pass 480/2760=17.39% floor_surv 17.39% cap 0.00% median 1.46875 BE 17.35% clears True 
+CELL baseline_all_off 10k pass 1102/2760=39.93% floor_surv 39.93% cap 0.00% median 24.464583 BE 18.77% clears True 
+CELL baseline_all_off 25k pass 1897/2760=68.73% floor_surv 68.73% cap 0.00% median 84.797917 BE 19.07% clears True 
+CELL baseline_all_off 100k pass 1652/2760=59.86% floor_surv 61.70% cap 1.85% median 325.757639 BE 29.72% clears True FLAG
+CELL current_stack 1k pass 1072/2760=38.84% floor_surv 38.84% cap 0.00% median 45.805556 BE 17.35% clears True 
+CELL current_stack 10k pass 703/2760=25.47% floor_surv 25.47% cap 0.00% median 62.360417 BE 18.77% clears True 
+CELL current_stack 25k pass 996/2760=36.09% floor_surv 36.09% cap 0.00% median 80.757639 BE 19.07% clears True 
+CELL current_stack 100k pass 871/2760=31.56% floor_surv 37.72% cap 6.16% median 418.757639 BE 29.72% clears True FLAG
+CELL rule1_off 1k pass 420/2760=15.22% floor_surv 15.22% cap 0.00% median 19.723611 BE 17.35% clears False 
+CELL rule1_off 10k pass 986/2760=35.72% floor_surv 35.72% cap 0.00% median 49.757639 BE 18.77% clears True 
+CELL rule1_off 25k pass 1052/2760=38.12% floor_surv 38.12% cap 0.00% median 79.757639 BE 19.07% clears True 
+CELL rule1_off 100k pass 873/2760=31.63% floor_surv 37.64% cap 6.01% median 416.757639 BE 29.72% clears True FLAG
+CELL rule2_off 1k pass 803/2760=29.09% floor_surv 29.09% cap 0.00% median 36.5875 BE 17.35% clears True 
+CELL rule2_off 10k pass 700/2760=25.36% floor_surv 25.36% cap 0.00% median 58.757639 BE 18.77% clears True 
+CELL rule2_off 25k pass 1000/2760=36.23% floor_surv 36.23% cap 0.00% median 73.757639 BE 19.07% clears True 
+CELL rule2_off 100k pass 871/2760=31.56% floor_surv 37.75% cap 6.20% median 410.757639 BE 29.72% clears True FLAG
+CELL rule3_off 1k pass 1118/2760=40.51% floor_surv 40.51% cap 0.00% median 39.760417 BE 17.35% clears True 
+CELL rule3_off 10k pass 1318/2760=47.75% floor_surv 47.75% cap 0.00% median 46.757639 BE 18.77% clears True 
+CELL rule3_off 25k pass 1364/2760=49.42% floor_surv 49.42% cap 0.00% median 68.757639 BE 19.07% clears True 
+CELL rule3_off 100k pass 1198/2760=43.41% floor_surv 51.01% cap 7.61% median 439.215973 BE 29.72% clears True FLAG
+CELL rule4_off 1k pass 159/2760=5.76% floor_surv 5.76% cap 0.00% median 14.784722 BE 17.35% clears False 
+CELL rule4_off 10k pass 796/2760=28.84% floor_surv 28.84% cap 0.00% median 67.392014 BE 18.77% clears True 
+CELL rule4_off 25k pass 1504/2760=54.49% floor_surv 54.49% cap 0.00% median 90.069445 BE 19.07% clears True 
+CELL rule4_off 100k pass 1410/2760=51.09% floor_surv 54.78% cap 3.70% median 369.779514 BE 29.72% clears True FLAG
+CELL rule6_off 1k pass 1072/2760=38.84% floor_surv 38.84% cap 0.00% median 45.805556 BE 17.35% clears True 
+CELL rule6_off 10k pass 703/2760=25.47% floor_surv 25.47% cap 0.00% median 62.360417 BE 18.77% clears True 
+CELL rule6_off 25k pass 996/2760=36.09% floor_surv 36.09% cap 0.00% median 80.757639 BE 19.07% clears True 
+CELL rule6_off 100k pass 871/2760=31.56% floor_surv 37.72% cap 6.16% median 418.757639 BE 29.72% clears True FLAG
+CELL cushion_20 1k pass 1072/2760=38.84% floor_surv 38.84% cap 0.00% median 45.805556 BE 17.35% clears True 
+CELL cushion_20 10k pass 703/2760=25.47% floor_surv 25.47% cap 0.00% median 62.360417 BE 18.77% clears True 
+CELL cushion_20 25k pass 996/2760=36.09% floor_surv 36.09% cap 0.00% median 80.757639 BE 19.07% clears True 
+CELL cushion_20 100k pass 871/2760=31.56% floor_surv 37.72% cap 6.16% median 418.757639 BE 29.72% clears True FLAG
+CELL cushion_30 1k pass 1066/2760=38.62% floor_surv 38.62% cap 0.00% median 36.615278 BE 17.35% clears True 
+CELL cushion_30 10k pass 822/2760=29.78% floor_surv 29.78% cap 0.00% median 51.757639 BE 18.77% clears True 
+CELL cushion_30 25k pass 1031/2760=37.36% floor_surv 37.36% cap 0.00% median 79.757639 BE 19.07% clears True 
+CELL cushion_30 100k pass 874/2760=31.67% floor_surv 37.72% cap 6.05% median 417.757639 BE 29.72% clears True FLAG
+CELL cushion_40 1k pass 885/2760=32.07% floor_surv 32.07% cap 0.00% median 32.938194 BE 17.35% clears True 
+CELL cushion_40 10k pass 918/2760=33.26% floor_surv 33.26% cap 0.00% median 49.757639 BE 18.77% clears True 
+CELL cushion_40 25k pass 1056/2760=38.26% floor_surv 38.26% cap 0.00% median 80.214236 BE 19.07% clears True 
+CELL cushion_40 100k pass 873/2760=31.63% floor_surv 37.75% cap 6.12% median 418.757639 BE 29.72% clears True FLAG
+CELL cushion_50 1k pass 471/2760=17.07% floor_surv 17.07% cap 0.00% median 23.138194 BE 17.35% clears False 
+CELL cushion_50 10k pass 975/2760=35.33% floor_surv 35.33% cap 0.00% median 48.805556 BE 18.77% clears True 
+CELL cushion_50 25k pass 1063/2760=38.51% floor_surv 38.51% cap 0.00% median 80.458333 BE 19.07% clears True 
+CELL cushion_50 100k pass 872/2760=31.59% floor_surv 37.68% cap 6.09% median 417.757639 BE 29.72% clears True FLAG
+CELL rule5a_coin_filter 1k pass 462/2760=16.74% floor_surv 16.74% cap 0.00% median 51.004167 BE 17.35% clears False 
+CELL rule5a_coin_filter 10k pass 519/2760=18.80% floor_surv 18.80% cap 0.00% median 68.757639 BE 18.77% clears True 
+CELL rule5a_coin_filter 25k pass 621/2760=22.50% floor_surv 22.68% cap 0.18% median 143.757639 BE 19.07% clears True 
+CELL rule5a_coin_filter 100k pass 262/2760=9.49% floor_surv 35.58% cap 26.09% median 582.155209 BE 29.72% clears False FLAG
+CELL rule5b_btc1h_below_1p0pct 1k pass 607/2760=21.99% floor_surv 21.99% cap 0.00% median 53.805556 BE 17.35% clears True 
+CELL rule5b_btc1h_below_1p0pct 10k pass 211/2760=7.64% floor_surv 7.64% cap 0.00% median 28.674306 BE 18.77% clears False 
+CELL rule5b_btc1h_below_1p0pct 25k pass 661/2760=23.95% floor_surv 23.95% cap 0.00% median 91.35625 BE 19.07% clears True 
+CELL rule5b_btc1h_below_1p0pct 100k pass 527/2760=19.09% floor_surv 22.72% cap 3.62% median 368.757639 BE 29.72% clears False FLAG
+CELL rule5b_btc1h_below_1p5pct 1k pass 790/2760=28.62% floor_surv 28.62% cap 0.00% median 46.805556 BE 17.35% clears True 
+CELL rule5b_btc1h_below_1p5pct 10k pass 479/2760=17.36% floor_surv 17.36% cap 0.00% median 66.757639 BE 18.77% clears False 
+CELL rule5b_btc1h_below_1p5pct 25k pass 860/2760=31.16% floor_surv 31.16% cap 0.00% median 84.750695 BE 19.07% clears True 
+CELL rule5b_btc1h_below_1p5pct 100k pass 661/2760=23.95% floor_surv 28.99% cap 5.04% median 388.757639 BE 29.72% clears False FLAG
+CELL rule5b_btc4h_trend 1k pass 1978/2760=71.67% floor_surv 71.67% cap 0.00% median 65.757639 BE 17.35% clears True 
+CELL rule5b_btc4h_trend 10k pass 1284/2760=46.52% floor_surv 46.52% cap 0.00% median 69.757639 BE 18.77% clears True 
+CELL rule5b_btc4h_trend 25k pass 907/2760=32.86% floor_surv 32.86% cap 0.00% median 99.360417 BE 19.07% clears True 
+CELL rule5b_btc4h_trend 100k pass 10/2760=0.36% floor_surv 8.62% cap 8.26% median 547.555556 BE 29.72% clears False FLAG
+CELL rule5b_btc1h_halve_1p0pct 1k pass 331/2760=11.99% floor_surv 11.99% cap 0.00% median 23.929167 BE 17.35% clears False 
+CELL rule5b_btc1h_halve_1p0pct 10k pass 393/2760=14.24% floor_surv 14.24% cap 0.00% median 65.757639 BE 18.77% clears False 
+CELL rule5b_btc1h_halve_1p0pct 25k pass 871/2760=31.56% floor_surv 31.56% cap 0.00% median 83.757639 BE 19.07% clears True 
+CELL rule5b_btc1h_halve_1p0pct 100k pass 719/2760=26.05% floor_surv 31.16% cap 5.11% median 397.466667 BE 29.72% clears False FLAG
+CURRENT_STACK_CONFIRM old_days 8128.03 new_days 8128.03 exact True
+WROTE paper_rules_tune_2026_12_29.json paper_rules_tune_2026_12_29.md elapsed 6935.2 s
+EXIT:0
