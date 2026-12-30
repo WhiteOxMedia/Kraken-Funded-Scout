@@ -66,11 +66,11 @@ def test_default_switches_are_all_on_and_six_keys(env):
 
 
 def test_rule1_cushion_sizing_on_and_off(env):
-    # equity 1000, floor 970 -> cushion 30, budget 6; stop 2.9% -> max 206.9
+    # equity 1000, floor 970 -> cushion 30, 40% budget 12; stop 2.9% -> max 413.8
     d = r6.cushion_size(1000.0, 970.0, 0.029, 500.0)
     assert d["cushion"] == pytest.approx(30.0)
-    assert d["risk_budget"] == pytest.approx(6.0)
-    assert d["size"] == pytest.approx(6.0 / 0.029)
+    assert d["risk_budget"] == pytest.approx(12.0)
+    assert d["size"] == pytest.approx(12.0 / 0.029)
     assert d["action"] == "cut"
     # never raises a smaller existing cap
     assert r6.cushion_size(1000.0, 970.0, 0.029, 100.0)["size"] == pytest.approx(100.0)
@@ -80,7 +80,7 @@ def test_rule1_cushion_sizing_on_and_off(env):
     out = r6.apply_entry_sizing(path="racer", pair="SOL/USD", trade_id="T1",
                                 equity=1000.0, floor=970.0, target=1120.0,
                                 goal_pct=5.0, stop_pct=2.9, size=500.0)
-    assert out["size"] == pytest.approx(6.0 / 0.029)
+    assert out["size"] == pytest.approx(12.0 / 0.029)
     rows = [r for r in journal_rows(env) if r["rule"] == 1]
     assert rows and rows[0]["action"] == "size" and rows[0]["decision"] == "cut"
     assert rows[0]["inputs"]["cushion"] == pytest.approx(30.0)
@@ -105,8 +105,8 @@ def test_rule2_coast_to_finish_on_and_off(env):
     out = r6.apply_entry_sizing(path="scanner", pair="BTC/USD", trade_id="P1",
                                 equity=1100.0, floor=1067.0, target=1120.0,
                                 goal_pct=5.0, stop_pct=2.9, size=1000.0)
-    # rule1: 0.20*(33)/0.029 = 227.6; rule2: 20/0.05 = 400 -> 227.6 kept
-    assert out["size"] == pytest.approx(0.20 * 33.0 / 0.029)
+    # rule1: 0.40*(33)/0.029 = 455.2; rule2: 20/0.05 = 400 -> 400 kept
+    assert out["size"] == pytest.approx(400.0)
 
     env["set"](rule2_coast_on=False, rule1_cushion_on=False)
     off = r6.apply_entry_sizing(path="scanner", pair="BTC/USD", trade_id="P2",

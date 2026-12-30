@@ -49,7 +49,7 @@ RULE_SWITCHES = {
     6: ("rule6_one_open_on", "one_open_across_paths"),
 }
 
-CUSHION_RISK_FRAC = 0.20
+CUSHION_RISK_FRAC = 0.40
 BREAKEVEN_TRIGGER_FRAC = 0.025
 ROUND_TRIP_COST_FRAC = 0.0034
 STREAK_STOPS = 2

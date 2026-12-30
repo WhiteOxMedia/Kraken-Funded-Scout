@@ -11130,8 +11130,13 @@ def render_auto_watch(cfg: TradingConfig, kraken):
     # that rule stand down; all other rules stay on.
     with st.expander("⚙️ 6 contest rules (LIVE switches — all ON by default)",
                      expanded=True):
+        try:
+            from contest_rules6 import CUSHION_RISK_FRAC as _r6_cush_frac
+            _r6_cush_pct = int(round(float(_r6_cush_frac) * 100.0))
+        except Exception:
+            _r6_cush_pct = 40
         _r6_defs = [
-            ("rule1_cushion_on", "1. Cushion sizing — risk 20% of equity above floor"),
+            ("rule1_cushion_on", f"1. Cushion sizing — risk {_r6_cush_pct}% of equity above floor"),
             ("rule2_coast_on", "2. Coast near finish — size just to reach target"),
             ("rule3_breakeven_on", "3. Break-even stop — stop to entry +0.34% after +2.5%"),
             ("rule4_streak_on", "4. Losing-streak breaker — pause after 2 stops, paper-track"),
