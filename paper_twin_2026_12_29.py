@@ -300,6 +300,9 @@ def _live_pick_overlay(START_TS, N0, O, H, C, PX, bs):
     same_minute = 0
     alert_rows = []
     alert_times = defaultdict(list)
+    pop_unsupported_list = []
+    mover_added = 0
+    popup_push_added = 0
     if LIVE_ALERT_TIMES.exists():
         for line in LIVE_ALERT_TIMES.read_text(encoding="utf-8").splitlines():
             if not line.strip():
@@ -345,20 +348,39 @@ def _live_pick_overlay(START_TS, N0, O, H, C, PX, bs):
             "source": "live_scout_alert_times",
             "live_outcome": str(r.get("outcome") or ""),
         }
-        hit = _find_push_bar(bs, O, H, int(ci), int(g), float(ref), need, int(N0))
-        if hit is None:
-            ttl_bars = int(float(bs._PENDING_BUY_TTL_S) // 60)
-            rec["outcome"] = ("open_at_tape_end" if int(g) + ttl_bars >= int(N0)
-                              else "unfilled")
+        _lout = str(r.get("outcome") or "")
+        if _lout == "pushed" and r.get("push_ts") and r.get("push_price"):
+            _pts = int(datetime.fromisoformat(str(r["push_ts"])).timestamp())
+            _pg = int((_pts - int(START_TS)) // 60)
+            if 1 <= _pg < int(N0):
+                rec.update({
+                    "outcome": "pushed", "push_g": int(_pg),
+                    "push_ts": int(_pts),
+                    "push_price": float(r["push_price"]),
+                    "trigger_price": float(r["push_price"]),
+                    "used": "live_alert_exact",
+                })
+                if int(_pg) == int(g):
+                    same_minute += 1
+            else:
+                rec["outcome"] = "push_outside_tape"
+        elif _lout == "unfilled":
+            rec["outcome"] = "unfilled"
         else:
-            g2, push_px, trigger = hit
-            rec.update({
-                "outcome": "pushed", "push_g": int(g2),
-                "push_ts": int(START_TS) + int(g2) * 60,
-                "push_price": float(push_px), "trigger_price": float(trigger),
-            })
-            if int(g2) == int(g):
-                same_minute += 1
+            hit = _find_push_bar(bs, O, H, int(ci), int(g), float(ref), need, int(N0))
+            if hit is None:
+                ttl_bars = int(float(bs._PENDING_BUY_TTL_S) // 60)
+                rec["outcome"] = ("open_at_tape_end" if int(g) + ttl_bars >= int(N0)
+                                  else "unfilled")
+            else:
+                g2, push_px, trigger = hit
+                rec.update({
+                    "outcome": "pushed", "push_g": int(g2),
+                    "push_ts": int(START_TS) + int(g2) * 60,
+                    "push_price": float(push_px), "trigger_price": float(trigger),
+                })
+                if int(g2) == int(g):
+                    same_minute += 1
         records.append(rec)
         need_by_pair[pair] = need
 
@@ -440,6 +462,10 @@ def _live_pick_overlay(START_TS, N0, O, H, C, PX, bs):
             ci = CI.get(db)
             if ci is None:
                 pop_unsupported += 1
+                pop_unsupported_list.append({
+                    "coin": coin, "db": db, "ts": str(r.get("ts") or ""),
+                    "reason": "coin not in 54-coin tape",
+                })
                 continue
             if not (int(START_TS) <= ts_pop < cov_end):
                 continue
@@ -449,22 +475,161 @@ def _live_pick_overlay(START_TS, N0, O, H, C, PX, bs):
                 continue
             pm = re.search(r"ENTER: .*? at \$([0-9.eE+-]+)", str(r.get("text") or ""))
             price = float(pm.group(1)) if pm else None
+            if price is None or price <= 0:
+                price = float(C[ci, g])
+            _stg = 0.05
+            if g >= 24 and float(C[ci, g - 24]) > 0.0 and float(PX[ci, g]) > 0.0:
+                _stg = max(0.05, float(PX[ci, g]) / float(C[ci, g - 24]) - 1.0)
+            # Before the Nov 25 hold, every supported BUY popup was the real
+            # immediate phone push.  Push time equals pick time.
             records.append({
                 "pair": _pair_display_from_db(db), "db": db, "ci": int(ci),
                 "pick_g": int(g), "pick_ts": int(START_TS) + int(g) * 60,
-                "pick_price": price, "strength": 0.05,
-                "needed_pct": None, "used": "popup_pick_pre_hold",
+                "push_g": int(g), "push_ts": int(START_TS) + int(g) * 60,
+                "pick_price": float(price), "push_price": float(price),
+                "trigger_price": float(price), "strength": float(_stg),
+                "needed_pct": None, "used": "popup_immediate_push",
                 "source": "live_popups_pre_hold",
-                "outcome": "pick_only_no_push_threshold",
+                "outcome": "pushed",
             })
             pop_added += 1
+
+    # S2 explicit popup Push rows (Dec 17 -> Dec 26): title is BUY and the
+    # text carries the exact push time and push price.
+    if LIVE_POPUPS.exists():
+        for line in LIVE_POPUPS.read_text(encoding="utf-8", errors="ignore").splitlines():
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            title = str(r.get("title") or "")
+            if r.get("kind") != "BUY" or not title.startswith("🟢 BUY"):
+                continue
+            try:
+                ts_pop = datetime.fromisoformat(str(r.get("ts"))).timestamp()
+            except Exception:
+                continue
+            if ts_pop < pop_cutoff:
+                continue
+            mtxt = re.search(r"Push\s+(\S+)\s+at\s+([0-9.eE+-]+)", str(r.get("text") or ""))
+            if not mtxt:
+                continue
+            mc = re.match(r"^🟢 BUY ([A-Z0-9]+)", title)
+            if not mc:
+                continue
+            coin = mc.group(1).upper()
+            db = ("XDGUSD" if coin == "DOGE" else coin + "USD")
+            ci = CI.get(db)
+            if ci is None:
+                continue
+            try:
+                push_ts = int(datetime.fromisoformat(mtxt.group(1)).timestamp())
+            except Exception:
+                push_ts = int(ts_pop)
+            push_px = float(mtxt.group(2).rstrip("."))
+            g = int((ts_pop - START_TS) // 60)
+            pg = int((push_ts - START_TS) // 60)
+            if g < 1 or g >= int(N0) or pg < 1 or pg >= int(N0):
+                continue
+            _stg = 0.05
+            if g >= 24 and float(C[ci, g - 24]) > 0.0 and float(PX[ci, g]) > 0.0:
+                _stg = max(0.05, float(PX[ci, g]) / float(C[ci, g - 24]) - 1.0)
+            records.append({
+                "pair": _pair_display_from_db(db), "db": db, "ci": int(ci),
+                "pick_g": int(g), "pick_ts": int(START_TS) + int(g) * 60,
+                "push_g": int(pg), "push_ts": int(push_ts),
+                "pick_price": float(push_px), "push_price": float(push_px),
+                "trigger_price": float(push_px), "strength": float(_stg),
+                "needed_pct": None, "used": "popup_push_dec",
+                "source": "live_popups_push_dec",
+                "outcome": "pushed",
+            })
+            popup_push_added += 1
+
+    # S2 push_results sent Mover entries: these are real pushes outside the
+    # alert journal; push time is the result row time, price is in the text.
+    _pr_path = LIVE / "push_results.jsonl"
+    if _pr_path.exists():
+        for line in _pr_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if r.get("kind") != "entry" or not r.get("sent"):
+                continue
+            text = str(r.get("text") or "")
+            if "Mover:" not in text:
+                continue
+            mcoin = re.match(r"^Buy ([A-Z0-9]+) Now", text)
+            mpx = re.search(r"\nin\s+([0-9.eE+-]+)", text)
+            if not mcoin or not mpx:
+                continue
+            try:
+                push_ts = int(datetime.fromisoformat(str(r.get("time"))).timestamp())
+            except Exception:
+                continue
+            if not (int(START_TS) <= push_ts < cov_end):
+                continue
+            coin = mcoin.group(1).upper()
+            db = ("XDGUSD" if coin == "DOGE" else coin + "USD")
+            ci = CI.get(db)
+            if ci is None:
+                continue
+            push_px = float(mpx.group(1))
+            g = int((push_ts - START_TS) // 60)
+            if g < 1 or g >= int(N0) or push_px <= 0:
+                continue
+            _stg = 0.05
+            if g >= 24 and float(C[ci, g - 24]) > 0.0 and float(PX[ci, g]) > 0.0:
+                _stg = max(0.05, float(PX[ci, g]) / float(C[ci, g - 24]) - 1.0)
+            records.append({
+                "pair": _pair_display_from_db(db), "db": db, "ci": int(ci),
+                "pick_g": int(g), "pick_ts": int(push_ts),
+                "push_g": int(g), "push_ts": int(push_ts),
+                "pick_price": float(push_px), "push_price": float(push_px),
+                "trigger_price": float(push_px), "strength": float(_stg),
+                "needed_pct": None, "used": "mover_push",
+                "source": "push_results_mover",
+                "outcome": "pushed",
+            })
+            mover_added += 1
+
+    # Deduplicate S2 pushes by pair + push minute (alert > popup > mover).
+    _prio = {"live_scout_alert_times": 0, "live_popups_push_dec": 1,
+             "push_results_mover": 2}
+    _best = {}
+    _keep_id = set()
+    for _r in records:
+        if int(_r.get("push_g", -1)) >= 0 and _r.get("outcome") == "pushed":
+            _key = (str(_r.get("db")), int(_r.get("push_g")))
+            _pr = _prio.get(_r.get("source"), 9)
+            _prev = _best.get(_key)
+            if _prev is None or _pr < _prev[0]:
+                _best[_key] = (_pr, id(_r))
+    for _k, _v in _best.items():
+        _keep_id.add(_v[1])
+    _deduped = []
+    _seen = set()
+    for _r in records:
+        if int(_r.get("push_g", -1)) >= 0 and _r.get("outcome") == "pushed":
+            _key = (str(_r.get("db")), int(_r.get("push_g")))
+            if _key in _seen or id(_r) not in _keep_id:
+                continue
+            _seen.add(_key)
+        _deduped.append(_r)
+    records = _deduped
 
     records.sort(key=lambda r: (int(r["pick_g"]), int(r["ci"])))
     # Covered segments: pre-hold popups, and scanner logs + alert journal.
     pop_gs = [int(r["pick_g"]) for r in records
               if r.get("source") == "live_popups_pre_hold"]
     late_gs = [int(r["pick_g"]) for r in records
-               if r.get("source") in ("scanner_log_buy_now_held", "live_scout_alert_times")]
+               if r.get("source") in ("scanner_log_buy_now_held", "live_scout_alert_times",
+                                      "live_popups_push_dec", "push_results_mover")]
     segments = []
     if pop_gs:
         segments.append({
@@ -477,14 +642,20 @@ def _live_pick_overlay(START_TS, N0, O, H, C, PX, bs):
             "name": "scanner_logs_and_alert_journal",
             "start_g": int(min(late_gs)), "end_g": int(N0),
             "picks": sum(1 for r in records if r.get("source") in
-                         ("scanner_log_buy_now_held", "live_scout_alert_times")),
+                         ("scanner_log_buy_now_held", "live_scout_alert_times",
+                          "live_popups_push_dec", "push_results_mover")),
         })
     ranges = [(s["start_g"], s["end_g"]) for s in segments]
     if not records:
         return [], {}, [], {"enabled": False, "reason": "no live pick records"}
     stats = {
         "enabled": True,
-        "sources": [str(LIVE_ALERT_TIMES), str(LIVE_POPUPS), "scanner.log.2026-12-16..29"],
+        "sources": [str(LIVE_ALERT_TIMES), str(LIVE_POPUPS), str(LIVE / "push_results.jsonl"), "scanner.log.2026-12-16..29"],
+        "mover_pushes_added": mover_added,
+        "popup_push_dec_added": popup_push_added,
+        "unsupported_proven_picks": pop_unsupported_list,
+        "pushes_by_source": dict(Counter(x.get("source") for x in records
+                                         if x.get("outcome") == "pushed")),
         "segments": segments,
         "pick_start_g": int(min(int(r["pick_g"]) for r in records)),
         "pick_end_g": int(max(int(r["pick_g"]) for r in records) + 1),
@@ -792,9 +963,21 @@ def build_cache():
         rd = mr.classify_regime(closes15[-200:], closes1h[-200:], breadth)
         regime_by_g[str(g)] = rd["regime"]
 
+    _racer_by_t = {str(int(g)): sorted(v, key=lambda x: int(x[0]))
+                   for g, v in signals_by_t.items()}
+    _push_days = Counter()
+    for _rec in push_records:
+        if _rec.get("outcome") == "pushed":
+            _d = datetime.fromtimestamp(int(_rec["push_ts"]), timezone.utc).strftime("%Y-%m-%d")
+            _push_days[_d] += 1
     meta = {
         "created_at_utc": now_iso(),
         "T": T_, "E": E, "N0": int(N0),
+        "racer_by_t": _racer_by_t,
+        "racer_filters": dict(filters),
+        "racer_signal_minutes": len(_racer_by_t),
+        "racer_signals": int(n_sig),
+        "push_events_by_day_utc": dict(sorted(_push_days.items())),
         "START_TS": START_TS, "CUTOFF_TS": CUTOFF_TS,
         "ext_info": ext_info,
         "signal_candidates": n_cand,
@@ -819,7 +1002,7 @@ def build_cache():
         "champion_schedule": champion_schedule,
         "champion_active_by_g": {str(k): v for k, v in sorted(champion_active_by_g.items())},
         "entry_model": "push",
-        "push_gate": "live pick overlay uses recorded needed_pct only where recorded (Dec27+); pick-only records before Dec27 have no push threshold and are not entered; push test _pending_move_pct >= need; old picks use _pick_timing_for(pair)[push_move_pct]",
+        "push_gate": "every real push in proven segments is a pushed record: pre-hold BUY popups at pick minute, S2 alert journal exact pushed rows, S2 popup explicit Push rows, S2 push_results Mover rows; unfilled alerts and scanner-log picks are not entered; old outside-overlay picks use _pick_timing_for(pair)[push_move_pct]",
         "push_ttl_seconds": int(float(bs._PENDING_BUY_TTL_S)),
         "push_minutes": len(events_by_t),
         "push_events": n_push,
@@ -1106,6 +1289,8 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         "champion_active_by_g": {
             int(k): v for k, v in (live_consts.get("champion_active_by_g") or {}).items()
         },
+        "racer_by_t": dict(live_consts.get("racer_by_t") or {}),
+        "exit_mode": str(live_consts.get("exit_mode") or "A"),
     }
     sys.path.insert(0, str(LIVE))
     import racer_live as rl
@@ -1476,9 +1661,10 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     now = float(ts_bar + 60)
     g = _global_of(j, idx_map, base_global)
     events = _META["events_by_t"].get(int(g)) or []
+    racer_sigs = (_META.get("racer_by_t") or {}).get(str(int(g))) or []
     champ_enabled = bool(_META.get("champion_path_enabled"))
     proven_only = bool(_META.get("proven_picks_only"))
-    if not events and not champ_enabled:
+    if not events and not racer_sigs and not champ_enabled:
         return False
     reg = _META["regime_by_g"].get(int(g), "CHOP_RANGE")
     profile = sett_profiles.get(reg) or sett_profiles["CHOP_RANGE"]
@@ -1493,19 +1679,16 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     mv_eff = float((profile.get("params") or {}).get("mv") or 0.0)
     entered = False
 
-    def _count_entry(reg_name, champ_trade=False, pre_1227_push=False):
+    def _count_entry(reg_name, champ_trade=False, pre_1227_push=False, source=None):
+        src = str(source or ("champion" if champ_trade else "push"))
         counters["entries"] = counters.get("entries", 0) + 1
         counters[f"entries_{reg_name}"] = counters.get(f"entries_{reg_name}", 0) + 1
         counters[f"entry_size_{tier_key}"] = counters.get(f"entry_size_{tier_key}", 0) + 1
         if pre_1227_push:
             counters["entries_pre_1227_push"] = counters.get("entries_pre_1227_push", 0) + 1
-        if champ_trade:
+        if src == "champion":
             counters["champion_entries"] = counters.get("champion_entries", 0) + 1
-            counters["entries_champion"] = counters.get("entries_champion", 0) + 1
-        else:
-            counters["entries_push"] = counters.get("entries_push", 0) + 1
-        # entries_racer is always reported; the twin models no live racer
-        # filtered-signal entries, so this stays 0 unless a caller sets it.
+        counters[f"entries_{src}"] = counters.get(f"entries_{src}", 0) + 1
 
     # 1) pending champion-only trigger on this bar (live processes pending first)
     if champ_enabled:
@@ -1527,7 +1710,19 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                                                tier_key, tier, account, spreads, now)
                         if ok:
                             entered = True
-                            _count_entry(reg, champ_trade=True)
+                            _count_entry(reg, champ_trade=True, source="champion")
+                            if st.get("open"):
+                                _cp_pos = st["open"][-1]
+                                _cp_pos["_source"] = "champion"
+                                _cp_pos["_cash_before"] = float(st["_cash"])
+                                if str(_META.get("exit_mode") or "A") == "D":
+                                    _ct = int(st.get("_champ_trades", 0))
+                                    _cw = int(st.get("_champ_wins", 0))
+                                    _cwr = (_cw / _ct) if _ct > 0 else 0.5
+                                    _fac = 0.5 if _cwr < 0.40 else (1.5 if _cwr >= 0.60 else 1.0)
+                                    _cp_pos["notional"] = float(_cp_pos["notional"]) * _fac
+                                    counters["d_size_mult_" + str(_fac).replace(".", "_")] = \
+                                        counters.get("d_size_mult_" + str(_fac).replace(".", "_"), 0) + 1
                         else:
                             counters["champion_entry_rejected"] = counters.get("champion_entry_rejected", 0) + 1
     # 2) normal pick push entry events
@@ -1566,12 +1761,44 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                                    tier, account, spreads, now)
             if ok:
                 entered = True
-                _count_entry(reg, pre_1227_push=_pre1227)
-                if _pre1227 and st.get("open"):
-                    st["open"][-1]["_pre_1227_push"] = True
+                _count_entry(reg, pre_1227_push=_pre1227, source="push")
+                if st.get("open"):
+                    st["open"][-1]["_source"] = "push"
+                    st["open"][-1]["_cash_before"] = float(st["_cash"])
+                    if _pre1227:
+                        st["open"][-1]["_pre_1227_push"] = True
                 break
             else:
                 counters["entry_rejected"] = counters.get("entry_rejected", 0) + 1
+    # 2b) live racer filtered-signal entries (same live _open_position path)
+    if not entered and racer_sigs and not sit_out:
+        for _rs in sorted(racer_sigs, key=lambda x: int(x[0])):
+            _rci = int(_rs[0]); _rstg = float(_rs[1]); _rpx = float(_rs[2])
+            if _rstg < mv_eff:
+                counters["racer_threshold_skip"] = counters.get("racer_threshold_skip", 0) + 1
+                continue
+            _rdbp = COINS[_rci]
+            if not rl._cooldown_ok(st, _rdbp, ts_bar, profile):
+                counters["racer_cooldown_skip"] = counters.get("racer_cooldown_skip", 0) + 1
+                continue
+            _rbar = (ts_bar, float(_META["O"][_rci, g]), float(_META["H"][_rci, g]),
+                     float(_META["L"][_rci, g]), float(_META["C"][_rci, g]),
+                     float(_META["V"][_rci, g]))
+            _rpending = {
+                "pair": _rdbp, "signal_ts": ts_bar, "signal_px": float(_rpx),
+                "strength": float(_rstg), "trigger_px": float(_rpx),
+                "expires_ts": ts_bar, "entry_at_close": True,
+            }
+            if rl._open_position(st, _rpending, _rbar, cfg, profile, tier_key,
+                                 tier, account, spreads, now):
+                entered = True
+                _count_entry(reg, source="racer")
+                st["open"][-1]["_source"] = "racer"
+                st["open"][-1]["_cash_before"] = float(st["_cash"])
+                counters["racer_entries_filled"] = counters.get("racer_entries_filled", 0) + 1
+                break
+            else:
+                counters["racer_entry_rejected"] = counters.get("racer_entry_rejected", 0) + 1
     # 3) champion-only entry reason arm (live racer lines 2411-2435)
     if not entered and champ_enabled and not sit_out:
         champ = (_META.get("champion_active_by_g") or {}).get(int(g))
@@ -1634,9 +1861,21 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     N = float(pos["notional"])
     half = float(half_by_coin.get(COINS[ci], 0.0016925))
     cash = float(st["_cash"])
+    src = str(pos.get("_source") or "push")
+    mode = str(_META.get("exit_mode") or "A")
+    if mode != "A":
+        skip_noop = False
     pset = rl._pos_setting(pos, sett)
+    if mode == "C" and src == "champion":
+        pset = dict(pset)
+        pset["goal"] = 0.01
+        pset["stop"] = 0.01
+        pset["hold"] = 120
+        pos["stop_px"] = entry * 0.99
     stop_frac = float(pset.get("stop") or 0.05)
     stop_before = float(pos.get("stop_px") or entry * (1.0 - stop_frac))
+    if mode == "B":
+        stop_before = entry * 0.95
     if skip_noop and not pos.get("stay_close"):
         # Exact no-op bar skip: call live _advance_open only when a live
         # branch or model boundary can change on this bar.
@@ -1681,14 +1920,32 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
             counters["skip_stay_cache"] = counters.get("skip_stay_cache", 0) + 1
             return None
 
+    def _source_close_stats(p, cash_after):
+        _src = str(p.get("_source") or "push")
+        _before = float(p.get("_cash_before") or cash_after)
+        counters[f"trades_{_src}"] = counters.get(f"trades_{_src}", 0) + 1
+        _won = bool(float(cash_after) > _before + 1e-12)
+        if _won:
+            counters[f"wins_{_src}"] = counters.get(f"wins_{_src}", 0) + 1
+        counters[f"realized_cents_{_src}"] = counters.get(f"realized_cents_{_src}", 0) + \
+            int(round((float(cash_after) - _before) * 100.0))
+        if _src == "champion":
+            st["_champ_trades"] = int(st.get("_champ_trades", 0)) + 1
+            if _won:
+                st["_champ_wins"] = int(st.get("_champ_wins", 0)) + 1
+
     # Equity valuations under modeled fills/cost (half entry, half exit).
     def eq_at(px):
-        return cash + N * ((float(px) / entry) * (1.0 - half) - 1.0 - half)
+        _px = float(px)
+        if mode == "B" and pos.get("_b_half_sold"):
+            _px = 0.5 * entry * 1.01 + 0.5 * _px
+        return cash + N * ((_px / entry) * (1.0 - half) - 1.0 - half)
     # 1) open gap through floor: contest dies at the open.
     if eq_at(o) <= floor + EPS:
         cash = eq_at(o)
         st["_cash"] = cash
         pos["close_kind"] = "contest_floor"
+        _source_close_stats(pos, cash)
         _fake_close_floor(pos, now)
         st["open"] = []
         counters["floor_hits"] = counters.get("floor_hits", 0) + 1
@@ -1700,12 +1957,13 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
         cash = eq_at(fill)
         st["_cash"] = cash
         pos["close_kind"] = "contest_floor"
+        _source_close_stats(pos, cash)
         _fake_close_floor(pos, now, fill_px=fill)
         st["open"] = []
         counters["floor_hits"] = counters.get("floor_hits", 0) + 1
         return {"outcome": "loss", "fill": fill, "kind": "contest_floor", "idx": int(j)}
 
-    # 3) live exit decision on this bar.
+    # 3) exit decision on this bar.
     ex.cur_local = int(j)
     if pos.get("stay_close"):
         counters["live_stay"] = counters.get("live_stay", 0) + 1
@@ -1713,10 +1971,42 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     dbp = _pair_db_simple(pos["pair"])
     bars_by_pair = {dbp: bar, pos["pair"]: bar}
     account = _make_account(P, cash)
-    rl._advance_open(st, pset, bars_by_pair, ts_bar, now,
-                     push_figure=float(_META["tier"].get("push_usd") or 0.1),
-                     trend_exchange=ex, allow_trend=bool(allow_trend),
-                     account=account, con=None)
+    forced_kind = None
+    forced_fill = None
+    if mode == "B":
+        # Dec 16 thrust exit: sell half at +1%, trail second half at 2% below
+        # peak (causal: peak uses bars up to this one), hard stop -5%, hold 720m.
+        if not pos.get("_b_half_sold") and h >= entry * 1.01:
+            pos["_b_half_sold"] = True
+            pos["_b_half_px"] = entry * 1.01
+            counters["exit_b_half_sells"] = counters.get("exit_b_half_sells", 0) + 1
+        _peak = max(float(pos.get("_b_peak") or entry), h)
+        pos["_b_peak"] = _peak
+        if not pos.get("_b_half_sold"):
+            if l <= entry * 0.95:
+                forced_kind = "stop"
+                forced_fill = min(o, entry * 0.95)
+            elif ts_bar >= int(pos.get("entry_ts") or 0) + 720 * 60:
+                forced_kind = "hold"
+                forced_fill = cl
+        else:
+            _trail = _peak * 0.98
+            if l <= _trail:
+                forced_kind = "trail"
+                forced_fill = min(o, _trail)
+            elif ts_bar >= int(pos.get("entry_ts") or 0) + 720 * 60:
+                forced_kind = "hold"
+                forced_fill = cl
+        if forced_kind is not None:
+            if pos.get("_b_half_sold"):
+                forced_fill = 0.5 * entry * 1.01 + 0.5 * float(forced_fill)
+            st["open"] = []
+            pos["close_kind"] = forced_kind
+    else:
+        rl._advance_open(st, pset, bars_by_pair, ts_bar, now,
+                         push_figure=float(_META["tier"].get("push_usd") or 0.1),
+                         trend_exchange=ex, allow_trend=bool(allow_trend),
+                         account=account, con=None)
     # mark queued BUY push as confirmed at end of bar (no phone push).
     pos = _find_pos(st, pos) or pos
     if pos.get("buy_push_queued") and not pos.get("_twin_push_marked"):
@@ -1735,12 +2025,15 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
 
     if not st.get("open"):
         kind = str(pos.get("close_kind") or "close")
-        if kind == "stop":
+        if forced_fill is not None:
+            fill = float(forced_fill)
+        elif kind == "stop":
             fill = min(o, stop_before)
         else:
             fill = cl
         cash = eq_at(fill)
         st["_cash"] = cash
+        _source_close_stats(pos, cash)
         counters[f"exits_{kind}"] = counters.get(f"exits_{kind}", 0) + 1
         counters["trades"] = counters.get("trades", 0) + 1
         if pos.get("_pre_1227_push"):
@@ -1768,6 +2061,7 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
         cash = eqc
         st["_cash"] = cash
         pos["close_kind"] = "target_mark"
+        _source_close_stats(pos, cash)
         _fake_close_floor(pos, now, fill_px=cl)
         st["open"] = []
         counters["passes"] = counters.get("passes", 0) + 1
@@ -1777,6 +2071,7 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
         cash = eqc
         st["_cash"] = cash
         pos["close_kind"] = "contest_floor"
+        _source_close_stats(pos, cash)
         _fake_close_floor(pos, now, fill_px=cl)
         st["open"] = []
         counters["floor_hits"] = counters.get("floor_hits", 0) + 1
@@ -1934,6 +2229,10 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
             _champ_loc = [int(g - base_global) for g in _META.get("champion_active_by_g") or {}
                           if int(start_j) <= int(g - base_global) < int(end_j)]
             event_local = sorted(set(event_local) | set(_champ_loc))
+        if _META.get("racer_by_t"):
+            _racer_loc = [int(g) for g in _META.get("racer_by_t") or {}
+                          if int(start_j) <= int(g) < int(end_j)]
+            event_local = sorted(set(event_local) | set(_racer_loc))
     elif use_events and idx_map is not None:
         event_local = list(ext_events or [])
         if _META.get("champion_path_enabled"):
@@ -1948,7 +2247,7 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
     while j < end_j:
         # If open, process every minute bar by bar.
         if st.get("open"):
-            if skip_noop and check_log is None:
+            if skip_noop and check_log is None and str(_META.get("exit_mode") or "A") == "A":
                 nj = _try_skip_open(st, j, end_j, idx_map, base_global, ts_base, ex, counters)
                 if nj > j:
                     j = nj
@@ -1967,6 +2266,7 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
                 # live scan checks new signals on the same bar after an exit
                 g_now = _global_of(j, idx_map, base_global)
                 if (_META["events_by_t"].get(int(g_now))
+                        or ((_META.get("racer_by_t") or {}).get(str(int(g_now))))
                         or (_META.get("champion_path_enabled")
                             and int(g_now) in (_META.get("champion_active_by_g") or {}))):
                     _step_flat_entries(st, None, j, idx_map, base_global,
@@ -1993,12 +2293,12 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
             # process this minute (may create a pick if event here)
             if use_events and idx_map is None:
                 g = _global_of(j, idx_map, base_global)
-                ev_here = bool(_META["events_by_t"].get(int(g))) or (
+                ev_here = bool(_META["events_by_t"].get(int(g))) or bool((_META.get("racer_by_t") or {}).get(str(int(g)))) or (
                     bool(_META.get("champion_path_enabled"))
                     and int(g) in (_META.get("champion_active_by_g") or {}))
             elif use_events and idx_map is not None:
                 _gg = _global_of(j, idx_map, base_global)
-                ev_here = bool(_META["events_by_t"].get(int(_gg))) or (
+                ev_here = bool(_META["events_by_t"].get(int(_gg))) or bool((_META.get("racer_by_t") or {}).get(str(int(_gg)))) or (
                     bool(_META.get("champion_path_enabled"))
                     and int(_gg) in (_META.get("champion_active_by_g") or {}))
             else:
@@ -2061,6 +2361,9 @@ def _events_local_original(st, end, base_global):
     if _META.get("champion_path_enabled"):
         out += [int(g - base_global) for g in _META.get("champion_active_by_g") or {}
                 if int(st) <= int(g - base_global) < int(end)]
+    if _META.get("racer_by_t"):
+        out += [int(g) - base_global for g in _META.get("racer_by_t") or {}
+                if int(st) <= int(g) - base_global < int(end)]
     return sorted(set(out))
 
 
@@ -2069,6 +2372,9 @@ def _events_local_extension():
            if int(g) >= _META["T"]]
     if _META.get("champion_path_enabled"):
         out += [int(g - _META["T"]) for g in _META.get("champion_active_by_g") or {}
+                if int(g) >= _META["T"]]
+    if _META.get("racer_by_t"):
+        out += [int(g) - _META["T"] for g in _META.get("racer_by_t") or {}
                 if int(g) >= _META["T"]]
     return sorted(set(out))
 
@@ -2088,7 +2394,17 @@ def _day_events_bootstrap(allowed, days):
             lj = i * 1440 + m
             if lj < allowed:
                 out.append(int(lj))
-    return sorted(out)
+    # Racer signal minutes are live scan minutes; map them onto bootstrap days.
+    for _g in (_META.get("racer_by_t") or {}):
+        _d, _m = divmod(int(_g), 1440)
+        if _d >= N_BLOCK_STARTS + BLOCK_DAYS or _d * 1440 >= _META["T"]:
+            continue
+        for i, d in enumerate(days):
+            if int(d) == int(_d):
+                lj = i * 1440 + _m
+                if lj < allowed:
+                    out.append(int(lj))
+    return sorted(set(out))
 
 
 def worker_deterministic(task):
@@ -2335,9 +2651,10 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
         _ov_segs = [(int(s["start_g"]), int(s["end_g"])) for s in (_ov.get("segments") or [])]
         for _rec in _cm.get("push_records") or []:
             if (_rec.get("source") in ("live_popups_pre_hold", "scanner_log_buy_now_held",
-                                        "live_scout_alert_times")
+                                        "live_scout_alert_times", "live_popups_push_dec",
+                                        "push_results_mover")
                     and _rec.get("outcome") == "pushed"):
-                _ov_pushed.setdefault(int(_rec["pick_g"]), []).append(_rec)
+                _ov_pushed.setdefault(int(_rec["push_g"]), []).append(_rec)
     except Exception:
         _ov_segs = []; _ov_pushed = {}
     def _in_overlay(gp):
@@ -2345,15 +2662,8 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
     def _scan_popups(gp):
         ts_b = int(base.START_TS) + int(gp) * 60
         if _in_overlay(gp):
-            for _rec in _ov_pushed.get(int(gp), []):
-                pending_picks.append({
-                    "ci": int(_rec["ci"]), "pair": str(_rec["db"]),
-                    "disp": str(_rec["pair"]), "pick_g": int(gp),
-                    "ref_price": float(_rec["pick_price"]),
-                    "strength": float(_rec.get("strength") or 0.0),
-                    "needed_pct": float(_rec["needed_pct"]),
-                    "used": str(_rec.get("used") or ""),
-                })
+            # Every proven push is an exact event at its push minute (checked
+            # by the shared meta map); no separate push-gate simulation here.
             return
         for ci, c in enumerate(COINS):
             disp = _pair_display_from_db(c)
@@ -2437,6 +2747,14 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                 else:
                     alive_picks.append(p)
             pending_picks[:] = alive_picks
+            for _rec in _ov_pushed.get(int(g), []):
+                fired_pushes.append({
+                    "ci": int(_rec["ci"]), "pair": str(_rec["db"]),
+                    "disp": str(_rec["pair"]), "pick_g": int(g),
+                    "push_price": float(_rec["push_price"]),
+                    "strength": float(_rec.get("strength") or 0.0),
+                    "used": str(_rec.get("used") or ""),
+                })
             if fired_pushes and not st.get("open"):
                 fired_pushes.sort(key=lambda x: (int(x["ci"]), int(x["pick_g"])))
                 account = _make_account(P, float(st["_cash"]))
@@ -2471,6 +2789,38 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                             "entry": float(pos["entry_price"]),
                         }))
                         break
+            # Racer filtered-signal entries on this minute (same meta map as sim).
+            if not st.get("open") and not sit_out:
+                _rsigs = (_META.get("racer_by_t") or {}).get(str(int(g))) or []
+                if _rsigs:
+                    _mv = float((profile.get("params") or {}).get("mv") or 0.0)
+                    account = _make_account(P, float(st["_cash"]))
+                    for _rs in sorted(_rsigs, key=lambda x: int(x[0])):
+                        _rci = int(_rs[0]); _rstg = float(_rs[1]); _rpx = float(_rs[2])
+                        if _rstg < _mv:
+                            continue
+                        c = COINS[_rci]
+                        if not rl._cooldown_ok(st, c, ts_bar, profile):
+                            continue
+                        bar = (ts_bar, float(O_arr[_rci, j]), float(H_arr[_rci, j]),
+                               float(L_arr[_rci, j]), float(C_arr[_rci, j]),
+                               float(V_arr[_rci, j]))
+                        pending = {"pair": c, "signal_ts": ts_bar,
+                                   "signal_px": float(_rpx), "strength": float(_rstg),
+                                   "trigger_px": float(_rpx), "expires_ts": ts_bar,
+                                   "entry_at_close": True}
+                        if rl._open_position(st, pending, bar, cfg, profile, tier_key,
+                                             tier, account, spreads, now):
+                            pos = st["open"][-1]
+                            log.append(("entry", int(j), {
+                                "pair": pos["pair"], "notional": float(pos["notional"]),
+                                "goal": float(pos["setting"].get("goal")),
+                                "stop": float(pos["setting"].get("stop")),
+                                "hold": int(pos["setting"].get("hold")),
+                                "regime": str(pos.get("regime")),
+                                "entry": float(pos["entry_price"]),
+                            }))
+                            break
             # Pop-ups on this bar stay pending; never enter at the pop-up bar.
             _scan_popups(g)
             # tick rule4 paper picks like live scan end
@@ -2553,6 +2903,45 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                             "entry": float(pos["entry_price"]),
                         }))
                         break
+        if not st.get("open"):
+            _rsigs = (_META.get("racer_by_t") or {}).get(str(int(g))) or []
+            if _rsigs:
+                reg = regimes[(j // 180) % 4] if regime_cycle else \
+                    _META["regime_by_g"].get(int(g), "CHOP_RANGE")
+                profile = _META["profiles"][reg]
+                sit_out = bool(profile.get("regime_sit_out"))
+                _mv = float((profile.get("params") or {}).get("mv") or 0.0)
+                account = _make_account(P, float(st["_cash"]))
+                ts_bar = int(base.START_TS) + g * 60
+                now = float(ts_bar + 60)
+                if not sit_out:
+                    for _rs in sorted(_rsigs, key=lambda x: int(x[0])):
+                        _rci = int(_rs[0]); _rstg = float(_rs[1]); _rpx = float(_rs[2])
+                        if _rstg < _mv:
+                            continue
+                        c = COINS[_rci]
+                        if not rl._cooldown_ok(st, c, ts_bar, profile):
+                            continue
+                        bar = (ts_bar, float(_META["O"][_rci, g]), float(_META["H"][_rci, g]),
+                               float(_META["L"][_rci, g]), float(_META["C"][_rci, g]),
+                               float(_META["V"][_rci, g]))
+                        pending = {"pair": c, "signal_ts": ts_bar,
+                                   "signal_px": float(_rpx), "strength": float(_rstg),
+                                   "trigger_px": float(_rpx), "expires_ts": ts_bar,
+                                   "entry_at_close": True}
+                        if rl._open_position(st, pending, bar, _META["cfg"], profile,
+                                             _META["tier_key"], _META["tier"],
+                                             account, _META["spreads"], now):
+                            pos = st["open"][-1]
+                            log.append(("entry", int(j), {
+                                "pair": pos["pair"], "notional": float(pos["notional"]),
+                                "goal": float(pos["setting"].get("goal")),
+                                "stop": float(pos["setting"].get("stop")),
+                                "hold": int(pos["setting"].get("hold")),
+                                "regime": str(pos.get("regime")),
+                                "entry": float(pos["entry_price"]),
+                            }))
+                            break
         _tick_paper_picks(st, j, None, 0, int(base.START_TS))
         pos_now = st["open"][0] if st.get("open") else None
         if pos_now is not None:
@@ -2686,18 +3075,22 @@ def _live_consts(tier_key, half_by_coin):
     # is ON with no filter gate, exactly as live has it now.
     _champ_enabled = True
     _champ_active = {}
+    _racer_by_t = {}
     try:
+        _cm = json.loads(CACHE_META.read_text(encoding="utf-8"))
         if _champ_enabled:
-            _cm = json.loads(CACHE_META.read_text(encoding="utf-8"))
             _champ_active = {int(k): v for k, v in (_cm.get("champion_active_by_g") or {}).items()}
+        _racer_by_t = dict(_cm.get("racer_by_t") or {})
     except Exception:
-        _champ_active = {}
+        _champ_active = {}; _racer_by_t = {}
     return {"base_setting": setting, "cfg": cfg, "tier_key": tier_key,
             "N0": int(_META_N0_GLOBAL[0] if "_META_N0_GLOBAL" in globals() else 0),
             "T": T, "E": 0, "tourn_mult": tourn_mult,
             "suspended": susp, "half_by_coin": half_by_coin,
             "champion_path_enabled": bool(_champ_enabled),
             "champion_active_by_g": _champ_active if _champ_enabled else {},
+            "racer_by_t": _racer_by_t,
+            "exit_mode": str(os.environ.get("TWIN_EXIT_MODE", "A")),
             "proven_picks_only": False}
 
 
@@ -3387,7 +3780,7 @@ def merge_shards(shard_paths, out_json, report_path=None, compare_json=None):
 
 
 def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=None,
-             cushion_frac=None, proven_picks_only=None):
+             cushion_frac=None, proven_picks_only=None, exit_mode=None):
     check = _check_gate()
     tiers = list(TIERS if tiers is None else tiers)
     paths = sorted(set(int(x) for x in (ALL_PATHS if paths is None else paths)))
@@ -3405,6 +3798,9 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         except Exception:
             cushion_frac = 0.40
     cushion_frac = float(cushion_frac)
+    exit_mode = str(exit_mode or os.environ.get("TWIN_EXIT_MODE", "A")).upper()
+    if exit_mode not in ("A", "B", "C", "D"):
+        raise RuntimeError(f"bad exit mode: {exit_mode}")
     proven_picks_only = bool(proven_picks_only) if proven_picks_only is not None else False
     if write_report is None:
         write_report = (out_json == OUT_JSON and tiers == list(TIERS) and paths == list(ALL_PATHS))
@@ -3452,7 +3848,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         lc["trend_cache_path"] = real_cache_path
         lc["trend_cache_cap"] = N0
         lc["proven_picks_only"] = proven_picks_only
-        print("FULL tier", tier_key, "start", round(time.time() - t0, 1), flush=True)
+        lc["exit_mode"] = exit_mode
+        print("FULL tier", tier_key, "exit_mode", exit_mode, "start", round(time.time() - t0, 1), flush=True)
         with tempfile.TemporaryDirectory(prefix=f"twin_{tier_key}_") as td:
             # deterministic pairs
             # Late starts have short windows; run them first so their cache
@@ -3665,11 +4062,23 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         detail_rows, tiers, paths, prior_solved, None)
     for _tk in tiers:
         _c = tier_counters.get(_tk, {})
+        _src_rows = {}
+        for _src in ("push", "racer", "champion"):
+            _trd = int(_c.get(f"trades_{_src}", 0))
+            _win = int(_c.get(f"wins_{_src}", 0))
+            _src_rows[_src] = {
+                "entries": int(_c.get(f"entries_{_src}", 0)),
+                "trades_closed": _trd,
+                "wins": _win,
+                "win_rate_pct": round(100.0 * _win / _trd, 4) if _trd else None,
+                "realized_dollars": round(int(_c.get(f"realized_cents_{_src}", 0)) / 100.0, 2),
+            }
         tier_summaries[_tk].update({
             "entries_total": int(_c.get("entries", 0)),
-            "entries_push": int(_c.get("entries_push", int(_c.get("entries", 0)) - int(_c.get("entries_champion", 0)))),
+            "entries_push": int(_c.get("entries_push", 0)),
             "entries_racer": int(_c.get("entries_racer", 0)),
             "entries_champion": int(_c.get("entries_champion", 0)),
+            "source_stats": _src_rows,
             "total_trades": int(_c.get("entries", 0)),
             "total_closed_trades": int(_c.get("trades", 0)),
             "pre_2026_12_27_push_trades": int(_c.get("entries_pre_1227_push", 0)),
@@ -3708,6 +4117,13 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         "run_wall_seconds": round(time.time() - t0, 3),
         "created_at_utc": now_iso(),
         "engine": "paper_twin_2026_12_29 live-Scout twin",
+        "exit_mode": exit_mode,
+        "exit_variant": {
+            "A": "live exit: goal +3.022%, stop -2.671%, hold 1127 min, sizes 25/50/20/5",
+            "B": "Dec 16 thrust exit: sell half at +1%, trail second half 2% below peak, stop -5%, hold 720 min",
+            "C": "champion quick exit: champion target +1.0%, stop -1.0%, hold 120 min; push/racer live exit",
+            "D": "champion size tilt by own running win rate: <40% 0.5x, 40-60% 1.0x, >=60% 1.5x; live exit",
+        }[exit_mode],
         "proven_picks_only": proven_picks_only,
         "proven_gate": {
             "enabled": proven_picks_only,
@@ -3782,6 +4198,7 @@ def main():
     ap.add_argument("--max-mult", type=int, default=None)
     ap.add_argument("--cushion-frac", type=float, default=None)
     ap.add_argument("--proven-picks-only", action="store_true")
+    ap.add_argument("--exit-mode", default=None, choices=["A", "B", "C", "D"])
     ap.add_argument("--out-json", default=None)
     ap.add_argument("--merge", nargs="+", default=None)
     ap.add_argument("--compare-json", default=None)
@@ -3800,7 +4217,8 @@ def main():
             run_full(tiers=tiers, paths=paths, out_json=out_json,
                      max_mult=args.max_mult, write_report=(not explicit),
                      cushion_frac=args.cushion_frac,
-                     proven_picks_only=args.proven_picks_only)
+                     proven_picks_only=args.proven_picks_only,
+                     exit_mode=args.exit_mode)
         if args.merge:
             if not args.out_json:
                 raise RuntimeError("--merge needs --out-json")
