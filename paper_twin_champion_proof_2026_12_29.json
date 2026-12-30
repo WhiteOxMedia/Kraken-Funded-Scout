@@ -12,8 +12,8 @@
   },
   "carries_entry_filters": true,
   "filtered_rule": true,
-  "champion_path": "OFF",
-  "why": "racer_live.scan_once sets champ = None if filtered_rule; the active setting has filters, so the champion shortcut is off live",
+  "champion_path": "ON",
+  "why": "live champion gate removed 2026-12-30 (commit 9f644ed): scan_once loads the champion for filtered rules too and keeps champion-only pending triggers across scans; the racer keeps its own filters and entries",
   "champion_state": {
    "pair": "BNB/USD",
    "source": "MOMENTUM",
@@ -37,7 +37,8 @@
   "rule_state": "OFF (active_setting carries entry filters)",
   "schedule_writes": 544,
   "active_minutes": 0,
-  "matches_live_filter_gate": true
+  "matches_live_filter_gate": false,
+  "matches_live_champion_entry": false
  },
  "champion_entries_same_window": {
   "window_utc": [
@@ -53,7 +54,8 @@
   "all_live_champion_entries_matched_same_coin_minute": true,
   "all_live_racer_log_armed_count": 0,
   "all_live_racer_log_armed_range_utc": [],
-  "disagreement": "none: live filtered -> champion OFF; twin filtered -> champion OFF"
+  "disagreement": "recorded mismatch outside the tape window: live filtered rule now has champion ON; twin filtered rule still has champion OFF",
+  "twin_champion_gate_removed": false
  },
  "tournament": {
   "blocks_run": 316,
@@ -308,5 +310,14 @@
  },
  "paper": true,
  "sent": false,
- "phone_push": false
+ "phone_push": false,
+ "updated_at_utc": "2026-12-30T16:25:02+00:00",
+ "live_vs_twin_champion_mismatch": {
+  "recorded": true,
+  "live_champion_entry": "ON (filtered racer entries plus champion-only pending beside them)",
+  "twin_champion_entry": "OFF (twin still gates the champion path off when the setting has entry filters)",
+  "why": "Live gate removed 2026-12-30 commit 9f644ed for the live contest; twin champion gate removal, real Kraken 1h bar champion match and twin check are scheduled for the next turn after shard 1",
+  "status": "recorded limit, not hidden",
+  "first_live_champion_arm_after_change_utc": "2026-12-30T16:23:52Z XLM (BOUNCE 93%)"
+ }
 }

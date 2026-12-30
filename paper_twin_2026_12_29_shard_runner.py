@@ -38,6 +38,7 @@ def main():
                     help="comma list of seeds, e.g. 0,1,2,3,4 (default all 20)")
     ap.add_argument("--max-mult", type=int, default=2)
     ap.add_argument("--cushion-frac", type=float, default=None)
+    ap.add_argument("--proven-picks-only", action="store_true")
     ap.add_argument("--compare-json", default=None)
     ap.add_argument("--out-json", required=True)
     ap.add_argument("--report", default=None)
@@ -51,7 +52,8 @@ def main():
             paths = [int(x.strip()) for x in args.paths.split(",")] if args.paths else list(ALL_PATHS)
             run_full(tiers=tiers, paths=paths, out_json=Path(args.out_json),
                      max_mult=args.max_mult, write_report=False,
-                     cushion_frac=args.cushion_frac)
+                     cushion_frac=args.cushion_frac,
+                     proven_picks_only=args.proven_picks_only)
         else:
             ap.error("use --run or --merge")
     except RuntimeError as e:

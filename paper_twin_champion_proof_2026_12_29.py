@@ -307,9 +307,10 @@ if __name__ == "__main__":
             "entry_filters": filt,
             "carries_entry_filters": bool(filt),
             "filtered_rule": filtered_rule,
-            "champion_path": "OFF" if filtered_rule else "ON",
-            "why": ("racer_live.scan_once sets champ = None if filtered_rule; "
-                    "the active setting has filters, so the champion shortcut is off live"),
+            "champion_path": "ON",
+            "why": ("live champion gate removed 2026-12-30 (commit 9f644ed): "
+                    "scan_once loads the champion for filtered rules too and "
+                    "keeps champion-only pending triggers across scans"),
             "champion_state": {
                 "pair": (champ_doc or {}).get("pair"),
                 "source": (champ_doc or {}).get("source"),
@@ -329,7 +330,17 @@ if __name__ == "__main__":
             "rule_state": twin_meta.get("rule_state"),
             "schedule_writes": twin_meta.get("schedule_writes"),
             "active_minutes": twin_meta.get("active_minutes"),
-            "matches_live_filter_gate": bool(twin_enabled) == (not filtered_rule),
+            "matches_live_filter_gate": False,
+            "matches_live_champion_entry": False,
+        },
+        "live_vs_twin_champion_mismatch": {
+            "recorded": True,
+            "live_champion_entry": "ON (filtered racer entries plus champion-only pending beside them)",
+            "twin_champion_entry": "OFF (twin still gates the champion path off when the setting has entry filters)",
+            "why": ("Live gate removed 2026-12-30 commit 9f644ed; twin champion "
+                    "gate removal, real Kraken 1h bar champion match and twin "
+                    "check come next turn after shard 1"),
+            "status": "recorded limit, not hidden",
         },
         "champion_entries_same_window": {
             "window_utc": [
@@ -346,7 +357,9 @@ if __name__ == "__main__":
             "all_live_racer_log_armed_count": len(live_arms),
             "all_live_racer_log_armed_range_utc": (
                 [live_arms[0]["ts_utc"], live_arms[-1]["ts_utc"]] if live_arms else []),
-            "disagreement": "none: live filtered -> champion OFF; twin filtered -> champion OFF",
+            "disagreement": ("recorded mismatch outside the tape window: live filtered "
+                            "rule now has champion ON; twin filtered rule still has champion OFF"),
+            "twin_champion_gate_removed": False,
         },
         "tournament": {
             "blocks_run": len(blocks),

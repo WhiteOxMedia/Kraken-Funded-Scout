@@ -103,6 +103,56 @@ def iso(ts):
     return datetime.fromtimestamp(int(ts), timezone.utc).isoformat(timespec="seconds")
 
 
+# Proven pick segments (minute-aligned to the 1m tape; bounds are the exact
+# record ranges 21:08:40..02:49:36 and 16:31:00..15:44:31).
+PROVEN_PICK_SEGMENTS_UTC = (
+    ("2026-09-21T21:08:40+00:00", "2026-11-25T02:49:36+00:00"),
+    ("2026-12-17T16:31:00+00:00", "2026-12-29T15:44:31+00:00"),
+)
+PRE_1227_PUSH_TS = int(datetime.fromisoformat("2026-12-27T00:00:00+00:00").timestamp())
+
+
+def _proven_segments():
+    out = []
+    for a, b in PROVEN_PICK_SEGMENTS_UTC:
+        ta = int(datetime.fromisoformat(a).timestamp())
+        tb = int(datetime.fromisoformat(b).timestamp())
+        out.append((ta - ta % 60, tb - tb % 60))
+    return tuple(out)
+
+
+PROVEN_PICK_SEGMENTS = _proven_segments()
+
+
+def _in_proven_segment(ts):
+    ts = int(ts)
+    return any(lo <= ts <= hi for lo, hi in PROVEN_PICK_SEGMENTS)
+
+
+def _proven_gate_reason(pick_ts, push_ts):
+    pick_ts = int(pick_ts)
+    push_ts = int(push_ts)
+    if _in_proven_segment(pick_ts) and _in_proven_segment(push_ts):
+        return None
+    if not _in_proven_segment(pick_ts):
+        if pick_ts < PROVEN_PICK_SEGMENTS[0][0]:
+            return "before_2026_09_21"
+        if pick_ts > PROVEN_PICK_SEGMENTS[1][1]:
+            return "after_2026_12_29_15_44"
+        return "gap_2026_11_25_to_2026_12_17"
+    return "push_outside_segment"
+
+
+def _event_allowed_by_gate(events):
+    """True when no proven-pick gate is active, or any event passes it."""
+    if not _META.get("proven_picks_only"):
+        return True
+    for ev in events or ():
+        if len(ev) > 5 and _proven_gate_reason(ev[4], ev[5]) is None:
+            return True
+    return False
+
+
 def make_seed(tn, start_day, run_idx):
     return hashlib.sha256(
         f"2026-12-29|twin|{tn}|{start_day}|{run_idx}".encode()
@@ -643,7 +693,9 @@ def build_cache():
             })
             push_records.append(rec)
             events_by_t[int(g2)].append([int(ci), float(strength),
-                                         float(push_px), str(used)])
+                                         float(push_px), str(used),
+                                         int(rec["pick_ts"]), int(rec["push_ts"]),
+                                         str(rec.get("source") or "old_detector")])
             n_push += 1
     # Overlay the live scanner's own pick journal inside its coverage window.
     # Outside that window the old detector remains as a fallback (not proof).
@@ -664,7 +716,9 @@ def build_cache():
             if rec.get("outcome") == "pushed":
                 events_by_t[int(rec["push_g"])].append([
                     int(rec["ci"]), float(rec["strength"]),
-                    float(rec["push_price"]), str(rec.get("used") or "")])
+                    float(rec["push_price"]), str(rec.get("used") or ""),
+                    int(rec["pick_ts"]), int(rec["push_ts"]),
+                    str(rec.get("source") or "old_detector")])
         for g in events_by_t:
             events_by_t[g].sort(key=lambda x: x[0])
         n_push = sum(1 for r in push_records if r.get("outcome") == "pushed")
@@ -1043,6 +1097,7 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         "O": W["O"], "H": W["H"], "L": W["L"],
         "C": W["C"], "V": W["V"],
         "champion_path_enabled": bool(live_consts.get("champion_path_enabled")),
+        "proven_picks_only": bool(live_consts.get("proven_picks_only")),
         "champion_active_by_g": {
             int(k): v for k, v in (live_consts.get("champion_active_by_g") or {}).items()
         },
@@ -1417,6 +1472,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     g = _global_of(j, idx_map, base_global)
     events = _META["events_by_t"].get(int(g)) or []
     champ_enabled = bool(_META.get("champion_path_enabled"))
+    proven_only = bool(_META.get("proven_picks_only"))
     if not events and not champ_enabled:
         return False
     reg = _META["regime_by_g"].get(int(g), "CHOP_RANGE")
@@ -1432,10 +1488,12 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     mv_eff = float((profile.get("params") or {}).get("mv") or 0.0)
     entered = False
 
-    def _count_entry(reg_name, champ_trade=False):
+    def _count_entry(reg_name, champ_trade=False, pre_1227_push=False):
         counters["entries"] = counters.get("entries", 0) + 1
         counters[f"entries_{reg_name}"] = counters.get(f"entries_{reg_name}", 0) + 1
         counters[f"entry_size_{tier_key}"] = counters.get(f"entry_size_{tier_key}", 0) + 1
+        if pre_1227_push:
+            counters["entries_pre_1227_push"] = counters.get("entries_pre_1227_push", 0) + 1
         if champ_trade:
             counters["champion_entries"] = counters.get("champion_entries", 0) + 1
             counters["entries_champion"] = counters.get("entries_champion", 0) + 1
@@ -1465,7 +1523,17 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                             counters["champion_entry_rejected"] = counters.get("champion_entry_rejected", 0) + 1
     # 2) normal pick push entry events
     if not entered:
-        for ci, strength, sig_px, used in events:
+        for ev in events:
+            if proven_only:
+                _pk = int(ev[4]) if len(ev) > 4 else None
+                _ps = int(ev[5]) if len(ev) > 5 else int(ts_bar)
+                _reason = "missing_pick_ts" if _pk is None else _proven_gate_reason(_pk, _ps)
+                if _reason:
+                    counters["proven_gate_skipped_picks"] = counters.get("proven_gate_skipped_picks", 0) + 1
+                    counters[f"proven_gate_skip_{_reason}"] = counters.get(f"proven_gate_skip_{_reason}", 0) + 1
+                    continue
+            ci, strength, sig_px, used = ev[0], ev[1], ev[2], ev[3]
+            _pre1227 = bool(len(ev) > 5 and int(ev[5]) < PRE_1227_PUSH_TS)
             if sit_out:
                 counters["autotune_sitout_skip"] = counters.get("autotune_sitout_skip", 0) + 1
                 continue
@@ -1489,7 +1557,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                                    tier, account, spreads, now)
             if ok:
                 entered = True
-                _count_entry(reg)
+                _count_entry(reg, pre_1227_push=_pre1227)
+                if _pre1227 and st.get("open"):
+                    st["open"][-1]["_pre_1227_push"] = True
                 break
             else:
                 counters["entry_rejected"] = counters.get("entry_rejected", 0) + 1
@@ -1664,6 +1734,8 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
         st["_cash"] = cash
         counters[f"exits_{kind}"] = counters.get(f"exits_{kind}", 0) + 1
         counters["trades"] = counters.get("trades", 0) + 1
+        if pos.get("_pre_1227_push"):
+            counters["trades_pre_1227_push"] = counters.get("trades_pre_1227_push", 0) + 1
         if kind == "stop":
             counters["stops"] = counters.get("stops", 0) + 1
         if cash <= floor + EPS:
@@ -1847,6 +1919,7 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
         event_local = sorted(
             int(g - base_global) for g in _META["events_by_t"]
             if int(start_j) <= int(g - base_global) < int(end_j)
+            and _event_allowed_by_gate(_META["events_by_t"].get(int(g)) or [])
         )
         if _META.get("champion_path_enabled"):
             _champ_loc = [int(g - base_global) for g in _META.get("champion_active_by_g") or {}
@@ -1996,6 +2069,8 @@ def _day_events_bootstrap(allowed, days):
     out = []
     dmap = {}
     for g, ev in _META["events_by_t"].items():
+        if not _event_allowed_by_gate(ev):
+            continue
         d, m = divmod(int(g), 1440)
         if d < N_BLOCK_STARTS + BLOCK_DAYS and d * 1440 < _META["T"]:
             dmap.setdefault(d, []).append((m, g))
@@ -2154,6 +2229,49 @@ def worker_bootstrap(task):
     except Exception:
         return {"tier": task[0], "path": task[2], "start_day": task[1],
                 "outcome": "error", "error": traceback.format_exc(), **flags()}
+
+
+def worker_bootstrap_group(task):
+    """Run bootstrap paths sharing one state snapshot once, then expand starts.
+
+    Bootstrap draws (seed) and event prefix depend only on path index, not on
+    start_day, so starts with the same state follow the same trajectory until
+    its exit; only the elapsed-days offset differs by start day.
+    """
+    try:
+        (tier_key, pidx, state_snap, members, seed,
+         cache_path, cache_cap) = task
+        max_day, max_allowed = max(members, key=lambda x: int(x[1]))
+        res_max = worker_bootstrap((tier_key, max_day, pidx, state_snap,
+                                    max_allowed, seed, cache_path, cache_cap))
+        if res_max.get("outcome") in ("target", "loss"):
+            end_idx = int(res_max["end_idx"])
+            out = []
+            fallback = []
+            for sd, al in members:
+                if int(al) > end_idx:
+                    r = dict(res_max)
+                    r["start_day"] = int(sd)
+                    r["days_total"] = round(
+                        (_META["N0"] + end_idx - int(sd) * 1440) / 1440.0, 6)
+                    r["counters"] = dict(res_max.get("counters") or {})
+                    out.append(r)
+                else:
+                    fallback.append((sd, al))
+            for sd, al in fallback:
+                out.append(worker_bootstrap((tier_key, sd, pidx, state_snap,
+                                             al, seed, cache_path, cache_cap)))
+            return {"results": out}
+        if len(members) == 1:
+            return {"results": [res_max]}
+        out = []
+        for sd, al in members:
+            out.append(worker_bootstrap((tier_key, sd, pidx, state_snap,
+                                         al, seed, cache_path, cache_cap)))
+        return {"results": out}
+    except Exception:
+        return {"outcome": "error", "error": traceback.format_exc(),
+                "tier": task[0], "path": task[1], **flags()}
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -2399,7 +2517,8 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                 sit_out = bool(profile.get("regime_sit_out"))
                 mv_eff = float((profile.get("params") or {}).get("mv") or 0.0)
                 account = _make_account(P, float(st["_cash"]))
-                for ci, strength, sig_px, used in events:
+                for _ev in events:
+                    ci, strength, sig_px, used = _ev[0], _ev[1], _ev[2], _ev[3]
                     if sit_out or float(strength) < mv_eff:
                         continue
                     c = COINS[int(ci)]
@@ -2567,7 +2686,8 @@ def _live_consts(tier_key, half_by_coin):
             "T": T, "E": 0, "tourn_mult": tourn_mult,
             "suspended": susp, "half_by_coin": half_by_coin,
             "champion_path_enabled": bool(_champ_enabled),
-            "champion_active_by_g": _champ_active if _champ_enabled else {}}
+            "champion_active_by_g": _champ_active if _champ_enabled else {},
+            "proven_picks_only": False}
 
 
 # Global set by runner for worker init construction
@@ -2597,10 +2717,11 @@ def run_check():
     print("check: top signal days", [(d, day_counts[d]) for d in top_days], flush=True)
     tasks = []
     # Real replay windows chosen to include actual live entries and exits:
-    # day 29 has a live entry late in the day; day 46 has entries from minute 2.
+    # day 29 has a live entry late in the day; day 137 (2026-12-28, proven
+    # segment) has entries and exits under the live pick overlay.
     for tier_key in ("1k", "10k"):
         tasks.append((tier_key, top_days[0], 13, tier_key))
-        tasks.append((tier_key, 46, 12, tier_key))
+        tasks.append((tier_key, 137, 12, tier_key))
     results = []
     try:
         for tier_key, day, hours, _t in tasks:
@@ -3229,7 +3350,8 @@ def merge_shards(shard_paths, out_json, report_path=None, compare_json=None):
     return out
 
 
-def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=None, cushion_frac=None):
+def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=None,
+             cushion_frac=None, proven_picks_only=None):
     check = _check_gate()
     tiers = list(TIERS if tiers is None else tiers)
     paths = sorted(set(int(x) for x in (ALL_PATHS if paths is None else paths)))
@@ -3247,6 +3369,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         except Exception:
             cushion_frac = 0.40
     cushion_frac = float(cushion_frac)
+    proven_picks_only = bool(proven_picks_only) if proven_picks_only is not None else False
     if write_report is None:
         write_report = (out_json == OUT_JSON and tiers == list(TIERS) and paths == list(ALL_PATHS))
     t0 = time.time()
@@ -3284,6 +3407,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
 
     detail_rows = []
     boot_rows = []
+    tier_counters = {}
     # Run each tier: deterministic (parallel) then bootstrap paths (parallel).
     for tier_key in tiers:
         lc = _live_consts(tier_key, half_by_coin)
@@ -3291,6 +3415,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         lc["cushion_frac"] = cushion_frac
         lc["trend_cache_path"] = real_cache_path
         lc["trend_cache_cap"] = N0
+        lc["proven_picks_only"] = proven_picks_only
         print("FULL tier", tier_key, "start", round(time.time() - t0, 1), flush=True)
         with tempfile.TemporaryDirectory(prefix=f"twin_{tier_key}_") as td:
             # deterministic pairs
@@ -3347,7 +3472,22 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                   "unres", len(unres), "boot tasks", len(boot_tasks),
                   "elapsed", round(time.time() - t0, 1), flush=True)
             if boot_tasks:
-                nw2 = min(NWORKERS, len(boot_tasks))
+                # Group starts with an identical state snapshot: one path run
+                # gives the same trajectory, differing only by start-day offset.
+                _bgrp = {}
+                for _bt in boot_tasks:
+                    _tier, _sd, _pidx, _snap, _al, _seed, _cp, _cc = _bt
+                    _sk = hashlib.sha256(json.dumps(
+                        _snap, sort_keys=True, separators=(",", ":")
+                    ).encode()).hexdigest()
+                    _key = (_tier, int(_pidx), _sk)
+                    if _key not in _bgrp:
+                        _bgrp[_key] = [_tier, int(_pidx), _snap, [], _seed, _cp, _cc]
+                    _bgrp[_key][3].append((int(_sd), int(_al)))
+                group_tasks = [tuple(v) for v in _bgrp.values()]
+                group_tasks.sort(key=lambda t: -max(int(x[1]) for x in t[3]))
+                print("  boot groups", len(group_tasks), "from", len(boot_tasks), flush=True)
+                nw2 = min(NWORKERS, len(group_tasks))
                 subdirs2 = []
                 for wi in range(nw2):
                     sd = os.path.join(td, f"b{wi}")
@@ -3359,18 +3499,22 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                 with mp2.Pool(processes=nw2, initializer=_pool_init_worker,
                               initargs=(specs, events, regime_by_g, prehistory,
                                         subdirs2, lc, q2)) as pool:
-                    done_n = 0
-                    for r in pool.imap_unordered(worker_bootstrap, boot_tasks, chunksize=2):
-                        boot_results.append(r)
-                        done_n += 1
-                        if r.get("outcome") == "error":
-                            print("ERROR boot", r.get("error"), flush=True)
-                        if done_n % 50 == 0:
-                            print("  boot", tier_key, done_n, "/", len(boot_tasks),
-                                  "elapsed", round(time.time() - t0, 1), flush=True)
-                        if done_n % 500 == 0:
+                    done_g = 0
+                    for gr in pool.imap_unordered(worker_bootstrap_group, group_tasks, chunksize=1):
+                        done_g += 1
+                        if gr.get("outcome") == "error":
+                            print("ERROR boot", gr.get("error"), flush=True)
+                        for r in gr.get("results") or []:
+                            boot_results.append(r)
+                            if r.get("outcome") == "error":
+                                print("ERROR boot", r.get("error"), flush=True)
+                        if done_g % 10 == 0 or done_g == len(group_tasks):
+                            print("  boot", tier_key, done_g, "/", len(group_tasks),
+                                  "groups ->", len(boot_results), "results elapsed",
+                                  round(time.time() - t0, 1), flush=True)
+                        if done_g % 500 == 0:
                             jlog({"kind": "boot_progress", "tier": tier_key,
-                                  "done": done_n, "total": len(boot_tasks)})
+                                  "done": done_g, "total": len(group_tasks)})
             boot_results = [r for r in boot_results if r.get("outcome") != "error"]
             # Per-path summaries
             path_rows = []
@@ -3442,6 +3586,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                 for k, v in (r.get("counters") or {}).items():
                     if isinstance(v, (int, float)):
                         agg[k] += int(v)
+            tier_counters[tier_key] = dict(agg)
             jlog({"kind": "tier_counters", "tier": tier_key,
                   "counters": dict(agg), **flags()})
             print("TIER DONE", tier_key, "paths", len(path_rows),
@@ -3453,6 +3598,33 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     prior_settled_local = prior_settled
     ladder_paths, summary, tier_summaries = _build_ladder_summary(
         detail_rows, tiers, paths, prior_solved, None)
+    for _tk in tiers:
+        _c = tier_counters.get(_tk, {})
+        tier_summaries[_tk].update({
+            "total_trades": int(_c.get("entries", 0)),
+            "total_closed_trades": int(_c.get("trades", 0)),
+            "pre_2026_12_27_push_trades": int(_c.get("entries_pre_1227_push", 0)),
+            "pre_2026_12_27_push_closed_trades": int(_c.get("trades_pre_1227_push", 0)),
+            "proven_gate_skipped_picks": int(_c.get("proven_gate_skipped_picks", 0)),
+            "proven_gate_skip_before_2026_09_21": int(_c.get("proven_gate_skip_before_2026_09_21", 0)),
+            "proven_gate_skip_gap": int(_c.get("proven_gate_skip_gap_2026_11_25_to_2026_12_17", 0)),
+            "proven_gate_skip_after_last_segment": int(_c.get("proven_gate_skip_after_2026_12_29_15_44", 0)),
+            "proven_gate_skip_push_outside_segment": int(_c.get("proven_gate_skip_push_outside_segment", 0)),
+        })
+    _cache_blocked = {"total": 0, "before_2026_09_21": 0,
+                      "gap_2026_11_25_to_2026_12_17": 0,
+                      "after_2026_12_29_15_44": 0,
+                      "push_outside_segment": 0}
+    for _rec in meta.get("push_records") or []:
+        if _rec.get("outcome") != "pushed":
+            continue
+        _pk = _rec.get("pick_ts"); _ps = _rec.get("push_ts")
+        if _pk is None or _ps is None:
+            continue
+        _reason = _proven_gate_reason(_pk, _ps)
+        if _reason:
+            _cache_blocked["total"] += 1
+            _cache_blocked[_reason] = _cache_blocked.get(_reason, 0) + 1
     prior_ladder6 = json.loads(PRIOR_LADDER6.read_text(encoding="utf-8"))
     old_cushion40 = None
     try:
@@ -3467,6 +3639,17 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         "run_wall_seconds": round(time.time() - t0, 3),
         "created_at_utc": now_iso(),
         "engine": "paper_twin_2026_12_29 live-Scout twin",
+        "proven_picks_only": proven_picks_only,
+        "proven_gate": {
+            "enabled": proven_picks_only,
+            "segments_utc": [{"start_utc": a, "end_utc": b}
+                             for a, b in PROVEN_PICK_SEGMENTS_UTC],
+            "segments_minute_aligned_ts": [list(x) for x in PROVEN_PICK_SEGMENTS],
+            "cache_blocked_pushed_picks": _cache_blocked,
+            "tier_skipped_picks": {tk: int((tier_counters.get(tk) or {}).get("proven_gate_skipped_picks", 0))
+                                   for tk in tiers},
+        },
+        "tier_counters": tier_counters,
         "live_cushion_frac": cushion_frac,
         "cushion_frac": cushion_frac,
         "one_source_of_truth": {
@@ -3529,6 +3712,7 @@ def main():
     ap.add_argument("--paths", default=None, help="comma list of seeds, e.g. 0,1,2,3,4")
     ap.add_argument("--max-mult", type=int, default=None)
     ap.add_argument("--cushion-frac", type=float, default=None)
+    ap.add_argument("--proven-picks-only", action="store_true")
     ap.add_argument("--out-json", default=None)
     ap.add_argument("--merge", nargs="+", default=None)
     ap.add_argument("--compare-json", default=None)
@@ -3546,7 +3730,8 @@ def main():
             out_json = Path(args.out_json) if args.out_json else OUT_JSON
             run_full(tiers=tiers, paths=paths, out_json=out_json,
                      max_mult=args.max_mult, write_report=(not explicit),
-                     cushion_frac=args.cushion_frac)
+                     cushion_frac=args.cushion_frac,
+                     proven_picks_only=args.proven_picks_only)
         if args.merge:
             if not args.out_json:
                 raise RuntimeError("--merge needs --out-json")
