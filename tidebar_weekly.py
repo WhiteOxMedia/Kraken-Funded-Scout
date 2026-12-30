@@ -1701,12 +1701,17 @@ def report_now():
         # once — agree or disagree, both WARN into scanner.log — so the
         # borrow rule is audited by the dollars it predicted over.
         _attach_borrow_reckoning(recs)
+        for _st in ("OUT", "FLAT", "RISING"):
+            flips_new.setdefault(_st, {"flipped": False, "since": None, "reason": ""})
         flips_changed = flips_new != flips_now
         if flips_changed:
             for st in flips_new:
                 if "since" in flips_new[st] and not flips_new[st]["since"]:
                     flips_new[st]["since"] = summary["generated_ts"]
-            _save_flips(flips_new)
+        # THE TIDE-BAR STATE WRITER (Dec 30): the weekly pass always writes
+        # tide_bar_flips.json, even when no state changed, so the bench and
+        # the tide-bar gate never read a missing file. Atomic swap.
+        _save_flips(flips_new)
         summary["flips"] = flips_new
         # THE AUDIT TRAIL: append-only, deduped on (state, action, week)
         _persist_flip_events(events, week_tag, summary["generated_ts"])

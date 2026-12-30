@@ -1822,6 +1822,20 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                             "no buy push, no exit push", tid)
             pos["closed_at"] = _now_iso(now)
             pos["close_kind"] = close_kind
+            if isinstance(pos.get("champion_reason"), dict):
+                try:
+                    _ch = pos["champion_reason"]
+                    _pnl = (float(pos.get("notional") or 0.0) *
+                            ((float(cl) / float(pos.get("entry_price") or cl)) - 1.0))
+                    state.setdefault("champion_outcomes", []).append({
+                        "pair": str(_ch.get("pair") or pos.get("pair") or ""),
+                        "source": str(_ch.get("source") or "MOMENTUM"),
+                        "win": bool(_pnl > 0), "pnl": round(_pnl, 4),
+                        "closed_at": pos["closed_at"]})
+                    if len(state["champion_outcomes"]) > 500:
+                        state["champion_outcomes"] = state["champion_outcomes"][-500:]
+                except Exception:
+                    pass
             try:
                 _record_contest_close(pos, pset, now, close_kind or "close")
             except Exception as exc:
@@ -1893,9 +1907,14 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
     champ = pending.get("champion") if isinstance(pending.get("champion"), dict) else None
     champion_mult = 1.0
     if champ:
+        # The champion panel/state carries the size multiplier; overwatch is
+        # only the fallback when the state has no explicit field.
         try:
-            import overwatch_optimizer as _ow
-            champion_mult = max(0.5, min(1.5, float(_ow.size_multiplier() or 1.0)))
+            if champ.get("size_mult") is not None:
+                champion_mult = max(0.5, min(1.5, float(champ.get("size_mult"))))
+            else:
+                import overwatch_optimizer as _ow
+                champion_mult = max(0.5, min(1.5, float(_ow.size_multiplier() or 1.0)))
         except Exception:
             champion_mult = 1.0
         if champion_mult != 1.0:
@@ -2278,6 +2297,9 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 pend = []
                 for p in state.get("pending_signals") or []:
                     if ts_bar > int(p.get("expires_ts") or 0):
+                        if p.get("champion") or p.get("champion_only"):
+                            state["champion_expired"] = int(state.get("champion_expired") or 0) + 1
+                            state["champion_no_trades"] = int(state.get("champion_no_trades") or 0) + 1
                         continue
                     pend.append(p)
                 # 3) pending entry triggers at this bar (COINS order)
@@ -2407,7 +2429,7 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                         _pend["champion"] = {
                             k: champ.get(k) for k in
                             ("pair", "source", "confidence", "entry_price",
-                             "ts", "cvc_reason")}
+                             "ts", "cvc_reason", "size_mult", "expires_ts", "dials")}
                     remaining_pend.append(_pend)
                 # Champion-only entry reason: keep own signals untouched, add
                 # the chosen champion as a second path when no entry is armed.
@@ -2418,24 +2440,50 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                                     for p in (state.get("open") or []))):
                     c_ts, c_op, c_hi, c_lo, c_cl, _cv = bars_here[champ_db]
                     c_entry = float(champ.get("entry_price") or c_cl)
-                    remaining_pend.append({
-                        "pair": champ_db,
-                        "signal_ts": int(c_ts),
-                        "signal_px": float(c_cl),
-                        "strength": 0.0,
-                        "trigger_px": c_entry,
-                        "expires_ts": int(c_ts) + 60 * 60,
-                        "champion": {
-                            k: champ.get(k) for k in
-                            ("pair", "source", "confidence", "entry_price",
-                             "ts", "cvc_reason")},
-                        "champion_only": True,
-                    })
-                    logger.info(
-                        "racer live CHAMPION ENTRY armed: %s (%s %.0f%%) "
-                        "as another entry reason",
-                        _coin_short(champ_db), champ.get("source") or "MOMENTUM",
-                        float(champ.get("confidence") or 0.0))
+                    # Champion split dials + panel expiry drive the entry.
+                    try:
+                        import champion_state as _cs_d
+                        _dial = (champ.get("dials") if isinstance(champ.get("dials"), dict)
+                                 else _cs_d.dial_for_tier(tier_key))
+                    except Exception:
+                        _dial = {"wait_min": 0, "step_pct": 0.0}
+                    _wait_min = int(_dial.get("wait_min") or 0)
+                    _step_pct = float(_dial.get("step_pct") or 0.0)
+                    try:
+                        _write_ts = float(champ.get("write_ts") or
+                                          datetime.fromisoformat(str(champ.get("ts") or "").replace("Z", "+00:00")).timestamp())
+                    except Exception:
+                        _write_ts = float(c_ts)
+                    _panel_exp = champ.get("expires_ts")
+                    _expires = int(float(_panel_exp)) if _panel_exp is not None else int(_write_ts + _wait_min * 60)
+                    if _wait_min > 0 and int(c_ts) < int(_write_ts + _wait_min * 60):
+                        logger.info("racer live CHAMPION ENTRY waiting %s min for %s",
+                                    _wait_min, _coin_short(champ_db))
+                    elif int(c_ts) <= _expires:
+                        _trig = c_entry * (1.0 + _step_pct / 100.0)
+                        remaining_pend.append({
+                            "pair": champ_db,
+                            "signal_ts": int(c_ts),
+                            "signal_px": float(c_cl),
+                            "strength": 0.0,
+                            "trigger_px": _trig,
+                            "expires_ts": _expires,
+                            "champion": {
+                                k: champ.get(k) for k in
+                                ("pair", "source", "confidence", "entry_price",
+                                 "ts", "cvc_reason", "size_mult", "expires_ts", "dials")},
+                            "champion_only": True,
+                        })
+                        state["champion_armed"] = int(state.get("champion_armed") or 0) + 1
+                        logger.info(
+                            "racer live CHAMPION ENTRY armed: %s (%s %.0f%%) "
+                            "wait %s min step %.2f%% trigger %.6f",
+                            _coin_short(champ_db), champ.get("source") or "MOMENTUM",
+                            float(champ.get("confidence") or 0.0),
+                            _wait_min, _step_pct, _trig)
+                    else:
+                        state["champion_expired"] = int(state.get("champion_expired") or 0) + 1
+                        state["champion_no_trades"] = int(state.get("champion_no_trades") or 0) + 1
                 state["pending_signals"] = remaining_pend
             if len(missed) > MISSED_KEEP:
                 missed = missed[-MISSED_KEEP:]

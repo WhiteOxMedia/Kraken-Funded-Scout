@@ -8235,6 +8235,15 @@ def stay_close_mark(pair: str, w: dict, live: float, pct: float,
     w["stay_close_pct"] = round(float(pct), 2)
     w["stay_close_goal_pct"] = round(float(goal_pct), 4)
     w["stay_close_px"] = round(float(live), 10) if live else None
+    # THE GOAL LEDGER REFRESH (wiring): a goal hit is a banked goal.
+    # Persist it so take_payouts.json refreshes for TODAY'S FACTS
+    # GOALS BANKED and the coast/daily-goal sizing that reads it.
+    try:
+        _pay_amt = int(round(float(pct) / 100.0
+                             * float(w.get("size") or 0.0)))
+        _save_take_payout(pair, _pay_amt)
+    except Exception as _pay_exc:
+        logger.debug("goal payout save failed for %s: %s", pair, _pay_exc)
     text = stay_close_text(asset, pct, goal_pct)
     try:
         _tid = str(w.get("trade_id") or w.get("racer_trade_id") or "")
@@ -8262,6 +8271,12 @@ def stay_close_watch_row(pair: str, w: dict, pct: float, goal_pct: float) -> boo
     w["stay_close_ts"] = _now_mst().isoformat()
     w["stay_close_pct"] = round(float(pct), 2)
     w["stay_close_goal_pct"] = round(float(goal_pct), 4)
+    try:
+        _pay_amt = int(round(float(pct) / 100.0
+                             * float(w.get("size") or 0.0)))
+        _save_take_payout(pair, _pay_amt)
+    except Exception as _pay_exc:
+        logger.debug("goal payout save failed for %s: %s", pair, _pay_exc)
     return True
 
 
@@ -9719,6 +9734,58 @@ def _load_scanner_state() -> dict:
         return doc if isinstance(doc, dict) else {}
     except Exception:
         return {}
+
+
+def _record_survival_guard_state(gate: dict, decision: str,
+                                 spend_before=None, spend_after=None,
+                                 used_multiplier=None) -> None:
+    """Persist the survival-guard figure the scanner used, in
+    scanner_state.json, so the console row shows the gate and the size
+    that was actually used. Merge-save: never clobbers other keys."""
+    try:
+        g = gate if isinstance(gate, dict) else {}
+        rec = {
+            "ts": _now_mst().isoformat(),
+            "decision": str(decision or ""),
+            "blocked": bool(g.get("blocked")),
+            "reason": str(g.get("reason") or ""),
+            "size_multiplier": float(g.get("size_multiplier") or 1.0),
+            "probe": bool(g.get("probe")),
+            "loss_streak": int(g.get("loss_streak") or 0),
+            "pauses": int(g.get("pauses") or 0),
+            "drawdown_pct": float(g.get("drawdown_pct") or 0.0),
+            "paused_until": g.get("paused_until"),
+            "used_multiplier": (float(used_multiplier)
+                                if used_multiplier is not None else None),
+            "spend_before": (round(float(spend_before), 2)
+                             if spend_before is not None else None),
+            "spend_after": (round(float(spend_after), 2)
+                            if spend_after is not None else None),
+        }
+        st = _load_scanner_state()
+        st["survival_guard"] = rec
+        _save_scanner_state(st)
+    except Exception as _exc:
+        logger.debug("survival guard state record failed: %s", _exc)
+
+
+def _refresh_weekly_projection_plate() -> None:
+    """Rebuild weekly_projection.json from the current ledgers. This is
+    the file the weekly_projection_wired tuner input and the plate read,
+    so the tuner sees fresh data. Fail-soft; never blocks the cycle."""
+    try:
+        import json as _json_wp
+        import weekly_projection as _wp
+        rep = _wp.build_report()
+        out = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "weekly_projection.json")
+        tmp = out + f".tmp.{os.getpid()}"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            _json_wp.dump(rep, fh, indent=2)
+        from atomic_io import replace_atomic
+        replace_atomic(tmp, out)
+    except Exception as exc:
+        logger.debug("weekly projection refresh failed: %s", exc)
 
 
 def _save_scanner_state(state: dict, path: str | None = None) -> None:
@@ -12396,6 +12463,7 @@ def main():
         logger.info("  %s", contest_standing_text())
         contest_paycheck_check()
         contest_loss_check()
+        _refresh_weekly_projection_plate()
     except Exception as _cs_boot_exc:
         logger.debug("contest standing at boot failed: %s", _cs_boot_exc)
 
@@ -14120,17 +14188,29 @@ def main():
         try:
             import survival_guard as _sg
             _sg_gate = _sg.entry_gate(locals().get("_acct"))
+            _sg_spend_before = float(_spend or 0.0)
             if _sg_gate.get("blocked"):
-                # ADVISORY (Nov 24). The pause was mine — the Nov 13 snapshot
-                # shipped it from a backtest with no user rule behind it, and
-                # it returned above the popup. The pause now books the
-                # minimum size; the popup lands.
-                logger.info("  SURVIVABILITY GUARD: %s — ADVISORY, fire lands "
-                            "at minimum size", _sg_gate.get("reason"))
-                _spend = _spend * 0.10
-                _sg_mult = 1.0
-            else:
-                _sg_mult = float(_sg_gate.get("size_multiplier") or 1.0)
+                # THE GUARD DRIVES THE SPEND DECISION (wiring): a blocked
+                # guard is a refusal, not a readout. No fire lands; the
+                # guard figure is recorded in scanner_state.json for the
+                # console row.
+                _sg_reason = str(_sg_gate.get("reason") or "paused")
+                logger.info("  SURVIVABILITY GUARD: %s — entry REFUSED "
+                            "(the guard drives the spend decision)",
+                            _sg_reason)
+                _log_suppression(pair, "survival-guard",
+                                 f"the guard blocked the entry: {_sg_reason}",
+                                 quick=float(signal.confidence),
+                                 brain=(float(_deep.confidence)
+                                        if _deep is not None else None),
+                                 floor=float(DESKTOP_ALERT_MIN),
+                                 tide=(f"{_df_state} {_df_pct:.0f}%"
+                                       if _df_pct is not None else _df_state),
+                                 rot=_rot_now_key)
+                _record_survival_guard_state(
+                    _sg_gate, "blocked", _sg_spend_before, 0.0, 0.0)
+                return
+            _sg_mult = float(_sg_gate.get("size_multiplier") or 1.0)
             # THE OVERWATCH SIZES TOO (Dec 11): a result-proven 3-win run may go
             # bigger (to 1.5x), a 3-loss run smaller (to 0.5x). It is an
             # optimizer, not only a brake.
@@ -14147,6 +14227,9 @@ def main():
                 _spend = _spend * _sg_mult
                 logger.info("  SURVIVABILITY GUARD: probe size %.2fx → $%.0f "
                             "(first entries after a pause)", _sg_mult, _spend)
+            _record_survival_guard_state(
+                _sg_gate, "probe" if _sg_mult < 1.0 else "clear",
+                _sg_spend_before, float(_spend or 0.0), _sg_mult)
         except Exception as _exc:
             logger.debug("survivability guard unavailable in send_alert: %s", _exc)  # fail-open
         # ── THE ADVISORY-BRAIN SIZE SCALER (user rule, Sep 5): the brain's
@@ -16827,7 +16910,13 @@ def main():
             _guard_cycle = _sg_cycle.entry_gate()
             if _guard_cycle.get("blocked"):
                 logger.warning(f"  SURVIVABILITY GUARD: PAUSED — {_guard_cycle.get('reason')} "
-                               "(ADVISORY: a fire still lands at 10% size; the popup is not blocked)")
+                               "(entry REFUSED: the guard drives the spend decision)")
+            _record_survival_guard_state(
+                _guard_cycle,
+                "blocked" if _guard_cycle.get("blocked") else "clear",
+                None, None,
+                0.0 if _guard_cycle.get("blocked")
+                else float(_guard_cycle.get("size_multiplier") or 1.0))
         except Exception as _sg_cycle_exc:
             _guard_cycle = {}
             logger.debug("cycle guard read failed: %s", _sg_cycle_exc)
@@ -16889,6 +16978,7 @@ def main():
             contest_paycheck_check()
             contest_loss_check()
             death_floor_cycle()
+            _refresh_weekly_projection_plate()
         except Exception as _cs_exc:
             logger.debug("contest standing read failed: %s", _cs_exc)
         next_block_name, next_interval, _, _, _, next_no_buy, _ = get_time_block(_n.hour, _n.weekday())

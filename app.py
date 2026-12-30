@@ -2057,6 +2057,9 @@ CARD_PICK_VOICE_ENABLED = False
 # the entry pays for the part that already happened. "Wait for the next
 # wiggle" is the right call, however confident the trend looks.
 QC_CHASE_PCT = 2.0
+# Dec 30 console wiring: the Quick Check warning lights are gates too.
+QC_VOL_MAX = 80.0
+QC_MIN_RR = 2.0
 
 # mirrors background_scanner.REENTRY_BLOCK_MIN (kept local: the console's
 # cached scanner module may predate it — the QC must never crash or silently
@@ -2947,6 +2950,77 @@ def _render_watchdog_plate() -> None:
                    "could not render it")
 
 
+
+def _render_champion_panel():
+    """One panel: the chosen champion, its expiry, split dials and counts.
+    Reads the SAME champion_state.json the racer reads; fail-soft, never
+    raises. Win rate is per coin and per source from racer_live outcomes.
+    """
+    try:
+        import json as _json
+        from datetime import datetime as _dt, timezone as _tz
+        import champion_state as _cs
+        import racer_live as _rl
+        raw = {}
+        try:
+            raw = _json.loads(_cs.path().read_text(encoding="utf-8")) or {}
+        except Exception:
+            raw = {}
+        pair = str(raw.get("pair") or "—")
+        source = str(raw.get("source") or "—")
+        conf = float(raw.get("confidence") or 0.0)
+        ts = str(raw.get("ts") or "—")
+        exp = raw.get("expires_ts")
+        if exp is not None:
+            try:
+                exp_txt = _dt.fromtimestamp(float(exp), tz=_tz.utc).isoformat()
+            except Exception:
+                exp_txt = str(exp)
+        else:
+            exp_txt = "—"
+        tier_key = str(raw.get("tier_key") or "1k")
+        dial = raw.get("dials") if isinstance(raw.get("dials"), dict) else _cs.dial_for_tier(tier_key)
+        sm = float(raw.get("size_mult") if raw.get("size_mult") is not None else _cs.DEFAULT_SIZE_MULT)
+        st_state = {}
+        try:
+            _path_fn = getattr(_rl, "_state_path", None)
+            sp = _path_fn() if _path_fn else _rl.STATE_PATH
+            st_state = _json.loads(Path(sp).read_text(encoding="utf-8")) or {}
+        except Exception:
+            st_state = {}
+        armed = int(st_state.get("champion_armed") or 0)
+        expired = int(st_state.get("champion_expired") or 0)
+        no_trade = int(st_state.get("champion_no_trades") or 0)
+        rows = st_state.get("champion_outcomes") or []
+        by_coin, by_src = {}, {}
+        for r in rows:
+            if not isinstance(r, dict):
+                continue
+            for bucket, key in ((by_coin, str(r.get("pair") or "?")),
+                                (by_src, str(r.get("source") or "?"))):
+                b = bucket.setdefault(key, [0, 0])
+                b[0] += 1
+                b[1] += 1 if r.get("win") else 0
+
+        def _rates(d):
+            if not d:
+                return "no closes yet"
+            return " · ".join(f"{k} {w}/{n} ({w/n*100:.0f}%)"
+                              for k, (n, w) in sorted(d.items()))
+        _rows = [
+            f"PAIR <b>{pair}</b> · SOURCE <b>{source}</b> · CONFIDENCE <b>{conf:.0f}%</b>",
+            f"WRITTEN {ts} · EXPIRES {exp_txt}",
+            f"TIER {tier_key} · SIZE MULT <b>{sm:.2f}x</b> · WAIT_MIN <b>{int(dial.get('wait_min') or 0)}</b> · STEP_PCT <b>{float(dial.get('step_pct') or 0.0):.2f}%</b>",
+            f"ARMED {armed} · EXPIRED {expired} · NO-TRADE {no_trade}",
+            f"WIN RATE PER COIN: {_rates(by_coin)}",
+            f"WIN RATE PER SOURCE: {_rates(by_src)}",
+        ]
+        st.markdown(plate("🏆 CHAMPION PANEL — drives racer entry",
+                          lcd(_rows)), unsafe_allow_html=True)
+    except Exception as _chp_exc:
+        logger.debug("champion panel skipped: %s", _chp_exc)
+
+
 def render_master(cfg: TradingConfig, kraken):
     # THE CARD — the flow itself. One card, nothing else on the main screen.
     # run_every is SECONDS in Streamlit (ints pass through raw —
@@ -2958,6 +3032,7 @@ def render_master(cfg: TradingConfig, kraken):
         _pick_card(cfg, kraken)
     render_three_books(kraken)
     _card_tick()
+    _render_champion_panel()
 
     # THE DISCIPLINE SCORE (user spec, Sep 4: "Did I leave money on the
     # table?") — the closing rotation's grade, side-by-side with the
@@ -9256,11 +9331,33 @@ def render_quick_check(cfg: TradingConfig, kraken):
                 # isn't locked + this hour didn't blow off yesterday. (The
                 # brain's NUMBER is advisory since Sep 5 — it sized the
                 # spend above; it no longer blocks the green.)
+                # DEC 30 QUICK CHECK GATES: every warning light is a gate.
+                try:
+                    _qv_gate = float((df["volume"].tail(24) * df["close"].tail(24)).sum())
+                except Exception:
+                    _qv_gate = 0.0
+                _liq_gate = _qv_gate >= cfg.min_volume_usd_24h
+                _chase_gate = float(_chase or 0.0) <= QC_CHASE_PCT
+                _mom_gate = not any("momentum ceiling" in r.lower()
+                                    for r in (sig.reasons or []))
+                _vol_gate = float(sig.volatility_rank or 0.0) <= QC_VOL_MAX
+                _rr_gate = float(sig.risk_reward or 0.0) >= QC_MIN_RR
+                _tb_flips_gate = {}
+                try:
+                    import tidebar_weekly as _tbw_g
+                    _tb_flips_gate = _tbw_g._load_flips() or {}
+                except Exception:
+                    _tb_flips_gate = {}
+                _tb_known_gate = (not _tide_state) or bool(_tb_flips_gate.get(_tide_state))
+                st.session_state["qc_result"]["tb_flipped"] = bool(
+                    (_tb_flips_gate.get(_tide_state) or {}).get("flipped"))
                 if (sig.action == "buy" and not no_buy
                         and not _tide_stale
                         and _trend != "FALLING"
                         and ((_tide_state != "OUT") or _lw_pts or _tl_pass)
                         and _spend_usd > 0
+                        and _liq_gate and _chase_gate and _mom_gate
+                        and _vol_gate and _rr_gate and _tb_known_gate
                         and _rot_ok
                         and _climb_ok
                         and not (_yctx and _yctx.get("shape") == "blowoff")
@@ -9618,7 +9715,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
     chase_pct = result.get("chase_pct", 0.0)
     trend = result.get("trend", "UP")
     carry_usd = result.get("carry_usd")
-    spend_usd = result.get("spend_usd") or cfg.challenge_balance
+    spend_usd = float(result.get("spend_usd") or 0.0)
     tide_state = result.get("tide")
     # THE GOAL (Sep 1): the coin's raw expected move must reach the 1%
     # goal floor. The $20-pace check retired with the scalp game.
@@ -9655,23 +9752,33 @@ def render_quick_check(cfg: TradingConfig, kraken):
     # RETIRED — the brain sizes, it never blocks; this is what the rail
     # WOULD have been, kept for the Hail Mary's champion bar)
     champ_floor = float(result.get("champ_floor", 89.0) or 89.0)
+    momentum_capped = any("momentum ceiling" in r.lower() for r in sig.reasons)
+    # DEC 30 QUICK CHECK GATES: the lights shown here are the gates used.
+    liquid = qv >= cfg.min_volume_usd_24h
+    vol_ok = float(sig.volatility_rank or 0.0) <= QC_VOL_MAX
+    rr_ok = float(sig.risk_reward or 0.0) >= QC_MIN_RR
+    chase_ok = float(chase_pct or 0.0) <= QC_CHASE_PCT
+    tb_flipped = bool(result.get("tb_flipped"))
+    try:
+        import tidebar_weekly as _tbw_v
+        _tb_flips_v = _tbw_v._load_flips() or {}
+    except Exception:
+        _tb_flips_v = {}
+    tb_known = (not tide_state) or bool(_tb_flips_v.get(tide_state))
     passes = (sig.action == "buy" and not no_buy
               and not tide_stale
               and goal_ok
               and trend != "FALLING"
-              # THE OUT-TIDE LONE-WOLF CARVE-OUT (user rule, Sep 4 — the
-              # POPCAT lesson): a TRUE solo runner (own 24h move ≥ the
-              # lone-wolf tier — lone_wolf_discount now covers OUT tides)
-              # passes the tide gate, same as the alert path (never
-              # disagree). Everyone else: OUT stays a hard reject.
               and (tide_state != "OUT" or lw_pts > 0)
-              and (result.get("spend_usd", 1) or 0) > 0
+              and spend_usd > 0
+              and liquid
+              and chase_ok
+              and not momentum_capped
+              and vol_ok
+              and rr_ok
+              and tb_known
               and rot_ok
               and yshape != "blowoff")
-              # (Sep 5: the thin-book brain gate RETIRED — the user's call;
-              # thin books green at the standard floor, the carry sizing
-              # and the TOO THIN block stand)
-    momentum_capped = any("momentum ceiling" in r.lower() for r in sig.reasons)
 
     k = (
         knob(sig.confidence, 0, 100, "Confidence", lambda v: f"{v:.0f}%") +
@@ -9806,7 +9913,14 @@ def render_quick_check(cfg: TradingConfig, kraken):
         led(f"TREND {trend}" + (" — NO PICKS IN DOWNTRENDS" if trend == "FALLING" else ""),
             "g" if trend == "UP" else ("r" if trend == "FALLING" else "a")) +
         led(_green_txt, "g" if passes else "r") +
-        led("MOMENTUM CEILING BLOCK" if momentum_capped else "ENTRY ALLOWED", "r" if momentum_capped else "g")
+        led("MOMENTUM CEILING BLOCK" if momentum_capped else "ENTRY ALLOWED", "r" if momentum_capped else "g") +
+        led(f"VOLATILITY {float(sig.volatility_rank or 0.0):.0f} " + ("OK" if vol_ok else f"> {QC_VOL_MAX:.0f} — REFUSED"),
+            "g" if vol_ok else "r") +
+        led(f"R:R 1:{float(sig.risk_reward or 0.0):.1f} " + ("OK" if rr_ok else f"< 1:{QC_MIN_RR:.1f} — REFUSED"),
+            "g" if rr_ok else "r") +
+        led(("TIDE BAR QUANTILE — " + str(tide_state or "?")) if tb_flipped
+            else ("TIDE BAR FIT — " + str(tide_state or "?")) if tb_known
+            else "TIDE BAR STATE MISSING — REFUSED", "a" if tb_flipped else ("g" if tb_known else "r"))
     )
 
     lines = [
@@ -9820,22 +9934,30 @@ def render_quick_check(cfg: TradingConfig, kraken):
         lines.append(f"ENTRY <span class='dim'>...........</span> {_fmt_price(sig.entry_price)}"
                      f"   STOP <span class='dim'>........</span> {_fmt_price(sig.stop_loss)}"
                      f"   TP <span class='dim'>..........</span> {_fmt_price(sig.take_profit)}")
-        if sizing:
-            lines.append(f"SIZE <span class='dim'>............</span> ${sizing.position_size_usd:,.0f}"
-                         f"   RISK <span class='dim'>........</span> ${sizing.risk_amount_usd:,.0f}"
-                         f"   PROFIT IF TP <span class='dim'>..</span> ${sizing.potential_profit_usd:,.0f}")
-            _chunk = contest_chunk(sizing.position_size_usd, cfg.challenge_balance)
-            if _chunk:
-                lines.append(f"CONTEST BUY <span class='dim'>......</span> "
-                             f"<span style='color:#4be38a;'>{_chunk[0]:.0%} (${_chunk[1]:,.0f})</span>"
-                             f" <span class='dim'>— pick this chunk in the app (25/50/75/100% only)</span>")
+        # DEC 30: shown SIZE/RISK/TP PROFIT are the spent _spend_usd.
+        _shown_size = max(float(spend_usd or 0.0), 0.0)
+        _entry_px = float(sig.entry_price or 0.0)
+        _stop_px = float(sig.stop_loss or _entry_px or 0.0)
+        _tp_px = float(sig.take_profit or _entry_px or 0.0)
+        _shown_risk = (_shown_size * max(_entry_px - _stop_px, 0.0) / _entry_px
+                       if _entry_px > 0 else 0.0)
+        _shown_tp = (_shown_size * max(_tp_px - _entry_px, 0.0) / _entry_px
+                     if _entry_px > 0 else 0.0)
+        lines.append(f"SIZE <span class='dim'>............</span> ${_shown_size:,.2f}"
+                     f"   RISK <span class='dim'>........</span> ${_shown_risk:,.2f}"
+                     f"   PROFIT IF TP <span class='dim'>..</span> ${_shown_tp:,.2f}")
+        _chunk = contest_chunk(_shown_size, cfg.challenge_balance)
+        if _chunk:
+            lines.append(f"CONTEST BUY <span class='dim'>......</span> "
+                         f"<span style='color:#4be38a;'>{_chunk[0]:.0%} (${_chunk[1]:,.0f})</span>"
+                         f" <span class='dim'>— pick this chunk in the app (25/50/75/100% only)</span>")
     st.markdown(plate("Readout", status_leds + "<div style='height:8px'></div>" + lcd(lines)), unsafe_allow_html=True)
 
     # ── Liquidity & Execution — advisory readout (contest-side info only) ──
     # Reads the live order book and shows what the bot's tier system would do.
     # NEVER writes to the bridge, never executes — manual console stays advisory.
     try:
-        _notional = sizing.position_size_usd if (sig.entry_price and sizing) else 400.0
+        _notional = max(float(spend_usd or 0.0), 0.0) if sig.entry_price else 0.0
         snap = _qc_liquidity(pair, _notional)
         try:
             import contest_account as _ca_qc
@@ -9843,13 +9965,14 @@ def render_quick_check(cfg: TradingConfig, kraken):
             _ask_qc = ((snap.get("book") or {}).get("ask_tob")
                        if snap.get("ok") else None)
             _est_qc = _ca_qc.estimate_entry_usd(
-                float(cfg.challenge_balance), pair, book_ask_tob=_ask_qc,
+                max(float(spend_usd or 0.0), 0.0), pair, book_ask_tob=_ask_qc,
                 contest_size=float(_acct_qc.get("contest_size") or 0.0),
                 size_frac=float(getattr(cfg, "contest_size_frac", 9.0) or 9.0) / 100.0,
                 confidence=float(sig.confidence),
                 volatility_rank=float(sig.volatility_rank or 0.0))
+            _est_txt = (f"SPEND ${float(spend_usd or 0.0):,.2f} — " + _est_qc["text"])
             st.markdown(plate("SCOUT ESTIMATE — NOT A PROMISE",
-                              lcd([_est_qc["text"]])), unsafe_allow_html=True)
+                              lcd([_est_txt])), unsafe_allow_html=True)
         except Exception as _estqc_exc:
             logger.debug("quick-check estimate skipped: %s", _estqc_exc)
 

@@ -1602,6 +1602,49 @@ def _new_racer_state(P):
     return st
 
 
+def _twin_guard_gate(st, P, cash, ts_sec):
+    """Twin-local survival guard read (same code, same defaults as live).
+
+    The state is the twin's OWN in-memory guard state (st['_sg_state']),
+    fed only by the twin's simulated closes. It never reads or writes the
+    live survival_guard_state.json."""
+    import survival_guard as sg
+    try:
+        g = sg.Guard(cfg=None, path=None, state=st.get("_sg_state"))
+        gate = g.assess(float(cash), float(P),
+                        now=datetime.fromtimestamp(float(ts_sec), tz=timezone.utc),
+                        persist=False)
+        st["_sg_state"] = g.state
+        return gate
+    except Exception:
+        return {"blocked": False, "size_multiplier": 1.0}
+
+
+def _twin_guard_record_close(st, P, net, cash, ts_sec):
+    """Feed one simulated close into the twin-local survival guard."""
+    import survival_guard as sg
+    try:
+        g = sg.Guard(cfg=None, path=None, state=st.get("_sg_state"))
+        g.on_trade(float(net), float(cash), float(P),
+                   now=datetime.fromtimestamp(float(ts_sec), tz=timezone.utc),
+                   persist=False)
+        st["_sg_state"] = g.state
+    except Exception:
+        pass
+
+
+def _twin_guard_apply_size(pos, mult):
+    """Apply the guard's probe multiplier to a just-opened position."""
+    try:
+        m = float(mult or 1.0)
+        if isinstance(pos, dict) and m != 1.0:
+            pos["notional"] = float(pos.get("notional") or 0.0) * m
+            pos["risk_usd"] = float(pos.get("risk_usd") or 0.0) * m
+            pos["survival_guard_mult"] = m
+    except Exception:
+        pass
+
+
 def _tick_paper_picks(st, j, idx_map, base_global, ts_base):
     """Tick open rule-4 paper picks with causal bar high/low (live function)."""
     import contest_rules6 as r6
@@ -1699,7 +1742,13 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
         return False
     mv_eff = float((profile.get("params") or {}).get("mv") or 0.0)
     entered = False
-
+    # The scanner's survival guard read: paused = no scanner entry; otherwise
+    # the probe multiplier sizes the scanner entry. Same gate and figure as live.
+    _sg_gate = _twin_guard_gate(st, P, float(st.get("_cash") or P), ts_bar + 60)
+    _sg_blocked = bool(_sg_gate.get("blocked"))
+    if _sg_blocked:
+        counters["survival_guard_blocked"] = counters.get("survival_guard_blocked", 0) + 1
+    _sg_mult = float(_sg_gate.get("size_multiplier") or 1.0)
     def _count_entry(reg_name, champ_trade=False, pre_1227_push=False, source=None):
         src = str(source or ("champion" if champ_trade else "push"))
         counters["entries"] = counters.get("entries", 0) + 1
@@ -1712,7 +1761,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
         counters[f"entries_{src}"] = counters.get(f"entries_{src}", 0) + 1
 
     # 1) pending champion-only trigger on this bar (live processes pending first)
-    if champ_enabled:
+    if champ_enabled and not _sg_blocked:
         cp = st.get("_champ_pending")
         if isinstance(cp, dict):
             if ts_bar > int(cp.get("expires_ts") or 0):
@@ -1737,6 +1786,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                             _count_entry(reg, champ_trade=True, source="champion")
                             if st.get("open"):
                                 _cp_pos = st["open"][-1]
+                                _twin_guard_apply_size(_cp_pos, _sg_mult)
                                 _cp_pos["_source"] = "champion"
                                 _cp_pos["_cash_before"] = float(st["_cash"])
                                 _cp_doc = cp.get("champion") or {}
@@ -1756,7 +1806,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                         else:
                             counters["champion_entry_rejected"] = counters.get("champion_entry_rejected", 0) + 1
     # 2) normal pick push entry events
-    if not entered:
+    if not entered and not _sg_blocked:
         for ev in events:
             if proven_only:
                 _pk = int(ev[4]) if len(ev) > 4 else None
@@ -1793,6 +1843,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 entered = True
                 _count_entry(reg, pre_1227_push=_pre1227, source="push")
                 if st.get("open"):
+                    _twin_guard_apply_size(st["open"][-1], _sg_mult)
                     st["open"][-1]["_source"] = "push"
                     st["open"][-1]["_cash_before"] = float(st["_cash"])
                     if _pre1227:
@@ -1830,7 +1881,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
             else:
                 counters["racer_entry_rejected"] = counters.get("racer_entry_rejected", 0) + 1
     # 3) champion-only entry reason arm (live racer lines 2411-2435)
-    if not entered and champ_enabled and not sit_out:
+    if not entered and champ_enabled and not sit_out and not _sg_blocked:
         mode_now = str(_META.get("exit_mode") or "A")
         champ = (_META.get("champion_active_by_g") or {}).get(int(g))
         champ_score = float((champ or {}).get("confidence") or 0.0) / 100.0 if isinstance(champ, dict) else 0.0
@@ -1944,6 +1995,7 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     N = float(pos["notional"])
     half = float(half_by_coin.get(COINS[ci], 0.0016925))
     cash = float(st["_cash"])
+    _twin_cash_before_close = cash
     src = str(pos.get("_source") or "push")
     mode = str(_META.get("exit_mode") or "A")
     if mode == "B":
@@ -2128,6 +2180,8 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
             fill = cl
         cash = eq_at(fill)
         st["_cash"] = cash
+        _twin_guard_record_close(st, P, cash - _twin_cash_before_close,
+                                 cash, now)
         _source_close_stats(pos, cash)
         counters[f"exits_{kind}"] = counters.get(f"exits_{kind}", 0) + 1
         counters["trades"] = counters.get("trades", 0) + 1
@@ -2920,9 +2974,14 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                                "strength": float(p["strength"]),
                                "trigger_px": float(p["push_price"]),
                                "expires_ts": ts_bar, "entry_at_close": True}
+                    _sg_gate = _twin_guard_gate(st, P, float(st.get("_cash") or P), ts_bar + 60)
+                    if _sg_gate.get("blocked"):
+                        counters["survival_guard_blocked"] = counters.get("survival_guard_blocked", 0) + 1
+                        continue
                     if rl._open_position(st, pending, bar, cfg, profile, tier_key,
                                          tier, account, spreads, now):
                         pos = st["open"][-1]
+                        _twin_guard_apply_size(pos, float(_sg_gate.get("size_multiplier") or 1.0))
                         log.append(("entry", int(j), {
                             "pair": pos["pair"], "notional": float(pos["notional"]),
                             "goal": float(pos["setting"].get("goal")),
@@ -3019,6 +3078,11 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                 sit_out = bool(profile.get("regime_sit_out"))
                 mv_eff = float((profile.get("params") or {}).get("mv") or 0.0)
                 account = _make_account(P, float(st["_cash"]))
+                _sg_gate = _twin_guard_gate(st, P, float(st.get("_cash") or P), ts_bar + 60)
+                if _sg_gate.get("blocked"):
+                    counters["survival_guard_blocked"] = counters.get("survival_guard_blocked", 0) + 1
+                    events = []
+                _sg_mult = float(_sg_gate.get("size_multiplier") or 1.0)
                 for _ev in events:
                     ci, strength, sig_px, used = _ev[0], _ev[1], _ev[2], _ev[3]
                     if sit_out or float(strength) < mv_eff:
@@ -3037,6 +3101,7 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                                          _META["tier_key"], _META["tier"],
                                          account, _META["spreads"], float(ts_bar + 60)):
                         pos = st["open"][-1]
+                        _twin_guard_apply_size(pos, _sg_mult)
                         log.append(("entry", int(j), {
                             "pair": pos["pair"], "notional": float(pos["notional"]),
                             "goal": float(pos["setting"].get("goal")),
