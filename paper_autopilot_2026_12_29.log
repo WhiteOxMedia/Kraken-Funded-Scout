@@ -1,0 +1,81 @@
+COST 54 mean 0.3385 median 0.2694
+loaded extended tape 108.2 s {'original_minutes_T': 198797, 'original_end_utc': '2026-12-29T01:16:00+00:00', 'real_extension_start_utc': '2026-12-29T01:17:00+00:00', 'real_extension_end_utc': '2026-12-29T18:10:00+00:00', 'real_extension_end_ts': 1798567800, 'real_extension_minutes': 1014, 'real_extension_missing_bars_forward_filled': 0, 'real_extension_rows_in_db': 588120, 'combined_minutes_N0': 199811, 'snapshot_note': 'fixed to the same real-extension end timestamp as paper_extension_bootstrap_2026_12_29', 'paper': True, 'sent': False, 'phone_push': False}
+BTC features sec 0.0
+PICK_OUT picks 8030 sec 0.4
+SHM prep sec 0.7
+DET starts 10 / 138 elapsed 4.6
+DET starts 20 / 138 elapsed 7.1
+DET starts 30 / 138 elapsed 9.2
+DET starts 40 / 138 elapsed 11.5
+DET starts 50 / 138 elapsed 13.4
+DET starts 60 / 138 elapsed 14.6
+DET starts 70 / 138 elapsed 15.7
+DET starts 80 / 138 elapsed 17.0
+DET starts 90 / 138 elapsed 18.5
+DET starts 100 / 138 elapsed 19.8
+DET starts 110 / 138 elapsed 20.7
+DET starts 120 / 138 elapsed 21.5
+DET starts 130 / 138 elapsed 21.8
+DET complete 21.9 s
+CELL_START cautious 1k tasks 820 unres_states 41
+ BOOT cautious 1k 500 / 820 total 500 / 820 elapsed 5.7
+CELL_DONE cautious 1k sec 30.2
+CELL_START cautious 10k tasks 1540 unres_states 77
+ BOOT cautious 10k 500 / 1540 total 1320 / 2360 elapsed 13.0
+ BOOT cautious 10k 1000 / 1540 total 1820 / 2360 elapsed 17.6
+ BOOT cautious 10k 1500 / 1540 total 2320 / 2360 elapsed 22.9
+CELL_DONE cautious 10k sec 45.1
+CELL_START cautious 25k tasks 2040 unres_states 102
+ BOOT cautious 25k 500 / 2040 total 2860 / 4400 elapsed 32.2
+ BOOT cautious 25k 1000 / 2040 total 3360 / 4400 elapsed 44.4
+ BOOT cautious 25k 1500 / 2040 total 3860 / 4400 elapsed 54.4
+ BOOT cautious 25k 2000 / 2040 total 4360 / 4400 elapsed 64.1
+CELL_DONE cautious 25k sec 86.9
+CELL_START cautious 100k tasks 2760 unres_states 138
+ BOOT cautious 100k 500 / 2760 total 4900 / 7160 elapsed 144.6
+ BOOT cautious 100k 1000 / 2760 total 5400 / 7160 elapsed 204.2
+ BOOT cautious 100k 1500 / 2760 total 5900 / 7160 elapsed 300.2
+ BOOT cautious 100k 2000 / 2760 total 6400 / 7160 elapsed 388.6
+ BOOT cautious 100k 2500 / 2760 total 6900 / 7160 elapsed 458.5
+CELL_DONE cautious 100k sec 518.3
+CELL_START free_rein 1k tasks 320 unres_states 16
+CELL_DONE free_rein 1k sec 520.2
+CELL_START free_rein 10k tasks 1000 unres_states 50
+ BOOT free_rein 10k 500 / 1000 total 7980 / 8480 elapsed 501.1
+ BOOT free_rein 10k 1000 / 1000 total 8480 / 8480 elapsed 505.9
+CELL_DONE free_rein 10k sec 527.9
+CELL_START free_rein 25k tasks 2260 unres_states 113
+ BOOT free_rein 25k 500 / 2260 total 8980 / 10740 elapsed 513.3
+ BOOT free_rein 25k 1000 / 2260 total 9480 / 10740 elapsed 519.6
+ BOOT free_rein 25k 1500 / 2260 total 9980 / 10740 elapsed 528.7
+ BOOT free_rein 25k 2000 / 2260 total 10480 / 10740 elapsed 538.8
+CELL_DONE free_rein 25k sec 565.4
+CELL_START free_rein 100k tasks 2760 unres_states 138
+ BOOT free_rein 100k 500 / 2760 total 11240 / 13500 elapsed 617.0
+ BOOT free_rein 100k 1000 / 2760 total 11740 / 13500 elapsed 695.8
+ BOOT free_rein 100k 1500 / 2760 total 12240 / 13500 elapsed 791.9
+ BOOT free_rein 100k 2000 / 2760 total 12740 / 13500 elapsed 877.2
+ BOOT free_rein 100k 2500 / 2760 total 13240 / 13500 elapsed 991.5
+CELL_DONE free_rein 100k sec 1060.4
+CELL_START locked_floor 1k tasks 400 unres_states 20
+CELL_DONE locked_floor 1k sec 1063.5
+CELL_START locked_floor 10k tasks 1320 unres_states 66
+ BOOT locked_floor 10k 500 / 1320 total 14400 / 15220 elapsed 1045.6
+ BOOT locked_floor 10k 1000 / 1320 total 14900 / 15220 elapsed 1050.1
+CELL_DONE locked_floor 10k sec 1075.1
+CELL_START locked_floor 25k tasks 2240 unres_states 112
+ BOOT locked_floor 25k 500 / 2240 total 15720 / 17460 elapsed 1063.7
+ BOOT locked_floor 25k 1000 / 2240 total 16220 / 17460 elapsed 1075.1
+ BOOT locked_floor 25k 1500 / 2240 total 16720 / 17460 elapsed 1087.2
+ BOOT locked_floor 25k 2000 / 2240 total 17220 / 17460 elapsed 1097.1
+CELL_DONE locked_floor 25k sec 1125.6
+CELL_START locked_floor 100k tasks 2760 unres_states 138
+ BOOT locked_floor 100k 500 / 2760 total 17960 / 20220 elapsed 1177.0
+ BOOT locked_floor 100k 1000 / 2760 total 18460 / 20220 elapsed 1240.8
+ BOOT locked_floor 100k 1500 / 2760 total 18960 / 20220 elapsed 1312.4
+ BOOT locked_floor 100k 2000 / 2760 total 19460 / 20220 elapsed 1384.4
+ BOOT locked_floor 100k 2500 / 2760 total 19960 / 20220 elapsed 1450.8
+CELL_DONE locked_floor 100k sec 1506.6
+BOOT complete 20220 tasks elapsed 1484.7
+WROTE paper_autopilot_2026_12_29.json paper_autopilot_2026_12_29.md elapsed 1625.7 s
+EXIT:0
