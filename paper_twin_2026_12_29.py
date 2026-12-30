@@ -76,9 +76,9 @@ STARTS = list(lr.STARTS)
 BLOCK_DAYS = int(base.BLOCK_DAYS)
 N_BLOCK_STARTS = int(base.N_BLOCK_STARTS)
 MAX_MULT = int(os.environ.get("TWIN_MAX_MULT", "8"))
-PATHS = 5
+PATHS = 20
 ALL_PATHS = tuple(range(PATHS))
-NWORKERS = max(1, min(12, (os.cpu_count() or 4)))
+NWORKERS = max(1, min(12, int(os.environ.get("TWIN_WORKERS") or (os.cpu_count() or 4))))
 TIERS = ("1k", "10k", "25k", "100k")
 EPS = 1e-9
 CUTOFF_TS = 1798567800  # same fixed real-extension end used by the prior ladder study
@@ -605,6 +605,8 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     import racer_live as rl
     import background_scanner as bs
     import contest_rules6 as r6
+    if live_consts.get("cushion_frac") is not None:
+        r6.CUSHION_RISK_FRAC = float(live_consts["cushion_frac"])
     import funded_tournament as ft
     import live_death_guard as ldg
     import contest_account as ca
@@ -1158,6 +1160,13 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
         if cash <= floor + EPS:
             counters["floor_hits"] = counters.get("floor_hits", 0) + 1
             return {"outcome": "loss", "fill": fill, "kind": kind, "idx": int(j)}
+        if round(cash, 2) <= round(float(floor), 2) + 1e-9:
+            # The live death-line guard blocks entries when equity rounds to
+            # the floor, so this flat account can never trade again.
+            counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+            counters["floor_guard_cents"] = counters.get("floor_guard_cents", 0) + 1
+            return {"outcome": "loss", "fill": fill, "kind": "floor_guard",
+                    "idx": int(j)}
         if cash >= target - EPS:
             counters["passes"] = counters.get("passes", 0) + 1
             return {"outcome": "target", "fill": fill, "kind": kind, "idx": int(j)}
@@ -1365,6 +1374,15 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
             j += 1
             continue
 
+        # Flat at the floor (cents): the live death-line guard blocks every
+        # new entry forever. Treat this as a floor loss, not cap censoring.
+        _cf = float(st.get("_cash") or 0.0)
+        if round(_cf, 2) <= round(float(_META["floor"]), 2) + 1e-9:
+            counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+            counters["floor_guard_cents"] = counters.get("floor_guard_cents", 0) + 1
+            return {"outcome": "loss", "end_idx": int(j), "balance": _cf,
+                    "counters": counters}
+
         # Flat: tick any open paper picks each minute if paused picks exist.
         import contest_rules6 as r6
         r6doc = r6._read_state() if r6.switch_on(4) else {}
@@ -1553,21 +1571,23 @@ def worker_bootstrap(task):
         ev_local = _day_events_bootstrap(int(allowed), days)
         st = _restore_state(state_snap)
         counters = {}
-        # Exact live guard short-circuit: with no open position and cash rounded
-        # to cents at/below the 3% floor, live_death_guard blocks every new
-        # entry forever because equity never changes.  The window must end
-        # unresolved at the cap; no decision or balance can change.
+        # Exact live guard short-circuit: with no open position and equity
+        # rounded to cents at/below the 3% floor, live_death_guard blocks every
+        # new entry forever because equity never changes.  That is a floor hit,
+        # not an unresolved cap state: the start ended at the floor.
         _cash0 = float(st.get("_cash") or _META["P"])
         if not st.get("open") and round(_cash0, 2) <= float(_META["floor"]) + 1e-9:
-            end_idx = max(0, int(allowed) - 1)
+            end_idx = 0
             days_total = (_META["N0"] + end_idx - int(start_day) * 1440) / 1440.0
             return {"tier": tier_key, "path": int(path_idx),
-                    "start_day": int(start_day), "outcome": "unresolved",
+                    "start_day": int(start_day), "outcome": "loss",
                     "days_total": round(float(days_total), 6),
-                    "at_cap": True, "allowed_minutes": int(allowed),
+                    "at_cap": False, "allowed_minutes": int(allowed),
                     "end_idx": end_idx,
                     "runtime_sec": round(_time.time() - _t_boot0, 4),
-                    "counters": {"floor_blocked_short_circuit": 1}, **flags()}
+                    "end_cash": round(_cash0, 4), "open_at_end": False,
+                    "counters": {"floor_blocked_short_circuit": 1,
+                                 "floor_hits": 1}, **flags()}
         res = run_window(st, 0, int(allowed), idx_map, 0,
                          int(base.START_TS) + _META["N0"] * 60,
                          use_events=True, ext_events=ev_local,
@@ -1577,6 +1597,15 @@ def worker_bootstrap(task):
             outcome = res["outcome"]
             at_cap = False
             days_total = (_META["N0"] + end_idx - int(start_day) * 1440) / 1440.0
+        elif (not st.get("open") and
+              round(float(st.get("_cash") or 0.0), 2) <=
+              round(float(_META["floor"]), 2) + 1e-9):
+            outcome = "loss"
+            at_cap = False
+            end_idx = int(allowed) - 1
+            days_total = (_META["N0"] + end_idx - int(start_day) * 1440) / 1440.0
+            counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+            counters["floor_guard_cents"] = counters.get("floor_guard_cents", 0) + 1
         else:
             outcome = "unresolved"
             at_cap = True
@@ -1587,6 +1616,8 @@ def worker_bootstrap(task):
                 "days_total": round(float(days_total), 6),
                 "at_cap": bool(at_cap), "allowed_minutes": int(allowed),
                 "end_idx": end_idx, "runtime_sec": round(_time.time() - _t_boot0, 4),
+                "end_cash": round(float(st.get("_cash") or 0.0), 4),
+                "open_at_end": bool(st.get("open")),
                 "counters": counters, **flags()}
     except Exception:
         return {"tier": task[0], "path": task[2], "start_day": task[1],
@@ -2295,6 +2326,10 @@ def _build_ladder_summary(detail_rows, tiers, paths, prior_solved, prior_ladder6
         meds = [r["median_days_to_pass"] for r in rows]
         caps = [r["cap_unresolved_pct"] for r in rows]
         surv = [r["floor_survival_pct"] for r in rows]
+        starts_total = sum(int(r.get("starts") or 0) for r in rows)
+        cap_total = sum(int(r.get("cap_unresolved") or 0) for r in rows)
+        unfinished_total = sum(int(r.get("unfinished_at_tape_end") or 0) for r in rows)
+        cap_weighted = (cap_total / starts_total) if starts_total else 0.0
         ps = prior_solved[tier_key]
         Npay = float(Npay_map[tier_key]); fee = float(FEES[tier_key])
         F = float(ps["funded_paychecks_per_attempt_F"])
@@ -2318,7 +2353,15 @@ def _build_ladder_summary(detail_rows, tiers, paths, prior_solved, prior_ladder6
             "floor_survival_median_pct": round(_pctile(surv, 0.5), 4) if surv else None,
             "floor_survival_over_paths_pct": surv,
             "cap_unresolved_median_pct": round(_pctile(caps, 0.5), 4) if caps else None,
+            "cap_unresolved_p10_pct": round(_pctile(caps, 0.1), 4) if caps else None,
+            "cap_unresolved_p90_pct": round(_pctile(caps, 0.9), 4) if caps else None,
+            "cap_unresolved_range_pct": [round(min(caps), 4), round(max(caps), 4)] if caps else None,
             "cap_unresolved_over_paths_pct": caps,
+            "cap_unresolved_total": cap_total,
+            "unfinished_at_tape_end_total": unfinished_total,
+            "starts_total": starts_total,
+            "cap_unresolved_weighted_pct": round(cap_weighted * 100.0, 4),
+            "flagged_cap_unresolved_over_0_1pct": bool(cap_weighted > 0.001),
             "flagged_cap_unresolved_over_1pct": any(c > 1.01 for c in caps),
             "break_even_pass_rate_pct": round(be * 100.0, 4) if be is not None else None,
             "gap_to_break_even_points_median": round(_pctile(gaps, 0.5), 4) if gaps else None,
@@ -2331,7 +2374,7 @@ def _build_ladder_summary(detail_rows, tiers, paths, prior_solved, prior_ladder6
 def _write_md_report(out, path):
     lines = []
     a = lines.append
-    a("# Live-Scout twin paper study (2026-12-29)")
+    a("# Live-Scout twin paper study (2026-12-29) - honest uncensored run")
     a("")
     a("Paper only. No live orders, no phone pushes, no live state changes.")
     a("Every decision comes from the live Scout code.")
@@ -2345,27 +2388,32 @@ def _write_md_report(out, path):
     a("")
     a("## Tape and model")
     tape = out.get("tape") or {}
+    T = int(tape.get("original_minutes_T") or 0)
+    cap = int(out.get("max_mult") or 0)
+    cap_bars = cap * T
     a(f"- Coins: {tape.get('coins')}; daily starts: {tape.get('starts')}; "
-      f"paths: {(out.get('summary') or {}).get('paths')}; cap multiplier: {out.get('max_mult')}")
-    a(f"- Sizing cushion fraction: {out.get('live_cushion_frac')}")
+      f"paths: {(out.get('summary') or {}).get('paths')}; cap multiplier: {cap}")
+    if T:
+        a(f"- Max-mult cap: a start runs at most {cap} x {T:,} = {cap_bars:,} one-minute bars "
+          f"({cap_bars * 60:,} seconds) from its start. Real tape ends at minute "
+          f"{tape.get('N0')}; after that, block bootstrap repeats 5-day blocks until the cap.")
+    a(f"- Sizing cushion fraction: {out.get('cushion_frac', out.get('live_cushion_frac'))}")
     cost = out.get("cost") or {}
     a(f"- Round-trip cost: {cost.get('mean_roundtrip_pct')}% mean (half entry, half exit); no contest fees")
+    a("- Cap-unresolved means still unresolved at the end of the generated tape. These are counted as unfinished starts.")
     a("")
     a("## Days to pass each tier")
     a("")
-    a("| Tier | Pass rate median % | Pass rate range % | Days to pass median | Days range | Floor survival median % | Cap unresolved median % | Flag |")
-    a("|---|---:|---:|---:|---:|---:|---:|---|")
+    a("| Tier | Pass median % | Pass p10 % | Pass p90 % | Break-even % | Days median | Days p10 | Days p90 | Cap unresolved weighted % | Unfinished starts | Cap flag >0.1% |")
+    a("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|")
     for t in out.get("summary", {}).get("tiers") or []:
         ts = (out.get("tier_summaries") or {}).get(t) or {}
-        pr = ts.get("pass_rate_range_pct")
-        dr = ts.get("median_days_to_pass_range")
-        a(f"| {t} | {ts.get('pass_rate_median_pct')} | "
-          f"{pr[0] if pr else None} to {pr[1] if pr else None} | "
-          f"{ts.get('median_days_to_pass_median')} | "
-          f"{dr[0] if dr else None} to {dr[1] if dr else None} | "
-          f"{ts.get('floor_survival_median_pct')} | "
-          f"{ts.get('cap_unresolved_median_pct')} | "
-          f"{ts.get('flagged_cap_unresolved_over_1pct')} |")
+        a(f"| {t} | {ts.get('pass_rate_median_pct')} | {ts.get('pass_rate_p10_pct')} | "
+          f"{ts.get('pass_rate_p90_pct')} | {ts.get('break_even_pass_rate_pct')} | "
+          f"{ts.get('median_days_to_pass_median')} | {ts.get('median_days_to_pass_p10')} | "
+          f"{ts.get('median_days_to_pass_p90')} | {ts.get('cap_unresolved_weighted_pct')} | "
+          f"{ts.get('unfinished_at_tape_end_total')} of {ts.get('starts_total')} | "
+          f"{ts.get('flagged_cap_unresolved_over_0_1pct')} |")
     a("")
     lp = out.get("ladder_paths") or []
     if lp:
@@ -2377,19 +2425,60 @@ def _write_md_report(out, path):
             a(f"| {pr.get('path')} | {pr.get('total_days_to_funded_100k_first_check')} | "
               f"{pr.get('net_external_cash_usd')} | {pr.get('failing_rungs')} |")
         a("")
-        s = out.get("summary") or {}
-        a(f"Total days median: {s.get('days_median')}; p10: {s.get('days_p10')}; p90: {s.get('days_p90')}; "
-          f"values: {s.get('days_total_over_paths')}")
-        a(f"Net dollars median: {s.get('net_dollars_median')}; p10: {s.get('net_dollars_p10')}; "
-          f"p90: {s.get('net_dollars_p90')}")
+        sm = out.get("summary") or {}
+        a(f"Total days median: {sm.get('days_median')}; p10: {sm.get('days_p10')}; p90: {sm.get('days_p90')}; "
+          f"values: {sm.get('days_total_over_paths')}")
+        a(f"Net dollars median: {sm.get('net_dollars_median')}; p10: {sm.get('net_dollars_p10')}; "
+          f"p90: {sm.get('net_dollars_p90')}")
+        _lp = out.get("per_tier_paths") or []
+        _unf_n = sum(int(r.get("cap_unresolved") or 0) for r in _lp)
+        _st_n = sum(int(r.get("starts") or 0) for r in _lp)
+        a(f"Cap unresolved across all ladder rungs: "
+          f"{100.0 * _unf_n / max(1, _st_n):.4f}% ({_unf_n} unfinished starts of {_st_n:,}).")
         a("")
-        a("| Path | Tier | Pass share % | Days to promotion | Break-even pass % | Clears break-even | Net cash to promotion USD |")
-        a("|---:|---|---:|---:|---:|---|---:|")
+        a("| Path | Tier | Pass share % | Days to promotion | Break-even pass % | Clears break-even | Cap unresolved % | Net cash to promotion USD |")
+        a("|---:|---|---:|---:|---:|---|---:|---:|")
         for pr in lp:
             for r in pr.get("rung_rows") or []:
                 a(f"| {pr.get('path')} | {r.get('tier')} | {r.get('contest_pass_share_pct')} | "
                   f"{r.get('expected_days_to_promotion')} | {r.get('break_even_pct')} | "
-                  f"{r.get('clears_break_even')} | {r.get('net_external_cash_to_promotion_usd')} |")
+                  f"{r.get('clears_break_even')} | {r.get('cap_unresolved_pct')} | "
+                  f"{r.get('net_external_cash_to_promotion_usd')} |")
+        a("")
+    cc = out.get("cushion_comparison") or {}
+    if cc:
+        base = cc.get("baseline_20") or {}
+        cur = cc.get("current") or {}
+        a("## 40% vs 20% cushion at the $1k tier")
+        a("")
+        a("| Setting | Pass median % | Pass p10 % | Pass p90 % | Days median | Days p10 | Days p90 | Break-even % | Cap unresolved % |")
+        a("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+        for label, ts in (("40%", cur), ("20%", base)):
+            a(f"| {label} | {ts.get('pass_rate_median_pct')} | {ts.get('pass_rate_p10_pct')} | "
+              f"{ts.get('pass_rate_p90_pct')} | {ts.get('median_days_to_pass_median')} | "
+              f"{ts.get('median_days_to_pass_p10')} | {ts.get('median_days_to_pass_p90')} | "
+              f"{ts.get('break_even_pass_rate_pct')} | {ts.get('cap_unresolved_weighted_pct')} |")
+        a("")
+        try:
+            cp = float(cur.get("pass_rate_median_pct") or 0.0)
+            bp = float(base.get("pass_rate_median_pct") or 0.0)
+            cd = float(cur.get("median_days_to_pass_median") or 0.0)
+            bd = float(base.get("median_days_to_pass_median") or 0.0)
+            _pr = ('TIE' if abs(cp - bp) < 1e-12 else ('YES' if cp > bp else 'NO'))
+            _dr = ('TIE' if abs(cd - bd) < 1e-12 else ('YES' if cd < bd else 'NO'))
+            a(f"- 40% beats 20% on median pass rate at $1k: **{_pr}** "
+              f"({cp:.4f}% vs {bp:.4f}%).")
+            a(f"- 40% beats 20% on median days to pass at $1k: **{_dr}** "
+              f"({cd:.4f} vs {bd:.4f} days).")
+            a(f"- 40% beats 20% on p90 pass rate at $1k: "
+              f"**{'YES' if cur.get('pass_rate_p90_pct', 0) > base.get('pass_rate_p90_pct', 0) else 'NO'}** "
+              f"({cur.get('pass_rate_p90_pct')}% vs {base.get('pass_rate_p90_pct')}%).")
+            a(f"- 40% beats 20% on p90 days to pass at $1k: "
+              f"**{'YES' if cur.get('median_days_to_pass_p90', 0) < base.get('median_days_to_pass_p90', 0) else 'NO'}** "
+              f"({cur.get('median_days_to_pass_p90')} vs {base.get('median_days_to_pass_p90')} days).")
+            a("- The 40% cushion gives about 2-3 full stops before the $1k floor, against 4-5 at 20%.")
+        except Exception:
+            pass
         a("")
     olds = out.get("old_full_slot_sim") or {}
     a("## Old full-slot sim comparison")
@@ -2411,10 +2500,11 @@ def _write_md_report(out, path):
     Path(path).write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
-def merge_shards(shard_paths, out_json, report_path=None):
+def merge_shards(shard_paths, out_json, report_path=None, compare_json=None):
     check = _check_gate()
     rows = {}
     caps = set()
+    cushions = set()
     source = []
     base_doc = {}
     for sp in shard_paths:
@@ -2424,6 +2514,7 @@ def merge_shards(shard_paths, out_json, report_path=None):
         source.append({'file': str(sp), 'tiers': d.get('tiers_run'), 'paths': d.get('paths_run'),
                        'max_mult': d.get('max_mult')})
         caps.add(d.get('max_mult'))
+        cushions.add(round(float(d.get('cushion_frac', d.get('live_cushion_frac')) or 0.0), 6))
         for r in d.get('per_tier_paths') or []:
             key = (r['tier'], int(r['path']))
             if key in rows:
@@ -2433,7 +2524,10 @@ def merge_shards(shard_paths, out_json, report_path=None):
             rows[key] = r
     if len(caps) != 1:
         raise RuntimeError(f'shards have different cap multipliers: {sorted(caps, key=str)}')
+    if len(cushions) != 1:
+        raise RuntimeError(f'shards have different cushion fractions: {sorted(cushions)}')
     cap = next(iter(caps))
+    cushion_frac = next(iter(cushions))
     tiers = [t for t in TIERS if any(k[0] == t for k in rows)]
     paths = sorted({k[1] for k in rows})
     detail_rows = [rows[k] for k in sorted(rows, key=lambda x: (TIERS.index(x[0]), x[1]))]
@@ -2444,14 +2538,19 @@ def merge_shards(shard_paths, out_json, report_path=None):
     out = {
         'created_at_utc': now_iso(),
         'engine': 'paper_twin_2026_12_29 live-Scout twin (merged shards)',
-        'live_cushion_frac': 0.40,
+        'live_cushion_frac': cushion_frac,
+        'cushion_frac': cushion_frac,
         'max_mult': cap,
         'shards': source,
         'check_gate': check,
         'tape': {
+            **{k: v for k, v in (base_doc.get('tape') or {}).items()
+               if k not in ('paper', 'sent', 'phone_push')},
             'coins': len(COINS), 'starts': len(STARTS),
-            'original_minutes_T': T, 'extension_minutes_E': 0,
+            'original_minutes_T': T,
             'cap_mult': cap,
+            'cap_bars_from_start': cap * T,
+            'cap_seconds_from_start': cap * T * 60,
             **flags(),
         },
         'cost': base_doc.get('cost'),
@@ -2465,6 +2564,19 @@ def merge_shards(shard_paths, out_json, report_path=None):
         'tier_summaries': tier_summaries,
         **flags(),
     }
+    if compare_json:
+        cdoc = json.loads(Path(compare_json).read_text(encoding='utf-8'))
+        bts = (cdoc.get('tier_summaries') or {}).get('1k')
+        cts = tier_summaries.get('1k')
+        if bts and cts:
+            out['cushion_comparison'] = {
+                'tier': '1k', 'baseline_20': bts, 'current': cts,
+                'baseline_file': str(compare_json),
+                'baseline_cushion_frac': cdoc.get('cushion_frac', cdoc.get('live_cushion_frac')),
+                'baseline_max_mult': cdoc.get('max_mult'),
+                'baseline_paths': cdoc.get('paths_run'),
+                **flags(),
+            }
     out_json = Path(out_json)
     out_json.write_text(json.dumps(out, indent=1), encoding='utf-8')
     if report_path:
@@ -2472,17 +2584,24 @@ def merge_shards(shard_paths, out_json, report_path=None):
     return out
 
 
-def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=None):
+def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=None, cushion_frac=None):
     check = _check_gate()
     tiers = list(TIERS if tiers is None else tiers)
     paths = sorted(set(int(x) for x in (ALL_PATHS if paths is None else paths)))
-    bad = [t for t in tiers if t not in TIERS] + [p for p in paths if p not in ALL_PATHS]
+    bad = [t for t in tiers if t not in TIERS] + [p for p in paths if p < 0]
     if bad or not tiers or not paths:
         raise RuntimeError(f"bad tiers/paths selection: tiers={tiers} paths={paths}")
     out_json = Path(out_json) if out_json else OUT_JSON
     if max_mult is None:
         max_mult = int(os.environ.get("TWIN_MAX_MULT", "8"))
     cap = int(max_mult)
+    if cushion_frac is None:
+        try:
+            import contest_rules6 as _r6live
+            cushion_frac = float(_r6live.CUSHION_RISK_FRAC)
+        except Exception:
+            cushion_frac = 0.40
+    cushion_frac = float(cushion_frac)
     if write_report is None:
         write_report = (out_json == OUT_JSON and tiers == list(TIERS) and paths == list(ALL_PATHS))
     t0 = time.time()
@@ -2524,6 +2643,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     for tier_key in tiers:
         lc = _live_consts(tier_key, half_by_coin)
         lc["N0"] = N0; lc["E"] = E
+        lc["cushion_frac"] = cushion_frac
         lc["trend_cache_path"] = real_cache_path
         lc["trend_cache_cap"] = N0
         print("FULL tier", tier_key, "start", round(time.time() - t0, 1), flush=True)
@@ -2645,12 +2765,20 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                 mean_d = float(statistics.mean(pass_days)) if pass_days else None
                 _boot_p = [float(b.get("runtime_sec") or 0.0) for b in boot_results
                            if int(b.get("path", -1)) == pidx]
+                _unf = [b for b in boot_results
+                        if int(b.get("path", -1)) == pidx and b.get("outcome") == "unresolved"]
+                _uc = [float(b.get("end_cash") or 0.0) for b in _unf if b.get("end_cash") is not None]
                 path_row = {
                     "tier": tier_key, "path": pidx, "starts": n,
                     "boot_worker_seconds_sum": round(sum(_boot_p), 3),
                     "boot_wall_seconds_est": round(sum(_boot_p) / max(1, nw2), 3) if boot_tasks else 0.0,
+                    "unfinished_open_at_cap": sum(1 for b in _unf if b.get("open_at_end")),
+                    "unfinished_cash_min": round(min(_uc), 4) if _uc else None,
+                    "unfinished_cash_median": round(float(statistics.median(_uc)), 4) if _uc else None,
+                    "unfinished_cash_max": round(max(_uc), 4) if _uc else None,
                     "passes": passes, "losses": losses,
                     "cap_unresolved": cap_unres,
+                    "unfinished_at_tape_end": cap_unres,
                     "pass_rate": round(pshare, 8),
                     "pass_rate_pct": round(pshare * 100.0, 4),
                     "floor_survival_pct": round(floor_surv * 100.0, 4),
@@ -2694,7 +2822,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         "run_wall_seconds": round(time.time() - t0, 3),
         "created_at_utc": now_iso(),
         "engine": "paper_twin_2026_12_29 live-Scout twin",
-        "live_cushion_frac": 0.40,
+        "live_cushion_frac": cushion_frac,
+        "cushion_frac": cushion_frac,
         "one_source_of_truth": {
             "entry_pick": "racer_live.signal_strength (live DB read only)",
             "size_decision": "racer_live._open_position -> _risk_values + contest_rules6.apply_entry_sizing",
@@ -2710,6 +2839,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             "original_minutes_T": T_, "extension_minutes_E": E, "N0": N0,
             "cutoff_ts": CUTOFF_TS, "block_days": BLOCK_DAYS,
             "block_starts": N_BLOCK_STARTS, "cap_mult": cap,
+            "cap_bars_from_start": cap * T_,
+            "cap_seconds_from_start": cap * T_ * 60,
             **meta.get("ext_info", {}),
         },
         "cost": cost_summary,
@@ -2752,8 +2883,10 @@ def main():
     ap.add_argument("--tiers", default=None, help="comma list, e.g. 1k,10k")
     ap.add_argument("--paths", default=None, help="comma list of seeds, e.g. 0,1,2,3,4")
     ap.add_argument("--max-mult", type=int, default=None)
+    ap.add_argument("--cushion-frac", type=float, default=None)
     ap.add_argument("--out-json", default=None)
     ap.add_argument("--merge", nargs="+", default=None)
+    ap.add_argument("--compare-json", default=None)
     ap.add_argument("--report", default=None)
     args = ap.parse_args()
     if args.build_cache:
@@ -2767,11 +2900,13 @@ def main():
             explicit = any(x is not None for x in (args.tiers, args.paths, args.out_json, args.max_mult))
             out_json = Path(args.out_json) if args.out_json else OUT_JSON
             run_full(tiers=tiers, paths=paths, out_json=out_json,
-                     max_mult=args.max_mult, write_report=(not explicit))
+                     max_mult=args.max_mult, write_report=(not explicit),
+                     cushion_frac=args.cushion_frac)
         if args.merge:
             if not args.out_json:
                 raise RuntimeError("--merge needs --out-json")
-            merge_shards(args.merge, args.out_json, report_path=args.report)
+            merge_shards(args.merge, args.out_json, report_path=args.report,
+                         compare_json=args.compare_json)
     except RuntimeError as e:
         print("REFUSED:", e, file=sys.stderr)
         sys.exit(2)
