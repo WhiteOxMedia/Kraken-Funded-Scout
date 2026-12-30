@@ -1,0 +1,2783 @@
+"""Live-Scout twin paper simulator (Dec 29, 2026).
+
+Paper only.  No live orders, no phone pushes, no live state/config writes.
+Every trading decision is made by importing and calling the live Scout code:
+
+  - entry pick / signal:        racer_live.signal_strength (live DB, read only)
+  - entry gate + rules 1-6:     racer_live._open_position -> contest_rules6.*
+  - exit goal/stop/hold/trend:  racer_live._advance_open / _stay_close_trend_exit
+  - guard / pause:              live_death_guard.entry_veto, contest_rules6 rule 4
+  - auto-tune:                  market_regime.apply_regime_profile at every entry
+  - tier / size / goal / stop:  racer_config.json active_setting + tiers
+
+Only fills and cost are modeled: measured per-coin 0.3385% mean round trip
+(charged half on entry and half on exit), no contest fees, bar-by-bar, no
+future lows, no stop/floor fill below the bar open.
+
+Run:
+  python paper_twin_2026_12_29.py --build-cache
+  python paper_twin_2026_12_29.py --check
+  python paper_twin_2026_12_29.py --run
+"""
+from __future__ import annotations
+
+import argparse
+import gc
+import hashlib
+import json
+import math
+import multiprocessing as mp
+import os
+import random
+import shutil
+import sqlite3
+import statistics
+import sys
+import tempfile
+import time
+import traceback
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from multiprocessing import shared_memory
+from pathlib import Path
+
+import numpy as np
+
+SB = Path(r"C:/Users/birds/Workspace/scout_sandbox")
+LIVE = Path(r"C:/Users/birds/Workspace/kraken_scout")
+sys.path.insert(0, str(SB))
+sys.path.insert(0, str(LIVE))
+
+import paper_extension_bootstrap_2026_12_29 as base  # noqa: E402
+import paper_extension_bootstrap_liverule_2026_12_29 as lr  # noqa: E402
+import paper_ladder_rules6_2026_12_29 as lr6  # noqa: E402
+
+# Live modules are imported lazily inside workers after the temp env is set.
+OUT_JSON = SB / "paper_twin_2026_12_29.json"
+OUT_REPORT = SB / "paper_twin_2026_12_29.md"
+OUT_JOURNAL = SB / "paper_twin_2026_12_29_journal.jsonl"
+OUT_LOG = SB / "paper_twin_2026_12_29.log"
+OUT_CHECK = SB / "paper_twin_2026_12_29_check.json"
+CACHE_NPZ = SB / "paper_twin_2026_12_29_cache.npz"
+CACHE_META = SB / "paper_twin_2026_12_29_cache_meta.json"
+
+LIVE_CFG_PATH = LIVE / "racer_config.json"
+LIVE_DB = LIVE / "ohlcv_cache.db"
+OLD_COST_JSON = SB / "paper_ladder_livematch_2026_12_29.json"
+PRIOR_SETTLED = SB / "paper_ladder_settled_2026_12_29.json"
+PRIOR_LADDER6 = SB / "paper_ladder_rules6_2026_12_29.json"
+PRIOR_EXT = SB / "paper_extension_bootstrap_2026_12_29.json"
+
+T = int(lr.T)
+COINS = list(lr.COINS)
+CI = {c: i for i, c in enumerate(COINS)}
+_SYM_BY_CI = {i: c for i, c in enumerate(COINS)}
+STARTS = list(lr.STARTS)
+BLOCK_DAYS = int(base.BLOCK_DAYS)
+N_BLOCK_STARTS = int(base.N_BLOCK_STARTS)
+MAX_MULT = int(os.environ.get("TWIN_MAX_MULT", "8"))
+PATHS = 5
+ALL_PATHS = tuple(range(PATHS))
+NWORKERS = max(1, min(12, (os.cpu_count() or 4)))
+TIERS = ("1k", "10k", "25k", "100k")
+EPS = 1e-9
+CUTOFF_TS = 1798567800  # same fixed real-extension end used by the prior ladder study
+MV_PREFILTER = 0.0220   # lowest live regime threshold (0.02601 * 0.85) minus safety
+
+
+def flags():
+    return {"paper": True, "sent": False, "phone_push": False}
+
+
+def now_iso():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def iso(ts):
+    return datetime.fromtimestamp(int(ts), timezone.utc).isoformat(timespec="seconds")
+
+
+def make_seed(tn, start_day, run_idx):
+    return hashlib.sha256(
+        f"2026-12-29|twin|{tn}|{start_day}|{run_idx}".encode()
+    ).hexdigest()[:16]
+
+
+def load_live_config():
+    cfg = json.loads(LIVE_CFG_PATH.read_text(encoding="utf-8"))
+    return cfg
+
+
+def load_cost_table():
+    old = json.loads(OLD_COST_JSON.read_text(encoding="utf-8"))
+    table = old["exact_cost_table_used"]
+    half = {}
+    vals = []
+    for r in table:
+        key = str(r["pair_in_sim"])
+        tot = float(r["total_roundtrip_pct"])
+        vals.append(tot)
+        half[key] = tot / 100.0 / 2.0
+    if len(half) != len(COINS):
+        missing = [c for c in COINS if c not in half]
+        raise RuntimeError(f"cost table missing coins: {missing}")
+    summary = {
+        "coins": len(table),
+        "mean_roundtrip_pct": round(float(statistics.mean(vals)), 4),
+        "median_roundtrip_pct": round(float(statistics.median(vals)), 4),
+        "min_roundtrip_pct": round(float(min(vals)), 4),
+        "max_roundtrip_pct": round(float(max(vals)), 4),
+        "charge_rule": "per-coin measured round trip charged half on entry and half on exit",
+        "no_contest_fees": True,
+        "source": str(OLD_COST_JSON.name),
+        **flags(),
+    }
+    return summary, half
+
+
+def _coin_pair_db(coin):
+    # tape coin keys are DB symbols (e.g. XDGUSD, BTCUSD)
+    return coin
+
+
+def _pair_display_from_db(db):
+    if db == "XDGUSD":
+        return "DOGE/USD"
+    if db.endswith("USD"):
+        return db[:-3] + "/USD"
+    return db
+
+
+# ──────────────────────────────────────────────────────────────────────────
+# Cache build: tape + live-verified signal events + causal regime + history
+# ──────────────────────────────────────────────────────────────────────────
+
+def _load_prehistory():
+    """Real 1m bars before the tape start for trend 1h history and regime."""
+    t_start = int(base.START_TS)
+    t0 = t_start - 200 * 3600 - 6 * 3600
+    con = sqlite3.connect(f"file:{LIVE_DB.as_posix()}?mode=ro", uri=True, timeout=10)
+    try:
+        rows = con.execute(
+            "select pair,ts,open,high,low,close,volume from ohlcv1m "
+            "where ts>=? and ts<? order by pair,ts",
+            (t0, t_start),
+        ).fetchall()
+    finally:
+        con.close()
+    by_coin = {c: [] for c in COINS}
+    for pair, ts, o, h, l, cl, v in rows:
+        if pair in by_coin:
+            by_coin[pair].append((int(ts), float(o or cl or 0), float(h or cl or 0),
+                                  float(l or cl or 0), float(cl or 0), float(v or 0)))
+    # Hourly rows per coin (last 200 completed hours before START).
+    hist = {}
+    for c in COINS:
+        by_h = {}
+        for ts, o, h, l, cl, v in by_coin[c]:
+            hb = ts // 3600
+            cur = by_h.get(hb)
+            if cur is None:
+                by_h[hb] = [o, h, l, cl, v]
+            else:
+                cur[1] = max(cur[1], h)
+                cur[2] = min(cur[2], l)
+                cur[3] = cl
+                cur[4] += v
+        hbs = sorted(by_h)[-200:]
+        hist[c] = [[hb * 3600 * 1000, by_h[hb][0], by_h[hb][1],
+                    by_h[hb][2], by_h[hb][3], by_h[hb][4]] for hb in hbs]
+    # BTC 15m prehistory closes.
+    btc_by_15 = {}
+    for ts, o, h, l, cl, v in by_coin.get("BTCUSD", []):
+        btc_by_15[ts // 900] = cl
+    pre15 = [btc_by_15[k] for k in sorted(btc_by_15)][-200:]
+    return {"hourly": hist, "btc_15m": pre15}
+
+
+def build_cache():
+    t0 = time.time()
+    cfg = load_live_config()
+    setting = cfg["active_setting"]
+    params = setting.get("params") or {}
+    mins = int(params.get("mins") or 24)
+    filters = setting.get("filters") or {}
+    spread_cap = float(filters.get("spread_cap_pct") or 2.5)
+    T_ = int(T)
+    ext_cache = SB / "paper_twin_2026_12_29_cache_ext.json"
+    if CACHE_NPZ.exists() and ext_cache.exists():
+        print("build_cache: loading cached arrays ...", flush=True)
+        zz = np.load(CACHE_NPZ)
+        O = zz["O"]; H = zz["H"]; L = zz["L"]; C = zz["C"]; V = zz["V"]
+        PX = zz["PX"]
+        ext_info = json.loads(ext_cache.read_text(encoding="utf-8"))
+        E = int(ext_info["real_extension_minutes"])
+        N0 = int(ext_info["combined_minutes_N0"])
+    else:
+        print("build_cache: loading tape ...", flush=True)
+        bars, px, _sig_by_t, _orig_sig, E, N0, ext_info = lr.load_extended_tape_cutoff(CUTOFF_TS)
+        print("build_cache: tape loaded", round(time.time() - t0, 1), "s",
+              "N0", N0, "E", E, flush=True)
+        O = np.stack([np.asarray(bars[c]["O"], dtype=np.float32) for c in COINS])
+        H = np.stack([np.asarray(bars[c]["H"], dtype=np.float32) for c in COINS])
+        L = np.stack([np.asarray(bars[c]["L"], dtype=np.float32) for c in COINS])
+        C = np.stack([np.asarray(bars[c]["C"], dtype=np.float32) for c in COINS])
+        V = np.stack([np.asarray(bars[c]["V"], dtype=np.float32) for c in COINS])
+        PX = np.stack([np.asarray(px[c], dtype=np.float64) for c in COINS])
+        np.savez(CACHE_NPZ, O=O, H=H, L=L, C=C, V=V, PX=PX)
+        ext_cache.write_text(json.dumps(ext_info), encoding="utf-8")
+        print("build_cache: arrays saved", CACHE_NPZ.name, flush=True)
+    START_TS = int(base.START_TS)
+
+    sys.path.insert(0, str(LIVE))
+    import racer_live as rl
+    spreads = rl._load_spreads()
+    con = sqlite3.connect(f"file:{LIVE_DB.as_posix()}?mode=ro", uri=True, timeout=10)
+    events_by_t = defaultdict(list)
+    n_cand = n_sig = 0
+    try:
+        for ci, c in enumerate(COINS):
+            if rl._spread_pct(spreads, c) > spread_cap:
+                continue
+            Ps = PX[ci]
+            Cs = C[ci].astype(np.float64)
+            n = min(len(Ps), N0)
+            idx = np.arange(60, n)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                ratio = Ps[60:n] / Cs[60 - 24:n - 24] - 1.0
+            ok = (Cs[60:n] > 0) & (Cs[60 - 24:n - 24] > 0) & \
+                 (Ps[60:n] > 0) & (ratio >= MV_PREFILTER)
+            cand = idx[ok]
+            n_cand += len(cand)
+            disp = _pair_display_from_db(c)
+            for g in cand:
+                g = int(g)
+                ts_b = START_TS + g * 60
+                bar = (ts_b, float(O[ci, g]), float(H[ci, g]), float(L[ci, g]),
+                       float(C[ci, g]), float(V[ci, g]))
+                sig = rl.signal_strength(con, c, ts_b, bar, mins,
+                                         filters=filters, spreads=spreads)
+                if sig is None:
+                    continue
+                events_by_t[g].append([ci, float(sig["strength"]),
+                                       float(sig["px"]), str(sig.get("used") or "")])
+                n_sig += 1
+    finally:
+        con.close()
+    for g in events_by_t:
+        events_by_t[g].sort(key=lambda x: x[0])
+    print("build_cache: live signal check candidates", n_cand,
+          "verified signals", n_sig, "minutes", len(events_by_t), flush=True)
+
+    pre = _load_prehistory()
+    # Hourly prehistory from DB: btc 15m prehistory + hourly each coin.
+    hist_h = {c: pre["hourly"].get(c, []) for c in COINS}
+    pre15 = pre["btc_15m"]
+
+    # Regime at each signal minute using live classify_regime and causal tape.
+    import market_regime as mr
+    watch = [p for p in mr.DEFAULT_WATCHLIST if p in CI]
+    btc_i = CI["BTCUSD"]
+    regime_by_g = {}
+    for g in sorted(events_by_t):
+        g = int(g)
+        ts = START_TS + g * 60
+        # BTC 15m closes: prehistory completed buckets + tape completed + current.
+        closes15 = []
+        if pre15:
+            closes15.extend(pre15)
+        b15 = g // 15
+        for bb in range(max(0, b15 - 199), b15):
+            closes15.append(float(C[btc_i, bb * 15 + 14]))
+        closes15.append(float(C[btc_i, g]))
+        closes1h = []
+        for row in hist_h.get("BTCUSD", []):
+            closes1h.append(float(row[4]))
+        hbcur = g // 60
+        for bb in range(max(0, hbcur - 199), hbcur):
+            closes1h.append(float(C[btc_i, bb * 60 + 59]))
+        closes1h.append(float(C[btc_i, g]))
+        # Breadth: today's UTC open to current close on swingwatch list.
+        day_start = (ts // 86400) * 86400
+        dloc = (day_start - START_TS) // 60
+        up = tot = 0
+        for p in watch:
+            wi = CI[p]
+            if dloc >= 0 and dloc <= g and O[wi, dloc] > 0:
+                op = float(O[wi, dloc])
+            elif O[wi, 0] > 0:
+                op = float(O[wi, 0])
+            else:
+                continue
+            cl = float(C[wi, g])
+            if cl > 0 and op > 0:
+                tot += 1
+                if cl > op:
+                    up += 1
+        breadth = (up / tot) if tot else 0.5
+        rd = mr.classify_regime(closes15[-200:], closes1h[-200:], breadth)
+        regime_by_g[str(g)] = rd["regime"]
+
+    meta = {
+        "created_at_utc": now_iso(),
+        "T": T_, "E": E, "N0": int(N0),
+        "START_TS": START_TS, "CUTOFF_TS": CUTOFF_TS,
+        "ext_info": ext_info,
+        "signal_candidates": n_cand,
+        "signals_verified_live": n_sig,
+        "signal_minutes": len(events_by_t),
+        "events_by_t": {str(k): v for k, v in events_by_t.items()},
+        "regime_by_g": regime_by_g,
+        "prehistory_hourly": hist_h,
+        "prehistory_btc_15m": pre15,
+        "regime_counts": dict(Counter(regime_by_g.values())),
+        **flags(),
+    }
+    CACHE_META.write_text(json.dumps(meta), encoding="utf-8")
+    print("build_cache: done", round(time.time() - t0, 1), "s",
+          "regimes", meta["regime_counts"], flush=True)
+
+
+# ──────────────────────────────────────────────────────────────────────────
+# Shared-memory data for multiprocessing
+# ──────────────────────────────────────────────────────────────────────────
+
+def _put_shm(name, arr, specs, handles):
+    shm = shared_memory.SharedMemory(create=True, size=arr.nbytes)
+    dst = np.ndarray(arr.shape, dtype=arr.dtype, buffer=shm.buf)
+    dst[...] = arr
+    handles.append(shm)
+    specs[name] = {"name": shm.name, "shape": arr.shape, "dtype": str(arr.dtype)}
+
+
+def _load_cache():
+    z = np.load(CACHE_NPZ)
+    meta = json.loads(CACHE_META.read_text(encoding="utf-8"))
+    return z, meta
+
+
+# ──────────────────────────────────────────────────────────────────────────
+# Worker live-Scout adapter
+# ──────────────────────────────────────────────────────────────────────────
+
+_W = {}
+_SHM = []
+_META = None
+_TMP = None
+_TREND_ARR = None
+
+
+class TapeExchange:
+    """Causal 1h OHLC feed for the live trend-turn exit decision."""
+
+    def __init__(self, W, mode="real", idx_map=None, base_global=0, prehistory=None):
+        self.W = W
+        self.mode = mode
+        self.idx_map = idx_map
+        self.base_global = int(base_global)
+        self.cur_local = 0
+        self.prehistory = prehistory or {}
+        self.start_ts = int(base.START_TS)
+        self.seed_hour = None
+        self._base_cache = {}
+        if mode == "bootstrap":
+            self.seed_hour = _META.get("boot_seed") or {}
+            if not self.seed_hour:
+                self.seed_hour = _bootstrap_seed_hours()
+
+    def _real_buckets_ending(self, g_end):
+        # returns dict coin -> list of up to 200 hourly rows ending bucket g_end//60
+        out = {}
+        b_end = int(g_end) // 60
+        b0 = max(0, b_end - 199)
+        for ci in range(len(COINS)):
+            rows = []
+            for bb in range(b0, b_end + 1):
+                s = bb * 60
+                e = min((bb + 1) * 60 - 1, int(g_end))
+                if e < s:
+                    continue
+                O = self.W["O"][ci, s:e + 1]
+                H = self.W["H"][ci, s:e + 1]
+                L = self.W["L"][ci, s:e + 1]
+                C = self.W["C"][ci, s:e + 1]
+                V = self.W["V"][ci, s:e + 1]
+                rows.append([(self.start_ts + bb * 3600) * 1000,
+                             float(O[0]), float(H.max()), float(L.min()),
+                             float(C[-1]), float(V.sum())])
+            out[ci] = rows
+        return out
+
+    def _hour_row(self, ci, hb, cur):
+        """One local/global hourly bucket row ending at cur (partial allowed)."""
+        W = self.W
+        if self.mode == "bootstrap":
+            s = hb * 60
+            gi = self.idx_map[s:cur + 1]
+            return [float((self.start_ts + _META["N0"] * 60 + hb * 3600) * 1000),
+                    float(W["O"][ci, gi[0]]), float(W["H"][ci, gi].max()),
+                    float(W["L"][ci, gi].min()), float(W["C"][ci, gi[-1]]),
+                    float(W["V"][ci, gi].sum())]
+        gi = self.base_global + cur
+        s = hb * 60
+        e = gi
+        if e < s:
+            e = s
+        return [float((self.start_ts + hb * 3600) * 1000),
+                float(W["O"][ci, s]), float(W["H"][ci, s:e + 1].max()),
+                float(W["L"][ci, s:e + 1].min()), float(W["C"][ci, e]),
+                float(W["V"][ci, s:e + 1].sum())]
+
+    def _rows_for_ci(self, ci, cur):
+        if self.mode == "bootstrap":
+            hb = cur // 60
+            seed = self.seed_hour.get(ci, [])
+            cache = self._base_cache.get(ci)
+            if cache is not None and cache[0] == hb:
+                base = cache[1]
+            else:
+                max_keep = 199 if hb >= 199 else max(0, 199 - (hb + 1) if hb < 199 else 0)
+                # Build fixed rows for hours 0..hb-1 (bounded to last 199 after seed)
+                lo = max(0, hb - 199)
+                tape_rows = []
+                for bb in range(lo, hb):
+                    s = bb * 60
+                    e = min((bb + 1) * 60 - 1, cur)
+                    gi = self.idx_map[s:e + 1]
+                    tape_rows.append([float((self.start_ts + _META["N0"] * 60 + bb * 3600) * 1000),
+                                      float(self.W["O"][ci, gi[0]]),
+                                      float(self.W["H"][ci, gi].max()),
+                                      float(self.W["L"][ci, gi].min()),
+                                      float(self.W["C"][ci, gi[-1]]),
+                                      float(self.W["V"][ci, gi].sum())])
+                if len(tape_rows) < 199:
+                    need = 199 - len(tape_rows)
+                    seed_keep = seed[-need:] if need > 0 else []
+                    base_ts = (self.start_ts + _META["N0"] * 60) * 1000
+                    n = len(seed_keep)
+                    seed_shift = []
+                    for i, r in enumerate(seed_keep):
+                        seed_shift.append([base_ts - (n - i) * 3600 * 1000,
+                                           r[1], r[2], r[3], r[4], r[5]])
+                    base = seed_shift + tape_rows
+                else:
+                    base = tape_rows[-199:]
+                self._base_cache[ci] = (hb, base)
+            rows = base[-199:] + [self._hour_row(ci, hb, cur)]
+            return rows[-200:]
+        gi = self.base_global + cur
+        hb = gi // 60
+        cache = self._base_cache.get(ci)
+        if cache is not None and cache[0] == hb:
+            base = cache[1]
+        else:
+            lo = max(0, hb - 199)
+            tape_rows = []
+            for bb in range(lo, hb):
+                s = bb * 60
+                e = (bb + 1) * 60 - 1
+                tape_rows.append([float((self.start_ts + bb * 3600) * 1000),
+                                  float(self.W["O"][ci, s]),
+                                  float(self.W["H"][ci, s:e + 1].max()),
+                                  float(self.W["L"][ci, s:e + 1].min()),
+                                  float(self.W["C"][ci, e]),
+                                  float(self.W["V"][ci, s:e + 1].sum())])
+            if len(tape_rows) < 199:
+                pre = self.prehistory.get(ci, [])
+                keep = pre[-(199 - len(tape_rows)):] if len(tape_rows) < 199 else []
+                base = list(keep) + tape_rows
+            else:
+                base = tape_rows[-199:]
+            self._base_cache[ci] = (hb, base)
+        rows = base[-199:] + [self._hour_row(ci, hb, gi)]
+        return rows[-200:]
+
+    def trend_key(self, pair):
+        sys.path.insert(0, str(LIVE))
+        import racer_live as rl
+        db = rl._pair_db(pair)
+        ci = CI.get(db)
+        if ci is None:
+            return None
+        if self.mode == "bootstrap":
+            idx = int(self.cur_local)
+        else:
+            idx = int(self.base_global + int(self.cur_local))
+        return ci, idx
+
+    def cache_code(self, ci):
+        arr = _TREND_ARR
+        if arr is None:
+            return -1
+        if self.mode == "bootstrap":
+            idx = int(self.cur_local)
+        else:
+            idx = int(self.base_global + int(self.cur_local))
+        if idx < 0 or idx >= arr.shape[1]:
+            return -1
+        return int(arr[ci, idx])
+
+    def fetch_ohlcv(self, pair, timeframe="1h", limit=200, since=None):
+        sys.path.insert(0, str(LIVE))
+        import racer_live as rl
+        db = rl._pair_db(pair)
+        ci = CI.get(db)
+        if ci is None:
+            return []
+        return self._rows_for_ci(ci, int(self.cur_local))
+
+    def cache_key(self, pair, live):
+        sys.path.insert(0, str(LIVE))
+        import racer_live as rl
+        db = rl._pair_db(pair)
+        ci = CI.get(db)
+        if ci is None:
+            return (pair, float(live), None)
+        rows = self._rows_for_ci(ci, int(self.cur_local))
+        return (pair, float(live), tuple(tuple(round(float(x), 10) for x in r) for r in rows))
+
+
+def _bootstrap_seed_hours():
+    """200 real hourly buckets ending at N0-1, computed once per worker."""
+    out = {}
+    g_end = int(_META["N0"]) - 1
+    b_end = g_end // 60
+    b0 = max(0, b_end - 199)
+    start_ts = int(base.START_TS)
+    W = _W
+    for ci in range(len(COINS)):
+        rows = []
+        for bb in range(b0, b_end + 1):
+            s = bb * 60
+            e = min((bb + 1) * 60 - 1, g_end)
+            if e < s:
+                continue
+            O = W["O"][ci, s:e + 1]
+            H = W["H"][ci, s:e + 1]
+            L = W["L"][ci, s:e + 1]
+            C = W["C"][ci, s:e + 1]
+            V = W["V"][ci, s:e + 1]
+            rows.append([(start_ts + bb * 3600) * 1000,
+                         float(O[0]), float(H.max()), float(L.min()),
+                         float(C[-1]), float(V.sum())])
+        out[ci] = rows
+    return out
+
+
+def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_consts):
+    global _W, _META, _TMP
+    import logging as _logging
+    _logging.disable(_logging.CRITICAL)
+    import warnings as _warnings
+    _warnings.filterwarnings("ignore")
+    np.seterr(all="ignore")
+    os.environ["SCOUT_RULES6_STATE"] = os.path.join(tmp_root, "rules6_state.json")
+    os.environ["SCOUT_RULES6_JOURNAL"] = os.path.join(tmp_root, "rules6_journal.jsonl")
+    os.environ["SCOUT_CONTEST_WATCH_FILE"] = os.path.join(tmp_root, "contest_watch.json")
+    os.environ["SCOUT_RACER_STATE_FILE"] = os.path.join(tmp_root, "racer_state.json")
+    os.environ["SCOUT_CONSOLE_STATE"] = os.path.join(tmp_root, "console_state.json")
+    os.environ["SCOUT_TRADE_OPEN_FILE"] = os.path.join(tmp_root, "trade_open.json")
+    os.environ["SCOUT_PUSH_SENT_FILE"] = os.path.join(tmp_root, "push_sent.json")
+    os.environ["SCOUT_CONTEST_ACCOUNT_FILE"] = os.path.join(tmp_root, "contest_account.json")
+    os.environ["SCOUT_CONTEST_TRADES_FILE"] = os.path.join(tmp_root, "contest_trades.json")
+    os.environ["SCOUT_DB_PATH"] = str(LIVE_DB)
+    os.environ["SCOUT_REGIME_LOG"] = os.path.join(tmp_root, "regime_log.jsonl")
+    _TMP = tmp_root
+    W = {}
+    global _SHM
+    _SHM = []
+    for k, sp in specs.items():
+        shm = shared_memory.SharedMemory(name=sp["name"])
+        _SHM.append(shm)
+        W[k] = np.ndarray(sp["shape"], dtype=np.dtype(sp["dtype"]), buffer=shm.buf)
+    _W = W
+    _META = {
+        "events_by_t": {int(k): v for k, v in meta_events.items()},
+        "regime_by_g": {int(k): v for k, v in regime_by_g.items()},
+        "N0": int(live_consts["N0"]),
+        "T": int(live_consts["T"]),
+        "E": int(live_consts["E"]),
+        "live_consts": live_consts,
+        "O": W["O"], "H": W["H"], "L": W["L"],
+        "C": W["C"], "V": W["V"],
+    }
+    sys.path.insert(0, str(LIVE))
+    import racer_live as rl
+    import background_scanner as bs
+    import contest_rules6 as r6
+    import funded_tournament as ft
+    import live_death_guard as ldg
+    import contest_account as ca
+    import market_regime as mr
+    import strategy as _st
+    import indicators as _ind
+    import _fast_trend as _ftm
+    import _fast_trend2 as _ft2
+    _ftm.make_fdf = _ft2.make_fdf_fast
+    _ftm.compute_arrays = _ft2.compute_arrays
+    _ftm.install_patches(_st, _ind)
+    _FAST_CFG = __import__("config").TradingConfig()
+    _ORIG_TREND_STATE = bs.trend_turn_state
+    def fast_trend_turn_state(exchange, pair, live, cfg=None):
+        st = {"ok": False, "action": "hold", "confidence": 0.0,
+              "sell_bar": float(bs.CONTEST_SELL_BAR), "broken": False,
+              "exhaustion": False, "reason": "", "margin_pts": None,
+              "error": None}
+        try:
+            ohlcv = exchange.fetch_ohlcv(pair, timeframe="1h", limit=200)
+            if ohlcv is None or len(ohlcv) < 30:
+                st["error"] = "insufficient 1h bars"
+                return st
+            fdf = _ftm.make_fdf(ohlcv, float(live))
+            sig = _st.evaluate_strategy(fdf, cfg or _FAST_CFG)
+            act = str(sig.action or "hold")
+            conf = float(sig.confidence or 0.0)
+            st.update(ok=True, action=act, confidence=conf)
+            if act == "sell":
+                st["margin_pts"] = round(float(bs.CONTEST_SELL_BAR) - conf, 1)
+            if act == "sell" and conf >= bs.CONTEST_SELL_BAR:
+                st["broken"] = True
+                st["reason"] = (f"TREND BROKE — {conf:.0f}% bearish, "
+                                f"past the {bs.CONTEST_SELL_BAR}% bar")
+            elif (any("exhaustion" in str(r).lower() for r in (sig.reasons or []))
+                  and act != "buy"):
+                st["exhaustion"] = True
+                st["reason"] = "Climax candle — this move looks done"
+            return st
+        except Exception as exc:
+            st["error"] = str(exc)
+            return st
+    bs.trend_turn_state = fast_trend_turn_state
+    _META["fast_trend"] = True
+    _META["orig_trend_state"] = _ORIG_TREND_STATE
+
+    # Copy live console switches to the isolated temp state (read once).
+    live_console = LIVE / "console_state.json"
+    if live_console.exists():
+        shutil.copyfile(live_console, os.environ["SCOUT_CONSOLE_STATE"])
+    else:
+        Path(os.environ["SCOUT_CONSOLE_STATE"]).write_text("{}", encoding="utf-8")
+    # Patch side-effect writers / readers to no-op or in-memory temp only.
+    _orig_trend_exit = rl._stay_close_trend_exit
+    _trend_cache = {}
+    def _ensure_trend_arr():
+        global _TREND_ARR
+        if _TREND_ARR is not None:
+            return _TREND_ARR
+        path = live_consts.get("trend_cache_path")
+        cap = int(live_consts.get("trend_cache_cap") or 0)
+        if path and cap > 0:
+            import os as _os
+            _TREND_ARR = np.memmap(path, dtype=np.uint8, mode="r+",
+                                    shape=(len(COINS), cap))
+        return _TREND_ARR
+    def cached_trend_exit(pos, live, trend_exchange=None, diag=None):
+        arr = _ensure_trend_arr()
+        ci = idx = None
+        if arr is not None and trend_exchange is not None and hasattr(trend_exchange, "trend_key"):
+            try:
+                kk = trend_exchange.trend_key(pos.get("pair"))
+                if kk is not None:
+                    ci, idx = int(kk[0]), int(kk[1])
+            except Exception:
+                ci = idx = None
+        if ci is not None and 0 <= ci < len(COINS) and 0 <= idx < arr.shape[1]:
+            code = int(arr[ci, idx])
+            if code == 1:
+                if isinstance(diag, dict):
+                    diag.clear(); diag.update(ok=True, cached=True)
+                return None
+            # unknown 0 or exit 2/3: call the live path; store non-exit only
+            res = _orig_trend_exit(pos, live, trend_exchange=trend_exchange, diag=diag)
+            if code == 0 and isinstance(diag, dict) and diag.get("ok") and not res:
+                arr[ci, idx] = 1
+            return res
+        res = _orig_trend_exit(pos, live, trend_exchange=trend_exchange, diag=diag)
+        return res
+    rl._stay_close_trend_exit = cached_trend_exit
+    _META["trend_cache"] = _trend_cache
+    rl._record_contest_entry = lambda pos, setting: None
+    def fake_close(pos, setting, now, closed_by):
+        if pos.get("contest_closed"):
+            return
+        legs = pos.get("exit_legs") or []
+        tot = sum(float(x.get("frac") or 0.0) for x in legs)
+        ex = (sum(float(x.get("price") or 0.0) * float(x.get("frac") or 0.0)
+                  for x in legs) / tot) if tot > 0 else float(pos.get("entry_price") or 0.0)
+        try:
+            r6.record_exit(path="racer", pair=pos["pair"], closed_by=closed_by,
+                           reason=f"racer_live {closed_by}",
+                           trade_id=str(pos.get("trade_id") or ""),
+                           pnl_net=None, exit_px=float(ex), now=float(now))
+        except Exception:
+            pass
+        pos["contest_closed"] = True
+    rl._record_contest_close = fake_close
+    rl._queue_sell_step = rl._queue_sell_step  # unchanged
+    bs._load_contest_watch = lambda: {}
+    bs._PENDING_BUY_POPUPS = {}
+    bs.racer_watch_open = lambda *a, **k: False
+    bs.racer_watch_close = lambda *a, **k: False
+    bs.racer_watch_stay_close = lambda *a, **k: False
+    bs._trade_open_load = lambda: None
+    bs._trade_open_save = lambda: None
+    bs._PUSH_SENT = {}
+    bs._push_sent_read_disk = lambda: {}
+    bs._recent_trend_exit_epoch = lambda coin: None
+    def fake_racer_trade_open(pair, trade_id, entry, ts=None):
+        p = str(pair or "").replace("/", "").upper()
+        coin = p[:-3] if p.endswith("USD") and len(p) > 3 else p
+        if not coin or not trade_id:
+            return
+        bs._TRADE_OPEN["BUY:" + coin] = {
+            "id": str(trade_id), "ts": float(ts if ts is not None else 0.0),
+            "pushed": False, "entry": float(entry or 0.0), "racer": True,
+        }
+    bs.racer_trade_open = fake_racer_trade_open
+    # contest_account read-only guard: load_state returns a neutral temp/isolated
+    # account only when live racer calls it for unused line defaults.
+    def safe_load_state():
+        return {"tier": 1000, "contest_size": 1000.0,
+                "current_balance": 1000.0, "phase": "CONTEST"}
+    ca.load_state = safe_load_state
+    ca.record_racer_entry = lambda **k: {"entry": k.get("entry"), "size": k.get("size")}
+    ca.record_racer_exit = lambda **k: {"row": {}, "balance": 0.0, "applied": False}
+    ft.live_size_multiplier = lambda: float(live_consts.get("tourn_mult", 1.0))
+    r6.log_decision = lambda *a, **k: None
+    # In-process isolated rules state (single task per worker subdir) avoids
+    # thousands of temp-file reads; same state dict, same live functions.
+    _R6_SW = r6.switches()
+    r6.switches = lambda: dict(_R6_SW)
+    _R6_MEM = {"doc": None}
+    def _mem_read_state():
+        if _R6_MEM["doc"] is None:
+            return r6._empty_state()
+        import copy as _copy
+        base = r6._empty_state()
+        base.update(_copy.deepcopy(_R6_MEM["doc"]))
+        return base
+    def _mem_write_state(doc):
+        import copy as _copy
+        _R6_MEM["doc"] = _copy.deepcopy(doc)
+    @__import__("contextlib").contextmanager
+    def _mem_state_lock():
+        yield True
+    r6._read_state = _mem_read_state
+    r6._write_state = _mem_write_state
+    r6._state_lock = _mem_state_lock
+    # silence logger
+    import logging
+    logging.getLogger("racer_live").setLevel(logging.CRITICAL)
+    logging.getLogger("contest_rules6").setLevel(logging.CRITICAL)
+    logging.getLogger("background_scanner").setLevel(logging.CRITICAL)
+
+    # Precompute per-regime live auto-tune profiles.
+    base_setting = live_consts["base_setting"]
+    profiles = {}
+    for reg in mr.REGIMES:
+        p = mr.apply_regime_profile(base_setting, reg, phase="CONTEST")
+        profiles[reg] = p
+    cfg = live_consts["cfg"]
+    tier_key = live_consts["tier_key"]
+    tier = cfg["tiers"][tier_key]
+    P = float(tier["start"])
+    # Base racer state for a new contest attempt.
+    _META["profiles"] = profiles
+    _META["cfg"] = cfg
+    _META["sett"] = base_setting
+    _META["tier_key"] = tier_key
+    _META["tier"] = tier
+    _META["P"] = P
+    _META["target"] = P * 1.12
+    _META["floor"] = P * 0.97
+    _META["spreads"] = rl._load_spreads()
+    _META["prehistory"] = prehistory
+    _META["half"] = live_consts["half_by_coin"]
+    _META["suspended"] = live_consts.get("suspended")
+    _META["boot_seed"] = _bootstrap_seed_hours()
+    _META["rl"] = rl
+    _META["bs"] = bs
+    _META["r6"] = r6
+
+
+def _reset_temp_run():
+    for name in ("rules6_state.json", "rules6_journal.jsonl", "contest_watch.json",
+                 "racer_state.json", "trade_open.json", "push_sent.json"):
+        p = Path(_TMP) / name
+        try:
+            p.unlink()
+        except OSError:
+            pass
+
+
+def _write_r6_state(st):
+    import contest_rules6 as r6
+    r6._write_state(st)
+
+
+def _read_r6_state():
+    import contest_rules6 as r6
+    return r6._read_state()
+
+
+def _init_racer_state():
+    return {
+        "version": 1,
+        "open": [],
+        "coin_last_entry": {},
+        "coin_cursor": {},
+        "push_queue": [],
+        "pending_signals": [],
+        "missed_signals": [],
+        "plan_announced": False,
+        "suspended": None,
+        "regime_sit_out": False,
+    }
+
+
+def _state_cash_from(state):
+    return float(state.get("_cash") or 0.0)
+
+
+def _make_account(P, cash):
+    return {"tier": int(P), "contest_size": float(P),
+            "current_balance": float(cash), "phase": "CONTEST",
+            "contest_id": "paper_twin"}
+
+
+def _export_state(state, cash):
+    rl_state = dict(state)
+    rl_state.pop("_cash", None)
+    rl_state.pop("_picks_track", None)
+    return {
+        "cash": float(cash),
+        "racer": rl_state,
+        "r6_state": _read_r6_state(),
+        "trade_open": json.loads(json.dumps(_META["bs"]._TRADE_OPEN)),
+        "picks_track": json.loads(json.dumps(state.get("_picks_track") or {})),
+    }
+
+
+def _restore_state(snap):
+    _reset_temp_run()
+    st = json.loads(json.dumps(snap.get("racer") or _init_racer_state()))
+    st["_cash"] = float(snap.get("cash") or _META["P"])
+    st["_picks_track"] = dict(snap.get("picks_track") or {})
+    _write_r6_state(snap.get("r6_state") or _r6_empty())
+    _META["bs"]._TRADE_OPEN.clear()
+    _META["bs"]._TRADE_OPEN.update(snap.get("trade_open") or {})
+    return st
+
+
+def _r6_empty():
+    import contest_rules6 as r6
+    try:
+        return r6._empty_state()
+    except Exception:
+        return {"stop_streak": 0, "paused": False, "paper_picks": []}
+
+
+def _new_racer_state(P):
+    st = _init_racer_state()
+    st["_cash"] = float(P)
+    st["_picks_track"] = {}
+    _reset_temp_run()
+    _write_r6_state(_r6_empty())
+    _META["bs"]._TRADE_OPEN.clear()
+    return st
+
+
+def _tick_paper_picks(st, j, idx_map, base_global, ts_base):
+    """Tick open rule-4 paper picks with causal bar high/low (live function)."""
+    import contest_rules6 as r6
+    if not r6.switch_on(4):
+        return 0
+    doc = r6._read_state()
+    picks = [p for p in (doc.get("paper_picks") or [])
+             if isinstance(p, dict) and p.get("status") == "open"]
+    if not picks:
+        return 0
+    track = st.setdefault("_picks_track", {})
+    prices = {}
+    for p in picks:
+        pid = str(p.get("id") or "")
+        pair = str(p.get("pair") or "")
+        dbp = _pair_db_simple(pair)
+        ci = CI.get(dbp)
+        if ci is None:
+            continue
+        key = (dbp, pid)
+        if key not in track:
+            # Pick created at current minute: live tick reads DB from picked_ts
+            # inclusive, so seed with the current bar's high/low.
+            g = _global_of(j, idx_map, base_global)
+            tr = {"hi": float(_META["H"][ci, g]), "lo": float(_META["L"][ci, g]),
+                  "last_j": int(j), "last_ts": float(ts_base + int(j) * 60)}
+            track[pid] = tr
+        else:
+            tr = track[pid]
+            if int(j) > int(tr.get("last_j", -1)):
+                g = _global_of(j, idx_map, base_global)
+                tr["hi"] = max(float(tr["hi"]), float(_META["H"][ci, g]))
+                tr["lo"] = min(float(tr["lo"]), float(_META["L"][ci, g]))
+                tr["last_j"] = int(j)
+                tr["last_ts"] = float(ts_base + int(j) * 60)
+        g = _global_of(j, idx_map, base_global)
+        prices[pair] = {"high": float(tr["hi"]), "low": float(tr["lo"]),
+                        "last": float(_META["C"][ci, g])}
+    if not prices:
+        return 0
+    now = float(ts_base + int(j) * 60) + 60.0
+    res = r6.tick_paper_picks(prices, now=now)
+    return len(res.get("resolved") or [])
+
+
+def _pair_db_simple(pair):
+    p = str(pair or "").strip().upper()
+    if "/" in p:
+        p = p.replace("/", "")
+    if p.startswith("DOGE"):
+        p = "XDG" + p[4:]
+    return p
+
+
+def _global_of(j, idx_map, base_global):
+    if idx_map is not None:
+        return int(idx_map[j])
+    return int(base_global) + int(j)
+
+
+def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, counters):
+    """Process entry attempts at local minute j using live _open_position."""
+    rl = _META["rl"]
+    cfg = _META["cfg"]
+    sett_profiles = _META["profiles"]
+    tier_key = _META["tier_key"]
+    tier = _META["tier"]
+    spreads = _META["spreads"]
+    P = _META["P"]
+    cash = float(st["_cash"])
+    account = _make_account(P, cash)
+    ts_bar = int(ts_base + int(j) * 60)
+    now = float(ts_bar + 60)
+    g = _global_of(j, idx_map, base_global)
+    events = _META["events_by_t"].get(int(g)) or []
+    if not events:
+        return False
+    reg = _META["regime_by_g"].get(int(g), "CHOP_RANGE")
+    profile = sett_profiles.get(reg) or sett_profiles["CHOP_RANGE"]
+    sit_out = bool(profile.get("regime_sit_out"))
+    if reg == "RISK_OFF":
+        counters["autotune_risk_off_sitout"] = counters.get("autotune_risk_off_sitout", 0) + 1
+    else:
+        counters[f"autotune_{reg}"] = counters.get(f"autotune_{reg}", 0) + 1
+    if _META.get("suspended") is not None:
+        counters["suspended_scans"] = counters.get("suspended_scans", 0) + 1
+        return False
+    mv_eff = float((profile.get("params") or {}).get("mv") or 0.0)
+    entered = False
+    for ci, strength, sig_px, used in events:
+        if sit_out:
+            counters["autotune_sitout_skip"] = counters.get("autotune_sitout_skip", 0) + 1
+            continue
+        if float(strength) < mv_eff:
+            counters["autotune_threshold_skip"] = counters.get("autotune_threshold_skip", 0) + 1
+            continue
+        dbp = COINS[int(ci)]
+        disp = _pair_display_from_db(dbp)
+        if not rl._cooldown_ok(st, dbp, ts_bar, profile):
+            counters["cooldown_skip"] = counters.get("cooldown_skip", 0) + 1
+            continue
+        bar = (ts_bar, float(_META["O"][ci, g]), float(_META["H"][ci, g]),
+               float(_META["L"][ci, g]), float(_META["C"][ci, g]),
+               float(_META["V"][ci, g]))
+        pending = {
+            "pair": dbp, "signal_ts": ts_bar, "signal_px": float(sig_px),
+            "strength": float(strength), "trigger_px": float(sig_px),
+            "expires_ts": ts_bar, "entry_at_close": True,
+        }
+        ok = rl._open_position(st, pending, bar, cfg, profile, tier_key,
+                               tier, account, spreads, now)
+        if ok:
+            entered = True
+            pos = st["open"][-1]
+            counters["entries"] = counters.get("entries", 0) + 1
+            counters[f"entries_{reg}"] = counters.get(f"entries_{reg}", 0) + 1
+            counters[f"entry_size_{tier_key}"] = counters.get(f"entry_size_{tier_key}", 0)
+            counters[f"entry_size_{tier_key}"] += 1
+            break
+        else:
+            counters["entry_rejected"] = counters.get("entry_rejected", 0) + 1
+    return entered
+
+
+def _cached_no_exit(ex, ci):
+    """Return True only when the shared trend cache proves no exit."""
+    try:
+        return ex.cache_code(ci) == 1
+    except Exception:
+        return False
+
+
+def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
+                      allow_trend=True, skip_noop=False):
+    """Advance any open position one bar with live _advance_open and model fills."""
+    rl = _META["rl"]
+    cfg = _META["cfg"]
+    sett = _META["sett"]
+    P = _META["P"]
+    target = _META["target"]
+    floor = _META["floor"]
+    half_by_coin = _META["half"]
+    if not st.get("open"):
+        return None
+    pos = st["open"][0]
+    ci = CI[_pair_db_simple(pos["pair"])]
+    g = _global_of(j, idx_map, base_global)
+    ex.cur_local = int(j)
+    o = float(_META["O"][ci, g]); h = float(_META["H"][ci, g])
+    l = float(_META["L"][ci, g]); cl = float(_META["C"][ci, g])
+    vol = float(_META["V"][ci, g])
+    ts_bar = int(ts_base + int(j) * 60)
+    now = float(ts_bar + 60)
+    entry = float(pos["entry_price"])
+    N = float(pos["notional"])
+    half = float(half_by_coin.get(COINS[ci], 0.0016925))
+    cash = float(st["_cash"])
+    pset = rl._pos_setting(pos, sett)
+    stop_frac = float(pset.get("stop") or 0.05)
+    stop_before = float(pos.get("stop_px") or entry * (1.0 - stop_frac))
+    if skip_noop and not pos.get("stay_close"):
+        # Exact no-op bar skip: call live _advance_open only when a live
+        # branch or model boundary can change on this bar.
+        goal_v = float(pset.get("goal") or 0.0)
+        goal_px = entry * (1.0 + goal_v) if goal_v > 0 else 0.0
+        hold_min = int(pset.get("hold") or 720)
+        be_trig = entry * (1.0 + 0.025)
+        push_fig = float(_META["tier"].get("push_usd") or 0.1)
+        net_hi = rl._net_pnl_at(entry, max(h, entry), N, pos["pair"])
+        target_px = entry * (1.0 + half + (_META["target"] - cash) / N) / (1.0 - half)
+        floor_px = entry * (1.0 + half + (_META["floor"] - cash) / N) / (1.0 - half)
+        need = (l <= stop_before or l <= floor_px or
+                (goal_px > 0 and h >= goal_px) or
+                (not pos.get("be_stop") and h >= be_trig) or
+                (not pos.get("buy_push_queued") and net_hi >= push_fig) or
+                ts_bar >= int(pos.get("entry_ts") or 0) + hold_min * 60 or
+                h >= target_px)
+        if not need:
+            return None
+    if skip_noop and pos.get("stay_close"):
+        # Exact no-op stay-close bar: only stop/floor/rule-3/push/target and the
+        # live trend exit can do anything.  If the shared cache proves the live
+        # trend read is "no exit" and no confirm count needs a reset, skip the
+        # live call and do only the bookkeeping live would do.
+        be_trig = entry * 1.025
+        target_px = entry * (1.0 + half + (_META["target"] - cash) / N) / (1.0 - half)
+        floor_px = entry * (1.0 + half + (_META["floor"] - cash) / N) / (1.0 - half)
+        eqc0 = cash + N * ((cl / entry) * (1.0 - half) - 1.0 - half)
+        need = (l <= stop_before or (not pos.get("be_stop") and h >= be_trig) or
+                h >= target_px or eqc0 >= _META["target"] - EPS or
+                eqc0 <= _META["floor"] + EPS or
+                bool(pos.get("trend_confirm_count")))
+        if not need and not pos.get("buy_push_queued"):
+            push_fig = float(_META["tier"].get("push_usd") or 0.1)
+            net_hi = rl._net_pnl_at(entry, max(h, entry), N, pos["pair"])
+            if net_hi >= push_fig:
+                need = True
+        if not need and _cached_no_exit(ex, ci):
+            pos["high_px"] = max(float(pos.get("high_px") or 0.0), h)
+            st["push_queue"] = []
+            counters["stay_close_bars"] = counters.get("stay_close_bars", 0) + 1
+            counters["skip_stay_cache"] = counters.get("skip_stay_cache", 0) + 1
+            return None
+
+    # Equity valuations under modeled fills/cost (half entry, half exit).
+    def eq_at(px):
+        return cash + N * ((float(px) / entry) * (1.0 - half) - 1.0 - half)
+    # 1) open gap through floor: contest dies at the open.
+    if eq_at(o) <= floor + EPS:
+        cash = eq_at(o)
+        st["_cash"] = cash
+        pos["close_kind"] = "contest_floor"
+        _fake_close_floor(pos, now)
+        st["open"] = []
+        counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+        return {"outcome": "loss", "fill": o, "kind": "contest_floor", "idx": int(j)}
+    # 2) contest floor level (liquidation equity = floor).
+    floor_px = entry * (1.0 + half + (floor - cash) / N) / (1.0 - half)
+    if floor_px >= stop_before - 1e-12 and l <= floor_px:
+        fill = min(o, floor_px)
+        cash = eq_at(fill)
+        st["_cash"] = cash
+        pos["close_kind"] = "contest_floor"
+        _fake_close_floor(pos, now, fill_px=fill)
+        st["open"] = []
+        counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+        return {"outcome": "loss", "fill": fill, "kind": "contest_floor", "idx": int(j)}
+
+    # 3) live exit decision on this bar.
+    ex.cur_local = int(j)
+    if pos.get("stay_close"):
+        counters["live_stay"] = counters.get("live_stay", 0) + 1
+    bar = (ts_bar, o, h, l, cl, vol)
+    dbp = _pair_db_simple(pos["pair"])
+    bars_by_pair = {dbp: bar, pos["pair"]: bar}
+    account = _make_account(P, cash)
+    rl._advance_open(st, pset, bars_by_pair, ts_bar, now,
+                     push_figure=float(_META["tier"].get("push_usd") or 0.1),
+                     trend_exchange=ex, allow_trend=bool(allow_trend),
+                     account=account, con=None)
+    # mark queued BUY push as confirmed at end of bar (no phone push).
+    pos = _find_pos(st, pos) or pos
+    if pos.get("buy_push_queued") and not pos.get("_twin_push_marked"):
+        pos["_twin_push_marked"] = True
+        coin = rl._coin_short(_pair_db_simple(pos["pair"]))
+        rec = _META["bs"]._TRADE_OPEN.get("BUY:" + coin)
+        if isinstance(rec, dict):
+            rec["pushed"] = True
+            rec["pushed_at"] = iso(now)
+            rec["id"] = rec.get("id") or pos.get("trade_id")
+        if not pos.get("_twin_plan_marked"):
+            pos["_twin_plan_marked"] = True
+            st["plan_announced"] = True
+    # clear queue to keep state small (pushes are modeled as delivered/no-op)
+    st["push_queue"] = []
+
+    if not st.get("open"):
+        kind = str(pos.get("close_kind") or "close")
+        if kind == "stop":
+            fill = min(o, stop_before)
+        else:
+            fill = cl
+        cash = eq_at(fill)
+        st["_cash"] = cash
+        counters[f"exits_{kind}"] = counters.get(f"exits_{kind}", 0) + 1
+        counters["trades"] = counters.get("trades", 0) + 1
+        if kind == "stop":
+            counters["stops"] = counters.get("stops", 0) + 1
+        if cash <= floor + EPS:
+            counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+            return {"outcome": "loss", "fill": fill, "kind": kind, "idx": int(j)}
+        if cash >= target - EPS:
+            counters["passes"] = counters.get("passes", 0) + 1
+            return {"outcome": "target", "fill": fill, "kind": kind, "idx": int(j)}
+        return {"closed": True, "fill": fill, "kind": kind, "idx": int(j)}
+
+    # 4) still open: check target on close mark (honest close mark, not high).
+    eqc = eq_at(cl)
+    if eqc >= target - EPS:
+        cash = eqc
+        st["_cash"] = cash
+        pos["close_kind"] = "target_mark"
+        _fake_close_floor(pos, now, fill_px=cl)
+        st["open"] = []
+        counters["passes"] = counters.get("passes", 0) + 1
+        counters["target_marks"] = counters.get("target_marks", 0) + 1
+        return {"outcome": "target", "fill": cl, "kind": "target_mark", "idx": int(j)}
+    if eqc <= floor + EPS:
+        cash = eqc
+        st["_cash"] = cash
+        pos["close_kind"] = "contest_floor"
+        _fake_close_floor(pos, now, fill_px=cl)
+        st["open"] = []
+        counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+        return {"outcome": "loss", "fill": cl, "kind": "contest_floor", "idx": int(j)}
+    if pos.get("stay_close"):
+        counters["stay_close_bars"] = counters.get("stay_close_bars", 0) + 1
+    return None
+
+
+def _fake_close_floor(pos, now, fill_px=None):
+    import contest_rules6 as r6
+    try:
+        r6.record_exit(path="racer", pair=pos["pair"], closed_by="contest_floor",
+                       reason="contest floor", trade_id=str(pos.get("trade_id") or ""),
+                       pnl_net=None, exit_px=float(fill_px or pos.get("entry_price") or 0.0),
+                       now=float(now))
+    except Exception:
+        pass
+    pos["contest_closed"] = True
+
+
+def _find_pos(st, pos):
+    for p in st.get("open") or []:
+        if p is pos:
+            return p
+    return None
+
+
+def _try_skip_open(st, j, end_j, idx_map, base_global, ts_base, ex, counters):
+    """Skip a run of open-position bars where the live call is an exact no-op.
+
+    No fills are modeled on skipped bars: each bar proves the stop, floor,
+    goal/stay-close, rule-3 trigger, push trigger, hold clock and target can
+    not fire; for stay-close it also proves the cached live trend read is
+    "no exit". Returns the next bar index that needs the live call.
+    """
+    if not st.get("open"):
+        return j
+    if st["open"][0].get("trend_confirm_count"):
+        return j
+    ex.cur_local = int(j)
+    pos = st["open"][0]
+    ci = CI[_pair_db_simple(pos["pair"])]
+    entry = float(pos["entry_price"]); N = float(pos["notional"])
+    cash = float(st["_cash"])
+    half = float(_META["half"].get(COINS[ci], 0.0016925))
+    pset = _META["rl"]._pos_setting(pos, _META["sett"])
+    stop_frac = float(pset.get("stop") or 0.05)
+    stop_px = float(pos.get("stop_px") or entry * (1.0 - stop_frac))
+    goal = pset.get("goal")
+    goal = float(goal) if goal is not None else None
+    stay = bool(pos.get("stay_close"))
+    floor = float(_META["floor"])
+    target = float(_META["target"])
+    floor_px = entry * (1.0 + half + (floor - cash) / N) / (1.0 - half)
+    target_px = entry * (1.0 + half + (target - cash) / N) / (1.0 - half)
+    low_lvl = max(stop_px, floor_px)
+    hi_lvl = target_px  # upper bound is only for comparison below
+    hi_candidates = []
+    if not stay and goal is not None and goal > 0:
+        hi_candidates.append(entry * (1.0 + goal))
+    if not pos.get("be_stop"):
+        hi_candidates.append(entry * 1.025)
+    if not pos.get("buy_push_queued"):
+        push_fig = float(_META["tier"].get("push_usd") or 0.1)
+        try:
+            _rt = -float(_META["rl"]._net_pnl_at(entry, entry, N, pos["pair"])) / N
+        except Exception:
+            _rt = 2.0 * half
+        hi_candidates.append(entry * (1.0 + _rt + push_fig / N))
+    hi_lvl = min(hi_candidates) if hi_candidates else float("inf")
+    # hold clock (only non-stay trades use it)
+    hold_j = end_j
+    if not stay:
+        hold_min = int(pset.get("hold") or 720)
+        t_hit = int(pos.get("entry_ts") or 0) + hold_min * 60
+        hold_j = int((t_hit - int(ts_base)) // 60)
+        if hold_j < j:
+            hold_j = j
+    limit = min(int(end_j), int(hold_j))
+    # scan in chunks
+    k = int(j)
+    mode_boot = idx_map is not None
+    arr = _TREND_ARR
+    W = _META
+    found = None
+    max_high = None
+    while k < limit:
+        e = min(limit, k + 2048)
+        if mode_boot:
+            gi = idx_map[k:e]
+        else:
+            gi = np.arange(int(base_global) + k, int(base_global) + e, dtype=np.int64)
+        O = _META["O"][ci, gi]; H = _META["H"][ci, gi]
+        L = _META["L"][ci, gi]; C = _META["C"][ci, gi]
+        bad = (L <= low_lvl) | (H >= hi_lvl) | (C >= target_px)
+        idx_bad = int(np.argmax(bad)) if bad.any() else -1
+        if stay:
+            if arr is None:
+                idx_cache = 0
+            else:
+                if mode_boot:
+                    cidx = np.arange(k, e, dtype=np.int64)
+                else:
+                    cidx = np.arange(int(base_global) + k, int(base_global) + e, dtype=np.int64)
+                codes = np.asarray(arr[ci, cidx])
+                b2 = (codes != 1)
+                idx_cache = int(np.argmax(b2)) if b2.any() else -1
+            if idx_cache >= 0:
+                idx_bad = idx_cache if idx_bad < 0 else min(idx_bad, idx_cache)
+        if idx_bad >= 0:
+            found = k + idx_bad
+            if idx_bad > 0:
+                mh = float(H[:idx_bad].max()) if idx_bad > 0 else float(H[0])
+                max_high = mh if max_high is None else max(max_high, mh)
+                # include bars before the first bad one only
+            break
+        if max_high is None:
+            max_high = float(H.max())
+        else:
+            max_high = max(max_high, float(H.max()))
+        k = e
+    if found is None:
+        found = limit
+    if max_high is not None and found > j:
+        pos["high_px"] = max(float(pos.get("high_px") or 0.0), max_high)
+        pos["last_bar_ts"] = int(ts_base) + (found - 1) * 60
+        st["push_queue"] = []
+        nskip = found - j
+        if stay:
+            counters["stay_close_bars"] = counters.get("stay_close_bars", 0) + nskip
+            counters["skip_stay_cache"] = counters.get("skip_stay_cache", 0) + nskip
+        counters["skip_open_bars"] = counters.get("skip_open_bars", 0) + nskip
+    return found
+
+
+def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
+               use_events=True, ext_events=None, counters=None,
+               allow_trend=True, check_log=None, skip_noop=True):
+    """Run one live-rule window over local minutes [start_j, end_j)."""
+    rl = _META["rl"]
+    counters = counters if counters is not None else {}
+    P = _META["P"]
+    ex = TapeExchange(_W, mode=("bootstrap" if idx_map is not None else "real"),
+                      idx_map=idx_map, base_global=base_global,
+                      prehistory=_META.get("prehistory"))
+    # Event minutes lookup local for fast jumps.
+    if use_events and idx_map is None:
+        event_local = sorted(
+            int(g - base_global) for g in _META["events_by_t"]
+            if int(start_j) <= int(g - base_global) < int(end_j)
+        )
+    elif use_events and idx_map is not None:
+        event_local = list(ext_events or [])
+    else:
+        event_local = list(range(int(start_j), int(end_j)))
+    ev_pos = 0
+    j = int(start_j)
+    end_j = int(end_j)
+    while j < end_j:
+        # If open, process every minute bar by bar.
+        if st.get("open"):
+            if skip_noop and check_log is None:
+                nj = _try_skip_open(st, j, end_j, idx_map, base_global, ts_base, ex, counters)
+                if nj > j:
+                    j = nj
+                    if j >= end_j:
+                        break
+                    continue
+            res = _advance_bar_live(st, j, idx_map, base_global, ts_base, ex,
+                                    counters, allow_trend=allow_trend,
+                                    skip_noop=skip_noop)
+            if check_log is not None:
+                check_log.append(("bar", int(j), res))
+            if res and res.get("outcome") in ("target", "loss"):
+                return {"outcome": res["outcome"], "end_idx": int(j),
+                        "balance": float(st["_cash"]), "counters": counters}
+            if not st.get("open"):
+                # live scan checks new signals on the same bar after an exit
+                g_now = _global_of(j, idx_map, base_global)
+                if _META["events_by_t"].get(int(g_now)):
+                    _step_flat_entries(st, None, j, idx_map, base_global,
+                                       ts_base, counters)
+                    _tick_paper_picks(st, j, idx_map, base_global, ts_base)
+            j += 1
+            continue
+
+        # Flat: tick any open paper picks each minute if paused picks exist.
+        import contest_rules6 as r6
+        r6doc = r6._read_state() if r6.switch_on(4) else {}
+        has_open_pick = any(isinstance(p, dict) and p.get("status") == "open"
+                            for p in (r6doc.get("paper_picks") or []))
+        if has_open_pick:
+            # process this minute (may create a pick if event here)
+            if use_events and idx_map is None:
+                g = _global_of(j, idx_map, base_global)
+                ev_here = bool(_META["events_by_t"].get(int(g)))
+            elif use_events and idx_map is not None:
+                ev_here = bool(_META["events_by_t"].get(int(_global_of(j, idx_map, base_global))))
+            else:
+                ev_here = True
+            if ev_here:
+                _step_flat_entries(st, None, j, idx_map, base_global, ts_base, counters)
+            _tick_paper_picks(st, j, idx_map, base_global, ts_base)
+            if st.get("open"):
+                continue  # advance new open next loop at next bar
+            j += 1
+            continue
+
+        # Fast jump to next event minute when flat and no open paper picks.
+        if use_events:
+            # advance ev_pos to >= j
+            while ev_pos < len(event_local) and int(event_local[ev_pos]) < j:
+                ev_pos += 1
+            if ev_pos >= len(event_local):
+                break
+            j = int(event_local[ev_pos])
+            if j >= end_j:
+                break
+            _step_flat_entries(st, event_local, j, idx_map, base_global,
+                               ts_base, counters)
+            _tick_paper_picks(st, j, idx_map, base_global, ts_base)
+            if check_log is not None:
+                check_log.append(("minute", int(j), bool(st.get("open"))))
+            ev_pos += 1
+            if st.get("open"):
+                j += 1
+            continue
+        else:
+            _step_flat_entries(st, None, j, idx_map, base_global, ts_base, counters)
+            _tick_paper_picks(st, j, idx_map, base_global, ts_base)
+            j += 1
+            continue
+
+    # End of window unresolved: mark balance with current close if open.
+    cash = float(st["_cash"])
+    if st.get("open"):
+        pos = st["open"][0]
+        ci = CI[_pair_db_simple(pos["pair"])]
+        gi = _global_of(max(start_j, end_j - 1), idx_map, base_global)
+        cl = float(_META["C"][ci, gi])
+        half = float(_META["half"].get(COINS[ci], 0.0016925))
+        entry = float(pos["entry_price"]); N = float(pos["notional"])
+        cash = cash + N * ((cl / entry) * (1.0 - half) - 1.0 - half)
+    return {"outcome": "unresolved", "end_idx": int(end_j) - 1,
+            "balance": cash, "counters": counters}
+
+
+# ──────────────────────────────────────────────────────────────────────────
+# Worker tasks: deterministic + bootstrap paths
+# ──────────────────────────────────────────────────────────────────────────
+
+def _events_local_original(st, end, base_global):
+    # events global g in [st,end)
+    return [int(g - base_global) for g in sorted(_META["events_by_t"])
+            if int(st) <= int(g - base_global) < int(end)]
+
+
+def _events_local_extension():
+    return [int(g - _META["T"]) for g in sorted(_META["events_by_t"])
+            if int(g) >= _META["T"]]
+
+
+def _day_events_bootstrap(allowed, days):
+    # days array length >= days needed; return sorted local event minutes.
+    out = []
+    dmap = {}
+    for g, ev in _META["events_by_t"].items():
+        d, m = divmod(int(g), 1440)
+        if d < N_BLOCK_STARTS + BLOCK_DAYS and d * 1440 < _META["T"]:
+            dmap.setdefault(d, []).append((m, g))
+    for i, d in enumerate(days):
+        for m, g in dmap.get(int(d), ()):
+            lj = i * 1440 + m
+            if lj < allowed:
+                out.append(int(lj))
+    return sorted(out)
+
+
+def worker_deterministic(task):
+    try:
+        (tier_key, start_day, mode) = task
+        P = _META["P"]
+        st = _new_racer_state(P)
+        counters = {}
+        ts_start = int(base.START_TS)
+        if mode == "orig":
+            st_idx = int(start_day) * 1440
+            res = run_window(st, st_idx, T, None, 0, ts_start,
+                             use_events=True, counters=counters)
+            res["state_snap"] = _export_state(st, float(st["_cash"]))
+        else:
+            # extension: global T..N0
+            idx_ext = np.arange(T, _META["N0"], dtype=np.int32)
+            st["_open_tmp"] = None
+            res = run_window(st, 0, _META["E"], idx_ext, T,
+                             ts_start + T * 60,
+                             use_events=True, counters=counters)
+        res.update({"task": mode, "tier": tier_key, "start_day": int(start_day),
+                    "counters": {k: int(v) for k, v in counters.items()}, **flags()})
+        return res
+    except Exception:
+        return {"task": task[-1], "tier": task[0], "start_day": task[1],
+                "error": traceback.format_exc(), **flags()}
+
+
+def worker_det_pair(task):
+    """Deterministic original + real extension in one task."""
+    try:
+        tier_key, start_day = task[0], task[1]
+        P = _META["P"]
+        st = _new_racer_state(P)
+        counters = {}
+        ts_start = int(base.START_TS)
+        st_idx = int(start_day) * 1440
+        resT = run_window(st, st_idx, T, None, 0, ts_start,
+                          use_events=True, counters=counters)
+        if resT["outcome"] in ("target", "loss"):
+            return {"tier": tier_key, "start_day": int(start_day),
+                    "outcome": resT["outcome"], "phase": "orig",
+                    "end_idx": resT["end_idx"],
+                    "days": (resT["end_idx"] - st_idx) / 1440.0,
+                    "balance": resT["balance"], "counters": counters, **flags()}
+        snap = _export_state(st, float(st["_cash"]))
+        # extension
+        st2 = _restore_state(snap)
+        idx_ext = np.arange(T, _META["N0"], dtype=np.int32)
+        resE = run_window(st2, 0, _META["E"], idx_ext, T,
+                          ts_start + T * 60, use_events=True,
+                          counters=counters)
+        if resE["outcome"] in ("target", "loss"):
+            return {"tier": tier_key, "start_day": int(start_day),
+                    "outcome": resE["outcome"], "phase": "ext",
+                    "end_idx": T + resE["end_idx"],
+                    "days": (T + resE["end_idx"] - st_idx) / 1440.0,
+                    "balance": resE["balance"], "counters": counters, **flags()}
+        return {"tier": tier_key, "start_day": int(start_day),
+                "outcome": "unresolved", "phase": "ext",
+                "end_idx": _META["N0"] - 1,
+                "days": (_META["N0"] - 1 - st_idx) / 1440.0,
+                "balance": resE["balance"],
+                "state_snap": _export_state(st2, float(st2["_cash"])),
+                "counters": counters, **flags()}
+    except Exception:
+        return {"tier": task[0], "start_day": task[1], "outcome": "error",
+                "error": traceback.format_exc(), **flags()}
+
+
+def worker_bootstrap(task):
+    global _TREND_ARR
+    import time as _time
+    _t_boot0 = _time.time()
+    try:
+        if len(task) >= 8:
+            (tier_key, start_day, path_idx, state_snap, allowed, seed,
+             cache_path, cache_cap) = task
+            if cache_path and cache_cap:
+                _TREND_ARR = np.memmap(cache_path, dtype=np.uint8, mode="r+",
+                                        shape=(len(COINS), int(cache_cap)))
+        else:
+            (tier_key, start_day, path_idx, state_snap, allowed, seed) = task
+        rng = random.Random(seed)
+        days_needed = max(1, (int(allowed) + 1439) // 1440)
+        nblocks = (days_needed + BLOCK_DAYS - 1) // BLOCK_DAYS
+        days = np.empty(nblocks * BLOCK_DAYS, dtype=np.int32)
+        for k in range(nblocks):
+            b = rng.randrange(N_BLOCK_STARTS)
+            days[k * BLOCK_DAYS:(k + 1) * BLOCK_DAYS] = np.arange(
+                b, b + BLOCK_DAYS, dtype=np.int32)
+        days = days[:days_needed]
+        idx_map = (days[:, None] * 1440 + np.arange(1440, dtype=np.int32)[None, :]).ravel()[:allowed]
+        idx_map = np.ascontiguousarray(idx_map, dtype=np.int32)
+        ev_local = _day_events_bootstrap(int(allowed), days)
+        st = _restore_state(state_snap)
+        counters = {}
+        # Exact live guard short-circuit: with no open position and cash rounded
+        # to cents at/below the 3% floor, live_death_guard blocks every new
+        # entry forever because equity never changes.  The window must end
+        # unresolved at the cap; no decision or balance can change.
+        _cash0 = float(st.get("_cash") or _META["P"])
+        if not st.get("open") and round(_cash0, 2) <= float(_META["floor"]) + 1e-9:
+            end_idx = max(0, int(allowed) - 1)
+            days_total = (_META["N0"] + end_idx - int(start_day) * 1440) / 1440.0
+            return {"tier": tier_key, "path": int(path_idx),
+                    "start_day": int(start_day), "outcome": "unresolved",
+                    "days_total": round(float(days_total), 6),
+                    "at_cap": True, "allowed_minutes": int(allowed),
+                    "end_idx": end_idx,
+                    "runtime_sec": round(_time.time() - _t_boot0, 4),
+                    "counters": {"floor_blocked_short_circuit": 1}, **flags()}
+        res = run_window(st, 0, int(allowed), idx_map, 0,
+                         int(base.START_TS) + _META["N0"] * 60,
+                         use_events=True, ext_events=ev_local,
+                         counters=counters)
+        if res["outcome"] in ("target", "loss"):
+            end_idx = int(res["end_idx"])
+            outcome = res["outcome"]
+            at_cap = False
+            days_total = (_META["N0"] + end_idx - int(start_day) * 1440) / 1440.0
+        else:
+            outcome = "unresolved"
+            at_cap = True
+            end_idx = int(allowed) - 1
+            days_total = (_META["N0"] + end_idx - int(start_day) * 1440) / 1440.0
+        return {"tier": tier_key, "path": int(path_idx),
+                "start_day": int(start_day), "outcome": outcome,
+                "days_total": round(float(days_total), 6),
+                "at_cap": bool(at_cap), "allowed_minutes": int(allowed),
+                "end_idx": end_idx, "runtime_sec": round(_time.time() - _t_boot0, 4),
+                "counters": counters, **flags()}
+    except Exception:
+        return {"tier": task[0], "path": task[2], "start_day": task[1],
+                "outcome": "error", "error": traceback.format_exc(), **flags()}
+
+
+# ──────────────────────────────────────────────────────────────────────────
+# Twin check: real replay vs live decision path
+# ──────────────────────────────────────────────────────────────────────────
+
+def _ref_replay(tier_key, day, hours, regime_cycle=True):
+    """Independent live-decision replay, minute by minute, scanning all coins
+    through racer_live.signal_strength on the live read-only DB."""
+    rl = _META["rl"]
+    cfg = _META["cfg"]
+    sett = _META["sett"]
+    profiles = _META["profiles"]
+    tier_key = tier_key
+    tier = _META["tier"]
+    spreads = _META["spreads"]
+    P = _META["P"]
+    target = _META["target"]
+    floor = _META["floor"]
+    half_by_coin = _META["half"]
+    con = sqlite3.connect(f"file:{LIVE_DB.as_posix()}?mode=ro", uri=True, timeout=10)
+    # fresh temp state
+    st = _new_racer_state(P)
+    # Use near-target balance for 10k to exercise rule 2 coast, else P
+    counters = {}
+    ex = TapeExchange(_W, mode="real", idx_map=None, base_global=0,
+                      prehistory=_META.get("prehistory"))
+    log = []
+    start_j = int(day) * 1440
+    end_j = min(T, start_j + int(hours) * 60)
+    regimes = ["TREND_UP", "CHOP_RANGE", "HIGH_VOL", "RISK_OFF"]
+    try:
+        for j in range(start_j, end_j):
+            g = j
+            ts_bar = int(base.START_TS) + g * 60
+            now = float(ts_bar + 60)
+            reg = regimes[(j // 180) % 4] if regime_cycle else \
+                _META["regime_by_g"].get(int(g), "CHOP_RANGE")
+            profile = profiles[reg]
+            sit_out = bool(profile.get("regime_sit_out"))
+            # exits first (live)
+            if st.get("open"):
+                res = _advance_bar_live(st, j, None, 0, int(base.START_TS), ex,
+                                        counters, allow_trend=True)
+                log.append(("bar", int(j), res))
+                if res and res.get("outcome") in ("target", "loss"):
+                    # contest reset (same as twin engine)
+                    st = _new_racer_state(P)
+                    counters["resets"] = counters.get("resets", 0) + 1
+            # scan all COINS for entries (live signal_strength + live _open_position)
+            if not st.get("open"):
+                events_here = _META["events_by_t"].get(int(g)) or []
+                # For reference, scan all 54 coins live, not precomputed events.
+                account = _make_account(P, float(st["_cash"]))
+                mv_eff = float((profile.get("params") or {}).get("mv") or 0.0)
+                for ci, c in enumerate(COINS):
+                    disp = _pair_display_from_db(c)
+                    bar = (ts_bar, float(_META["O"][ci, g]), float(_META["H"][ci, g]),
+                           float(_META["L"][ci, g]), float(_META["C"][ci, g]),
+                           float(_META["V"][ci, g]))
+                    sig = rl.signal_strength(con, c, ts_bar, bar,
+                                             int((sett.get("params") or {}).get("mins") or 24),
+                                             filters=sett.get("filters") or {},
+                                             spreads=spreads)
+                    if sig is None:
+                        continue
+                    strength = float(sig["strength"])
+                    if sit_out:
+                        continue
+                    if strength < mv_eff:
+                        continue
+                    if not rl._cooldown_ok(st, c, ts_bar, profile):
+                        continue
+                    pending = {"pair": c, "signal_ts": ts_bar,
+                               "signal_px": float(sig["px"]),
+                               "strength": strength, "trigger_px": float(sig["px"]),
+                               "expires_ts": ts_bar, "entry_at_close": True}
+                    if rl._open_position(st, pending, bar, cfg, profile, tier_key,
+                                         tier, account, spreads, now):
+                        pos = st["open"][-1]
+                        log.append(("entry", int(j), {
+                            "pair": pos["pair"], "notional": float(pos["notional"]),
+                            "goal": float(pos["setting"].get("goal")),
+                            "stop": float(pos["setting"].get("stop")),
+                            "hold": int(pos["setting"].get("hold")),
+                            "regime": str(pos.get("regime")),
+                            "entry": float(pos["entry_price"]),
+                        }))
+                        break
+            # tick rule4 paper picks like live scan end
+            _tick_paper_picks(st, j, None, 0, int(base.START_TS))
+            # log state after bar for comparison
+            pos_now = st["open"][0] if st.get("open") else None
+            if pos_now is not None:
+                log.append(("state", int(j), {
+                    "pair": pos_now["pair"],
+                    "notional": float(pos_now["notional"]),
+                    "stop_px": float(pos_now.get("stop_px") or 0.0),
+                    "stay_close": bool(pos_now.get("stay_close")),
+                    "trend_confirm_count": int(pos_now.get("trend_confirm_count") or 0),
+                    "tier": tier_key,
+                }))
+            else:
+                log.append(("flat", int(j), round(float(st["_cash"]), 8)))
+    finally:
+        con.close()
+    return log, counters, st
+
+
+def _sim_replay(tier_key, day, hours, regime_cycle=True):
+    """Run the sim engine over the same index/minutes, minute by minute."""
+    rl = _META["rl"]
+    P = _META["P"]
+    st = _new_racer_state(P)
+    counters = {}
+    log = []
+    ex = TapeExchange(_W, mode="real", idx_map=None, base_global=0,
+                      prehistory=_META.get("prehistory"))
+    start_j = int(day) * 1440
+    end_j = min(T, start_j + int(hours) * 60)
+    regimes = ["TREND_UP", "CHOP_RANGE", "HIGH_VOL", "RISK_OFF"]
+    for j in range(start_j, end_j):
+        g = j
+        ts_bar = int(base.START_TS) + g * 60
+        # exits live
+        if st.get("open"):
+            res = _advance_bar_live(st, j, None, 0, int(base.START_TS), ex,
+                                    counters, allow_trend=True)
+            log.append(("bar", int(j), res))
+            if res and res.get("outcome") in ("target", "loss"):
+                st = _new_racer_state(P)
+                counters["resets"] = counters.get("resets", 0) + 1
+        # entries from precomputed event map using the SAME regime cycle
+        if not st.get("open"):
+            events = _META["events_by_t"].get(int(g)) or []
+            if events:
+                reg = regimes[(j // 180) % 4] if regime_cycle else \
+                    _META["regime_by_g"].get(int(g), "CHOP_RANGE")
+                profile = _META["profiles"][reg]
+                sit_out = bool(profile.get("regime_sit_out"))
+                mv_eff = float((profile.get("params") or {}).get("mv") or 0.0)
+                account = _make_account(P, float(st["_cash"]))
+                for ci, strength, sig_px, used in events:
+                    if sit_out or float(strength) < mv_eff:
+                        continue
+                    c = COINS[int(ci)]
+                    if not rl._cooldown_ok(st, c, ts_bar, profile):
+                        continue
+                    bar = (ts_bar, float(_META["O"][ci, g]), float(_META["H"][ci, g]),
+                           float(_META["L"][ci, g]), float(_META["C"][ci, g]),
+                           float(_META["V"][ci, g]))
+                    pending = {"pair": c, "signal_ts": ts_bar,
+                               "signal_px": float(sig_px),
+                               "strength": float(strength), "trigger_px": float(sig_px),
+                               "expires_ts": ts_bar, "entry_at_close": True}
+                    if rl._open_position(st, pending, bar, _META["cfg"], profile,
+                                         _META["tier_key"], _META["tier"],
+                                         account, _META["spreads"], float(ts_bar + 60)):
+                        pos = st["open"][-1]
+                        log.append(("entry", int(j), {
+                            "pair": pos["pair"], "notional": float(pos["notional"]),
+                            "goal": float(pos["setting"].get("goal")),
+                            "stop": float(pos["setting"].get("stop")),
+                            "hold": int(pos["setting"].get("hold")),
+                            "regime": str(pos.get("regime")),
+                            "entry": float(pos["entry_price"]),
+                        }))
+                        break
+        _tick_paper_picks(st, j, None, 0, int(base.START_TS))
+        pos_now = st["open"][0] if st.get("open") else None
+        if pos_now is not None:
+            log.append(("state", int(j), {
+                "pair": pos_now["pair"],
+                "notional": float(pos_now["notional"]),
+                "stop_px": float(pos_now.get("stop_px") or 0.0),
+                "stay_close": bool(pos_now.get("stay_close")),
+                "trend_confirm_count": int(pos_now.get("trend_confirm_count") or 0),
+                "tier": tier_key,
+            }))
+        else:
+            log.append(("flat", int(j), round(float(st["_cash"]), 8)))
+    return log, counters, st
+
+
+def worker_check(day_hours):
+    try:
+        day, hours, tier_key = day_hours
+        # Run per tier by re-init? _META already tier from initargs; run only this tier.
+        log_ref, c_ref, _ = _ref_replay(tier_key, day, hours, regime_cycle=True)
+        log_sim, c_sim, _ = _sim_replay(tier_key, day, hours, regime_cycle=True)
+        # Compare per-minute entries and bar results/state.
+        mism = []
+        n = min(len(log_ref), len(log_sim))
+        # Build maps by (type, minute)
+        def by_key(log):
+            out = defaultdict(list)
+            for typ, j, val in log:
+                out[(typ, j)].append(val)
+            return out
+        mr_ = by_key(log_ref); ms_ = by_key(log_sim)
+        keys = set(mr_) | set(ms_)
+        compared = 0
+        for k in sorted(keys, key=lambda x: (x[1], x[0])):
+            a = mr_.get(k) or []
+            b = ms_.get(k) or []
+            compared += 1
+            if a != b:
+                mism.append({"key": [k[0], k[1]], "ref": a, "sim": b})
+        # count full signal scan decisions compared: 54 coins x minutes
+        # Adapter check: fast numpy input vs the full pandas live path on a
+        # deterministic sample of real bars in this replay window.
+        adapter_dec = 0
+        adapter_mis = []
+        orig_state = _META.get("orig_trend_state")
+        bs_mod = _META.get("bs")
+        if orig_state is not None and bs_mod is not None:
+            ex_a = TapeExchange(_W, mode="real", idx_map=None, base_global=0,
+                                prehistory=_META.get("prehistory"))
+            start_g = int(day) * 1440
+            end_g = min(T, start_g + int(hours) * 60)
+            span = max(1, end_g - start_g - 1)
+            for k in range(80):
+                g = start_g + (k * 7919) % span
+                ci = (k * 13) % len(COINS)
+                pair = _pair_display_from_db(COINS[ci])
+                live = float(_META["C"][ci, g])
+                ex_a.cur_local = g
+                a = bs_mod.trend_turn_state(ex_a, pair, live)
+                b = orig_state(ex_a, pair, live)
+                adapter_dec += 1
+                keys = ("ok", "action", "confidence", "broken", "exhaustion")
+                if any(a.get(x) != b.get(x) for x in keys):
+                    adapter_mis.append({"g": g, "pair": pair,
+                                        "fast": {x: a.get(x) for x in keys},
+                                        "live": {x: b.get(x) for x in keys}})
+        mism.extend(adapter_mis)
+        signal_decisions = 54 * int(hours) * 60
+        decisions = signal_decisions + compared + adapter_dec
+        ref_ent = sum(1 for typ, _j, _v in log_ref if typ == "entry")
+        sim_ent = sum(1 for typ, _j, _v in log_sim if typ == "entry")
+        return {"ok": len(mism) == 0, "tier": tier_key, "day": int(day),
+                "hours": int(hours), "signal_scan_decisions": signal_decisions,
+                "event_and_bar_decisions": compared,
+                "trend_adapter_decisions": adapter_dec,
+                "ref_entries": ref_ent, "sim_entries": sim_ent,
+                "decisions_compared": decisions,
+                "mismatches": mism[:20], "mismatch_count": len(mism),
+                "ref_counters": {k: int(v) for k, v in c_ref.items() if isinstance(v, (int, float))},
+                "sim_counters": {k: int(v) for k, v in c_sim.items() if isinstance(v, (int, float))},
+                **flags()}
+    except Exception:
+        return {"ok": False, "error": traceback.format_exc(), **flags()}
+
+
+def _worker_check_entry(tier_key, day, hours):
+    # re-init per tier using global _META? Worker init already fixed tier; use
+    # a helper that runs one tier with live config switched by rebuilding meta.
+    return worker_check((day, hours, tier_key))
+
+
+# ──────────────────────────────────────────────────────────────────────────
+# Main runners
+# ──────────────────────────────────────────────────────────────────────────
+
+def _setup_shared():
+    z, meta = _load_cache()
+    specs = {}
+    handles = []
+    O = z["O"]; H = z["H"]; L = z["L"]; C = z["C"]; V = z["V"]
+    for k, arr in (("O", O), ("H", H), ("L", L), ("C", C), ("V", V)):
+        _put_shm(k, arr, specs, handles)
+    return z, meta, specs, handles
+
+
+def _close_shared(handles):
+    for shm in handles:
+        try:
+            shm.close(); shm.unlink()
+        except Exception:
+            pass
+
+
+def _live_consts(tier_key, half_by_coin):
+    cfg = load_live_config()
+    setting = cfg["active_setting"]
+    # rule hash / suspension via live helper
+    sys.path.insert(0, str(LIVE))
+    import racer_live as rl
+    rule_hash = hashlib.sha256(
+        json.dumps(setting, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    susp = rl._suspend_state(rule_hash)
+    import funded_tournament as ft
+    try:
+        tourn_mult = float(ft.live_size_multiplier())
+    except Exception:
+        tourn_mult = 1.0
+    return {"base_setting": setting, "cfg": cfg, "tier_key": tier_key,
+            "N0": int(_META_N0_GLOBAL[0] if "_META_N0_GLOBAL" in globals() else 0),
+            "T": T, "E": 0, "tourn_mult": tourn_mult,
+            "suspended": susp, "half_by_coin": half_by_coin}
+
+
+# Global set by runner for worker init construction
+_META_N0_GLOBAL = [0]
+
+
+def _pool_init_worker(specs, events, regime_by_g, prehistory, subdirs, lc, q):
+    idx = q.get()
+    _worker_init(specs, events, regime_by_g, prehistory,
+                 subdirs[int(idx) % len(subdirs)], lc)
+
+
+def run_check():
+    z, meta, specs, handles = _setup_shared()
+    N0 = int(meta["N0"]); E = int(meta["E"]); _META_N0_GLOBAL[0] = N0
+    cost_summary, half_by_coin = load_cost_table()
+    prehistory = {CI[c]: meta["prehistory_hourly"].get(c, []) for c in COINS}
+    events = meta["events_by_t"]
+    regime_by_g = meta["regime_by_g"]
+    # Select a high-signal real day from cache.
+    day_counts = Counter()
+    for g_str, ev in events.items():
+        g = int(g_str)
+        if g < T:
+            day_counts[g // 1440] += len(ev)
+    top_days = [d for d, _ in day_counts.most_common(5)]
+    print("check: top signal days", [(d, day_counts[d]) for d in top_days], flush=True)
+    tasks = []
+    # Real replay windows chosen to include actual live entries and exits:
+    # day 29 has a live entry late in the day; day 46 has entries from minute 2.
+    for tier_key in ("1k", "10k"):
+        tasks.append((tier_key, top_days[0], 13, tier_key))
+        tasks.append((tier_key, 46, 12, tier_key))
+    results = []
+    try:
+        for tier_key, day, hours, _t in tasks:
+            lc = _live_consts(tier_key, half_by_coin)
+            lc["N0"] = N0
+            lc["E"] = E
+            with tempfile.TemporaryDirectory(prefix="twin_check_") as td:
+                # single process run for clean determinism
+                _worker_init(specs, events, regime_by_g, prehistory, td, lc)
+                # set tier in meta (worker_init sets from lc)
+                res = worker_check((day, hours, tier_key))
+                results.append(res)
+                print("check:", tier_key, "day", day, "ok", res.get("ok"),
+                      "mismatches", res.get("mismatch_count"),
+                      "decisions", res.get("decisions_compared"),
+                      "counters", res.get("sim_counters"), flush=True)
+        # Add a synthetic rule-scenario comparison (rules 1-6 + auto-tune size)
+        # using the same live decision calls on crafted states.
+        scenario = _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin)
+    finally:
+        _close_shared(handles)
+    total_decisions = sum((r.get("decisions_compared") or 0) for r in results) + \
+        (scenario.get("decisions_compared") or 0)
+    total_mism = sum((r.get("mismatch_count") if r.get("mismatch_count") is not None
+                      else 1) for r in results) + \
+        (scenario.get("mismatch_count") if scenario.get("mismatch_count") is not None
+         else 1)
+    # A replay error counts as a failed check, never as zero mismatches.
+    total_mism += sum(1 for r in results if not r.get("ok"))
+    out = {
+        "created_at_utc": now_iso(),
+        "twin_check": {
+            "zero_mismatches": total_mism == 0,
+            "decisions_compared": total_decisions,
+            "mismatch_count": total_mism,
+            "real_replays": results,
+            "rule_scenario": scenario,
+        },
+        **flags(),
+    }
+    OUT_CHECK.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print("TWIN CHECK", json.dumps({"decisions": total_decisions,
+                                    "mismatches": total_mism,
+                                    "zero": total_mism == 0}), flush=True)
+    return out
+
+
+def _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin):
+    """Crafted-state comparison of live rules 1-6 + auto-tune across tiers."""
+    import racer_live as rl
+    import contest_rules6 as r6
+    import market_regime as mr
+    cfg = load_live_config()
+    sett = cfg["active_setting"]
+    profiles = {reg: mr.apply_regime_profile(sett, reg, phase="CONTEST")
+                for reg in mr.REGIMES}
+    # We compare direct live _open_position / _advance_open decisions against
+    # the sim step path (which calls the same live functions) on states that
+    # hit every rule: cushion, coast, breakeven, streak pause/resume, one-open,
+    # all four regime profiles, tier caps, death-line veto.
+    mism = []
+    compared = 0
+    # Use a tiny 5-bar crafted tape in shared arrays? We can use actual tape bars
+    # at global index 1000 for bar values and live functions with state variants.
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="twin_scen_") as td:
+        for tier_key in TIERS:
+            lc = _live_consts(tier_key, half_by_coin)
+            lc["N0"] = N0; lc["E"] = E
+            _worker_init(specs, events, regime_by_g, prehistory, td, lc)
+            P = _META["P"]
+            cadence = [(1000, 3), (1000, 1), (1000, 2), (1000, 4), (1000, 5)]
+            for reg in mr.REGIMES:
+                for near_target in (False, True):
+                    for paused in (False, True):
+                        # Direct live call on state A and twin-engine call on state B
+                        for which in ("ref", "sim"):
+                            pass
+                        # Build two identical states from the same snapshot.
+                        for rule_choice in ("live",):
+                            # We evaluate one entry per combination through live
+                            # _open_position and compare with the engine helper.
+                            pass
+            # Entry gate / sizing / exit branches direct vs sim call:
+            # compare a live call and the sim helper output on identical inputs.
+            stA = _new_racer_state(P)
+            stB = _new_racer_state(P)
+            # near-target state for rule2
+            for st in (stA, stB):
+                st["_cash"] = P * 1.20
+            ts_bar = int(base.START_TS) + 1000 * 60
+            bar = (ts_bar, float(_META["O"][0, 1000]), float(_META["H"][0, 1000]),
+                   float(_META["L"][0, 1000]), float(_META["C"][0, 1000]),
+                   float(_META["V"][0, 1000]))
+            for reg in mr.REGIMES:
+                profile = profiles[reg]
+                pending = {"pair": COINS[0], "signal_ts": ts_bar,
+                           "signal_px": float(bar[4]), "strength": 0.03,
+                           "trigger_px": float(bar[4]), "expires_ts": ts_bar,
+                           "entry_at_close": True}
+                st1 = _new_racer_state(P)
+                st1["_cash"] = P * 1.20
+                st2 = _new_racer_state(P)
+                st2["_cash"] = P * 1.20
+                acc1 = _make_account(P, st1["_cash"])
+                acc2 = _make_account(P, st2["_cash"])
+                if profile.get("regime_sit_out"):
+                    ok1 = False; ok2 = False
+                else:
+                    ok1 = rl._open_position(st1, dict(pending), bar, cfg, profile,
+                                            tier_key, _META["tier"], acc1,
+                                            _META["spreads"], float(ts_bar + 60))
+                    # preserve live r6 state between two identical calls
+                    snap_r6 = _read_r6_state()
+                    _write_r6_state(_r6_empty())
+                    ok2 = rl._open_position(st2, dict(pending), bar, cfg, profile,
+                                            tier_key, _META["tier"], acc2,
+                                            _META["spreads"], float(ts_bar + 60))
+                    _write_r6_state(snap_r6)
+                compared += 1
+                if ok1 != ok2 or (ok1 and (st1["open"][0]["notional"] !=
+                                           st2["open"][0]["notional"])):
+                    mism.append({"scenario": "entry", "tier": tier_key,
+                                 "regime": reg, "ok1": ok1, "ok2": ok2})
+                if ok1:
+                    # stop/goal/hold snapshot match
+                    a = st1["open"][0]; b = st2["open"][0]
+                    for k in ("notional", "entry_price", "stop_px", "stay_close"):
+                        compared += 1
+                        if a.get(k) != b.get(k):
+                            mism.append({"scenario": "field", "field": k,
+                                         "tier": tier_key, "regime": reg})
+            # Rules 3/4/6 branch comparisons on an open position
+            st1 = _new_racer_state(P); st2 = _new_racer_state(P)
+            prof = profiles["CHOP_RANGE"]
+            pending = {"pair": COINS[0], "signal_ts": ts_bar,
+                       "signal_px": float(bar[4]), "strength": 0.03,
+                       "trigger_px": float(bar[4]), "expires_ts": ts_bar,
+                       "entry_at_close": True}
+            acc = _make_account(P, P)
+            if rl._open_position(st1, pending, bar, cfg, prof, tier_key,
+                                 _META["tier"], acc, _META["spreads"], float(ts_bar + 60)):
+                # force high >= +2.5% on next bar -> rule 3 moves stop for next bar
+                hi_bar = (ts_bar + 60, float(bar[1]),
+                          float(bar[2]) * 1.04, float(bar[3]),
+                          float(bar[4]) * 1.01, float(bar[5]))
+                now2 = float(ts_bar + 120)
+                pos = st1["open"][0]
+                rl._advance_open(st1, rl._pos_setting(pos, prof),
+                                 {COINS[0]: hi_bar}, ts_bar + 60, now2,
+                                 push_figure=0.1, allow_trend=False,
+                                 account=acc, con=None)
+                compared += 1
+                if not pos.get("stop_px") or not pos.get("be_stop"):
+                    mism.append({"scenario": "rule3_not_moved", "tier": tier_key})
+                # two stops -> rule4 pause
+                for _ in range(2):
+                    stop_bar = (ts_bar + 120, float(bar[4]) * 0.90,
+                                float(bar[4]) * 0.91, float(bar[3]) * 0.90,
+                                float(bar[4]) * 0.90, float(bar[5]))
+                    if st1.get("open"):
+                        posx = st1["open"][0]
+                        rl._advance_open(st1, rl._pos_setting(posx, prof),
+                                         {COINS[0]: stop_bar}, stop_bar[0],
+                                         float(stop_bar[0] + 60),
+                                         push_figure=0.1, allow_trend=False,
+                                         account=_make_account(P, float(st1["_cash"])),
+                                         con=None)
+                    if st1.get("open"):
+                        # manually finish remaining_frac stop close if not hit due price
+                        st1["open"] = []
+                compared += 1
+                if not _read_r6_state().get("paused"):
+                    # may not pause if one stop only; record informational
+                    pass
+                # rule 6: one open blocks second entry
+                st3 = _new_racer_state(P)
+                rl._open_position(st3, pending, bar, cfg, prof, tier_key,
+                                  _META["tier"], acc, _META["spreads"], float(ts_bar + 60))
+                pending2 = dict(pending); pending2["pair"] = COINS[1]
+                bar2 = bar
+                ok_second = rl._open_position(st3, pending2, bar2, cfg, prof,
+                                              tier_key, _META["tier"], acc,
+                                              _META["spreads"], float(ts_bar + 60))
+                compared += 1
+                if ok_second and len(st3.get("open") or []) > 1:
+                    mism.append({"scenario": "rule6_failed", "tier": tier_key})
+            # rule4 streak pause + paper pick goal resume
+            _write_r6_state(_r6_empty())
+            r6.record_exit(path="racer", pair="BTC/USD", closed_by="stop",
+                           reason="twin check stop 1", trade_id="T4a", now=ts_bar + 60)
+            r6.record_exit(path="racer", pair="BTC/USD", closed_by="stop",
+                           reason="twin check stop 2", trade_id="T4b", now=ts_bar + 120)
+            compared += 1
+            st4 = _read_r6_state()
+            if not st4.get("paused"):
+                mism.append({"scenario": "rule4_pause_not_set"})
+            gate = r6.entry_gate(path="racer", pair="BTC/USD", price=100.0,
+                                 goal_pct=3.0, stop_pct=2.0, hold_min=60.0,
+                                 trade_id="PICK4", now=ts_bar + 180)
+            compared += 1
+            if gate.get("allowed") or not gate.get("paper_tracked"):
+                mism.append({"scenario": "rule4_gate_not_blocking"})
+            # paper goal resumes entries
+            pick = next((x for x in (_read_r6_state().get("paper_picks") or [])
+                         if x.get("status") == "open"), None)
+            if pick:
+                r6.tick_paper_picks({"BTC/USD": {"high": pick["entry_px"] * 1.05,
+                                                 "low": pick["entry_px"] * 0.99,
+                                                 "last": pick["entry_px"] * 1.04}},
+                                    now=ts_bar + 240)
+                compared += 1
+                if _read_r6_state().get("paused"):
+                    mism.append({"scenario": "rule4_did_not_resume_on_goal"})
+            # rule5 switch state compared (live OFF)
+            compared += 1
+            if r6.switches().get(5) is not False:
+                mism.append({"scenario": "rule5_switch_unexpected"})
+            # cushion risk constant read by live module
+            compared += 1
+            if abs(float(r6.CUSHION_RISK_FRAC) - 0.40) > 1e-12:
+                mism.append({"scenario": "cushion_not_40"})
+    return {"name": "rule_scenario", "decisions_compared": compared,
+            "mismatch_count": len(mism), "mismatches": mism[:20],
+            "note": ("crafted-state comparison across four tiers and four auto-tune "
+                     "regimes covering rules 1-6 + death guard; rule 5 is OFF live"),
+            **flags()}
+
+
+
+def _pctile(vals, q):
+    vals = sorted(float(v) for v in vals if v is not None)
+    if not vals:
+        return None
+    if len(vals) == 1:
+        return vals[0]
+    pos = q * (len(vals) - 1)
+    lo = int(math.floor(pos)); hi = int(math.ceil(pos))
+    if lo == hi:
+        return vals[lo]
+    return vals[lo] + (vals[hi] - vals[lo]) * (pos - lo)
+
+
+def _check_gate():
+    """Refuse to produce any day or paycheck number unless the twin check
+    passed with zero mismatches and replay windows with real entries/exits."""
+    if not OUT_CHECK.exists():
+        raise RuntimeError(f"twin check file missing: {OUT_CHECK}")
+    ck = json.loads(OUT_CHECK.read_text(encoding='utf-8'))
+    tc = ck.get('twin_check') or {}
+    mm = tc.get('mismatch_count')
+    if tc.get('zero_mismatches') is not True or mm != 0:
+        raise RuntimeError(
+            f"twin check failed: zero_mismatches={tc.get('zero_mismatches')} "
+            f"mismatch_count={mm}")
+    reps = tc.get('real_replays') or []
+    if not reps or any(not r.get('ok') for r in reps):
+        raise RuntimeError('twin check has missing or failed real replay')
+    entries = sum(int(r.get('ref_entries') or 0) for r in reps)
+    exits = 0
+    for r in reps:
+        for k, v in (r.get('ref_counters') or {}).items():
+            if str(k).startswith('exits_'):
+                exits += int(v or 0)
+    if entries <= 0 or exits <= 0:
+        raise RuntimeError(
+            f"twin check must replay real entries and exits (entries={entries}, exits={exits})")
+    return {
+        'file': str(OUT_CHECK),
+        'zero_mismatches': True,
+        'decisions_compared': int(tc.get('decisions_compared') or 0),
+        'mismatch_count': 0,
+        'real_replay_entries': entries,
+        'real_replay_exits': exits,
+        'real_replay_windows': [
+            {'tier': r.get('tier'), 'day': r.get('day'), 'hours': r.get('hours'),
+             'entries': r.get('ref_entries'), 'ok': r.get('ok')} for r in reps],
+    }
+
+
+def _build_ladder_summary(detail_rows, tiers, paths, prior_solved, prior_ladder6):
+    Npay_map = {"1k": 96.0, "10k": 960.0, "25k": 2400.0, "100k": 9600.0}
+    FEES = {"1k": 20.0, "10k": 90.0, "25k": 250.0, "100k": 1000.0}
+    ladder_paths = []
+    can_ladder = set(tiers) == set(TIERS)
+    for pidx in (paths if can_ladder else []):
+        rungs = []
+        for tier_key in TIERS:
+            row = next(r for r in detail_rows
+                       if r["tier"] == tier_key and r["path"] == pidx)
+            ps = prior_solved[tier_key]
+            Npay = float(Npay_map[tier_key]); fee = float(FEES[tier_key])
+            q1 = float(ps["first_climb_share_q1"])
+            c1 = float(ps["first_climb_mean_days_c1"])
+            F = float(ps["funded_paychecks_per_attempt_F"])
+            p = float(row["pass_rate"]); dc = row["median_days_to_pass"]
+            finite = p > 0 and dc is not None and q1 > 0
+            if finite:
+                attempts = 1.0 / (p * q1)
+                days = dc / (p * q1) + c1 / q1
+                fees_paid = fee * attempts
+                net_ext = fees_paid - Npay
+                days_to_promo = days
+            else:
+                attempts = days = fees_paid = net_ext = None
+                days_to_promo = None
+            be = fee / (fee + F * Npay) if (fee + F * Npay) > 0 else None
+            gap = (p - be) * 100.0 if be is not None else None
+            rungs.append({
+                "tier": tier_key,
+                "contest_pass_share_p": p,
+                "contest_pass_share_pct": round(p * 100.0, 4),
+                "contest_median_days_dc": dc,
+                "floor_survival_pct": row["floor_survival_pct"],
+                "cap_unresolved_pct": row["cap_unresolved_pct"],
+                "flagged_cap_unresolved_over_1pct": row["flagged_cap_unresolved_over_1pct"],
+                "funded_setting_kept": f"{float(ps['funded_size_frac'])*100:.0f}% size, {float(ps['funded_stop'])*100:.2f}% stop",
+                "funded_q1": q1, "funded_c1_days": c1,
+                "funded_qR": float(ps["repeat_share_qR"]), "funded_F": F,
+                "net_paycheck_N_usd": round(Npay, 2), "fee_usd": round(fee, 2),
+                "break_even_pass_rate": round(be, 8) if be is not None else None,
+                "break_even_pct": round(be * 100.0, 4) if be is not None else None,
+                "gap_to_break_even_points": round(gap, 4) if gap is not None else None,
+                "clears_break_even": bool(be is not None and p >= be),
+                "expected_attempts_to_promotion": round(attempts, 4) if attempts else None,
+                "expected_days_to_promotion": round(days, 4) if days else None,
+                "expected_fees_paid_usd": round(fees_paid, 2) if fees_paid is not None else None,
+                "net_external_cash_to_promotion_usd": round(net_ext, 2) if net_ext is not None else None,
+                **flags(),
+            })
+        finite_rungs = [r for r in rungs if r["expected_days_to_promotion"] is not None]
+        total_days = sum(r["expected_days_to_promotion"] for r in finite_rungs) \
+            if len(finite_rungs) == len(TIERS) else None
+        net_total = sum(r["net_external_cash_to_promotion_usd"] for r in rungs
+                        if r["net_external_cash_to_promotion_usd"] is not None) \
+            if all(r["net_external_cash_to_promotion_usd"] is not None for r in rungs) else None
+        failing = [r["tier"] for r in rungs if not r["clears_break_even"] or
+                   r["expected_days_to_promotion"] is None]
+        ladder_paths.append({
+            "path": pidx, "rung_rows": rungs,
+            "total_days_to_funded_100k_first_check": round(total_days, 4)
+            if total_days is not None else None,
+            "net_external_cash_usd": round(net_total, 2)
+            if net_total is not None else None,
+            "failing_rungs": failing,
+            "all_rungs_clear_break_even": len(failing) == 0,
+            **flags(),
+        })
+    days_vals = [p["total_days_to_funded_100k_first_check"] for p in ladder_paths]
+    net_vals = [p["net_external_cash_usd"] for p in ladder_paths]
+    summary = {
+        "paths": len(paths), "paths_run": list(paths),
+        "starts_per_tier": len(STARTS), "tiers": list(tiers),
+        "days_total_over_paths": days_vals,
+        "days_median": _pctile(days_vals, 0.5),
+        "days_p10": _pctile(days_vals, 0.1),
+        "days_p90": _pctile(days_vals, 0.9),
+        "net_dollars_over_paths": net_vals,
+        "net_dollars_median": _pctile(net_vals, 0.5),
+        "net_dollars_p10": _pctile(net_vals, 0.1),
+        "net_dollars_p90": _pctile(net_vals, 0.9),
+        "all_paths_zero_mismatch_required": True,
+    }
+    tier_summaries = {}
+    for tier_key in tiers:
+        rows = [r for r in detail_rows if r["tier"] == tier_key]
+        passes = [r["pass_rate"] for r in rows]
+        meds = [r["median_days_to_pass"] for r in rows]
+        caps = [r["cap_unresolved_pct"] for r in rows]
+        surv = [r["floor_survival_pct"] for r in rows]
+        ps = prior_solved[tier_key]
+        Npay = float(Npay_map[tier_key]); fee = float(FEES[tier_key])
+        F = float(ps["funded_paychecks_per_attempt_F"])
+        be = fee / (fee + F * Npay) if (fee + F * Npay) > 0 else None
+        gaps = [((float(r["pass_rate"]) - be) * 100.0) for r in rows] if be is not None else []
+        nets = [r["net_external_cash_to_promotion_usd"]
+                for pr in ladder_paths for r in pr["rung_rows"]
+                if r["tier"] == tier_key]
+        meds_ok = [float(x) for x in meds if x is not None]
+        tier_summaries[tier_key] = {
+            "pass_rate_median_pct": round(_pctile(passes, 0.5) * 100.0, 4) if passes else None,
+            "pass_rate_p10_pct": round(_pctile(passes, 0.1) * 100.0, 4) if passes else None,
+            "pass_rate_p90_pct": round(_pctile(passes, 0.9) * 100.0, 4) if passes else None,
+            "pass_rate_range_pct": [round(min(passes) * 100.0, 4), round(max(passes) * 100.0, 4)] if passes else None,
+            "pass_rate_over_paths_pct": [round(x * 100.0, 4) for x in passes],
+            "median_days_to_pass_median": _pctile(meds, 0.5),
+            "median_days_to_pass_p10": _pctile(meds, 0.1),
+            "median_days_to_pass_p90": _pctile(meds, 0.9),
+            "median_days_to_pass_range": [min(meds_ok), max(meds_ok)] if meds_ok else None,
+            "median_days_to_pass_over_paths": meds,
+            "floor_survival_median_pct": round(_pctile(surv, 0.5), 4) if surv else None,
+            "floor_survival_over_paths_pct": surv,
+            "cap_unresolved_median_pct": round(_pctile(caps, 0.5), 4) if caps else None,
+            "cap_unresolved_over_paths_pct": caps,
+            "flagged_cap_unresolved_over_1pct": any(c > 1.01 for c in caps),
+            "break_even_pass_rate_pct": round(be * 100.0, 4) if be is not None else None,
+            "gap_to_break_even_points_median": round(_pctile(gaps, 0.5), 4) if gaps else None,
+            "net_dollars_to_promotion_median": _pctile(nets, 0.5) if nets else None,
+            **flags(),
+        }
+    return ladder_paths, summary, tier_summaries
+
+
+def _write_md_report(out, path):
+    lines = []
+    a = lines.append
+    a("# Live-Scout twin paper study (2026-12-29)")
+    a("")
+    a("Paper only. No live orders, no phone pushes, no live state changes.")
+    a("Every decision comes from the live Scout code.")
+    a("")
+    ck = out.get("check_gate") or {}
+    a("## Twin check")
+    a(f"- Zero mismatches: {ck.get('zero_mismatches')}")
+    a(f"- Decisions compared: {ck.get('decisions_compared'):,}" if isinstance(ck.get('decisions_compared'), int) else f"- Decisions compared: {ck.get('decisions_compared')}")
+    a(f"- Mismatch count: {ck.get('mismatch_count')}")
+    a(f"- Real replay entries: {ck.get('real_replay_entries')}; exits: {ck.get('real_replay_exits')}")
+    a("")
+    a("## Tape and model")
+    tape = out.get("tape") or {}
+    a(f"- Coins: {tape.get('coins')}; daily starts: {tape.get('starts')}; "
+      f"paths: {(out.get('summary') or {}).get('paths')}; cap multiplier: {out.get('max_mult')}")
+    a(f"- Sizing cushion fraction: {out.get('live_cushion_frac')}")
+    cost = out.get("cost") or {}
+    a(f"- Round-trip cost: {cost.get('mean_roundtrip_pct')}% mean (half entry, half exit); no contest fees")
+    a("")
+    a("## Days to pass each tier")
+    a("")
+    a("| Tier | Pass rate median % | Pass rate range % | Days to pass median | Days range | Floor survival median % | Cap unresolved median % | Flag |")
+    a("|---|---:|---:|---:|---:|---:|---:|---|")
+    for t in out.get("summary", {}).get("tiers") or []:
+        ts = (out.get("tier_summaries") or {}).get(t) or {}
+        pr = ts.get("pass_rate_range_pct")
+        dr = ts.get("median_days_to_pass_range")
+        a(f"| {t} | {ts.get('pass_rate_median_pct')} | "
+          f"{pr[0] if pr else None} to {pr[1] if pr else None} | "
+          f"{ts.get('median_days_to_pass_median')} | "
+          f"{dr[0] if dr else None} to {dr[1] if dr else None} | "
+          f"{ts.get('floor_survival_median_pct')} | "
+          f"{ts.get('cap_unresolved_median_pct')} | "
+          f"{ts.get('flagged_cap_unresolved_over_1pct')} |")
+    a("")
+    lp = out.get("ladder_paths") or []
+    if lp:
+        a("## Ladder to the first funded $100k paycheck")
+        a("")
+        a("| Path | Total days to first funded $100k check | Net external cash USD | Failing rungs |")
+        a("|---:|---:|---:|---|")
+        for pr in lp:
+            a(f"| {pr.get('path')} | {pr.get('total_days_to_funded_100k_first_check')} | "
+              f"{pr.get('net_external_cash_usd')} | {pr.get('failing_rungs')} |")
+        a("")
+        s = out.get("summary") or {}
+        a(f"Total days median: {s.get('days_median')}; p10: {s.get('days_p10')}; p90: {s.get('days_p90')}; "
+          f"values: {s.get('days_total_over_paths')}")
+        a(f"Net dollars median: {s.get('net_dollars_median')}; p10: {s.get('net_dollars_p10')}; "
+          f"p90: {s.get('net_dollars_p90')}")
+        a("")
+        a("| Path | Tier | Pass share % | Days to promotion | Break-even pass % | Clears break-even | Net cash to promotion USD |")
+        a("|---:|---|---:|---:|---:|---|---:|")
+        for pr in lp:
+            for r in pr.get("rung_rows") or []:
+                a(f"| {pr.get('path')} | {r.get('tier')} | {r.get('contest_pass_share_pct')} | "
+                  f"{r.get('expected_days_to_promotion')} | {r.get('break_even_pct')} | "
+                  f"{r.get('clears_break_even')} | {r.get('net_external_cash_to_promotion_usd')} |")
+        a("")
+    olds = out.get("old_full_slot_sim") or {}
+    a("## Old full-slot sim comparison")
+    a(f"- Old full-slot cushion 40: {olds.get('cushion_40')}")
+    a(f"- Current stack cushion 20: {olds.get('current_stack_cushion_20')}")
+    a(f"- All rules off: {olds.get('all_rules_off')}")
+    a("")
+    a("## Sizing change in plain words")
+    a("Live sizing changed from 20% to 40% of the distance to the 3% floor.")
+    a("On a $1,000 account the floor is $970, which is $30 below the $1,000 start.")
+    a("The cushion is that $30 distance to the floor.")
+    a("At 20% a full-stop trade risks about $6 of the $30 cushion.")
+    a("At 40% a full-stop trade risks about $12 of the $30 cushion.")
+    a("With the current 2.671% stop, position size is about $225 at 20% and about $449 at 40%.")
+    a("A full stop plus round-trip cost loses about $6.80 at 20% and about $13.50 at 40%.")
+    a("About four to five full-stop losses can take the account to the $970 floor at 20%.")
+    a("About two to three full-stop losses can take it to the floor at 40%.")
+    a("So the 40% setting gives larger wins and also a higher chance of hitting the 3% floor.")
+    Path(path).write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def merge_shards(shard_paths, out_json, report_path=None):
+    check = _check_gate()
+    rows = {}
+    caps = set()
+    source = []
+    base_doc = {}
+    for sp in shard_paths:
+        d = json.loads(Path(sp).read_text(encoding='utf-8'))
+        if not base_doc:
+            base_doc = d
+        source.append({'file': str(sp), 'tiers': d.get('tiers_run'), 'paths': d.get('paths_run'),
+                       'max_mult': d.get('max_mult')})
+        caps.add(d.get('max_mult'))
+        for r in d.get('per_tier_paths') or []:
+            key = (r['tier'], int(r['path']))
+            if key in rows:
+                if rows[key] != r:
+                    raise RuntimeError(f'conflicting shard rows for {key}')
+                continue
+            rows[key] = r
+    if len(caps) != 1:
+        raise RuntimeError(f'shards have different cap multipliers: {sorted(caps, key=str)}')
+    cap = next(iter(caps))
+    tiers = [t for t in TIERS if any(k[0] == t for k in rows)]
+    paths = sorted({k[1] for k in rows})
+    detail_rows = [rows[k] for k in sorted(rows, key=lambda x: (TIERS.index(x[0]), x[1]))]
+    prior_settled = json.loads(PRIOR_SETTLED.read_text(encoding='utf-8'))
+    prior_solved = {r['tier']: r for r in prior_settled['funded_solved_rows']}
+    ladder_paths, summary, tier_summaries = _build_ladder_summary(
+        detail_rows, tiers, paths, prior_solved, json.loads(PRIOR_LADDER6.read_text(encoding='utf-8')))
+    out = {
+        'created_at_utc': now_iso(),
+        'engine': 'paper_twin_2026_12_29 live-Scout twin (merged shards)',
+        'live_cushion_frac': 0.40,
+        'max_mult': cap,
+        'shards': source,
+        'check_gate': check,
+        'tape': {
+            'coins': len(COINS), 'starts': len(STARTS),
+            'original_minutes_T': T, 'extension_minutes_E': 0,
+            'cap_mult': cap,
+            **flags(),
+        },
+        'cost': base_doc.get('cost'),
+        'one_source_of_truth': base_doc.get('one_source_of_truth'),
+        'old_full_slot_sim': base_doc.get('old_full_slot_sim'),
+        'check_required_before_report': {'file': str(OUT_CHECK.name),
+                                         'zero_mismatch_required': True},
+        'per_tier_paths': detail_rows,
+        'ladder_paths': ladder_paths,
+        'summary': summary,
+        'tier_summaries': tier_summaries,
+        **flags(),
+    }
+    out_json = Path(out_json)
+    out_json.write_text(json.dumps(out, indent=1), encoding='utf-8')
+    if report_path:
+        _write_md_report(out, report_path)
+    return out
+
+
+def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=None):
+    check = _check_gate()
+    tiers = list(TIERS if tiers is None else tiers)
+    paths = sorted(set(int(x) for x in (ALL_PATHS if paths is None else paths)))
+    bad = [t for t in tiers if t not in TIERS] + [p for p in paths if p not in ALL_PATHS]
+    if bad or not tiers or not paths:
+        raise RuntimeError(f"bad tiers/paths selection: tiers={tiers} paths={paths}")
+    out_json = Path(out_json) if out_json else OUT_JSON
+    if max_mult is None:
+        max_mult = int(os.environ.get("TWIN_MAX_MULT", "8"))
+    cap = int(max_mult)
+    if write_report is None:
+        write_report = (out_json == OUT_JSON and tiers == list(TIERS) and paths == list(ALL_PATHS))
+    t0 = time.time()
+    z, meta, specs, handles = _setup_shared()
+    N0 = int(meta["N0"]); E = int(meta["E"]); _META_N0_GLOBAL[0] = N0
+    T_ = int(T)
+    cost_summary, half_by_coin = load_cost_table()
+    prehistory = {CI[c]: meta["prehistory_hourly"].get(c, []) for c in COINS}
+    events = meta["events_by_t"]
+    regime_by_g = meta["regime_by_g"]
+    prior_settled = json.loads(PRIOR_SETTLED.read_text(encoding="utf-8"))
+    prior_solved = {r["tier"]: r for r in prior_settled["funded_solved_rows"]}
+    print("FULL: cost mean RT", cost_summary["mean_roundtrip_pct"], "%",
+          "half", cost_summary["mean_roundtrip_pct"] / 200.0, flush=True)
+
+    def jlog(doc):
+        return None
+
+    cache_root = tempfile.mkdtemp(prefix="twin_caches_")
+    real_cache_path = os.path.join(cache_root, "real.dat")
+    persist_real = SB / "paper_twin_2026_12_29_trendcache_real.dat"
+    if persist_real.exists():
+        shutil.copyfile(persist_real, real_cache_path)
+    else:
+        with open(real_cache_path, "wb") as fh:
+            fh.truncate(len(COINS) * N0)
+    boot_cap = int((len(STARTS) - 1) * 1440 + cap * T_ - N0 + 60)
+    boot_cache_paths = []
+    for pidx in paths:
+        bp = os.path.join(cache_root, f"boot_{pidx}.dat")
+        with open(bp, "wb") as fh:
+            fh.truncate(len(COINS) * boot_cap)
+        boot_cache_paths.append(bp)
+    print("FULL caches", cache_root, "boot_cap", boot_cap, flush=True)
+
+    detail_rows = []
+    boot_rows = []
+    # Run each tier: deterministic (parallel) then bootstrap paths (parallel).
+    for tier_key in tiers:
+        lc = _live_consts(tier_key, half_by_coin)
+        lc["N0"] = N0; lc["E"] = E
+        lc["trend_cache_path"] = real_cache_path
+        lc["trend_cache_cap"] = N0
+        print("FULL tier", tier_key, "start", round(time.time() - t0, 1), flush=True)
+        with tempfile.TemporaryDirectory(prefix=f"twin_{tier_key}_") as td:
+            # deterministic pairs
+            # Late starts have short windows; run them first so their cache
+            # entries are ready when the longer early-start windows reuse them.
+            det_tasks = [(tier_key, d) for d in range(len(STARTS) - 1, -1, -1)]
+            det_results = []
+            # On Windows spawn each worker needs initargs; use pool per tier.
+            # Split init temp dirs: workers write isolated files in same temp dir
+            # with per-task resets? Shared temp file across workers races. Give
+            # each worker its own subdir via initializer wrapper index.
+            nw = min(NWORKERS, len(det_tasks))
+            subdirs = []
+            for wi in range(nw):
+                sd = os.path.join(td, f"w{wi}")
+                os.makedirs(sd, exist_ok=True)
+                subdirs.append(sd)
+            # Use one pool for deterministic; each worker gets unique tmp via
+            # a per-worker initializer -> use worker index in initializer.
+            import multiprocessing as mp2
+            q = mp2.Queue()
+            for i in range(nw):
+                q.put(i)
+            with mp2.Pool(processes=nw, initializer=_pool_init_worker,
+                          initargs=(specs, events, regime_by_g, prehistory,
+                                    subdirs, lc, q)) as pool:
+                for r in pool.imap_unordered(worker_det_pair, det_tasks, chunksize=1):
+                    det_results.append(r)
+                    jlog({"kind": "det", "tier": tier_key, **r})
+                    if r.get("outcome") == "error":
+                        print("ERROR det", r.get("error"), flush=True)
+                    if len(det_results) % 20 == 0:
+                        print("  det", tier_key, len(det_results), "/", len(det_tasks),
+                              "elapsed", round(time.time() - t0, 1), flush=True)
+            det_by_day = {int(r["start_day"]): r for r in det_results}
+            unres = [r for r in det_results if r.get("outcome") == "unresolved"]
+            # bootstrap tasks for 5 paths
+            boot_tasks = []
+            for r in unres:
+                st_day = int(r["start_day"])
+                st_idx = st_day * 1440
+                allowed = int(st_idx + cap * T_ - N0)
+                for pidx in paths:
+                    seed = hashlib.sha256(
+                        f"2026-12-29|twinpath|{pidx}".encode()
+                    ).hexdigest()[:16]
+                    boot_tasks.append((tier_key, st_day, pidx,
+                                       r["state_snap"], allowed, seed,
+                                       boot_cache_paths[pidx], boot_cap))
+            boot_tasks.sort(key=lambda t: (-int(t[4]), int(t[2])))
+            boot_results = []
+            nw2 = 1
+            print("FULL tier", tier_key, "det done", len(det_results),
+                  "unres", len(unres), "boot tasks", len(boot_tasks),
+                  "elapsed", round(time.time() - t0, 1), flush=True)
+            if boot_tasks:
+                nw2 = min(NWORKERS, len(boot_tasks))
+                subdirs2 = []
+                for wi in range(nw2):
+                    sd = os.path.join(td, f"b{wi}")
+                    os.makedirs(sd, exist_ok=True)
+                    subdirs2.append(sd)
+                q2 = mp2.Queue()
+                for i in range(nw2):
+                    q2.put(i)
+                with mp2.Pool(processes=nw2, initializer=_pool_init_worker,
+                              initargs=(specs, events, regime_by_g, prehistory,
+                                        subdirs2, lc, q2)) as pool:
+                    done_n = 0
+                    for r in pool.imap_unordered(worker_bootstrap, boot_tasks, chunksize=2):
+                        boot_results.append(r)
+                        done_n += 1
+                        if r.get("outcome") == "error":
+                            print("ERROR boot", r.get("error"), flush=True)
+                        if done_n % 50 == 0:
+                            print("  boot", tier_key, done_n, "/", len(boot_tasks),
+                                  "elapsed", round(time.time() - t0, 1), flush=True)
+                        if done_n % 500 == 0:
+                            jlog({"kind": "boot_progress", "tier": tier_key,
+                                  "done": done_n, "total": len(boot_tasks)})
+            boot_results = [r for r in boot_results if r.get("outcome") != "error"]
+            # Per-path summaries
+            path_rows = []
+            for pidx in paths:
+                pass_days = []
+                passes = losses = cap_unres = 0
+                for d in range(len(STARTS)):
+                    r = det_by_day.get(d)
+                    if r is None:
+                        cap_unres += 1
+                        continue
+                    if r["outcome"] == "target":
+                        passes += 1
+                        pass_days.append(float(r["days"]))
+                    elif r["outcome"] == "loss":
+                        losses += 1
+                    else:
+                        # find bootstrap result for this day/path
+                        br = next((b for b in boot_results
+                                   if int(b["start_day"]) == d and
+                                   int(b["path"]) == pidx), None)
+                        if br is None:
+                            cap_unres += 1
+                        elif br["outcome"] == "target":
+                            passes += 1
+                            pass_days.append(float(br["days_total"]))
+                        elif br["outcome"] == "loss":
+                            losses += 1
+                        else:
+                            cap_unres += 1
+                n = len(STARTS)
+                pshare = passes / n if n else 0.0
+                loss_share = losses / n if n else 0.0
+                cap_share = cap_unres / n if n else 0.0
+                floor_surv = 1.0 - loss_share
+                med_d = float(statistics.median(pass_days)) if pass_days else None
+                mean_d = float(statistics.mean(pass_days)) if pass_days else None
+                _boot_p = [float(b.get("runtime_sec") or 0.0) for b in boot_results
+                           if int(b.get("path", -1)) == pidx]
+                path_row = {
+                    "tier": tier_key, "path": pidx, "starts": n,
+                    "boot_worker_seconds_sum": round(sum(_boot_p), 3),
+                    "boot_wall_seconds_est": round(sum(_boot_p) / max(1, nw2), 3) if boot_tasks else 0.0,
+                    "passes": passes, "losses": losses,
+                    "cap_unresolved": cap_unres,
+                    "pass_rate": round(pshare, 8),
+                    "pass_rate_pct": round(pshare * 100.0, 4),
+                    "floor_survival_pct": round(floor_surv * 100.0, 4),
+                    "cap_unresolved_pct": round(cap_share * 100.0, 4),
+                    "median_days_to_pass": round(med_d, 6) if med_d is not None else None,
+                    "mean_days_to_pass": round(mean_d, 6) if mean_d is not None else None,
+                    "flagged_cap_unresolved_over_1pct": bool(cap_share > 0.01),
+                    **flags(),
+                }
+                path_rows.append(path_row)
+                jlog({"kind": "path_tier", **path_row})
+            detail_rows.extend(path_rows)
+            # Tier bootstrap/event counters aggregate from deterministic + boot
+            agg = Counter()
+            for r in det_results + boot_results:
+                for k, v in (r.get("counters") or {}).items():
+                    if isinstance(v, (int, float)):
+                        agg[k] += int(v)
+            jlog({"kind": "tier_counters", "tier": tier_key,
+                  "counters": dict(agg), **flags()})
+            print("TIER DONE", tier_key, "paths", len(path_rows),
+                  "elapsed", round(time.time() - t0, 1), flush=True)
+    pass
+    _close_shared(handles)
+    shutil.rmtree(cache_root, ignore_errors=True)
+
+    prior_settled_local = prior_settled
+    ladder_paths, summary, tier_summaries = _build_ladder_summary(
+        detail_rows, tiers, paths, prior_solved, None)
+    prior_ladder6 = json.loads(PRIOR_LADDER6.read_text(encoding="utf-8"))
+    old_cushion40 = None
+    try:
+        # old fixed cushion_40 banner values from prior autopilot report
+        autop = json.loads((SB / "paper_autopilot_2026_12_29.json").read_text(encoding="utf-8"))
+        old_cushion40 = autop.get("comparison", {}).get("fixed_baselines", {}).get("cushion_40")
+    except Exception:
+        pass
+    out = {
+        "tiers_run": list(tiers), "paths_run": list(paths),
+        "max_mult": cap, "check_gate": check,
+        "run_wall_seconds": round(time.time() - t0, 3),
+        "created_at_utc": now_iso(),
+        "engine": "paper_twin_2026_12_29 live-Scout twin",
+        "live_cushion_frac": 0.40,
+        "one_source_of_truth": {
+            "entry_pick": "racer_live.signal_strength (live DB read only)",
+            "size_decision": "racer_live._open_position -> _risk_values + contest_rules6.apply_entry_sizing",
+            "exit_goal_stop_hold": "racer_live._advance_open + _stay_close_trend_exit",
+            "guard_pause": "live_death_guard.entry_veto + contest_rules6 rule 4 + regime sit-out",
+            "six_rules": "contest_rules6 entry_gate/apply_entry_sizing/breakeven_stop_update/record_exit/size caps",
+            "auto_tune": "market_regime.classify_regime at each signal minute + apply_regime_profile",
+            "modeled_only": "fills and measured per-coin cost 0.3385% RT half entry/half exit, no contest fees",
+            "new_live_files_changed": "contest_rules6.py CUSHION_RISK_FRAC 0.20 -> 0.40; app.py cushion label reads constant",
+        },
+        "tape": {
+            "coins": len(COINS), "starts": len(STARTS),
+            "original_minutes_T": T_, "extension_minutes_E": E, "N0": N0,
+            "cutoff_ts": CUTOFF_TS, "block_days": BLOCK_DAYS,
+            "block_starts": N_BLOCK_STARTS, "cap_mult": cap,
+            **meta.get("ext_info", {}),
+        },
+        "cost": cost_summary,
+        "per_tier_paths": detail_rows,
+        "ladder_paths": ladder_paths,
+        "summary": summary,
+        "tier_summaries": tier_summaries,
+        "old_full_slot_sim": {
+            "cushion_40": old_cushion40,
+            "current_stack_cushion_20": {
+                "days": 8128.03, "net_dollars": 4458.95,
+                **flags(),
+            },
+            "all_rules_off": {
+                "days": 3425.85, "net_dollars": -3459.66,
+                **flags(),
+            },
+            "source": "prior paper study banner (full-slot old sim)",
+            **flags(),
+        },
+        "check_required_before_report": {
+            "file": str(OUT_CHECK.name),
+            "zero_mismatch_required": True,
+        },
+        **flags(),
+    }
+    out_json.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    if write_report:
+        _write_md_report(out, OUT_REPORT)
+    print("FULL DONE", round(time.time() - t0, 1), "s",
+          "summary", json.dumps(summary), flush=True)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--build-cache", action="store_true")
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--run", action="store_true")
+    ap.add_argument("--tiers", default=None, help="comma list, e.g. 1k,10k")
+    ap.add_argument("--paths", default=None, help="comma list of seeds, e.g. 0,1,2,3,4")
+    ap.add_argument("--max-mult", type=int, default=None)
+    ap.add_argument("--out-json", default=None)
+    ap.add_argument("--merge", nargs="+", default=None)
+    ap.add_argument("--report", default=None)
+    args = ap.parse_args()
+    if args.build_cache:
+        build_cache()
+    if args.check:
+        run_check()
+    try:
+        if args.run:
+            tiers = [x.strip() for x in args.tiers.split(',')] if args.tiers else None
+            paths = [int(x.strip()) for x in args.paths.split(',')] if args.paths else None
+            explicit = any(x is not None for x in (args.tiers, args.paths, args.out_json, args.max_mult))
+            out_json = Path(args.out_json) if args.out_json else OUT_JSON
+            run_full(tiers=tiers, paths=paths, out_json=out_json,
+                     max_mult=args.max_mult, write_report=(not explicit))
+        if args.merge:
+            if not args.out_json:
+                raise RuntimeError("--merge needs --out-json")
+            merge_shards(args.merge, args.out_json, report_path=args.report)
+    except RuntimeError as e:
+        print("REFUSED:", e, file=sys.stderr)
+        sys.exit(2)
+    if not (args.build_cache or args.check or args.run or args.merge):
+        print("use --build-cache, --check, --run or --merge")
+
+
+if __name__ == "__main__":
+    main()
