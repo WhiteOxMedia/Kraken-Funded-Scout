@@ -1555,7 +1555,7 @@ def _state_cash_from(state):
 
 
 def _make_account(P, cash):
-    return {"tier": int(P), "contest_size": float(P),
+    return {"tier": int(P), "contest_size": float(P), "_twin": True,
             "current_balance": float(cash), "phase": "CONTEST",
             "contest_id": "paper_twin"}
 
@@ -1728,6 +1728,10 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     racer_sigs = (_META.get("racer_by_t") or {}).get(str(int(g))) or []
     champ_enabled = bool(_META.get("champion_path_enabled"))
     proven_only = bool(_META.get("proven_picks_only"))
+    # ITEM 3 (Dec 30): same master cooldown no-buy read as live racer.
+    if rl._master_cooldown_no_buy(float(now)):
+        counters["master_cooldown_skip"] = counters.get("master_cooldown_skip", 0) + 1
+        return False
     if not events and not racer_sigs and not champ_enabled:
         return False
     reg = _META["regime_by_g"].get(int(g), "CHOP_RANGE")
@@ -1749,6 +1753,8 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     if _sg_blocked:
         counters["survival_guard_blocked"] = counters.get("survival_guard_blocked", 0) + 1
     _sg_mult = float(_sg_gate.get("size_multiplier") or 1.0)
+    account["_survival_guard_gate"] = _sg_gate
+    account["_survival_guard_preapplied"] = True
     def _count_entry(reg_name, champ_trade=False, pre_1227_push=False, source=None):
         src = str(source or ("champion" if champ_trade else "push"))
         counters["entries"] = counters.get("entries", 0) + 1
@@ -1852,7 +1858,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
             else:
                 counters["entry_rejected"] = counters.get("entry_rejected", 0) + 1
     # 2b) live racer filtered-signal entries (same live _open_position path)
-    if not entered and racer_sigs and not sit_out:
+    if not entered and racer_sigs and not sit_out and not _sg_blocked:
         for _rs in sorted(racer_sigs, key=lambda x: int(x[0])):
             _rci = int(_rs[0]); _rstg = float(_rs[1]); _rpx = float(_rs[2])
             if _rstg < mv_eff:
@@ -1874,6 +1880,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                                  tier, account, spreads, now):
                 entered = True
                 _count_entry(reg, source="racer")
+                _twin_guard_apply_size(st["open"][-1], _sg_mult)
                 st["open"][-1]["_source"] = "racer"
                 st["open"][-1]["_cash_before"] = float(st["_cash"])
                 counters["racer_entries_filled"] = counters.get("racer_entries_filled", 0) + 1
@@ -2952,7 +2959,8 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                     "strength": float(_rec.get("strength") or 0.0),
                     "used": str(_rec.get("used") or ""),
                 })
-            if fired_pushes and not st.get("open"):
+            no_buy = bool(rl._master_cooldown_no_buy(float(now)))
+            if fired_pushes and not st.get("open") and not no_buy:
                 fired_pushes.sort(key=lambda x: (int(x["ci"]), int(x["pick_g"])))
                 account = _make_account(P, float(st["_cash"]))
                 mv_eff = float((profile.get("params") or {}).get("mv") or 0.0)
@@ -2975,6 +2983,8 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                                "trigger_px": float(p["push_price"]),
                                "expires_ts": ts_bar, "entry_at_close": True}
                     _sg_gate = _twin_guard_gate(st, P, float(st.get("_cash") or P), ts_bar + 60)
+                    account["_survival_guard_gate"] = _sg_gate
+                    account["_survival_guard_preapplied"] = True
                     if _sg_gate.get("blocked"):
                         counters["survival_guard_blocked"] = counters.get("survival_guard_blocked", 0) + 1
                         continue
@@ -2992,11 +3002,17 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                         }))
                         break
             # Racer filtered-signal entries on this minute (same meta map as sim).
-            if not st.get("open") and not sit_out:
+            if not st.get("open") and not sit_out and not no_buy:
                 _rsigs = (_META.get("racer_by_t") or {}).get(str(int(g))) or []
                 if _rsigs:
                     _mv = float((profile.get("params") or {}).get("mv") or 0.0)
                     account = _make_account(P, float(st["_cash"]))
+                    _sg_gate = _twin_guard_gate(st, P, float(st.get("_cash") or P), ts_bar + 60)
+                    account["_survival_guard_gate"] = _sg_gate
+                    account["_survival_guard_preapplied"] = True
+                    if _sg_gate.get("blocked"):
+                        counters["survival_guard_blocked"] = counters.get("survival_guard_blocked", 0) + 1
+                        _rsigs = []
                     for _rs in sorted(_rsigs, key=lambda x: int(x[0])):
                         _rci = int(_rs[0]); _rstg = float(_rs[1]); _rpx = float(_rs[2])
                         if _rstg < _mv:
@@ -3014,6 +3030,7 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                         if rl._open_position(st, pending, bar, cfg, profile, tier_key,
                                              tier, account, spreads, now):
                             pos = st["open"][-1]
+                            _twin_guard_apply_size(pos, float(_sg_gate.get("size_multiplier") or 1.0))
                             log.append(("entry", int(j), {
                                 "pair": pos["pair"], "notional": float(pos["notional"]),
                                 "goal": float(pos["setting"].get("goal")),
@@ -3060,6 +3077,7 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
     for j in range(start_j, end_j):
         g = j
         ts_bar = int(base.START_TS) + g * 60
+        no_buy = bool(rl._master_cooldown_no_buy(float(ts_bar) + 60.0))
         # exits live
         if st.get("open"):
             res = _advance_bar_live(st, j, None, 0, int(base.START_TS), ex,
@@ -3071,6 +3089,8 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
         # entries from precomputed event map using the SAME regime cycle
         if not st.get("open"):
             events = _META["events_by_t"].get(int(g)) or []
+            if no_buy:
+                events = []
             if events:
                 reg = regimes[(j // 180) % 4] if regime_cycle else \
                     _META["regime_by_g"].get(int(g), "CHOP_RANGE")
@@ -3083,6 +3103,8 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                     counters["survival_guard_blocked"] = counters.get("survival_guard_blocked", 0) + 1
                     events = []
                 _sg_mult = float(_sg_gate.get("size_multiplier") or 1.0)
+                account["_survival_guard_gate"] = _sg_gate
+                account["_survival_guard_preapplied"] = True
                 for _ev in events:
                     ci, strength, sig_px, used = _ev[0], _ev[1], _ev[2], _ev[3]
                     if sit_out or float(strength) < mv_eff:
@@ -3122,7 +3144,13 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                 account = _make_account(P, float(st["_cash"]))
                 ts_bar = int(base.START_TS) + g * 60
                 now = float(ts_bar + 60)
-                if not sit_out:
+                _sg_gate = _twin_guard_gate(st, P, float(st.get("_cash") or P), ts_bar + 60)
+                _sg_blocked = bool(_sg_gate.get("blocked"))
+                if _sg_blocked:
+                    counters["survival_guard_blocked"] = counters.get("survival_guard_blocked", 0) + 1
+                account["_survival_guard_gate"] = _sg_gate
+                account["_survival_guard_preapplied"] = True
+                if not sit_out and not no_buy and not _sg_blocked:
                     for _rs in sorted(_rsigs, key=lambda x: int(x[0])):
                         _rci = int(_rs[0]); _rstg = float(_rs[1]); _rpx = float(_rs[2])
                         if _rstg < _mv:
@@ -3141,6 +3169,7 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                                              _META["tier_key"], _META["tier"],
                                              account, _META["spreads"], now):
                             pos = st["open"][-1]
+                            _twin_guard_apply_size(pos, float(_sg_gate.get("size_multiplier") or 1.0))
                             log.append(("entry", int(j), {
                                 "pair": pos["pair"], "notional": float(pos["notional"]),
                                 "goal": float(pos["setting"].get("goal")),

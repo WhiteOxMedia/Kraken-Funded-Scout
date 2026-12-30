@@ -1044,18 +1044,66 @@ def goal_bias_pct() -> float:
         return 0.0
 
 
-def size_multiplier() -> float:
-    """How much of the normal ticket the optimizer wants (0.5x .. 1.5x)."""
+PVP_CHAMPION_SIZE_STEP = 0.50  # win/net edge share -> champion size lean
+
+
+def pick_vs_pick_size_multiplier(score: dict | None = None) -> float:
+    """Champion-side size lean from the paper pick-vs-pick score (0.5..1.5).
+
+    The score compares the racer's own picks against the champion mover picks.
+    A positive champion edge (more closed-pair wins and/or higher net) raises
+    the multiplier; a racer edge lowers it. No closed pair -> 1.0 (unchanged).
+    """
+    if score is None:
+        try:
+            import pick_vs_pick as _pvp
+            score = _pvp.summary()
+        except Exception:
+            score = {}
+    if not isinstance(score, dict):
+        return 1.0
+    try:
+        closed = int(score.get("pairs_closed") or 0)
+        racer_wins = int(score.get("racer_wins") or 0)
+        champ_wins = int(score["champion_mover_wins"]
+                         if score.get("champion_mover_wins") is not None
+                         else score.get("champion_wins") or 0)
+        racer_net = float(score.get("racer_net") or 0.0)
+        champ_net = float(score.get("champion_mover_net")
+                          if score.get("champion_mover_net") is not None
+                          else score.get("champion_net") or 0.0)
+    except (TypeError, ValueError, KeyError):
+        return 1.0
+    if closed <= 0:
+        return 1.0
+    win_edge = _clamp((champ_wins - racer_wins) / float(closed), -1.0, 1.0)
+    net_scale = abs(racer_net) + abs(champ_net)
+    net_edge = ((champ_net - racer_net) / net_scale) if net_scale > 1e-9 else 0.0
+    edge = _clamp(0.5 * win_edge + 0.5 * net_edge, -1.0, 1.0)
+    return _clamp(1.0 + PVP_CHAMPION_SIZE_STEP * edge, SIZE_MIN, SIZE_MAX)
+
+
+def size_multiplier(pick_vs_pick_score: dict | None = None) -> float:
+    """How much of the normal ticket the optimizer wants (0.5x .. 1.5x).
+
+    When the champion path supplies the pick-vs-pick score, the paper
+    racer-vs-champion result leans the champion multiplier inside the same
+    0.5..1.5 rails.  Callers that pass nothing keep the exact old result.
+    """
     try:
         base = _clamp(_load_prior().get("size_mult") or 1.0,
                       SIZE_MIN, SIZE_MAX)
     except (TypeError, ValueError):
         base = 1.0
     try:
-        return _clamp(effective_gate_learning_tune(0.0, base)["size_mult"],
-                      SIZE_MIN, SIZE_MAX)
+        tuned = _clamp(effective_gate_learning_tune(0.0, base)["size_mult"],
+                       SIZE_MIN, SIZE_MAX)
     except Exception:
-        return base
+        tuned = base
+    if pick_vs_pick_score is None:
+        return tuned
+    return _clamp(tuned * pick_vs_pick_size_multiplier(pick_vs_pick_score),
+                  SIZE_MIN, SIZE_MAX)
 
 
 # =====================================================================

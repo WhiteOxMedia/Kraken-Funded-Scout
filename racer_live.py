@@ -117,6 +117,32 @@ def _tide_unfavorable() -> bool:
     return _tide_state_now() == "OUT"
 
 
+def _master_cooldown_no_buy(now: float) -> bool:
+    """Same master cooldown read as the scanner: 20:00-24:00 Denver no buys.
+
+    The scanner calls background_scanner.get_time_block(hour, dow) with the
+    Denver clock; the racer asks the same function for the bar's close time.
+    Fail-open on a read error, like the scanner gates.
+    """
+    try:
+        import background_scanner as _bs
+        _dt = datetime.fromtimestamp(float(now), MST)
+        _blk = _bs.get_time_block(_dt.hour, _dt.weekday())
+        return bool(_blk[5]) if _blk and len(_blk) > 5 else False
+    except Exception:
+        return False
+
+
+def _champion_pvp_score() -> dict:
+    """Read the pick-vs-pick paper score for the champion size multiplier."""
+    try:
+        import pick_vs_pick as _pvp
+        sc = _pvp.summary()
+        return sc if isinstance(sc, dict) else {}
+    except Exception:
+        return {}
+
+
 def _load_champion(now: float | None = None):
     """Read the scanner's chosen champion. Fail-closed when absent/stale."""
     try:
@@ -1902,19 +1928,123 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         tide_mult = TIDE_SIZE_MULT
         notional = float(notional) * tide_mult
         risk_d = float(risk_d) * tide_mult
+    # ITEM 1 (Dec 30): SURVIVABILITY GUARD read on the entry path.  A paused
+    # guard refuses the entry, the same as the scanner and the twin.  A served
+    # pause uses the guard probe multiplier; else 1.0x.  The scanner/twin may
+    # pass its own gate on the account; twin calls never read the live guard
+    # file.  Record the guard values used.
+    guard_mult = 1.0
+    guard_used = {}
+    try:
+        import survival_guard as _sg
+        _pre_gate = (account.get("_survival_guard_gate")
+                     if isinstance(account, dict) else None)
+        if isinstance(_pre_gate, dict):
+            _sg_gate = _pre_gate
+            _guard_preapplied = bool(
+                account.get("_survival_guard_preapplied"))
+        elif isinstance(account, dict) and account.get("_twin"):
+            # Twin callers use their own in-memory guard; never read or
+            # write the live survival_guard_state.json from the twin.
+            _sg_gate = {"blocked": False, "size_multiplier": 1.0,
+                        "probe": False}
+            _guard_preapplied = False
+        else:
+            _sg_gate = _sg.entry_gate(account)
+            _guard_preapplied = False
+        guard_mult = (float(_sg_gate.get("size_multiplier") or 1.0)
+                      if not _sg_gate.get("blocked") else 0.0)
+        guard_used = {
+            "blocked": bool(_sg_gate.get("blocked")),
+            "reason": str(_sg_gate.get("reason") or ""),
+            "size_multiplier": float(_sg_gate.get("size_multiplier") or 1.0),
+            "applied_size_mult": float(guard_mult),
+            "probe": bool(_sg_gate.get("probe")),
+            "loss_streak": int(_sg_gate.get("loss_streak") or 0),
+            "drawdown_pct": float(_sg_gate.get("drawdown_pct") or 0.0),
+            "contest_size": _sg_gate.get("contest_size"),
+            "contest_high": _sg_gate.get("contest_high"),
+            "peak_balance": _sg_gate.get("peak_balance"),
+            "paused_until": _sg_gate.get("paused_until"),
+            "pauses": _sg_gate.get("pauses"),
+        }
+        if _sg_gate.get("blocked"):
+            guard_used["decision"] = "blocked"
+            logger.info(
+                "racer live SURVIVABILITY GUARD %s REFUSED — reason=%s "
+                "drawdown=%.2f%% loss_streak=%d paused_until=%s pauses=%d",
+                display_pair, guard_used.get("reason") or "paused",
+                guard_used.get("drawdown_pct") or 0.0,
+                guard_used.get("loss_streak") or 0,
+                guard_used.get("paused_until"),
+                guard_used.get("pauses") or 0)
+            state["survival_guard"] = {**dict(guard_used),
+                                       "pair": display_pair,
+                                       "at": _now_iso(now)}
+            return False
+        guard_used["decision"] = ("probe"
+                                  if guard_mult < 1.0 else "clear")
+        if guard_mult != 1.0 and not _guard_preapplied:
+            notional = float(notional) * guard_mult
+            risk_d = float(risk_d) * guard_mult
+            logger.info(
+                "racer live SURVIVABILITY GUARD %s x%.2f -> $%.2f "
+                "probe=%s drawdown=%.2f%% loss_streak=%d",
+                display_pair, guard_mult, notional,
+                bool(guard_used.get("probe")),
+                guard_used.get("drawdown_pct") or 0.0,
+                guard_used.get("loss_streak") or 0)
+    except Exception as _sg_exc:
+        guard_used = {"error": str(_sg_exc), "applied_size_mult": 1.0,
+                      "decision": "error"}
+        logger.debug("racer live survival guard unavailable: %s", _sg_exc)
     # CHAMPION AS ANOTHER ENTRY REASON: the Overwatch tuner weighs it with
     # its size multiplier.  The racer's own signals keep their normal size.
     champ = pending.get("champion") if isinstance(pending.get("champion"), dict) else None
+    champion_score_mult = 1.0
+    champion_pvp_used = {}
     champion_mult = 1.0
     if champ:
         # The champion panel/state carries the size multiplier; overwatch is
         # only the fallback when the state has no explicit field.
         try:
+            import overwatch_optimizer as _ow
+            _pvp_sc = _champion_pvp_score()
+            _pvp_factor = 1.0
+            if _pvp_sc:
+                try:
+                    _pvp_factor = float(
+                        _ow.pick_vs_pick_size_multiplier(_pvp_sc))
+                except Exception:
+                    _pvp_factor = 1.0
+                champion_score_mult = _pvp_factor
+                champion_pvp_used = {
+                    "leader": _pvp_sc.get("leader"),
+                    "pairs_closed": int(_pvp_sc.get("pairs_closed") or 0),
+                    "racer_wins": int(_pvp_sc.get("racer_wins") or 0),
+                    "champion_mover_wins": int(
+                        _pvp_sc.get("champion_mover_wins")
+                        if _pvp_sc.get("champion_mover_wins") is not None
+                        else _pvp_sc.get("champion_wins") or 0),
+                    "racer_net": float(_pvp_sc.get("racer_net") or 0.0),
+                    "champion_mover_net": float(
+                        _pvp_sc.get("champion_mover_net") or 0.0),
+                    "size_multiplier": champion_score_mult,
+                }
             if champ.get("size_mult") is not None:
-                champion_mult = max(0.5, min(1.5, float(champ.get("size_mult"))))
+                # Champion panel/state size is the base; the paper score
+                # leans it inside the same 0.5..1.5 rails.
+                _base_mult = max(0.5, min(1.5, float(champ.get("size_mult"))))
+                champion_mult = max(0.5, min(1.5, _base_mult * _pvp_factor))
             else:
-                import overwatch_optimizer as _ow
-                champion_mult = max(0.5, min(1.5, float(_ow.size_multiplier() or 1.0)))
+                # Overwatch is the fallback when the state has no explicit
+                # size field; it applies the same paper score lean.
+                try:
+                    _ow_mult = float(_ow.size_multiplier(pick_vs_pick_score=_pvp_sc) or 1.0)
+                except TypeError:
+                    # Older/test stub size_multiplier() takes no argument.
+                    _ow_mult = float(_ow.size_multiplier() or 1.0)
+                champion_mult = max(0.5, min(1.5, _ow_mult))
         except Exception:
             champion_mult = 1.0
         if champion_mult != 1.0:
@@ -2031,8 +2161,17 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         "size_frac": float(_size_frac or tier.get("size_frac") or 0.0),
         "champion_reason": (dict(champ) if champ else None),
         "champion_size_mult": float(champion_mult),
+        "champion_score_mult": float(champion_score_mult),
+        "champion_pvp_score": champion_pvp_used,
+        "guard_size_mult": float(guard_mult),
+        "guard_blocked": bool(guard_used.get("blocked")),
+        "guard_reason": str(guard_used.get("reason") or guard_used.get("error") or ""),
+        "guard_drawdown_pct": float(guard_used.get("drawdown_pct") or 0.0),
+        "survival_guard": dict(guard_used),
     })
     state.setdefault("open", []).append(pos)
+    state["survival_guard"] = {**dict(guard_used), "pair": display_pair,
+                               "at": _now_iso(now)}
     if _entry_filters(setting):
         state.setdefault("coin_last_entry", {})[_pair_db(pair)] = int(
             pending.get("signal_ts") or ts_bar)
@@ -2271,9 +2410,12 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
             if susp is not None or sit_out:
                 # Clear stale triggers even when no new bars arrive.
                 state["pending_signals"] = []
+            last_no_buy = False
             for ts_bar in sorted(by_ts):
                 bars_here = by_ts[ts_bar]
                 past = int(ts_bar) < int(cutoff)
+                no_buy = _master_cooldown_no_buy(float(ts_bar) + 60.0)
+                last_no_buy = no_buy
                 # 1) exits first (risk management still runs on missed bars)
                 _advance_open(state, setting, bars_here, ts_bar, ts_now,
                               push_figure=push_figure,
@@ -2316,6 +2458,10 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                     ts_b, op, hi, lo, cl, _v = bar
                     if int(ts_b) > int(p.get("expires_ts") or 0):
                         continue
+                    if no_buy:
+                        # Master cooldown 20:00-24:00 Denver: no new entries.
+                        remaining_pend.append(p)
+                        continue
                     if float(hi) >= float(p["trigger_px"]):
                         if past:
                             # Never take a trade from a missed bar. Record it
@@ -2341,7 +2487,7 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 for pair, bar in bars_here.items():
                     if pair not in entry_pairs:
                         continue
-                    if susp is not None or sit_out:
+                    if susp is not None or sit_out or no_buy:
                         continue
                     ts_b, op, hi, lo, cl, vol = bar
                     if fam == "hump":
@@ -2434,6 +2580,7 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 # Champion-only entry reason: keep own signals untouched, add
                 # the chosen champion as a second path when no entry is armed.
                 if (champ and champ_db and susp is None and not sit_out
+                        and not no_buy
                         and champ_db in bars_here and not past
                         and not any(p.get("pair") == champ_db for p in remaining_pend)
                         and not any(p.get("pair") == champ_db
@@ -2493,6 +2640,7 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                  "by": susp.get("by"), "reason": susp.get("reason")}
                 if susp is not None else None)
             state["regime_sit_out"] = bool(sit_out)
+            state["master_cooldown_no_buy"] = bool(last_no_buy)
             for pair, mts in max_ts_by_pair.items():
                 state["coin_cursor"][pair] = mts
             flush_pushes(state, send_fn=send_fn, now=ts_now)
