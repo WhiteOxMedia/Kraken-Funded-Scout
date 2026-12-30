@@ -1,0 +1,29 @@
+{
+  "note": "Short proof only: 1k tier, path/seed 7, max_mult 1, 13 start days [39,60,80,100,110,120,126,128,130,132,134,136,137], proven picks only. Not a full 138-start tier run.",
+  "seed_fix_proof": {
+    "seed": 7,
+    "path": 7,
+    "start_day": 137,
+    "run_exit": 0,
+    "boot_tasks": 1,
+    "boot_results": 1,
+    "wall_seconds": 9.014,
+    "note": "Seed 7 built its own boot cache path and reached the bootstrap task with no IndexError."
+  },
+  "modes": {
+    "A": {"wall_seconds": 32.547, "wall_minutes": 0.542, "path_boot_seconds": 0.134, "entries": 195, "entries_push": 92, "entries_racer": 56, "entries_champion": 47, "champion_trades": 47, "champion_wins": 17, "champion_win_rate_pct": 36.1702, "passes": 3, "floor_hits": 10},
+    "B": {"wall_seconds": 20.954, "wall_minutes": 0.349, "path_boot_seconds": 1.305, "entries": 155, "entries_push": 60, "entries_racer": 64, "entries_champion": 31, "champion_trades": 31, "champion_wins": 22, "champion_win_rate_pct": 70.9677, "passes": 4, "floor_hits": 9},
+    "C": {"wall_seconds": 48.414, "wall_minutes": 0.807, "path_boot_seconds": 5.394, "entries": 215, "entries_push": 107, "entries_racer": 57, "entries_champion": 51, "champion_trades": 51, "champion_wins": 23, "champion_win_rate_pct": 45.098, "passes": 4, "floor_hits": 9},
+    "D": {"wall_seconds": 48.454, "wall_minutes": 0.808, "path_boot_seconds": 5.294, "entries": 228, "entries_push": 105, "entries_racer": 59, "entries_champion": 64, "champion_trades": 64, "champion_wins": 25, "champion_win_rate_pct": 39.0625, "passes": 4, "floor_hits": 9},
+    "E": {"wall_seconds": 33.359, "wall_minutes": 0.556, "path_boot_seconds": 0.0, "entries": 158, "entries_push": 93, "entries_racer": 57, "entries_champion": 8, "champion_trades": 8, "champion_wins": 3, "champion_win_rate_pct": 37.5, "passes": 2, "floor_hits": 11, "champion_split_armed": 48, "champion_split_expired": 854, "champion_no_trades": 854, "champion_score_feedback_picks": 1307}
+  },
+  "variant_E_effect": {
+    "champion_entries_A": 47,
+    "champion_entries_E": 8,
+    "champion_win_rate_A_pct": 36.1702,
+    "champion_win_rate_E_pct": 37.5,
+    "changes_entry_count": true,
+    "changes_win_rate": true,
+    "note": "Split trigger cut champion entries and slightly raised champion win rate on this short sample."
+  }
+}

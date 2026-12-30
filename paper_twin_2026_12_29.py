@@ -22,6 +22,7 @@ Run:
 from __future__ import annotations
 
 import argparse
+import bisect
 import gc
 import hashlib
 import json
@@ -89,6 +90,15 @@ TIERS = ("1k", "10k", "25k", "100k")
 EPS = 1e-9
 CUTOFF_TS = 1798567800  # same fixed real-extension end used by the prior ladder study
 MV_PREFILTER = 0.0220   # lowest live regime threshold (0.02601 * 0.85) minus safety
+# Champion split trigger dials per tier (twin only, variant E).
+# wait_min: minutes after the champion write to allow an entry (0..60).
+# step_pct: minimum rise above the champion write price before entry (%).
+CHAMPION_SPLIT_DIALS = {
+    "1k": {"wait_min": 15, "step_pct": 0.50},
+    "10k": {"wait_min": 20, "step_pct": 0.50},
+    "25k": {"wait_min": 20, "step_pct": 0.50},
+    "100k": {"wait_min": 30, "step_pct": 0.50},
+}
 
 
 def flags():
@@ -782,6 +792,12 @@ def build_cache():
     # setting still carries entry filters.
     champion_path_enabled = True
     champion_schedule = _champion_schedule_from_logs()
+    for w in champion_schedule:
+        if w.get("entry_price") is None:
+            ci_w = int(w["ci"])
+            gw = max(0, min(int(N0) - 1, int((int(w["ts"]) - START_TS) // 60)))
+            px_w = float(C[ci_w, gw]) if C[ci_w, gw] > 0 else float(C[ci_w, max(0, gw - 1)])
+            w["entry_price"] = px_w
     champion_active_by_g = {}
     if champion_path_enabled:
         for w in champion_schedule:
@@ -986,6 +1002,7 @@ def build_cache():
         "pick_source": ("real live pick records (pre-hold popups Sep21-Nov24, scanner BUY NOW HELD logs Dec17-26, alert journal Dec27-29) in covered segments; old racer_live.signal_strength fallback outside"
                         if overlay_stats.get("enabled") else "racer_live.signal_strength (unverified)"),
         "live_pick_overlay": overlay_stats,
+        "champion_split_dials": {k: dict(v) for k, v in CHAMPION_SPLIT_DIALS.items()},
         "champion_path": {
             "enabled": bool(champion_path_enabled),
             "filtered_rule": bool(filtered_rule),
@@ -1289,9 +1306,13 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         "champion_active_by_g": {
             int(k): v for k, v in (live_consts.get("champion_active_by_g") or {}).items()
         },
+        "champion_schedule": list(live_consts.get("champion_schedule") or []),
+        "champion_split_dials": {k: dict(v) for k, v in CHAMPION_SPLIT_DIALS.items()},
         "racer_by_t": dict(live_consts.get("racer_by_t") or {}),
         "exit_mode": str(live_consts.get("exit_mode") or "A"),
     }
+    _META["champion_schedule_ts"] = [int(w.get("ts") or 0)
+                                     for w in _META["champion_schedule"]]
     sys.path.insert(0, str(LIVE))
     import racer_live as rl
     import background_scanner as bs
@@ -1697,6 +1718,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
             if ts_bar > int(cp.get("expires_ts") or 0):
                 st["_champ_pending"] = None
                 counters["champion_pending_expired"] = counters.get("champion_pending_expired", 0) + 1
+                if cp.get("_champ_split"):
+                    counters["champion_split_expired"] = counters.get("champion_split_expired", 0) + 1
+                    counters["champion_no_trades"] = counters.get("champion_no_trades", 0) + 1
             else:
                 dbp = str(cp.get("pair") or "")
                 ci = CI.get(_pair_db_simple(dbp))
@@ -1715,6 +1739,12 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                                 _cp_pos = st["open"][-1]
                                 _cp_pos["_source"] = "champion"
                                 _cp_pos["_cash_before"] = float(st["_cash"])
+                                _cp_doc = cp.get("champion") or {}
+                                _cp_pos["_champ_coin"] = _pair_db_simple(_cp_pos["pair"])
+                                _cp_pos["_champ_source"] = str(_cp_doc.get("source") or "")
+                                _cp_pos["_champ_score"] = float(cp.get("champion_score") or 0.0)
+                                if cp.get("_champ_split"):
+                                    counters["champion_split_entries"] = counters.get("champion_split_entries", 0) + 1
                                 if str(_META.get("exit_mode") or "A") == "D":
                                     _ct = int(st.get("_champ_trades", 0))
                                     _cw = int(st.get("_champ_wins", 0))
@@ -1801,7 +1831,40 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 counters["racer_entry_rejected"] = counters.get("racer_entry_rejected", 0) + 1
     # 3) champion-only entry reason arm (live racer lines 2411-2435)
     if not entered and champ_enabled and not sit_out:
+        mode_now = str(_META.get("exit_mode") or "A")
         champ = (_META.get("champion_active_by_g") or {}).get(int(g))
+        champ_score = float((champ or {}).get("confidence") or 0.0) / 100.0 if isinstance(champ, dict) else 0.0
+        if mode_now == "E":
+            # Variant E: score active writes by their base confidence and this
+            # account's causal champion win rate per coin and per source.
+            _writes = _META.get("champion_schedule") or []
+            _wts = _META.get("champion_schedule_ts") or []
+            _now_w = ts_bar + 60
+            _hi = bisect.bisect_right(_wts, _now_w)
+            _best = None
+            _cs = st.get("_champ_coin_stats") or {}
+            _ss = st.get("_champ_source_stats") or {}
+            for _wi in range(_hi - 1, -1, -1):
+                _w = _writes[_wi]
+                _wt = int(_w.get("ts") or 0)
+                if _wt < _now_w - 3600:
+                    break
+                _wc = _w.get("db")
+                if _wc not in CI:
+                    continue
+                _rc = _cs.get(_wc) or [0, 0]
+                _rs = _ss.get(_w.get("source")) or [0, 0]
+                _wr_c = (float(_rc[1]) + 0.5) / (float(_rc[0]) + 1.0)
+                _wr_s = (float(_rs[1]) + 0.5) / (float(_rs[0]) + 1.0)
+                _sc = (float(_w.get("confidence") or 0.0) / 100.0) * \
+                      (0.7 + 0.3 * _wr_c) * (0.7 + 0.3 * _wr_s)
+                if _best is None or _sc > _best[0] + 1e-12:
+                    _best = (_sc, _w)
+            if _best is not None:
+                champ = _best[1]
+                champ_score = _best[0]
+                counters["champion_score_feedback_picks"] = \
+                    counters.get("champion_score_feedback_picks", 0) + 1
         if isinstance(champ, dict):
             dbp = str(champ.get("db") or "")
             ci = CI.get(dbp)
@@ -1818,13 +1881,33 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                                  ("pair", "source", "confidence", "entry_price",
                                   "ts", "cvc_reason")}
                     champ_doc["ts"] = champ.get("ts_iso") or champ.get("ts")
+                    _split = (mode_now == "E")
+                    if _split:
+                        _dial = (_META.get("champion_split_dials") or {}).get(tier_key) or \
+                            CHAMPION_SPLIT_DIALS[tier_key]
+                        _wait_min = int(_dial.get("wait_min") or 0)
+                        _step_pct = float(_dial.get("step_pct") or 0.0)
+                        _write_ts = int(champ.get("ts") or ts_bar)
+                        _expires = _write_ts + _wait_min * 60
+                        _trig = c_entry * (1.0 + _step_pct / 100.0)
+                        if ts_bar > _expires:
+                            counters["champion_split_expired"] = counters.get("champion_split_expired", 0) + 1
+                            counters["champion_no_trades"] = counters.get("champion_no_trades", 0) + 1
+                            return entered
+                    else:
+                        _expires = ts_bar + 3600
+                        _trig = c_entry
                     st["_champ_pending"] = {
                         "pair": dbp, "signal_ts": ts_bar, "signal_px": c_cl,
-                        "strength": 0.0, "trigger_px": c_entry,
-                        "expires_ts": ts_bar + 3600,
+                        "strength": 0.0, "trigger_px": _trig,
+                        "expires_ts": _expires,
                         "champion": champ_doc, "champion_only": True,
+                        "champion_score": float(champ_score),
+                        "_champ_split": bool(_split),
                     }
                     counters["champion_armed"] = counters.get("champion_armed", 0) + 1
+                    if _split:
+                        counters["champion_split_armed"] = counters.get("champion_split_armed", 0) + 1
     return entered
 
 
@@ -1933,6 +2016,18 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
             st["_champ_trades"] = int(st.get("_champ_trades", 0)) + 1
             if _won:
                 st["_champ_wins"] = int(st.get("_champ_wins", 0)) + 1
+            _coin = str(p.get("_champ_coin") or _pair_db_simple(p.get("pair")))
+            _sour = str(p.get("_champ_source") or "")
+            for _map_key, _stat_key in (("_champ_coin_stats", _coin),
+                                        ("_champ_source_stats", _sour)):
+                if not _stat_key:
+                    continue
+                _mp = st.setdefault(_map_key, {})
+                _rec = _mp.get(_stat_key) or [0, 0]
+                _rec[0] = int(_rec[0]) + 1
+                if _won:
+                    _rec[1] = int(_rec[1]) + 1
+                _mp[_stat_key] = _rec
 
     # Equity valuations under modeled fills/cost (half entry, half exit).
     def eq_at(px):
@@ -3828,7 +3923,7 @@ def merge_shards(shard_paths, out_json, report_path=None, compare_json=None):
 
 
 def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=None,
-             cushion_frac=None, proven_picks_only=None, exit_mode=None):
+             cushion_frac=None, proven_picks_only=None, exit_mode=None, start_days=None):
     check = _check_gate()
     tiers = list(TIERS if tiers is None else tiers)
     paths = sorted(set(int(x) for x in (ALL_PATHS if paths is None else paths)))
@@ -3847,9 +3942,15 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             cushion_frac = 0.40
     cushion_frac = float(cushion_frac)
     exit_mode = str(exit_mode or os.environ.get("TWIN_EXIT_MODE", "A")).upper()
-    if exit_mode not in ("A", "B", "C", "D"):
+    if exit_mode not in ("A", "B", "C", "D", "E"):
         raise RuntimeError(f"bad exit mode: {exit_mode}")
     proven_picks_only = bool(proven_picks_only) if proven_picks_only is not None else False
+    if start_days is not None:
+        start_days = sorted(set(int(x) for x in start_days))
+        if any(d < 0 or d >= len(STARTS) for d in start_days) or not start_days:
+            raise RuntimeError(f"bad start_days: {start_days}")
+    else:
+        start_days = list(range(len(STARTS)))
     if write_report is None:
         write_report = (out_json == OUT_JSON and tiers == list(TIERS) and paths == list(ALL_PATHS))
     t0 = time.time()
@@ -3877,12 +3978,12 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         with open(real_cache_path, "wb") as fh:
             fh.truncate(len(COINS) * N0)
     boot_cap = int((len(STARTS) - 1) * 1440 + cap * T_ - N0 + 60)
-    boot_cache_paths = []
+    boot_cache_paths = {}
     for pidx in paths:
         bp = os.path.join(cache_root, f"boot_{pidx}.dat")
         with open(bp, "wb") as fh:
             fh.truncate(len(COINS) * boot_cap)
-        boot_cache_paths.append(bp)
+        boot_cache_paths[int(pidx)] = bp
     print("FULL caches", cache_root, "boot_cap", boot_cap, flush=True)
 
     detail_rows = []
@@ -3897,12 +3998,13 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         lc["trend_cache_cap"] = N0
         lc["proven_picks_only"] = proven_picks_only
         lc["exit_mode"] = exit_mode
+        lc["champion_schedule"] = meta.get("champion_schedule") or []
         print("FULL tier", tier_key, "exit_mode", exit_mode, "start", round(time.time() - t0, 1), flush=True)
         with tempfile.TemporaryDirectory(prefix=f"twin_{tier_key}_") as td:
             # deterministic pairs
             # Late starts have short windows; run them first so their cache
             # entries are ready when the longer early-start windows reuse them.
-            det_tasks = [(tier_key, d) for d in range(len(STARTS) - 1, -1, -1)]
+            det_tasks = [(tier_key, d) for d in sorted(start_days, reverse=True)]
             det_results = []
             # On Windows spawn each worker needs initargs; use pool per tier.
             # Split init temp dirs: workers write isolated files in same temp dir
@@ -3945,7 +4047,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                     ).hexdigest()[:16]
                     boot_tasks.append((tier_key, st_day, pidx,
                                        r["state_snap"], allowed, seed,
-                                       boot_cache_paths[pidx], boot_cap))
+                                       boot_cache_paths[int(pidx)], boot_cap))
             boot_tasks.sort(key=lambda t: (-int(t[4]), int(t[2])))
             boot_results = []
             nw2 = 1
@@ -4004,7 +4106,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                 in_tape_pass_days = []
                 ext_pass_days = []
                 passes = losses = cap_unres = 0
-                for d in range(len(STARTS)):
+                for d in start_days:
                     r = det_by_day.get(d)
                     if r is None:
                         cap_unres += 1
@@ -4033,7 +4135,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                             losses += 1
                         else:
                             cap_unres += 1
-                n = len(STARTS)
+                n = len(start_days)
                 pshare = passes / n if n else 0.0
                 loss_share = losses / n if n else 0.0
                 cap_share = cap_unres / n if n else 0.0
@@ -4108,6 +4210,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     prior_settled_local = prior_settled
     ladder_paths, summary, tier_summaries = _build_ladder_summary(
         detail_rows, tiers, paths, prior_solved, None)
+    summary["start_days_run"] = list(start_days)
+    summary["starts_per_tier"] = len(start_days)
     for _tk in tiers:
         _c = tier_counters.get(_tk, {})
         _src_rows = {}
@@ -4171,6 +4275,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             "B": "Dec 16 thrust exit: sell half at +1%, trail second half 2% below peak, stop -5%, hold 720 min",
             "C": "champion quick exit: champion target +1.0%, stop -1.0%, hold 120 min; push/racer live exit",
             "D": "champion size tilt by own running win rate: <40% 0.5x, 40-60% 1.0x, >=60% 1.5x; live exit",
+            "E": "champion split trigger on (per-tier wait_min and step_pct above write price); champion exit live; racer and push live exit",
         }[exit_mode],
         "proven_picks_only": proven_picks_only,
         "proven_gate": {
@@ -4205,6 +4310,9 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             **meta.get("ext_info", {}),
         },
         "cost": cost_summary,
+        "single_tier": (list(tiers)[0] if len(tiers) == 1 else None),
+        "start_days_run": list(start_days),
+        "champion_split_dials": {k: dict(v) for k, v in CHAMPION_SPLIT_DIALS.items()},
         "per_tier_paths": detail_rows,
         "ladder_paths": ladder_paths,
         "summary": summary,
@@ -4246,7 +4354,9 @@ def main():
     ap.add_argument("--max-mult", type=int, default=None)
     ap.add_argument("--cushion-frac", type=float, default=None)
     ap.add_argument("--proven-picks-only", action="store_true")
-    ap.add_argument("--exit-mode", default=None, choices=["A", "B", "C", "D"])
+    ap.add_argument("--exit-mode", default=None, choices=["A", "B", "C", "D", "E"])
+    ap.add_argument("--one-tier", default=None, help="run one tier only, e.g. 1k")
+    ap.add_argument("--start-days", default=None, help="comma list of start-day indexes for a short proof run")
     ap.add_argument("--out-json", default=None)
     ap.add_argument("--merge", nargs="+", default=None)
     ap.add_argument("--compare-json", default=None)
@@ -4258,15 +4368,20 @@ def main():
         run_check()
     try:
         if args.run:
-            tiers = [x.strip() for x in args.tiers.split(',')] if args.tiers else None
+            if args.one_tier:
+                tiers = [args.one_tier.strip()]
+            else:
+                tiers = [x.strip() for x in args.tiers.split(',')] if args.tiers else None
             paths = [int(x.strip()) for x in args.paths.split(',')] if args.paths else None
-            explicit = any(x is not None for x in (args.tiers, args.paths, args.out_json, args.max_mult))
+            explicit = any(x is not None for x in (args.tiers, args.one_tier, args.paths, args.out_json, args.max_mult))
             out_json = Path(args.out_json) if args.out_json else OUT_JSON
             run_full(tiers=tiers, paths=paths, out_json=out_json,
                      max_mult=args.max_mult, write_report=(not explicit),
                      cushion_frac=args.cushion_frac,
                      proven_picks_only=args.proven_picks_only,
-                     exit_mode=args.exit_mode)
+                     exit_mode=args.exit_mode,
+                     start_days=([int(x.strip()) for x in args.start_days.split(',')]
+                                 if args.start_days else None))
         if args.merge:
             if not args.out_json:
                 raise RuntimeError("--merge needs --out-json")

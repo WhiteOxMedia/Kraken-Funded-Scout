@@ -11,9 +11,11 @@
       "A": "live exit: goal +3.022%, stop -2.671%, hold 1127 min, sizes 25/50/20/5",
       "B": "sell half at +1%, trail second half 2% below peak, stop -5%, hold 720 min",
       "C": "champion entries target +1.0%, stop -1.0%, hold 120 min; push and racer keep live exit",
-      "D": "champion size 0.5x/1.0x/1.5x by own running win rate; live exit for both"
+      "D": "champion size 0.5x/1.0x/1.5x by own running win rate; live exit for both",
+      "E": "champion split trigger (wait_min/step_pct per tier); champion exit live; push and racer live exit"
     }
   },
-  "completed_outputs": [],
-  "note": "No exit comparison numbers are claimed. Re-run with paper_twin_2026_12_29.py --run --paths 0 --proven-picks-only --exit-mode A/B/C/D after the full run time is accepted."
+  "completed_outputs": ["paper_twin_2026_12_29_proof_1k_p7.json"],
+  "short_proof": "All five modes A-E ran on 1k, path 7, 13 start days. See paper_twin_2026_12_29_proof_1k_p7.md.",
+  "note": "Full 4-tier comparison numbers are still pending. Single-tier mode: --one-tier <tier> --out-json <file>."
 }
