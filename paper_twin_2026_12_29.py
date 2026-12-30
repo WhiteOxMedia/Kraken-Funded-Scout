@@ -4506,6 +4506,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             # bootstrap tasks for 5 paths
             boot_tasks = []
             for r in unres:
+                if os.environ.get("TWIN_NO_BOOT"):
+                    break  # explicit fast mode: leave unresolved starts at tape cap
                 st_day = int(r["start_day"])
                 st_idx = st_day * 1440
                 allowed = int(st_idx + cap * T_ - N0)
@@ -4598,6 +4600,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                                    int(b["path"]) == pidx), None)
                         if br is None:
                             cap_unres += 1
+                            if os.environ.get("TWIN_NO_BOOT"):
+                                unresolved_days.append(float(r.get("days") or 0.0))
                         elif br["outcome"] == "target":
                             passes += 1
                             pass_days.append(float(br["days_total"]))
