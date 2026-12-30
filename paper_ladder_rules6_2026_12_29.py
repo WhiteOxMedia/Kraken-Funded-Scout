@@ -47,8 +47,10 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
-SB = Path(r"C:/Users/birds/Workspace/scout_sandbox")
-LIVE = Path(r"C:/Users/birds/Workspace/kraken_scout")
+import scout_paths
+
+SB = scout_paths.sandbox_dir()
+LIVE = scout_paths.live_dir()
 sys.path.insert(0, str(SB))
 
 import paper_extension_bootstrap_2026_12_29 as base  # noqa: E402

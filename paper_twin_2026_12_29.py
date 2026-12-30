@@ -43,8 +43,10 @@ from pathlib import Path
 
 import numpy as np
 
-SB = Path(r"C:/Users/birds/Workspace/scout_sandbox")
-LIVE = Path(r"C:/Users/birds/Workspace/kraken_scout")
+import scout_paths
+
+SB = scout_paths.sandbox_dir()
+LIVE = scout_paths.live_dir()
 sys.path.insert(0, str(SB))
 sys.path.insert(0, str(LIVE))
 

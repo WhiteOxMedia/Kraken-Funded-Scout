@@ -34,8 +34,10 @@ from pathlib import Path
 
 import numpy as np
 
-SB = Path(r"C:/Users/birds/Workspace/scout_sandbox")
-DB = Path(r"C:/Users/birds/Workspace/kraken_scout/ohlcv_cache.db")
+import scout_paths
+
+SB = scout_paths.sandbox_dir()
+DB = scout_paths.live_file("ohlcv_cache.db")
 sys.path.insert(0, str(SB))
 import paper_extension_bootstrap_2026_12_29 as base
 import paper_accounting_settlement_2026_12_29 as s
