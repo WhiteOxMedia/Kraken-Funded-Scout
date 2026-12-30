@@ -38,12 +38,14 @@ sys.path.insert(0, HERE)
 
 import contest_account as ca
 import execution_tiers as xt
+import overwatch_percoin as op
 import overwatch_timing as ot
 
 log = logging.getLogger(__name__)
 
 STATE = os.path.join(HERE, "timing_live_state.json")
 JOURNAL = os.path.join(HERE, "contest_timing_live.jsonl")
+PERCOIN_STATE_NAME = "scout_overwatch_percoin_state.json"
 TAPE = os.path.join(HERE, "scratch", "kraken_5m_long_183d.json")
 
 WINDOW = 320              # 5m bars per fetch
@@ -77,6 +79,41 @@ def save_state(s: dict) -> None:
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(s, fh, indent=1)
     os.replace(tmp, STATE)
+
+
+def _percoin_shadow_path() -> str:
+    """Shadow state file beside the timing state (temp in tests)."""
+    p = os.environ.get("SCOUT_OVERWATCH_PERCOIN_STATE")
+    if p:
+        return p
+    return os.path.join(os.path.dirname(os.path.abspath(STATE)),
+                        PERCOIN_STATE_NAME)
+
+
+def _log_percoin_shadow(pair: str, s: dict, event: str) -> dict | None:
+    """Record the Overwatch per-coin suggestion for this coin (SHADOW ONLY).
+
+    Never changes the ticket, the push move, the stop or the cooldown: it only
+    writes the suggested push_move_pct and cooldown_min to the shadow state
+    file and the log for Anthony's review."""
+    try:
+        regime = op.current_regime()
+        stats = op.stats_for_coin(pair, closed_trades=list(s.get("closed") or []),
+                                  regime=regime)
+        sug = op.suggest(pair, stats, regime=regime, shadow=True,
+                         live_push_move_pct=op.PUSH_ANCHOR_PCT,
+                         live_cooldown_min=op.COOLDOWN_ANCHOR_MIN)
+        sug["event"] = event
+        op.note(pair, sug, path=_percoin_shadow_path())
+        log.info("timing_live OVERWATCH SHADOW %s %s: push %.3f%% cooldown "
+                 "%d min (live push %.3f%%, live cooldown %d min) — not applied",
+                 pair, event, float(sug["push_move_pct"]),
+                 int(sug["cooldown_min"]), float(sug["effective_push_move_pct"]),
+                 int(sug["effective_cooldown_min"]))
+        return sug
+    except Exception as exc:
+        log.debug("timing_live percoin shadow log failed %s: %s", pair, exc)
+        return None
 
 
 def scorecard(s: dict, ctx: dict) -> dict:
@@ -155,9 +192,15 @@ def tick(kraken, config=None) -> dict:
                 xt.execute_tiered_sell(kraken, pair, pos["volume"], ref_price=c[-1],
                                        validate=paper)
                 net = ot.net_pct(pos["entry"], exit_px)
+                _sh = _log_percoin_shadow(pair, s, "close")
                 rec = {"ts": now, "pair": pair, "entry": pos["entry"],
                        "exit": exit_px, "net_pct": round(net, 4),
-                       "bars": pos["bars"], "reason": reason, "paper": paper}
+                       "bars": pos["bars"], "reason": reason, "paper": paper,
+                       "overwatch_shadow": ({
+                           "push_move_pct": _sh["push_move_pct"],
+                           "cooldown_min": _sh["cooldown_min"],
+                           "shadow": True, "applied": False}
+                           if _sh else None)}
                 s["closed"].append(rec)
                 s["streak"] = s["streak"] + 1 if net <= 0 else 0
                 del s["positions"][pair]
@@ -196,6 +239,7 @@ def tick(kraken, config=None) -> dict:
                                 "stop": ot.initial_stop(fill), "bars": 0,
                                 "opened": now, "volume": volume,
                                 "usd": round(usd, 2), "paper": paper}
+        _log_percoin_shadow(pair, s, "open")
         s["placed"] = s.get("placed", 0) + 1
         placed += 1
         log.info("timing_live OPEN %s usd %.2f vol %.8f @ %.8f (paper=%s)",

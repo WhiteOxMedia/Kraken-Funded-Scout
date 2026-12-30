@@ -24,6 +24,7 @@ import html as _html
 import os
 
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "pool"))
@@ -36,6 +37,7 @@ os.environ["XMR_PRICE_LIVE"] = "0"
 import database as db                                        # noqa: E402
 import i18n                                                  # noqa: E402
 
+db.DB_PATH = Path(tempfile.mkdtemp(prefix="launch_repo_")) / "jackpot.db"
 db.init_db()
 
 import server as srv                                         # noqa: E402
@@ -106,6 +108,8 @@ check(3.3, no_shots or all('src="/static/onboarding/' in d.text
                            for _ in ()), "no broken shot references")
 
 # ── 4. the counter counts ───────────────────────────────────────────────
+_have_bundle = (Path(__file__).resolve().parent / "dist"
+                / "KrakenScoutBundle.zip.json").is_file()
 before = db.download_stats().get("total", {})
 client.get("/downloads/KrakenScoutBundle.zip.sha256")   # sidecar GET: not counted
 z = client.get("/downloads/KrakenScoutBundle.zip")
@@ -114,6 +118,8 @@ if z.status_code == 200:
     grew = (after.get("KrakenScoutBundle.zip", 0)
             - before.get("KrakenScoutBundle.zip", 0))
     check(4.1, grew == 1, f"one zip GET raised the counter by one ({grew})")
+elif not _have_bundle:
+    print("SKIP  4.1 bundle artifact is not built in a clean clone (dist/ is gitignored)")
 else:
     check(4.1, False, f"zip GET answered {z.status_code} - cannot pin the counter")
 m_before = db.download_stats().get("total", {})
@@ -123,12 +129,15 @@ check(4.2, after_m.get("KrakenMiner.bat", 0)
       >= m_before.get("KrakenMiner.bat", 0) + 1,
       "the miner .bat download is counted too")
 
-info = client.get("/api/downloads/bundle-info").json()
-check(4.3, "downloads" in info
-      and isinstance(info.get("downloads", {}).get("total"), dict),
-      "bundle-info exposes the counter for the launch dashboard")
-check(4.4, isinstance(info.get("downloads", {}).get("today"), dict),
-      "bundle-info carries a 24h window as well")
+if not _have_bundle:
+    print("SKIP  4.3-4.4 bundle-info needs the built dist manifest (gitignored)")
+else:
+    info = client.get("/api/downloads/bundle-info").json()
+    check(4.3, "downloads" in info
+          and isinstance(info.get("downloads", {}).get("total"), dict),
+          "bundle-info exposes the counter for the launch dashboard")
+    check(4.4, isinstance(info.get("downloads", {}).get("today"), dict),
+          "bundle-info carries a 24h window as well")
 
 # ── 5. the sitemap ships the new page ───────────────────────────────────
 sm = client.get("/sitemap.xml")

@@ -1,0 +1,21 @@
+{
+  "status": "pending",
+  "reason": "Racer-enabled twin runs are about ten times slower than the old tape. The 1k tier alone took about 14 minutes on path 0, so the four full exit variants did not finish.",
+  "method_ready": {
+    "same_pick_set": true,
+    "path": 0,
+    "tiers": ["1k", "10k", "25k", "100k"],
+    "max_mult": 8,
+    "proven_picks_only": true,
+    "exit_modes": {
+      "A": "live exit: goal +3.022%, stop -2.671%, hold 1127 min, sizes 25/50/20/5",
+      "B": "sell half at +1%, trail second half 2% below peak, stop -5%, hold 720 min",
+      "C": "champion entries target +1.0%, stop -1.0%, hold 120 min; push and racer keep live exit",
+      "D": "champion size 0.5x/1.0x/1.5x by own running win rate; live exit for both",
+      "E": "champion split trigger (wait_min/step_pct per tier); champion exit live; push and racer live exit"
+    }
+  },
+  "completed_outputs": ["paper_twin_2026_12_29_proof_1k_p7.json"],
+  "short_proof": "All five modes A-E ran on 1k, path 7, 13 start days. See paper_twin_2026_12_29_proof_1k_p7.md.",
+  "note": "Full 4-tier comparison numbers are still pending. Single-tier mode: --one-tier <tier> --out-json <file>."
+}

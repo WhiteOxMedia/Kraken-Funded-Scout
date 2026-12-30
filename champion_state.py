@@ -13,6 +13,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CHAMPION_TTL_S = 3600          # the chosen champion is fresh for 1 hour
+DEFAULT_SIZE_MULT = 1.0
+# Champion split dials per tier (mirrored from twin variant E). wait_min is
+# the minutes after the champion write to allow an entry (also the expiry
+# window); step_pct is the minimum rise above the write price to trigger.
+CHAMPION_SPLIT_DIALS = {
+    "1k": {"wait_min": 15, "step_pct": 0.50},
+    "10k": {"wait_min": 20, "step_pct": 0.50},
+    "25k": {"wait_min": 20, "step_pct": 0.50},
+    "100k": {"wait_min": 30, "step_pct": 0.50},
+}
+
+
+def dial_for_tier(tier_key) -> dict:
+    key = str(tier_key or "1k").lower().replace("$", "").replace(",", "")
+    return dict(CHAMPION_SPLIT_DIALS.get(key) or CHAMPION_SPLIT_DIALS["1k"])
 
 
 def path() -> Path:
@@ -26,7 +41,8 @@ def path() -> Path:
 
 
 def save_champion(pair, signal, *, source="MOMENTUM", reason="",
-                  now=None, path_override=None) -> dict:
+                  now=None, path_override=None, size_mult=None,
+                  expires_ts=None, tier_key=None, dials=None) -> dict:
     """Write the chosen champion atomically. Fail-soft for callers."""
     if not pair or signal is None:
         raise ValueError("champion needs pair and signal")
@@ -52,7 +68,19 @@ def save_champion(pair, signal, *, source="MOMENTUM", reason="",
         "source": str(source or "MOMENTUM").upper(),
         "cvc_reason": str(reason or ""),
         "ts": ts.astimezone(timezone.utc).isoformat(),
+        "size_mult": float(size_mult if size_mult is not None else DEFAULT_SIZE_MULT),
+        "expires_ts": (float(expires_ts) if expires_ts is not None else
+                       ts.timestamp() + CHAMPION_TTL_S),
+        "tier_key": (str(tier_key) if tier_key is not None else None),
+        "dials": (dict(dials) if isinstance(dials, dict) else
+                  (dial_for_tier(tier_key) if tier_key is not None else None)),
     }
+    if size_mult is None:
+        try:
+            import overwatch_optimizer as _ow_sm
+            doc["size_mult"] = float(_ow_sm.size_multiplier() or 1.0)
+        except Exception:
+            doc["size_mult"] = float(DEFAULT_SIZE_MULT)
     target = Path(path_override) if path_override else path()
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_suffix(target.suffix + f".tmp.{os.getpid()}")
@@ -74,13 +102,20 @@ def load_champion(now=None, ttl_s=CHAMPION_TTL_S, path_override=None):
             return None
     except Exception:
         return None
+    now_ts = (now if isinstance(now, (int, float)) else
+              now.timestamp() if isinstance(now, datetime) else
+              datetime.now(timezone.utc).timestamp())
+    exp = doc.get("expires_ts")
+    if exp is not None:
+        try:
+            if now_ts > float(exp):
+                return None
+        except (TypeError, ValueError):
+            return None
     try:
         stamp = datetime.fromisoformat(str(doc.get("ts") or "").replace("Z", "+00:00"))
         if stamp.tzinfo is None:
             stamp = stamp.replace(tzinfo=timezone.utc)
-        now_ts = (now.timestamp() if isinstance(now, datetime)
-                  else (float(now) if isinstance(now, (int, float))
-                        else datetime.now(timezone.utc).timestamp()))
         if now_ts - stamp.timestamp() > float(ttl_s):
             return None
         if stamp.timestamp() - now_ts > 300.0:   # allow small clock skew

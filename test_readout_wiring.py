@@ -432,7 +432,7 @@ SETTING = {
 }
 TIER = {"start": 1000, "slot_usd": 1000, "slots": 1, "push_usd": 0.1,
         "depth_usd": 5000}
-ACCOUNT = {"tier": 1000, "current_balance": 1000.0}
+ACCOUNT = {"tier": 1000, "current_balance": 1010.0}
 rl._tide_unfavorable = lambda: False
 rl._record_contest_entry = lambda pos, setting: pos.update(
     contest_entry_recorded=True)

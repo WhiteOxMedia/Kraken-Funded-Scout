@@ -1,0 +1,435 @@
+{
+ "tiers_run": [
+  "1k"
+ ],
+ "paths_run": [
+  7
+ ],
+ "max_mult": 1,
+ "check_gate": {
+  "file": "C:\\Users\\birds\\Workspace\\scout_sandbox\\paper_twin_2026_12_29_check.json",
+  "zero_mismatches": true,
+  "decisions_compared": 166630,
+  "mismatch_count": 0,
+  "real_replay_entries": 6,
+  "real_replay_exits": 4,
+  "real_replay_windows": [
+   {
+    "tier": "1k",
+    "day": 29,
+    "hours": 13,
+    "entries": 1,
+    "ok": true
+   },
+   {
+    "tier": "1k",
+    "day": 137,
+    "hours": 12,
+    "entries": 2,
+    "ok": true
+   },
+   {
+    "tier": "10k",
+    "day": 29,
+    "hours": 13,
+    "entries": 1,
+    "ok": true
+   },
+   {
+    "tier": "10k",
+    "day": 137,
+    "hours": 12,
+    "entries": 2,
+    "ok": true
+   }
+  ]
+ },
+ "run_wall_seconds": 48.414,
+ "created_at_utc": "2026-12-30T18:45:07+00:00",
+ "engine": "paper_twin_2026_12_29 live-Scout twin",
+ "exit_mode": "C",
+ "exit_variant": "champion quick exit: champion target +1.0%, stop -1.0%, hold 120 min; push/racer live exit",
+ "proven_picks_only": true,
+ "proven_gate": {
+  "enabled": true,
+  "segments_utc": [
+   {
+    "start_utc": "2026-09-21T21:08:40+00:00",
+    "end_utc": "2026-11-25T02:49:36+00:00"
+   },
+   {
+    "start_utc": "2026-12-17T16:31:00+00:00",
+    "end_utc": "2026-12-29T15:44:31+00:00"
+   }
+  ],
+  "segments_minute_aligned_ts": [
+   [
+    1790024880,
+    1795574940
+   ],
+   [
+    1797525060,
+    1798559040
+   ]
+  ],
+  "cache_blocked_pushed_picks": {
+   "total": 1621,
+   "before_2026_09_21": 1518,
+   "gap_2026_11_25_to_2026_12_17": 101,
+   "after_2026_12_29_15_44": 1,
+   "push_outside_segment": 1
+  },
+  "tier_skipped_picks": {
+   "1k": 93
+  }
+ },
+ "tier_counters": {
+  "1k": {
+   "autotune_TREND_UP": 29,
+   "entries": 215,
+   "entries_TREND_UP": 22,
+   "entry_size_1k": 215,
+   "entries_pre_1227_push": 105,
+   "entries_push": 107,
+   "skip_open_bars": 41279,
+   "trades_push": 107,
+   "realized_cents_push": 7952658,
+   "exits_stop": 108,
+   "trades": 203,
+   "trades_pre_1227_push": 97,
+   "stops": 108,
+   "floor_hits": 9,
+   "autotune_CHOP_RANGE": 2417,
+   "champion_armed": 429,
+   "entries_CHOP_RANGE": 192,
+   "champion_entries": 51,
+   "entries_champion": 51,
+   "trades_champion": 51,
+   "realized_cents_champion": 21612,
+   "exits_time": 75,
+   "racer_threshold_skip": 733,
+   "entries_racer": 57,
+   "racer_entries_filled": 57,
+   "trades_racer": 57,
+   "realized_cents_racer": -22475,
+   "stay_close_bars": 29228,
+   "live_stay": 21642,
+   "skip_stay_cache": 7586,
+   "champion_pending_expired": 5,
+   "champion_entry_rejected": 351,
+   "racer_entry_rejected": 175,
+   "wins_champion": 23,
+   "autotune_risk_off_sitout": 583,
+   "autotune_sitout_skip": 669,
+   "wins_push": 32,
+   "exits_trend": 20,
+   "entry_rejected": 79,
+   "passes": 4,
+   "target_marks": 4,
+   "entries_RISK_OFF": 1,
+   "proven_gate_skipped_picks": 93,
+   "proven_gate_skip_before_2026_09_21": 6,
+   "wins_racer": 21,
+   "racer_cooldown_skip": 15,
+   "floor_guard_cents": 1,
+   "autotune_HIGH_VOL": 10,
+   "proven_gate_skip_gap_2026_11_25_to_2026_12_17": 86,
+   "proven_gate_skip_push_outside_segment": 1
+  }
+ },
+ "live_cushion_frac": 0.4,
+ "cushion_frac": 0.4,
+ "one_source_of_truth": {
+  "entry_pick": "racer_live.signal_strength popup (live DB read only) -> background_scanner push gate (_pick_timing_for push_move_pct, _pending_move_pct >= need, TTL _PENDING_BUY_TTL_S) -> entry at first later 1m bar high >= ref*(1+need/100), price max(bar_open, trigger)",
+  "size_decision": "racer_live._open_position -> _risk_values + contest_rules6.apply_entry_sizing",
+  "exit_goal_stop_hold": "racer_live._advance_open + _stay_close_trend_exit",
+  "guard_pause": "live_death_guard.entry_veto + contest_rules6 rule 4 + regime sit-out",
+  "six_rules": "contest_rules6 entry_gate/apply_entry_sizing/breakeven_stop_update/record_exit/size caps",
+  "auto_tune": "market_regime.classify_regime at each signal minute + apply_regime_profile",
+  "modeled_only": "push fill modeled on 1m bars; measured per-coin cost 0.3385% RT half entry/half exit, no contest fees",
+  "new_live_files_changed": "contest_rules6.py CUSHION_RISK_FRAC 0.20 -> 0.40; app.py cushion label reads constant"
+ },
+ "tape": {
+  "coins": 54,
+  "starts": 138,
+  "original_minutes_T": 198797,
+  "extension_minutes_E": 1014,
+  "N0": 199811,
+  "cutoff_ts": 1798567800,
+  "block_days": 5,
+  "block_starts": 134,
+  "cap_mult": 1,
+  "cap_bars_from_start": 198797,
+  "cap_seconds_from_start": 11927820,
+  "original_end_utc": "2026-12-29T01:16:00+00:00",
+  "real_extension_start_utc": "2026-12-29T01:17:00+00:00",
+  "real_extension_end_utc": "2026-12-29T18:10:00+00:00",
+  "real_extension_end_ts": 1798567800,
+  "real_extension_minutes": 1014,
+  "real_extension_missing_bars_forward_filled": 0,
+  "real_extension_rows_in_db": 588120,
+  "combined_minutes_N0": 199811,
+  "snapshot_note": "fixed to the same real-extension end timestamp as paper_extension_bootstrap_2026_12_29",
+  "paper": true,
+  "sent": false,
+  "phone_push": false
+ },
+ "cost": {
+  "coins": 54,
+  "mean_roundtrip_pct": 0.3385,
+  "median_roundtrip_pct": 0.2694,
+  "min_roundtrip_pct": 0.0746,
+  "max_roundtrip_pct": 2.867,
+  "charge_rule": "per-coin measured round trip charged half on entry and half on exit",
+  "no_contest_fees": true,
+  "source": "paper_ladder_livematch_2026_12_29.json",
+  "paper": true,
+  "sent": false,
+  "phone_push": false
+ },
+ "single_tier": "1k",
+ "start_days_run": [
+  39,
+  60,
+  80,
+  100,
+  110,
+  120,
+  126,
+  128,
+  130,
+  132,
+  134,
+  136,
+  137
+ ],
+ "champion_split_dials": {
+  "1k": {
+   "wait_min": 15,
+   "step_pct": 0.5
+  },
+  "10k": {
+   "wait_min": 20,
+   "step_pct": 0.5
+  },
+  "25k": {
+   "wait_min": 20,
+   "step_pct": 0.5
+  },
+  "100k": {
+   "wait_min": 30,
+   "step_pct": 0.5
+  }
+ },
+ "per_tier_paths": [
+  {
+   "tier": "1k",
+   "path": 7,
+   "starts": 13,
+   "boot_worker_seconds_sum": 5.394,
+   "boot_wall_seconds_est": 2.697,
+   "unfinished_open_at_cap": 0,
+   "unfinished_cash_min": null,
+   "unfinished_cash_median": null,
+   "unfinished_cash_max": null,
+   "passes": 4,
+   "losses": 9,
+   "floor_hits": 9,
+   "resolved": 13,
+   "cap_unresolved": 0,
+   "unresolved": 0,
+   "unfinished_at_tape_end": 0,
+   "pass_rate": 0.30769231,
+   "pass_rate_all_starts": 0.30769231,
+   "pass_rate_resolved_only": 0.30769231,
+   "pass_rate_pct": 30.7692,
+   "pass_rate_all_starts_pct": 30.7692,
+   "pass_rate_resolved_only_pct": 30.7692,
+   "floor_survival_pct": 30.7692,
+   "cap_unresolved_pct": 0.0,
+   "in_tape_passes": 2,
+   "extended_passes": 2,
+   "median_days_to_pass": 8.494444,
+   "mean_days_to_pass": 10.665625,
+   "median_days_to_pass_in_tape": 14.620139,
+   "mean_days_to_pass_in_tape": 14.620139,
+   "median_days_to_pass_extended": 6.711111,
+   "mean_days_to_pass_extended": 6.711111,
+   "flagged_cap_unresolved_over_1pct": false,
+   "paper": true,
+   "sent": false,
+   "phone_push": false
+  }
+ ],
+ "ladder_paths": [],
+ "summary": {
+  "paths": 1,
+  "paths_run": [
+   7
+  ],
+  "starts_per_tier": 13,
+  "tiers": [
+   "1k"
+  ],
+  "days_total_over_paths": [],
+  "days_median": null,
+  "days_p10": null,
+  "days_p90": null,
+  "net_dollars_over_paths": [],
+  "net_dollars_median": null,
+  "net_dollars_p10": null,
+  "net_dollars_p90": null,
+  "all_paths_zero_mismatch_required": true,
+  "start_days_run": [
+   39,
+   60,
+   80,
+   100,
+   110,
+   120,
+   126,
+   128,
+   130,
+   132,
+   134,
+   136,
+   137
+  ]
+ },
+ "tier_summaries": {
+  "1k": {
+   "pass_rate_median_pct": 30.7692,
+   "pass_rate_p10_pct": 30.7692,
+   "pass_rate_p90_pct": 30.7692,
+   "pass_rate_range_pct": [
+    30.7692,
+    30.7692
+   ],
+   "pass_rate_over_paths_pct": [
+    30.7692
+   ],
+   "median_days_to_pass_median": 8.494444,
+   "median_days_to_pass_p10": 8.494444,
+   "median_days_to_pass_p90": 8.494444,
+   "median_days_to_pass_range": [
+    8.494444,
+    8.494444
+   ],
+   "median_days_to_pass_over_paths": [
+    8.494444
+   ],
+   "floor_survival_median_pct": 30.7692,
+   "floor_survival_over_paths_pct": [
+    30.7692
+   ],
+   "cap_unresolved_median_pct": 0.0,
+   "cap_unresolved_p10_pct": 0.0,
+   "cap_unresolved_p90_pct": 0.0,
+   "cap_unresolved_range_pct": [
+    0.0,
+    0.0
+   ],
+   "cap_unresolved_over_paths_pct": [
+    0.0
+   ],
+   "cap_unresolved_total": 0,
+   "unfinished_at_tape_end_total": 0,
+   "starts_total": 13,
+   "passes_total": 4,
+   "resolved_total": 13,
+   "floor_hits_total": 9,
+   "unresolved_total": 0,
+   "pass_rate_all_starts_pct": 30.7692,
+   "pass_rate_resolved_only_pct": 30.7692,
+   "in_tape_passes_total": 2,
+   "extended_passes_total": 2,
+   "in_tape_median_days_to_pass_median": 14.620139,
+   "in_tape_mean_days_to_pass_mean": 14.620139,
+   "extended_median_days_to_pass_median": 6.711111,
+   "extended_mean_days_to_pass_mean": 6.711111,
+   "cap_unresolved_weighted_pct": 0.0,
+   "flagged_cap_unresolved_over_0_1pct": false,
+   "flagged_cap_unresolved_over_1pct": false,
+   "break_even_pass_rate_pct": 17.3454,
+   "gap_to_break_even_points_median": 13.4238,
+   "net_dollars_to_promotion_median": null,
+   "paper": true,
+   "sent": false,
+   "phone_push": false,
+   "entries_total": 215,
+   "entries_push": 107,
+   "entries_racer": 57,
+   "entries_champion": 51,
+   "source_stats": {
+    "push": {
+     "entries": 107,
+     "trades_closed": 107,
+     "wins": 32,
+     "win_rate_pct": 29.9065,
+     "realized_dollars": 79526.58
+    },
+    "racer": {
+     "entries": 57,
+     "trades_closed": 57,
+     "wins": 21,
+     "win_rate_pct": 36.8421,
+     "realized_dollars": -224.75
+    },
+    "champion": {
+     "entries": 51,
+     "trades_closed": 51,
+     "wins": 23,
+     "win_rate_pct": 45.098,
+     "realized_dollars": 216.12
+    }
+   },
+   "total_trades": 215,
+   "total_closed_trades": 203,
+   "pre_2026_12_27_push_trades": 105,
+   "pre_2026_12_27_push_closed_trades": 97,
+   "proven_gate_skipped_picks": 93,
+   "proven_gate_skip_before_2026_09_21": 6,
+   "proven_gate_skip_gap": 86,
+   "proven_gate_skip_after_last_segment": 0,
+   "proven_gate_skip_push_outside_segment": 1
+  }
+ },
+ "old_full_slot_sim": {
+  "cushion_40": {
+   "tag": "cushion_40",
+   "label": "Job B: rule 1 cushion risk 40%",
+   "days": 7655.04,
+   "net_dollars": 3995.2,
+   "failing_rungs": [],
+   "all_rungs_clear_break_even": true,
+   "paper": true,
+   "sent": false,
+   "phone_push": false
+  },
+  "current_stack_cushion_20": {
+   "days": 8128.03,
+   "net_dollars": 4458.95,
+   "paper": true,
+   "sent": false,
+   "phone_push": false
+  },
+  "all_rules_off": {
+   "days": 3425.85,
+   "net_dollars": -3459.66,
+   "paper": true,
+   "sent": false,
+   "phone_push": false
+  },
+  "source": "prior paper study banner (full-slot old sim)",
+  "paper": true,
+  "sent": false,
+  "phone_push": false
+ },
+ "check_required_before_report": {
+  "file": "paper_twin_2026_12_29_check.json",
+  "zero_mismatch_required": true
+ },
+ "paper": true,
+ "sent": false,
+ "phone_push": false
+}

@@ -56,6 +56,7 @@ _MOVER_BRIDGE_ROUTE = "mover-bridge"                 # journalled by the gate an
 from entry_timing import apply as _entry_timing_apply    # noqa: E402
 from spend_capacity import SPEND_STAMP_VERSION         # noqa: E402
 import timing_feedback as _tf                          # noqa: E402
+import contest_rules6 as _rules6                       # noqa: E402
 
 # the drive asserts these exist on the scanner module (0.1): the seam
 # callable + the guard marker that says the wiring is live
@@ -78,6 +79,19 @@ def _hard_stop_breached(w: dict, live: float) -> tuple[bool, str]:
         size = float(w.get("size") or 0.0)
         if entry <= 0 or size <= 0 or live is None or float(live) <= 0:
             return False, ""
+        _be_px = w.get("be_stop_px")
+        if _be_px is not None:
+            try:
+                _be_f = float(_be_px)
+            except (TypeError, ValueError):
+                _be_f = 0.0
+            if _be_f > 0 and float(live) <= _be_f:
+                _be_pct = (float(live) / entry - 1.0) * 100.0
+                return True, (
+                    f"STOPPED OUT — BREAK-EVEN STOP: the trade traded +2.5% "
+                    f"and the stop moved to entry + 0.34% (${_be_f:.8g}); "
+                    f"now {_be_pct:+.2f}%. The trade failed — get out, wait "
+                    f"for the next one.")
         import contest_account as _ca_hs
         _acct = _ca_hs.load_state()
         _usd = (float(live) / entry - 1.0) * size
@@ -1388,6 +1402,13 @@ def contest_loss_check(acct=None) -> dict:
         tier=int(s.get("tier") or _ca.DEFAULT_TIER), cause=cause, detail=detail)
     new = out.get("new") or {}
     if not already and not seen_marker:
+        logger.warning(
+            "CONTEST FLOOR HIT: attempt %s ended at the real Kraken death "
+            "line $%s — final balance $%s | logged floor_hit, reset sim "
+            "cleanly to $%s",
+            cid or "(no id)", f"{float(st['death_line']):,.2f}",
+            f"{float(s.get('current_balance') or 0):,.2f}",
+            f"{float(new.get('current_balance') or 0):,.2f}")
         try:
             import contest_watchdog as _cw2
             if isinstance(rec, dict) and rec:
@@ -1398,7 +1419,7 @@ def contest_loss_check(acct=None) -> dict:
                     logger.warning("📉 LOSS MISTAKE: %s", _miss)
         except Exception as _lr_exc:
             logger.debug("loss report log skipped: %s", _lr_exc)
-        logger.warning("CONTEST LOST: %s", cause)
+        logger.warning("CONTEST LOST (FLOOR HIT): %s", cause)
         logger.warning("  CONTEST RESTARTED AT TIER START: %s -> $%s | "
                        "start $%s | win $%s (+%.0f%%) | death $%s (-%.0f%%)",
                        _ca.TIERS[int(new.get("tier") or 1000)]["label"],
@@ -1430,8 +1451,8 @@ def contest_loss_check(acct=None) -> dict:
         except Exception as _ls_exc:
             logger.warning("loss marker write failed (%s) — the history "
                            "record is the primary dedupe", _ls_exc)
-    return {"recorded": not already, "lost": True, "cause": cause,
-            "new": new, "tally": out.get("tally")}
+    return {"recorded": not already, "lost": True, "floor_hit": True,
+            "cause": cause, "new": new, "tally": out.get("tally")}
 
 
 _DEATH_FLOOR_SEEN = {"halted": None}
@@ -1454,11 +1475,8 @@ def death_floor_gate(acct: dict | None = None, watch: dict | None = None,
     try:
         import contest_account as _ca_df
         _acct = acct or _ca_df.load_state()
-        if watch is not None or marks is not None:
-            import live_death_guard as _ldg
-            return _ldg.assess(_acct, watch or {}, marks or {})
-        import death_floor as _df
-        return _df.state(_acct)
+        import live_death_guard as _ldg
+        return _ldg.assess(_acct, watch or {}, marks or {})
     except Exception as exc:
         logger.error("death floor read failed (%s) — refusing (fail closed)", exc)
         return {"halted": True, "why": f"death floor read failed: {exc}",
@@ -1477,12 +1495,106 @@ def death_floor_refusal(asset: str, acct: dict | None = None,
     ledger form remains for callers that have no watch snapshot.
     """
     st = death_floor_gate(acct, watch, marks)
-    if st.get("halted"):
-        _exit = st.get("exit_reason") or st.get("why") or "the floor is hot"
-        return ("  DEATH FLOOR WATCH: %s — %s. Entries stay open; the exit "
-                "monitor owns the GET OUT call and will flatten on risk."
+    if st.get("entry_blocked") or st.get("exit_warning"):
+        _exit = st.get("exit_reason") or st.get("why") or "the watch is hot"
+        return ("  DEATH-LINE WATCH: %s — %s. New entries are VETOED while "
+                "the watch is hot; the exit monitor owns the GET OUT call."
                 % (asset, _exit))
     return None
+
+
+def _death_watch_snapshot(exchange=None, acct=None, watch=None, marks=None,
+                          pair=None, mark=None):
+    """Return (account, watch_rows, marks) for the live death-line WATCH.
+
+    Only real open rows count as exposure: unpushed picks/pending BUY rows are
+    not positions yet and must not inflate the projected stress.
+    """
+    import contest_account as _ca_dw
+    if acct is None:
+        acct = _ca_dw.load_state()
+    if watch is None:
+        try:
+            watch = _load_contest_watch() or {}
+        except Exception:
+            watch = {}
+    open_watch = {}
+    for _p, _r in list(watch.items()):
+        if not isinstance(_r, dict):
+            continue
+        if _p in _PENDING_BUY_POPUPS or _r.get("pick_pending"):
+            continue
+        open_watch[_p] = _r
+    out_marks = dict(marks or {})
+    for _p, _r in open_watch.items():
+        try:
+            _px = float(_r.get("last_px") or 0.0)
+        except (TypeError, ValueError):
+            _px = 0.0
+        if _px > 0:
+            out_marks.setdefault(_p, _px)
+    if pair is not None:
+        try:
+            _pm = float(mark) if mark is not None else 0.0
+        except (TypeError, ValueError):
+            _pm = 0.0
+        if _pm > 0:
+            out_marks[pair] = _pm
+    if exchange is not None:
+        for _p in list(open_watch):
+            if _p == pair and pair in out_marks:
+                continue
+            try:
+                _v = float((exchange.fetch_ticker(_p) or {}).get("last") or 0.0)
+                if _v > 0:
+                    out_marks[_p] = _v
+            except Exception:
+                pass
+        if pair is not None and pair not in out_marks:
+            try:
+                _pv = float(mark) if mark is not None else 0.0
+                if _pv > 0:
+                    out_marks[pair] = _pv
+            except (TypeError, ValueError):
+                pass
+    return acct, open_watch, out_marks
+
+
+def death_line_watch_veto(asset: str, acct=None, watch=None, marks=None,
+                          extra_size_usd: float = 0.0, exchange=None,
+                          pair=None, mark=None) -> dict:
+    """HARD BUY VETO against the death-line WATCH (not the real floor).
+
+    Returns the entry_veto verdict.  When blocked, logs the skip with equity,
+    watch threshold, real death line, projected equity and reason.
+    """
+    try:
+        import live_death_guard as _ldg
+        if acct is None or watch is None or marks is None:
+            acct, watch, marks = _death_watch_snapshot(
+                exchange=exchange, acct=acct, watch=watch, marks=marks,
+                pair=pair, mark=mark)
+        _v = _ldg.entry_veto(acct, watch, marks,
+                             extra_size_usd=extra_size_usd)
+        if _v.get("blocked"):
+            logger.warning(
+                "HARD BUY VETO skipped_deathline_watch: %s — equity=$%.2f "
+                "watch_threshold=$%.2f real_death_line=$%.2f projected=$%.2f "
+                "extra_stress=$%.2f reason=%s",
+                asset, float(_v.get("equity") or 0.0),
+                float(_v.get("watch_threshold") or 0.0),
+                float(_v.get("real_death_line") or 0.0),
+                float(_v.get("projected_with_new_equity") or 0.0),
+                float(_v.get("extra_risk_usd") or 0.0),
+                _v.get("reason"))
+        return _v
+    except Exception as _dw_exc:
+        logger.warning("death-line watch hard veto read failed for %s (%s) "
+                       "— fail closed", asset, _dw_exc)
+        return {"blocked": True, "reason": "death_line_watch_read_failed",
+                "equity": 0.0, "watch_threshold": 0.0,
+                "real_death_line": 0.0, "projected_with_new_equity": 0.0,
+                "extra_risk_usd": 0.0, "error": str(_dw_exc)}
 
 
 def death_floor_boot() -> dict:
@@ -1973,6 +2085,14 @@ def _armed_cap_base(goal_pct: float) -> float:
 
 
 CONTEST_SELL_BAR = 50
+# ── CHURN GUARDS (Dec 28, Anthony: stop churn and burn) ──────────────
+# Named defaults (also in config.TradingConfig so the scanner cfg can
+# override them). Hard stops never pass through these guards.
+PRE_BUY_TREND_MARGIN_PTS = 10.0   # sell-confidence points below the 50 bar
+TREND_EXIT_CONFIRM_PASSES = 2     # consecutive passes showing TREND BROKE
+TREND_EXIT_CONFIRM_MIN_GAP_S = 45.0  # ~2 scanner ticks / 1 racer bar between passes
+ANTI_WHIPSAW_AFTER_BUY_S = 180.0  # 3 min after confirmed BUY: no trend exit
+ANTI_WHIPSAW_SAME_CYCLE_S = 60.0  # no BUY right after a trend exit push
 SCALP_TARGET_PCT = 0.4  # legacy pace heuristic for discovery ETA only; it is
                         # NOT a take and never caps an exit (GO BIG has no
                         # fixed dollar take — momentum owns the exit).
@@ -3164,8 +3284,10 @@ STALE_MOVE_DROP_PCT = 1.5
 # restart.  The rotation window stays part of the goal path: open watch rows
 # keep their stamped goal, and coins without a matrix model keep the existing
 # rotation/day Volatility Engine goal below.
-PREDICTION_MODELS_FILE = (Path(__file__).resolve().parent.parent
-                          / "scout_sandbox" / "coin_prediction_models.json")
+PREDICTION_MODELS_FILE = (
+    Path(__file__).resolve().parent.parent / "scout_sandbox" / "coin_prediction_models.json"
+    if (Path(__file__).resolve().parent.parent / "scout_sandbox" / "coin_prediction_models.json").is_file()
+    else Path(__file__).resolve().parent / "sandbox" / "coin_prediction_models.json")
 _matrix_goal_cache = {"key": None, "goals": {}}
 
 
@@ -5643,6 +5765,15 @@ def _scout_push_usd() -> float:
 _PENDING_BUY_POPUPS: dict = {}   # pair -> the BUY popup held for the bar
 _PENDING_BUY_MAX = 50
 _PENDING_BUY_TTL_S = 6 * 3600    # a held call nobody ever priced is not news
+# EXIT-CHECK 30-MINUTE COOLDOWN (Dec 27): after a buy fills, the dashboard
+# exit check skips the coin for 30 minutes. The live default keeps the old
+# behaviour: skip the trailing stop AND the strategy sell inside the window.
+# Set False to keep only the trailing-stop check live inside the window
+# (stops always live). Not enabled live without the owner's OK.
+EXIT_CHECK_COOLDOWN_SKIP_TRAILING = True
+# EXIT-CHECK WAIT (Dec 27 approved stack): the post-buy exit-check wait is
+# OFF (0 min). Exits are live from entry; hard stops are always live.
+EXIT_CHECK_COOLDOWN_MIN = 0
 _PENDING_BUY_GRACE_S = 120        # hold -> track is two steps; let them land
 
 _PENDING_BUY_STATE_FILE = os.environ.get("SCOUT_PENDING_BUYS_FILE") or os.path.join(
@@ -5714,7 +5845,7 @@ def _popup_box(title: str, message: str) -> None:
 # waits until the picked coin trades +PUSH_MOVE_PCT above the pick price —
 # the push time and the push price ARE the contest entry. A pick that
 # never reaches the move is an UNFILLED PICK: never pushed, never counted.
-PUSH_MOVE_PCT_DEFAULT = 0.25
+PUSH_MOVE_PCT_DEFAULT = 0.05
 
 
 def _alert_times_path() -> str:
@@ -5734,7 +5865,7 @@ def _alert_times_path() -> str:
 def _scout_push_move_pct() -> float:
     """The push move %, live: env SCOUT_PUSH_MOVE_PCT > console_state.json
     push_move_pct (the console dial) > config TradingConfig.push_move_pct
-    (default 0.25). Never raises."""
+    (default 0.05). Never raises."""
     raw = os.environ.get("SCOUT_PUSH_MOVE_PCT")
     if raw not in (None, ""):
         try:
@@ -5773,6 +5904,257 @@ def _pending_move_pct(pend: dict, live) -> float | None:
     return (px / ref - 1.0) * 100.0
 
 
+# ── THE PICK TIMING LESSON (Dec 27, Anthony) ─────────────────────────
+# The pop-up is the pick; the push at +push_move_pct is the entry; the gap
+# between them is the lesson. Per coin, from scout_alert_times.jsonl via
+# timing_audit/timing_tally.py (pick_timing_by_coin): a coin whose picks
+# often stay UNFILLED was picked EARLY — it waits longer before its pop-up
+# and must move a little more before its push. A coin that fills reliably
+# gets a slightly easier push move. Bounded (wait 0..120 s, move x0.80..
+# x1.20), neutral below 5 decided picks, the global dial stays the base.
+PICK_TIMING_MIN_PICKS = 5
+PICK_WAIT_MAX_S = 120
+PICK_MOVE_NUDGE = 0.20
+
+
+def _pick_timing_tally_path() -> str:
+    p = os.environ.get("SCOUT_PICK_TIMING_TALLY")
+    if p:
+        return p
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "timing_audit", "timing_tally.json")
+
+
+def _pick_timing_state_path() -> str:
+    """scout_pick_timing_state.json — the applied per-coin pick timing the
+    console shows next to the push move dial."""
+    p = os.environ.get("SCOUT_PICK_TIMING_STATE")
+    if p:
+        return p
+    return os.path.join(_RUNTIME_DIR, "scout_pick_timing_state.json")
+
+
+_PICK_TIMING_TALLY_CACHE = {"mtime": None, "doc": {}}
+
+
+def _pick_timing_tally() -> dict:
+    path = _pick_timing_tally_path()
+    try:
+        mt = os.stat(path).st_mtime
+    except OSError:
+        return {}
+    if _PICK_TIMING_TALLY_CACHE["mtime"] == mt and _PICK_TIMING_TALLY_CACHE["doc"]:
+        return _PICK_TIMING_TALLY_CACHE["doc"]
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            doc = json.load(fh)
+        if not isinstance(doc, dict):
+            doc = {}
+    except Exception:
+        return {}
+    _PICK_TIMING_TALLY_CACHE["mtime"] = mt
+    _PICK_TIMING_TALLY_CACHE["doc"] = doc
+    return doc
+
+
+def _pick_timing_for(pair: str) -> dict:
+    """Applied per-coin pick timing: the base dial nudged by the coin's
+    learned score (bounded). Fail-open to the base dial."""
+    base = _scout_push_move_pct()
+    coin = str(pair or "").split("/")[0].strip().upper()
+    plan = {"coin": coin, "picks": 0, "pushed": 0, "unfilled": 0,
+            "unfilled_share": None, "gap_s_mean": None, "gap_s_median": None,
+            "gap_s_p25": None, "gap_s_p75": None, "picker_early": False,
+            "neutral": True, "move_mult": 1.0, "pick_wait_s": 0,
+            "base_push_move_pct": round(base, 4),
+            "push_move_pct": round(base, 4),
+            "reason": "no pick timing sample"}
+    try:
+        doc = _pick_timing_tally()
+        src = (doc.get("pick_timing_by_coin") or {}).get(coin)
+        if not isinstance(src, dict):
+            src = ((doc.get("by_coin") or {}).get(coin) or {}).get("pick_timing")
+        if not isinstance(src, dict):
+            return plan
+        neutral = bool(src.get("neutral", True))
+        try:
+            mult = float(src.get("move_mult") or 1.0)
+        except (TypeError, ValueError):
+            mult = 1.0
+        try:
+            wait_s = int(src.get("pick_wait_s") or 0)
+        except (TypeError, ValueError):
+            wait_s = 0
+        mult = max(1.0 - PICK_MOVE_NUDGE, min(1.0 + PICK_MOVE_NUDGE, mult))
+        wait_s = max(0, min(PICK_WAIT_MAX_S, wait_s))
+        if neutral:
+            mult, wait_s = 1.0, 0
+        applied = max(0.05, min(10.0, round(base * mult, 4)))
+        plan.update({
+            "picks": int(src.get("picks") or 0),
+            "pushed": int(src.get("pushed") or 0),
+            "unfilled": int(src.get("unfilled") or 0),
+            "unfilled_share": src.get("unfilled_share"),
+            "gap_s_mean": src.get("gap_s_mean"),
+            "gap_s_median": src.get("gap_s_median"),
+            "gap_s_p25": src.get("gap_s_p25"),
+            "gap_s_p75": src.get("gap_s_p75"),
+            "picker_early": bool(src.get("picker_early")),
+            "neutral": neutral, "move_mult": round(mult, 3),
+            "pick_wait_s": wait_s, "push_move_pct": applied,
+            "reason": str(src.get("reason") or ""),
+        })
+    except Exception as exc:
+        logger.debug("pick timing plan read failed for %s: %s", pair, exc)
+    return plan
+
+
+def _pick_timing_note(pair: str, plan: dict) -> None:
+    """Write the applied per-coin pick timing to the state file + the log."""
+    if not isinstance(plan, dict):
+        return
+    coin = str(plan.get("coin") or "")
+    if not coin:
+        return
+    try:
+        path = _pick_timing_state_path()
+        try:
+            with open(path, "r", encoding="utf-8") as fh:
+                state = json.load(fh)
+            if not isinstance(state, dict):
+                state = {}
+        except Exception:
+            state = {}
+        by_coin = state.get("by_coin")
+        if not isinstance(by_coin, dict):
+            by_coin = {}
+        rec = dict(plan)
+        rec["applied_ts"] = _now_mst().isoformat()
+        by_coin[coin] = rec
+        state["updated_ts"] = rec["applied_ts"]
+        state["by_coin"] = by_coin
+        tmp = f"{path}.tmp.{os.getpid()}"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(state, fh, indent=2)
+        os.replace(tmp, path)
+    except Exception as exc:
+        logger.debug("pick timing state write failed: %s", exc)
+    if plan.get("neutral"):
+        logger.info("⏱ PICK TIMING %s: base (%.2f%% push move, no pop-up wait) — %s",
+                    pair, float(plan.get("push_move_pct") or 0.0),
+                    plan.get("reason") or "neutral")
+    else:
+        _share = plan.get("unfilled_share")
+        logger.info("⏱ PICK TIMING %s: push move %.2f%% -> %.2f%% (x%.2f), "
+                    "pop-up wait %ss — %s; unfilled %s/%s (%s), gap mean %ss "
+                    "median %ss", pair,
+                    float(plan.get("base_push_move_pct") or 0.0),
+                    float(plan.get("push_move_pct") or 0.0),
+                    float(plan.get("move_mult") or 1.0),
+                    int(plan.get("pick_wait_s") or 0),
+                    "picker early" if plan.get("picker_early") else "fills reliably",
+                    plan.get("unfilled"), plan.get("picks"),
+                    (f"{float(_share) * 100:.0f}%" if _share is not None else "n/a"),
+                    plan.get("gap_s_mean"), plan.get("gap_s_median"))
+
+
+# ── OVERWATCH PER-COIN SPLIT + COOLDOWN (Dec 27, SHADOW ONLY) ─────────
+# The per-coin split push dial (anchor 0.05%, clamp 0.03-0.08%) and per-coin
+# cooldown (anchor 60 min, clamp 30-120 min) are computed by
+# overwatch_percoin.py from the coin's own history + the Overwatch regime and
+# RECORDED here for the console. They are never applied to live execution
+# while OVERWATCH_PERCOIN_SHADOW is True (shadow is the default).
+OVERWATCH_PERCOIN_SHADOW = True
+
+
+def _overwatch_percoin_state_path() -> str:
+    p = os.environ.get("SCOUT_OVERWATCH_PERCOIN_STATE")
+    if p:
+        return p
+    return os.path.join(_RUNTIME_DIR, "scout_overwatch_percoin_state.json")
+
+
+def _overwatch_percoin_for(pair: str) -> dict:
+    """Overwatch-suggested per-coin push move + cooldown (SHADOW ONLY).
+    Reads the coin's own matrix history and the Overwatch regime; fail-open
+    to {} and never touches the live push move or cooldown."""
+    try:
+        import overwatch_percoin as _op
+        regime = _op.current_regime()
+        closed = None
+        try:
+            _tl_path = os.path.join(_RUNTIME_DIR, "timing_live_state.json")
+            if os.path.exists(_tl_path):
+                with open(_tl_path, "r", encoding="utf-8") as _fh:
+                    closed = (json.load(_fh) or {}).get("closed") or []
+        except Exception:
+            closed = None
+        stats = _op.stats_for_coin(pair, closed_trades=closed, regime=regime)
+        sug = _op.suggest(pair, stats, regime=regime, shadow=True,
+                          live_push_move_pct=_scout_push_move_pct(),
+                          live_cooldown_min=_op.COOLDOWN_ANCHOR_MIN)
+        sug["shadow_wired"] = bool(OVERWATCH_PERCOIN_SHADOW)
+        return sug
+    except Exception as exc:
+        logger.debug("overwatch per-coin shadow read failed for %s: %s", pair, exc)
+        return {}
+
+
+def _overwatch_percoin_note(pair: str, suggestion: dict | None = None) -> dict:
+    """Record the Overwatch-suggested per-coin push_move_pct and cooldown_min
+    in the shadow state file + the scanner log. Shadow is the ONLY wired mode:
+    live execution keeps its own push move and cooldown."""
+    sug = (suggestion if isinstance(suggestion, dict) and suggestion
+           else _overwatch_percoin_for(pair))
+    if not sug:
+        return {}
+    try:
+        import overwatch_percoin as _op
+        rec = _op.note(pair, sug, path=_overwatch_percoin_state_path())
+    except Exception as exc:
+        logger.debug("overwatch per-coin shadow write failed for %s: %s", pair, exc)
+        return {}
+    try:
+        logger.info("👁 OVERWATCH PER-COIN SHADOW %s: push %.3f%% (live %.3f%%), "
+                    "cooldown %d min (live %d min) — %s; NOT applied (shadow only)",
+                    pair, float(sug.get("push_move_pct") or 0.0),
+                    float(sug.get("effective_push_move_pct") or 0.0),
+                    int(sug.get("cooldown_min") or 0),
+                    int(sug.get("effective_cooldown_min") or 0),
+                    sug.get("reason") or "no sample")
+    except Exception:
+        pass
+    return rec
+
+
+def _show_deferred_pick_popup(pair: str, pend: dict) -> bool:
+    """Show the local pick pop-up once the coin's learned wait has passed.
+    A hold from before the pick timing lesson (no popup_shown key) already
+    showed its pop-up at the pick — never show it twice."""
+    if "popup_shown" not in pend or pend.get("popup_shown"):
+        return True
+    if time.time() < float(pend.get("popup_due_ts") or 0.0):
+        return False
+    pend["popup_shown"] = True
+    pend["popup_ts"] = _now_mst().isoformat()
+    _pending_buy_save()
+    _t = pend.get("title") or "BUY"
+    _m = pend.get("message") or ""
+    try:
+        _popup_box(_t, _m)
+    except Exception as _pb_exc:
+        logger.debug("pick pop-up failed: %s", _pb_exc)
+    try:
+        popup_journal("BUY", _t, _m)
+    except Exception as _pj_exc:
+        logger.debug("pick pop-up journal failed: %s", _pj_exc)
+    logger.info("🔔 BUY PICK pop-up shown (no phone push): %s — waited %ss "
+                "for the early-pick lesson; push waits for +%.2f%% above the pick",
+                pair, int(pend.get("popup_wait_s") or 0),
+                float(pend.get("push_move_pct") or _scout_push_move_pct()))
+    return True
+
+
 def _alert_times_record(row: dict) -> None:
     """One line per pick: pop-up time, push time (or unfilled) and the gap."""
     try:
@@ -5783,7 +6165,7 @@ def _alert_times_record(row: dict) -> None:
 
 
 def _unfilled_fields(pair: str, pend: dict, why: str = "") -> dict:
-    need = _scout_push_move_pct()
+    need = float(pend.get("push_move_pct") or _scout_push_move_pct())
     max_pct = round(float(pend.get("max_pct") or 0.0), 4)
     popup_ts = pend.get("popup_ts") or pend.get("ts")
     now = _now_mst()
@@ -5851,9 +6233,12 @@ def _hold_buy_popup(pair: str, title: str, message: str, spoken,
     _TRADE_OPEN[_bpk] = {"id": f"{_bpk}-{int(now)}", "ts": now,
                          "pushed": False}
     _trade_open_save()
+    _pt_plan = _pick_timing_for(pair)
+    _pt_wait = int(_pt_plan.get("pick_wait_s") or 0)
+    _pt_now = _now_mst().isoformat()
     _PENDING_BUY_POPUPS[pair] = {
         "title": title, "message": message, "spoken": spoken, "epoch": now,
-        "ts": _now_mst().isoformat(), "armed_at": _now_mst().isoformat(),
+        "ts": _pt_now, "armed_at": _pt_now,
         "ref_price": ref_price, "size": size,
         "estimate_text": str(estimate_text or ""), "fired": False,
         "rules": [str(r)[:200] for r in (rules or [])][:4],
@@ -5861,22 +6246,43 @@ def _hold_buy_popup(pair: str, title: str, message: str, spoken,
         "bridge_payload": dict(bridge_payload) if isinstance(bridge_payload, dict) else None,
         # THE POP-UP / PUSH SPLIT (Dec 27): popup_ts is the pick's local
         # pop-up time; the push waits for +push_move_pct above ref_price.
-        "popup_ts": _now_mst().isoformat(), "pick_price": ref_price,
-        "max_pct": 0.0, "push_move_pct": _scout_push_move_pct(),
+        "popup_ts": _pt_now, "pick_price": ref_price,
+        "max_pct": 0.0,
+        "push_move_pct": float(_pt_plan.get("push_move_pct")
+                               or _scout_push_move_pct()),
+        # THE PICK TIMING LESSON (Dec 27): a coin that is picked early waits
+        # its learned pick_wait_s before the pop-up shows (bounded 0..120 s);
+        # the watchdog shows it and the push still waits for push_move_pct.
+        "pick_timing": _pt_plan,
+        "popup_wait_s": _pt_wait,
+        "popup_due_ts": now + _pt_wait,
+        "popup_shown": _pt_wait <= 0,
     }
     _pending_buy_save()
-    # THE LOCAL POP-UP FIRES NOW, ON THE PICK (watchdog path). No push here.
-    try:
-        _popup_box(title, message)
-    except Exception as _pb_exc:
-        logger.debug("pick pop-up failed: %s", _pb_exc)
-    try:
-        popup_journal("BUY", title, message)
-    except Exception as _pj_exc:
-        logger.debug("pick pop-up journal failed: %s", _pj_exc)
-    logger.info("⏳ BUY NOW HELD for +$%.2f: %s", _scout_push_usd(), pair)
-    logger.info("🔔 BUY PICK pop-up shown (no phone push): %s — push waits "
-                "for +%.2f%% above the pick", pair, _scout_push_move_pct())
+    _pick_timing_note(pair, _pt_plan)
+    # SHADOW ONLY: record the Overwatch per-coin split dial + cooldown
+    # suggestion for this coin. Live push move / cooldown stay unchanged.
+    _overwatch_percoin_note(pair)
+    if _pt_wait <= 0:
+        # THE LOCAL POP-UP FIRES NOW, ON THE PICK (watchdog path). No push here.
+        try:
+            _popup_box(title, message)
+        except Exception as _pb_exc:
+            logger.debug("pick pop-up failed: %s", _pb_exc)
+        try:
+            popup_journal("BUY", title, message)
+        except Exception as _pj_exc:
+            logger.debug("pick pop-up journal failed: %s", _pj_exc)
+        logger.info("⏳ BUY NOW HELD for +$%.2f: %s", _scout_push_usd(), pair)
+        logger.info("🔔 BUY PICK pop-up shown (no phone push): %s — push waits "
+                    "for +%.2f%% above the pick", pair,
+                    float(_pt_plan.get("push_move_pct") or _scout_push_move_pct()))
+    else:
+        logger.info("⏳ BUY NOW HELD for +$%.2f: %s", _scout_push_usd(), pair)
+        logger.info("⏳ BUY PICK pop-up waits %ss (%s) — %s; push needs "
+                    "+%.2f%% above the pick", _pt_wait, pair.split("/")[0],
+                    _pt_plan.get("reason") or "learned pick timing",
+                    float(_pt_plan.get("push_move_pct") or 0.0))
     return True
 
 
@@ -6006,13 +6412,18 @@ def _write_confirmed_buy_bridge(pair: str, payload: dict | None,
         return None
 
 
-def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
+def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None,
+                      exchange=None, cfg=None) -> str:
     """Deliver the one BUY push when the picked coin reaches the push move.
 
     The push time and the push price ARE the contest entry (Dec 27): the
     row's entry/added move to the push the moment it confirms, so the
     contest PnL, the tier PnL trigger and the contest book count only from
     the push. No pop-up here — the local pop-up already fired on the pick.
+    PRE-BUY TREND DOUBLE-CHECK (Dec 28): the shared trend_turn_exit rule
+    is re-run with current live data immediately before the push. A broken
+    or near-broken trend skips the BUY push AND the entry; returns
+    'skipped_trend_broken' with coin, margin and reason logged.
     """
     if not isinstance(stamp, dict):
         stamp = {}
@@ -6020,7 +6431,7 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
     logger.info("🎯 %s trigger: %s — pick %s -> push %s",
                 SCOUT_PRO_TITLE, pair, w.get("added"), stamp.get("profit_ts"))
     if not pend:
-        return
+        return "skipped"
     push_price = None
     try:
         push_price = float(live) if live is not None else None
@@ -6031,13 +6442,118 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
             push_price = float(w.get("last") or 0.0) or None
         except (TypeError, ValueError):
             push_price = None
+    asset = pair.split("/")[0]
+    # HARD BUY VETO (Dec 28): never open a new contest entry when equity is
+    # at/below the death-line WATCH, or when the entry would immediately
+    # re-trigger it. This breaks the buy-then-instant-sell churn loop.
+    _dw_veto = death_line_watch_veto(
+        asset, extra_size_usd=float(pend.get("size") or w.get("size") or 0.0),
+        exchange=exchange, pair=pair,
+        mark=push_price if push_price is not None else live)
+    if _dw_veto.get("blocked"):
+        _dw_why = (
+            f"skipped_deathline_watch: equity="
+            f"${float(_dw_veto.get('equity') or 0.0):.2f} "
+            f"watch_threshold=${float(_dw_veto.get('watch_threshold') or 0.0):.2f} "
+            f"real_death_line=${float(_dw_veto.get('real_death_line') or 0.0):.2f} "
+            f"projected=${float(_dw_veto.get('projected_with_new_equity') or 0.0):.2f} "
+            f"reason={_dw_veto.get('reason')}")
+        _drop_held_buy(pair, _dw_why, force=True)
+        _remove_pick_row(pair)
+        w.pop("pick_pending", None)
+        _PENDING_BUY_HISTORY.append({
+            "pair": pair, "fired": False,
+            "delivery": "skipped_deathline_watch",
+            "skipped_deathline_watch": True,
+            "equity": _dw_veto.get("equity"),
+            "watch_threshold": _dw_veto.get("watch_threshold"),
+            "real_death_line": _dw_veto.get("real_death_line"),
+            "reason": _dw_veto.get("reason"),
+            "armed_at": pend.get("armed_at"),
+            "popup_ts": pend.get("popup_ts") or pend.get("ts"),
+        })
+        _pending_buy_save()
+        return "skipped_deathline_watch"
+    # PRE-BUY TREND DOUBLE-CHECK (Dec 28): exact shared trend_turn_exit rule
+    # with current live data, immediately before the BUY push and entry.
+    _pb_allow, _pb_info = _pre_buy_trend_gate(
+        pair, push_price if push_price is not None else live,
+        exchange=exchange, cfg=cfg)
+    if not _pb_allow:
+        _pb_margin = _pb_info.get("margin")
+        _pb_margin_txt = (f"{float(_pb_margin):+.1f} pts"
+                          if isinstance(_pb_margin, (int, float)) else "n/a")
+        _pb_reason = str(_pb_info.get("reason") or "trend broken")
+        logger.warning(
+            "PRE-BUY TREND SKIP skipped_trend_broken: %s — coin=%s "
+            "margin=%s sell_bar=%.0f action=%s confidence=%s reason=%s",
+            pair, _pb_info.get("coin"), _pb_margin_txt,
+            float(CONTEST_SELL_BAR), _pb_info.get("action"),
+            _pb_info.get("confidence"), _pb_reason)
+        _drop_held_buy(
+            pair,
+            f"skipped_trend_broken: coin={_pb_info.get('coin')} "
+            f"margin={_pb_margin_txt} reason={_pb_reason}",
+            force=True)
+        _remove_pick_row(pair)
+        w.pop("pick_pending", None)
+        _PENDING_BUY_HISTORY.append({
+            "pair": pair, "fired": False,
+            "delivery": "skipped_trend_broken",
+            "skipped_trend_broken": True,
+            "coin": _pb_info.get("coin"),
+            "margin": _pb_margin, "reason": _pb_reason,
+            "action": _pb_info.get("action"),
+            "confidence": _pb_info.get("confidence"),
+            "armed_at": pend.get("armed_at"),
+            "popup_ts": pend.get("popup_ts") or pend.get("ts"),
+        })
+        _pending_buy_save()
+        return "skipped_trend_broken"
+    # ── RULES 4+5+6 AT PUSH CONFIRMATION (Dec 29): re-check the entry gate
+    # right before the BUY push so a pause, BTC flip or a racer trade opened
+    # after the pick cannot create a real entry.  A pending pick's own watch
+    # row is ignored by rule 6 so it cannot block itself.
+    try:
+        _pb_rule_price = float(
+            push_price if push_price is not None
+            else (live if live is not None
+                  else (pend.get("pick_price") or w.get("entry") or 0.0)))
+        _pb_gate = _rules6.entry_gate(
+            path="scanner_push", pair=pair, price=_pb_rule_price,
+            goal_pct=float(w.get("goal_pct") or 5.0),
+            stop_pct=float(w.get("stop_pct") or 2.9),
+            hold_min=float(w.get("window_min") or 240.0),
+            trade_id=str(w.get("trade_id") or f"BUY:{asset}-{int(time.time())}"),
+            ignore_watch_pair=pair)
+        if not _pb_gate.get("allowed"):
+            _pb_gate_reason = str(_pb_gate.get("reason") or "rule blocked")
+            logger.info("PUSH CONFIRM RULES6 SKIP %s — %s",
+                        pair, _pb_gate_reason)
+            _drop_held_buy(pair, f"skipped_rules6: {_pb_gate_reason}",
+                           force=True)
+            _remove_pick_row(pair)
+            w.pop("pick_pending", None)
+            _PENDING_BUY_HISTORY.append({
+                "pair": pair, "fired": False,
+                "delivery": "skipped_rules6",
+                "skipped_rules6": True,
+                "rules6_rule": _pb_gate.get("rule"),
+                "reason": _pb_gate_reason,
+                "armed_at": pend.get("armed_at"),
+                "popup_ts": pend.get("popup_ts") or pend.get("ts"),
+            })
+            _pending_buy_save()
+            return "skipped_rules6"
+    except Exception as _pbg_exc:
+        logger.warning("PRE-PUSH RULES6 GATE %s failed (%s) — fail-open",
+                       pair, _pbg_exc)
     if push_price is not None:
         w["push_price"] = round(push_price, 10)
     w["signal_entry"] = (w.get("signal_entry") or pend.get("pick_price")
                          or w.get("entry"))
     w["entry_source"] = "signal_simulation"
     w.setdefault("real_entry", None)
-    asset = pair.split("/")[0]
     _pt_kw = {"title": SCOUT_PRO_TITLE}
     try:
         import inspect as _insp
@@ -6060,10 +6576,13 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
     _confirmed = bool(_push_res.get("ok") and _push_res.get("confirmed"))
     _pt = _push_res.get("push_ts") if _confirmed else None
     _tkey = _push_res.get("trade_key")
-    _delivery = str(_push_res.get("delivery") or _push_res.get("skipped") or "")
+    _skip_kind = str(_push_res.get("skipped") or "")
+    _delivery = str(_push_res.get("delivery") or _skip_kind or "")
+    if _skip_kind == "anti_whipsaw":
+        _delivery = "anti_whipsaw"
     _popup_ts = pend.get("popup_ts") or pend.get("ts")
     _max_mv = round(float(pend.get("max_pct") or 0.0), 4)
-    _need = _scout_push_move_pct()
+    _need = float(pend.get("push_move_pct") or _scout_push_move_pct())
     _gap_s = None
     if _confirmed and _pt:
         try:
@@ -6133,6 +6652,13 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None) -> None:
         "max_move_pct": _max_mv, "needed_pct": _need,
     })
     _pending_buy_save()
+    if _confirmed:
+        return "pushed"
+    if _delivery == "retry_queued":
+        return "retry_queued"
+    if _delivery == "anti_whipsaw":
+        return "skipped_anti_whipsaw"
+    return "skipped"
 
 
 def _drop_held_buy(pair: str, why: str, force: bool = False) -> bool:
@@ -6168,7 +6694,8 @@ def _drop_held_buy(pair: str, why: str, force: bool = False) -> bool:
                                  "why": why, "armed_at": pend.get("armed_at"),
                                  "popup_ts": pend.get("popup_ts") or pend.get("ts"),
                                  "max_move_pct": round(float(pend.get("max_pct") or 0.0), 4),
-                                 "needed_pct": _scout_push_move_pct()})
+                                 "needed_pct": float(pend.get("push_move_pct")
+                                                    or _scout_push_move_pct())})
     _pending_buy_save()
     logger.info("BUY popup DROPPED CLOSED: %s — %s; it never fired", pair, why)
     return True
@@ -6196,7 +6723,7 @@ def _remove_pick_row(pair: str) -> None:
         logger.warning("unfilled pick row remove failed for %s: %s", pair, exc)
 
 
-def _pending_pick_tick(pair: str, w: dict, live) -> str | None:
+def _pending_pick_tick(pair: str, w: dict, live, exchange=None, cfg=None) -> str | None:
     """One watchdog tick for a picked coin whose push has not fired yet.
 
     Watches the move above the pick price every tick. The phone push fires
@@ -6209,13 +6736,34 @@ def _pending_pick_tick(pair: str, w: dict, live) -> str | None:
     pend = _PENDING_BUY_POPUPS.get(pair)
     if not pend:
         return None
-    need = _scout_push_move_pct()
+    need = float(pend.get("push_move_pct") or _scout_push_move_pct())
+    _popup_pending = ("popup_shown" in pend) and not pend.get("popup_shown")
+    if _popup_pending and _show_deferred_pick_popup(pair, pend):
+        _popup_pending = False
     mv = _pending_move_pct(pend, live)
     if mv is not None and mv > float(pend.get("max_pct") or 0.0):
         pend["max_pct"] = round(mv, 4)
         _pending_buy_save()
+    if _popup_pending:
+        # THE PICK TIMING LESSON (Dec 27): the coin's pop-up waits its learned
+        # pick_wait_s; no push fires before the pop-up has shown.
+        if time.time() - float(pend.get("epoch") or 0) > _PENDING_BUY_TTL_S:
+            _drop_held_buy(
+                pair, f"no +{need:.2f}% move in {int(_PENDING_BUY_TTL_S // 60)} "
+                      f"min (peak {float(pend.get('max_pct') or 0.0):+.2f}%)",
+                force=True)
+            _remove_pick_row(pair)
+            return "expired"
+        return "wait"
     if mv is not None and mv >= need and not pend.get("push_attempted"):
-        _fire_pending_buy(pair, w, {}, live)
+        _fire_res = _fire_pending_buy(pair, w, {}, live,
+                                      exchange=exchange, cfg=cfg)
+        if _fire_res == "skipped_trend_broken":
+            return "skipped_trend_broken"
+        if _fire_res == "skipped_anti_whipsaw":
+            return "skipped_anti_whipsaw"
+        if _fire_res == "skipped_deathline_watch":
+            return "skipped_deathline_watch"
         return "push"
     if time.time() - float(pend.get("epoch") or 0) > _PENDING_BUY_TTL_S:
         _drop_held_buy(
@@ -6315,10 +6863,10 @@ def _speak_server(text: str, rate: int = 2, push_text: str | None = None,
     # while the spoken line stays short. The wav attaches when the fresh
     # render landed (the file IS the push body on ntfy's attach route);
     # a stale/absent render ships the text alone.
-    _push_to_phone_sided(push_text if push_text else text,
-                         signal_side=signal_side,
-                         wav_path=_wav_path if _render_fresh else None,
-                         title=push_title, trade_key=trade_key)
+    return _push_to_phone_sided(push_text if push_text else text,
+                                signal_side=signal_side,
+                                wav_path=_wav_path if _render_fresh else None,
+                                title=push_title, trade_key=trade_key)
 
 
 def _push_dry_run() -> bool:
@@ -6985,7 +7533,8 @@ def _process_push_retries():
                          topic_override=_r.get("topic_override"),
                          urlopen_fn=_r.get("urlopen_fn"))
         # a retry that lands is the buy push going out — the exit gate must see it
-        if _ok and _r.get("pk") and not _r.get("sell") and _r.get("mode") != "paper":
+        if (_ok and _r.get("pk") and not _r.get("sell")
+                and not _r.get("hold") and _r.get("mode") != "paper"):
             _mark_trade_pushed(_r["pk"], _r.get("trade_key"))
             # ONE PATH: a buy bridge row lands only after the retry push
             # confirms. Use the confirmed retry time and the same trade_key.
@@ -7343,11 +7892,16 @@ def _push_to_phone(text: str, wav_path: str | None = None,
     # "get out by 18:05" is still a BUY. The old text fallback stays only
     # for legacy text-only callers/tests.
     _side = str(signal_side or "").strip().lower()
+    _is_hold = _side in ("hold", "stay_close", "stay-close")
     if _side in ("buy", "entry", "long"):
         is_sell = False
         is_buy = True
     elif _side in ("exit", "sell", "get_out"):
         is_sell = True
+        is_buy = False
+    elif _is_hold:
+        # GOAL HIT (Stay Close): a HOLD notice — not a sell and not a buy.
+        is_sell = False
         is_buy = False
     else:
         if _t.startswith("warning"):
@@ -7360,7 +7914,7 @@ def _push_to_phone(text: str, wav_path: str | None = None,
         is_buy = (not is_sell) and (bool(_PUSH_BUY_RE.search(_t))
                                     or bool(_PUSH_GO_BIG_RE.search(_t))
                                     or _t.startswith("go!"))
-    if not (is_buy or is_sell):
+    if not (is_buy or is_sell or _is_hold):
         return {"ok": False, "confirmed": False, "push_ts": None,
                 "trade_key": None, "skipped": "not a buy/sell push"}
     now = time.time()
@@ -7370,12 +7924,20 @@ def _push_to_phone(text: str, wav_path: str | None = None,
     # names the pair it muted. READ-ONLY here (Nov 26): the window is
     # committed at the bottom, once every gate has passed, so a muted or
     # unsent alert never spends the pair's ten minutes.
-    _pk = _push_pair_key(str(text), is_sell)
+    _pk = None if _is_hold else _push_pair_key(str(text), is_sell)
     _coin = (_pk.split(":", 1)[1] if _pk else "")
+    if _is_hold and not _coin:
+        # A hold notice says "GOAL HIT (Stay Close) — SOL": no buy/sell verb
+        # for _push_pair_key, so the coin comes from the pair or the text.
+        _coin = str(pair or "").split("/")[0].strip().upper()
+        if not _coin:
+            _m_hc = re.search(r"\)\s*[\u2014\-:]\s*([A-Za-z0-9]{2,12})",
+                              str(text))
+            _coin = (_m_hc.group(1).upper() if _m_hc else "")
     if paper and _pk:
         _side_tag, _sym = _pk.split(":", 1)
         _pk = f"{_side_tag}:PAPER/{_book or 'book'}/{_sym}"
-    if pair_window and not paper:
+    if pair_window and not paper and not _is_hold:
         _pp = _PUSH_PAIR_STATE.get(_pk) if _pk else None
         if _pp and (now - _pp) < PUSH_PAIR_WINDOW_S:
             logger.info("📵 PUSH DEDUPE: %s %s suppressed — the last phone push "
@@ -7388,7 +7950,7 @@ def _push_to_phone(text: str, wav_path: str | None = None,
         if _push_t == _push_state["text"] and (now - _push_state["ts"]) < 300:
             return {"ok": False, "confirmed": False, "push_ts": None,
                     "trade_key": None, "skipped": "same text recent"}
-    if not paper:
+    if not paper and not _is_hold:
         _push_state["text"] = _push_t
         _push_state["ts"] = now
     # ntfy is the primary phone leg. The native charter push is a fallback
@@ -7396,7 +7958,9 @@ def _push_to_phone(text: str, wav_path: str | None = None,
     prio = "urgent" if is_sell else "high"
     # WHICH CALL IS IT (Dec 11): the entry and each of the three exits get
     # their own record name, so push_results.jsonl says which one fired.
-    if is_sell:
+    if _is_hold:
+        _kind = STAY_CLOSE_KIND
+    elif is_sell:
         _up = str(text).upper()
         if "BREAKOUT REACHED" in _up:
             _kind = "exit-breakout"
@@ -7414,7 +7978,7 @@ def _push_to_phone(text: str, wav_path: str | None = None,
     # own trade key so its buy and sell pushes pair in the ledger.
     if trade_key:
         _tkey = str(trade_key)
-        if not is_sell:
+        if is_buy and not _is_hold:
             _trade_open_load()
             _rec = dict(_TRADE_OPEN.get(_pk) or {}) if _pk else {}
             if _rec.get("id") != _tkey:
@@ -7426,11 +7990,35 @@ def _push_to_phone(text: str, wav_path: str | None = None,
             if _pk:
                 _TRADE_OPEN[_pk] = _rec
                 _trade_open_save()
+    elif _is_hold:
+        _tkey = _trade_key_for(_pk, True, now, _kind)
     else:
         _tkey = _trade_key_for(_pk, is_sell, now, _kind)
     _rec_kw["trade_id"] = (paper_trade_id
                            if (paper and paper_trade_id is not None)
                            else _tkey.split("|", 1)[0])
+    # SAME-COIN ANTI-WHIPSAW (Dec 28): never allow a trend-only GET OUT
+    # inside the confirmation window right after a confirmed BUY push, and
+    # never allow a BUY push right after a trend-only GET OUT in the same
+    # cycle. Hard stops (kind 'exit' with STOPPED OUT) bypass this guard.
+    if not paper and not _is_hold:
+        _aw_reason = _anti_whipsaw_push_reason(
+            _pk, _coin, is_buy, is_sell, _kind, _tkey, now=now)
+        if _aw_reason:
+            logger.warning("📵 ANTI-WHIPSAW HOLD: %s %s — %s",
+                           _coin or "?", "GET OUT" if is_sell else "BUY",
+                           _aw_reason)
+            if _push_state.get("text") == _push_t:
+                _push_state["text"] = ""
+                _push_state["ts"] = 0.0
+            _record_push_result(
+                _kind, False, None, "held back: anti_whipsaw", "not sent",
+                title, trade_key=_tkey, skipped="anti_whipsaw", text=text,
+                **_rec_kw)
+            return {"ok": False, "confirmed": False, "push_ts": None,
+                    "trade_key": _tkey, "skipped": "anti_whipsaw",
+                    "delivery": "held_back", "reason": _aw_reason,
+                    "mode": _mode, "kind": _kind}
     # PAPER NEVER RINGS THE PHONE (Dec 19, Anthony): paper books, wick paper
     # and test ideas go through this same Scout Pro path and record, with the
     # same name and fields, but they record only. No ntfy, no native charter
@@ -7518,16 +8106,17 @@ def _push_to_phone(text: str, wav_path: str | None = None,
                            exc, str(text)[:90])
             _record_push_result(_kind, False, None, exc, "try 1", title,
                                 trade_key=_tkey, text=text, **_rec_kw)
-    if not ntfy_ok and not _dry and not paper:
+    if not ntfy_ok and not _dry and not paper and not _is_hold:
         native_ok = _charter_push("signal_exit" if is_sell else "signal_buy")
     _confirmed = bool((ntfy_ok or native_ok) and not _dry)
     _push_ts = _now_mst().isoformat() if _confirmed else None
     if ntfy_ok or native_ok:
         _delivery = "sent" if not _dry else "dry_run"
-        if not is_sell:
+        if is_buy and not _is_hold:
             # the buy push landed: this trade's exit may now reach the phone
             _mark_trade_pushed(_pk, _tkey)
-        _push_arm_pair(_pk, is_sell, now)
+        if not _is_hold:
+            _push_arm_pair(_pk, is_sell, now)
     else:
         _push_unarm(_pk)
         if topic:
@@ -7536,6 +8125,7 @@ def _push_to_phone(text: str, wav_path: str | None = None,
                                   "due": now + 60.0, "why": now,
                                   "attach": wav_path, "title": title,
                                   "kind": _kind, "pk": _pk, "sell": is_sell,
+                                  "hold": _is_hold,
                                   "trade_key": _tkey, "pair": pair,
                                   "bridge_payload": bridge_payload,
                                   "watch_row": watch_row,
@@ -7582,7 +8172,7 @@ def _push_to_phone(text: str, wav_path: str | None = None,
             _ledger_price_src = ("racer_live_push_price" if keep_text
                                  else "kraken_ohlcv1m_close")
         _ctx = _ld.live_context()
-        if record_ledger:
+        if record_ledger and not _is_hold:
             _ld.record_push(
                 side="exit" if is_sell else "buy",
                 pair=((_coin if paper and _coin else
@@ -7612,6 +8202,480 @@ def _push_to_phone(text: str, wav_path: str | None = None,
             "push_ts": _push_ts, "trade_key": _tkey,
             "delivery": _delivery, "dry_run": _dry, "kind": _kind,
             "mode": _mode}
+
+
+# ── GOAL HIT = STAY CLOSE (Dec 27, Anthony's stay-close hold) ──────────
+# Reaching the goal sells nothing and clears nothing. The trade is marked
+# stay_close, ONE hold push goes out, and the trade stays open; the
+# existing exits own the close from here (scanner: trend sell bar /
+# exit-watch force / trail / hard stop / profit guard / death floor).
+# The old goal sell branch is REMOVED, not dormant behind a flag.
+STAY_CLOSE_KIND = "goal-stay-close"
+STAY_CLOSE_JOURNAL_KIND = "STAY CLOSE"
+
+
+def stay_close_text(asset: str, pct: float, goal_pct: float) -> str:
+    """The ONE scanner hold push text. pct and goal_pct are percent points."""
+    return (
+        f"GOAL HIT (Stay Close) — {asset} {float(pct):+.1f}% "
+        f"(+{float(goal_pct):.1f}% goal reached)\n"
+        "HOLD — the Scout holds and stays close. It keeps watching the "
+        "bars; the trend sends \"Get Out Now\" when it turns. The stop "
+        "stays live.")
+
+
+def stay_close_mark(pair: str, w: dict, live: float, pct: float,
+                    goal_pct: float) -> bool:
+    """Mark one watch row stay_close and fire ONE hold push (no sell)."""
+    if not isinstance(w, dict) or w.get("stay_close"):
+        return False
+    asset = str(pair).split("/")[0].upper()
+    w["stay_close"] = True
+    w["stay_close_ts"] = _now_mst().isoformat()
+    w["stay_close_pct"] = round(float(pct), 2)
+    w["stay_close_goal_pct"] = round(float(goal_pct), 4)
+    w["stay_close_px"] = round(float(live), 10) if live else None
+    # THE GOAL LEDGER REFRESH (wiring): a goal hit is a banked goal.
+    # Persist it so take_payouts.json refreshes for TODAY'S FACTS
+    # GOALS BANKED and the coast/daily-goal sizing that reads it.
+    try:
+        _pay_amt = int(round(float(pct) / 100.0
+                             * float(w.get("size") or 0.0)))
+        _save_take_payout(pair, _pay_amt)
+    except Exception as _pay_exc:
+        logger.debug("goal payout save failed for %s: %s", pair, _pay_exc)
+    text = stay_close_text(asset, pct, goal_pct)
+    try:
+        _tid = str(w.get("trade_id") or w.get("racer_trade_id") or "")
+        _key = f"{_tid}|{STAY_CLOSE_KIND}" if _tid else None
+        _res = _push_to_phone(
+            text, title=SCOUT_PRO_TITLE, pair=pair, signal_side="hold",
+            keep_text=True, trade_key=_key,
+            journal_kind=STAY_CLOSE_JOURNAL_KIND,
+            record_ledger=False, pair_window=False)
+        logger.info("  GOAL HIT (Stay Close): %s %+.1f%% vs +%.1f%% goal — "
+                    "holding, staying close (push %s)", asset, float(pct),
+                    float(goal_pct), (_res or {}).get("delivery") or "skipped")
+    except Exception as exc:
+        logger.warning("stay-close push failed for %s: %s", pair, exc)
+    return True
+
+
+def stay_close_watch_row(pair: str, w: dict, pct: float, goal_pct: float) -> bool:
+    """Racer path: mark the scanner's racer watch row stay_close so the
+    console shows the hold. The same watcher row stays through the hold —
+    no gap, no close — until the racer's real exit removes it."""
+    if not isinstance(w, dict):
+        return False
+    w["stay_close"] = True
+    w["stay_close_ts"] = _now_mst().isoformat()
+    w["stay_close_pct"] = round(float(pct), 2)
+    w["stay_close_goal_pct"] = round(float(goal_pct), 4)
+    try:
+        _pay_amt = int(round(float(pct) / 100.0
+                             * float(w.get("size") or 0.0)))
+        _save_take_payout(pair, _pay_amt)
+    except Exception as _pay_exc:
+        logger.debug("goal payout save failed for %s: %s", pair, _pay_exc)
+    return True
+
+
+def racer_watch_stay_close(pair: str, trade_id: str | None, pct: float,
+                           goal_pct: float) -> bool:
+    """Mark the racer's existing watch row stay_close (no row added or
+    removed: one watcher keeps pricing the open trade through the hold)."""
+    try:
+        pair = _racer_watch_pair(pair)
+        watch = _load_contest_watch()
+        row = watch.get(pair)
+        if not isinstance(row, dict):
+            return False
+        if str(row.get("source") or "") != RACER_WATCH_SOURCE:
+            return False
+        rid = row.get("racer_trade_id")
+        if trade_id and rid and str(rid) != str(trade_id):
+            return False
+        if row.get("stay_close"):
+            return False
+        stay_close_watch_row(pair, row, pct, goal_pct)
+        _save_contest_watch(watch)
+        logger.info("RACER WATCH: %s marked STAY CLOSE (%s) — the same watcher "
+                    "stays on the coin", pair, trade_id or rid or "?")
+        return True
+    except Exception as exc:
+        logger.warning("racer stay-close watch mark failed for %s: %s",
+                       pair, exc)
+        return False
+
+
+# ── THE ONE TREND-TURN EXIT (Dec 27) ───────────────────────────────────
+# scanner contest_light gate 2 and racer_live's stay-close hold both call
+# THIS function. Inputs are the scanner's own rule inputs:
+#   - exchange.fetch_ohlcv(pair, timeframe="1h", limit=200)
+#   - the last 1h candle seeded with the live price
+#   - cfg = TradingConfig() defaults (the scanner's cfg)
+#   - sell action with confidence >= CONTEST_SELL_BAR (50), or the
+#     existing exhaustion reason
+# Returns {"reason", "confidence", "action"} when the trend exit fires,
+# else None. No copied rule, no new rule.
+def _churn_setting(cfg, attr: str, default):
+    """Read one churn-guard dial from cfg, else the named module default."""
+    try:
+        val = getattr(cfg, attr, None) if cfg is not None else None
+        if val is None:
+            val = default
+        return type(default)(val)
+    except (TypeError, ValueError, AttributeError):
+        return default
+
+
+def trend_turn_state(exchange, pair: str, live: float, cfg=None) -> dict:
+    """Full diagnostic read behind trend_turn_exit (same rule, same inputs).
+
+    status keys: ok, action, confidence, sell_bar, broken, exhaustion,
+    reason, margin_pts (sell bar minus confidence for a sell action; signed,
+    so broken reads are negative), error.
+    """
+    st = {"ok": False, "action": "hold", "confidence": 0.0,
+          "sell_bar": float(CONTEST_SELL_BAR), "broken": False,
+          "exhaustion": False, "reason": "", "margin_pts": None,
+          "error": None}
+    try:
+        from strategy import evaluate_strategy
+        if cfg is None:
+            from config import TradingConfig
+            cfg = TradingConfig()
+        ohlcv = exchange.fetch_ohlcv(pair, timeframe="1h", limit=200)
+        if not ohlcv or len(ohlcv) < 30:
+            st["error"] = "insufficient 1h bars"
+            return st
+        import pandas as pd
+        df = pd.DataFrame(ohlcv, columns=["timestamp", "open", "high",
+                                          "low", "close", "volume"])
+        df["timestamp"] = pd.to_datetime(df["timestamp"], unit="ms")
+        df.set_index("timestamp", inplace=True)
+        # REAL-TIME (Sep 3): seed the in-progress candle with the live price
+        # so the sell bar reacts to the move happening now.
+        _idx = df.index[-1]
+        df.loc[_idx, "close"] = live
+        df.loc[_idx, "high"] = max(float(df.loc[_idx, "high"]), live)
+        df.loc[_idx, "low"] = min(float(df.loc[_idx, "low"]), live)
+        sig = evaluate_strategy(df, cfg)
+        act = str(sig.action or "hold")
+        conf = float(sig.confidence or 0.0)
+        st.update(ok=True, action=act, confidence=conf)
+        if act == "sell":
+            st["margin_pts"] = round(float(CONTEST_SELL_BAR) - conf, 1)
+        if act == "sell" and conf >= CONTEST_SELL_BAR:
+            st["broken"] = True
+            st["reason"] = (f"TREND BROKE — {conf:.0f}% bearish, "
+                            f"past the {CONTEST_SELL_BAR}% bar")
+        elif (any("exhaustion" in str(r).lower() for r in (sig.reasons or []))
+                and act != "buy"):
+            st["exhaustion"] = True
+            st["reason"] = "Climax candle — this move looks done"
+        return st
+    except Exception as exc:
+        st["error"] = str(exc)
+        return st
+
+
+def trend_turn_exit(exchange, pair: str, live: float, cfg=None, diag=None):
+    """THE shared trend-turn exit used by the scanner and the racer.
+
+    diag (optional dict) receives the full trend_turn_state read so callers
+    can tell 'no exit' from 'the read failed' without a second fetch.
+    """
+    st = trend_turn_state(exchange, pair, live, cfg=cfg)
+    if isinstance(diag, dict):
+        diag.clear()
+        diag.update(st)
+    if not st.get("ok"):
+        err = str(st.get("error") or "unknown")
+        if err != "insufficient 1h bars":
+            # the strategy's say went unread — visible, so a stuck hold is
+            # explainable; the exit falls to the remaining gates. The stop is
+            # checked before this helper on both sides, so it stays live.
+            logger.warning("exit-strategy read failed for %s (%s) — "
+                           "this cycle exits on the other gates only", pair, err)
+        return None
+    if st.get("broken") or st.get("exhaustion"):
+        return {
+            "reason": st["reason"],
+            "confidence": float(st["confidence"]),
+            "action": str(st["action"]),
+        }
+    return None
+
+
+# ── CHURN GUARDS: pre-buy trend check, 2-check trend exit, anti-whipsaw ─
+def _epoch_of(value):
+    if value is None or value == "":
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    try:
+        return datetime.fromisoformat(str(value)).timestamp()
+    except (TypeError, ValueError, OSError, OverflowError):
+        return None
+
+
+def _confirmed_buy_epoch(coin_or_pair, w=None, trade_id=None):
+    """Epoch of the confirmed BUY push for this coin/trade, else None."""
+    raw = str(coin_or_pair or "").split("/")[0]
+    coin = raw.split(":")[-1].upper()
+    if not coin:
+        return None
+    if isinstance(w, dict):
+        ep = _epoch_of(w.get("push_ts"))
+        if ep is not None:
+            return ep
+    try:
+        _trade_open_load()
+    except Exception:
+        pass
+    rec = _TRADE_OPEN.get("BUY:" + coin) or {}
+    if rec.get("pushed") is True:
+        tid = str(trade_id or "").split("|", 1)[0]
+        rec_id = str(rec.get("id") or "")
+        if not tid or not rec_id or tid == rec_id:
+            ep = _epoch_of(rec.get("pushed_at"))
+            if ep is not None:
+                return ep
+    return None
+
+
+def _recent_trend_exit_epoch(coin: str):
+    """Latest claim time of a trend-only GET OUT push for this coin."""
+    sym = str(coin or "").upper()
+    if not sym:
+        return None
+    try:
+        with _exclusive_lock(PUSH_SENT_FILE):
+            disk = _push_sent_read_disk()
+    except Exception:
+        try:
+            disk = _push_sent_read_disk()
+        except Exception:
+            disk = dict(_PUSH_SENT)
+    prefix = "BUY:" + sym + "-"
+    best = None
+    for key, ts in (disk or {}).items():
+        ks = str(key)
+        if not ks.startswith(prefix):
+            continue
+        if ks.endswith("|exit-trend") or ks.endswith("|trend"):
+            try:
+                ep = float(ts or 0.0)
+            except (TypeError, ValueError):
+                continue
+            if ep > 0 and (best is None or ep > best):
+                best = ep
+    return best
+
+
+def _anti_whipsaw_push_reason(pk, coin, is_buy, is_sell, kind, trade_key,
+                             now=None, cfg=None):
+    """Shared guard for trend-only exits and BUY pushes. None = allow.
+
+    Hard stops (kind 'exit' with STOPPED OUT, stops have no 'exit-trend'
+    kind) never enter this guard. A trend-only GET OUT is blocked inside
+    ANTI_WHIPSAW_AFTER_BUY_S of the confirmed BUY push; a BUY push is
+    blocked inside ANTI_WHIPSAW_SAME_CYCLE_S of a trend-only GET OUT.
+    """
+    ts = float(time.time() if now is None else now)
+    if is_sell and str(kind or "") == "exit-trend":
+        window = _churn_setting(cfg, "anti_whipsaw_after_buy_s",
+                                ANTI_WHIPSAW_AFTER_BUY_S)
+        tid = str(trade_key or "").split("|", 1)[0]
+        bep = _confirmed_buy_epoch(coin or pk, None, tid)
+        if bep is not None and 0 <= ts - bep < window:
+            return (f"trend-only GET OUT is {ts - bep:.0f}s after the "
+                    f"confirmed BUY push (window {window:.0f}s)")
+    if is_buy:
+        window = _churn_setting(cfg, "anti_whipsaw_same_cycle_s",
+                                ANTI_WHIPSAW_SAME_CYCLE_S)
+        sym = str(coin or "").upper()
+        if not sym and pk and ":" in str(pk):
+            sym = str(pk).split(":", 1)[1].upper()
+        xep = _recent_trend_exit_epoch(sym)
+        if xep is not None and 0 <= ts - xep < window:
+            return (f"BUY push is {ts - xep:.0f}s after a trend-only GET OUT "
+                    f"push for {sym} (same-cycle window {window:.0f}s)")
+    return None
+
+
+def _anti_whipsaw_remaining(pair, w=None, now=None, cfg=None, trade_id=None):
+    """Seconds left in the post-BUY anti-whipsaw window, 0 when clear."""
+    ts = float(time.time() if now is None else now)
+    window = _churn_setting(cfg, "anti_whipsaw_after_buy_s",
+                            ANTI_WHIPSAW_AFTER_BUY_S)
+    tid = str(trade_id or "").split("|", 1)[0]
+    if not tid and isinstance(w, dict):
+        tid = str(w.get("trade_id") or w.get("ledger_trade_id") or "")
+    bep = _confirmed_buy_epoch(pair, w, tid or None)
+    if bep is None:
+        return 0.0
+    elapsed = ts - bep
+    if 0 <= elapsed < window:
+        return round(window - elapsed, 1)
+    return 0.0
+
+
+def _pre_buy_trend_gate(pair, live, exchange=None, cfg=None):
+    """PRE-BUY DOUBLE-CHECK: re-run trend_turn_exit right before a BUY push.
+
+    Returns (allow, info). info carries coin, margin (confidence points
+    below the 50 sell bar for a sell-labelled read; negative when past the
+    bar), reason, action and confidence. Blocks when:
+      - the shared read is already an exit (TREND BROKE or exhaustion), or
+      - the read is a sell within pre_buy_trend_margin_pts of the 50 bar
+        (default 10 = the full sell band above min_confidence 40).
+    A missing exchange or unreadable trend data behaves like the shared
+    trend_turn_exit returning None (no exit read) and allows the push.
+    """
+    coin = str(pair or "").split("/")[0].upper()
+    margin_pts = _churn_setting(cfg, "pre_buy_trend_margin_pts",
+                                PRE_BUY_TREND_MARGIN_PTS)
+    info = {"coin": coin, "margin": None, "margin_pts": margin_pts,
+            "reason": "", "action": None, "confidence": None,
+            "broken": False, "near": False}
+    if exchange is None:
+        info["reason"] = "no exchange supplied (legacy caller — check skipped)"
+        return True, info
+    st = trend_turn_state(exchange, pair, live, cfg=cfg)
+    info["action"] = st.get("action")
+    info["confidence"] = st.get("confidence")
+    if not st.get("ok"):
+        info["reason"] = f"trend read unavailable ({st.get('error')})"
+        return True, info
+    act = str(st.get("action") or "hold")
+    conf = float(st.get("confidence") or 0.0)
+    bar = float(st.get("sell_bar") or CONTEST_SELL_BAR)
+    margin = round(bar - conf, 1) if act == "sell" else None
+    if st.get("broken") or st.get("exhaustion"):
+        info.update(broken=True, margin=margin,
+                    reason=str(st.get("reason") or "trend exit active"))
+        return False, info
+    if act == "sell" and margin is not None and margin <= margin_pts:
+        info.update(
+            near=True, margin=margin,
+            reason=(f"near trend break — sell confidence {conf:.1f} is "
+                    f"{margin:.1f} pts below the {bar:.0f} sell bar "
+                    f"(danger margin {margin_pts:.1f} pts)"))
+        return False, info
+    info["reason"] = f"trend ok ({act} {conf:.1f})"
+    return True, info
+
+
+def _trend_confirm_update(holder: dict, broken: bool, now: float,
+                          reason: str = "", trade_id: str | None = None,
+                          cfg=None):
+    """Advance the 2-check trend-exit confirmation on a watch row/pos.
+
+    Persistent fields (same names in contest_watch.json rows and
+    racer_live_state.json open positions):
+      trend_confirm_count       consecutive confirming passes
+      trend_confirm_first_ts    ISO time of the FIRST confirming pass
+      trend_confirm_first_epoch epoch of the first confirming pass
+      trend_confirm_last_epoch  epoch of the most recent counted pass
+      trend_confirm_reason      trend reason at the latest pass
+      trend_confirm_trade       trade id the count belongs to
+    Returns (changed, ready_to_exit). A not-broken pass clears all fields;
+    a broken pass repeated inside trend_exit_confirm_min_gap_s does not
+    advance the count. Hard stops never call this helper.
+    """
+    passes = max(1, int(_churn_setting(cfg, "trend_exit_confirm_passes",
+                                       TREND_EXIT_CONFIRM_PASSES)))
+    gap_s = max(0.0, float(_churn_setting(cfg, "trend_exit_confirm_min_gap_s",
+                                          TREND_EXIT_CONFIRM_MIN_GAP_S)))
+    prefix = "trend_confirm_"
+    tid = str(trade_id or "")
+    if not broken:
+        keys = [k for k in list(holder) if str(k).startswith(prefix)]
+        for k in keys:
+            holder.pop(k, None)
+        return bool(keys), False
+    old_tid = str(holder.get(prefix + "trade") or "")
+    if tid and old_tid and old_tid != tid:
+        for k in [k for k in list(holder) if str(k).startswith(prefix)]:
+            holder.pop(k, None)
+        old_tid = ""
+    try:
+        count = int(holder.get(prefix + "count") or 0)
+    except (TypeError, ValueError):
+        count = 0
+    first_ep = _epoch_of(holder.get(prefix + "first_epoch"))
+    last_ep = _epoch_of(holder.get(prefix + "last_epoch"))
+    if count <= 0 or first_ep is None:
+        try:
+            tz = _now_mst().tzinfo
+            iso = datetime.fromtimestamp(float(now), tz).isoformat()
+        except Exception:
+            iso = _now_mst().isoformat()
+        holder[prefix + "count"] = 1
+        holder[prefix + "first_ts"] = iso
+        holder[prefix + "first_epoch"] = float(now)
+        holder[prefix + "last_epoch"] = float(now)
+        holder[prefix + "reason"] = str(reason or "")
+        if tid:
+            holder[prefix + "trade"] = tid
+        return True, passes <= 1
+    if last_ep is not None and float(now) <= last_ep:
+        return False, False
+    if last_ep is not None and gap_s > 0 and (float(now) - last_ep) < gap_s:
+        changed = False
+        if holder.get(prefix + "reason") != str(reason or ""):
+            holder[prefix + "reason"] = str(reason or "")
+            changed = True
+        return changed, False
+    count += 1
+    holder[prefix + "count"] = count
+    holder[prefix + "last_epoch"] = float(now)
+    holder[prefix + "reason"] = str(reason or "")
+    if tid:
+        holder[prefix + "trade"] = tid
+    return True, count >= passes
+
+
+def _watch_trade_id(w: dict | None) -> str | None:
+    if not isinstance(w, dict):
+        return None
+    for key in ("trade_id", "ledger_trade_id", "racer_trade_id"):
+        val = w.get(key)
+        if val:
+            return str(val)
+    return None
+
+
+def _scanner_trend_confirm(w: dict, pair: str, tt, diag, cfg=None, now=None):
+    """Scanner gate-2 confirmation + anti-whipsaw on one watch row."""
+    ts = float(time.time() if now is None else now)
+    if isinstance(diag, dict) and diag and not diag.get("ok"):
+        return {"action": "unreadable", "changed": False,
+                "reason": str(diag.get("error") or "trend read failed"),
+                "count": int(w.get("trend_confirm_count") or 0)}
+    tid = _watch_trade_id(w)
+    if not tt:
+        changed, _ = _trend_confirm_update(w, False, ts, trade_id=tid, cfg=cfg)
+        return {"action": "reset" if changed else "none", "changed": changed,
+                "reason": "", "count": 0}
+    reason = str(tt.get("reason") or "")
+    changed, ready = _trend_confirm_update(w, True, ts, reason=reason,
+                                           trade_id=tid, cfg=cfg)
+    count = int(w.get("trend_confirm_count") or 0)
+    if not ready:
+        return {"action": "confirm", "changed": changed,
+                "reason": reason, "count": count}
+    rem = _anti_whipsaw_remaining(pair, w, ts, cfg=cfg, trade_id=tid)
+    if rem > 0:
+        window = _churn_setting(cfg, "anti_whipsaw_after_buy_s",
+                                ANTI_WHIPSAW_AFTER_BUY_S)
+        return {"action": "hold", "changed": changed, "reason": reason,
+                "count": count, "remaining_s": rem,
+                "elapsed_s": round(window - rem, 1)}
+    return {"action": "exit", "changed": changed, "reason": reason,
+            "count": count}
 
 
 # THE AA-BOX WATERMARK WATCH (Oct 3): grace past the watermark's
@@ -8463,11 +9527,13 @@ def auto_track_popup(pair: str, entry: float, size: float, goal_pct: float,
                         (exchange.fetch_ticker(_at_pair) or {}).get("last") or 0.0)
                 except Exception:
                     pass
-        _at_refusal = death_floor_refusal(
-            pair.split("/")[0], watch=_at_watch, marks=_at_marks)
-        if _at_refusal:
-            # ADVISORY ONLY: never silently drop a row the operator can judge.
-            logger.warning("%s (advisory — the row still tracks)", _at_refusal)
+        _at_veto = death_line_watch_veto(
+            pair.split("/")[0], watch=_at_watch, marks=_at_marks,
+            extra_size_usd=float(size or 0.0), pair=pair, mark=entry)
+        if _at_veto.get("blocked"):
+            logger.info("AUTO-TRACK BUY VETO: %s — %s; no row added",
+                        pair, _at_veto.get("reason"))
+            return False
     except Exception as _at_exc:
         logger.warning("auto-track death-floor read failed for %s (%s) — "
                        "refusing the row (fail closed)", pair, _at_exc)
@@ -8668,6 +9734,58 @@ def _load_scanner_state() -> dict:
         return doc if isinstance(doc, dict) else {}
     except Exception:
         return {}
+
+
+def _record_survival_guard_state(gate: dict, decision: str,
+                                 spend_before=None, spend_after=None,
+                                 used_multiplier=None) -> None:
+    """Persist the survival-guard figure the scanner used, in
+    scanner_state.json, so the console row shows the gate and the size
+    that was actually used. Merge-save: never clobbers other keys."""
+    try:
+        g = gate if isinstance(gate, dict) else {}
+        rec = {
+            "ts": _now_mst().isoformat(),
+            "decision": str(decision or ""),
+            "blocked": bool(g.get("blocked")),
+            "reason": str(g.get("reason") or ""),
+            "size_multiplier": float(g.get("size_multiplier") or 1.0),
+            "probe": bool(g.get("probe")),
+            "loss_streak": int(g.get("loss_streak") or 0),
+            "pauses": int(g.get("pauses") or 0),
+            "drawdown_pct": float(g.get("drawdown_pct") or 0.0),
+            "paused_until": g.get("paused_until"),
+            "used_multiplier": (float(used_multiplier)
+                                if used_multiplier is not None else None),
+            "spend_before": (round(float(spend_before), 2)
+                             if spend_before is not None else None),
+            "spend_after": (round(float(spend_after), 2)
+                            if spend_after is not None else None),
+        }
+        st = _load_scanner_state()
+        st["survival_guard"] = rec
+        _save_scanner_state(st)
+    except Exception as _exc:
+        logger.debug("survival guard state record failed: %s", _exc)
+
+
+def _refresh_weekly_projection_plate() -> None:
+    """Rebuild weekly_projection.json from the current ledgers. This is
+    the file the weekly_projection_wired tuner input and the plate read,
+    so the tuner sees fresh data. Fail-soft; never blocks the cycle."""
+    try:
+        import json as _json_wp
+        import weekly_projection as _wp
+        rep = _wp.build_report()
+        out = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "weekly_projection.json")
+        tmp = out + f".tmp.{os.getpid()}"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            _json_wp.dump(rep, fh, indent=2)
+        from atomic_io import replace_atomic
+        replace_atomic(tmp, out)
+    except Exception as exc:
+        logger.debug("weekly projection refresh failed: %s", exc)
 
 
 def _save_scanner_state(state: dict, path: str | None = None) -> None:
@@ -9253,7 +10371,7 @@ def _fast_stop_tick(exchange, cfg) -> tuple[list, dict]:
         _t0_fs = time.perf_counter()
         try:
             breached, px = _fast_stop_scan(exchange, watch)
-            _FAST_STOP_CLOCK["secs"] = round(time.perf_counter() - _t0_fs, 3)
+            _FAST_STOP_CLOCK["secs"] = max(1e-6, time.perf_counter() - _t0_fs)
         except Exception as exc:
             _FAST_STOP_CLOCK["errors"] += 1
             logger.debug("fast stop scan failed (%s) — no action this tick", exc)
@@ -9855,6 +10973,11 @@ def contest_light(exchange, cfg):
         logger.warning("auto-adjust canary hook failed (%s) — the "
                        "rotation boundary proceeds without it", _aa_exc)
     watch = _load_contest_watch()
+    # ── RULE 4 (Dec 29): tick open paper picks so a paper goal resumes entries.
+    try:
+        _rules6.tick_paper_picks_live(exchange)
+    except Exception as _r6p_exc:
+        logger.debug("contest rules6 paper pick tick skipped: %s", _r6p_exc)
     # ── EVERY OPEN LIVE PUSH IS WATCHED (Dec 24): the live push ledger is the
     # source of truth for live entries; a coin absent from the watch list (or
     # tombstoned) is still adopted here so its hold end, stop and goal fire.
@@ -9900,6 +11023,8 @@ def contest_light(exchange, cfg):
         for _fp, _fr in list(watch.items()):
             if not isinstance(_fr, dict):
                 continue
+            if _fp in _PENDING_BUY_POPUPS or _fr.get("pick_pending"):
+                continue  # unpushed pick: not open exposure yet
             _floor_watch[_fp] = _fr
             try:
                 _fm = float(_fr.get("last_px") or 0.0)
@@ -10039,14 +11164,17 @@ def contest_light(exchange, cfg):
         #    never reaches the move expires as an UNFILLED PICK.
         if pair in _PENDING_BUY_POPUPS or w.get("pick_pending"):
             try:
-                _pk_act = _pending_pick_tick(pair, w, live)
+                _pk_act = _pending_pick_tick(pair, w, live,
+                                             exchange=exchange, cfg=cfg)
             except Exception as _pk_exc:
                 logger.warning("pending pick tick failed for %s: %s",
                                pair, _pk_exc)
                 _pk_act = "wait"
             if _pk_act is not None:
                 dirty = True
-                if _pk_act == "expired":
+                if _pk_act in ("expired", "skipped_trend_broken",
+                               "skipped_anti_whipsaw",
+                               "skipped_deathline_watch"):
                     watch[pair] = None
                 continue
             if w.get("pick_pending"):
@@ -10071,7 +11199,13 @@ def contest_light(exchange, cfg):
                         # The racer owns its exits and its own push timing; the
                         # watch only prices the paper row and stamps the crossing.
                         continue
-                    _fire_pending_buy(pair, w, _spro, live)
+                    _spro_res = _fire_pending_buy(
+                        pair, w, _spro, live, exchange=exchange, cfg=cfg)
+                    if _spro_res in ("skipped_trend_broken",
+                                     "skipped_deathline_watch"):
+                        watch[pair] = None
+                        dirty = True
+                        continue
             except Exception as _spro_exc:
                 logger.warning("Scout Pro +$1.00 stamp failed for %s: %s",
                                pair, _spro_exc)
@@ -10092,6 +11226,29 @@ def contest_light(exchange, cfg):
         # the committed fixed rules)
         should_exit = False
         reason = ""
+        # ── RULE 3 (Dec 29): break-even stop after +2.5%; hard stop instant.
+        _be_stop_hit = False
+        if not _stale_record_only:
+            try:
+                _be_res = _rules6.scanner_breakeven_update(
+                    w, pair=pair, entry=entry, high=high,
+                    trade_id=w.get("trade_id") or w.get("racer_trade_id"))
+                if _be_res.get("moved"):
+                    dirty = True
+                _be_px_now = w.get("be_stop_px")
+                if _be_px_now and float(live) <= float(_be_px_now):
+                    _be_pct_now = ((float(live) / float(entry) - 1.0) * 100.0
+                                   if entry else 0.0)
+                    should_exit = True
+                    _be_stop_hit = True
+                    reason = (
+                        f"STOPPED OUT — BREAK-EVEN STOP: the trade traded +2.5% "
+                        f"and the stop moved to entry + 0.34% "
+                        f"(${float(_be_px_now):.8g}); now {_be_pct_now:+.2f}%. "
+                        f"The trade failed — get out, wait for the next one.")
+            except Exception as _be_exc:
+                logger.debug("rules6 break-even stop skipped for %s: %s",
+                             pair, _be_exc)
         if _stale_record_only:
             _stale_age = _age_minutes_from_iso(w.get("added") or w.get("opened_ts"))
             if _stale_age is None:
@@ -10280,7 +11437,8 @@ def contest_light(exchange, cfg):
             except Exception as exc:
                 logger.debug("trail cap (lock window) skipped: %s", exc)
             _trail = min(_trail, _cap)
-        if high > entry and live <= high * (1 - _trail / 100):
+        if (not _be_stop_hit and high > entry
+                and live <= high * (1 - _trail / 100)):
             _peak_usd = (high / entry - 1.0) * size
             should_exit = True
             reason = (f"PROFIT GUARD FIRED — dropped {(high - live) / high * 100:.1f}% from the peak "
@@ -10371,33 +11529,38 @@ def contest_light(exchange, cfg):
                 reason = ""
 
         # ── 2. strategy sell bar (contest profile: 50%) ────────────────
+        # THE ONE TREND-TURN EXIT (Dec 27): trend_turn_exit is shared with
+        # racer_live's stay-close hold — same 1h bars, same live-seeded
+        # frame, same TradingConfig, same CONTEST_SELL_BAR rule.
         if not should_exit and not _edge_row:
-            try:
-                ohlcv = exchange.fetch_ohlcv(pair, timeframe="1h", limit=200)
-                if ohlcv and len(ohlcv) >= 30:
-                    df = pd.DataFrame(ohlcv, columns=["timestamp", "open", "high", "low", "close", "volume"])
-                    df["timestamp"] = pd.to_datetime(df["timestamp"], unit="ms")
-                    df.set_index("timestamp", inplace=True)
-                    # REAL-TIME (Sep 3): seed the in-progress candle with the
-                    # live price so the sell bar reacts to the move happening
-                    # now — the voice and the console must agree.
-                    _idx = df.index[-1]
-                    df.loc[_idx, "close"] = live
-                    df.loc[_idx, "high"] = max(float(df.loc[_idx, "high"]), live)
-                    df.loc[_idx, "low"] = min(float(df.loc[_idx, "low"]), live)
-                    sig = evaluate_strategy(df, cfg)
-                    if sig.action == "sell" and sig.confidence >= CONTEST_SELL_BAR:
-                        should_exit = True
-                        reason = f"TREND BROKE — {sig.confidence:.0f}% bearish, past the {CONTEST_SELL_BAR}% bar"
-                    elif any("exhaustion" in r.lower() for r in sig.reasons) and sig.action != "buy":
-                        should_exit = True
-                        reason = "Climax candle — this move looks done"
-            except Exception as exc:
-                # the strategy's say went unread this cycle — the exit
-                # decision falls to the remaining gates; visible, so a
-                # stuck hold is explainable
-                logger.warning("exit-strategy read failed for %s (%s) — "
-                               "this cycle exits on the other gates only", pair, exc)
+            _tt_diag = {}
+            _tt = trend_turn_exit(exchange, pair, live, cfg=cfg, diag=_tt_diag)
+            _ttc = _scanner_trend_confirm(w, pair, _tt, _tt_diag, cfg=cfg)
+            if _ttc.get("changed"):
+                dirty = True
+            _tt_act = _ttc.get("action")
+            if _tt_act == "exit":
+                should_exit = True
+                reason = _ttc.get("reason") or "TREND BROKE"
+            elif _tt_act == "confirm":
+                logger.info(
+                    "  TREND CONFIRM: %s — %s (%d/%d passes; exit waits for "
+                    "the next confirming pass)", pair, _ttc.get("reason"),
+                    int(_ttc.get("count") or 0),
+                    int(_churn_setting(cfg, "trend_exit_confirm_passes",
+                                       TREND_EXIT_CONFIRM_PASSES)))
+            elif _tt_act == "reset":
+                logger.info("  TREND CONFIRM RESET: %s — trend no longer "
+                            "broken; count cleared", pair)
+            elif _tt_act == "hold":
+                logger.info(
+                    "  ANTI-WHIPSAW HOLD: %s — trend exit confirmed but the "
+                    "confirmed BUY push was %.0fs ago; holds %.0fs more",
+                    pair, float(_ttc.get("elapsed_s") or 0.0),
+                    float(_ttc.get("remaining_s") or 0.0))
+            elif _tt_act == "unreadable":
+                logger.info("  TREND CONFIRM: %s trend read unavailable (%s) "
+                            "— confirmation count kept", pair, _ttc.get("reason"))
 
         # ── 3. THE EXIT WATCH'S FORCE GATE (user spec, Sep 23) — the
         # LAST gate: the profit guard's trail, the hard stop and the
@@ -10456,33 +11619,32 @@ def contest_light(exchange, cfg):
                 logger.debug("exit-watch force gate read skipped for %s: %s",
                              pair, _exc)
 
-        # ── 4. TAKE IT = GET OUT (Nov 12, user rule: "take it gets wired
-        # to get out — they should act the same way; cleared and waiting
-        # for a setup to re-enter"). The goal line is a BANK, not a perch:
-        # reaching it enters the same popup → push → auto-close → clear
-        # path as GET OUT, so the row cannot linger and block the next
-        # clean setup. The old STAY CLOSE goal branch is retired below.
+        # ── 4. GOAL HIT = STAY CLOSE (Dec 27, Anthony's rule). The old
+        #    TAKE IT = GET OUT branch (goal reached -> sell -> auto-close)
+        #    is REMOVED, not dormant behind a flag. Reaching the goal now
+        #    marks the row stay_close and sends ONE "GOAL HIT (Stay Close)"
+        #    push; the trade stays open and the existing exits (trend sell
+        #    bar, exit-watch force, trail, hard stop, profit guard, death
+        #    floor) close it later. No sell and no clear here.
         if not should_exit and not _edge_row and entry > 0 and live > 0:
             try:
                 _goal_take = (float(w.get("goal_pct") or 0)
                               or _window_goal_pct(pair))
                 _pct_take = (live / entry - 1.0) * 100.0
-                if _goal_take > 0 and _pct_take >= _goal_take:
-                    should_exit = True
-                    reason = (
-                        f"BREAKOUT REACHED — the +{_goal_take:.1f}% goal is paid "
-                        f"({_pct_take:+.1f}%). Bank it, clear the watch, "
-                        "and wait for the next clean setup to re-enter.")
-                    _save_take_payout(
-                        pair, round(_pct_take / 100.0 * size))
+                if (_goal_take > 0 and _pct_take >= _goal_take
+                        and stay_close_mark(pair, w, live, _pct_take,
+                                            _goal_take)):
+                    dirty = True
             except Exception as _take_exc:
-                logger.debug("TAKE IT goal gate skipped for %s: %s",
+                logger.debug("STAY CLOSE goal gate skipped for %s: %s",
                              pair, _take_exc)
 
         # ── 4b. TIME EXPIRED — the expected breakout did not happen (Dec 11).
         #    The clock may not end an ENTRY; this is the approved third EXIT.
         #    It does not wait for the trend to break.
-        if not should_exit and not _edge_row:
+        #    (Dec 27) A stay-close row already hit its goal: the clock does
+        #    not sell it — only the trend exit or the stop closes it.
+        if not should_exit and not _edge_row and not w.get("stay_close"):
             try:
                 _goal_tx = (float(w.get("goal_pct") or 0) or _window_goal_pct(pair))
                 _tx = time_expired_exit(w, live, _goal_tx)
@@ -10525,15 +11687,14 @@ def contest_light(exchange, cfg):
             except Exception as _psx_exc:
                 logger.debug("plan-spent gate skipped for %s: %s", pair, _psx_exc)
 
-        # ── THE DOLLAR GOAL TAKE (Nov 10, user rule: "the goal when reached
-        #    will trigger an exit check when the dollar goal is reached (the
-        #    dollar goal is set by the entry logic, QC); this will replace
-        #    the current way it is set up"). The row carries the dollars it
-        #    must make — floored at its own 1R and capped by its plan — and
-        #    reaching them IS the exit, not an announcement. A row with no
-        #    stamp (an old row, a failed read) keeps the incumbent %-goal
-        #    behaviour, so this can never make an unmeasured row exit blind.
-        if (not should_exit and not _edge_row
+        # ── THE DOLLAR GOAL (Nov 10 dial, Dec 27 stay-close rule): the row
+        #    carries the dollars it must make — floored at its own 1R and
+        #    capped by its plan. Reaching them now marks the row stay_close
+        #    and sends ONE "GOAL HIT (Stay Close)" push; it sells nothing
+        #    and closes nothing (the old DOLLAR GOAL TAKEN exit is removed).
+        #    A row with no stamp (an old row, a failed read) keeps the
+        #    incumbent %-goal behaviour, so an unmeasured row is never blind.
+        if (not should_exit and not _edge_row and not w.get("stay_close")
                 and _dollar_goal_armed() and not w.get("go_big")):
             try:
                 _dg_goal = float(w.get("goal_usd") or 0.0)
@@ -10541,15 +11702,15 @@ def contest_light(exchange, cfg):
                 _dg_usd = ((float(live) / float(entry)) - 1.0) * _dg_size \
                     if float(entry or 0.0) > 0 else 0.0
                 if _dg_goal > 0.0 and _dg_usd >= _dg_goal:
-                    should_exit = True
-                    reason = (
-                        f"DOLLAR GOAL TAKEN — +${_dg_usd:,.2f} on a "
-                        f"${_dg_size:,.0f} row reached the ${_dg_goal:,.2f} the "
-                        f"entry logic set ({_dg_usd / _dg_size * 100.0:.2f}% of "
-                        f"the row, plan goal +{_close_goal_pct(w, pair):.2f}%). "
-                        f"The take is booked in dollars, not by a move target.")
-                    logger.info("  DOLLAR GOAL: %s took $%.2f of $%.2f",
-                                pair, _dg_usd, _dg_goal)
+                    _dg_pct = ((float(live) / float(entry)) - 1.0) * 100.0 \
+                        if float(entry or 0.0) > 0 else 0.0
+                    _dg_pc = _close_goal_pct(w, pair)
+                    if stay_close_mark(pair, w, live, _dg_pct,
+                                       _dg_pc or _dg_goal):
+                        dirty = True
+                        logger.info("  DOLLAR GOAL (Stay Close): %s at "
+                                    "$%.2f of $%.2f — holding", pair,
+                                    _dg_usd, _dg_goal)
             except Exception as _dg_exc:
                 logger.debug("dollar goal gate skipped for %s: %s",
                              pair, _dg_exc)
@@ -10596,7 +11757,7 @@ def contest_light(exchange, cfg):
                     reason = _hs_tf_reason
                 _tf_exit = _tf.exit_timing_check(
                     pair, w, live, entry, high, str(reason),
-                    now=time.time(), hard_stop=_hs_tf,
+                    now=time.time(), hard_stop=(_hs_tf or _be_stop_hit),
                     floor_exit=bool(_floor.get("exit_warning")))
                 if not _tf_exit.get("allow"):
                     if _tf_exit.get("pending_changed"):
@@ -10640,7 +11801,7 @@ def contest_light(exchange, cfg):
             _floor_exit = bool(_floor.get("exit_warning"))
             if _stale_record_only:
                 v_ext, why_ext = "exit", "stale adoption — record only"
-            elif _hs_breach or _floor_exit:
+            elif _be_stop_hit or _hs_breach or _floor_exit:
                 v_ext, why_ext = "exit", (
                     "death-floor bypass — the GET OUT warning outranks every "
                     "hold window" if _floor_exit else
@@ -10787,10 +11948,21 @@ def contest_light(exchange, cfg):
                         pair, reason)
                     _record_stale_adopt_exit(pair, w, reason, live, _push_txt)
                 else:
-                    _speak_server(f"Get out now! Sell {asset}! {_why}"
-                                  f"I'll base-call the next one the moment it sets up — no clock-waiting!", rate=1,
-                                  push_text=_push_txt, push_title=SCOUT_PRO_TITLE,
-                                  signal_side="exit", trade_key=_exit_tkey)
+                    _exit_push_res = _speak_server(
+                        f"Get out now! Sell {asset}! {_why}"
+                        f"I'll base-call the next one the moment it sets up — no clock-waiting!", rate=1,
+                        push_text=_push_txt, push_title=SCOUT_PRO_TITLE,
+                        signal_side="exit", trade_key=_exit_tkey)
+                    if (isinstance(_exit_push_res, dict)
+                            and _exit_push_res.get("skipped") == "anti_whipsaw"):
+                        # Central guard held the trend-only GET OUT: keep the
+                        # position open and let the next pass retry.
+                        logger.warning(
+                            "ANTI-WHIPSAW HOLD: %s — GET OUT push held back "
+                            "(%s); watch row kept open", pair,
+                            _exit_push_res.get("reason"))
+                        _last_exit_voice.pop(pair, None)
+                        continue
             # ── AUTO-CLOSE AT FIRE TIME (Sep 21, user rule: "after the
             # 'Get out Now' fires a popup, it closes the virtual trade and
             # counts the PnL so the brain can learn from the results every
@@ -10893,6 +12065,17 @@ def contest_light(exchange, cfg):
                     except Exception:
                         pass
                     _journaled = True   # the receipt is on disk — the row may go
+                    try:
+                        _rules6.record_exit(
+                            path="scanner", pair=pair,
+                            closed_by=str(w.get("closed_by") or "getout"),
+                            reason=str(reason),
+                            trade_id=str(w.get("trade_id")
+                                         or w.get("racer_trade_id") or ""),
+                            pnl_net=float(_net or 0.0),
+                            exit_px=float(_live_x or 0.0))
+                    except Exception as _r6x_e:
+                        logger.debug("rules6 record_exit failed: %s", _r6x_e)
                     # THE PACE GOVERNOR RECOMPUTES ON THE CLOSE ANNOTATION:
                     # ETA, checkpoint and any 3-loss micro gate tune update
                     # from the row just written, before the next scan.
@@ -11176,6 +12359,50 @@ def contest_light(exchange, cfg):
         _speak_server(_all_good_lead() + ". " + ". ".join(voice_updates) + ".")
 
 
+_HINDSIGHT_ENSURE_AT = 0.0
+
+
+def _ensure_hindsight_service(force: bool = False) -> dict | None:
+    """Fail-soft: keep hindsight_api serving 127.0.0.1:8785.
+
+    Runs at scanner boot and once per cycle window.  The service itself
+    answers GET /api/hindsight/rotation/:id/summary and /gates; start()
+    probes first, so a live service is left alone and a dead one is
+    spawned detached with its own log.
+    """
+    global _HINDSIGHT_ENSURE_AT
+    now = time.time()
+    if not force and now - _HINDSIGHT_ENSURE_AT < 300.0:
+        return None
+    _HINDSIGHT_ENSURE_AT = now
+    try:
+        import contextlib as _ctx
+        import io as _io
+        import hindsight_service as _hs
+        buf = _io.StringIO()
+        with _ctx.redirect_stdout(buf):
+            rc = _hs.start()
+        lines = [l for l in buf.getvalue().splitlines() if l.strip()]
+        try:
+            res = json.loads(lines[-1]) if lines else {}
+        except Exception:
+            res = {}
+        if rc == 0:
+            if res.get("already_up"):
+                logger.debug("  HINDSIGHT SERVICE: already up on port %s",
+                             res.get("port"))
+            else:
+                logger.info("  HINDSIGHT SERVICE: started on 127.0.0.1:%s "
+                            "(pid %s)", res.get("port"), res.get("pid"))
+        else:
+            logger.warning("  HINDSIGHT SERVICE: not serving (%s)",
+                           res.get("error") or res)
+        return res
+    except Exception as exc:
+        logger.debug("  HINDSIGHT SERVICE: ensure failed: %s", exc)
+        return None
+
+
 def main():
     import ccxt
     import pandas as pd
@@ -11249,6 +12476,7 @@ def main():
                     _tg_res.get("action"), _tg_res.get("rows"))
     except Exception as _tg_exc:
         logger.warning("  TELEMETRY GUARD: unavailable (%s)", _tg_exc)
+    _ensure_hindsight_service(force=True)
     # ── THE RISK ENVELOPE (Nov 6, the getout-cascade review): the boot
     #    line that names which funnel THIS process runs. The dial is
     #    invisible otherwise — a strict refusal and a dial-off skip look
@@ -11280,6 +12508,7 @@ def main():
         logger.info("  %s", contest_standing_text())
         contest_paycheck_check()
         contest_loss_check()
+        _refresh_weekly_projection_plate()
     except Exception as _cs_boot_exc:
         logger.debug("contest standing at boot failed: %s", _cs_boot_exc)
 
@@ -11462,6 +12691,15 @@ def main():
                    pair: str | None = None, ref_price=None, size=None,
                    estimate_text: str = "", rules=None, bridge_payload=None,
                    signal_side: str | None = None):
+        # HARD BUY VETO (Dec 28): the death-line WATCH blocks a new BUY popup
+        # before any hold/pending row, popup or phone push can fire.
+        _nb_veto = death_line_watch_veto(
+            (pair or title or "popup"), extra_size_usd=float(size or 0.0),
+            exchange=exchange, pair=pair, mark=ref_price)
+        if _nb_veto.get("blocked"):
+            logger.info("POPUP BUY VETO: %s — %s; no popup, no entry",
+                        pair or title, _nb_veto.get("reason"))
+            return
         # ── THE SCOUT PRO HOLD (Nov 25 user rule): the row is already
         # tracked at signal time; the BUY popup and its phone push wait for
         # the coin's real net PnL to reach the tier figure (contest_light
@@ -11471,24 +12709,6 @@ def main():
                            estimate_text=estimate_text, rules=rules,
                            bridge_payload=bridge_payload):
             return
-        # THE DEATH FLOOR is advisory for popups: it never silences a BUY.
-        # At/below the halt line it says its piece and the signal still lands.
-        try:
-            _nb_watch = _load_contest_watch() or {}
-            _nb_marks = {}
-            for _nb_pair in list(_nb_watch):
-                try:
-                    _nb_marks[_nb_pair] = float(
-                        (exchange.fetch_ticker(_nb_pair) or {}).get("last") or 0.0)
-                except Exception:
-                    pass
-            _nb_refusal = death_floor_refusal(
-                "popup", watch=_nb_watch, marks=_nb_marks)
-            if _nb_refusal:
-                # ADVISORY ONLY: show the line, still show the signal.
-                logger.warning("%s (advisory — the popup still fires)", _nb_refusal)
-        except Exception as _nb_exc:
-            logger.debug("popup death-floor read failed: %s", _nb_exc)
         """Desktop alert that STAYS until you read it — plus Zira says the
         WHOLE call out loud (user directive: she speaks why/when/how-long,
         not just the coin name — the bare 'BUY PENGU' morning taught us).
@@ -11561,26 +12781,26 @@ def main():
         # ── THE DEATH FLOOR (Nov 11): the deterministic refusal. At/below the
         #    halt line the book raises NO new risk at all — ahead of sizing,
         #    ahead of every gate, ahead of the bridge.
-        try:
-            _df_watch = _load_contest_watch() or {}
-            _df_marks = {}
-            for _df_pair in list(_df_watch):
-                try:
-                    _df_marks[_df_pair] = float(
-                        (exchange.fetch_ticker(_df_pair) or {}).get("last") or 0.0)
-                except Exception:
-                    pass
-            _df_msg = death_floor_refusal(
-                asset, watch=_df_watch, marks=_df_marks)
-        except Exception as _df_exc:
-            logger.debug("death-floor mark snapshot unavailable: %s", _df_exc)
-            _df_msg = death_floor_refusal(asset)
-        if _df_msg:
-            # ADVISORY ONLY (Nov 12, user rule: the operator makes the final
-            # trade decision). The line is shown in the log and console; it is
-            # not allowed to bury the signal by itself.
-            logger.warning("%s (advisory — the signal still lands)", _df_msg)
         sizing = compute_position_sizing(signal, cfg)
+        _sa_size = float(getattr(sizing, "position_size_usd", 0.0) or 0.0)
+        # HARD BUY VETO (Dec 28): the death-line WATCH blocks a new contest
+        # entry when equity is at/below the watch, or the proposed size would
+        # immediately re-trigger it. Logged with equity, threshold and reason.
+        _sa_veto = death_line_watch_veto(
+            asset, extra_size_usd=_sa_size, exchange=exchange, pair=pair,
+            mark=float(signal.entry_price or 0.0))
+        if _sa_veto.get("blocked"):
+            try:
+                _log_suppression(
+                    pair, "death-line-watch",
+                    f"HARD BUY VETO: equity="
+                    f"${float(_sa_veto.get('equity') or 0.0):.2f} "
+                    f"watch_threshold=${float(_sa_veto.get('watch_threshold') or 0.0):.2f} "
+                    f"reason={_sa_veto.get('reason')}",
+                    quick=float(signal.confidence))
+            except Exception:
+                pass
+            return
         is_buy = signal.action == "buy"
 
         # ── LONG-ONLY mandate: the tournament hunts bull runs. Short signals
@@ -13013,17 +14233,29 @@ def main():
         try:
             import survival_guard as _sg
             _sg_gate = _sg.entry_gate(locals().get("_acct"))
+            _sg_spend_before = float(_spend or 0.0)
             if _sg_gate.get("blocked"):
-                # ADVISORY (Nov 24). The pause was mine — the Nov 13 snapshot
-                # shipped it from a backtest with no user rule behind it, and
-                # it returned above the popup. The pause now books the
-                # minimum size; the popup lands.
-                logger.info("  SURVIVABILITY GUARD: %s — ADVISORY, fire lands "
-                            "at minimum size", _sg_gate.get("reason"))
-                _spend = _spend * 0.10
-                _sg_mult = 1.0
-            else:
-                _sg_mult = float(_sg_gate.get("size_multiplier") or 1.0)
+                # THE GUARD DRIVES THE SPEND DECISION (wiring): a blocked
+                # guard is a refusal, not a readout. No fire lands; the
+                # guard figure is recorded in scanner_state.json for the
+                # console row.
+                _sg_reason = str(_sg_gate.get("reason") or "paused")
+                logger.info("  SURVIVABILITY GUARD: %s — entry REFUSED "
+                            "(the guard drives the spend decision)",
+                            _sg_reason)
+                _log_suppression(pair, "survival-guard",
+                                 f"the guard blocked the entry: {_sg_reason}",
+                                 quick=float(signal.confidence),
+                                 brain=(float(_deep.confidence)
+                                        if _deep is not None else None),
+                                 floor=float(DESKTOP_ALERT_MIN),
+                                 tide=(f"{_df_state} {_df_pct:.0f}%"
+                                       if _df_pct is not None else _df_state),
+                                 rot=_rot_now_key)
+                _record_survival_guard_state(
+                    _sg_gate, "blocked", _sg_spend_before, 0.0, 0.0)
+                return
+            _sg_mult = float(_sg_gate.get("size_multiplier") or 1.0)
             # THE OVERWATCH SIZES TOO (Dec 11): a result-proven 3-win run may go
             # bigger (to 1.5x), a 3-loss run smaller (to 0.5x). It is an
             # optimizer, not only a brake.
@@ -13040,6 +14272,9 @@ def main():
                 _spend = _spend * _sg_mult
                 logger.info("  SURVIVABILITY GUARD: probe size %.2fx → $%.0f "
                             "(first entries after a pause)", _sg_mult, _spend)
+            _record_survival_guard_state(
+                _sg_gate, "probe" if _sg_mult < 1.0 else "clear",
+                _sg_spend_before, float(_spend or 0.0), _sg_mult)
         except Exception as _exc:
             logger.debug("survivability guard unavailable in send_alert: %s", _exc)  # fail-open
         # ── THE ADVISORY-BRAIN SIZE SCALER (user rule, Sep 5): the brain's
@@ -13606,6 +14841,37 @@ def main():
                             asset, _book_advisory)
                 _min_size_weaken(_book_advisory.split(":", 1)[0],
                                  _book_advisory.split(":", 1)[-1].strip())
+            # ── RULES 1+2 (Dec 29): cushion sizing and coast-to-finish. The
+            # existing slot/cap size is the ceiling; these only shrink it.
+            if is_buy:
+                try:
+                    import contest_account as _ca_r6
+                    _r6_acct = _ca_r6.load_state()
+                    _r6_eq = float(_bal or _r6_acct.get("current_balance") or 0.0)
+                    _r6_floor = float(_ca_r6.death_line(_r6_acct))
+                    _r6_target = float(_ca_r6.win_line(_r6_acct))
+                    _r6_entry = float(signal.entry_price or 0.0)
+                    _r6_stop_px = float(signal.stop_loss or 0.0)
+                    _r6_stop_pct = (abs(_r6_entry - _r6_stop_px) / _r6_entry * 100.0
+                                    if _r6_entry > 0 and _r6_stop_px > 0 else 2.9)
+                    _r6_goal_pct = float(_goal_pct or 0.0)
+                    _r6_sz = _rules6.apply_entry_sizing(
+                        path="scanner", pair=pair, trade_id=None,
+                        equity=_r6_eq, floor=_r6_floor, target=_r6_target,
+                        goal_pct=_r6_goal_pct, stop_pct=_r6_stop_pct,
+                        size=float(_spend or 0.0))
+                    if _r6_sz.get("blocked") or float(_r6_sz.get("size") or 0.0) <= 0.0:
+                        logger.info("  RULES6: %s entry blocked by sizing (size %.2f)",
+                                    pair, float(_r6_sz.get("size") or 0.0))
+                        return
+                    _r6_new = float(_r6_sz.get("size") or 0.0)
+                    if _r6_new < float(_spend or 0.0) - 1e-9:
+                        logger.info("  RULES6 SIZED: %s $%.2f -> $%.2f",
+                                    pair, float(_spend or 0.0), _r6_new)
+                        _spend = _r6_new
+                except Exception as _r6s_exc:
+                    logger.warning("  RULES6 sizing failed for %s (%s) — existing size kept",
+                                   pair, _r6s_exc)
             # ONE PATH FOR PUSH AND BRIDGE: build the payload now, but do NOT
             # write the bridge row here. _fire_pending_buy writes it only after
             # the buy push succeeds, with the same trade_key and push_ts.
@@ -13704,6 +14970,29 @@ def main():
         # or a GET OUT auto-close fires fresh as always.
         # (the strict-fire gate ran ABOVE, before the bridge write and the
         # message build — one decision, then both side effects)
+        # ── RULES 4+5+6 (Dec 29): streak pause, coin/BTC filter, one open.
+        if is_buy:
+            try:
+                _r6_gen = float(signal.entry_price or 0.0)
+                _r6_gsp = float(signal.stop_loss or 0.0)
+                _r6_stop_pct_g = (abs(_r6_gen - _r6_gsp) / _r6_gen * 100.0
+                                  if _r6_gen > 0 and _r6_gsp > 0 else 2.9)
+                _r6_gate = _rules6.entry_gate(
+                    path="scanner", pair=pair, price=_r6_gen,
+                    goal_pct=float(_goal_pct or 0.0),
+                    stop_pct=_r6_stop_pct_g,
+                    hold_min=float(_win_min or 0.0),
+                    trade_id=f"PICK:{asset}-{int(time.time())}")
+                if not _r6_gate.get("allowed"):
+                    logger.info("  RULES6 GATE: %s skipped — %s",
+                                pair, _r6_gate.get("reason"))
+                    _log_suppression(pair, "rules6",
+                                     str(_r6_gate.get("reason") or "rule blocked"),
+                                     quick=float(signal.confidence))
+                    return
+            except Exception as _r6_g_exc:
+                logger.warning("  RULES6 gate failed for %s (%s) — entry proceeds",
+                               pair, _r6_g_exc)
         if _popup_already_watched(pair):
             return
         notify_big(title, message, spoken=_spoken if is_buy else None,
@@ -15216,14 +16505,21 @@ def main():
 
                     # COOLDOWN: Don't exit-check an asset for 30 minutes after buying it
                     executed_at = s.get("executed_at", "")
+                    _in_exit_cd = False
                     if executed_at:
                         try:
-                            from datetime import datetime as _dt
-                            exec_time = _dt.fromisoformat(executed_at)
-                            minutes_since_buy = (now.replace(tzinfo=None) - exec_time.replace(tzinfo=None)).total_seconds() / 60
-                            if minutes_since_buy < 30:
-                                logger.debug("  %s bought %.0f min ago — exit check on cooldown (30 min)", pair.split("/")[0], minutes_since_buy)
-                                continue
+                            from datetime import datetime as _dt, timezone as _tz
+                            exec_time = _dt.fromisoformat(str(executed_at).replace("Z", "+00:00"))
+                            if exec_time.tzinfo is None:
+                                exec_time = exec_time.replace(tzinfo=_tz.utc)
+                            _now_cd = now if now.tzinfo is not None else now.replace(tzinfo=_tz.utc)
+                            minutes_since_buy = (_now_cd - exec_time).total_seconds() / 60
+                            if minutes_since_buy < EXIT_CHECK_COOLDOWN_MIN:
+                                if EXIT_CHECK_COOLDOWN_SKIP_TRAILING:
+                                    logger.debug("  %s bought %.0f min ago — exit check on cooldown (30 min)", pair.split("/")[0], minutes_since_buy)
+                                    continue
+                                _in_exit_cd = True
+                                logger.info("  %s bought %.0f min ago — strategy sell on cooldown (30 min); trailing stop still checked", pair.split("/")[0], minutes_since_buy)
                         except (ValueError, TypeError):
                             pass  # why: unreadable executed_at falls through to a normal exit check
 
@@ -15342,6 +16638,16 @@ def main():
                                             pair.split("/")[0], high, live_price, drop_pct)
                         except Exception as exc:
                             logger.debug("Trailing stop check failed for %s: %s", pair, exc)
+
+                        if _in_exit_cd:
+                            # Inside the 30-min buy cooldown only the trailing
+                            # stop may exit; strategy sell + thesis wait.
+                            if should_exit:
+                                from signal_bridge import write_exit_signal
+                                write_exit_signal(pair, exit_reason)
+                                alerted_recently[pair] = now.timestamp()
+                                logger.info("📤 Exit signal written: SELL %s — %s", pair.split("/")[0], exit_reason)
+                            continue
 
                         # ── THE SYNTHESIS, BOT RULES ONLY (user rules, Sep 4:
                         # "every decision should now be based on the real
@@ -15648,8 +16954,14 @@ def main():
             import survival_guard as _sg_cycle
             _guard_cycle = _sg_cycle.entry_gate()
             if _guard_cycle.get("blocked"):
-                logger.warning("  SURVIVABILITY GUARD: PAUSED — %s (no fire may be raised)",
-                               _guard_cycle.get("reason"))
+                logger.warning(f"  SURVIVABILITY GUARD: PAUSED — {_guard_cycle.get('reason')} "
+                               "(entry REFUSED: the guard drives the spend decision)")
+            _record_survival_guard_state(
+                _guard_cycle,
+                "blocked" if _guard_cycle.get("blocked") else "clear",
+                None, None,
+                0.0 if _guard_cycle.get("blocked")
+                else float(_guard_cycle.get("size_multiplier") or 1.0))
         except Exception as _sg_cycle_exc:
             _guard_cycle = {}
             logger.debug("cycle guard read failed: %s", _sg_cycle_exc)
@@ -15711,6 +17023,7 @@ def main():
             contest_paycheck_check()
             contest_loss_check()
             death_floor_cycle()
+            _refresh_weekly_projection_plate()
         except Exception as _cs_exc:
             logger.debug("contest standing read failed: %s", _cs_exc)
         next_block_name, next_interval, _, _, _, next_no_buy, _ = get_time_block(_n.hour, _n.weekday())
@@ -15725,6 +17038,7 @@ def main():
         _process_push_retries()   # GET OUT try 2, ~60s after try 1
         _process_daily_canary()   # one pipe-alive push per day at/after 09:00 MST
         _popup_famine_guard()     # flags silence the DEATH LINE is causing
+        _ensure_hindsight_service()   # keep the burial hindsight API up
         time.sleep(30)
 
 

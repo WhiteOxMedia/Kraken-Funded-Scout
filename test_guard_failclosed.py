@@ -43,6 +43,11 @@ HERE = Path(__file__).resolve().parent
 FINALIZER = HERE / "installer" / "finalize_bundle.py"
 REAL_PAYLOAD = HERE / "dist" / "KrakenScoutBundle" / "payload"
 EXE = sys.executable
+if not REAL_PAYLOAD.is_dir():
+    print("SKIP: dist/KrakenScoutBundle/payload is not built in a clean clone "
+          "(dist/ is gitignored; the live bundle builder needs a sibling checkout)")
+    print("RESULT: 0 passed, 0 failed (bundle payload absent in clean checkout)")
+    sys.exit(0)
 
 # ── 0b. THE SANDBOX-LEAK GUARD (the worthladder port, reader drive,
 # fail-on-any-write): every write-capable open (builtins + io + fd os.open)

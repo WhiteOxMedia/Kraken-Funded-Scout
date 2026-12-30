@@ -1,0 +1,24 @@
+loaded extended tape 80.9 s {'original_minutes_T': 198797, 'original_end_utc': '2026-12-29T01:16:00+00:00', 'real_extension_start_utc': '2026-12-29T01:17:00+00:00', 'real_extension_end_utc': '2026-12-29T18:10:00+00:00', 'real_extension_end_ts': 1798567800, 'real_extension_minutes': 1014, 'real_extension_missing_bars_forward_filled': 0, 'real_extension_rows_in_db': 588120, 'combined_minutes_N0': 199811, 'snapshot_note': 'fixed to the same real-extension end timestamp as paper_extension_bootstrap_2026_12_29', 'paper': True, 'sent': False, 'phone_push': False}
+PHASE live orig 0 2 136 real 0 0 136 unres 136 sec 71.7 valid {'rule': 'live', 'tier': '100k', 'prior_original': [0, 2, 136], 'now_original': [0, 2, 136], 'matches_original': True, 'paper': True, 'sent': False, 'phone_push': False}
+PHASE solved_slot orig 0 0 138 real 0 0 138 unres 138 sec 18.9 valid {'rule': 'solved_slot', 'tier': '100k', 'prior_original': [0, 0, 138], 'now_original': [0, 0, 138], 'matches_original': True, 'paper': True, 'sent': False, 'phone_push': False}
+BOOT cap 8 rules ['live', 'solved_slot'] tasks 5480 workers 8 prep sec 0.7
+ BOOT cap 8 done 400 / 5480 elapsed 43.6
+ BOOT cap 8 done 800 / 5480 elapsed 83.5
+ BOOT cap 8 done 1200 / 5480 elapsed 127.4
+ BOOT cap 8 done 1600 / 5480 elapsed 170.9
+ BOOT cap 8 done 2000 / 5480 elapsed 230.9
+ BOOT cap 8 done 2400 / 5480 elapsed 280.9
+ BOOT cap 8 done 2800 / 5480 elapsed 334.5
+ BOOT cap 8 done 3200 / 5480 elapsed 387.8
+ BOOT cap 8 done 3600 / 5480 elapsed 471.1
+ BOOT cap 8 done 4000 / 5480 elapsed 539.7
+ BOOT cap 8 done 4400 / 5480 elapsed 601.3
+ BOOT cap 8 done 4800 / 5480 elapsed 663.4
+ BOOT cap 8 done 5200 / 5480 elapsed 723.2
+BOOT cap 8 all done 5480 sec 766.9
+CAPRESULT live 8x pass 681/2760=24.67% floor 75.33% cap 0.00% median 128.757639 gap -5.04 pt UNDER1 True
+CAPRESULT solved_slot 8x pass 2226/2760=80.65% floor 18.62% cap 0.72% median 281.734722 gap +50.94 pt UNDER1 True
+LADDER live selected cap 8 worst 100k total days 4266.27 net external 11702.62 clearance {'rule': 'live', 'every_rung_clears': False, 'failing_rungs': [{'tier': '25k', 'pass_share_pct': 15.0, 'break_even_pct': 19.0713, 'shortfall_points': 4.0713, 'paper': True, 'sent': False, 'phone_push': False}, {'tier': '100k', 'pass_share_pct': 24.6739, 'break_even_pct': 29.7158, 'shortfall_points': 5.0419, 'paper': True, 'sent': False, 'phone_push': False}], 'selected_cap_mult': 8, 'paper': True, 'sent': False, 'phone_push': False}
+LADDER solved_slot selected cap 8 worst 100k total days 2343.18 net external -5746.5 clearance {'rule': 'solved_slot', 'every_rung_clears': True, 'failing_rungs': [], 'selected_cap_mult': 8, 'paper': True, 'sent': False, 'phone_push': False}
+WROTE paper_100k_cap_extend_2026_12_29.json paper_100k_cap_extend_2026_12_29_journal.jsonl paper_100k_cap_extend_2026_12_29_report.md elapsed 939.5 s
+EXIT:0

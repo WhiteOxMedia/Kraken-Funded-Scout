@@ -125,8 +125,16 @@ check("ON PACE uses overwatch reconcile daily_goal",
 import overwatch_optimizer as O
 check("overwatch reads start_balance via helper",
       "def _start_balance" in Path("overwatch_optimizer.py").read_text(encoding="utf-8"))
-acct_state = json.loads(Path("contest_account.json").read_text(encoding="utf-8"))
-rec = O.reconcile(state=acct_state)
+from datetime import datetime as _dt, timedelta as _td
+import contest_account as _ca
+_now = _dt(2026, 12, 20, 12, 0, tzinfo=_ca.MST)
+acct_state = {"tier": 10000, "contest_size": 10000.0, "start_balance": 10000.0,
+              "current_balance": 10120.0,
+              "contest_id": (_now - _td(days=2)).isoformat()}
+_fixture_row = {"pair": "SOL/USD", "sold_at": (_now - _td(days=1)).isoformat(),
+                "pnl_net": 120.0, "applied": True,
+                "_ts": _now - _td(days=1), "_net": 120.0, "_net_usd": 120.0}
+rec = O.reconcile(state=acct_state, rows=[_fixture_row], now=_now)
 check("reconcile numbers are real, not dashes",
       rec.get("ledger_net") is not None and rec.get("account_net") is not None
       and rec.get("rounding") is not None, rec)

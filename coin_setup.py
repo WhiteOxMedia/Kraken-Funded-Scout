@@ -18,7 +18,9 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-MODELS_FILE = ROOT.parent / "scout_sandbox" / "coin_prediction_models.json"
+MODELS_FILE = ((ROOT.parent / "scout_sandbox" / "coin_prediction_models.json")
+               if (ROOT.parent / "scout_sandbox" / "coin_prediction_models.json").is_file()
+               else ROOT / "sandbox" / "coin_prediction_models.json")
 WHOLE_YEAR_STARTS = 72
 _CACHE = {"key": None, "coins": {}}
 

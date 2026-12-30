@@ -204,6 +204,10 @@ contest_watch.json
 *.zip
 *.hb
 logs/*.hb
+# Anchor build artifacts and local fleet timing telemetry
+target/
+fleet_timings.json
+fleet_timings.jsonl
 # wallets and seeds are never committed
 wallet*
 seed*

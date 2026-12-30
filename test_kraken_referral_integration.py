@@ -701,12 +701,16 @@ _os.environ["KRAKEN_API_KEY"] = "KC-KEY-DRIVE-1111"
 _os.environ["KRAKEN_API_SECRET"] = "c2VjcmV0MTIzNDU2Nzg5MA=="
 db.set_setting("KRAKEN_REFERRAL_MODE", "simulate")
 import setup_kraken
+_orig_fetch = setup_kraken._fetch_projection
+setup_kraken._fetch_projection = lambda base_url: client.get(
+    "/api/jackpot/projection").json()
 buf = __import__("io").StringIO()
 _old, sys.stdout = sys.stdout, buf
 try:
     _div = setup_kraken._crosscheck_server()
 finally:
     sys.stdout = _old
+    setup_kraken._fetch_projection = _orig_fetch
 _txt8g = buf.getvalue()
 r = client.get("/api/jackpot/projection")
 _mode8g = r.json().get("mode")

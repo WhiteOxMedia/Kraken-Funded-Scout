@@ -163,7 +163,10 @@ class FakeEx:
         return {"last": float(self.prices[pair])}
 
     def fetch_ohlcv(self, pair, timeframe="1h", limit=200):
-        return [[0, 100.0, 100.0, 100.0, 100.0, 1.0]] * 60
+        # Distinct timestamps: a duplicate index turns df.loc[_idx, ...] into
+        # a Series and the trend sell bar cannot be read.
+        return [[i * 3_600_000, 100.0, 100.0, 100.0, 100.0, 1.0]
+                for i in range(60)]
 
 
 def account_doc(balance=1000.0):
@@ -322,23 +325,112 @@ def test_hold_end_not_on_watch():
           raw_watch().get("ADA/USD") is None, raw_watch().get("ADA/USD"))
 
 
-def test_goal_not_on_watch():
-    print("== 2. coin not on watch list, goal reached -> BREAKOUT exit + push ==")
+def test_goal_stay_close():
+    print("== 2. goal reached -> GOAL HIT (Stay Close): hold push, no sell ==")
     reset({"LTC/USD": None})
     added = datetime.now(MST) - timedelta(hours=1)
     buy = add_buy("LTC", 100.0, 500.0, added)
     run_light({"LTC/USD": 100.90})
     ex = [r for r in ledger_rows() if r.get("side") == "exit"
           and r.get("trade_id") == buy["trade_id"]]
-    check("2.1 exit row written with cause BREAKOUT REACHED",
-          len(ex) == 1 and ex[0].get("kind") == "exit-breakout"
-          and "BREAKOUT REACHED" in str(ex[0].get("rule_detail") or ""),
-          ex[-1] if ex else "")
+    check("2.1 goal hit writes NO exit row in the push ledger", not ex, ex)
     sent = [r for r in result_rows()
-            if r.get("ok") and r.get("kind") == "exit-breakout"]
-    check("2.2 goal exit push sent with BREAKOUT REACHED",
-          len(sent) == 1 and "BREAKOUT REACHED" in str(sent[0].get("text") or ""),
+            if r.get("ok") and r.get("kind") == "goal-stay-close"]
+    txt = str(sent[0].get("text") or "") if sent else ""
+    check("2.2 one GOAL HIT (Stay Close) hold push sent", len(sent) == 1,
+          result_rows())
+    check("2.3 hold push text: coin, percent, goal reached, holds, Get Out Now",
+          "GOAL HIT (Stay Close) — LTC" in txt and "+0.9%" in txt
+          and "goal reached" in txt and "Scout holds" in txt
+          and "Get Out Now" in txt and "SELL" not in txt.upper(), txt)
+    other = [r for r in result_rows() if r.get("ok")
+             and r.get("kind") != "goal-stay-close"]
+    check("2.4 no sell or other push sent on goal hit", not other,
+          result_rows())
+    wrow = raw_watch().get("LTC/USD")
+    check("2.5 row stays watched and is marked stay_close",
+          isinstance(wrow, dict) and wrow.get("stay_close") is True
+          and wrow.get("source") == "live_push"
+          and wrow.get("trade_id") == buy["trade_id"], wrow)
+    acc = json.loads(ACCOUNT_FILE.read_text(encoding="utf-8"))
+    check("2.6 contest book stays open (no close row, balance unchanged)",
+          not trade_rows() and not (acc.get("applied_closes") or 0)
+          and float(acc["current_balance"]) == 1000.0,
+          (trade_rows(), acc.get("applied_closes")))
+    # A second cycle at the same price: one push only, still holding.
+    before_n = len(result_rows())
+    run_light({"LTC/USD": 100.90})
+    ex2 = [r for r in ledger_rows() if r.get("side") == "exit"]
+    check("2.7 second cycle sends no second hold push and no sell",
+          len(result_rows()) == before_n and not ex2, result_rows())
+    check("2.8 still watched/stay_close after second cycle",
+          (raw_watch().get("LTC/USD") or {}).get("stay_close") is True
+          and not trade_rows(), raw_watch().get("LTC/USD"))
+    # Stop stays live during stay-close: a stop is still an exit.
+    run_light({"LTC/USD": 94.50})
+    ex3 = [r for r in ledger_rows() if r.get("side") == "exit"
+           and r.get("trade_id") == buy["trade_id"]]
+    check("2.9 stop still exits the stay-close trade",
+          len(ex3) == 1 and "STOPPED OUT" in str(ex3[0].get("rule_detail") or ""),
+          ex3)
+    stop_push = [r for r in result_rows() if r.get("ok")
+                 and "STOPPED OUT" in str(r.get("text") or "").upper()
+                 and "SELL LTC" in str(r.get("text") or "").upper()]
+    check("2.10 stop push names SELL LTC", len(stop_push) == 1,
           result_rows()[-2:])
+    close_rows = trade_rows()
+    check("2.11 contest book closes only on that real exit",
+          len(close_rows) == 1 and close_rows[0].get("pair") == "LTC/USD",
+          close_rows)
+
+
+def test_trend_turn_after_goal():
+    print("== 2b. trend turns after goal -> GET OUT NOW sell ==")
+    reset({"LTC/USD": None})
+    added = datetime.now(MST) - timedelta(hours=1)
+    buy = add_buy("LTC", 100.0, 500.0, added)
+    run_light({"LTC/USD": 100.90})
+    check("2b.0 setup: row is stay_close after the goal hit",
+          (raw_watch().get("LTC/USD") or {}).get("stay_close") is True,
+          raw_watch().get("LTC/USD"))
+    old_eval = strategy.evaluate_strategy
+    old_gap = b.TREND_EXIT_CONFIRM_MIN_GAP_S
+    strategy.evaluate_strategy = lambda df, cfg: types.SimpleNamespace(
+        action="sell", confidence=80, reasons=["test trend turn"])
+    try:
+        # First confirming pass: no exit yet, count + first pass stored on row.
+        run_light({"LTC/USD": 100.80})
+        wrow1 = raw_watch().get("LTC/USD") or {}
+        ex0 = [r for r in ledger_rows() if r.get("side") == "exit"
+               and r.get("trade_id") == buy["trade_id"]]
+        check("2b.0a first trend pass does NOT exit (2-check confirmation)",
+              not ex0 and wrow1.get("trend_confirm_count") == 1
+              and bool(wrow1.get("trend_confirm_first_ts")), (ex0, wrow1))
+        sent0 = [r for r in result_rows()
+                 if r.get("ok") and r.get("kind") == "exit-trend"]
+        check("2b.0b first trend pass sends NO GET OUT push", not sent0, sent0)
+        # Second confirming pass (as after a restart: row came from disk).
+        b.TREND_EXIT_CONFIRM_MIN_GAP_S = 0.0
+        run_light({"LTC/USD": 100.80})
+    finally:
+        strategy.evaluate_strategy = old_eval
+        b.TREND_EXIT_CONFIRM_MIN_GAP_S = old_gap
+    ex = [r for r in ledger_rows() if r.get("side") == "exit"
+          and r.get("trade_id") == buy["trade_id"]]
+    check("2b.1 second trend pass writes the exit row (TREND BROKE)",
+          len(ex) == 1 and ex[0].get("kind") == "exit-trend"
+          and "TREND BROKE" in str(ex[0].get("rule_detail") or ""), ex)
+    sent = [r for r in result_rows()
+            if r.get("ok") and r.get("kind") == "exit-trend"]
+    stxt = str(sent[0].get("text") or "").upper() if sent else ""
+    check("2b.2 GET OUT NOW sell push sent on the second trend pass",
+          len(sent) == 1 and "SELL LTC" in stxt and "TREND BROKE" in stxt,
+          result_rows()[-2:])
+    rows = trade_rows()
+    check("2b.3 contest book closes on the trend exit",
+          len(rows) == 1 and rows[0].get("pair") == "LTC/USD", rows)
+    check("2b.4 watch row removed after the real exit",
+          raw_watch().get("LTC/USD") is None, raw_watch().get("LTC/USD"))
 
 
 def test_stop_not_on_watch():
@@ -563,7 +655,8 @@ def main():
           and "trade_key=trade_key" in inspect.getsource(b._speak_server),
           "")
     test_hold_end_not_on_watch()
-    test_goal_not_on_watch()
+    test_goal_stay_close()
+    test_trend_turn_after_goal()
     test_stop_not_on_watch()
     test_inside_levels_no_exit()
     test_hold_from_text_or_stored_or_missing()

@@ -1,0 +1,143 @@
+{
+ "generated_ts": "2026-12-21 21:02 UTC",
+ "week": "2026-W52",
+ "cadence": "daily (7-day grade window)",
+ "states": {
+  "OUT": {
+   "n": 250,
+   "in_force": {
+    "bar": 80.0,
+    "fires": 51,
+    "payers": 0,
+    "rate": 0.0,
+    "usd": 0.0,
+    "usd_per_fire": 0.0
+   },
+   "other": {
+    "bar": 86.0,
+    "fires": 43,
+    "payers": 0,
+    "rate": 0.0,
+    "usd": 0.0,
+    "usd_per_fire": 0.0
+   },
+   "other_src": "quantile"
+  },
+  "FLAT": null,
+  "RISING": null
+ },
+ "flips": {},
+ "fills": {
+  "states": {
+   "OUT": {
+    "fills": 54,
+    "pnl": -1.3100000000000003,
+    "winners": 8,
+    "unfilled": 0,
+    "unfilled_payers": 0,
+    "usd_if_paid": 0.0
+   }
+  },
+  "coverage_from": "2026-12-20T23:42:07.608842+00:00"
+ },
+ "retune_reckoning": {
+  "dial": {
+   "armed": true,
+   "quick_min": 66.0,
+   "cap": 1,
+   "canary_pairs": [],
+   "canary_cap": null,
+   "canary_until": null,
+   "spent_today": null
+  },
+  "band": {
+   "bar": 66.0,
+   "fires": 95,
+   "payers": 0,
+   "rate": 0.0,
+   "usd": 0.0,
+   "usd_per_fire": 0.0
+  },
+  "band_offered": 146,
+  "slots": 7,
+  "releasable": 2,
+  "dates": 2,
+  "slots_spent_today": 1,
+  "verdict": "SLOTS BIND (no pricing case) \u2014 the band prices $0.00/fire under the house convention (payers only, gross of costs); no evidence to widen the cap"
+ },
+ "trend": {
+  "OUT": [
+   1.26,
+   0.68,
+   0.38
+  ],
+  "FLAT": [
+   1.13,
+   0.31,
+   0.31
+  ],
+  "RISING": [
+   0.33,
+   0.18,
+   0.18
+  ]
+ },
+ "fills_trend": {
+  "OUT": [
+   0.0,
+   null,
+   -1.3100000000000003
+  ],
+  "FLAT": [
+   -0.47999999999999954,
+   -0.47999999999999954,
+   null
+  ],
+  "RISING": [
+   0.0,
+   0.0,
+   null
+  ]
+ },
+ "flip_marks": {
+  "OUT": [
+   null,
+   null,
+   null
+  ],
+  "FLAT": [
+   null,
+   null,
+   null
+  ],
+  "RISING": [
+   null,
+   null,
+   null
+  ]
+ },
+ "poolmin_learned": {
+  "OUT": {
+   "pool_min": null,
+   "n_edges": 3,
+   "median": null,
+   "reason": "thin (3/6 edge weeks)"
+  },
+  "FLAT": {
+   "pool_min": null,
+   "n_edges": 2,
+   "median": null,
+   "reason": "thin (2/6 edge weeks)"
+  },
+  "RISING": {
+   "pool_min": null,
+   "n_edges": 2,
+   "median": null,
+   "reason": "thin (2/6 edge weeks)"
+  }
+ },
+ "bench_warn": {
+  "state": "OUT",
+  "phrase": "OUT sliding toward a bench (+0.38, 0 losing weeks, ~4 wk to gate)"
+ }
+}

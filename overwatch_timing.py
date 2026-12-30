@@ -45,6 +45,7 @@ from __future__ import annotations
 
 import contest_account as ca      # COST_ROUNDTRIP_PCT, buffer(), sized_entry_usd()
 import death_floor as df          # death_line(), halt_line() and the state that holds them
+import overwatch_percoin as op    # per-coin split push dial + cooldown (SHADOW)
 
 # ── the measured shape ────────────────────────────────────────────────────────
 STOP_PCT = 2.00          # a bad entry leaves here, fast
@@ -234,12 +235,41 @@ def should_arm(shadow: dict | None = None,
                    "(one writer per API key), not a second trader")
 
 
+def percoin_dial(pair: str, stats: dict | None = None, regime: str | None = None,
+                 shadow: bool | None = None,
+                 live_push_move_pct: float | None = None,
+                 live_cooldown_min: int | None = None) -> dict:
+    """Overwatch's per-coin split push dial and cooldown, SHADOW by default.
+
+    Wraps overwatch_percoin.suggest so Overwatch has one call into the same
+    matrix the scanner and console record. Nothing returned here changes live
+    execution while overwatch_percoin.SHADOW_ONLY is True."""
+    if stats is None:
+        stats = op.stats_for_coin(pair, regime=regime)
+    return op.suggest(pair, stats, regime=regime, shadow=shadow,
+                      live_push_move_pct=live_push_move_pct,
+                      live_cooldown_min=live_cooldown_min)
+
+
+def percoin_shadow_mode() -> bool:
+    """True while the per-coin dial is shadow only (the default)."""
+    return op.shadow_default()
+
+
 def shadow_verdict(shadow: dict | None = None, ctx: dict | None = None) -> dict:
     """What overwatch prints on its plate."""
     s = shadow or {}
     ctx = ctx or death_context()
     return {
         "state": "live" if ARMED else "shadow",
+        "percoin_split": {
+            "mode": "shadow" if op.shadow_default() else "live",
+            "shadow_default": op.shadow_default(),
+            "push_anchor_pct": op.PUSH_ANCHOR_PCT,
+            "push_clamp_pct": [op.PUSH_MIN_PCT, op.PUSH_MAX_PCT],
+            "cooldown_anchor_min": op.COOLDOWN_ANCHOR_MIN,
+            "cooldown_clamp_min": [op.COOLDOWN_MIN_MIN, op.COOLDOWN_MAX_MIN],
+        },
         "trades": int(s.get("trades", 0)),
         "win_pct": round(float(s.get("win_pct", 0.0)), 1),
         "mean_net_pct": round(float(s.get("mean_net_pct", 0.0)), 4),

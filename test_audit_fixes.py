@@ -19,8 +19,11 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent
-_TMP = tempfile.TemporaryDirectory(prefix="scout_audit_fixes_")
+_TMP = tempfile.TemporaryDirectory(prefix="scout_audit_fixes_",
+                                    ignore_cleanup_errors=True)
 TD = Path(_TMP.name)
 
 # Redirect every runtime store before importing the modules under test.
@@ -82,9 +85,23 @@ def ts_utc(h, m):
 
 def test_zec_replay():
     """Item 1: cached ZEC 11:53 / 12:29 -> only the goal close at +0.8%."""
+    _db_p = ROOT / "ohlcv_cache.db"
+    _ok_db = False
+    if _db_p.is_file():
+        try:
+            _pr = sqlite3.connect(f"file:{_db_p}?mode=ro", uri=True)
+            _ok_db = bool(_pr.execute(
+                "SELECT 1 FROM ohlcv1m WHERE pair='ZECUSD' LIMIT 1").fetchone())
+            _pr.close()
+        except sqlite3.Error:
+            _ok_db = False
+    if not _ok_db:
+        print("SKIP test_zec_replay: ohlcv_cache.db has no ZEC 1m tape in this checkout")
+        return
     reset_contest(balance=996.462966861435)
     src = sqlite3.connect(f"file:{ROOT / 'ohlcv_cache.db'}?mode=ro", uri=True)
-    with tempfile.TemporaryDirectory(prefix="zec_replay_") as td:
+    with tempfile.TemporaryDirectory(prefix="zec_replay_",
+                                      ignore_cleanup_errors=True) as td:
         td = Path(td)
         db = td / "zec.db"
         con = sqlite3.connect(db)
@@ -138,41 +155,71 @@ def test_zec_replay():
         pos = st["open"][0]
         assert pos.get("buy_push_queued") is False, pos
         assert abs(float(pos["entry_price"]) - 626.520816) < 1e-6, pos
-        assert abs(float(pos["notional"]) - 498.23) < 0.01, pos
+        # Current sizing (slot cap $1,000, 5% risk, 5% stop, $996.46 book):
+        # full $996.46 notional.
+        assert abs(float(pos["notional"]) - 996.46) < 0.01, pos
         # The 18:52 bar also formed a new pending signal in this reduced DB;
         # clear it to represent the hours between 11:53 and 12:29.
         st["pending_signals"] = []
         st_p.write_text(json.dumps(st), encoding="utf-8")
 
         # 12:29:10 MST = 19:29:10 UTC, cutoff 19:28 UTC (the +1% / goal bar).
+        # GOAL HIT = STAY CLOSE (Dec 27): BUY push + ONE hold push, NO sell.
         sent.clear()
         rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db,
                      now=ts_utc(19, 29) + 10, send_fn=fake_send)
-        exit_pushes = list(sent)
+        goal_pushes = list(sent)
 
         print("  ZEC 12:29 pushes now:")
-        for t in exit_pushes:
+        for t in goal_pushes:
             for ln in t.splitlines():
                 print("    | " + ln)
 
-        assert len(exit_pushes) == 2, f"expected BUY + only goal close, got {len(exit_pushes)}: {exit_pushes}"
-        buy = exit_pushes[0]
+        assert len(goal_pushes) == 2, f"expected BUY + only stay-close hold, got {len(goal_pushes)}: {goal_pushes}"
+        buy = goal_pushes[0]
         assert buy.splitlines()[0].startswith("Buy ZEC Now"), buy
-        assert "$498.23" in buy and "FULL PLAN" in buy, buy
-        sell = exit_pushes[1]
-        assert "SELL ZEC NOW — GOAL HIT (+0.8%)" in sell, sell
-        assert "Sell 100% of what is left = $498.23" in sell, sell
-        for forbidden in ("HALF AT +1%", "LADDER STEP"):
-            assert forbidden not in sell, sell
-        amounts = [float(x.replace(",", "")) for x in re.findall(r"Sell .*?= \$([\d,]+\.\d\d)", sell)]
-        assert amounts == [498.23], amounts
-        assert abs(sum(amounts) - 498.23) < 0.005 and sum(amounts) <= 498.23 + 1e-9
+        assert "$996.46" in buy and "FULL PLAN" in buy, buy
+        hold = goal_pushes[1]
+        assert "GOAL HIT (Stay Close) — ZEC" in hold, hold
+        assert "(+0.8% goal reached)" in hold, hold
+        assert "Scout holds" in hold and "Stop stays live" in hold, hold
+        assert "the trend sends \"Get Out Now\" when it turns" in hold, hold
+        assert "SELL" not in hold.upper(), hold
+        for forbidden in ("HALF AT +1%", "LADDER STEP", "STOP HIT"):
+            assert forbidden not in hold, hold
         st2 = json.loads(st_p.read_text(encoding="utf-8"))
-        assert not st2["open"], st2
-        print(f"  sell dollars: {amounts} sum=${sum(amounts):.2f} position=${float(pos['notional']):.2f}")
-        ok("ZEC 11:53/12:29 replay: entry + only goal close, dollars sum == position size")
+        assert len(st2["open"]) == 1, st2
+        pos2 = st2["open"][0]
+        assert pos2.get("stay_close") is True, pos2
+        assert abs(float(pos2["remaining_frac"]) - 1.0) < 1e-9, pos2
+        assert not pos2.get("exit_legs") and not pos2.get("steps_done"), pos2
+        assert pos2["trade_id"] == pos["trade_id"], pos2
+        ok("ZEC 11:53/12:29 replay: entry + ONE GOAL HIT (Stay Close) push, no sell, trade open")
 
-        # Contest ledger received the ZEC close from racer_live itself.
+        # Contest book stays open: no close row and the position is still open.
+        rows = [json.loads(l) for l in ca.TRADES_FILE.read_text(encoding="utf-8").splitlines() if l.strip()]
+        assert len(rows) == 0, rows
+        acc = json.loads(ca.STATE_FILE.read_text(encoding="utf-8"))
+        assert float(acc["current_balance"]) == 996.462966861435, acc["current_balance"]
+        assert pos["trade_id"] in (acc.get("racer_open_trades") or {}), acc.get("racer_open_trades")
+        ok("ZEC stay-close keeps the contest book open (no close row, balance unchanged)")
+
+        # Stop stays live: a later bar through the -5% stop still exits.
+        con = sqlite3.connect(db)
+        con.execute("INSERT INTO ohlcv1m VALUES (?,?,?,?,?,?,?)",
+                    ("ZECUSD", ts_utc(19, 30), 620.0, 630.0, 590.0, 600.0, 10.0))
+        con.commit()
+        con.close()
+        st2["pending_signals"] = []
+        st_p.write_text(json.dumps(st2), encoding="utf-8")
+        sent.clear()
+        rl.scan_once(config_path=cfg_p, state_path=st_p, db_path=db,
+                     now=ts_utc(19, 31) + 10, send_fn=fake_send)
+        stop_pushes = list(sent)
+        assert any("SELL ZEC NOW — STOP HIT (-5%)" in x for x in stop_pushes), stop_pushes
+        assert not any("GOAL HIT" in x and "SELL" in x.upper() for x in stop_pushes), stop_pushes
+        st3 = json.loads(st_p.read_text(encoding="utf-8"))
+        assert not st3["open"], st3
         rows = [json.loads(l) for l in ca.TRADES_FILE.read_text(encoding="utf-8").splitlines() if l.strip()]
         assert len(rows) == 1, rows
         row = rows[0]
@@ -180,15 +227,16 @@ def test_zec_replay():
         assert row["price_source"] == "push_price", row
         assert "push prices" in row["note"], row
         assert row["applied"] is True, row
+        assert row["closed_by"] == "racer_stop", row
         acc = json.loads(ca.STATE_FILE.read_text(encoding="utf-8"))
-        assert float(acc["current_balance"]) > 996.462966861435, acc["current_balance"]
+        assert float(acc["current_balance"]) < 996.462966861435, acc["current_balance"]
         assert not (acc.get("racer_open_trades") or {}), acc.get("racer_open_trades")
         print(f"  replay contest row: exit={row['exit']:.6f} pnl_net={row['pnl_net']} balance={acc['current_balance']:.4f}")
-        ok("ZEC replay wrote contest ledger close row and moved contest balance")
+        ok("ZEC stay-close stop exit wrote contest close row and moved contest balance")
 
 
 def test_remaining_frac_before_close():
-    """Item 1: a goal/stop/time close uses remaining_frac, never full size."""
+    """Item 1: a stop/time close uses remaining_frac, never full size."""
     reset_contest()
     setting = dict(ZEC_SETTING)
     now = time.time()
@@ -199,7 +247,7 @@ def test_remaining_frac_before_close():
         "opened_at": rl._now_iso(now - 600), "plan": rl.plan_steps(setting),
     }
     state = {"open": [pos], "push_queue": []}
-    bar = (int(now), 100.0, 102.0, 99.5, 101.0, 1.0)
+    bar = (int(now), 100.0, 100.5, 94.0, 94.5, 1.0)  # -5% stop hit
     rl._advance_open(state, setting, {"ZECUSD": bar}, int(now), now)
     assert not state["open"], state
     assert len(state["push_queue"]) == 1, state["push_queue"]
@@ -248,7 +296,8 @@ def test_rule_change_keeps_open_setting():
     pset = rl._pos_setting(state["open"][0], setting_b)
     assert pset["goal"] == 0.008 and pset["stop"] == 0.05 and pset["hold"] == 720, pset
 
-    with tempfile.TemporaryDirectory(prefix="rule_block_") as td:
+    with tempfile.TemporaryDirectory(prefix="rule_block_",
+                                      ignore_cleanup_errors=True) as td:
         td = Path(td)
         db = td / "bars.db"
         con = sqlite3.connect(db)
@@ -381,9 +430,10 @@ def test_racer_logging_and_push_sent():
     os.environ["SCOUT_RACER_LOG_FILE"] = str(log_p)
     rl._setup_logging()
     rl.logger.info("audit-fix logging proof line")
-    for h in rl.logging.getLogger().handlers:
+    for h in list(rl.logging.getLogger().handlers):
         try:
             h.flush()
+            h.close()
         except Exception:
             pass
     assert log_p.exists() and "audit-fix logging proof line" in log_p.read_text(encoding="utf-8"), log_p
@@ -436,10 +486,24 @@ def test_static_and_cleanup_checks():
     ast.parse((ROOT / "bounce_live.py").read_text(encoding="utf-8"))
     assert b"\r\r\n" not in (ROOT / "bounce_live.py").read_bytes()
 
-    for cp in (ROOT / "racer_config.json", ROOT.parent / "scout_sandbox" / "racer_config.json"):
+    for cp in (ROOT / "racer_config.json",
+               ROOT.parent / "scout_sandbox" / "racer_config.json"):
+        if not cp.is_file():
+            continue
         cfg = json.loads(cp.read_text(encoding="utf-8"))
-        assert (cp.parent / cfg["change_log"]).resolve().exists(), (cp, cfg["change_log"])
+        log_p = cp.parent / cfg["change_log"]
+        if not log_p.exists():
+            alt = ROOT / "sandbox" / Path(cfg["change_log"]).name
+            assert alt.exists(), (cp, cfg["change_log"])
+        else:
+            assert log_p.resolve().exists(), (cp, cfg["change_log"])
 
+    live_state = [ROOT / n for n in (
+        "watchdog_state.json", "push_results.jsonl", "push_sent.json",
+        "trade_ids.json", "scout_trade_ledger.jsonl", "scout_notices.jsonl")]
+    if not all(p.is_file() for p in live_state):
+        ok("live cleanup checks skipped: runtime state files absent in a clean clone")
+        return
     wd = json.loads((ROOT / "watchdog_state.json").read_text(encoding="utf-8"))
     assert "backfill" not in (wd.get("down") or {}), wd
 

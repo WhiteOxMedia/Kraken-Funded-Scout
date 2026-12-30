@@ -48,6 +48,8 @@ SIZE_MAX = 1.50
 GATE_QUALITY_CONF_STEP = 0.5
 GATE_QUALITY_SIZE_MULT = 0.9
 PAYER_RATIO_CONF_STEP = 0.5
+CAPTURE_RATIO_CONF_STEP = 0.5
+CAPTURE_RATIO_SIZE_FLOOR = 0.8
 RESULT_MIN_CLOSES = 3        # closes after a change before it is graded
 ADJUSTMENTS_KEPT = 500       # the state keeps its whole recent history
 STATE_FILE = Path(__file__).with_name("overwatch_state.json")
@@ -976,6 +978,18 @@ def apply_gate_learning_tune(conf, size, inputs=None, dials=None):
             f"window payer ratio low (EWMA upper {pr.get('ewma_upper')} "
             f"below bar {pr.get('bar')}): entry +{PAYER_RATIO_CONF_STEP:.1f} "
             f"pt, size x{mult:.2f}")
+    cr = inputs.get("capture_ratio") or {}
+    if dials.get("capture_ratio_wired") and cr.get("available"):
+        cap = max(0.10, min(1.0, float(cr.get("capture_ratio") or 1.0)))
+        if cap < 1.0:
+            tight = 1.0 - cap
+            conf = _clamp(conf + CAPTURE_RATIO_CONF_STEP * tight,
+                          CONFIDENCE_MIN, CONFIDENCE_MAX)
+            mult = max(CAPTURE_RATIO_SIZE_FLOOR, cap)
+            size = _clamp(size * mult, SIZE_MIN, SIZE_MAX)
+            notes.append(
+                f"median payer capture {cap:.0%} below 100%: entry "
+                f"+{CAPTURE_RATIO_CONF_STEP * tight:.2f} pt, size x{mult:.2f}")
     # READOUT GROUP (2026-12-21): each wired console field feeds the same
     # entry bar and size multiplier behind its own ON dial.  Dial OFF keeps
     # the exact old output.  The existing rails stay the only clamp.
@@ -1030,18 +1044,66 @@ def goal_bias_pct() -> float:
         return 0.0
 
 
-def size_multiplier() -> float:
-    """How much of the normal ticket the optimizer wants (0.5x .. 1.5x)."""
+PVP_CHAMPION_SIZE_STEP = 0.50  # win/net edge share -> champion size lean
+
+
+def pick_vs_pick_size_multiplier(score: dict | None = None) -> float:
+    """Champion-side size lean from the paper pick-vs-pick score (0.5..1.5).
+
+    The score compares the racer's own picks against the champion mover picks.
+    A positive champion edge (more closed-pair wins and/or higher net) raises
+    the multiplier; a racer edge lowers it. No closed pair -> 1.0 (unchanged).
+    """
+    if score is None:
+        try:
+            import pick_vs_pick as _pvp
+            score = _pvp.summary()
+        except Exception:
+            score = {}
+    if not isinstance(score, dict):
+        return 1.0
+    try:
+        closed = int(score.get("pairs_closed") or 0)
+        racer_wins = int(score.get("racer_wins") or 0)
+        champ_wins = int(score["champion_mover_wins"]
+                         if score.get("champion_mover_wins") is not None
+                         else score.get("champion_wins") or 0)
+        racer_net = float(score.get("racer_net") or 0.0)
+        champ_net = float(score.get("champion_mover_net")
+                          if score.get("champion_mover_net") is not None
+                          else score.get("champion_net") or 0.0)
+    except (TypeError, ValueError, KeyError):
+        return 1.0
+    if closed <= 0:
+        return 1.0
+    win_edge = _clamp((champ_wins - racer_wins) / float(closed), -1.0, 1.0)
+    net_scale = abs(racer_net) + abs(champ_net)
+    net_edge = ((champ_net - racer_net) / net_scale) if net_scale > 1e-9 else 0.0
+    edge = _clamp(0.5 * win_edge + 0.5 * net_edge, -1.0, 1.0)
+    return _clamp(1.0 + PVP_CHAMPION_SIZE_STEP * edge, SIZE_MIN, SIZE_MAX)
+
+
+def size_multiplier(pick_vs_pick_score: dict | None = None) -> float:
+    """How much of the normal ticket the optimizer wants (0.5x .. 1.5x).
+
+    When the champion path supplies the pick-vs-pick score, the paper
+    racer-vs-champion result leans the champion multiplier inside the same
+    0.5..1.5 rails.  Callers that pass nothing keep the exact old result.
+    """
     try:
         base = _clamp(_load_prior().get("size_mult") or 1.0,
                       SIZE_MIN, SIZE_MAX)
     except (TypeError, ValueError):
         base = 1.0
     try:
-        return _clamp(effective_gate_learning_tune(0.0, base)["size_mult"],
-                      SIZE_MIN, SIZE_MAX)
+        tuned = _clamp(effective_gate_learning_tune(0.0, base)["size_mult"],
+                       SIZE_MIN, SIZE_MAX)
     except Exception:
-        return base
+        tuned = base
+    if pick_vs_pick_score is None:
+        return tuned
+    return _clamp(tuned * pick_vs_pick_size_multiplier(pick_vs_pick_score),
+                  SIZE_MIN, SIZE_MAX)
 
 
 # =====================================================================

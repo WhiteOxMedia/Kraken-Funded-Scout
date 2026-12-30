@@ -21,6 +21,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import scout_push as sp
+import contest_rules6 as _rules6
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "racer_config.json"
@@ -114,6 +115,32 @@ def _tide_unfavorable() -> bool:
     if not _plate_dial_on("tide_state_wired"):
         return False
     return _tide_state_now() == "OUT"
+
+
+def _master_cooldown_no_buy(now: float) -> bool:
+    """Same master cooldown read as the scanner: 20:00-24:00 Denver no buys.
+
+    The scanner calls background_scanner.get_time_block(hour, dow) with the
+    Denver clock; the racer asks the same function for the bar's close time.
+    Fail-open on a read error, like the scanner gates.
+    """
+    try:
+        import background_scanner as _bs
+        _dt = datetime.fromtimestamp(float(now), MST)
+        _blk = _bs.get_time_block(_dt.hour, _dt.weekday())
+        return bool(_blk[5]) if _blk and len(_blk) > 5 else False
+    except Exception:
+        return False
+
+
+def _champion_pvp_score() -> dict:
+    """Read the pick-vs-pick paper score for the champion size multiplier."""
+    try:
+        import pick_vs_pick as _pvp
+        sc = _pvp.summary()
+        return sc if isinstance(sc, dict) else {}
+    except Exception:
+        return {}
 
 
 def _load_champion(now: float | None = None):
@@ -302,6 +329,13 @@ def _pair_display(pair: str | None) -> str:
     return raw
 
 
+def _pair_exchange(pair: str | None) -> str:
+    """CCXT/exchange pair form (SOL/USD) from a DB or display symbol."""
+    p = str(pair or "").strip().upper()
+    if "/" not in p and p.endswith("USD") and len(p) > 3:
+        p = p[:-3] + "/USD"
+    return _pair_display(p)
+
 def _phase_tag(account: dict | None = None) -> str:
     """Active phase tag for Scout Pro pushes (CONTEST / FUNDED ...)."""
     try:
@@ -472,7 +506,12 @@ def _cooldown_ok(state: dict, pair: str, ts_b: int, setting: dict) -> bool:
     if cd_min <= 0:
         return True
     last = int((state.get("coin_last_entry") or {}).get(_pair_db(pair)) or 0)
-    return last <= 0 or int(ts_b) - last >= cd_min * 60
+    elapsed_s = int(ts_b) - last
+    if last > 0 and elapsed_s < cd_min * 60:
+        logger.info("racer cooldown skip: %s — %.1f min since last entry, needs %d min",
+                    pair, max(0.0, elapsed_s / 60.0), cd_min)
+        return False
+    return True
 
 
 def _setting_hash(setting: dict) -> str:
@@ -545,6 +584,14 @@ def _close_at(con: sqlite3.Connection, pair: str, ts: int):
         "SELECT close FROM ohlcv1m WHERE pair=? AND ts=?", (pair, int(ts))
     ).fetchone()
     return float(row[0]) if row and row[0] is not None else None
+
+
+def _bar_at(con: sqlite3.Connection, pair: str, ts: int):
+    """Exact 1m bar from the collector's ohlcv1m table (same source as scans)."""
+    return con.execute(
+        "SELECT ts, open, high, low, close, volume FROM ohlcv1m "
+        "WHERE pair=? AND ts=?", (pair, int(ts))
+    ).fetchone()
 
 
 def _last_trade_bar(con: sqlite3.Connection, pair: str, ts: int):
@@ -912,13 +959,16 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
                           goal: float | None = None,
                           stop: float | None = None,
                           hold: int | None = None) -> str:
-    """A hand-copyable sell push for one step, goal, stop or hold expiry."""
+    """A hand-copyable sell push for one step, stop or hold expiry.
+
+    GOAL HIT is not a sell any more (Dec 27): see format_stay_close_push.
+    """
     c = _coin_short(pair)
     phase_txt = _phase_tag()
     rem_usd = notional * max(0.0, remaining_before)
     stop_frac = float(stop if stop is not None else 0.05)
     hold_min = int(hold if hold is not None else 720)
-    if kind in ("stop", "time", "goal"):
+    if kind in ("stop", "time", "trend", "watch"):
         if kind == "stop":
             if stop_frac < 0:
                 word = f"STOP HIT (entry +{_pct(-stop_frac)})"
@@ -926,11 +976,13 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
                 word = f"STOP HIT (-{_pct(stop_frac)})"
         elif kind == "time":
             word = f"HOLD LIMIT {hold_min / 60:g}H ({hold_min} min)"
+        elif kind == "watch":
+            word = "DEATH-LINE WATCH TRIPPED"
         else:
-            word = f"GOAL HIT (+{_pct(float(goal or 0.0))})"
-        head = f"SELL {c} NOW — {word}"
-        lines = [head, f"Phase: {phase_txt}",
-                 f"Sell 100% of what is left = {_usd(rem_usd)}",
+            word = "TREND BROKE"
+        head = (f"GET OUT NOW — SELL {c}: {word}" if kind in ("trend", "watch")
+                else f"SELL {c} NOW — {word}")
+        lines = [head, f"Sell 100% of what is left = {_usd(rem_usd)}",
                  f"100% of your remaining position ({_usd(rem_usd)})"]
         if last_px:
             lines.append(f"last {sp.px(last_px)}")
@@ -947,6 +999,30 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
                  + f" · after this {_usd(notional * rem_after)} left"]
     if reason:
         lines.append(f"why: {reason}")
+    return "\n".join(lines)
+
+
+def format_stay_close_push(pair: str, pct: float, goal_pct: float,
+                           last_px: float | None = None,
+                           stop: float | None = None) -> str:
+    """The racer's GOAL HIT (Stay Close) hold push — no sell order.
+
+    pct and goal_pct are percent points. The hold exits on the scanner's
+    own trend-turn rule (shared helper) or the stop.
+    """
+    c = _coin_short(pair)
+    lines = [
+        f"GOAL HIT (Stay Close) — {c} {float(pct):+.1f}% "
+        f"(+{float(goal_pct):.1f}% goal reached)",
+        "HOLD — the Scout holds and stays close. It keeps watching the "
+        "bars; the trend sends \"Get Out Now\" when it turns. Stop stays live.",
+        "why: goal reached — racer holds; the trend exit is the scanner's "
+        "own rule",
+    ]
+    if last_px:
+        lines.append(f"last {sp.px(last_px)}")
+    if stop is not None:
+        lines.append(f"stop -{_pct(float(stop))}")
     return "\n".join(lines)
 
 
@@ -991,12 +1067,17 @@ def _default_send(text: str, prio: str, attempt: str, **kw) -> bool:
         ledger_price=kw.get("ledger_price"),
         ledger_price_source=kw.get("ledger_price_source"),
         record_ledger=bool(kw.get("record_ledger", True)),
-        journal_kind=kw.get("journal_kind") or ("BUY" if side == "buy" else "GET OUT"),
+        journal_kind=kw.get("journal_kind") or (
+            "STAY CLOSE" if side == "hold" else
+            "BUY" if side == "buy" else "GET OUT"),
         pair_window=False,
+        pair=kw.get("pair"),
     )
     if not isinstance(res, dict):
         return False
     if res.get("skipped"):
+        if res.get("skipped") == "anti_whipsaw":
+            return False  # held by the shared churn guard — retry later
         return True  # already claimed/sent through the shared push path
     return bool(res.get("ok") or res.get("confirmed")
                 or res.get("delivery") in ("sent", "dry_run", "retry_queued"))
@@ -1008,7 +1089,8 @@ def _queue_push(state: dict, text: str, kind: str, prio: str,
                 ledger_price: float | None = None,
                 ledger_price_source: str | None = None,
                 record_ledger: bool = True,
-                journal_kind: str | None = None):
+                journal_kind: str | None = None,
+                pair: str | None = None):
     ts = time.time() if now is None else float(now)
     item = {
         "id": f"{trade_key}-{kind}-{int(ts * 1000)}",
@@ -1025,6 +1107,7 @@ def _queue_push(state: dict, text: str, kind: str, prio: str,
         "ledger_price_source": ledger_price_source,
         "record_ledger": bool(record_ledger),
         "journal_kind": journal_kind,
+        "pair": pair,
     }
     state.setdefault("push_queue", []).append(item)
 
@@ -1068,7 +1151,8 @@ def flush_pushes(state: dict, send_fn=None, now: float | None = None) -> int:
                          ledger_price=item.get("ledger_price"),
                          ledger_price_source=item.get("ledger_price_source"),
                          record_ledger=item.get("record_ledger", True),
-                         journal_kind=item.get("journal_kind")))
+                         journal_kind=item.get("journal_kind"),
+                         pair=item.get("pair")))
         except Exception as exc:
             logger.warning("racer live push error (%s): %s", item.get("trade_key"), exc)
         if ok:
@@ -1198,7 +1282,8 @@ def _queue_sell_step(state: dict, pos: dict, st: dict, remaining_before: float,
 def _queue_sell_close(state: dict, pos: dict, why: str, last_px: float,
                       now: float, kind: str, goal: float | None = None,
                       setting: dict | None = None,
-                      stop_override: float | None = None):
+                      stop_override: float | None = None,
+                      reason: str | None = None):
     pair = pos["pair"]
     rem = float(pos.get("remaining_frac") or 0.0)
     stop_frac = float(stop_override if stop_override is not None
@@ -1209,10 +1294,12 @@ def _queue_sell_close(state: dict, pos: dict, why: str, last_px: float,
             why_txt = f"the entry +{_pct(-stop_frac)} stall stop was hit"
         else:
             why_txt = f"the -{_pct(stop_frac)} stop was hit"
-    elif kind == "time":
-        why_txt = f"the {hold_min} min hold limit was reached"
+    elif kind == "trend":
+        why_txt = reason or ("the trend turned — the scanner's trend exit")
+    elif kind == "watch":
+        why_txt = reason or ("the death-line watch tripped — flattening open exposure once")
     else:
-        why_txt = f"the +{_pct(float(goal or 0.0))} goal was hit"
+        why_txt = f"the {hold_min} min hold limit was reached"
     text = format_sell_step_push(
         pair, float(pos["entry_price"]), float(pos["notional"]),
         kind, None, rem, last_px=last_px, reason=why_txt, goal=goal,
@@ -1222,6 +1309,21 @@ def _queue_sell_close(state: dict, pos: dict, why: str, last_px: float,
                 signal_side="exit", ledger_price=_weighted_exit_px(pos),
                 ledger_price_source="racer_live_push_price",
                 record_ledger=True, journal_kind="GET OUT")
+
+
+def _queue_stay_close_push(state: dict, pos: dict, pct: float, goal_pct: float,
+                           last_px: float, now: float,
+                           setting: dict | None = None):
+    """Queue ONE GOAL HIT (Stay Close) hold push: no exit leg, no ledger
+    close, no sell. The old goal sell close is removed."""
+    pair = pos["pair"]
+    text = format_stay_close_push(
+        pair, pct, goal_pct, last_px=last_px,
+        stop=float((setting or {}).get("stop") or 0.05))
+    key = f"BUY:{_coin_short(pair)}-{int(pos['entry_ts'])}|goal-stay-close"
+    _queue_push(state, text, "goal-stay-close", "high", key, now=now,
+                signal_side="hold", record_ledger=False,
+                journal_kind="STAY CLOSE", pair=pair)
 
 
 def _record_exit_leg(pos: dict, frac: float, price: float, kind: str,
@@ -1290,6 +1392,15 @@ def _record_contest_close(pos: dict, setting: dict, now: float,
     )
     pos["contest_closed"] = True
     pos["contest_close_balance"] = res.get("balance")
+    try:
+        _rules6.record_exit(
+            path="racer", pair=pos["pair"], closed_by=closed_by,
+            reason=f"racer_live {closed_by}",
+            trade_id=str(pos.get("trade_id") or ""),
+            pnl_net=(res.get("row") or {}).get("pnl_net"),
+            exit_px=float(exit_px), now=now)
+    except Exception as _r6_rx_e:
+        logger.debug("racer live rules6 record_exit failed: %s", _r6_rx_e)
     logger.info("racer live contest ledger EXIT %s exit %.6f net %s balance %s applied=%s",
                 pos.get("trade_id"), exit_px,
                 (res.get("row") or {}).get("pnl_net"), res.get("balance"),
@@ -1366,17 +1477,127 @@ def _note_data_gap(state: dict, pos: dict, ts_bar: int, now: float,
         last_log[pair] = {"ts": ts_val, "now": float(now)}
 
 
+_TREND_EXCHANGE = {"ex": None}
+
+
+def _trend_exchange():
+    """Public Kraken OHLCV exchange — the scanner's own OHLCV source."""
+    if _TREND_EXCHANGE["ex"] is None:
+        import ccxt
+        _TREND_EXCHANGE["ex"] = ccxt.kraken({"enableRateLimit": True,
+                                             "timeout": 15000})
+    return _TREND_EXCHANGE["ex"]
+
+
+def _stay_close_trend_exit(pos: dict, live: float, trend_exchange=None, diag=None):
+    """THE scanner's trend-turn exit, called for a stay-close racer trade.
+
+    Same helper the scanner's contest_light calls
+    (background_scanner.trend_turn_exit): same 1h bars (limit 200) from
+    the exchange, same last-candle live seed, same TradingConfig defaults,
+    same CONTEST_SELL_BAR rule. No copied rule here.
+    """
+    pair = _pair_exchange(pos.get("pair"))
+    try:
+        import background_scanner as bs
+    except Exception as exc:
+        logger.warning("racer live trend exit helper unavailable for %s: %s",
+                       pair, exc)
+        if isinstance(diag, dict):
+            diag.update(ok=False, error=f"helper unavailable: {exc}")
+        return None
+    ex = trend_exchange if trend_exchange is not None else _trend_exchange()
+    if ex is None:
+        if isinstance(diag, dict):
+            diag.update(ok=False, error="no trend exchange")
+        return None
+    return bs.trend_turn_exit(ex, pair, live, cfg=None, diag=diag)
+
+
+def _death_watch_context(state: dict, bars_by_pair: dict, account: dict):
+    """Whole other book back to the context for the death-line WATCH."""
+    import background_scanner as _bs
+    try:
+        raw = _bs._load_contest_watch() or {}
+    except Exception:
+        raw = {}
+    pending = getattr(_bs, "_PENDING_BUY_POPUPS", {})
+    watch = {}
+    for p, r in list(raw.items()):
+        if not isinstance(r, dict):
+            continue
+        if p in pending or r.get("pick_pending"):
+            continue
+        watch[p] = r
+    for pos in state.get("open") or []:
+        p = pos.get("pair")
+        if p and p not in watch and p not in pending:
+            watch[p] = {
+                "entry": float(pos.get("entry_price") or 0.0),
+                "size": float(pos.get("notional") or 0.0),
+                "added": pos.get("opened_at"),
+            }
+    marks = {}
+    for p, r in watch.items():
+        try:
+            px = float(r.get("last_px") or 0.0)
+        except (TypeError, ValueError):
+            px = 0.0
+        for key in (p, _pair_db(p), str(p).replace("/", "")):
+            bar = bars_by_pair.get(key)
+            if bar is not None and len(bar) >= 5:
+                try:
+                    px = float(bar[4])
+                except (TypeError, ValueError):
+                    pass
+                break
+        if px <= 0:
+            for pos in state.get("open") or []:
+                if pos.get("pair") == p:
+                    px = float(pos.get("last_px") or pos.get("entry_price") or 0.0)
+                    break
+        if px > 0:
+            marks[p] = px
+    return watch, marks
+
+
 def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
-                  now: float, push_figure: float | None = None):
+                  now: float, push_figure: float | None = None,
+                  trend_exchange=None, allow_trend: bool = True,
+                  account: dict | None = None,
+                  con: sqlite3.Connection | None = None):
     """Check one minute's bar for every open position; queue sell pushes.
 
-    Safer order: a stop closes the remainder first; then the +goal full exit;
-    then the hold limit; only when no full exit is hit do profit steps fire.
-    If the goal and a profit step are hit on the same bar, ONLY the goal close
-    is sent (never half + ladder + goal together). remaining_frac is updated
-    before every close push so the dollar amount is never the original size.
+    Safer order: a stop closes the remainder first; then the hold limit;
+    only when no full exit is hit do profit steps fire.
+    GOAL HIT = STAY CLOSE (Dec 27): reaching the goal sells nothing and
+    closes nothing. The position is marked stay_close, ONE hold push is
+    queued, and the trade stays open. The old goal sell close is removed.
+    A stay_close position skips the profit ladder and the hold clock; it
+    exits on the stop (checked first, stays live) or on the scanner's own
+    trend-turn rule via the shared helper (same bars, same settings, same
+    push wording GET OUT NOW). remaining_frac is updated before every
+    close push so the dollar amount is never the original size.
     """
     keep_open = []
+    _watch_trip = None
+    if account is not None and allow_trend and (state.get("open") or []):
+        try:
+            import live_death_guard as _ldg
+            _w, _m = _death_watch_context(state, bars_by_pair, account)
+            _wv = _ldg.assess(account, _w, _m)
+            if _wv.get("watch_tripped"):
+                _watch_trip = _wv
+                logger.warning(
+                    "racer live DEATH-LINE WATCH TRIPPED: equity $%.2f <= watch "
+                    "$%.2f (real death line $%.2f) — flattening open exposure "
+                    "once, then hard buy veto stays on",
+                    float(_wv.get("equity") or 0.0),
+                    float(_wv.get("watch_threshold") or 0.0),
+                    float(_wv.get("real_death_line") or 0.0))
+        except Exception as _wv_exc:
+            logger.warning("racer live death-line watch check failed: %s",
+                           _wv_exc)
     for pos in state.get("open") or []:
         # Each open push keeps the goal, stop and hold it was opened with.
         pset = _pos_setting(pos, setting)
@@ -1385,10 +1606,27 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
         goal = pset.get("goal")
         goal = None if goal is None else float(goal)
         pair = pos.get("pair")
+        db_pair = _pair_db(pair)
+        last_bar = int(pos.get("last_bar_ts") or 0)
+        if int(ts) <= last_bar:
+            # This timestamp was already checked for the held trade; another
+            # coin's catch-up bar must not look like a held-coin gap.
+            keep_open.append(pos)
+            continue
         bar = bars_by_pair.get(pair)
         if bar is None:
-            bar = bars_by_pair.get(_pair_db(pair))
+            bar = bars_by_pair.get(db_pair)
+        if bar is None and con is not None:
+            bar = _bar_at(con, db_pair, int(ts))
         if bar is None:
+            latest = 0
+            if con is not None:
+                latest = _latest_closed_ts(con, db_pair, int(ts))
+            if latest and int(ts) - int(latest) < 120:
+                # A held coin in the collector's slow lane can be one closed
+                # minute behind; wait for the next scan instead of a gap.
+                keep_open.append(pos)
+                continue
             _note_data_gap(state, pos, ts, now, "no bar at scan timestamp")
             keep_open.append(pos)
             continue
@@ -1410,6 +1648,23 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
         rem = float(pos.get("remaining_frac") if pos.get("remaining_frac") is not None else 1.0)
         rem = max(0.0, min(1.0, rem))
         stop_px = float(pos.get("stop_px") or (entry * (1.0 - stop)))
+        # ── RULE 3 (Dec 29): once the trade trades +2.5%, move the stop to
+        # entry + 0.34%.  The new stop applies from the NEXT bar; the current
+        # bar still checks the old stop first (stops stay instant, no same-bar
+        # high-then-low lookahead).
+        _be_new_stop = None
+        if rem > 1e-9:
+            try:
+                _hi_max = max(float(pos.get("high_px") or 0.0), float(hi))
+                pos["high_px"] = _hi_max
+                _be_res = _rules6.breakeven_stop_update(
+                    entry, _hi_max, stop_px, path="racer", pair=pair,
+                    trade_id=pos.get("trade_id"), now=now)
+                if _be_res.get("moved"):
+                    _be_new_stop = float(_be_res["stop_px"])
+            except Exception as _be_exc:
+                logger.debug("racer live rules6 break-even stop failed for %s: %s",
+                             pair, _be_exc)
         # ITEM 4: stayed-too-long -> one-step stall tighten (dial OFF by default)
         if (_plate_dial_on("stalled_exit_wired") and rem > 1e-9
                 and not pos.get("stall_tightened")):
@@ -1429,6 +1684,12 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                         "stop moved to entry + 2x cost %.6f",
                         pair, age_min, max_fav * 100.0, new_stop)
         goal_px = entry * (1.0 + goal) if goal is not None else None
+        held_min = max(0.0, (float(ts_bar) - float(pos.get("entry_ts") or ts_bar)) / 60.0)
+        logger.info(
+            "racer live HELD BAR %s %s bar %s close %s stop %s goal %s held %.0fm",
+            db_pair, pos.get("trade_id") or "?", _utc(int(ts_bar)),
+            sp.px(cl), sp.px(stop_px),
+            sp.px(goal_px) if goal_px is not None else "none", held_min)
         time_hit = ts_bar >= int(pos["entry_ts"]) + hold_min * 60
         closed = False
         close_kind = None
@@ -1445,14 +1706,109 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
             rem = 0.0
             closed = True
             close_kind = "stop"
-        elif rem > 1e-9 and goal is not None and hi >= goal_px:
+        elif rem > 1e-9 and _watch_trip is not None:
+            # DEATH-LINE WATCH TRIPPED: flatten open exposure once. Entry
+            # veto blocks new buys; this can never loop buy -> instant sell.
             pos["remaining_frac"] = rem
-            _record_exit_leg(pos, rem, goal_px, "goal", now)
-            _queue_sell_close(state, pos, "goal", cl, now, "goal",
-                              goal=goal, setting=pset)
+            _w_why = (f"death-line watch tripped: equity "
+                      f"${float(_watch_trip.get('equity') or 0.0):,.2f} <= "
+                      f"watch ${float(_watch_trip.get('watch_threshold') or 0.0):,.2f} "
+                      f"(real death line "
+                      f"${float(_watch_trip.get('real_death_line') or 0.0):,.2f}) "
+                      f"— flattening open exposure once")
+            _record_exit_leg(pos, rem, cl, "watch", now)
+            _queue_sell_close(state, pos, "watch", cl, now, "watch",
+                              setting=pset, reason=_w_why)
             rem = 0.0
             closed = True
-            close_kind = "goal"
+            close_kind = "watch"
+        elif (rem > 1e-9 and not pos.get("stay_close")
+              and goal is not None and hi >= goal_px):
+            # GOAL HIT = STAY CLOSE. No sell, no exit leg, no close row:
+            # mark the position and its existing watch row, queue ONE hold
+            # push. PnL and the contest book stay open until the real exit.
+            if not pos.get("stay_close"):
+                pos["stay_close"] = True
+                pos["stay_close_ts"] = _now_iso(now)
+                pos["stay_close_px"] = float(hi)
+                _pct_now = (((float(hi) / entry) - 1.0) * 100.0
+                            if entry > 0 else 0.0)
+                pos["stay_close_pct"] = round(_pct_now, 2)
+                pos["stay_close_goal_pct"] = round(goal * 100.0, 4)
+                logger.info("racer live GOAL HIT (Stay Close) %s %+.1f%% vs "
+                            "+%.1f%% goal — holding, no sell", pair,
+                            _pct_now, goal * 100.0)
+                _queue_stay_close_push(state, pos, _pct_now, goal * 100.0,
+                                       cl, now, setting=pset)
+                try:
+                    import background_scanner as _bs_sc
+                    _bs_sc.racer_watch_stay_close(
+                        pair, pos.get("trade_id"), _pct_now, goal * 100.0)
+                except Exception as exc:
+                    logger.warning("racer live stay-close watch mark failed "
+                                   "for %s: %s", pair, exc)
+            # STAY CLOSE: the ladder and the hold clock do not sell it; the
+            # stop above and the shared trend-turn exit below are the exits.
+        elif rem > 1e-9 and pos.get("stay_close"):
+            # Catch-up replay of past bars does not ask the exchange now:
+            # the live bar (allow_trend=True) makes the one trend read.
+            # TWO-CHECK TREND EXIT (Dec 28): TREND BROKE needs 2 consecutive
+            # confirming passes (about one minute apart); the first pass is
+            # stored on the position in racer_live_state.json. A pass that
+            # shows the trend no longer broken clears the count. Hard stop
+            # above stays instant and never passes through this confirmation.
+            import background_scanner as _bs_tc
+            _tt_diag = {}
+            _tt = (_stay_close_trend_exit(pos, cl, trend_exchange, diag=_tt_diag)
+                   if allow_trend else None)
+            if not allow_trend:
+                pass  # catch-up bar: not a live confirming pass; keep count
+            elif isinstance(_tt_diag, dict) and _tt_diag and not _tt_diag.get("ok"):
+                logger.info("racer live TREND CONFIRM %s trend read unavailable "
+                            "(%s) — count kept", pair, _tt_diag.get("error"))
+            elif _tt:
+                _tc_passes = int(_bs_tc._churn_setting(
+                    None, "trend_exit_confirm_passes",
+                    _bs_tc.TREND_EXIT_CONFIRM_PASSES))
+                _tc_changed, _tc_ready = _bs_tc._trend_confirm_update(
+                    pos, True, now, reason=str(_tt.get("reason") or ""),
+                    trade_id=str(pos.get("trade_id") or ""))
+                if _tc_changed:
+                    logger.info(
+                        "racer live TREND CONFIRM %s %d/%d: %s",
+                        _coin_short(pair),
+                        int(pos.get("trend_confirm_count") or 0),
+                        _tc_passes, _tt.get("reason"))
+                if _tc_ready:
+                    _aw_rem = _bs_tc._anti_whipsaw_remaining(pair, pos, now)
+                    if _aw_rem > 0:
+                        _aw_win = _bs_tc._churn_setting(
+                            None, "anti_whipsaw_after_buy_s",
+                            _bs_tc.ANTI_WHIPSAW_AFTER_BUY_S)
+                        logger.info(
+                            "racer live ANTI-WHIPSAW HOLD %s — trend exit "
+                            "confirmed but the confirmed BUY push was %.0fs "
+                            "ago; holds %.0fs more", pair,
+                            max(0.0, _aw_win - _aw_rem), _aw_rem)
+                    else:
+                        pos["remaining_frac"] = rem
+                        _record_exit_leg(pos, rem, cl, "trend", now)
+                        _queue_sell_close(state, pos, "trend", cl, now, "trend",
+                                          setting=pset,
+                                          reason=_tt.get("reason"))
+                        rem = 0.0
+                        closed = True
+                        close_kind = "trend"
+                else:
+                    logger.info("racer live TREND CONFIRM %s — exit waits for "
+                                "the next confirming pass", pair)
+            else:
+                _tc_changed, _ = _bs_tc._trend_confirm_update(
+                    pos, False, now,
+                    trade_id=str(pos.get("trade_id") or ""))
+                if _tc_changed:
+                    logger.info("racer live TREND CONFIRM RESET %s — trend no "
+                                "longer broken; count cleared", pair)
         elif rem > 1e-9 and time_hit:
             pos["remaining_frac"] = rem
             _record_exit_leg(pos, rem, cl, "time", now)
@@ -1492,6 +1848,20 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                             "no buy push, no exit push", tid)
             pos["closed_at"] = _now_iso(now)
             pos["close_kind"] = close_kind
+            if isinstance(pos.get("champion_reason"), dict):
+                try:
+                    _ch = pos["champion_reason"]
+                    _pnl = (float(pos.get("notional") or 0.0) *
+                            ((float(cl) / float(pos.get("entry_price") or cl)) - 1.0))
+                    state.setdefault("champion_outcomes", []).append({
+                        "pair": str(_ch.get("pair") or pos.get("pair") or ""),
+                        "source": str(_ch.get("source") or "MOMENTUM"),
+                        "win": bool(_pnl > 0), "pnl": round(_pnl, 4),
+                        "closed_at": pos["closed_at"]})
+                    if len(state["champion_outcomes"]) > 500:
+                        state["champion_outcomes"] = state["champion_outcomes"][-500:]
+                except Exception:
+                    pass
             try:
                 _record_contest_close(pos, pset, now, close_kind or "close")
             except Exception as exc:
@@ -1506,6 +1876,11 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                     logger.warning("racer live watch close failed for %s: %s",
                                    pair, exc)
         else:
+            if _be_new_stop is not None:
+                pos["stop_px"] = float(_be_new_stop)
+                pos["be_stop"] = True
+                pos["be_stop_ts"] = _now_iso(now)
+                stop_px = float(_be_new_stop)
             pos["remaining_frac"] = rem
             keep_open.append(pos)
         pos["last_bar_ts"] = ts_bar
@@ -1529,6 +1904,22 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
     balance = float(account.get("current_balance") or tier.get("start") or 0.0)
     if balance <= 0:
         return False
+    # ── RULES 4+5+6 (Dec 29): streak pause, coin/BTC filter, one open across
+    # scanner + racer.
+    try:
+        _r6_gate = _rules6.entry_gate(
+            path="racer", pair=display_pair, price=float(entry),
+            goal_pct=float(setting.get("goal") or 0.05) * 100.0,
+            stop_pct=float(setting.get("stop") or 0.05) * 100.0,
+            hold_min=float(setting.get("hold") or 720),
+            trade_id=f"BUY:{_coin_short(pair)}-{int(ts_bar)}", now=now)
+        if not _r6_gate.get("allowed"):
+            logger.info("racer live RULES6 GATE skip %s — %s",
+                        display_pair, _r6_gate.get("reason"))
+            return False
+    except Exception as _r6_g_exc:
+        logger.warning("racer live rules6 gate failed for %s (%s) — entry proceeds",
+                       display_pair, _r6_g_exc)
     risk_d, notional, _stop = _risk_values(setting, tier, balance)
     # ITEM 5: unfavorable current tide cuts size into 0.5-1.0 (dial OFF by
     # default).  A filtered live rule is exact: no extra tide bar/size step.
@@ -1537,14 +1928,123 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         tide_mult = TIDE_SIZE_MULT
         notional = float(notional) * tide_mult
         risk_d = float(risk_d) * tide_mult
+    # ITEM 1 (Dec 30): SURVIVABILITY GUARD read on the entry path.  A paused
+    # guard refuses the entry, the same as the scanner and the twin.  A served
+    # pause uses the guard probe multiplier; else 1.0x.  The scanner/twin may
+    # pass its own gate on the account; twin calls never read the live guard
+    # file.  Record the guard values used.
+    guard_mult = 1.0
+    guard_used = {}
+    try:
+        import survival_guard as _sg
+        _pre_gate = (account.get("_survival_guard_gate")
+                     if isinstance(account, dict) else None)
+        if isinstance(_pre_gate, dict):
+            _sg_gate = _pre_gate
+            _guard_preapplied = bool(
+                account.get("_survival_guard_preapplied"))
+        elif isinstance(account, dict) and account.get("_twin"):
+            # Twin callers use their own in-memory guard; never read or
+            # write the live survival_guard_state.json from the twin.
+            _sg_gate = {"blocked": False, "size_multiplier": 1.0,
+                        "probe": False}
+            _guard_preapplied = False
+        else:
+            _sg_gate = _sg.entry_gate(account)
+            _guard_preapplied = False
+        guard_mult = (float(_sg_gate.get("size_multiplier") or 1.0)
+                      if not _sg_gate.get("blocked") else 0.0)
+        guard_used = {
+            "blocked": bool(_sg_gate.get("blocked")),
+            "reason": str(_sg_gate.get("reason") or ""),
+            "size_multiplier": float(_sg_gate.get("size_multiplier") or 1.0),
+            "applied_size_mult": float(guard_mult),
+            "probe": bool(_sg_gate.get("probe")),
+            "loss_streak": int(_sg_gate.get("loss_streak") or 0),
+            "drawdown_pct": float(_sg_gate.get("drawdown_pct") or 0.0),
+            "contest_size": _sg_gate.get("contest_size"),
+            "contest_high": _sg_gate.get("contest_high"),
+            "peak_balance": _sg_gate.get("peak_balance"),
+            "paused_until": _sg_gate.get("paused_until"),
+            "pauses": _sg_gate.get("pauses"),
+        }
+        if _sg_gate.get("blocked"):
+            guard_used["decision"] = "blocked"
+            logger.info(
+                "racer live SURVIVABILITY GUARD %s REFUSED — reason=%s "
+                "drawdown=%.2f%% loss_streak=%d paused_until=%s pauses=%d",
+                display_pair, guard_used.get("reason") or "paused",
+                guard_used.get("drawdown_pct") or 0.0,
+                guard_used.get("loss_streak") or 0,
+                guard_used.get("paused_until"),
+                guard_used.get("pauses") or 0)
+            state["survival_guard"] = {**dict(guard_used),
+                                       "pair": display_pair,
+                                       "at": _now_iso(now)}
+            return False
+        guard_used["decision"] = ("probe"
+                                  if guard_mult < 1.0 else "clear")
+        if guard_mult != 1.0 and not _guard_preapplied:
+            notional = float(notional) * guard_mult
+            risk_d = float(risk_d) * guard_mult
+            logger.info(
+                "racer live SURVIVABILITY GUARD %s x%.2f -> $%.2f "
+                "probe=%s drawdown=%.2f%% loss_streak=%d",
+                display_pair, guard_mult, notional,
+                bool(guard_used.get("probe")),
+                guard_used.get("drawdown_pct") or 0.0,
+                guard_used.get("loss_streak") or 0)
+    except Exception as _sg_exc:
+        guard_used = {"error": str(_sg_exc), "applied_size_mult": 1.0,
+                      "decision": "error"}
+        logger.debug("racer live survival guard unavailable: %s", _sg_exc)
     # CHAMPION AS ANOTHER ENTRY REASON: the Overwatch tuner weighs it with
     # its size multiplier.  The racer's own signals keep their normal size.
     champ = pending.get("champion") if isinstance(pending.get("champion"), dict) else None
+    champion_score_mult = 1.0
+    champion_pvp_used = {}
     champion_mult = 1.0
     if champ:
+        # The champion panel/state carries the size multiplier; overwatch is
+        # only the fallback when the state has no explicit field.
         try:
             import overwatch_optimizer as _ow
-            champion_mult = max(0.5, min(1.5, float(_ow.size_multiplier() or 1.0)))
+            _pvp_sc = _champion_pvp_score()
+            _pvp_factor = 1.0
+            if _pvp_sc:
+                try:
+                    _pvp_factor = float(
+                        _ow.pick_vs_pick_size_multiplier(_pvp_sc))
+                except Exception:
+                    _pvp_factor = 1.0
+                champion_score_mult = _pvp_factor
+                champion_pvp_used = {
+                    "leader": _pvp_sc.get("leader"),
+                    "pairs_closed": int(_pvp_sc.get("pairs_closed") or 0),
+                    "racer_wins": int(_pvp_sc.get("racer_wins") or 0),
+                    "champion_mover_wins": int(
+                        _pvp_sc.get("champion_mover_wins")
+                        if _pvp_sc.get("champion_mover_wins") is not None
+                        else _pvp_sc.get("champion_wins") or 0),
+                    "racer_net": float(_pvp_sc.get("racer_net") or 0.0),
+                    "champion_mover_net": float(
+                        _pvp_sc.get("champion_mover_net") or 0.0),
+                    "size_multiplier": champion_score_mult,
+                }
+            if champ.get("size_mult") is not None:
+                # Champion panel/state size is the base; the paper score
+                # leans it inside the same 0.5..1.5 rails.
+                _base_mult = max(0.5, min(1.5, float(champ.get("size_mult"))))
+                champion_mult = max(0.5, min(1.5, _base_mult * _pvp_factor))
+            else:
+                # Overwatch is the fallback when the state has no explicit
+                # size field; it applies the same paper score lean.
+                try:
+                    _ow_mult = float(_ow.size_multiplier(pick_vs_pick_score=_pvp_sc) or 1.0)
+                except TypeError:
+                    # Older/test stub size_multiplier() takes no argument.
+                    _ow_mult = float(_ow.size_multiplier() or 1.0)
+                champion_mult = max(0.5, min(1.5, _ow_mult))
         except Exception:
             champion_mult = 1.0
         if champion_mult != 1.0:
@@ -1564,6 +2064,60 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
             notional = _cap
             risk_d = float(risk_d) * _ratio
     if notional <= 0:
+        return False
+    # ── RULES 1+2 (Dec 29): cushion sizing and coast-to-finish. Existing
+    # slot/size_frac caps stay the ceiling; these rules only shrink size.
+    try:
+        import contest_account as _ca_r6
+        _r6_acct = _ca_r6.load_state()
+        # The balance passed in is the account this entry is sized against;
+        # the state file supplies the floor/target lines when the account dict
+        # carries only a balance.
+        _r6_eq = float(account.get("current_balance") or
+                       _r6_acct.get("current_balance") or balance)
+        _r6_line_state = account if account.get("contest_size") else _r6_acct
+        _r6_floor = float(_ca_r6.death_line(_r6_line_state))
+        _r6_target = float(_ca_r6.win_line(_r6_line_state))
+        _r6_sz = _rules6.apply_entry_sizing(
+            path="racer", pair=display_pair,
+            trade_id=f"BUY:{_coin_short(pair)}-{int(ts_bar)}",
+            equity=_r6_eq, floor=_r6_floor, target=_r6_target,
+            goal_pct=float(setting.get("goal") or 0.0) * 100.0,
+            stop_pct=float(setting.get("stop") or 0.0) * 100.0,
+            size=float(notional), now=now)
+        if _r6_sz.get("blocked") or float(_r6_sz.get("size") or 0.0) <= 0.0:
+            logger.info("racer live RULES6 sizing blocked %s", display_pair)
+            return False
+        _r6_new = float(_r6_sz.get("size") or 0.0)
+        if _r6_new < float(notional) - 1e-9:
+            _r6_ratio = _r6_new / float(notional) if notional > 0 else 0.0
+            logger.info("racer live RULES6 SIZED %s $%.2f -> $%.2f",
+                        display_pair, float(notional), _r6_new)
+            notional = _r6_new
+            risk_d = float(risk_d) * _r6_ratio
+    except Exception as _r6_s_exc:
+        logger.warning("racer live rules6 sizing failed for %s (%s) — existing size kept",
+                       display_pair, _r6_s_exc)
+    # HARD BUY VETO (Dec 28): the death-line WATCH blocks a new racer entry
+    # when equity is at/below the watch or the entry would re-trigger it.
+    try:
+        import background_scanner as _bs_dw
+        _dw_w, _dw_m = _death_watch_context(state, {}, account)
+        # The pending entry's price is the current mark for its own projected
+        # stress; existing rows keep their stored/bar marks.
+        if entry > 0:
+            _dw_m[display_pair] = float(entry)
+        _dw_veto = _bs_dw.death_line_watch_veto(
+            display_pair, acct=account, watch=_dw_w, marks=_dw_m,
+            extra_size_usd=float(notional), pair=display_pair,
+            mark=float(entry))
+        if _dw_veto.get("blocked"):
+            # death_line_watch_veto already logged the skip with equity,
+            # watch threshold, real floor and reason; do not duplicate it.
+            return False
+    except Exception as _dw_exc:
+        logger.warning("racer live death-line watch veto failed for %s (%s) "
+                       "— fail closed", display_pair, _dw_exc)
         return False
     steps = plan_steps(setting)
     pos = {
@@ -1607,8 +2161,17 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         "size_frac": float(_size_frac or tier.get("size_frac") or 0.0),
         "champion_reason": (dict(champ) if champ else None),
         "champion_size_mult": float(champion_mult),
+        "champion_score_mult": float(champion_score_mult),
+        "champion_pvp_score": champion_pvp_used,
+        "guard_size_mult": float(guard_mult),
+        "guard_blocked": bool(guard_used.get("blocked")),
+        "guard_reason": str(guard_used.get("reason") or guard_used.get("error") or ""),
+        "guard_drawdown_pct": float(guard_used.get("drawdown_pct") or 0.0),
+        "survival_guard": dict(guard_used),
     })
     state.setdefault("open", []).append(pos)
+    state["survival_guard"] = {**dict(guard_used), "pair": display_pair,
+                               "at": _now_iso(now)}
     if _entry_filters(setting):
         state.setdefault("coin_last_entry", {})[_pair_db(pair)] = int(
             pending.get("signal_ts") or ts_bar)
@@ -1642,7 +2205,7 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
 
 def scan_once(config_path: Path | None = None, state_path: Path | None = None,
               db_path: Path | None = None, now: float | None = None,
-              send_fn=None) -> dict:
+              send_fn=None, trend_exchange=None) -> dict:
     """One live-rule scan: entries, exits and pending push delivery."""
     ts_now = time.time() if now is None else float(now)
     old_cfg = os.environ.get("SCOUT_RACER_CONFIG")
@@ -1740,16 +2303,19 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 cfg["active_regime"] = regime_name
                 cfg["active_phase"] = phase
             # Chosen champion from the scanner tournament: an additional entry
-            # reason for the old unfiltered rule.  A filtered live rule (the
-            # approved rank 1 setting) admits only its own filtered signals on
-            # the 54 contest pairs, so the champion shortcut is off there.
+            # reason beside the racer's own entries. A filtered live rule
+            # keeps its own filters and entries; the champion-only pending
+            # path is a separate entry reason and runs beside them.
             filt = _entry_filters(setting)
             filtered_rule = bool(filt)
             if filtered_rule:
                 # A filtered rule enters only at its own signal close, never
-                # from an old pending trigger or a champion shortcut.
-                state["pending_signals"] = []
-            champ = None if filtered_rule else _load_champion(ts_now)
+                # from an old filtered pending trigger. Keep champion-only
+                # pending triggers across scans until they expire or fire.
+                state["pending_signals"] = [
+                    p for p in (state.get("pending_signals") or [])
+                    if isinstance(p, dict) and p.get("champion_only")]
+            champ = _load_champion(ts_now)
             pvp = None
             pvp_state = None
             try:
@@ -1798,7 +2364,9 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 if not opair or new_by_pair.get(opair):
                     continue
                 anchor = int(pos.get("last_bar_ts") or pos.get("entry_ts") or 0)
-                if cutoff >= anchor + 60:
+                # One late minute is the collector's normal cadence; a real
+                # gap is two or more closed minutes without a bar.
+                if cutoff >= anchor + 120:
                     _note_data_gap(state, pos, cutoff, ts_now,
                                    "no bar returned for held coin")
             by_ts: dict[int, dict[str, tuple]] = {}
@@ -1842,12 +2410,21 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
             if susp is not None or sit_out:
                 # Clear stale triggers even when no new bars arrive.
                 state["pending_signals"] = []
+            last_no_buy = False
             for ts_bar in sorted(by_ts):
                 bars_here = by_ts[ts_bar]
                 past = int(ts_bar) < int(cutoff)
+                no_buy = _master_cooldown_no_buy(float(ts_bar) + 60.0)
+                last_no_buy = no_buy
                 # 1) exits first (risk management still runs on missed bars)
                 _advance_open(state, setting, bars_here, ts_bar, ts_now,
-                              push_figure=push_figure)
+                              push_figure=push_figure,
+                              trend_exchange=trend_exchange,
+                              allow_trend=not past, account=account,
+                              con=con)
+                # Fresh after any watch flatten close so a same-bar entry
+                # cannot use a stale pre-close balance for its hard veto.
+                account = _account_state()
                 if pvp_state is not None:
                     try:
                         pvp_bars = {p: b for p, b in bars_here.items()
@@ -1862,6 +2439,9 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 pend = []
                 for p in state.get("pending_signals") or []:
                     if ts_bar > int(p.get("expires_ts") or 0):
+                        if p.get("champion") or p.get("champion_only"):
+                            state["champion_expired"] = int(state.get("champion_expired") or 0) + 1
+                            state["champion_no_trades"] = int(state.get("champion_no_trades") or 0) + 1
                         continue
                     pend.append(p)
                 # 3) pending entry triggers at this bar (COINS order)
@@ -1877,6 +2457,10 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                         continue
                     ts_b, op, hi, lo, cl, _v = bar
                     if int(ts_b) > int(p.get("expires_ts") or 0):
+                        continue
+                    if no_buy:
+                        # Master cooldown 20:00-24:00 Denver: no new entries.
+                        remaining_pend.append(p)
                         continue
                     if float(hi) >= float(p["trigger_px"]):
                         if past:
@@ -1903,7 +2487,7 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 for pair, bar in bars_here.items():
                     if pair not in entry_pairs:
                         continue
-                    if susp is not None or sit_out:
+                    if susp is not None or sit_out or no_buy:
                         continue
                     ts_b, op, hi, lo, cl, vol = bar
                     if fam == "hump":
@@ -1991,35 +2575,62 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                         _pend["champion"] = {
                             k: champ.get(k) for k in
                             ("pair", "source", "confidence", "entry_price",
-                             "ts", "cvc_reason")}
+                             "ts", "cvc_reason", "size_mult", "expires_ts", "dials")}
                     remaining_pend.append(_pend)
                 # Champion-only entry reason: keep own signals untouched, add
                 # the chosen champion as a second path when no entry is armed.
                 if (champ and champ_db and susp is None and not sit_out
+                        and not no_buy
                         and champ_db in bars_here and not past
                         and not any(p.get("pair") == champ_db for p in remaining_pend)
                         and not any(p.get("pair") == champ_db
                                     for p in (state.get("open") or []))):
                     c_ts, c_op, c_hi, c_lo, c_cl, _cv = bars_here[champ_db]
                     c_entry = float(champ.get("entry_price") or c_cl)
-                    remaining_pend.append({
-                        "pair": champ_db,
-                        "signal_ts": int(c_ts),
-                        "signal_px": float(c_cl),
-                        "strength": 0.0,
-                        "trigger_px": c_entry,
-                        "expires_ts": int(c_ts) + 60 * 60,
-                        "champion": {
-                            k: champ.get(k) for k in
-                            ("pair", "source", "confidence", "entry_price",
-                             "ts", "cvc_reason")},
-                        "champion_only": True,
-                    })
-                    logger.info(
-                        "racer live CHAMPION ENTRY armed: %s (%s %.0f%%) "
-                        "as another entry reason",
-                        _coin_short(champ_db), champ.get("source") or "MOMENTUM",
-                        float(champ.get("confidence") or 0.0))
+                    # Champion split dials + panel expiry drive the entry.
+                    try:
+                        import champion_state as _cs_d
+                        _dial = (champ.get("dials") if isinstance(champ.get("dials"), dict)
+                                 else _cs_d.dial_for_tier(tier_key))
+                    except Exception:
+                        _dial = {"wait_min": 0, "step_pct": 0.0}
+                    _wait_min = int(_dial.get("wait_min") or 0)
+                    _step_pct = float(_dial.get("step_pct") or 0.0)
+                    try:
+                        _write_ts = float(champ.get("write_ts") or
+                                          datetime.fromisoformat(str(champ.get("ts") or "").replace("Z", "+00:00")).timestamp())
+                    except Exception:
+                        _write_ts = float(c_ts)
+                    _panel_exp = champ.get("expires_ts")
+                    _expires = int(float(_panel_exp)) if _panel_exp is not None else int(_write_ts + _wait_min * 60)
+                    if _wait_min > 0 and int(c_ts) < int(_write_ts + _wait_min * 60):
+                        logger.info("racer live CHAMPION ENTRY waiting %s min for %s",
+                                    _wait_min, _coin_short(champ_db))
+                    elif int(c_ts) <= _expires:
+                        _trig = c_entry * (1.0 + _step_pct / 100.0)
+                        remaining_pend.append({
+                            "pair": champ_db,
+                            "signal_ts": int(c_ts),
+                            "signal_px": float(c_cl),
+                            "strength": 0.0,
+                            "trigger_px": _trig,
+                            "expires_ts": _expires,
+                            "champion": {
+                                k: champ.get(k) for k in
+                                ("pair", "source", "confidence", "entry_price",
+                                 "ts", "cvc_reason", "size_mult", "expires_ts", "dials")},
+                            "champion_only": True,
+                        })
+                        state["champion_armed"] = int(state.get("champion_armed") or 0) + 1
+                        logger.info(
+                            "racer live CHAMPION ENTRY armed: %s (%s %.0f%%) "
+                            "wait %s min step %.2f%% trigger %.6f",
+                            _coin_short(champ_db), champ.get("source") or "MOMENTUM",
+                            float(champ.get("confidence") or 0.0),
+                            _wait_min, _step_pct, _trig)
+                    else:
+                        state["champion_expired"] = int(state.get("champion_expired") or 0) + 1
+                        state["champion_no_trades"] = int(state.get("champion_no_trades") or 0) + 1
                 state["pending_signals"] = remaining_pend
             if len(missed) > MISSED_KEEP:
                 missed = missed[-MISSED_KEEP:]
@@ -2029,6 +2640,7 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                  "by": susp.get("by"), "reason": susp.get("reason")}
                 if susp is not None else None)
             state["regime_sit_out"] = bool(sit_out)
+            state["master_cooldown_no_buy"] = bool(last_no_buy)
             for pair, mts in max_ts_by_pair.items():
                 state["coin_cursor"][pair] = mts
             flush_pushes(state, send_fn=send_fn, now=ts_now)
@@ -2038,6 +2650,10 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 except Exception as _pvp_exc:
                     logger.warning("racer live pick_vs_pick save failed: %s",
                                    _pvp_exc)
+            try:
+                _rules6.tick_paper_picks_from_db(now=ts_now)
+            except Exception as _r6_p_e:
+                logger.debug("racer live rules6 paper tick skipped: %s", _r6_p_e)
             state["last_scan_at"] = _now_iso(ts_now)
             _save_state(state)
             _save_cursor(state, ts_now)

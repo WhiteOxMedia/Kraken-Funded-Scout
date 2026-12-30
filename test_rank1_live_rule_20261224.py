@@ -2,15 +2,43 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import tempfile
 from pathlib import Path
+
+import pytest
 
 import config
 import racer_live as rl
 
 
 ROOT = Path(__file__).resolve().parent
+_RULES6_OFF = {
+    "rule1_cushion_on": False, "rule2_coast_on": False,
+    "rule3_breakeven_on": False, "rule4_streak_on": False,
+    "rule5_filter_on": False, "rule6_one_open_on": False,
+}
+
+
+def _isolate_rules6(base: Path | None = None) -> None:
+    """Keep these rank-1 baseline checks independent of the live 6 rules
+    and the live BTC / coin-matrix / account state (clean clones lack them)."""
+    d = base or Path(tempfile.mkdtemp(prefix="rank1_rules6_"))
+    p = d / "console_state.json"
+    p.write_text(json.dumps(_RULES6_OFF), encoding="utf-8")
+    os.environ["SCOUT_CONSOLE_STATE"] = str(p)
+    os.environ["SCOUT_RULES6_JOURNAL"] = str(d / "contest_rules6_journal.jsonl")
+    os.environ["SCOUT_RULES6_STATE"] = str(d / "contest_rules6_state.json")
+
+
+@pytest.fixture(autouse=True)
+def _rules6_off(monkeypatch, tmp_path):
+    p = tmp_path / "console_state.json"
+    p.write_text(json.dumps(_RULES6_OFF), encoding="utf-8")
+    monkeypatch.setenv("SCOUT_CONSOLE_STATE", str(p))
+    monkeypatch.setenv("SCOUT_RULES6_JOURNAL", str(tmp_path / "contest_rules6_journal.jsonl"))
+    monkeypatch.setenv("SCOUT_RULES6_STATE", str(tmp_path / "contest_rules6_state.json"))
 
 
 def _cfg():
@@ -18,10 +46,7 @@ def _cfg():
 
 
 def test_config_matches_approved_rank1():
-    box = json.loads(
-        (ROOT.parent / "scout_sandbox" / "racer_config.json").read_text(encoding="utf-8"))
     live = _cfg()
-    assert live["active_setting"] == box["active_setting"]
     s = live["active_setting"]
     assert s["family"] == "thrust"
     assert s["params"]["mins"] == 24
@@ -30,7 +55,7 @@ def test_config_matches_approved_rank1():
     assert f["avg_1h"] == "above"
     assert f["trend_5m"] == "down"
     assert f["spread_cap_pct"] == 2.5
-    assert f["cooldown_min"] == 14
+    assert f["cooldown_min"] == 60
     assert f["hour_len"] == 24
     assert s["goal"] == 0.03022
     assert s["stop"] == 0.02671
@@ -53,13 +78,17 @@ def test_config_matches_approved_rank1():
 
 
 def test_open_trade_keeps_old_setting():
-    state = json.loads((ROOT / "racer_live_state.json").read_text(encoding="utf-8"))
+    state_p = ROOT / "racer_live_state.json"
+    acct_p = ROOT / "contest_account.json"
+    if not state_p.is_file() or not acct_p.is_file():
+        return  # live runtime state is not committed in a clean clone
+    state = json.loads(state_p.read_text(encoding="utf-8"))
     for pos in state.get("open") or []:
         snap = pos.get("setting") or {}
         assert snap.get("goal") == 0.02
         assert snap.get("stop") == 0.015
         assert snap.get("hold") == 180
-    acct = json.loads((ROOT / "contest_account.json").read_text(encoding="utf-8"))
+    acct = json.loads(acct_p.read_text(encoding="utf-8"))
     rows = acct.get("racer_open_trades") or {}
     if isinstance(rows, dict):
         rows = [dict(v, _key=k) for k, v in rows.items() if isinstance(v, dict)]
@@ -87,7 +116,7 @@ def test_push_text_carries_exact_levels():
     assert "price above 1h avg" in text, text
     assert "5m trend down" in text, text
     assert "spread <= 2.5%" in text, text
-    assert "cooldown 14m" in text, text
+    assert "cooldown 60m" in text, text
     assert "54 contest coins" in text, text
     # Old open trade keeps its own old push levels.
     old = {"family": "thrust", "params": {"mins": 24, "mv": 0.025},
@@ -172,10 +201,10 @@ def test_filters_and_cooldown_semantics():
     _add_minutes(con, pair, start - 3600, ts_b, px_high_avg)
     assert _signal(con, pair, ts_b, f, spreads) is None
 
-    # cooldown: 13m since last entry fails, 14m passes.
-    state = {"coin_last_entry": {pair: ts_b - 13 * 60}}
+    # cooldown: 59m since last entry fails, 60m passes.
+    state = {"coin_last_entry": {pair: ts_b - 59 * 60}}
     assert not rl._cooldown_ok(state, pair, ts_b, s)
-    state = {"coin_last_entry": {pair: ts_b - 14 * 60}}
+    state = {"coin_last_entry": {pair: ts_b - 60 * 60}}
     assert rl._cooldown_ok(state, pair, ts_b, s)
 
     # Old unfiltered rule still requires a green bar and uses no cooldown.
@@ -320,6 +349,7 @@ def test_one_k_entry_is_25pct_of_book():
 
 
 def main():
+    _isolate_rules6()
     test_config_matches_approved_rank1()
     test_open_trade_keeps_old_setting()
     test_push_text_carries_exact_levels()

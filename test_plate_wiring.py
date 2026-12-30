@@ -165,6 +165,10 @@ def _open_with_tide(state_out, dial):
     saved = rl._tide_state_now
     rl._tide_state_now = lambda: state_out
     try:
+        # The previous case leaves its temp watch row open; clear it so this
+        # case tests tide sizing on a clean book (the hard death-line watch
+        # veto correctly counts real open exposure).
+        (TD / "contest_watch.json").write_text("{}", encoding="utf-8")
         state = {"open": [], "plan_announced": True}
         pending = {"pair": "SOLUSD", "signal_ts": 1800000000,
                    "signal_px": 99.0, "strength": 0.03,
@@ -241,7 +245,7 @@ else:
     os.environ["SCOUT_RACER_SUSPEND_FILE"] = _keep_susp_env
 _src = (BASE / "racer_live.py").read_text(encoding="utf-8")
 check("racer_live gates new signals and pending triggers when suspended",
-      "if susp is not None:\n                        continue" in _src
+      "if susp is not None or sit_out:" in _src
       and "state[\"pending_signals\"] = []" in _src
       and "state[\"suspended\"] =" in _src)
 

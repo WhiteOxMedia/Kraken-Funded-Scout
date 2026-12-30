@@ -1,0 +1,113 @@
+STEP1 cost table mean total 0.338547 sim54 0.160351 gap 0.178147
+loaded extended tape 70.2 s {'original_minutes_T': 198797, 'original_end_utc': '2026-12-29T01:16:00+00:00', 'real_extension_start_utc': '2026-12-29T01:17:00+00:00', 'real_extension_end_utc': '2026-12-29T18:10:00+00:00', 'real_extension_end_ts': 1798567800, 'real_extension_minutes': 1014, 'real_extension_missing_bars_forward_filled': 0, 'real_extension_rows_in_db': 588120, 'combined_minutes_N0': 199811, 'snapshot_note': 'fixed to the same real-extension end timestamp as paper_extension_bootstrap_2026_12_29', 'paper': True, 'sent': False, 'phone_push': False}
+trend proxy built sec 2.2
+BREAKEVEN {'1k': 17.3454, '10k': 18.767, '25k': 19.0713, '100k': 29.7158}
+PHASE a_current A_bank 1k orig 23 113 2 real 0 0 2 sec 0.1
+PHASE a_current A_bank 10k orig 50 80 8 real 0 0 8 sec 0.4
+PHASE a_current A_bank 25k orig 35 13 90 real 0 0 90 sec 2.3
+PHASE a_current A_bank 100k orig 0 0 138 real 0 0 138 sec 2.8
+PHASE a_current B_stay_close 1k orig 36 102 0 real 0 0 0 sec 0.0
+PHASE a_current B_stay_close 10k orig 32 102 4 real 0 0 4 sec 0.3
+PHASE a_current B_stay_close 25k orig 18 105 15 real 0 0 15 sec 0.9
+PHASE a_current B_stay_close 100k orig 0 1 137 real 0 0 137 sec 3.0
+PHASE a_current C_half_hold 1k orig 33 105 0 real 0 0 0 sec 0.1
+PHASE a_current C_half_hold 10k orig 33 97 8 real 0 0 8 sec 0.8
+PHASE a_current C_half_hold 25k orig 18 76 44 real 0 0 44 sec 2.0
+PHASE a_current C_half_hold 100k orig 0 0 138 real 0 0 138 sec 3.4
+PHASE b_live_racer A_bank 1k orig 15 120 3 real 0 0 3 sec 0.2
+PHASE b_live_racer A_bank 10k orig 2 126 10 real 0 0 10 sec 0.7
+PHASE b_live_racer A_bank 25k orig 0 97 41 real 0 0 41 sec 2.0
+PHASE b_live_racer A_bank 100k orig 0 0 138 real 0 0 138 sec 3.8
+PHASE b_live_racer B_stay_close 1k orig 19 119 0 real 0 0 0 sec 0.1
+PHASE b_live_racer B_stay_close 10k orig 22 112 4 real 0 0 4 sec 0.3
+PHASE b_live_racer B_stay_close 25k orig 8 102 28 real 0 0 28 sec 1.6
+PHASE b_live_racer B_stay_close 100k orig 0 0 138 real 0 0 138 sec 4.3
+PHASE b_live_racer C_half_hold 1k orig 19 118 1 real 0 0 1 sec 0.2
+PHASE b_live_racer C_half_hold 10k orig 17 106 15 real 0 0 15 sec 1.0
+PHASE b_live_racer C_half_hold 25k orig 0 48 90 real 0 0 90 sec 2.6
+PHASE b_live_racer C_half_hold 100k orig 0 0 138 real 0 0 138 sec 4.0
+PHASE c_live_scanner A_bank 1k orig 16 121 1 real 0 0 1 sec 0.1
+PHASE c_live_scanner A_bank 10k orig 8 120 10 real 0 0 10 sec 0.7
+PHASE c_live_scanner A_bank 25k orig 0 92 46 real 0 0 46 sec 1.8
+PHASE c_live_scanner A_bank 100k orig 0 0 138 real 0 0 138 sec 3.9
+PHASE c_live_scanner B_stay_close 1k orig 24 113 1 real 0 1 0 sec 0.1
+PHASE c_live_scanner B_stay_close 10k orig 11 121 6 real 0 3 3 sec 0.5
+PHASE c_live_scanner B_stay_close 25k orig 1 125 12 real 0 4 8 sec 1.8
+PHASE c_live_scanner B_stay_close 100k orig 0 10 128 real 0 7 121 sec 4.4
+PHASE c_live_scanner C_half_hold 1k orig 18 119 1 real 0 1 0 sec 0.1
+PHASE c_live_scanner C_half_hold 10k orig 7 125 6 real 0 1 5 sec 0.8
+PHASE c_live_scanner C_half_hold 25k orig 0 100 38 real 0 9 29 sec 1.8
+PHASE c_live_scanner C_half_hold 100k orig 0 0 138 real 0 0 138 sec 3.7
+BOOT tasks 33780 workers 8 prep sec 1.1
+ BOOT done 1000 / 33780 elapsed 6.8
+ BOOT done 2000 / 33780 elapsed 13.9
+ BOOT done 3000 / 33780 elapsed 44.4
+ BOOT done 4000 / 33780 elapsed 69.1
+ BOOT done 5000 / 33780 elapsed 92.0
+ BOOT done 6000 / 33780 elapsed 115.3
+ BOOT done 7000 / 33780 elapsed 132.4
+ BOOT done 8000 / 33780 elapsed 154.9
+ BOOT done 9000 / 33780 elapsed 170.5
+ BOOT done 10000 / 33780 elapsed 231.8
+ BOOT done 11000 / 33780 elapsed 278.7
+ BOOT done 12000 / 33780 elapsed 322.1
+ BOOT done 13000 / 33780 elapsed 333.6
+ BOOT done 14000 / 33780 elapsed 355.5
+ BOOT done 15000 / 33780 elapsed 383.9
+ BOOT done 16000 / 33780 elapsed 398.4
+ BOOT done 17000 / 33780 elapsed 424.0
+ BOOT done 18000 / 33780 elapsed 449.9
+ BOOT done 19000 / 33780 elapsed 479.1
+ BOOT done 20000 / 33780 elapsed 488.8
+ BOOT done 21000 / 33780 elapsed 498.6
+ BOOT done 22000 / 33780 elapsed 577.3
+ BOOT done 23000 / 33780 elapsed 651.8
+ BOOT done 24000 / 33780 elapsed 717.1
+ BOOT done 25000 / 33780 elapsed 724.1
+ BOOT done 26000 / 33780 elapsed 745.6
+ BOOT done 27000 / 33780 elapsed 770.5
+ BOOT done 28000 / 33780 elapsed 793.2
+ BOOT done 29000 / 33780 elapsed 810.5
+ BOOT done 30000 / 33780 elapsed 832.2
+ BOOT done 31000 / 33780 elapsed 847.2
+ BOOT done 32000 / 33780 elapsed 885.5
+ BOOT done 33000 / 33780 elapsed 928.8
+BOOT all done 33780 sec 967.4
+CELL a_current A_bank 1k pass 480/2760=17.39% floor_hit 82.61% floor_surv 17.39% cap 0.00% median 1.46875 BE 17.35% clears True 
+CELL a_current A_bank 10k pass 1102/2760=39.93% floor_hit 60.07% floor_surv 39.93% cap 0.00% median 24.464583 BE 18.77% clears True 
+CELL a_current A_bank 25k pass 1897/2760=68.73% floor_hit 31.27% floor_surv 68.73% cap 0.00% median 84.797917 BE 19.07% clears True 
+CELL a_current A_bank 100k pass 1652/2760=59.86% floor_hit 38.30% floor_surv 61.70% cap 1.85% median 325.757639 BE 29.72% clears True FLAG
+CELL a_current B_stay_close 1k pass 720/2760=26.09% floor_hit 73.91% floor_surv 26.09% cap 0.00% median 1.769444 BE 17.35% clears True 
+CELL a_current B_stay_close 10k pass 659/2760=23.88% floor_hit 76.12% floor_surv 23.88% cap 0.00% median 9.674306 BE 18.77% clears True 
+CELL a_current B_stay_close 25k pass 411/2760=14.89% floor_hit 85.11% floor_surv 14.89% cap 0.00% median 19.115278 BE 19.07% clears False 
+CELL a_current B_stay_close 100k pass 190/2760=6.88% floor_hit 92.93% floor_surv 7.07% cap 0.18% median 305.257639 BE 29.72% clears False 
+CELL a_current C_half_hold 1k pass 660/2760=23.91% floor_hit 76.09% floor_surv 23.91% cap 0.00% median 3.6375 BE 17.35% clears True 
+CELL a_current C_half_hold 10k pass 703/2760=25.47% floor_hit 74.53% floor_surv 25.47% cap 0.00% median 30.50625 BE 18.77% clears True 
+CELL a_current C_half_hold 25k pass 569/2760=20.62% floor_hit 79.38% floor_surv 20.62% cap 0.00% median 74.653472 BE 19.07% clears True 
+CELL a_current C_half_hold 100k pass 499/2760=18.08% floor_hit 75.14% floor_surv 24.86% cap 6.78% median 521.5625 BE 29.72% clears False FLAG
+CELL b_live_racer A_bank 1k pass 317/2760=11.49% floor_hit 88.51% floor_surv 11.49% cap 0.00% median 3.05 BE 17.35% clears False 
+CELL b_live_racer A_bank 10k pass 97/2760=3.51% floor_hit 96.49% floor_surv 3.51% cap 0.00% median 35.200694 BE 18.77% clears False 
+CELL b_live_racer A_bank 25k pass 175/2760=6.34% floor_hit 93.66% floor_surv 6.34% cap 0.00% median 74.757639 BE 19.07% clears False 
+CELL b_live_racer A_bank 100k pass 386/2760=13.99% floor_hit 85.72% floor_surv 14.28% cap 0.29% median 286.257639 BE 29.72% clears False 
+CELL b_live_racer B_stay_close 1k pass 380/2760=13.77% floor_hit 86.23% floor_surv 13.77% cap 0.00% median 1.11875 BE 17.35% clears False 
+CELL b_live_racer B_stay_close 10k pass 483/2760=17.50% floor_hit 82.50% floor_surv 17.50% cap 0.00% median 5.555556 BE 18.77% clears False 
+CELL b_live_racer B_stay_close 25k pass 339/2760=12.28% floor_hit 87.72% floor_surv 12.28% cap 0.00% median 18.025 BE 19.07% clears False 
+CELL b_live_racer B_stay_close 100k pass 821/2760=29.75% floor_hit 70.25% floor_surv 29.75% cap 0.00% median 224.757639 BE 29.72% clears True 
+CELL b_live_racer C_half_hold 1k pass 388/2760=14.06% floor_hit 85.94% floor_surv 14.06% cap 0.00% median 2.058333 BE 17.35% clears False 
+CELL b_live_racer C_half_hold 10k pass 472/2760=17.10% floor_hit 82.90% floor_surv 17.10% cap 0.00% median 8.051389 BE 18.77% clears False 
+CELL b_live_racer C_half_hold 25k pass 644/2760=23.33% floor_hit 76.67% floor_surv 23.33% cap 0.00% median 112.448959 BE 19.07% clears True 
+CELL b_live_racer C_half_hold 100k pass 1406/2760=50.94% floor_hit 46.16% floor_surv 53.84% cap 2.90% median 395.757639 BE 29.72% clears True FLAG
+CELL c_live_scanner A_bank 1k pass 330/2760=11.96% floor_hit 88.04% floor_surv 11.96% cap 0.00% median 2.650694 BE 17.35% clears False 
+CELL c_live_scanner A_bank 10k pass 196/2760=7.10% floor_hit 92.90% floor_surv 7.10% cap 0.00% median 4.604861 BE 18.77% clears False 
+CELL c_live_scanner A_bank 25k pass 189/2760=6.85% floor_hit 93.15% floor_surv 6.85% cap 0.00% median 55.757639 BE 19.07% clears False 
+CELL c_live_scanner A_bank 100k pass 466/2760=16.88% floor_hit 82.61% floor_surv 17.39% cap 0.51% median 275.627778 BE 29.72% clears False 
+CELL c_live_scanner B_stay_close 1k pass 480/2760=17.39% floor_hit 82.61% floor_surv 17.39% cap 0.00% median 1.235417 BE 17.35% clears True 
+CELL c_live_scanner B_stay_close 10k pass 238/2760=8.62% floor_hit 91.38% floor_surv 8.62% cap 0.00% median 5.844444 BE 18.77% clears False 
+CELL c_live_scanner B_stay_close 25k pass 47/2760=1.70% floor_hit 98.30% floor_surv 1.70% cap 0.00% median 8.757639 BE 19.07% clears False 
+CELL c_live_scanner B_stay_close 100k pass 207/2760=7.50% floor_hit 92.46% floor_surv 7.54% cap 0.04% median 217.757639 BE 29.72% clears False 
+CELL c_live_scanner C_half_hold 1k pass 360/2760=13.04% floor_hit 86.96% floor_surv 13.04% cap 0.00% median 2.545139 BE 17.35% clears False 
+CELL c_live_scanner C_half_hold 10k pass 157/2760=5.69% floor_hit 94.31% floor_surv 5.69% cap 0.00% median 6.148611 BE 18.77% clears False 
+CELL c_live_scanner C_half_hold 25k pass 63/2760=2.28% floor_hit 97.72% floor_surv 2.28% cap 0.00% median 43.757639 BE 19.07% clears False 
+CELL c_live_scanner C_half_hold 100k pass 278/2760=10.07% floor_hit 88.80% floor_surv 11.20% cap 1.12% median 362.757639 BE 29.72% clears False FLAG
+WROTE paper_ladder_livematch_2026_12_29.json paper_ladder_livematch_2026_12_29_journal.jsonl paper_ladder_livematch_2026_12_29_report.md elapsed 1100.0 s
+EXIT:0

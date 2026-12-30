@@ -41,7 +41,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCOUT = HERE.parent / "kraken_scout"
+SCOUT = HERE if (HERE / "diag_coderabbit_backlog.py").is_file() else HERE.parent / "kraken_scout"
 results = []
 passed = failed = 0
 

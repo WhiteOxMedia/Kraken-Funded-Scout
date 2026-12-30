@@ -96,7 +96,7 @@ class TradingConfig:
     # that push time and push price become the contest entry. The live
     # value comes from the console dial (console_state.json push_move_pct)
     # or env SCOUT_PUSH_MOVE_PCT; this is the default.
-    push_move_pct: float = 0.25
+    push_move_pct: float = 0.05
 
     # ── Entry timing as a decision (Nov 15) ────────────────────────────
     # DEFAULT OFF, and deliberately so: the bracket records a shadow verdict on
@@ -249,6 +249,28 @@ class TradingConfig:
     survival_guard_dd_trip_pct: float = 0.9    # drawdown from peak (% of START) that trips
     survival_guard_dd_cooldown_hours: float = 4.0  # pause length after a drawdown trip
     survival_guard_probe_fraction: float = 0.5  # entry size after a reset, until a win
+
+    # ── Churn guards (Dec 28, Anthony: no churn and burn) ─────────────
+    # Pre-buy: if the shared trend_turn_exit read is already a sell, or a
+    # sell within this many confidence points of CONTEST_SELL_BAR (50),
+    # the BUY push and contest entry are skipped and logged as
+    # skipped_trend_broken. Default 10 = the full sell band above the 40
+    # min_confidence: any sell-labelled chart is a danger read.
+    pre_buy_trend_margin_pts: float = 10.0
+    # Trend-turn exits (TREND BROKE) need this many consecutive passing
+    # scan checks before GET OUT; a single live-candle flicker cannot fire.
+    trend_exit_confirm_passes: int = 2
+    # Minimum seconds between counting two confirming passes. The scanner
+    # light pass is ~25s; 45s means a second pass inside the same tick or the
+    # next immediate tick cannot count, so confirmation lands about 50-60s
+    # apart (the racer checks on 1m bars = 60s).
+    trend_exit_confirm_min_gap_s: float = 45.0
+    # No trend-only GET OUT push within this many seconds after a
+    # confirmed BUY push. Hard stops bypass this window completely.
+    anti_whipsaw_after_buy_s: float = 180.0
+    # No BUY push within this many seconds after a trend-only GET OUT
+    # push on the same coin (same cycle / immediate next tick).
+    anti_whipsaw_same_cycle_s: float = 60.0
 
     # ── Indicator periods (shared by strategy + indicators) ────────────
     # Faster RSI — reacts to price changes sooner (9 instead of 14)

@@ -113,31 +113,34 @@ def _behavior(db):
 
 
 print("== 1. THE LIVE DB CARRIES THE GUARD ==")
-c = sqlite3.connect(f"file:{LIVE.as_posix()}?mode=ro", uri=True)
-check("1.1", guard.current(c) is not None,
-      "pool/jackpot.db has no trigger users_no_orphan_delete - run "
-      "python tools/install_user_delete_guard.py")
-check("1.2", c.execute(
-    "SELECT tbl_name FROM sqlite_master WHERE type='trigger' "
-    "AND name=?", (guard.TRIGGER_NAME,)).fetchone()[0] == "users",
-    "the trigger is on the users table")
-check("1.3", len(c.execute("PRAGMA foreign_key_check").fetchall()) == 0,
-      "the live DB answers a clean tripwire while guarded")
-c.close()
-check("1.4", subprocess.run([PY, str(INSTALLER), "--check"]).returncode == 0,
-      "the CLI's own verdict is WIRED (rc 0)")
+if not LIVE.exists():
+    print("SKIP  1-2: pool/jackpot.db is local runtime state and is absent in a clean clone")
+else:
+    c = sqlite3.connect(f"file:{LIVE.as_posix()}?mode=ro", uri=True)
+    check("1.1", guard.current(c) is not None,
+          "pool/jackpot.db has no trigger users_no_orphan_delete - run "
+          "python tools/install_user_delete_guard.py")
+    check("1.2", c.execute(
+        "SELECT tbl_name FROM sqlite_master WHERE type='trigger' "
+        "AND name=?", (guard.TRIGGER_NAME,)).fetchone()[0] == "users",
+        "the trigger is on the users table")
+    check("1.3", len(c.execute("PRAGMA foreign_key_check").fetchall()) == 0,
+          "the live DB answers a clean tripwire while guarded")
+    c.close()
+    check("1.4", subprocess.run([PY, str(INSTALLER), "--check"]).returncode == 0,
+          "the CLI's own verdict is WIRED (rc 0)")
 
-print("== 2. THE LIVE GUARD IS THE REVIEWED GUARD ==")
-c = sqlite3.connect(f"file:{LIVE.as_posix()}?mode=ro", uri=True)
-live_sql = guard.current(c)
-check("2.1", guard._norm(live_sql)
-      == guard._norm(guard.guard_sql(guard._child_edges(c))),
-      f"the live trigger matches guard_sql globally: "
-      f"{guard._norm(live_sql)[:80]}...")
-check("2.2", guard.TRIGGER_NAME in live_sql,
-      "the RAISE message carries the trigger name (the drive pins "
-      "behavior by that marker)")
-c.close()
+    print("== 2. THE LIVE GUARD IS THE REVIEWED GUARD ==")
+    c = sqlite3.connect(f"file:{LIVE.as_posix()}?mode=ro", uri=True)
+    live_sql = guard.current(c)
+    check("2.1", guard._norm(live_sql)
+          == guard._norm(guard.guard_sql(guard._child_edges(c))),
+          f"the live trigger matches guard_sql globally: "
+          f"{guard._norm(live_sql)[:80]}...")
+    check("2.2", guard.TRIGGER_NAME in live_sql,
+          "the RAISE message carries the trigger name (the drive pins "
+          "behavior by that marker)")
+    c.close()
 
 print("== 3. THE GUARD BEHAVES (sandbox, raw FK-off) ==")
 db, status = seed_and_guard()
