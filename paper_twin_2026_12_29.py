@@ -197,6 +197,34 @@ def _load_prehistory():
     return {"hourly": hist, "btc_15m": pre15}
 
 
+def _pending_push_at(bs, ref_price, price, need):
+    """Live scanner push test: background_scanner._pending_move_pct >= need."""
+    mv = bs._pending_move_pct({"ref_price": float(ref_price)}, float(price))
+    return mv is not None and float(mv) >= float(need)
+
+
+def _find_push_bar(bs, O, H, ci, pick_g, ref_price, need, n_total):
+    """First 1m bar after the pick whose high reaches the live push move.
+
+    Returns (push_g, push_price, trigger_price) or None. The live scanner
+    spends the push at the live tick price; on a 1m tape the closest causal
+    fill is max(bar open, ref_price * (1 + need/100)).
+    """
+    ttl_bars = int(float(bs._PENDING_BUY_TTL_S) // 60)
+    trigger = float(ref_price) * (1.0 + float(need) / 100.0)
+    lo = int(pick_g) + 1
+    hi = min(int(n_total) - 1, int(pick_g) + ttl_bars)
+    for g2 in range(lo, hi + 1):
+        high = float(H[ci, g2])
+        if high <= 0.0:
+            continue
+        if not _pending_push_at(bs, ref_price, high, need):
+            continue
+        if high >= trigger:
+            return int(g2), max(float(O[ci, g2]), trigger), trigger
+    return None
+
+
 def build_cache():
     t0 = time.time()
     cfg = load_live_config()
@@ -235,7 +263,7 @@ def build_cache():
     import racer_live as rl
     spreads = rl._load_spreads()
     con = sqlite3.connect(f"file:{LIVE_DB.as_posix()}?mode=ro", uri=True, timeout=10)
-    events_by_t = defaultdict(list)
+    signals_by_t = defaultdict(list)
     n_cand = n_sig = 0
     try:
         for ci, c in enumerate(COINS):
@@ -261,15 +289,61 @@ def build_cache():
                                          filters=filters, spreads=spreads)
                 if sig is None:
                     continue
-                events_by_t[g].append([ci, float(sig["strength"]),
-                                       float(sig["px"]), str(sig.get("used") or "")])
+                signals_by_t[g].append([ci, float(sig["strength"]),
+                                         float(sig["px"]), str(sig.get("used") or ""),
+                                         disp])
                 n_sig += 1
     finally:
         con.close()
+    # Entry point is the live scanner's push, not the pop-up signal.
+    # Keep every verified pop-up as a pending pick, apply the live scanner's
+    # own push gate, and emit an entry event only at the push minute.
+    import background_scanner as bs
+    events_by_t = defaultdict(list)
+    push_records = []
+    need_by_pair = {}
+    n_push = n_unfilled = n_open_end = 0
+    for g in sorted(signals_by_t):
+        for ci, strength, ref_px, used, disp in signals_by_t[int(g)]:
+            if disp not in need_by_pair:
+                _plan = bs._pick_timing_for(disp)
+                need_by_pair[disp] = float(_plan.get("push_move_pct")
+                                           or bs._scout_push_move_pct())
+            need = float(need_by_pair[disp])
+            rec = {
+                "pair": disp, "db": COINS[int(ci)], "ci": int(ci),
+                "pick_g": int(g), "pick_ts": int(START_TS) + int(g) * 60,
+                "pick_price": float(ref_px), "strength": float(strength),
+                "needed_pct": need, "used": str(used),
+            }
+            hit = _find_push_bar(bs, O, H, int(ci), int(g), float(ref_px),
+                                 need, int(N0))
+            if hit is None:
+                ttl_bars = int(float(bs._PENDING_BUY_TTL_S) // 60)
+                if int(g) + ttl_bars >= int(N0):
+                    rec["outcome"] = "open_at_tape_end"
+                    n_open_end += 1
+                else:
+                    rec["outcome"] = "unfilled"
+                    n_unfilled += 1
+                push_records.append(rec)
+                continue
+            g2, push_px, trigger = hit
+            rec.update({
+                "outcome": "pushed", "push_g": int(g2),
+                "push_ts": int(START_TS) + int(g2) * 60,
+                "push_price": float(push_px), "trigger_price": float(trigger),
+            })
+            push_records.append(rec)
+            events_by_t[int(g2)].append([int(ci), float(strength),
+                                         float(push_px), str(used)])
+            n_push += 1
     for g in events_by_t:
         events_by_t[g].sort(key=lambda x: x[0])
     print("build_cache: live signal check candidates", n_cand,
-          "verified signals", n_sig, "minutes", len(events_by_t), flush=True)
+          "verified popup signals", n_sig, "push entries", n_push,
+          "unfilled", n_unfilled, "open_at_tape_end", n_open_end,
+          "push minutes", len(events_by_t), flush=True)
 
     pre = _load_prehistory()
     # Hourly prehistory from DB: btc 15m prehistory + hourly each coin.
@@ -327,7 +401,16 @@ def build_cache():
         "ext_info": ext_info,
         "signal_candidates": n_cand,
         "signals_verified_live": n_sig,
-        "signal_minutes": len(events_by_t),
+        "signal_minutes": len(signals_by_t),
+        "entry_model": "push",
+        "push_gate": "background_scanner._pick_timing_for(pair)[push_move_pct] + _pending_move_pct >= need",
+        "push_ttl_seconds": int(float(bs._PENDING_BUY_TTL_S)),
+        "push_minutes": len(events_by_t),
+        "push_events": n_push,
+        "push_unfilled": n_unfilled,
+        "push_open_at_tape_end": n_open_end,
+        "push_need_by_pair": need_by_pair,
+        "push_records": push_records,
         "events_by_t": {str(k): v for k, v in events_by_t.items()},
         "regime_by_g": regime_by_g,
         "prehistory_hourly": hist_h,
@@ -1655,6 +1738,64 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
     start_j = int(day) * 1440
     end_j = min(T, start_j + int(hours) * 60)
     regimes = ["TREND_UP", "CHOP_RANGE", "HIGH_VOL", "RISK_OFF"]
+    O_arr = _META["O"]; H_arr = _META["H"]; L_arr = _META["L"]
+    C_arr = _META["C"]; V_arr = _META["V"]
+    bs = _META.get("bs") or __import__("background_scanner")
+    push_need_by_pair = {}
+    def _push_need(disp):
+        if disp not in push_need_by_pair:
+            _pl = bs._pick_timing_for(disp)
+            push_need_by_pair[disp] = float(_pl.get("push_move_pct")
+                                            or bs._scout_push_move_pct())
+        return push_need_by_pair[disp]
+    ttl_bars = int(float(bs._PENDING_BUY_TTL_S) // 60)
+    push_filters = sett.get("filters") or {}
+    push_spread_cap = float(push_filters.get("spread_cap_pct") or 2.5)
+    push_mins = int((sett.get("params") or {}).get("mins") or 24)
+    pending_picks = []
+    def _scan_popups(gp):
+        ts_b = int(base.START_TS) + int(gp) * 60
+        for ci, c in enumerate(COINS):
+            disp = _pair_display_from_db(c)
+            if rl._spread_pct(spreads, c) > push_spread_cap:
+                continue
+            bar = (ts_b, float(O_arr[ci, gp]), float(H_arr[ci, gp]),
+                   float(L_arr[ci, gp]), float(C_arr[ci, gp]),
+                   float(V_arr[ci, gp]))
+            sig = rl.signal_strength(con, c, ts_b, bar, push_mins,
+                                     filters=push_filters, spreads=spreads)
+            if sig is None:
+                continue
+            pending_picks.append({
+                "ci": int(ci), "pair": c, "disp": disp,
+                "pick_g": int(gp), "ref_price": float(sig["px"]),
+                "strength": float(sig["strength"]),
+                "needed_pct": _push_need(disp),
+                "used": str(sig.get("used") or ""),
+            })
+    # Picks already pending when the window opens (up to live TTL) can push in.
+    for gp in range(max(60, int(start_j) - ttl_bars), int(start_j)):
+        _scan_popups(gp)
+    if pending_picks:
+        _kept = []
+        for p in pending_picks:
+            _ci = int(p["ci"]); _refp = float(p["ref_price"])
+            _need = float(p["needed_pct"])
+            _trig = _refp * (1.0 + _need / 100.0)
+            _fired = False
+            for g2 in range(int(p["pick_g"]) + 1, int(start_j)):
+                _high = float(H_arr[_ci, g2])
+                if (_high > 0.0 and
+                        _pending_push_at(bs, _refp, _high, _need) and
+                        _high >= _trig):
+                    _fired = True
+                    break
+            if _fired:
+                continue
+            if int(start_j) - int(p["pick_g"]) > ttl_bars:
+                continue
+            _kept.append(p)
+        pending_picks[:] = _kept
     try:
         for j in range(start_j, end_j):
             g = j
@@ -1673,33 +1814,50 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                     # contest reset (same as twin engine)
                     st = _new_racer_state(P)
                     counters["resets"] = counters.get("resets", 0) + 1
-            # scan all COINS for entries (live signal_strength + live _open_position)
-            if not st.get("open"):
-                events_here = _META["events_by_t"].get(int(g)) or []
-                # For reference, scan all 54 coins live, not precomputed events.
+            # Pushes on this bar use the live gate and the push bar price.
+            fired_pushes = []
+            alive_picks = []
+            for p in pending_picks:
+                _d = int(j) - int(p["pick_g"])
+                if _d <= 0:
+                    alive_picks.append(p)
+                    continue
+                if _d > ttl_bars:
+                    continue
+                _ci = int(p["ci"])
+                _high = float(H_arr[_ci, j])
+                _refp = float(p["ref_price"]); _need = float(p["needed_pct"])
+                _trig = _refp * (1.0 + _need / 100.0)
+                if (_high > 0.0 and
+                        _pending_push_at(bs, _refp, _high, _need) and
+                        _high >= _trig):
+                    q = dict(p)
+                    q["push_price"] = max(float(O_arr[_ci, j]), _trig)
+                    fired_pushes.append(q)
+                else:
+                    alive_picks.append(p)
+            pending_picks[:] = alive_picks
+            if fired_pushes and not st.get("open"):
+                fired_pushes.sort(key=lambda x: (int(x["ci"]), int(x["pick_g"])))
                 account = _make_account(P, float(st["_cash"]))
                 mv_eff = float((profile.get("params") or {}).get("mv") or 0.0)
-                for ci, c in enumerate(COINS):
-                    disp = _pair_display_from_db(c)
-                    bar = (ts_bar, float(_META["O"][ci, g]), float(_META["H"][ci, g]),
-                           float(_META["L"][ci, g]), float(_META["C"][ci, g]),
-                           float(_META["V"][ci, g]))
-                    sig = rl.signal_strength(con, c, ts_bar, bar,
-                                             int((sett.get("params") or {}).get("mins") or 24),
-                                             filters=sett.get("filters") or {},
-                                             spreads=spreads)
-                    if sig is None:
-                        continue
-                    strength = float(sig["strength"])
+                for p in fired_pushes:
+                    if st.get("open"):
+                        break
+                    _ci = int(p["ci"]); c = p["pair"]
                     if sit_out:
                         continue
-                    if strength < mv_eff:
+                    if float(p["strength"]) < mv_eff:
                         continue
                     if not rl._cooldown_ok(st, c, ts_bar, profile):
                         continue
+                    bar = (ts_bar, float(O_arr[_ci, j]), float(H_arr[_ci, j]),
+                           float(L_arr[_ci, j]), float(C_arr[_ci, j]),
+                           float(V_arr[_ci, j]))
                     pending = {"pair": c, "signal_ts": ts_bar,
-                               "signal_px": float(sig["px"]),
-                               "strength": strength, "trigger_px": float(sig["px"]),
+                               "signal_px": float(p["push_price"]),
+                               "strength": float(p["strength"]),
+                               "trigger_px": float(p["push_price"]),
                                "expires_ts": ts_bar, "entry_at_close": True}
                     if rl._open_position(st, pending, bar, cfg, profile, tier_key,
                                          tier, account, spreads, now):
@@ -1713,6 +1871,8 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                             "entry": float(pos["entry_price"]),
                         }))
                         break
+            # Pop-ups on this bar stay pending; never enter at the pop-up bar.
+            _scan_popups(g)
             # tick rule4 paper picks like live scan end
             _tick_paper_picks(st, j, None, 0, int(base.START_TS))
             # log state after bar for comparison
@@ -2827,13 +2987,13 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         "live_cushion_frac": cushion_frac,
         "cushion_frac": cushion_frac,
         "one_source_of_truth": {
-            "entry_pick": "racer_live.signal_strength (live DB read only)",
+            "entry_pick": "racer_live.signal_strength popup (live DB read only) -> background_scanner push gate (_pick_timing_for push_move_pct, _pending_move_pct >= need, TTL _PENDING_BUY_TTL_S) -> entry at first later 1m bar high >= ref*(1+need/100), price max(bar_open, trigger)",
             "size_decision": "racer_live._open_position -> _risk_values + contest_rules6.apply_entry_sizing",
             "exit_goal_stop_hold": "racer_live._advance_open + _stay_close_trend_exit",
             "guard_pause": "live_death_guard.entry_veto + contest_rules6 rule 4 + regime sit-out",
             "six_rules": "contest_rules6 entry_gate/apply_entry_sizing/breakeven_stop_update/record_exit/size caps",
             "auto_tune": "market_regime.classify_regime at each signal minute + apply_regime_profile",
-            "modeled_only": "fills and measured per-coin cost 0.3385% RT half entry/half exit, no contest fees",
+            "modeled_only": "push fill modeled on 1m bars; measured per-coin cost 0.3385% RT half entry/half exit, no contest fees",
             "new_live_files_changed": "contest_rules6.py CUSHION_RISK_FRAC 0.20 -> 0.40; app.py cushion label reads constant",
         },
         "tape": {

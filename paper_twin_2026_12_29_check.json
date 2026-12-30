@@ -1,8 +1,8 @@
 {
- "created_at_utc": "2026-12-30T06:47:41+00:00",
+ "created_at_utc": "2026-12-30T14:02:47+00:00",
  "twin_check": {
   "zero_mismatches": true,
-  "decisions_compared": 166338,
+  "decisions_compared": 166316,
   "mismatch_count": 0,
   "real_replays": [
    {
@@ -11,11 +11,11 @@
     "day": 29,
     "hours": 13,
     "signal_scan_decisions": 42120,
-    "event_and_bar_decisions": 798,
+    "event_and_bar_decisions": 802,
     "trend_adapter_decisions": 80,
     "ref_entries": 1,
     "sim_entries": 1,
-    "decisions_compared": 42998,
+    "decisions_compared": 43002,
     "mismatches": [],
     "mismatch_count": 0,
     "ref_counters": {},
@@ -30,26 +30,26 @@
     "day": 46,
     "hours": 12,
     "signal_scan_decisions": 38880,
-    "event_and_bar_decisions": 1187,
+    "event_and_bar_decisions": 1172,
     "trend_adapter_decisions": 80,
     "ref_entries": 4,
     "sim_entries": 4,
-    "decisions_compared": 40147,
+    "decisions_compared": 40132,
     "mismatches": [],
     "mismatch_count": 0,
     "ref_counters": {
      "exits_stop": 3,
      "trades": 3,
      "stops": 3,
-     "stay_close_bars": 212,
-     "live_stay": 211
+     "stay_close_bars": 194,
+     "live_stay": 193
     },
     "sim_counters": {
      "exits_stop": 3,
      "trades": 3,
      "stops": 3,
-     "stay_close_bars": 212,
-     "live_stay": 211
+     "stay_close_bars": 194,
+     "live_stay": 193
     },
     "paper": true,
     "sent": false,
@@ -61,11 +61,11 @@
     "day": 29,
     "hours": 13,
     "signal_scan_decisions": 42120,
-    "event_and_bar_decisions": 798,
+    "event_and_bar_decisions": 802,
     "trend_adapter_decisions": 80,
     "ref_entries": 1,
     "sim_entries": 1,
-    "decisions_compared": 42998,
+    "decisions_compared": 43002,
     "mismatches": [],
     "mismatch_count": 0,
     "ref_counters": {},
@@ -80,26 +80,26 @@
     "day": 46,
     "hours": 12,
     "signal_scan_decisions": 38880,
-    "event_and_bar_decisions": 1187,
+    "event_and_bar_decisions": 1172,
     "trend_adapter_decisions": 80,
     "ref_entries": 4,
     "sim_entries": 4,
-    "decisions_compared": 40147,
+    "decisions_compared": 40132,
     "mismatches": [],
     "mismatch_count": 0,
     "ref_counters": {
      "exits_stop": 3,
      "trades": 3,
      "stops": 3,
-     "stay_close_bars": 212,
-     "live_stay": 211
+     "stay_close_bars": 194,
+     "live_stay": 193
     },
     "sim_counters": {
      "exits_stop": 3,
      "trades": 3,
      "stops": 3,
-     "stay_close_bars": 212,
-     "live_stay": 211
+     "stay_close_bars": 194,
+     "live_stay": 193
     },
     "paper": true,
     "sent": false,

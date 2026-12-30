@@ -1,0 +1,767 @@
+{
+ "created_at_utc": "2026-12-30T14:11:29+00:00",
+ "coverage_utc": {
+  "start": "2026-12-27 07:01:00 UTC",
+  "end": "2026-12-29 18:11:00 UTC"
+ },
+ "tape_window_check": {
+  "start": "2026-08-13 00:00:00 UTC",
+  "end": "2026-12-29 18:11:00 UTC",
+  "push_events_all_tape": 3776
+ },
+ "twin_entry_model": "push",
+ "real_alert_pushes_vs_twin_candidates": {
+  "real_count": 161,
+  "twin_count": 131,
+  "matched_count": 0,
+  "real_missed_by_twin": 161,
+  "twin_invented_vs_real": 131,
+  "matched_exact_minute": 0,
+  "matched_within_1_minute": 0,
+  "minute_delta_twin_minus_real": {
+   "mean": null,
+   "median": null,
+   "min": null,
+   "max": null
+  },
+  "price_abs_diff_pct": {
+   "mean": null,
+   "median": null,
+   "max": null
+  },
+  "matched_minute_delta_hist": {},
+  "missed_real_by_day": {
+   "2026-12-27": 38,
+   "2026-12-28": 104,
+   "2026-12-29": 19
+  },
+  "missed_real_by_coin": {
+   "PENGU": 11,
+   "APT": 8,
+   "STX": 8,
+   "JUP": 8,
+   "DOGE": 8,
+   "MOODENG": 7,
+   "OP": 7,
+   "ASTER": 7,
+   "JTO": 6,
+   "TIA": 6,
+   "GRASS": 6,
+   "HBAR": 5,
+   "FIL": 5,
+   "LDO": 5,
+   "VIRTUAL": 5,
+   "SOL": 3,
+   "ALGO": 3,
+   "PUMP": 3,
+   "ARB": 3,
+   "HYPE": 3,
+   "XPL": 3,
+   "CRV": 3,
+   "ONDO": 3,
+   "TRX": 3,
+   "WLD": 3,
+   "SUI": 2,
+   "BNB": 2,
+   "INJ": 2,
+   "ZEC": 2,
+   "ADA": 2,
+   "DOT": 2,
+   "WIF": 2,
+   "FARTCOIN": 2,
+   "NEAR": 2,
+   "POL": 2,
+   "PNUT": 1,
+   "BCH": 1,
+   "AAVE": 1,
+   "LINK": 1,
+   "BTC": 1,
+   "AVAX": 1,
+   "POPCAT": 1,
+   "AIXBT": 1,
+   "TRUMP": 1
+  },
+  "invented_twin_by_day": {
+   "2026-12-27": 57,
+   "2026-12-28": 33,
+   "2026-12-29": 41
+  },
+  "invented_twin_by_coin": {
+   "PNUT": 65,
+   "PUMP": 20,
+   "GRASS": 12,
+   "ZEC": 10,
+   "PENGU": 8,
+   "ALGO": 6,
+   "AAVE": 4,
+   "UNI": 4,
+   "FARTCOIN": 1,
+   "FIL": 1
+  },
+  "matched_by_day": {},
+  "real_by_day": {
+   "2026-12-27": 38,
+   "2026-12-28": 104,
+   "2026-12-29": 19
+  },
+  "twin_by_day": {
+   "2026-12-27": 57,
+   "2026-12-28": 33,
+   "2026-12-29": 41
+  },
+  "nearest_same_coin_gap_real_to_twin": {
+   "rows": 161,
+   "no_same_coin_in_other_set": 127,
+   "with_same_coin": 34,
+   "within_1_min": 0,
+   "within_5_min": 0,
+   "within_30_min": 0,
+   "within_60_min": 4,
+   "min_abs_minutes": 42.0,
+   "median_abs_minutes": 1036.5
+  },
+  "nearest_same_coin_gap_twin_to_real": {
+   "rows": 131,
+   "no_same_coin_in_other_set": 4,
+   "with_same_coin": 127,
+   "within_1_min": 0,
+   "within_5_min": 0,
+   "within_30_min": 0,
+   "within_60_min": 11,
+   "min_abs_minutes": 42.0,
+   "median_abs_minutes": 743.0
+  }
+ },
+ "real_contest_trade_pushes_vs_twin_candidates": {
+  "real_count": 154,
+  "twin_count": 131,
+  "matched_count": 2,
+  "real_missed_by_twin": 152,
+  "twin_invented_vs_real": 129,
+  "matched_exact_minute": 2,
+  "matched_within_1_minute": 2,
+  "minute_delta_twin_minus_real": {
+   "mean": 0,
+   "median": 0.0,
+   "min": 0,
+   "max": 0
+  },
+  "price_abs_diff_pct": {
+   "mean": 7.57946,
+   "median": 7.57946,
+   "max": 7.57946
+  },
+  "matched_minute_delta_hist": {
+   "0": 2
+  },
+  "missed_real_by_day": {
+   "2026-12-27": 41,
+   "2026-12-28": 92,
+   "2026-12-29": 19
+  },
+  "missed_real_by_coin": {
+   "PNUT": 10,
+   "PENGU": 10,
+   "JUP": 8,
+   "APT": 7,
+   "JTO": 6,
+   "MOODENG": 6,
+   "OP": 6,
+   "DOGE": 6,
+   "HBAR": 5,
+   "PUMP": 5,
+   "TIA": 5,
+   "FIL": 5,
+   "STX": 5,
+   "ASTER": 5,
+   "GRASS": 5,
+   "LDO": 4,
+   "VIRTUAL": 4,
+   "ALGO": 3,
+   "ARB": 3,
+   "XPL": 3,
+   "CRV": 3,
+   "ONDO": 3,
+   "TRX": 3,
+   "WLD": 3,
+   "SUI": 2,
+   "SOL": 2,
+   "BNB": 2,
+   "INJ": 2,
+   "HYPE": 2,
+   "ZEC": 2,
+   "ADA": 2,
+   "WIF": 2,
+   "FARTCOIN": 2,
+   "BCH": 1,
+   "AAVE": 1,
+   "LINK": 1,
+   "AVAX": 1,
+   "BTC": 1,
+   "POPCAT": 1,
+   "DOT": 1,
+   "AIXBT": 1,
+   "TRUMP": 1,
+   "NEAR": 1,
+   "POL": 1
+  },
+  "invented_twin_by_day": {
+   "2026-12-27": 55,
+   "2026-12-28": 33,
+   "2026-12-29": 41
+  },
+  "invented_twin_by_coin": {
+   "PNUT": 63,
+   "PUMP": 20,
+   "GRASS": 12,
+   "ZEC": 10,
+   "PENGU": 8,
+   "ALGO": 6,
+   "AAVE": 4,
+   "UNI": 4,
+   "FARTCOIN": 1,
+   "FIL": 1
+  },
+  "matched_by_day": {
+   "2026-12-27": 2
+  },
+  "real_by_day": {
+   "2026-12-27": 43,
+   "2026-12-28": 92,
+   "2026-12-29": 19
+  },
+  "twin_by_day": {
+   "2026-12-27": 57,
+   "2026-12-28": 33,
+   "2026-12-29": 41
+  },
+  "by_entry_source": {
+   "racer_live_push_price": {
+    "real_count": 14,
+    "twin_count": 131,
+    "matched_count": 2,
+    "real_missed_by_twin": 12,
+    "twin_invented_vs_real": 129,
+    "matched_exact_minute": 2,
+    "matched_within_1_minute": 2,
+    "minute_delta_twin_minus_real": {
+     "mean": 0,
+     "median": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "price_abs_diff_pct": {
+     "mean": 7.57946,
+     "median": 7.57946,
+     "max": 7.57946
+    },
+    "matched_minute_delta_hist": {
+     "0": 2
+    },
+    "missed_real_by_day": {
+     "2026-12-27": 6,
+     "2026-12-28": 4,
+     "2026-12-29": 2
+    },
+    "missed_real_by_coin": {
+     "PNUT": 9,
+     "PUMP": 2,
+     "PENGU": 1
+    },
+    "invented_twin_by_day": {
+     "2026-12-27": 55,
+     "2026-12-28": 33,
+     "2026-12-29": 41
+    },
+    "invented_twin_by_coin": {
+     "PNUT": 63,
+     "PUMP": 20,
+     "GRASS": 12,
+     "ZEC": 10,
+     "PENGU": 8,
+     "ALGO": 6,
+     "AAVE": 4,
+     "UNI": 4,
+     "FARTCOIN": 1,
+     "FIL": 1
+    },
+    "matched_by_day": {
+     "2026-12-27": 2
+    },
+    "real_by_day": {
+     "2026-12-27": 8,
+     "2026-12-28": 4,
+     "2026-12-29": 2
+    },
+    "twin_by_day": {
+     "2026-12-27": 57,
+     "2026-12-28": 33,
+     "2026-12-29": 41
+    },
+    "matched_rows": [
+     {
+      "pair": "PNUT/USD",
+      "push_utc": "2026-12-27 15:41:24 UTC",
+      "real_price": 0.02045,
+      "twin_price": 0.02199999988079071,
+      "price_diff_pct": 7.57946
+     },
+     {
+      "pair": "PNUT/USD",
+      "push_utc": "2026-12-27 15:55:15 UTC",
+      "real_price": 0.02045,
+      "twin_price": 0.02199999988079071,
+      "price_diff_pct": 7.57946
+     }
+    ]
+   },
+   "signal_simulation": {
+    "real_count": 140,
+    "twin_count": 131,
+    "matched_count": 0,
+    "real_missed_by_twin": 140,
+    "twin_invented_vs_real": 131,
+    "matched_exact_minute": 0,
+    "matched_within_1_minute": 0,
+    "minute_delta_twin_minus_real": {
+     "mean": null,
+     "median": null,
+     "min": null,
+     "max": null
+    },
+    "price_abs_diff_pct": {
+     "mean": null,
+     "median": null,
+     "max": null
+    },
+    "matched_minute_delta_hist": {},
+    "missed_real_by_day": {
+     "2026-12-27": 35,
+     "2026-12-28": 88,
+     "2026-12-29": 17
+    },
+    "missed_real_by_coin": {
+     "PENGU": 9,
+     "JUP": 8,
+     "APT": 7,
+     "JTO": 6,
+     "MOODENG": 6,
+     "OP": 6,
+     "DOGE": 6,
+     "HBAR": 5,
+     "TIA": 5,
+     "FIL": 5,
+     "STX": 5,
+     "ASTER": 5,
+     "GRASS": 5,
+     "LDO": 4,
+     "VIRTUAL": 4,
+     "ALGO": 3,
+     "PUMP": 3,
+     "ARB": 3,
+     "XPL": 3,
+     "CRV": 3,
+     "ONDO": 3,
+     "TRX": 3,
+     "WLD": 3,
+     "SUI": 2,
+     "SOL": 2,
+     "BNB": 2,
+     "INJ": 2,
+     "HYPE": 2,
+     "ZEC": 2,
+     "ADA": 2,
+     "WIF": 2,
+     "FARTCOIN": 2,
+     "PNUT": 1,
+     "BCH": 1,
+     "AAVE": 1,
+     "LINK": 1,
+     "AVAX": 1,
+     "BTC": 1,
+     "POPCAT": 1,
+     "DOT": 1,
+     "AIXBT": 1,
+     "TRUMP": 1,
+     "NEAR": 1,
+     "POL": 1
+    },
+    "invented_twin_by_day": {
+     "2026-12-27": 57,
+     "2026-12-28": 33,
+     "2026-12-29": 41
+    },
+    "invented_twin_by_coin": {
+     "PNUT": 65,
+     "PUMP": 20,
+     "GRASS": 12,
+     "ZEC": 10,
+     "PENGU": 8,
+     "ALGO": 6,
+     "AAVE": 4,
+     "UNI": 4,
+     "FARTCOIN": 1,
+     "FIL": 1
+    },
+    "matched_by_day": {},
+    "real_by_day": {
+     "2026-12-27": 35,
+     "2026-12-28": 88,
+     "2026-12-29": 17
+    },
+    "twin_by_day": {
+     "2026-12-27": 57,
+     "2026-12-28": 33,
+     "2026-12-29": 41
+    },
+    "matched_rows": []
+   }
+  }
+ },
+ "real_alert_pushes_found_in_contest_trades": 140,
+ "real_alert_pushes_not_in_contest_trades": 21,
+ "real_alert_pushes_by_needed_pct": {
+  "0.05": {
+   "real": 121,
+   "matched": 0,
+   "missed": 121
+  },
+  "0.25": {
+   "real": 40,
+   "matched": 0,
+   "missed": 40
+  }
+ },
+ "sample_missed_real": [
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 07:02:51 UTC",
+   "price": 0.01956,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "SUI/USD",
+   "push_utc": "2026-12-27 07:35:47 UTC",
+   "price": 0.5743,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "SOL/USD",
+   "push_utc": "2026-12-27 08:25:24 UTC",
+   "price": 60.5,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "ALGO/USD",
+   "push_utc": "2026-12-27 11:33:41 UTC",
+   "price": 0.11029,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "BNB/USD",
+   "push_utc": "2026-12-27 11:54:58 UTC",
+   "price": 470.86,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "SOL/USD",
+   "push_utc": "2026-12-27 11:55:40 UTC",
+   "price": 60.61,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "HBAR/USD",
+   "push_utc": "2026-12-27 12:03:03 UTC",
+   "price": 0.04704,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "ALGO/USD",
+   "push_utc": "2026-12-27 13:39:01 UTC",
+   "price": 0.10394,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "JTO/USD",
+   "push_utc": "2026-12-27 13:46:58 UTC",
+   "price": 0.16342,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "INJ/USD",
+   "push_utc": "2026-12-27 13:50:30 UTC",
+   "price": 5.082,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "PUMP/USD",
+   "push_utc": "2026-12-27 15:26:10 UTC",
+   "price": 0.003189,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "BCH/USD",
+   "push_utc": "2026-12-27 15:44:53 UTC",
+   "price": 187.85,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "SOL/USD",
+   "push_utc": "2026-12-27 16:42:18 UTC",
+   "price": 100.0,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "ARB/USD",
+   "push_utc": "2026-12-27 17:06:34 UTC",
+   "price": 0.1033,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "HYPE/USD",
+   "push_utc": "2026-12-27 17:48:44 UTC",
+   "price": 69.86,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "BNB/USD",
+   "push_utc": "2026-12-27 17:59:05 UTC",
+   "price": 471.49,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "JTO/USD",
+   "push_utc": "2026-12-27 17:59:22 UTC",
+   "price": 0.16496,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "AAVE/USD",
+   "push_utc": "2026-12-27 18:13:18 UTC",
+   "price": 96.56,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "ZEC/USD",
+   "push_utc": "2026-12-27 18:36:33 UTC",
+   "price": 824.79,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "LINK/USD",
+   "push_utc": "2026-12-27 19:25:38 UTC",
+   "price": 7.94485,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "BTC/USD",
+   "push_utc": "2026-12-27 19:26:42 UTC",
+   "price": 50258.8,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "AVAX/USD",
+   "push_utc": "2026-12-27 19:35:18 UTC",
+   "price": 5.82,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "ADA/USD",
+   "push_utc": "2026-12-27 21:31:21 UTC",
+   "price": 0.125473,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "PENGU/USD",
+   "push_utc": "2026-12-27 22:07:02 UTC",
+   "price": 0.003233,
+   "needed_pct": 0.25
+  },
+  {
+   "pair": "APT/USD",
+   "push_utc": "2026-12-27 22:48:15 UTC",
+   "price": 0.3383,
+   "needed_pct": 0.25
+  }
+ ],
+ "sample_invented_twin": [
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 07:44:00 UTC",
+   "price": 0.022140000015497208,
+   "pick_utc": "2026-12-27 07:17:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 07:44:00 UTC",
+   "price": 0.022140000015497208,
+   "pick_utc": "2026-12-27 07:18:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 07:44:00 UTC",
+   "price": 0.022140000015497208,
+   "pick_utc": "2026-12-27 07:21:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 07:44:00 UTC",
+   "price": 0.022140000015497208,
+   "pick_utc": "2026-12-27 07:22:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 09:04:00 UTC",
+   "price": 0.02290000021457672,
+   "pick_utc": "2026-12-27 09:03:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 09:05:00 UTC",
+   "price": 0.02290000021457672,
+   "pick_utc": "2026-12-27 09:04:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 09:06:00 UTC",
+   "price": 0.02290000021457672,
+   "pick_utc": "2026-12-27 09:05:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 09:07:00 UTC",
+   "price": 0.02290000021457672,
+   "pick_utc": "2026-12-27 09:06:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 09:08:00 UTC",
+   "price": 0.02290000021457672,
+   "pick_utc": "2026-12-27 09:07:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 19:42:00 UTC",
+   "price": 0.02256999909877777,
+   "pick_utc": "2026-12-27 13:54:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 19:42:00 UTC",
+   "price": 0.02256999909877777,
+   "pick_utc": "2026-12-27 13:55:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 19:42:00 UTC",
+   "price": 0.02256999909877777,
+   "pick_utc": "2026-12-27 13:56:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 19:42:00 UTC",
+   "price": 0.02256999909877777,
+   "pick_utc": "2026-12-27 13:57:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 19:42:00 UTC",
+   "price": 0.02256999909877777,
+   "pick_utc": "2026-12-27 13:58:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 15:40:00 UTC",
+   "price": 0.02199999988079071,
+   "pick_utc": "2026-12-27 15:39:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 15:41:00 UTC",
+   "price": 0.02199999988079071,
+   "pick_utc": "2026-12-27 15:40:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 15:42:00 UTC",
+   "price": 0.02199999988079071,
+   "pick_utc": "2026-12-27 15:41:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 15:43:00 UTC",
+   "price": 0.02199999988079071,
+   "pick_utc": "2026-12-27 15:42:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 15:44:00 UTC",
+   "price": 0.02199999988079071,
+   "pick_utc": "2026-12-27 15:43:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 15:45:00 UTC",
+   "price": 0.02199999988079071,
+   "pick_utc": "2026-12-27 15:44:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 15:46:00 UTC",
+   "price": 0.02199999988079071,
+   "pick_utc": "2026-12-27 15:45:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 15:47:00 UTC",
+   "price": 0.02199999988079071,
+   "pick_utc": "2026-12-27 15:46:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 15:48:00 UTC",
+   "price": 0.02199999988079071,
+   "pick_utc": "2026-12-27 15:47:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 15:49:00 UTC",
+   "price": 0.02199999988079071,
+   "pick_utc": "2026-12-27 15:48:00 UTC",
+   "needed_pct": 0.05
+  },
+  {
+   "pair": "PNUT/USD",
+   "push_utc": "2026-12-27 15:50:00 UTC",
+   "price": 0.02199999988079071,
+   "pick_utc": "2026-12-27 15:49:00 UTC",
+   "needed_pct": 0.05
+  }
+ ],
+ "paper": true,
+ "sent": false,
+ "phone_push": false
+}
