@@ -1292,6 +1292,15 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         _SHM.append(shm)
         W[k] = np.ndarray(sp["shape"], dtype=np.dtype(sp["dtype"]), buffer=shm.buf)
     _W = W
+    _dials_eff = {k: dict(v) for k, v in CHAMPION_SPLIT_DIALS.items()}
+    _cw = live_consts.get("champ_wait_min")
+    _cs = live_consts.get("champ_step_pct")
+    if _cw is not None or _cs is not None:
+        for _dk in _dials_eff:
+            if _cw is not None:
+                _dials_eff[_dk]["wait_min"] = int(_cw)
+            if _cs is not None:
+                _dials_eff[_dk]["step_pct"] = float(_cs)
     _META = {
         "events_by_t": {int(k): v for k, v in meta_events.items()},
         "regime_by_g": {int(k): v for k, v in regime_by_g.items()},
@@ -1307,9 +1316,11 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
             int(k): v for k, v in (live_consts.get("champion_active_by_g") or {}).items()
         },
         "champion_schedule": list(live_consts.get("champion_schedule") or []),
-        "champion_split_dials": {k: dict(v) for k, v in CHAMPION_SPLIT_DIALS.items()},
+        "champion_split_dials": _dials_eff,
         "racer_by_t": dict(live_consts.get("racer_by_t") or {}),
         "exit_mode": str(live_consts.get("exit_mode") or "A"),
+        "no_guard": bool(live_consts.get("no_guard")),
+        "no_racer_entries": bool(live_consts.get("no_racer_entries")),
     }
     _META["champion_schedule_ts"] = [int(w.get("ts") or 0)
                                      for w in _META["champion_schedule"]]
@@ -1401,10 +1412,16 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
                 if isinstance(diag, dict):
                     diag.clear(); diag.update(ok=True, cached=True)
                 return None
+            _tkey = (int(ci), int(idx))
+            if _tkey in _trend_cache:
+                if isinstance(diag, dict):
+                    diag.clear(); diag.update(ok=True, cached=True)
+                return _trend_cache[_tkey]
             # unknown 0 or exit 2/3: call the live path; store non-exit only
             res = _orig_trend_exit(pos, live, trend_exchange=trend_exchange, diag=diag)
             if code == 0 and isinstance(diag, dict) and diag.get("ok") and not res:
                 arr[ci, idx] = 1
+                _trend_cache[_tkey] = None
             return res
         res = _orig_trend_exit(pos, live, trend_exchange=trend_exchange, diag=diag)
         return res
@@ -1608,6 +1625,8 @@ def _twin_guard_gate(st, P, cash, ts_sec):
     The state is the twin's OWN in-memory guard state (st['_sg_state']),
     fed only by the twin's simulated closes. It never reads or writes the
     live survival_guard_state.json."""
+    if _META.get("no_guard"):
+        return {"blocked": False, "size_multiplier": 1.0}
     import survival_guard as sg
     try:
         g = sg.Guard(cfg=None, path=None, state=st.get("_sg_state"))
@@ -1622,6 +1641,8 @@ def _twin_guard_gate(st, P, cash, ts_sec):
 
 def _twin_guard_record_close(st, P, net, cash, ts_sec):
     """Feed one simulated close into the twin-local survival guard."""
+    if _META.get("no_guard"):
+        return
     import survival_guard as sg
     try:
         g = sg.Guard(cfg=None, path=None, state=st.get("_sg_state"))
@@ -1633,8 +1654,8 @@ def _twin_guard_record_close(st, P, net, cash, ts_sec):
         pass
 
 
-def _twin_guard_apply_size(pos, mult):
-    """Apply the guard's probe multiplier to a just-opened position."""
+def _twin_guard_apply_size(pos, mult, tier=None):
+    """Apply the guard's probe multiplier, then the hard slot cap."""
     try:
         m = float(mult or 1.0)
         if isinstance(pos, dict) and m != 1.0:
@@ -1643,6 +1664,67 @@ def _twin_guard_apply_size(pos, mult):
             pos["survival_guard_mult"] = m
     except Exception:
         pass
+    if tier is not None:
+        _twin_apply_slot_cap(pos, tier)
+
+
+def _twin_apply_slot_cap(pos, tier):
+    """Hard per-ticket cap at the tier slot_usd after every multiplier."""
+    try:
+        if not isinstance(pos, dict):
+            return
+        t = tier if isinstance(tier, dict) else {}
+        slot = float(t.get("slot_usd") or t.get("start") or
+                     pos.get("slot_usd") or 0.0)
+        n = float(pos.get("notional") or 0.0)
+        if slot > 0.0 and n > slot + 1e-9:
+            ratio = slot / n
+            pos["slot_cap_before"] = n
+            pos["notional"] = slot
+            if pos.get("risk_usd") is not None:
+                pos["risk_usd"] = float(pos.get("risk_usd") or 0.0) * ratio
+            pos["slot_cap_clipped"] = True
+    except Exception:
+        pass
+
+
+def _twin_placeholder_sig(sig_px, close_px):
+    """True when a stored signal price is a placeholder against the bar close."""
+    try:
+        sp = float(sig_px); cp = float(close_px)
+        if cp <= 0.0:
+            return False
+        if sp <= 0.0:
+            return True
+        r = sp / cp
+        return r < 0.5 or r > 2.0
+    except Exception:
+        return False
+
+
+def _placeholder_cache_audit(meta, C):
+    """Count cached pushed records whose stored price is a placeholder."""
+    n = 0
+    sources = Counter()
+    examples = []
+    for r in meta.get("push_records") or []:
+        if r.get("outcome") != "pushed":
+            continue
+        try:
+            ci = int(r["ci"]); g = int(r["push_g"])
+            px = float(r.get("push_price") or 0.0)
+            cl = float(C[ci, g])
+        except Exception:
+            continue
+        if _twin_placeholder_sig(px, cl):
+            n += 1
+            sources[str(r.get("source"))] += 1
+            if len(examples) < 5:
+                examples.append({"pair": r.get("pair"), "push_g": g,
+                                 "push_price": px, "bar_close": cl,
+                                 "source": r.get("source")})
+    return {"placeholder_push_records": n,
+            "by_source": dict(sources), "examples": examples}
 
 
 def _tick_paper_picks(st, j, idx_map, base_global, ts_base):
@@ -1725,7 +1807,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     now = float(ts_bar + 60)
     g = _global_of(j, idx_map, base_global)
     events = _META["events_by_t"].get(int(g)) or []
-    racer_sigs = (_META.get("racer_by_t") or {}).get(str(int(g))) or []
+    racer_sigs = [] if _META.get("no_racer_entries") else ((_META.get("racer_by_t") or {}).get(str(int(g))) or [])
     champ_enabled = bool(_META.get("champion_path_enabled"))
     proven_only = bool(_META.get("proven_picks_only"))
     # ITEM 3 (Dec 30): same master cooldown no-buy read as live racer.
@@ -1792,7 +1874,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                             _count_entry(reg, champ_trade=True, source="champion")
                             if st.get("open"):
                                 _cp_pos = st["open"][-1]
-                                _twin_guard_apply_size(_cp_pos, _sg_mult)
+                                _twin_guard_apply_size(_cp_pos, _sg_mult, tier)
                                 _cp_pos["_source"] = "champion"
                                 _cp_pos["_cash_before"] = float(st["_cash"])
                                 _cp_doc = cp.get("champion") or {}
@@ -1807,6 +1889,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                                     _cwr = (_cw / _ct) if _ct > 0 else 0.5
                                     _fac = 0.5 if _cwr < 0.40 else (1.5 if _cwr >= 0.60 else 1.0)
                                     _cp_pos["notional"] = float(_cp_pos["notional"]) * _fac
+                                    _twin_apply_slot_cap(_cp_pos, tier)
                                     counters["d_size_mult_" + str(_fac).replace(".", "_")] = \
                                         counters.get("d_size_mult_" + str(_fac).replace(".", "_"), 0) + 1
                         else:
@@ -1838,9 +1921,14 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
             bar = (ts_bar, float(_META["O"][ci, g]), float(_META["H"][ci, g]),
                    float(_META["L"][ci, g]), float(_META["C"][ci, g]),
                    float(_META["V"][ci, g]))
+            _sig_px = float(sig_px)
+            _fill_px = float(bar[4])  # real bar close, never the signal price
+            _ph = _twin_placeholder_sig(_sig_px, _fill_px)
+            if _ph:
+                counters["placeholder_signal_events_seen"] = counters.get("placeholder_signal_events_seen", 0) + 1
             pending = {
-                "pair": dbp, "signal_ts": ts_bar, "signal_px": float(sig_px),
-                "strength": float(strength), "trigger_px": float(sig_px),
+                "pair": dbp, "signal_ts": ts_bar, "signal_px": _fill_px,
+                "strength": float(strength), "trigger_px": _fill_px,
                 "expires_ts": ts_bar, "entry_at_close": True,
             }
             ok = rl._open_position(st, pending, bar, cfg, profile, tier_key,
@@ -1849,11 +1937,17 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 entered = True
                 _count_entry(reg, pre_1227_push=_pre1227, source="push")
                 if st.get("open"):
-                    _twin_guard_apply_size(st["open"][-1], _sg_mult)
-                    st["open"][-1]["_source"] = "push"
-                    st["open"][-1]["_cash_before"] = float(st["_cash"])
+                    _twin_guard_apply_size(st["open"][-1], _sg_mult, tier)
+                    _pos = st["open"][-1]
+                    _pos["signal_px"] = _sig_px
+                    _pos["entry_fill_source"] = "bar_close"
+                    _pos["_source"] = "push"
+                    _pos["_cash_before"] = float(st["_cash"])
+                    if _ph:
+                        _pos["placeholder_signal_price"] = True
+                        counters["placeholder_price_entries"] = counters.get("placeholder_price_entries", 0) + 1
                     if _pre1227:
-                        st["open"][-1]["_pre_1227_push"] = True
+                        _pos["_pre_1227_push"] = True
                 break
             else:
                 counters["entry_rejected"] = counters.get("entry_rejected", 0) + 1
@@ -1871,18 +1965,29 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
             _rbar = (ts_bar, float(_META["O"][_rci, g]), float(_META["H"][_rci, g]),
                      float(_META["L"][_rci, g]), float(_META["C"][_rci, g]),
                      float(_META["V"][_rci, g]))
+            _rsig_px = float(_rpx)
+            _rfill_px = float(_rbar[4])  # real bar close, never the signal price
+            _rph = _twin_placeholder_sig(_rsig_px, _rfill_px)
+            if _rph:
+                counters["placeholder_signal_events_seen"] = counters.get("placeholder_signal_events_seen", 0) + 1
             _rpending = {
-                "pair": _rdbp, "signal_ts": ts_bar, "signal_px": float(_rpx),
-                "strength": float(_rstg), "trigger_px": float(_rpx),
+                "pair": _rdbp, "signal_ts": ts_bar, "signal_px": _rfill_px,
+                "strength": float(_rstg), "trigger_px": _rfill_px,
                 "expires_ts": ts_bar, "entry_at_close": True,
             }
             if rl._open_position(st, _rpending, _rbar, cfg, profile, tier_key,
                                  tier, account, spreads, now):
                 entered = True
                 _count_entry(reg, source="racer")
-                _twin_guard_apply_size(st["open"][-1], _sg_mult)
-                st["open"][-1]["_source"] = "racer"
-                st["open"][-1]["_cash_before"] = float(st["_cash"])
+                _twin_guard_apply_size(st["open"][-1], _sg_mult, tier)
+                _rpos = st["open"][-1]
+                _rpos["signal_px"] = _rsig_px
+                _rpos["entry_fill_source"] = "bar_close"
+                _rpos["_source"] = "racer"
+                _rpos["_cash_before"] = float(st["_cash"])
+                if _rph:
+                    _rpos["placeholder_signal_price"] = True
+                    counters["placeholder_price_entries"] = counters.get("placeholder_price_entries", 0) + 1
                 counters["racer_entries_filled"] = counters.get("racer_entries_filled", 0) + 1
                 break
             else:
@@ -2426,7 +2531,7 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
             _champ_loc = [int(g - base_global) for g in _META.get("champion_active_by_g") or {}
                           if int(start_j) <= int(g - base_global) < int(end_j)]
             event_local = sorted(set(event_local) | set(_champ_loc))
-        if _META.get("racer_by_t"):
+        if _META.get("racer_by_t") and not _META.get("no_racer_entries"):
             _racer_loc = [int(g) for g in _META.get("racer_by_t") or {}
                           if int(start_j) <= int(g) < int(end_j)]
             event_local = sorted(set(event_local) | set(_racer_loc))
@@ -2470,7 +2575,7 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
                 # live scan checks new signals on the same bar after an exit
                 g_now = _global_of(j, idx_map, base_global)
                 if (_META["events_by_t"].get(int(g_now))
-                        or ((_META.get("racer_by_t") or {}).get(str(int(g_now))))
+                        or ((not _META.get("no_racer_entries")) and ((_META.get("racer_by_t") or {}).get(str(int(g_now)))))
                         or (_META.get("champion_path_enabled")
                             and int(g_now) in (_META.get("champion_active_by_g") or {}))):
                     _step_flat_entries(st, None, j, idx_map, base_global,
@@ -2497,12 +2602,12 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
             # process this minute (may create a pick if event here)
             if use_events and idx_map is None:
                 g = _global_of(j, idx_map, base_global)
-                ev_here = bool(_META["events_by_t"].get(int(g))) or bool((_META.get("racer_by_t") or {}).get(str(int(g)))) or (
+                ev_here = bool(_META["events_by_t"].get(int(g))) or ((not _META.get("no_racer_entries")) and bool((_META.get("racer_by_t") or {}).get(str(int(g))))) or (
                     bool(_META.get("champion_path_enabled"))
                     and int(g) in (_META.get("champion_active_by_g") or {}))
             elif use_events and idx_map is not None:
                 _gg = _global_of(j, idx_map, base_global)
-                ev_here = bool(_META["events_by_t"].get(int(_gg))) or bool((_META.get("racer_by_t") or {}).get(str(int(_gg)))) or (
+                ev_here = bool(_META["events_by_t"].get(int(_gg))) or ((not _META.get("no_racer_entries")) and bool((_META.get("racer_by_t") or {}).get(str(int(_gg))))) or (
                     bool(_META.get("champion_path_enabled"))
                     and int(_gg) in (_META.get("champion_active_by_g") or {}))
             else:
@@ -2565,7 +2670,7 @@ def _events_local_original(st, end, base_global):
     if _META.get("champion_path_enabled"):
         out += [int(g - base_global) for g in _META.get("champion_active_by_g") or {}
                 if int(st) <= int(g - base_global) < int(end)]
-    if _META.get("racer_by_t"):
+    if _META.get("racer_by_t") and not _META.get("no_racer_entries"):
         out += [int(g) - base_global for g in _META.get("racer_by_t") or {}
                 if int(st) <= int(g) - base_global < int(end)]
     return sorted(set(out))
@@ -2577,7 +2682,7 @@ def _events_local_extension():
     if _META.get("champion_path_enabled"):
         out += [int(g - _META["T"]) for g in _META.get("champion_active_by_g") or {}
                 if int(g) >= _META["T"]]
-    if _META.get("racer_by_t"):
+    if _META.get("racer_by_t") and not _META.get("no_racer_entries"):
         out += [int(g) - _META["T"] for g in _META.get("racer_by_t") or {}
                 if int(g) >= _META["T"]]
     return sorted(set(out))
@@ -2599,7 +2704,7 @@ def _day_events_bootstrap(allowed, days):
             if lj < allowed:
                 out.append(int(lj))
     # Racer signal minutes are live scan minutes; map them onto bootstrap days.
-    for _g in (_META.get("racer_by_t") or {}):
+    for _g in ({} if _META.get("no_racer_entries") else (_META.get("racer_by_t") or {})):
         _d, _m = divmod(int(_g), 1440)
         if _d >= N_BLOCK_STARTS + BLOCK_DAYS or _d * 1440 >= _META["T"]:
             continue
@@ -2641,6 +2746,9 @@ def worker_deterministic(task):
 def worker_det_pair(task):
     """Deterministic original + real extension in one task."""
     try:
+        if os.environ.get("TWIN_DEBUG_STACK"):
+            import faulthandler as _fh
+            _fh.dump_traceback_later(8, repeat=True)
         tier_key, start_day = task[0], task[1]
         P = _META["P"]
         st = _new_racer_state(P)
@@ -2801,6 +2909,235 @@ def worker_bootstrap_group(task):
     except Exception:
         return {"outcome": "error", "error": traceback.format_exc(),
                 "tier": task[0], "path": task[1], **flags()}
+
+
+def worker_funded_account(task):
+    """One funded account from principal P over the real tape from start day.
+
+    Policy A: fixed floor 0.97*P, +24% of P win line over the current cycle
+    baseline, withdraw 12% of P gross (9.6% net) at each win, keep going.
+    """
+    try:
+        if os.environ.get("TWIN_DEBUG_FUNDED"):
+            import faulthandler as _fh
+            _fh.dump_traceback_later(10, repeat=True)
+        tier_key, start_day = task[0], int(task[1])
+        P = float(_META["P"])
+        floor = P * 0.97
+        _META["floor"] = floor
+        _META["target"] = P * 1.24
+        st = _new_racer_state(P)
+        counters = {}
+        paychecks = []
+        cur_j = int(start_day) * 1440
+        outcome = "unresolved"
+        last_j = cur_j
+        start_ts = int(base.START_TS)
+        while cur_j < T:
+            if os.environ.get("TWIN_DEBUG_FUNDED"):
+                print("DBG funded", tier_key, start_day, "run_window from", cur_j, "cash", st.get("_cash"), "target", _META.get("target"), flush=True)
+            res = run_window(st, cur_j, T, None, 0, start_ts,
+                             use_events=True, counters=counters)
+            if os.environ.get("TWIN_DEBUG_FUNDED"):
+                print("DBG funded result", res.get("outcome"), res.get("end_idx"), res.get("balance"), flush=True)
+            out = str(res.get("outcome") or "unresolved")
+            last_j = int(res.get("end_idx") or cur_j)
+            if out == "target":
+                import contest_account as ca
+                bal = float(res.get("balance") or st.get("_cash") or 0.0)
+                plan = ca.funded_payout_plan(P, bal, len(paychecks), "A",
+                                             tier=tier_key)
+                end_j = int(res.get("end_idx") or cur_j)
+                day_n = (end_j - int(start_day) * 1440) / 1440.0
+                paychecks.append({
+                    "n": len(paychecks) + 1,
+                    "day_from_funded_start": round(day_n, 6),
+                    "day_gap_from_prev": (round(day_n - paychecks[-1]["day_from_funded_start"], 6)
+                                          if paychecks else round(day_n, 6)),
+                    "balance_before": round(bal, 4),
+                    "withdrawal_gross": float(plan["withdrawal_gross"]),
+                    "paycheck_net": float(plan["paycheck_net"]),
+                    "balance_after": float(plan["balance_after"]),
+                    "cycle_target_next": round(float(plan["balance_after"]) + P * 0.24, 4),
+                })
+                st["open"] = []
+                st["_cash"] = float(plan["balance_after"])
+                st["_champ_pending"] = None
+                _META["target"] = float(plan["balance_after"]) + P * 0.24
+                cur_j = end_j + 1
+                if cur_j >= T:
+                    outcome = "horizon"
+                    break
+                continue
+            if out == "loss":
+                outcome = "loss"
+                break
+            outcome = out
+            break
+        return {
+            "tier": tier_key, "start_day": int(start_day),
+            "outcome": outcome,
+            "days_alive": round(max(0.0, (last_j - int(start_day) * 1440) / 1440.0), 6),
+            "paychecks": len(paychecks),
+            "paycheck_rows": paychecks,
+            "total_net_usd": round(sum(p["paycheck_net"] for p in paychecks), 4),
+            "total_gross_usd": round(sum(p["withdrawal_gross"] for p in paychecks), 4),
+            "end_cash": round(float(st.get("_cash") or 0.0), 4),
+            "counters": {k: int(v) for k, v in counters.items()
+                         if isinstance(v, (int, float))},
+            **flags(),
+        }
+    except Exception:
+        return {"tier": task[0], "start_day": int(task[1]),
+                "outcome": "error", "error": traceback.format_exc(), **flags()}
+
+
+def _funded_tier_summary(rows, tier_key, principal):
+    n = len(rows)
+    pcs = [int(r.get("paychecks") or 0) for r in rows]
+    first_days = []
+    second_days = []
+    later = []
+    gaps_by_n = {}
+    for r in rows:
+        prs = r.get("paycheck_rows") or []
+        if prs:
+            d1 = float(prs[0]["day_from_funded_start"])
+            first_days.append(d1)
+            if len(prs) >= 2:
+                d2 = float(prs[1]["day_from_funded_start"])
+                second_days.append(d2)
+            for p in prs[1:]:
+                gaps_by_n.setdefault(int(p["n"]), []).append(
+                    float(p["day_gap_from_prev"]))
+    def _med(xs):
+        return round(float(statistics.median(xs)), 6) if xs else None
+    def _mean(xs):
+        return round(float(statistics.mean(xs)), 6) if xs else None
+    return {
+        "tier": tier_key, "principal_usd": round(float(principal), 2),
+        "funded_accounts": n,
+        "paychecks_total": int(sum(pcs)),
+        "paychecks_per_funded_account_mean": round(sum(pcs) / n, 6) if n else None,
+        "paychecks_per_funded_account_median": _med(pcs),
+        "share_0_paychecks": round(sum(1 for x in pcs if x == 0) / n, 6) if n else None,
+        "share_1_paycheck": round(sum(1 for x in pcs if x == 1) / n, 6) if n else None,
+        "share_2plus_paychecks": round(sum(1 for x in pcs if x >= 2) / n, 6) if n else None,
+        "share_3plus_paychecks": round(sum(1 for x in pcs if x >= 3) / n, 6) if n else None,
+        "accounts_1plus": len([x for x in pcs if x >= 1]),
+        "accounts_2plus": len([x for x in pcs if x >= 2]),
+        "accounts_3plus": len([x for x in pcs if x >= 3]),
+        "loss_line_hits": sum(1 for r in rows if r.get("outcome") == "loss"),
+        "unresolved_at_tape_end": sum(1 for r in rows if r.get("outcome") in ("unresolved", "horizon")),
+        "errors": sum(1 for r in rows if r.get("outcome") == "error"),
+        "median_days_to_first_paycheck": _med(first_days),
+        "mean_days_to_first_paycheck": _mean(first_days),
+        "median_days_to_second_paycheck": _med(second_days),
+        "median_days_to_each_later_paycheck": {str(k): _med(v) for k, v in sorted(gaps_by_n.items())},
+        "median_interval_days_between_paychecks": {str(k): _med(v) for k, v in sorted(gaps_by_n.items())},
+        "total_net_paychecks_usd": round(sum(float(r.get("total_net_usd") or 0.0) for r in rows), 2),
+        "total_gross_paychecks_usd": round(sum(float(r.get("total_gross_usd") or 0.0) for r in rows), 2),
+        "policy": "A: 12% of principal gross/9.6% net at +24% of principal over cycle baseline; fixed floor 0.97*P; keep going",
+        **flags(),
+    }
+
+
+def run_funded_full(tiers, start_days, out_json, exit_mode="A",
+                    no_racer_entries=False, no_guard=False):
+    _check_gate()
+    import time as _time
+    t0 = _time.time()
+    z, meta, specs, handles = _setup_shared()
+    N0 = int(meta["N0"]); E = int(meta["E"]); _META_N0_GLOBAL[0] = N0
+    cost_summary, half_by_coin = load_cost_table()
+    prehistory = {CI[c]: meta["prehistory_hourly"].get(c, []) for c in COINS}
+    events = meta["events_by_t"]
+    regime_by_g = meta["regime_by_g"]
+    if start_days is None:
+        start_days = list(range(len(STARTS)))
+    rows_out = []
+    all_rows = {}
+    cache_root = tempfile.mkdtemp(prefix="twin_funded_caches_")
+    real_cache_path = os.path.join(cache_root, "real.dat")
+    persist_real = SB / "paper_twin_2026_12_29_trendcache_real.dat"
+    if persist_real.exists():
+        shutil.copyfile(persist_real, real_cache_path)
+    else:
+        with open(real_cache_path, "wb") as fh:
+            fh.truncate(len(COINS) * N0)
+    for tier_key in tiers:
+        lc = _live_consts(tier_key, half_by_coin)
+        lc["N0"] = N0; lc["E"] = E
+        lc["trend_cache_path"] = real_cache_path
+        lc["trend_cache_cap"] = N0
+        lc["proven_picks_only"] = False
+        lc["exit_mode"] = exit_mode
+        lc["no_guard"] = bool(no_guard)
+        lc["no_racer_entries"] = bool(no_racer_entries)
+        lc["champion_schedule"] = meta.get("champion_schedule") or []
+        tasks = [(tier_key, d) for d in sorted(start_days, reverse=True)]
+        print("FUNDED tier", tier_key, "exit", exit_mode, "starts", len(tasks), flush=True)
+        with tempfile.TemporaryDirectory(prefix=f"twin_funded_{tier_key}_") as td:
+            nw = min(NWORKERS, len(tasks))
+            subdirs = []
+            for wi in range(nw):
+                sd = os.path.join(td, f"w{wi}")
+                os.makedirs(sd, exist_ok=True)
+                subdirs.append(sd)
+            import multiprocessing as mp2
+            q = mp2.Queue()
+            for i in range(nw):
+                q.put(i)
+            rows = []
+            with mp2.Pool(processes=nw, initializer=_pool_init_worker,
+                          initargs=(specs, events, regime_by_g, prehistory,
+                                    subdirs, lc, q)) as pool:
+                for r in pool.imap_unordered(worker_funded_account, tasks, chunksize=1):
+                    rows.append(r)
+                    if r.get("outcome") == "error":
+                        print("ERROR funded", r.get("error"), flush=True)
+                    if len(rows) % 20 == 0:
+                        print("  funded", tier_key, len(rows), "/", len(tasks),
+                              "elapsed", round(_time.time() - t0, 1), flush=True)
+            rows.sort(key=lambda r: int(r.get("start_day") or 0))
+            principal = float(lc["cfg"]["tiers"][tier_key]["start"])
+            summ = _funded_tier_summary(rows, tier_key, principal)
+            rows_out.append(summ)
+            all_rows[tier_key] = rows
+            print("FUNDED DONE", tier_key, json.dumps({k: summ[k] for k in (
+                "funded_accounts", "paychecks_per_funded_account_mean",
+                "share_0_paychecks", "share_1_paycheck", "share_2plus_paychecks",
+                "median_days_to_first_paycheck", "median_days_to_second_paycheck")}),
+                "elapsed", round(_time.time() - t0, 1), flush=True)
+    _close_shared(handles)
+    try:
+        if os.path.exists(real_cache_path) and persist_real.parent.exists():
+            shutil.copyfile(real_cache_path, persist_real)
+    except Exception:
+        pass
+    shutil.rmtree(cache_root, ignore_errors=True)
+    out = {
+        "created_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "run_wall_seconds": round(_time.time() - t0, 2),
+        "mode": "funded_stage_policy_A_clean_twin",
+        "exit_mode": exit_mode,
+        "no_racer_entries": bool(no_racer_entries),
+        "candidate_overrides": {
+            "slots": os.environ.get("TWIN_SLOTS_OVERRIDE"),
+            "slot_usd": os.environ.get("TWIN_SLOT_USD_OVERRIDE"),
+            "size_frac": os.environ.get("TWIN_SIZE_FRAC_OVERRIDE"),
+            "stop": os.environ.get("TWIN_STOP_OVERRIDE"),
+        },
+        "tiers": list(tiers),
+        "start_days_run": list(start_days),
+        "funded_summaries": rows_out,
+        "per_tier_accounts": all_rows,
+        **flags(),
+    }
+    out_json = Path(out_json)
+    out_json.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print("FUNDED WROTE", out_json, flush=True)
+    return out
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -2977,10 +3314,11 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                     bar = (ts_bar, float(O_arr[_ci, j]), float(H_arr[_ci, j]),
                            float(L_arr[_ci, j]), float(C_arr[_ci, j]),
                            float(V_arr[_ci, j]))
+                    _fill_px = float(bar[4])  # real bar close, never the signal price
                     pending = {"pair": c, "signal_ts": ts_bar,
-                               "signal_px": float(p["push_price"]),
+                               "signal_px": _fill_px,
                                "strength": float(p["strength"]),
-                               "trigger_px": float(p["push_price"]),
+                               "trigger_px": _fill_px,
                                "expires_ts": ts_bar, "entry_at_close": True}
                     _sg_gate = _twin_guard_gate(st, P, float(st.get("_cash") or P), ts_bar + 60)
                     account["_survival_guard_gate"] = _sg_gate
@@ -2991,7 +3329,7 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                     if rl._open_position(st, pending, bar, cfg, profile, tier_key,
                                          tier, account, spreads, now):
                         pos = st["open"][-1]
-                        _twin_guard_apply_size(pos, float(_sg_gate.get("size_multiplier") or 1.0))
+                        _twin_guard_apply_size(pos, float(_sg_gate.get("size_multiplier") or 1.0), _META["tier"])
                         log.append(("entry", int(j), {
                             "pair": pos["pair"], "notional": float(pos["notional"]),
                             "goal": float(pos["setting"].get("goal")),
@@ -3023,14 +3361,15 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                         bar = (ts_bar, float(O_arr[_rci, j]), float(H_arr[_rci, j]),
                                float(L_arr[_rci, j]), float(C_arr[_rci, j]),
                                float(V_arr[_rci, j]))
+                        _rfill_px = float(bar[4])  # real bar close, never the signal price
                         pending = {"pair": c, "signal_ts": ts_bar,
-                                   "signal_px": float(_rpx), "strength": float(_rstg),
-                                   "trigger_px": float(_rpx), "expires_ts": ts_bar,
+                                   "signal_px": _rfill_px, "strength": float(_rstg),
+                                   "trigger_px": _rfill_px, "expires_ts": ts_bar,
                                    "entry_at_close": True}
                         if rl._open_position(st, pending, bar, cfg, profile, tier_key,
                                              tier, account, spreads, now):
                             pos = st["open"][-1]
-                            _twin_guard_apply_size(pos, float(_sg_gate.get("size_multiplier") or 1.0))
+                            _twin_guard_apply_size(pos, float(_sg_gate.get("size_multiplier") or 1.0), _META["tier"])
                             log.append(("entry", int(j), {
                                 "pair": pos["pair"], "notional": float(pos["notional"]),
                                 "goal": float(pos["setting"].get("goal")),
@@ -3115,15 +3454,16 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                     bar = (ts_bar, float(_META["O"][ci, g]), float(_META["H"][ci, g]),
                            float(_META["L"][ci, g]), float(_META["C"][ci, g]),
                            float(_META["V"][ci, g]))
+                    _fill_px = float(bar[4])  # real bar close, never the signal price
                     pending = {"pair": c, "signal_ts": ts_bar,
-                               "signal_px": float(sig_px),
-                               "strength": float(strength), "trigger_px": float(sig_px),
+                               "signal_px": _fill_px,
+                               "strength": float(strength), "trigger_px": _fill_px,
                                "expires_ts": ts_bar, "entry_at_close": True}
                     if rl._open_position(st, pending, bar, _META["cfg"], profile,
                                          _META["tier_key"], _META["tier"],
                                          account, _META["spreads"], float(ts_bar + 60)):
                         pos = st["open"][-1]
-                        _twin_guard_apply_size(pos, _sg_mult)
+                        _twin_guard_apply_size(pos, _sg_mult, _META["tier"])
                         log.append(("entry", int(j), {
                             "pair": pos["pair"], "notional": float(pos["notional"]),
                             "goal": float(pos["setting"].get("goal")),
@@ -3161,15 +3501,16 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                         bar = (ts_bar, float(_META["O"][_rci, g]), float(_META["H"][_rci, g]),
                                float(_META["L"][_rci, g]), float(_META["C"][_rci, g]),
                                float(_META["V"][_rci, g]))
+                        _rfill_px = float(bar[4])  # real bar close, never the signal price
                         pending = {"pair": c, "signal_ts": ts_bar,
-                                   "signal_px": float(_rpx), "strength": float(_rstg),
-                                   "trigger_px": float(_rpx), "expires_ts": ts_bar,
+                                   "signal_px": _rfill_px, "strength": float(_rstg),
+                                   "trigger_px": _rfill_px, "expires_ts": ts_bar,
                                    "entry_at_close": True}
                         if rl._open_position(st, pending, bar, _META["cfg"], profile,
                                              _META["tier_key"], _META["tier"],
                                              account, _META["spreads"], now):
                             pos = st["open"][-1]
-                            _twin_guard_apply_size(pos, float(_sg_gate.get("size_multiplier") or 1.0))
+                            _twin_guard_apply_size(pos, float(_sg_gate.get("size_multiplier") or 1.0), _META["tier"])
                             log.append(("entry", int(j), {
                                 "pair": pos["pair"], "notional": float(pos["notional"]),
                                 "goal": float(pos["setting"].get("goal")),
@@ -3295,7 +3636,18 @@ def _close_shared(handles):
 
 def _live_consts(tier_key, half_by_coin):
     cfg = load_live_config()
+    cfg = json.loads(json.dumps(cfg))
     setting = cfg["active_setting"]
+    # Optional paper-study overrides (default off; env only).
+    _tc = cfg["tiers"][tier_key]
+    if os.environ.get("TWIN_SLOTS_OVERRIDE"):
+        _tc["slots"] = int(os.environ["TWIN_SLOTS_OVERRIDE"])
+    if os.environ.get("TWIN_SLOT_USD_OVERRIDE"):
+        _tc["slot_usd"] = float(os.environ["TWIN_SLOT_USD_OVERRIDE"])
+    if os.environ.get("TWIN_SIZE_FRAC_OVERRIDE"):
+        _tc["size_frac"] = float(os.environ["TWIN_SIZE_FRAC_OVERRIDE"])
+    if os.environ.get("TWIN_STOP_OVERRIDE"):
+        setting["stop"] = float(os.environ["TWIN_STOP_OVERRIDE"])
     # rule hash / suspension via live helper
     sys.path.insert(0, str(LIVE))
     import racer_live as rl
@@ -4017,7 +4369,8 @@ def merge_shards(shard_paths, out_json, report_path=None, compare_json=None):
 
 
 def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=None,
-             cushion_frac=None, proven_picks_only=None, exit_mode=None, start_days=None):
+             cushion_frac=None, proven_picks_only=None, exit_mode=None, start_days=None,
+             no_guard=False, no_racer_entries=False, champ_wait_min=None, champ_step_pct=None):
     check = _check_gate()
     tiers = list(TIERS if tiers is None else tiers)
     paths = sorted(set(int(x) for x in (ALL_PATHS if paths is None else paths)))
@@ -4038,6 +4391,23 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     exit_mode = str(exit_mode or os.environ.get("TWIN_EXIT_MODE", "A")).upper()
     if exit_mode not in ("A", "B", "C", "D", "E"):
         raise RuntimeError(f"bad exit mode: {exit_mode}")
+    no_guard = bool(no_guard)
+    no_racer_entries = bool(no_racer_entries)
+    if champ_wait_min is not None:
+        champ_wait_min = int(champ_wait_min)
+        if champ_wait_min < 0:
+            raise RuntimeError(f"bad champ_wait_min: {champ_wait_min}")
+    if champ_step_pct is not None:
+        champ_step_pct = float(champ_step_pct)
+        if champ_step_pct < 0:
+            raise RuntimeError(f"bad champ_step_pct: {champ_step_pct}")
+    _eff_dials = {k: dict(v) for k, v in CHAMPION_SPLIT_DIALS.items()}
+    if champ_wait_min is not None or champ_step_pct is not None:
+        for _dk in _eff_dials:
+            if champ_wait_min is not None:
+                _eff_dials[_dk]["wait_min"] = champ_wait_min
+            if champ_step_pct is not None:
+                _eff_dials[_dk]["step_pct"] = champ_step_pct
     proven_picks_only = bool(proven_picks_only) if proven_picks_only is not None else False
     if start_days is not None:
         start_days = sorted(set(int(x) for x in start_days))
@@ -4092,6 +4462,10 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         lc["trend_cache_cap"] = N0
         lc["proven_picks_only"] = proven_picks_only
         lc["exit_mode"] = exit_mode
+        lc["no_guard"] = no_guard
+        lc["no_racer_entries"] = no_racer_entries
+        lc["champ_wait_min"] = champ_wait_min
+        lc["champ_step_pct"] = champ_step_pct
         lc["champion_schedule"] = meta.get("champion_schedule") or []
         print("FULL tier", tier_key, "exit_mode", exit_mode, "start", round(time.time() - t0, 1), flush=True)
         with tempfile.TemporaryDirectory(prefix=f"twin_{tier_key}_") as td:
@@ -4199,6 +4573,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                 pass_days = []
                 in_tape_pass_days = []
                 ext_pass_days = []
+                loss_days = []
+                unresolved_days = []
                 passes = losses = cap_unres = 0
                 for d in start_days:
                     r = det_by_day.get(d)
@@ -4214,6 +4590,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                             ext_pass_days.append(float(r["days"]))
                     elif r["outcome"] == "loss":
                         losses += 1
+                        loss_days.append(float(r.get("days") or 0.0))
                     else:
                         # find bootstrap result for this day/path
                         br = next((b for b in boot_results
@@ -4227,8 +4604,10 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                             ext_pass_days.append(float(br["days_total"]))
                         elif br["outcome"] == "loss":
                             losses += 1
+                            loss_days.append(float(br.get("days_total") or br.get("days") or 0.0))
                         else:
                             cap_unres += 1
+                            unresolved_days.append(float(br.get("days_total") or 0.0))
                 n = len(start_days)
                 pshare = passes / n if n else 0.0
                 loss_share = losses / n if n else 0.0
@@ -4281,6 +4660,9 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                     "median_days_to_pass_extended": round(med_ext, 6) if med_ext is not None else None,
                     "mean_days_to_pass_extended": round(mean_ext, 6) if mean_ext is not None else None,
                     "flagged_cap_unresolved_over_1pct": bool(cap_share > 0.01),
+                    "pass_days_all": [round(x, 4) for x in pass_days],
+                    "loss_days_all": [round(x, 4) for x in loss_days],
+                    "unresolved_days_all": [round(x, 4) for x in unresolved_days],
                     **flags(),
                 }
                 path_rows.append(path_row)
@@ -4299,11 +4681,28 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                   "elapsed", round(time.time() - t0, 1), flush=True)
     pass
     _close_shared(handles)
+    try:
+        if os.path.exists(real_cache_path) and persist_real.parent.exists():
+            shutil.copyfile(real_cache_path, persist_real)
+    except Exception:
+        pass
     shutil.rmtree(cache_root, ignore_errors=True)
 
     prior_settled_local = prior_settled
     ladder_paths, summary, tier_summaries = _build_ladder_summary(
         detail_rows, tiers, paths, prior_solved, None)
+    try:
+        _ph = _placeholder_cache_audit(meta, z["C"])
+    except Exception:
+        _ph = {"placeholder_push_records": None}
+    _ph["placeholder_price_entries_by_tier"] = {
+        tk: int((tier_counters.get(tk) or {}).get("placeholder_price_entries", 0))
+        for tk in tiers}
+    _ph["placeholder_signal_events_seen_by_tier"] = {
+        tk: int((tier_counters.get(tk) or {}).get("placeholder_signal_events_seen", 0))
+        for tk in tiers}
+    _ph["entry_fill_rule"] = "real 1m bar close for push/racer; placeholder signal price never used as fill"
+    summary["placeholder_price_audit"] = _ph
     summary["start_days_run"] = list(start_days)
     summary["starts_per_tier"] = len(start_days)
     for _tk in tiers:
@@ -4406,7 +4805,18 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         "cost": cost_summary,
         "single_tier": (list(tiers)[0] if len(tiers) == 1 else None),
         "start_days_run": list(start_days),
-        "champion_split_dials": {k: dict(v) for k, v in CHAMPION_SPLIT_DIALS.items()},
+        "candidate_overrides": {
+            "slots": os.environ.get("TWIN_SLOTS_OVERRIDE"),
+            "slot_usd": os.environ.get("TWIN_SLOT_USD_OVERRIDE"),
+            "size_frac": os.environ.get("TWIN_SIZE_FRAC_OVERRIDE"),
+            "stop": os.environ.get("TWIN_STOP_OVERRIDE"),
+        },
+        "placeholder_price_audit": _ph,
+        "no_guard": no_guard,
+        "no_racer_entries": no_racer_entries,
+        "champ_wait_min_override": champ_wait_min,
+        "champ_step_pct_override": champ_step_pct,
+        "champion_split_dials": _eff_dials,
         "per_tier_paths": detail_rows,
         "ladder_paths": ladder_paths,
         "summary": summary,
@@ -4449,7 +4859,12 @@ def main():
     ap.add_argument("--cushion-frac", type=float, default=None)
     ap.add_argument("--proven-picks-only", action="store_true")
     ap.add_argument("--exit-mode", default=None, choices=["A", "B", "C", "D", "E"])
-    ap.add_argument("--one-tier", default=None, help="run one tier only, e.g. 1k")
+    ap.add_argument("--no-guard", action="store_true", help="disable twin-local survival guard gate")
+    ap.add_argument("--no-racer-entries", action="store_true", help="disable racer entries (push/champion unchanged)")
+    ap.add_argument("--champ-wait-min", type=int, default=None, help="override champion split wait_min for all tiers")
+    ap.add_argument("--champ-step-pct", type=float, default=None, help="override champion split step_pct for all tiers")
+    ap.add_argument("--one-tier", default=None, help="run one tier only, e.g. 10k")
+    ap.add_argument("--funded-run", action="store_true", help="run funded-stage Policy A cohort on clean twin")
     ap.add_argument("--start-days", default=None, help="comma list of start-day indexes for a short proof run")
     ap.add_argument("--out-json", default=None)
     ap.add_argument("--merge", nargs="+", default=None)
@@ -4461,6 +4876,19 @@ def main():
     if args.check:
         run_check()
     try:
+        if args.funded_run:
+            if args.one_tier:
+                _ftiers = [args.one_tier.strip()]
+            else:
+                _ftiers = [x.strip() for x in args.tiers.split(',')] if args.tiers else list(TIERS)
+            _fpaths_dummy = None
+            _fsd = ([int(x.strip()) for x in args.start_days.split(',')]
+                    if args.start_days else None)
+            _fout = Path(args.out_json) if args.out_json else (SB / "paper_twin_funded_2026_12_30.json")
+            run_funded_full(_ftiers, _fsd, _fout,
+                            exit_mode=(args.exit_mode or os.environ.get("TWIN_EXIT_MODE", "A")),
+                            no_racer_entries=bool(args.no_racer_entries),
+                            no_guard=bool(args.no_guard))
         if args.run:
             if args.one_tier:
                 tiers = [args.one_tier.strip()]
@@ -4474,6 +4902,10 @@ def main():
                      cushion_frac=args.cushion_frac,
                      proven_picks_only=args.proven_picks_only,
                      exit_mode=args.exit_mode,
+                     no_guard=args.no_guard,
+                     no_racer_entries=args.no_racer_entries,
+                     champ_wait_min=args.champ_wait_min,
+                     champ_step_pct=args.champ_step_pct,
                      start_days=([int(x.strip()) for x in args.start_days.split(',')]
                                  if args.start_days else None))
         if args.merge:
@@ -4484,7 +4916,7 @@ def main():
     except RuntimeError as e:
         print("REFUSED:", e, file=sys.stderr)
         sys.exit(2)
-    if not (args.build_cache or args.check or args.run or args.merge):
+    if not (args.build_cache or args.check or args.run or args.merge or args.funded_run):
         print("use --build-cache, --check, --run or --merge")
 
 
