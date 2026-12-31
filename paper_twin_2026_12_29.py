@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import copy
 import gc
 import hashlib
 import json
@@ -824,7 +825,7 @@ def _champion_schedule_from_logs():
     return writes
 
 
-def build_cache():
+def build_cache(entry_model="push"):
     t0 = time.time()
     cfg = load_live_config()
     setting = cfg["active_setting"]
@@ -1093,7 +1094,9 @@ def build_cache():
         },
         "champion_schedule": champion_schedule,
         "champion_active_by_g": {str(k): v for k, v in sorted(champion_active_by_g.items())},
-        "entry_model": "push",
+        "entry_model": str(entry_model or "push"),
+        "entry_models_available": ["push", "popup"],
+        "entry_model_note": "events_by_t holds push entries; --entry popup builds pick-minute events from push_records at run time",
         "push_gate": "every real push in proven segments is a pushed record: pre-hold BUY popups at pick minute, S2 alert journal exact pushed rows, S2 popup explicit Push rows, S2 push_results Mover rows; unfilled alerts and scanner-log picks are not entered; old outside-overlay picks use _pick_timing_for(pair)[push_move_pct]",
         "push_ttl_seconds": int(float(bs._PENDING_BUY_TTL_S)),
         "push_minutes": len(events_by_t),
@@ -1448,6 +1451,8 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         "champion_split_dials": _dials_eff,
         "racer_by_t": dict(live_consts.get("racer_by_t") or {}),
         "exit_mode": str(live_consts.get("exit_mode") or "A"),
+        "entry_model": str(live_consts.get("entry_model") or "push"),
+        "learners_on": bool(live_consts.get("learners_on", True)),
         "no_guard": bool(live_consts.get("no_guard")),
         "no_racer_entries": bool(live_consts.get("no_racer_entries")),
         "market_rules": bool(live_consts.get("market_rules")),
@@ -1695,22 +1700,26 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         _META["liq_thr_vec"] = _thr_vec
         _META["liq_mode_key"] = str(live_consts.get("liq_mode"))
     # TWIN LEARNER CHAIN (Dec 31): the live learner modules with twin state.
-    try:
+    # Learner install failure must stop the run; only --learners off disables.
+    if bool(live_consts.get("learners_on", True)):
         import twin_learners as _tl
         _tl.install()
         _META["tl"] = _tl
+        _META["learners_on"] = True
         # READ-BACK (Dec 31): start from the exact learner files live reads
         # (Overwatch knobs, mistake memory, guard, gate rules, combo).
         _rb = _tl.read_back(base_setting)
-        _META["profiles"] = _apply_arm_market_rules(_rb["profiles"], base_setting)
+        _META["profiles"] = _apply_arm_market_rules(
+            _rb["profiles"], base_setting, _rb["learner_state"])
         _META["learner_state"] = _rb["learner_state"]
         _META["carry_guard_state"] = _rb.get("survival_guard") or {}
         _META["carry_profiles"] = json.loads(json.dumps(
             _rb["profiles"], default=str))
         _META["carry_learner_files"] = _tl.capture_state_files()
         _META["profile_history"] = []
-    except Exception:
+    else:
         _META["tl"] = None
+        _META["learners_on"] = False
 
 
 def _reset_temp_run():
@@ -1806,7 +1815,8 @@ def _reset_learner_state():
         try:
             tl.restore_state_files(_META.get("carry_learner_files") or {})
             rb = tl.read_back(_META["sett"])
-            _META["profiles"] = _apply_arm_market_rules(rb["profiles"])
+            _META["profiles"] = _apply_arm_market_rules(
+                rb["profiles"], _META.get("sett"), rb.get("learner_state"))
             _META["learner_state"] = rb["learner_state"]
             _META["carry_guard_state"] = rb.get("survival_guard") or {}
         except Exception:
@@ -1844,7 +1854,8 @@ def _new_racer_state(P):
         try:
             tl.init_account(float(P), float(P))
             rb = tl.read_back(_META["sett"])
-            _META["profiles"] = _apply_arm_market_rules(rb["profiles"])
+            _META["profiles"] = _apply_arm_market_rules(
+                rb["profiles"], _META.get("sett"), rb.get("learner_state"))
             _META["learner_state"] = rb["learner_state"]
             _META["carry_guard_state"] = rb.get("survival_guard") or {}
         except Exception:
@@ -2100,8 +2111,90 @@ def _load_arm_liq(sw):
     return thresholds
 
 
-def _apply_arm_market_rules(profiles, base_setting=None):
-    """Arm A: override the four regime profiles (market-state rules)."""
+def _set_arm_choice(choice):
+    """Set the arm switches from the CLI --arm value (env vars are aliases)."""
+    raw = str(choice or "off").strip().lower()
+    mapping = {"off": "", "market": "A", "coin": "B",
+               "liquidity": "C", "combo": "ABC"}
+    if raw not in mapping:
+        raise RuntimeError(f"bad arm choice: {choice}")
+    for _key in ("TWIN_ARM_A", "TWIN_ARM_B", "TWIN_ARM_C"):
+        os.environ.pop(_key, None)
+    _label = mapping[raw]
+    if _label:
+        os.environ["TWIN_ARM"] = _label
+    else:
+        os.environ.pop("TWIN_ARM", None)
+    return raw
+
+
+def _learner_state_knobs(state):
+    st = state if isinstance(state, dict) else {}
+    ow = dict(st.get("overwatch") or {})
+    combo = dict(st.get("combo") or {})
+    if not ow.get("state_present"):
+        seed = combo.get("starting_knobs")
+        if isinstance(seed, dict):
+            ow["confidence_bias_points"] = float(
+                seed.get("confidence_bias_points") or 0.0)
+            ow["goal_bias_pct"] = float(seed.get("goal_bias_pct") or 0.0)
+            ow["size_mult"] = float(seed.get("size_mult") or 1.0)
+    return {
+        "goal_bias": float(ow.get("goal_bias_pct") or 0.0) / 100.0,
+        "goal_bias_pct": float(ow.get("goal_bias_pct") or 0.0),
+        "conf_bias": float(ow.get("confidence_bias_points") or 0.0),
+        "size_mult": float(ow.get("size_mult") or 1.0),
+        "gate_shift": float((st.get("gate_rules") or {}).get("bar_shift") or 0.0),
+        "mist": dict(st.get("mistake_memory") or {}),
+        "combo": combo,
+        "state_present": bool(ow.get("state_present")),
+    }
+
+
+def _apply_learner_layer(profiles, state):
+    """Apply live_learners.effective_regime_profiles knobs on top of base."""
+    kn = _learner_state_knobs(state)
+    mist = kn["mist"]
+    combo = kn["combo"]
+    out = {}
+    for _reg, _p0 in (profiles or {}).items():
+        _p = copy.deepcopy(_p0)
+        if _p.get("goal") is not None:
+            _p["goal"] = max(0.0001, float(_p["goal"]) + kn["goal_bias"])
+        _params = dict(_p.get("params") or {})
+        if _params.get("mv") is not None and kn["gate_shift"]:
+            _params["mv"] = max(
+                0.0001, float(_params["mv"]) *
+                (1.0 - 0.01 * kn["gate_shift"]))
+        _p["params"] = _params
+        if _p.get("size_frac") is not None:
+            _sf = max(0.0, float(_p["size_frac"]) * kn["size_mult"])
+            _p["size_frac"] = _sf
+            _p["size_frac_override"] = _sf
+        _p["learner"] = {
+            "confidence_bias_points": kn["conf_bias"],
+            "goal_bias_pct": kn["goal_bias_pct"],
+            "size_mult": kn["size_mult"],
+            "gate_bar_shift": kn["gate_shift"],
+            "mistake_contexts": int(mist.get("contexts_n") or 0),
+            "mistake_deep": int(mist.get("deep_n") or 0),
+            "mistake_blocked": int(mist.get("blocked_n") or 0),
+            "mistake_probation": int(mist.get("probation_n") or 0),
+            "combo": combo.get("last_combo"),
+            "combo_starting_knobs": copy.deepcopy(combo.get("starting_knobs")),
+            "state_present": kn["state_present"],
+        }
+        out[_reg] = _p
+    return out
+
+
+def _apply_arm_market_rules(profiles, base_setting=None, learner_state=None):
+    """Arm A: apply the arm's base market rules FIRST, then the learners.
+
+    The arm only replaces the base goal/stop/hold/mv/sit-out. The live
+    learner adjustments (Overwatch goal bias, gate-rule mv shift, size
+    multiplier and mistake metadata) are applied on top exactly like live.
+    """
     if not _META.get("market_rules"):
         return profiles
     bs = base_setting if base_setting is not None else (_META.get("sett") or {})
@@ -2111,11 +2204,23 @@ def _apply_arm_market_rules(profiles, base_setting=None):
     _mr_rules = {
         "TREND_UP": (_bg, _bs, 720, _bmv * 0.85, False),
         "CHOP_RANGE": (_bg * 0.75, _bs * 0.75, 240, _bmv * 1.25, False),
-        "HIGH_VOL": (_bg * 0.80, _bs * 0.75, 180, _bmv * 1.50, False),
+        "HIGH_VOL": (_bg * 0.80, _bs * 1.25, 180, _bmv * 1.50, False),
         "RISK_OFF": (_bg * 0.60, _bs * 0.60, 120, _bmv * 1.75, True),
     }
+    try:
+        import market_regime as _mr
+    except Exception:
+        _mr = None
+    _base_profiles = {}
     for _reg, (_g, _st, _ho, _mv, _so) in _mr_rules.items():
-        _p = dict(profiles.get(_reg) or {})
+        _p = {}
+        if _mr is not None:
+            try:
+                _p = _mr.apply_regime_profile(bs, _reg, phase="CONTEST")
+            except Exception:
+                _p = {}
+        if not _p:
+            _p = copy.deepcopy((profiles or {}).get(_reg) or {})
         _p["goal"] = _g
         _p["stop"] = _st
         _p["hold"] = int(_ho)
@@ -2125,8 +2230,47 @@ def _apply_arm_market_rules(profiles, base_setting=None):
         _p["regime_sit_out"] = bool(_so)
         _p["sit_out"] = bool(_so)
         _p["regime"] = _reg
-        profiles[_reg] = _p
-    return profiles
+        _base_profiles[_reg] = _p
+    _state = (learner_state if learner_state is not None
+              else _META.get("learner_state"))
+    if isinstance(_state, dict) and _state:
+        return _apply_learner_layer(_base_profiles, _state)
+    return _base_profiles
+
+
+def _popup_events_by_t(meta):
+    """Entry events at the popup/pick minute for --entry popup."""
+    out = defaultdict(list)
+    picks = {}
+    n0 = int(meta.get("N0") or _META.get("N0") or 0)
+    for _rec in meta.get("push_records") or []:
+        if not isinstance(_rec, dict):
+            continue
+        _pg = _rec.get("pick_g")
+        if _pg is None:
+            continue
+        try:
+            _g = int(_pg)
+            _ci = int(_rec.get("ci"))
+            _ts = int(_rec.get("pick_ts"))
+            _stg = float(_rec.get("strength") or 0.05)
+        except Exception:
+            continue
+        if _g < 0 or (n0 and _g >= n0):
+            continue
+        _key = (_ci, _g)
+        _prev = picks.get(_key)
+        if _prev is not None and float(_prev[1]) >= _stg:
+            continue
+        picks[_key] = [
+            _ci, _stg, float(_rec.get("pick_price") or 0.0),
+            str(_rec.get("used") or "popup_pick"), _ts, _ts,
+            "popup:" + str(_rec.get("source") or "old_detector")]
+    for (_ci, _g), _ev in picks.items():
+        out[_g].append(_ev)
+    for _g in out:
+        out[_g].sort(key=lambda x: x[0])
+    return {str(_g): _v for _g, _v in out.items()}
 
 
 def _liq_gate_blocked(ci, g, counters, source):
@@ -2173,11 +2317,18 @@ def _tag_opened_position(st, ci, reg, counters):
     if m is not None:
         try:
             stg = dict(pos.get("setting") or {})
-            stg["goal"] = float(m["goal_pct"]) / 100.0
+            _base_goal = float(m["goal_pct"]) / 100.0
+            _lstate = _META.get("learner_state") or {}
+            _goal_bias = (_learner_state_knobs(_lstate)["goal_bias"]
+                          if _lstate else 0.0)
+            # Coin model is the base; the learner goal bias applies on top.
+            stg["goal"] = max(0.0001, _base_goal + _goal_bias)
             stg["stop"] = float(m["stop_pct"]) / 100.0
             stg["hold"] = int(m["hold_min"])
             pos["setting"] = stg
             pos["stop_px"] = float(pos.get("entry_price") or 0.0) * (1.0 - float(stg["stop"]))
+            pos["_coin_goal_base"] = _base_goal
+            pos["_learner_goal_bias"] = _goal_bias
             counters["coin_model_entries"] = counters.get("coin_model_entries", 0) + 1
         except Exception:
             pass
@@ -2622,6 +2773,12 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
         _src = str(p.get("_source") or "push")
         _before = float(p.get("_cash_before") or cash_after)
         counters[f"trades_{_src}"] = counters.get(f"trades_{_src}", 0) + 1
+        _net_cents = int(round((float(cash_after) - _before) * 100.0))
+        if "worst_trade_cents" in counters:
+            counters["worst_trade_cents"] = min(
+                int(counters["worst_trade_cents"]), _net_cents)
+        else:
+            counters["worst_trade_cents"] = _net_cents
         _won = bool(float(cash_after) > _before + 1e-12)
         _regp = str(p.get("_entry_regime") or "UNKNOWN")
         counters[f"trades_regime_{_regp}"] = counters.get(f"trades_regime_{_regp}", 0) + 1
@@ -2790,7 +2947,9 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
                 # learner files every scan; the twin now does the same.
                 _old_prof = _META.get("profiles") or {}
                 _rb = _tl.read_back(_META["sett"])
-                _new_prof = _apply_arm_market_rules(_rb["profiles"])
+                _new_prof = _apply_arm_market_rules(
+                    _rb["profiles"], _META.get("sett"),
+                    _rb.get("learner_state"))
                 _META["profiles"] = _new_prof
                 _META["learner_state"] = _rb["learner_state"]
                 _META["carry_guard_state"] = _rb.get("survival_guard") or {}
@@ -3631,8 +3790,11 @@ def _funded_tier_summary(rows, tier_key, principal):
 
 
 def run_funded_full(tiers, start_days, out_json, exit_mode="A",
-                    no_racer_entries=False, no_guard=False):
+                    no_racer_entries=False, no_guard=False, learners_on=True):
     _check_gate()
+    if learners_on:
+        import twin_learners as _tl_pre
+        _tl_pre.install()
     import time as _time
     t0 = _time.time()
     z, meta, specs, handles = _setup_shared()
@@ -3654,7 +3816,7 @@ def run_funded_full(tiers, start_days, out_json, exit_mode="A",
         with open(real_cache_path, "wb") as fh:
             fh.truncate(len(COINS) * N0)
     for tier_key in tiers:
-        lc = _live_consts(tier_key, half_by_coin)
+        lc = _live_consts(tier_key, half_by_coin, learners_on=learners_on)
         lc["N0"] = N0; lc["E"] = E
         lc["trend_cache_path"] = real_cache_path
         lc["trend_cache_cap"] = N0
@@ -3709,6 +3871,7 @@ def run_funded_full(tiers, start_days, out_json, exit_mode="A",
         "run_wall_seconds": round(_time.time() - t0, 2),
         "mode": "funded_stage_policy_A_clean_twin",
         "exit_mode": exit_mode,
+        "learners": "on" if learners_on else "off",
         "no_racer_entries": bool(no_racer_entries),
         "candidate_overrides": {
             "slots": os.environ.get("TWIN_SLOTS_OVERRIDE"),
@@ -4242,7 +4405,7 @@ def _close_shared(handles):
             pass
 
 
-def _live_consts(tier_key, half_by_coin):
+def _live_consts(tier_key, half_by_coin, entry_model=None, learners_on=True):
     cfg = load_live_config()
     cfg = json.loads(json.dumps(cfg))
     setting = cfg["active_setting"]
@@ -4291,6 +4454,8 @@ def _live_consts(tier_key, half_by_coin):
             "champion_active_by_g": _champ_active if _champ_enabled else {},
             "racer_by_t": _racer_by_t,
             "exit_mode": str(os.environ.get("TWIN_EXIT_MODE", "A")),
+            "entry_model": str(entry_model or os.environ.get("TWIN_ENTRY_MODEL", "push")).lower(),
+            "learners_on": bool(learners_on),
             "proven_picks_only": False,
             "market_rules": bool(_sw["A"]),
             "coin_models": _coin_models,
@@ -4308,7 +4473,10 @@ def _pool_init_worker(specs, events, regime_by_g, prehistory, subdirs, lc, q):
                  subdirs[int(idx) % len(subdirs)], lc)
 
 
-def run_check():
+def run_check(learners_on=True):
+    if learners_on:
+        import twin_learners as _tl_pre
+        _tl_pre.install()
     z, meta, specs, handles = _setup_shared()
     N0 = int(meta["N0"]); E = int(meta["E"]); _META_N0_GLOBAL[0] = N0
     cost_summary, half_by_coin = load_cost_table()
@@ -4333,7 +4501,7 @@ def run_check():
     results = []
     try:
         for tier_key, day, hours, _t in tasks:
-            lc = _live_consts(tier_key, half_by_coin)
+            lc = _live_consts(tier_key, half_by_coin, learners_on=learners_on)
             lc["N0"] = N0
             lc["E"] = E
             with tempfile.TemporaryDirectory(prefix="twin_check_") as td:
@@ -4348,7 +4516,8 @@ def run_check():
                       "counters", res.get("sim_counters"), flush=True)
         # Add a synthetic rule-scenario comparison (rules 1-6 + auto-tune size)
         # using the same live decision calls on crafted states.
-        scenario = _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin)
+        scenario = _scenario_check(specs, events, regime_by_g, prehistory, N0, E,
+                                   half_by_coin, learners_on=learners_on)
     finally:
         _close_shared(handles)
     total_decisions = sum((r.get("decisions_compared") or 0) for r in results) + \
@@ -4368,6 +4537,7 @@ def run_check():
             "real_replays": results,
             "rule_scenario": scenario,
         },
+        "learners": "on" if learners_on else "off",
         **flags(),
     }
     OUT_CHECK.write_text(json.dumps(out, indent=1), encoding="utf-8")
@@ -4377,7 +4547,8 @@ def run_check():
     return out
 
 
-def _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin):
+def _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin,
+                    learners_on=True):
     """Crafted-state comparison of live rules 1-6 + auto-tune across tiers."""
     import racer_live as rl
     import contest_rules6 as r6
@@ -4397,7 +4568,7 @@ def _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin)
     import tempfile
     with tempfile.TemporaryDirectory(prefix="twin_scen_") as td:
         for tier_key in TIERS:
-            lc = _live_consts(tier_key, half_by_coin)
+            lc = _live_consts(tier_key, half_by_coin, learners_on=learners_on)
             lc["N0"] = N0; lc["E"] = E
             _worker_init(specs, events, regime_by_g, prehistory, td, lc)
             P = _META["P"]
@@ -4998,8 +5169,13 @@ def merge_shards(shard_paths, out_json, report_path=None, compare_json=None):
 
 def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=None,
              cushion_frac=None, proven_picks_only=None, exit_mode=None, start_days=None,
-             no_guard=False, no_racer_entries=False, champ_wait_min=None, champ_step_pct=None):
+             no_guard=False, no_racer_entries=False, champ_wait_min=None, champ_step_pct=None,
+             entry_model=None, learners_on=True):
     check = _check_gate()
+    learners_on = bool(learners_on)
+    if learners_on:
+        import twin_learners as _tl_pre
+        _tl_pre.install()
     tiers = list(TIERS if tiers is None else tiers)
     paths = sorted(set(int(x) for x in (ALL_PATHS if paths is None else paths)))
     bad = [t for t in tiers if t not in TIERS] + [p for p in paths if p < 0]
@@ -5019,6 +5195,9 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     exit_mode = str(exit_mode or os.environ.get("TWIN_EXIT_MODE", "A")).upper()
     if exit_mode not in ("A", "B", "C", "D", "E", "H"):
         raise RuntimeError(f"bad exit mode: {exit_mode}")
+    entry_model = str(entry_model or os.environ.get("TWIN_ENTRY_MODEL", "push")).strip().lower()
+    if entry_model not in ("push", "popup"):
+        raise RuntimeError(f"bad entry model: {entry_model}")
     no_guard = bool(no_guard)
     no_racer_entries = bool(no_racer_entries)
     if champ_wait_min is not None:
@@ -5052,6 +5231,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     cost_summary, half_by_coin = load_cost_table()
     prehistory = {CI[c]: meta["prehistory_hourly"].get(c, []) for c in COINS}
     events = meta["events_by_t"]
+    if entry_model == "popup":
+        events = _popup_events_by_t(meta)
     regime_by_g = meta["regime_by_g"]
     prior_settled = json.loads(PRIOR_SETTLED.read_text(encoding="utf-8"))
     prior_solved = {r["tier"]: r for r in prior_settled["funded_solved_rows"]}
@@ -5083,7 +5264,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     tier_counters = {}
     # Run each tier: deterministic (parallel) then bootstrap paths (parallel).
     for tier_key in tiers:
-        lc = _live_consts(tier_key, half_by_coin)
+        lc = _live_consts(tier_key, half_by_coin,
+                          entry_model=entry_model, learners_on=learners_on)
         lc["N0"] = N0; lc["E"] = E
         lc["cushion_frac"] = cushion_frac
         lc["trend_cache_path"] = real_cache_path
@@ -5382,6 +5564,10 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             "proven_gate_skip_gap": int(_c.get("proven_gate_skip_gap_2026_11_25_to_2026_12_17", 0)),
             "proven_gate_skip_after_last_segment": int(_c.get("proven_gate_skip_after_2026_12_29_15_44", 0)),
             "proven_gate_skip_push_outside_segment": int(_c.get("proven_gate_skip_push_outside_segment", 0)),
+            "learners_close_runs": int(_c.get("learners_close_runs", 0)),
+            "learners_close_errors": int(_c.get("learners_close_errors", 0)),
+            "worst_trade_usd": (round(int(_c.get("worst_trade_cents", 0)) / 100.0, 2)
+                                if _closed_trades else None),
         })
     _cache_blocked = {"total": 0, "before_2026_09_21": 0,
                       "gap_2026_11_25_to_2026_12_17": 0,
@@ -5406,6 +5592,14 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     except Exception:
         pass
     _sw_out = _arm_switches()
+    _lcr = sum(int((tier_counters.get(_tk) or {}).get("learners_close_runs", 0))
+               for _tk in tiers)
+    _lce = sum(int((tier_counters.get(_tk) or {}).get("learners_close_errors", 0))
+               for _tk in tiers)
+    summary["learners_close_runs"] = _lcr
+    summary["learners_close_errors"] = _lce
+    summary["learners"] = "on" if learners_on else "off"
+    summary["entry_model"] = entry_model
     out = {
         "tiers_run": list(tiers), "paths_run": list(paths),
         "max_mult": cap, "check_gate": check,
@@ -5419,7 +5613,13 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             "liquidity_gate": str(_sw_out["liq_mode"]),
             "coin_models_file": (_sw_out["coin_models_file"] if _sw_out["B"] else None),
             "liquidity_file": (_sw_out["liquidity_file"] if _sw_out["C"] else None),
+            "entry_model": entry_model,
+            "learners": "on" if learners_on else "off",
         },
+        "entry_model": entry_model,
+        "learners": "on" if learners_on else "off",
+        "learners_close_runs": _lcr,
+        "learners_close_errors": _lce,
         "exit_mode": exit_mode,
         "hold_exit_cost_rt": (HOLD_EXIT_COST_RT if exit_mode == "H" else None),
         "exit_variant": {
@@ -5521,6 +5721,13 @@ def main():
     ap.add_argument("--cushion-frac", type=float, default=None)
     ap.add_argument("--proven-picks-only", action="store_true")
     ap.add_argument("--exit-mode", default=None, choices=["A", "B", "C", "D", "E", "H"])
+    ap.add_argument("--entry", default=None, choices=["push", "popup"],
+                    help="entry model: push (default) or popup (pick minute)")
+    ap.add_argument("--arm", default=None,
+                    choices=["off", "market", "coin", "liquidity", "combo"],
+                    help="twin experiment arm (env TWIN_ARM_A/B/C stay aliases)")
+    ap.add_argument("--learners", default="on", choices=["on", "off"],
+                    help="learner chain: on (default); off is the only way to disable")
     ap.add_argument("--no-guard", action="store_true", help="disable twin-local survival guard gate")
     ap.add_argument("--no-racer-entries", action="store_true", help="disable racer entries (push/champion unchanged)")
     ap.add_argument("--champ-wait-min", type=int, default=None, help="override champion split wait_min for all tiers")
@@ -5533,10 +5740,13 @@ def main():
     ap.add_argument("--compare-json", default=None)
     ap.add_argument("--report", default=None)
     args = ap.parse_args()
+    learners_on = str(args.learners).lower() != "off"
+    if args.arm is not None:
+        _set_arm_choice(args.arm)
     if args.build_cache:
-        build_cache()
+        build_cache(entry_model=(args.entry or "push"))
     if args.check:
-        run_check()
+        run_check(learners_on=learners_on)
     try:
         if args.funded_run:
             if args.one_tier:
@@ -5550,7 +5760,8 @@ def main():
             run_funded_full(_ftiers, _fsd, _fout,
                             exit_mode=(args.exit_mode or os.environ.get("TWIN_EXIT_MODE", "A")),
                             no_racer_entries=bool(args.no_racer_entries),
-                            no_guard=bool(args.no_guard))
+                            no_guard=bool(args.no_guard),
+                            learners_on=learners_on)
         if args.run:
             if args.one_tier:
                 tiers = [args.one_tier.strip()]
@@ -5564,6 +5775,8 @@ def main():
                      cushion_frac=args.cushion_frac,
                      proven_picks_only=args.proven_picks_only,
                      exit_mode=args.exit_mode,
+                     entry_model=args.entry,
+                     learners_on=learners_on,
                      no_guard=args.no_guard,
                      no_racer_entries=args.no_racer_entries,
                      champ_wait_min=args.champ_wait_min,
