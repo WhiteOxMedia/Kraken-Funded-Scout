@@ -4329,9 +4329,22 @@ def _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin)
             st4 = _read_r6_state()
             if not st4.get("paused"):
                 mism.append({"scenario": "rule4_pause_not_set"})
-            gate = r6.entry_gate(path="racer", pair="BTC/USD", price=100.0,
-                                 goal_pct=3.0, stop_pct=2.0, hold_min=60.0,
-                                 trade_id="PICK4", now=ts_bar + 180)
+            # Rule 5 is ON live; isolate the synthetic rule 4 gate from the
+            # live coin/BTC filter so a filter block cannot mask rule 4.
+            _old_cms = r6.coin_matrix_stats
+            _old_btc = r6.btc_1h_trend_down
+            r6.coin_matrix_stats = lambda _pair: {
+                "coin": "BTC", "judged": 0, "wins": 0, "stops": 0,
+                "outcomes": []}
+            r6.btc_1h_trend_down = lambda _now=None: {
+                "available": False, "down": False, "reason": "rule4 scenario"}
+            try:
+                gate = r6.entry_gate(path="racer", pair="BTC/USD", price=100.0,
+                                     goal_pct=3.0, stop_pct=2.0, hold_min=60.0,
+                                     trade_id="PICK4", now=ts_bar + 180)
+            finally:
+                r6.coin_matrix_stats = _old_cms
+                r6.btc_1h_trend_down = _old_btc
             compared += 1
             if gate.get("allowed") or not gate.get("paper_tracked"):
                 mism.append({"scenario": "rule4_gate_not_blocking"})
