@@ -34,6 +34,7 @@ $log = Join-Path $scout "logs\scanner_keepalive.log"
 $localLog = Join-Path $scout "logs\local_alerts.log"
 $notice = Join-Path $scout "scout_notices.jsonl"
 $helper = Join-Path $scout "start_detached.ps1"
+if (-not (Test-Path $helper)) { $helper = Join-Path $scout "scout\engine\start_detached.ps1" }
 
 function Say([string]$m) {
     Add-Content -Path $log -Value ("{0} {1}" -f (Get-Date -Format s), $m) -ErrorAction SilentlyContinue

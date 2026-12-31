@@ -59,6 +59,38 @@ STATE_FILE = Path(__file__).parent / "discipline_state.json"
 SUPPRESSION_FILE = Path(__file__).parent / "popup_suppressions.jsonl"
 VOICE_FILE = Path(__file__).parent / "voice_log.jsonl"
 
+
+def _read_trade_rows(trades_file=None) -> list[dict]:
+    """Live closes from the one canonical feed (or an explicit test path)."""
+    if trades_file is not None:
+        try:
+            raw = Path(trades_file).read_text(encoding="utf-8")
+        except OSError:
+            return []
+        out = []
+        for line in raw.splitlines():
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except Exception:
+                continue
+            if isinstance(row, dict):
+                out.append(row)
+        return out
+    try:
+        import live_trade_feed as _ltf
+        return _ltf.load_closes()
+    except Exception as exc:
+        try:
+            import wire_health as _wh_d
+            _wh_d.raise_alert("live_trades.jsonl",
+                              f"discipline feed read failed: {exc}",
+                              gate="discipline")
+        except Exception:
+            pass
+        return []
+
 # ── THE SELF-RESOLVING VERDICT (user rule, Oct 5: "we want the number
 # to be gave back $0 ... the calibration can hold"): an UNPROVEN lesson
 # is not the end — the money has not spoken YET. When a later
@@ -854,24 +886,17 @@ def _entry_at(exchange, pair: str, when: datetime) -> float:
 def _sold_in_rotation(start, end) -> list[dict]:
     """The SOLD trades (realized outcomes) inside the window."""
     out = []
-    try:
-        p = Path(__file__).parent / "contest_trades.jsonl"
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            try:
-                t = json.loads(line)
-                ts = datetime.fromisoformat(t["sold_at"])
-                if ts.tzinfo is None:
-                    ts = ts.replace(tzinfo=MST)
-                ts = ts.astimezone(MST)
-                if start <= ts < end:
-                    t["_ts"] = ts
-                    out.append(t)
-            except Exception:
-                continue
-    except Exception:
-        pass
+    for t in _read_trade_rows():
+        try:
+            ts = datetime.fromisoformat(str(t["sold_at"]))
+            if ts.tzinfo is None:
+                ts = ts.replace(tzinfo=MST)
+            ts = ts.astimezone(MST)
+            if start <= ts < end:
+                t["_ts"] = ts
+                out.append(t)
+        except Exception:
+            continue
     return out
 
 
@@ -1661,13 +1686,8 @@ def _resolve_prior_verdict(state: dict, current_start=None,
             # the shared journal can lose a concurrent sale or strand
             # an interrupted run with a wiped journal) — production
             # calls take the default; fixtures pass a temp path.
-            _p = (Path(trades_file) if trades_file
-                  else Path(__file__).parent / "contest_trades.jsonl")
-            for _line in _p.read_text(encoding="utf-8").splitlines():
-                if not _line.strip():
-                    continue
+            for _t in _read_trade_rows(trades_file):
                 try:
-                    _t = json.loads(_line)
                     if not _t.get("applied"):
                         continue   # only a sale that COUNTED proves money
                     _ts = datetime.fromisoformat(str(_t.get("sold_at", "")))
@@ -2277,20 +2297,16 @@ def cooldown_review(exchange=None, when=None, speak=True, dry_run=False,
     except Exception:
         _pace, _bal = 240.0, 10000.0
     _day_rows = []
-    try:
-        _p = Path(__file__).parent / "contest_trades.jsonl"
-        for _line in _p.read_text(encoding="utf-8").splitlines():
-            if not _line.strip():
-                continue
-            _t = json.loads(_line)
+    for _t in _read_trade_rows():
+        try:
             _ts = datetime.fromisoformat(str(_t.get("sold_at", "")))
             if _ts.tzinfo is None:
                 _ts = _ts.replace(tzinfo=MST)
             if _ts.astimezone(MST).strftime("%Y-%m-%d") == _today \
                     and _t.get("applied"):
                 _day_rows.append(_t)
-    except Exception:
-        pass
+        except Exception:
+            continue
     _realized = round(sum(float(_t.get("pnl_net") or 0)
                           for _t in _day_rows), 2)
     _n_trades = len(_day_rows)
@@ -2736,15 +2752,8 @@ def _day_assets(exchange, today, state, watch_file=None):
     buried candidates (the rotation evaluations' system_pairs). Returns
     the list the review reports — no theory, only recorded outcomes."""
     out = []
-    try:
-        p = Path(__file__).parent / "contest_trades.jsonl"
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            try:
-                t = json.loads(line)
-            except Exception:
-                continue
+    for t in _read_trade_rows():
+        try:
             ts = str(t.get("sold_at", ""))
             if not ts.startswith(today):
                 continue
@@ -2761,8 +2770,8 @@ def _day_assets(exchange, today, state, watch_file=None):
                         "peak": high, "goal_pct": goal,
                         "realized": realized, "size": size,
                         "verdict": v, "usd_left": round(left, 2)})
-    except Exception:
-        pass
+        except Exception:
+            continue
     # still-held: the watch rows added today (the live price closes them)
     # watch_file rides the same injection seam as evaluate_rotation (the
     # hermeticity sweep, Sep 28).

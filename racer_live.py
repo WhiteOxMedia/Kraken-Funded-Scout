@@ -1401,6 +1401,25 @@ def _record_contest_close(pos: dict, setting: dict, now: float,
             exit_px=float(exit_px), now=now)
     except Exception as _r6_rx_e:
         logger.debug("racer live rules6 record_exit failed: %s", _r6_rx_e)
+    # MIRROR LIVE CLOSE INTO THE CANONICAL LIVE TRADE LEDGER so every
+    # downstream consumer reads the same live fills.
+    try:
+        import live_trade_feed as _ltf
+        _mirrored, _mrow = _ltf.append_close(
+            res.get("row") or {}, pos=pos,
+            trade_id=str(pos.get("trade_id") or ""), source="racer_live")
+        logger.info("racer live CANONICAL FEED close %s mirrored=%s",
+                    pos.get("trade_id"), _mirrored)
+    except Exception as _ltf_exc:
+        logger.error("racer live CANONICAL FEED MIRROR ALERT %s: %s",
+                     pos.get("trade_id"), _ltf_exc)
+        try:
+            import wire_health as _wh_feed
+            _wh_feed.raise_alert("live_trades.jsonl",
+                                 f"racer close mirror failed: {_ltf_exc}",
+                                 gate="discipline_feed")
+        except Exception:
+            pass
     logger.info("racer live contest ledger EXIT %s exit %.6f net %s balance %s applied=%s",
                 pos.get("trade_id"), exit_px,
                 (res.get("row") or {}).get("pnl_net"), res.get("balance"),
@@ -2098,6 +2117,24 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
     except Exception as _r6_s_exc:
         logger.warning("racer live rules6 sizing failed for %s (%s) — existing size kept",
                        display_pair, _r6_s_exc)
+    # CONTEST TICKET CAP: the contest balance and the tier slot are the
+    # ceiling.  The real spot wallet is read-only and never caps a contest
+    # ticket.
+    try:
+        import ticket_cap as _tc
+        _slot_cap = float(tier.get("slot_usd") or tier.get("start") or 0.0)
+        _pre_cap = float(notional)
+        notional = float(_tc.apply_ticket_cap(notional, balance, _slot_cap))
+        if notional < _pre_cap - 1e-9:
+            _ratio_cap = (notional / _pre_cap) if _pre_cap > 0 else 0.0
+            risk_d = float(risk_d) * _ratio_cap
+            logger.info(
+                "racer live CONTEST TICKET CAP %s $%.2f -> $%.2f "
+                "(contest balance $%.2f, slot $%.2f)",
+                display_pair, _pre_cap, notional, balance, _slot_cap)
+    except Exception as _tc_exc:
+        logger.warning("racer live contest ticket cap skipped for %s (%s)",
+                       display_pair, _tc_exc)
     # HARD BUY VETO (Dec 28): the death-line WATCH blocks a new racer entry
     # when equity is at/below the watch or the entry would re-trigger it.
     try:
@@ -2385,6 +2422,29 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 # step.  A filtered live rule keeps its approved threshold.
                 tide_unfav = False if filtered_rule else _tide_unfavorable()
                 mv_eff = (mv + TIDE_BAR_STEP) if tide_unfav else mv
+            # LIVE GATE LEARNING (Dec 31): accepted changes in
+            # overwatch_gate_rules.json move the entry threshold.  Dead
+            # input -> neutral for this gate + loud wire alert.
+            try:
+                import wire_health as _wh_gr
+                _grt = _wh_gr.gate_rule_tune()
+                if _grt.get("ok"):
+                    if _grt.get("bar_shift"):
+                        _mv_pre = mv_eff
+                        mv_eff = max(0.001, mv_eff * (
+                            1.0 - 0.01 * float(_grt["bar_shift"])))
+                        logger.info("racer live LIVE GATE RULES: entry "
+                                    "threshold %.4f -> %.4f (bar %+.1f pt, "
+                                    "%d rule(s))", _mv_pre, mv_eff,
+                                    float(_grt["bar_shift"]),
+                                    len(_grt.get("applied") or []))
+                else:
+                    logger.warning("racer live LIVE GATE RULES: dead "
+                                   "input — neutral fallback (%s)",
+                                   _grt.get("reason"))
+            except Exception as _gr_exc:
+                logger.warning("racer live LIVE GATE RULES: read failed "
+                               "— neutral fallback (%s)", _gr_exc)
             push_usd = float(setting.get("push_usd") or 0.1)
             slot_usd = float(tier.get("slot_usd") or tier.get("start") or 1000.0)
             push_figure = _tier_push_figure(account)

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import datetime
 import subprocess
 import sys
 import time
@@ -148,6 +149,41 @@ def _is_python(pid: int) -> bool:
     return "python" in out.lower()
 
 
+def _cmdline(pid: int) -> str:
+    try:
+        r = subprocess.run(
+            ["powershell", "-NoProfile", "-Command",
+             f"(Get-CimInstance Win32_Process -Filter 'ProcessId={pid}').CommandLine"],
+            capture_output=True, text=True, timeout=15)
+        return (r.stdout or "").strip()
+    except Exception:
+        return ""
+
+
+def health_file() -> Path:
+    return Path(os.environ.get(
+        "HINDSIGHT_HEALTH_FILE", str(BASE / "hindsight_health.json")))
+
+
+def _write_health(ok: bool, detail: str = "", error: str = "",
+                  extra: dict | None = None) -> None:
+    try:
+        doc = {"ok": bool(ok), "ts": time.time(),
+               "updated_at": datetime.now().astimezone().isoformat(),
+               "port": _port(), "detail": str(detail),
+               "error": str(error)}
+        if isinstance(extra, dict):
+            doc.update(extra)
+        p = health_file()
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_suffix(p.suffix + f".tmp.{os.getpid()}")
+        tmp.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n",
+                       encoding="utf-8")
+        os.replace(tmp, p)
+    except Exception:
+        pass
+
+
 def _body_is_ours(body: bytes) -> bool:
     return b"proposed_delta" in body
 
@@ -156,7 +192,7 @@ def _who_serves() -> dict:
     """{listener_pid, http_up, ours} — the service identity from the
     wire and the port, not from a pid file."""
     code, body = _http_get(_url("api/hindsight/rotation/"
-                                f"{_now_rot()}/summary"), timeout=1.5)
+                                f"{_now_rot()}/summary"), timeout=45.0)
     lpid = _listener_pid(_port())
     return {"listener_pid": lpid, "http_up": code == 200,
             "ours": code == 200 and _body_is_ours(body),
@@ -165,7 +201,7 @@ def _who_serves() -> dict:
 
 def status() -> dict:
     code, body = _http_get(_url("api/hindsight/rotation/"
-                                f"{_now_rot()}/summary"), timeout=1.5)
+                                f"{_now_rot()}/summary"), timeout=45.0)
     who = _who_serves()
     return {"port": _port(), "pid_file": _read_pid(),
             "listener_pid": who["listener_pid"], "http_up": who["http_up"],
@@ -193,11 +229,38 @@ def start() -> int:
     port = _port()
     # already up?
     code, _ = _http_get(_url("api/hindsight/rotation/"
-                             f"{_now_rot()}/summary"), timeout=1.5)
+                             f"{_now_rot()}/summary"), timeout=45.0)
     if code == 200:
+        _write_health(True, "already up")
         print(json.dumps({"started": False, "already_up": True,
                           "port": port}))
         return 0
+    # A listener that does not answer HTTP blocks the strict bind.  If it is
+    # our own hung hindsight_service process, reclaim it once and say so.
+    lpid = _listener_pid(port)
+    if lpid:
+        cmd = _cmdline(lpid)
+        if _is_python(lpid) and "hindsight_service.py" in cmd:
+            try:
+                subprocess.run(["taskkill", "/PID", str(lpid), "/F"],
+                               capture_output=True, text=True, timeout=15)
+            except Exception:
+                pass
+            deadline = time.time() + 5.0
+            while time.time() < deadline and _listener_pid(port):
+                time.sleep(0.25)
+            if _listener_pid(port):
+                err = f"port {port} still held by pid {lpid} (hung hindsight)"
+                _write_health(False, error=err, extra={"listener_pid": lpid})
+                print(json.dumps({"started": False, "error": err,
+                                  "port": port}))
+                return 1
+        else:
+            err = f"port {port} held by another process pid {lpid}"
+            _write_health(False, error=err, extra={"listener_pid": lpid})
+            print(json.dumps({"started": False, "error": err,
+                              "port": port, "listener_pid": lpid}))
+            return 1
     # STALE-PID CLEANUP (the scanner's retake contract): a pid file that
     # names a dead or non-python process is the recycled-pid trap -- clear
     # it here so start never refuses on evidence nobody can trust.
@@ -239,30 +302,67 @@ def start() -> int:
                 env={**os.environ, "HINDSIGHT_PORT": str(port),
                      "HINDSIGHT_API_BASE": _base()})
     except OSError as exc:
+        err = f"spawn failed: {exc}"
+        _write_health(False, error=err)
         print(json.dumps({"started": False,
-                          "error": f"spawn failed: {exc}",
+                          "error": err,
                           "port": port}))
         return 1
     # the pid contract: record, then VERIFY by cmdline + port
     _pid_file().write_text(str(proc.pid), encoding="utf-8")
-    for _ in range(30):
+    # Give a fast service a beat to boot (or to die), then make ONE probe.
+    # Old code fired ~30 overlapping 1.5s probes at the summary endpoint;
+    # when the endpoint is slow each probe started another full compute,
+    # leaving a CPU-burning listener behind after the timeout. A liveness
+    # failure must be loud AND must not leave a zombie hogging the CPU.
+    for _ in range(4):
         time.sleep(0.5)
+        if proc.poll() is not None:
+            break
+    if proc.poll() is None:
         code, _ = _http_get(_url("api/hindsight/rotation/"
-                                 f"{_now_rot()}/summary"), timeout=1.5)
+                                 f"{_now_rot()}/summary"), timeout=45.0)
         if code == 200:
+            _write_health(True, "started and verified",
+                          extra={"pid": proc.pid})
             print(json.dumps({"started": True, "pid": proc.pid,
                               "port": port, "verified": True}))
             return 0
-        if proc.poll() is not None:
-            print(json.dumps({"started": False,
-                              "error": "serve died at boot",
-                              "exit": proc.returncode,
-                              "stderr_tail": err_log.read_text(
-                                  encoding="utf-8",
-                                  errors="replace")[-400:]}))
-            return 1
+    if proc.poll() is not None:
+        tail = err_log.read_text(encoding="utf-8",
+                                 errors="replace")[-400:]
+        out_tail = out_log.read_text(encoding="utf-8",
+                                     errors="replace")[-400:]
+        err = "serve died at boot"
+        if tail.strip():
+            err += f": {tail.strip()}"
+        elif out_tail.strip():
+            err += f": {out_tail.strip()}"
+        _write_health(False, error=err,
+                      extra={"exit": proc.returncode})
+        print(json.dumps({"started": False,
+                          "error": err,
+                          "exit": proc.returncode,
+                          "stderr_tail": tail}))
+        return 1
+    # live process but not answering: kill the tree before alerting so the
+    # zombie does not keep computing or holding the port
+    try:
+        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+                       capture_output=True, text=True, timeout=10)
+    except Exception:
+        try:
+            proc.kill()
+        except Exception:
+            pass
+    try:
+        _pid_file().unlink()
+    except OSError:
+        pass
+    err = f"no HTTP answer within 45s (spawned pid {proc.pid}); service stopped"
+    _write_health(False, error=err, extra={"pid": proc.pid})
     print(json.dumps({"started": False,
-                      "error": "no HTTP answer within 15s",
+                      "error": err,
                       "pid": proc.pid}))
     return 1
 
@@ -291,7 +391,7 @@ def stop() -> int:
     deadline = time.time() + 5
     while time.time() < deadline:
         code, _ = _http_get(_url("api/hindsight/rotation/"
-                                 f"{_now_rot()}/summary"), timeout=1.0)
+                                 f"{_now_rot()}/summary"), timeout=5.0)
         if code is None:
             try:
                 _pid_file().unlink()

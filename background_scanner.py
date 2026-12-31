@@ -10611,11 +10611,22 @@ def _today_realized_pnl() -> float:
         import json as _j_rp
         _day = _now_mst().strftime("%Y-%m-%d")
         _tot = 0.0
-        for _l in (Path(CONTEST_TRADES_FILE)
-                .read_text(encoding="utf-8").splitlines()):
-            if not _l.strip():
-                continue
-            _r = _j_rp.loads(_l)
+        _p = Path(CONTEST_TRADES_FILE)
+        if _p == Path(__file__).resolve().parent / "contest_trades.jsonl":
+            import live_trade_feed as _ltf_rp
+            _rows = _ltf_rp.load_closes(applied_only=True)
+        else:
+            _rows = []
+            for _l in _p.read_text(encoding="utf-8").splitlines():
+                if not _l.strip():
+                    continue
+                try:
+                    _obj = _j_rp.loads(_l)
+                except Exception:
+                    continue
+                if isinstance(_obj, dict):
+                    _rows.append(_obj)
+        for _r in _rows:
             if str(_r.get("sold_at", "")).startswith(_day) \
                     and _r.get("applied"):
                 _tot += float(_r.get("pnl_net") or 0.0)
@@ -12395,11 +12406,29 @@ def _ensure_hindsight_service(force: bool = False) -> dict | None:
                 logger.info("  HINDSIGHT SERVICE: started on 127.0.0.1:%s "
                             "(pid %s)", res.get("port"), res.get("pid"))
         else:
-            logger.warning("  HINDSIGHT SERVICE: not serving (%s)",
-                           res.get("error") or res)
+            _h_err = str(res.get("error") or res)
+            logger.error("  HINDSIGHT SERVICE ALERT: not serving — %s", _h_err)
+            try:
+                _hs._write_health(False, error=_h_err)
+            except Exception:
+                pass
+            try:
+                import wire_health as _wh_h
+                _wh_h.raise_alert("hindsight_service",
+                                  f"hindsight service not serving: {_h_err}",
+                                  gate="hindsight_api")
+            except Exception:
+                pass
         return res
     except Exception as exc:
-        logger.debug("  HINDSIGHT SERVICE: ensure failed: %s", exc)
+        logger.error("  HINDSIGHT SERVICE ALERT: ensure failed — %s", exc)
+        try:
+            import wire_health as _wh_h
+            _wh_h.raise_alert("hindsight_service",
+                              f"hindsight ensure failed: {exc}",
+                              gate="hindsight_api")
+        except Exception:
+            pass
         return None
 
 
@@ -15239,6 +15268,27 @@ def main():
                 float(min_conf) + _og.confidence_bias_points()))))
         except Exception:
             pass
+        # LIVE GATE LEARNING (Dec 31): accepted changes in
+        # overwatch_gate_rules.json move the entry confidence bar.  Dead
+        # input -> neutral for this gate (no change) + loud wire alert.
+        try:
+            import wire_health as _wh_gr
+            _grt = _wh_gr.gate_rule_tune()
+            if _grt.get("ok"):
+                if _grt.get("bar_shift"):
+                    _pre_mc = min_conf
+                    min_conf = max(1, min(99, int(round(
+                        float(min_conf) + float(_grt["bar_shift"])))))
+                    logger.info("  LIVE GATE RULES: entry bar %+.2f pts -> "
+                                "min_conf=%d (%d rule(s))",
+                                float(_grt["bar_shift"]), min_conf,
+                                len(_grt.get("applied") or []))
+            else:
+                logger.warning("  LIVE GATE RULES: dead input — neutral "
+                               "fallback (%s)", _grt.get("reason"))
+        except Exception as _gr_exc:
+            logger.warning("  LIVE GATE RULES: read failed — neutral "
+                           "fallback (%s)", _gr_exc)
 
         # the ONE mouth: console lines get spoken here, always
         _drain_speech_queue()
@@ -15425,6 +15475,41 @@ def main():
                 _closing_hour = ((now.hour // 4) * 4 - 4) % 24
                 _prev_key = rotation_key_for_hour(_closing_hour)
                 _dres = _disc.evaluate_rotation(exchange, _prev_key, speak=True)
+                # LIVE GATE-LEARNING TELEMETRY (Dec 31): append one real
+                # schema-shaped row per rotation close from the same
+                # per-gate payer/dud attribution discipline just produced.
+                try:
+                    from collections import Counter as _Ctr
+                    _pay = _Ctr(str(p.get("gate") or "?")
+                                for p in (_dres.get("system_pairs") or []))
+                    _dud = _Ctr(str(d.get("gate") or "?")
+                                for d in (_dres.get("system_duds") or []))
+                    _pg = []
+                    for _g in sorted(set(_pay) | set(_dud)):
+                        _bg = _pay[_g] + _dud[_g]
+                        _pg.append({"gate": _g, "B_g": _bg,
+                                    "P_g": _pay[_g],
+                                    "r_g": (round(_pay[_g] / _bg, 4)
+                                            if _bg else None)})
+                    import auto_adjust as _aa_tm
+                    _ev_tm = _aa_tm.append_rotation_telemetry(
+                        _prev_key, _pg, B=sum(_pay.values()) + sum(_dud.values()),
+                        P=sum(_pay.values()),
+                        reason="scanner_rotation_boundary")
+                    logger.info("  TELEMETRY: rotation %s gate row appended "
+                                "B=%s P=%s gates=%d", _prev_key,
+                                _ev_tm.get("B"), _ev_tm.get("P"), len(_pg))
+                except Exception as _tm_exc:
+                    logger.error("  TELEMETRY WRITE ALERT: rotation %s row "
+                                 "failed — %s", _prev_key, _tm_exc)
+                    try:
+                        import wire_health as _wh_tm
+                        _wh_tm.raise_alert(
+                            "artifacts/auto_adjust/telemetry.jsonl",
+                            f"rotation {_prev_key} telemetry write failed: {_tm_exc}",
+                            gate="gate_learning")
+                    except Exception:
+                        pass
                 if _dres.get("score") is not None:
                     logger.info("🎓 DISCIPLINE: rotation %s score %.0f — left $%.0f "
                                 "on the table (missed $%.0f / giveback $%.0f / no-exit $%.0f)",

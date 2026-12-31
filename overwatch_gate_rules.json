@@ -1,0 +1,6 @@
+{
+ "_note": "Seeded from the overwatch_gate_learning live schema (apply_live_change). Readers background_scanner.py and racer_live.py are wired and ON via wire_health.gate_rule_tune(). No gate proposal has passed the both-halves test yet (all 3 weekly decisions are rejected), so the accepted rules map is empty. Accepted entries use action loosen/tighten and bar_delta/factor.",
+ "rules": {},
+ "updated_at": "2026-12-31T01:00:00+00:00",
+ "version": 1
+}

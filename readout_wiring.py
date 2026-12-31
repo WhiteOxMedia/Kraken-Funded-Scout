@@ -329,8 +329,21 @@ def suppression_strip_input(now=None, suppressions_path=None, popups_path=None):
 
 def buried_popups_input(now=None, path=None):
     """Latest theoretical money the gates left on the table (system_left)."""
-    p = Path(path) if path else (ROOT / "discipline_state.json")
-    doc = _read_json(p, {})
+    if path:
+        p = Path(path)
+        doc = _read_json(p, {})
+    else:
+        try:
+            import wire_health as _wh_bp
+            got = _wh_bp.gate_input("discipline_state.json",
+                                    gate="buried_popups", now=now)
+            if not got.get("ok"):
+                return {"available": False, "system_left": None,
+                        "buried_payers": 0, "wire_alert": got.get("reason")}
+            doc = got.get("value") or {}
+        except Exception as exc:
+            return {"available": False, "system_left": None,
+                    "buried_payers": 0, "wire_alert": str(exc)}
     hist = doc.get("history") or []
     if not hist:
         return {"available": False, "system_left": None, "buried_payers": 0}
@@ -410,7 +423,24 @@ def write_cache_strip_state(doc: dict, path=None) -> dict:
     tmp = p.with_suffix(p.suffix + f".tmp.{os.getpid()}")
     tmp.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n",
                    encoding="utf-8")
-    os.replace(tmp, p)
+    # Windows refuses os.replace while another process has the target open
+    # (scanner/console read it).  Retry briefly instead of losing the write
+    # or spilling a half-written state file.
+    import time as _time
+    last_exc = None
+    for _ in range(10):
+        try:
+            os.replace(tmp, p)
+            return doc
+        except PermissionError as exc:
+            last_exc = exc
+            _time.sleep(0.1)
+    try:
+        tmp.unlink()
+    except OSError:
+        pass
+    if last_exc is not None:
+        raise last_exc
     return doc
 
 

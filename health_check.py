@@ -55,9 +55,7 @@ LEDGERS = {
 # Lazily-written ledgers: a reader creates them on first use, so their
 # ABSENCE is the healthy shape until the machinery first fires. A finding
 # only when present-but-corrupt (check_ledgers) — never for missing.
-EXPECTED_ABSENT = {
-    "tide_bar_flips.json",
-}
+EXPECTED_ABSENT = set()
 
 _pid_cache = {}
 _cmdline_cache = {}
@@ -250,13 +248,25 @@ def check_ledgers(root: Path = ROOT, ledgers=None):
 
 
 def run_health(root: Path = ROOT, bot_dir: Path = BOT_DIR,
-               probe=None, ledgers=None) -> dict:
+               probe=None, ledgers=None, check_wires: bool = True) -> dict:
     """One pass. Returns {'processes': [...], 'ledgers': [...],
-    'healthy': bool}. Nothing here writes, restarts, or kills."""
+    'wire': {...}, 'healthy': bool}. Nothing here writes, restarts, or kills."""
     procs = check_processes(root, bot_dir, probe=probe)
     ledgs = check_ledgers(root, ledgers)
-    return {"processes": procs, "ledgers": ledgs,
-            "healthy": all(ok for _, ok, _ in procs + ledgs)}
+    wire = None
+    if check_wires:
+        try:
+            import wire_health as _wh
+            wire = _wh.wire_health_check(root=root, alert=False)
+        except Exception as exc:
+            wire = {"ok": False, "inputs": [], "failures": [
+                {"name": "wire_health", "reason": str(exc)}],
+                "failed_names": ["wire_health"]}
+    healthy = all(ok for _, ok, _ in procs + ledgs)
+    if wire is not None and not wire.get("ok"):
+        healthy = False
+    return {"processes": procs, "ledgers": ledgs, "wire": wire,
+            "healthy": healthy}
 
 
 def render(report: dict) -> str:
@@ -273,9 +283,19 @@ def render(report: dict) -> str:
     for name, ok, detail in report["ledgers"]:
         if not ok:
             lines.append(f"  [BAD ] {name:36s} {detail}")
+    wire = report.get("wire")
+    if isinstance(wire, dict):
+        ok_n = sum(1 for x in wire.get("inputs") or [] if x.get("ok"))
+        tot = len(wire.get("inputs") or [])
+        lines.append(f"  wires: {ok_n}/{tot} live"
+                     if wire.get("ok") else
+                     f"  [WIRE] {ok_n}/{tot} live — WIRE ALERT")
+        for f in wire.get("failures") or []:
+            lines.append(f"  [WIRE] {f.get('name','?'):36s} "
+                         f"{f.get('reason','')}")
     lines.append("")
     lines.append("HEALTHY — all clear" if report["healthy"]
-                 else "FINDINGS PRESENT — see [DEAD]/[BAD] above")
+                 else "FINDINGS PRESENT — see [DEAD]/[BAD]/[WIRE] above")
     return "\n".join(lines)
 
 
@@ -305,7 +325,7 @@ def selftest(root: Path = ROOT) -> tuple:
         (sbx / "c.jsonl").write_text(GOOD_FLIPS, encoding="utf-8")
         (sbx / "d.jsonl").write_text(DUP_FLIPS, encoding="utf-8")
         rep = run_health(
-            root=sbx,
+            root=sbx, check_wires=False,
             ledgers={"a.json": "json", "b.jsonl": "flip_events",
                      "c.jsonl": "flip_events", "d.jsonl": "flip_events",
                      "missing.json": "json"})
@@ -325,12 +345,12 @@ def selftest(root: Path = ROOT) -> tuple:
         # the all-clean path must flip the verdict
         (sbx / "ok.json").write_text('{"k": 1}', encoding="utf-8")
         rep2 = run_health(root=sbx, probe=lambda name: (True, "probe"),
-                          ledgers={"ok.json": "json"})
+                          ledgers={"ok.json": "json"}, check_wires=False)
         if not rep2["healthy"]:
             bads.append("all-clean world not healthy")
         dead = run_health(root=sbx,
                           probe=lambda name: (False, "probe dead"),
-                          ledgers={"ok.json": "json"})
+                          ledgers={"ok.json": "json"}, check_wires=False)
         if dead["healthy"]:
             bads.append("a dead process passed as healthy")
         return ("; ".join(bads) if bads

@@ -282,9 +282,11 @@ def report_win(*, contest_id="", start_balance=0.0, contest_size=None,
     ended = _ts(won_at) or datetime.now().astimezone()
     if closes is not None:
         rows = closes
+    elif closes_path:
+        rows = _dl.load_closes(closes_path)
     else:
-        rows = _dl.load_closes(
-            closes_path or Path(__file__).parent / "contest_trades.jsonl")
+        import live_trade_feed as _ltf
+        rows = _ltf.load_closes(applied_only=True)
     rows = window_closes(rows, began, ended)
 
     gain_pct = (round(100.0 * (final_bal / start_bal - 1.0), 4)
@@ -448,9 +450,11 @@ def report_loss(*, contest_id="", tier=None, start_balance=0.0,
     ended = _ts(lost_at) or datetime.now().astimezone()
     if closes is not None:
         rows = closes
+    elif closes_path:
+        rows = _dl.load_closes(closes_path)
     else:
-        rows = _dl.load_closes(
-            closes_path or Path(__file__).parent / "contest_trades.jsonl")
+        import live_trade_feed as _ltf
+        rows = _ltf.load_closes(applied_only=True)
     rows = window_closes(rows, began, ended)
 
     loss_usd = round(final_bal - start_bal, 2)

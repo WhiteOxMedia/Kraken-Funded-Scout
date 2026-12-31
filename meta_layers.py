@@ -849,9 +849,8 @@ def dnl_report(when: datetime | None = None) -> dict | None:
         rcl = rcl_last()
         sal = st.get("sal_last") or {}
         try:
-            trades = [json.loads(ln) for ln in
-                      (ROOT / "contest_trades.jsonl").read_text(encoding="utf-8")
-                      .splitlines() if ln.strip()]
+            import live_trade_feed as _ltf_ml
+            trades = _ltf_ml.load_closes(applied_only=True)
         except Exception:
             trades = []
         day_trades = [t for t in trades
