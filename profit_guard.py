@@ -778,13 +778,10 @@ def lockin_pct(res: dict) -> float | None:
 
 # ── 10. the daily self-adjustment loop ───────────────────────────────────
 def _state_file() -> Path:
-    sf = globals().get("STATE_FILE")
-    if sf is not None:
-        return Path(sf)          # an explicit pin (the LIVE probes) wins
-    env = os.environ.get("SCOUT_PROFIT_GUARD_STATE")
-    if env:
-        return Path(env)         # the twin / paper runner's own state
-    return ROOT / "profit_guard_state.json"   # resolved NOW, not at import
+    from live_state_guard import resolve_path
+    return resolve_path("SCOUT_PROFIT_GUARD_STATE",
+                        "profit_guard_state.json",
+                        explicit=globals().get("STATE_FILE"))
 
 
 def _state() -> dict:

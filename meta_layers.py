@@ -69,9 +69,15 @@ def _now_mst():
     return _f()
 
 
+def _state_path() -> Path:
+    from live_state_guard import resolve_path
+    return resolve_path("SCOUT_META_STATE", "meta_layers_state.json",
+                        explicit=STATE_FILE)
+
+
 def _state() -> dict:
     try:
-        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        return json.loads(_state_path().read_text(encoding="utf-8"))
     except Exception:
         return {}
 
@@ -104,10 +110,11 @@ def _save(st: dict) -> None:
     # guard read via carve_out) is the WinError 5/32 family, and the
     # old single raw replace lost the whole learning state silently.
     from atomic_io import replace_atomic
-    tmp = str(STATE_FILE) + f".tmp.{os.getpid()}"
+    target = _state_path()
+    tmp = str(target) + f".tmp.{os.getpid()}"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(merged, fh, indent=2)
-    replace_atomic(tmp, STATE_FILE)
+    replace_atomic(tmp, target)
 
 
 # ═══════════════ SECTION 1 — THE REALITY CHECK LAYER ═══════════════

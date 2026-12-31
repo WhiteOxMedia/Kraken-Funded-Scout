@@ -211,7 +211,10 @@ def write_evidence_bundle(rotation_id: str, per_gate: list[dict],
     manifest with checksums and the commit sha. Returns (checksum, dir).
     Written ONCE — an existing bundle is never rewritten (immutability)."""
     import per_gate_export as pge
-    d = EVIDENCE_DIR / f"rotation_{rotation_id}"
+    from live_state_guard import resolve_path
+    base = resolve_path("SCOUT_AUTO_ADJUST_DIR", "artifacts/auto_adjust",
+                        explicit=EVIDENCE_DIR)
+    d = base / f"rotation_{rotation_id}"
     if d.exists():
         man = json.loads((d / "manifest.json").read_text(encoding="utf-8"))
         return man["bundle_checksum"], d

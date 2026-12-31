@@ -46,8 +46,8 @@ _DISC_DEFAULT_WEIGHTS = {
 
 
 def _path(env_name: str, default_name: str) -> Path:
-    value = os.environ.get(env_name)
-    return Path(value) if value else (ROOT / default_name)
+    from live_state_guard import resolve_path
+    return resolve_path(env_name, default_name)
 
 
 def _read(path: Path) -> dict:

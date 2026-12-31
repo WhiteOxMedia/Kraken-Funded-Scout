@@ -310,6 +310,7 @@ def reset_for_new_contest(contest_size: float, contest_id: str | None = None,
                           path: Path | None = STATE_FILE,
                           reason: str = "new contest") -> dict:
     """Re-set the guard to a new contest. The old values stay in the record."""
+    path = _resolve_path(path) if path is not None else None
     old = {}
     if path is not None:
         try:
@@ -354,11 +355,11 @@ def _parse(value) -> datetime:
 
 def _resolve_path(path):
     """Resolve the env override at call time (the twin / paper runner's
-    own state); the live default stays the live file."""
-    env = os.environ.get("SCOUT_SURVIVAL_GUARD_STATE")
-    if env and path is STATE_FILE:
-        return Path(env)
-    return path
+    own state); tests keep their sandbox; the live default stays live."""
+    from live_state_guard import resolve_path
+    p = STATE_FILE if path is None else path
+    return resolve_path("SCOUT_SURVIVAL_GUARD_STATE",
+                        "survival_guard_state.json", explicit=p)
 
 
 def load_guard(cfg=None, path: Path | None = STATE_FILE) -> Guard:

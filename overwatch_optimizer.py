@@ -111,9 +111,16 @@ def _clamp(value, low, high):
     return max(low, min(high, float(value)))
 
 
+def _state_path() -> Path:
+    from live_state_guard import resolve_path
+    return resolve_path("SCOUT_OVERWATCH_STATE", "overwatch_state.json",
+                        explicit=STATE_FILE)
+
+
 def _load_prior(path=None):
     try:
-        doc = json.loads(Path(path or STATE_FILE).read_text(encoding="utf-8"))
+        target = Path(path) if path else _state_path()
+        doc = json.loads(target.read_text(encoding="utf-8"))
         return doc if isinstance(doc, dict) else {}
     except (OSError, ValueError, TypeError):
         return {}
@@ -135,7 +142,7 @@ def _ow_replace(tmp, target):
 
 
 def _save_prior(doc, path=None):
-    target = Path(path or STATE_FILE)
+    target = Path(path) if path else _state_path()
     tmp = str(target) + f".tmp.{os.getpid()}"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1)

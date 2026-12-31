@@ -65,7 +65,10 @@ _BTC_CACHE = {"ts": 0.0, "key": None, "res": None}
 
 # ── paths (env overrides keep tests isolated from live files) ────────────
 def _path(env: str, default: str) -> Path:
-    return Path(os.environ.get(env) or (ROOT / default))
+    if default == "ohlcv_cache.db":
+        return Path(os.environ.get(env) or (ROOT / default))
+    from live_state_guard import resolve_path
+    return resolve_path(env, default)
 
 
 def console_state_path() -> Path:

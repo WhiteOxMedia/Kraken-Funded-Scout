@@ -46,7 +46,14 @@ def _path() -> Path:
         # Resolve beside the contest account file: a sandboxed account
         # keeps its own scoreboard, the live account its live one.
         import contest_account as ca
-        return Path(ca.STATE_FILE).with_name("contest_combo_scoreboard.json")
+        p = Path(ca.STATE_FILE)
+        if p.parent != ROOT:
+            return p.with_name("contest_combo_scoreboard.json")
+        from live_state_guard import sandbox_dir
+        sb = sandbox_dir()
+        if sb is not None:
+            return sb / "contest_combo_scoreboard.json"
+        return p.with_name("contest_combo_scoreboard.json")
     except Exception:
         return ROOT / "contest_combo_scoreboard.json"
 
@@ -57,7 +64,14 @@ def _overwatch_path() -> Path:
         return Path(value)
     try:
         import contest_account as ca
-        return Path(ca.STATE_FILE).with_name("overwatch_state.json")
+        p = Path(ca.STATE_FILE)
+        if p.parent != ROOT:
+            return p.with_name("overwatch_state.json")
+        from live_state_guard import sandbox_dir
+        sb = sandbox_dir()
+        if sb is not None:
+            return sb / "overwatch_state.json"
+        return p.with_name("overwatch_state.json")
     except Exception:
         return ROOT / "overwatch_state.json"
 
