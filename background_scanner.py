@@ -12395,11 +12395,29 @@ def _ensure_hindsight_service(force: bool = False) -> dict | None:
                 logger.info("  HINDSIGHT SERVICE: started on 127.0.0.1:%s "
                             "(pid %s)", res.get("port"), res.get("pid"))
         else:
-            logger.warning("  HINDSIGHT SERVICE: not serving (%s)",
-                           res.get("error") or res)
+            _h_err = str(res.get("error") or res)
+            logger.error("  HINDSIGHT SERVICE ALERT: not serving — %s", _h_err)
+            try:
+                _hs._write_health(False, error=_h_err)
+            except Exception:
+                pass
+            try:
+                import wire_health as _wh_h
+                _wh_h.raise_alert("hindsight_service",
+                                  f"hindsight service not serving: {_h_err}",
+                                  gate="hindsight_api")
+            except Exception:
+                pass
         return res
     except Exception as exc:
-        logger.debug("  HINDSIGHT SERVICE: ensure failed: %s", exc)
+        logger.error("  HINDSIGHT SERVICE ALERT: ensure failed — %s", exc)
+        try:
+            import wire_health as _wh_h
+            _wh_h.raise_alert("hindsight_service",
+                              f"hindsight ensure failed: {exc}",
+                              gate="hindsight_api")
+        except Exception:
+            pass
         return None
 
 

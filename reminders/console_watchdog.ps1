@@ -104,7 +104,9 @@ Add-Content -Path $log -Value "$(Get-Date -Format s) WATCHDOG: console listener 
 # In the stack's own mode: visible when the fleet runs visible (a
 # healthy fleet heals visibly - a hidden respawn would look like a
 # component vanished), hidden when visible_stack.off is present.
-$hargs = @('-NoProfile','-ExecutionPolicy','Bypass','-File',"$scout\start_detached.ps1",`
+$helper = Join-Path $scout "start_detached.ps1"
+if (-not (Test-Path $helper)) { $helper = Join-Path $scout "scout\engine\start_detached.ps1" }
+$hargs = @('-NoProfile','-ExecutionPolicy','Bypass','-File',$helper,`
            '-Component','streamlit','-LogStem','console','-Base',$scout)
 if (-not (Test-Path (Join-Path $scout 'visible_stack.off'))) { $hargs += '-ShowWin' }
 Start-Process -FilePath "powershell.exe" -ArgumentList $hargs `
