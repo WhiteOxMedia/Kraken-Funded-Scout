@@ -9,8 +9,8 @@
       "target": 1120,
       "floor": 970,
       "slots": 1,
-      "slot_usd": 1000,
-      "size_frac": 0.25,
+      "slot_usd": 5000,
+      "size_frac": 0.0,
       "push_usd": 0.2,
       "depth_usd": 5000
     },
@@ -18,8 +18,9 @@
       "start": 10000,
       "target": 11200,
       "floor": 9700,
-      "slots": 2,
+      "slots": 1,
       "slot_usd": 5000,
+      "size_frac": 0.0,
       "push_usd": 0.5,
       "depth_usd": 25000
     },
@@ -27,8 +28,9 @@
       "start": 25000,
       "target": 28000,
       "floor": 24250,
-      "slots": 5,
+      "slots": 1,
       "slot_usd": 5000,
+      "size_frac": 0.0,
       "push_usd": 1.25,
       "depth_usd": 25000
     },
@@ -36,13 +38,15 @@
       "start": 100000,
       "target": 112000,
       "floor": 97000,
-      "slots": 20,
+      "slots": 1,
       "slot_usd": 5000,
+      "size_frac": 0.0,
       "push_usd": 5.0,
       "depth_usd": 25000
     }
   },
   "active_setting": {
+    "sizing_rule": "solved_slot",
     "family": "thrust",
     "params": {
       "mins": 24,
