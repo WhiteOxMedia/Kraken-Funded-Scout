@@ -1281,8 +1281,32 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     os.environ["SCOUT_PUSH_SENT_FILE"] = os.path.join(tmp_root, "push_sent.json")
     os.environ["SCOUT_CONTEST_ACCOUNT_FILE"] = os.path.join(tmp_root, "contest_account.json")
     os.environ["SCOUT_CONTEST_TRADES_FILE"] = os.path.join(tmp_root, "contest_trades.json")
+    os.environ["SCOUT_LIVE_TRADES_FILE"] = os.path.join(tmp_root, "live_trades.json")
     os.environ["SCOUT_DB_PATH"] = str(LIVE_DB)
     os.environ["SCOUT_REGIME_LOG"] = os.path.join(tmp_root, "regime_log.jsonl")
+    # TWIN ISOLATION (Dec 31): every learner state file resolves into the
+    # worker's own temp folder; the twin never reads or writes live files.
+    os.environ["SCOUT_TWIN_STATE_DIR"] = tmp_root
+    os.environ["SCOUT_OVERWATCH_STATE"] = os.path.join(tmp_root, "overwatch_state.json")
+    os.environ["SCOUT_OVERWATCH_LEARNING"] = os.path.join(tmp_root, "overwatch_learning.json")
+    os.environ["SCOUT_HINDSIGHT_LOG"] = os.path.join(tmp_root, "overwatch_hindsight.jsonl")
+    os.environ["SCOUT_HINDSIGHT_STATE"] = os.path.join(tmp_root, "overwatch_state.json")
+    os.environ["SCOUT_HINDSIGHT_CURSOR"] = os.path.join(tmp_root, "overwatch_hindsight_cursor.json")
+    os.environ["SCOUT_PROFIT_GUARD_STATE"] = os.path.join(tmp_root, "profit_guard_state.json")
+    os.environ["SCOUT_META_STATE"] = os.path.join(tmp_root, "meta_layers_state.json")
+    os.environ["SCOUT_DISCIPLINE_STATE"] = os.path.join(tmp_root, "discipline_state.json")
+    os.environ["SCOUT_DISCIPLINE_SUPPRESSIONS"] = os.path.join(tmp_root, "popup_suppressions.jsonl")
+    os.environ["SCOUT_DISCIPLINE_VOICE"] = os.path.join(tmp_root, "voice_log.jsonl")
+    os.environ["SCOUT_SURVIVAL_GUARD_STATE"] = os.path.join(tmp_root, "survival_guard_state.json")
+    os.environ["SCOUT_GATE_LEARNING_STATE"] = os.path.join(tmp_root, "overwatch_gate_learning.json")
+    os.environ["SCOUT_GATE_DECISIONS"] = os.path.join(tmp_root, "overwatch_gate_decisions.jsonl")
+    os.environ["SCOUT_GATE_RULES"] = os.path.join(tmp_root, "overwatch_gate_rules.json")
+    os.environ["SCOUT_CLIMB_RULES"] = os.path.join(tmp_root, "climb_rules.json")
+    os.environ["SCOUT_GATE_TELEMETRY"] = os.path.join(tmp_root, "gate_telemetry.jsonl")
+    os.environ["SCOUT_GATE_LEDGERS"] = os.path.join(tmp_root, "popup_suppressions.jsonl")
+    os.environ["SCOUT_AUTO_ADJUST_DIR"] = os.path.join(tmp_root, "auto_adjust")
+    os.environ["SCOUT_KNOB_LOG"] = os.path.join(tmp_root, "knob_log.jsonl")
+    os.environ["SCOUT_POPUPS_FILE"] = os.path.join(tmp_root, "popups.jsonl")
     _TMP = tmp_root
     W = {}
     global _SHM
@@ -1468,6 +1492,15 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     # contest_account read-only guard: load_state returns a neutral temp/isolated
     # account only when live racer calls it for unused line defaults.
     def safe_load_state():
+        # The twin's own account file (temp folder), never the live one.
+        try:
+            path = os.environ.get("SCOUT_CONTEST_ACCOUNT_FILE")
+            if path:
+                doc = json.loads(Path(path).read_text(encoding="utf-8"))
+                if isinstance(doc, dict) and doc.get("current_balance") is not None:
+                    return doc
+        except Exception:
+            pass
         return {"tier": 1000, "contest_size": 1000.0,
                 "current_balance": 1000.0, "phase": "CONTEST"}
     ca.load_state = safe_load_state
@@ -1529,6 +1562,13 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     _META["rl"] = rl
     _META["bs"] = bs
     _META["r6"] = r6
+    # TWIN LEARNER CHAIN (Dec 31): the live learner modules with twin state.
+    try:
+        import twin_learners as _tl
+        _tl.install()
+        _META["tl"] = _tl
+    except Exception:
+        _META["tl"] = None
 
 
 def _reset_temp_run():
@@ -1609,11 +1649,46 @@ def _r6_empty():
         return {"stop_streak": 0, "paused": False, "paper_picks": []}
 
 
+def _reset_learner_state():
+    """Clear the twin's learner state files at a new contest attempt."""
+    for name in ("contest_account.json", "contest_trades.json",
+                 "overwatch_state.json", "overwatch_learning.json",
+                 "overwatch_hindsight.jsonl", "overwatch_hindsight_cursor.json",
+                 "profit_guard_state.json", "meta_layers_state.json",
+                 "discipline_state.json", "popup_suppressions.jsonl",
+                 "voice_log.jsonl", "survival_guard_state.json",
+                 "overwatch_gate_learning.json", "overwatch_gate_decisions.jsonl",
+                 "overwatch_gate_rules.json", "climb_rules.json",
+                 "gate_telemetry.jsonl", "knob_log.jsonl", "popups.jsonl"):
+        p = Path(_TMP) / name
+        try:
+            p.unlink()
+        except OSError:
+            pass
+    try:
+        _TWIN_CAD["last_ts"] = None
+    except Exception:
+        pass
+    tl = _META.get("tl")
+    if tl is not None:
+        try:
+            tl.reset()
+        except Exception:
+            pass
+
+
 def _new_racer_state(P):
     st = _init_racer_state()
     st["_cash"] = float(P)
     st["_picks_track"] = {}
     _reset_temp_run()
+    _reset_learner_state()
+    tl = _META.get("tl")
+    if tl is not None:
+        try:
+            tl.init_account(float(P), float(P))
+        except Exception:
+            pass
     _write_r6_state(_r6_empty())
     _META["bs"]._TRADE_OPEN.clear()
     return st
@@ -1878,6 +1953,14 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                                 _cp_pos["_source"] = "champion"
                                 _cp_pos["_cash_before"] = float(st["_cash"])
                                 _cp_doc = cp.get("champion") or {}
+                                try:
+                                    _META["tl"].note_entry(
+                                        now, _cp_pos["pair"],
+                                        float(_cp_pos.get("entry_price") or 0.0),
+                                        float(_cp_doc.get("confidence") or 0.0),
+                                        _cp_pos.get("goal"))
+                                except Exception:
+                                    pass
                                 _cp_pos["_champ_coin"] = _pair_db_simple(_cp_pos["pair"])
                                 _cp_pos["_champ_source"] = str(_cp_doc.get("source") or "")
                                 _cp_pos["_champ_score"] = float(cp.get("champion_score") or 0.0)
@@ -1943,6 +2026,13 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                     _pos["entry_fill_source"] = "bar_close"
                     _pos["_source"] = "push"
                     _pos["_cash_before"] = float(st["_cash"])
+                    try:
+                        _META["tl"].note_entry(
+                            now, _pos["pair"],
+                            float(_pos.get("entry_price") or 0.0),
+                            float(strength or 0.0), _pos.get("goal"))
+                    except Exception:
+                        pass
                     if _ph:
                         _pos["placeholder_signal_price"] = True
                         counters["placeholder_price_entries"] = counters.get("placeholder_price_entries", 0) + 1
@@ -1985,6 +2075,13 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 _rpos["entry_fill_source"] = "bar_close"
                 _rpos["_source"] = "racer"
                 _rpos["_cash_before"] = float(st["_cash"])
+                try:
+                    _META["tl"].note_entry(
+                        now, _rpos["pair"],
+                        float(_rpos.get("entry_price") or 0.0),
+                        float(_rstg or 0.0), _rpos.get("goal"))
+                except Exception:
+                    pass
                 if _rph:
                     _rpos["placeholder_signal_price"] = True
                     counters["placeholder_price_entries"] = counters.get("placeholder_price_entries", 0) + 1
@@ -2292,8 +2389,31 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
             fill = cl
         cash = eq_at(fill)
         st["_cash"] = cash
+        # PER-TRADE KNOB LOG: snapshot before the close learners run.
+        try:
+            import knob_registry as _kr_tw
+            _knob_before = _kr_tw.snapshot()
+        except Exception:
+            _knob_before = None
         _twin_guard_record_close(st, P, cash - _twin_cash_before_close,
                                  cash, now)
+        # TWIN LEARNER CHAIN: same learners as live, same order.
+        try:
+            _tl = _META.get("tl")
+            if _tl is not None:
+                _gp = pset.get("goal")
+                _tl.after_close(
+                    ts=now, trade_id=str(pos.get("trade_id") or ""),
+                    pair=str(pos.get("pair") or ""),
+                    entry=entry, exit_px=fill, size=N,
+                    net=cash - _twin_cash_before_close, cash=cash, P=P,
+                    closed_by=kind,
+                    goal_pct=(float(_gp) * 100.0 if _gp is not None else None),
+                    peak=float(pos.get("high_px") or entry),
+                    guard_state=st.get("_sg_state"), before=_knob_before,
+                    counters=counters)
+        except Exception:
+            pass
         _source_close_stats(pos, cash)
         counters[f"exits_{kind}"] = counters.get(f"exits_{kind}", 0) + 1
         counters["trades"] = counters.get("trades", 0) + 1
@@ -2510,6 +2630,40 @@ def _try_skip_open(st, j, end_j, idx_map, base_global, ts_base, ex, counters):
     return found
 
 
+_TWIN_CAD = {"last_ts": None}
+
+
+def _twin_cadence(st, ex, counters, ts_now, j=None, idx_map=None,
+                  base_global=None):
+    """Run the simulated-time learner cadence due up to ts_now."""
+    tl = _META.get("tl")
+    if tl is None:
+        return
+    last = _TWIN_CAD.get("last_ts")
+    ts_from = float(last) if last is not None else float(ts_now) - 60.0
+    unreal = 0.0
+    try:
+        if st.get("open") and j is not None:
+            pos = st["open"][0]
+            ci = CI[_pair_db_simple(pos["pair"])]
+            g = _global_of(j, idx_map, base_global)
+            cl = float(_META["C"][ci, g])
+            en = float(pos["entry_price"])
+            N = float(pos["notional"])
+            hf = float(_META["half"].get(COINS[ci], 0.0016925))
+            if en > 0:
+                unreal = N * ((cl / en) * (1.0 - hf) - 1.0 - hf)
+    except Exception:
+        unreal = 0.0
+    try:
+        tl.cadence_between(ts_from, float(ts_now), ex,
+                           float(st.get("_cash") or 0.0), float(_META["P"]),
+                           unrealized=unreal, counters=counters)
+    except Exception:
+        pass
+    _TWIN_CAD["last_ts"] = float(ts_now)
+
+
 def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
                use_events=True, ext_events=None, counters=None,
                allow_trend=True, check_log=None, skip_noop=True):
@@ -2547,6 +2701,9 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
     j = int(start_j)
     end_j = int(end_j)
     while j < end_j:
+        # TWIN LEARNER CADENCE: simulated-time learners on the live clock.
+        _twin_cadence(st, ex, counters, int(ts_base + int(j) * 60) + 60,
+                      j=j, idx_map=idx_map, base_global=base_global)
         # If open, process every minute bar by bar.
         if st.get("open"):
             if str(_META.get("exit_mode") or "A") == "B" and check_log is None:
