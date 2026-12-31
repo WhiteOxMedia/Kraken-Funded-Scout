@@ -55,6 +55,12 @@ sys.path.insert(0, str(LIVE))
 import paper_extension_bootstrap_2026_12_29 as base  # noqa: E402
 import paper_extension_bootstrap_liverule_2026_12_29 as lr  # noqa: E402
 import paper_ladder_rules6_2026_12_29 as lr6  # noqa: E402
+import stop_fill_models as sfm  # noqa: E402
+import entry_exit_guards as _guards_top  # noqa: E402
+
+_ORIG_ENTRY_DRIFT_BLOCKED = _guards_top.entry_drift_blocked
+_ORIG_SMALL_PROFIT_EXIT_BLOCKED = _guards_top.small_profit_exit_blocked
+STOP_MODELS = ("exact", "polled", "exchange")
 
 # Live modules are imported lazily inside workers after the temp env is set.
 OUT_JSON = SB / "paper_twin_2026_12_29.json"
@@ -1321,6 +1327,10 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         "exit_mode": str(live_consts.get("exit_mode") or "A"),
         "no_guard": bool(live_consts.get("no_guard")),
         "no_racer_entries": bool(live_consts.get("no_racer_entries")),
+        "stop_model": str(live_consts.get("stop_model") or "exact").lower(),
+        "no_drift_guard": bool(live_consts.get("no_drift_guard")),
+        "no_exit_floor": bool(live_consts.get("no_exit_floor")),
+        "push_ref_by_ci_g": dict(live_consts.get("push_ref_by_ci_g") or {}),
     }
     _META["champion_schedule_ts"] = [int(w.get("ts") or 0)
                                      for w in _META["champion_schedule"]]
@@ -1328,6 +1338,19 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     import racer_live as rl
     import background_scanner as bs
     import contest_rules6 as r6
+    # Twin-only idea toggles (defaults keep live behaviour: drift + floor ON).
+    # They patch the shared guard module only inside this worker process.
+    import entry_exit_guards as _guards_mod
+    def _twin_entry_drift_blocked(signal_px, current_px, max_pct):
+        if _META.get("no_drift_guard"):
+            return False, None
+        return _ORIG_ENTRY_DRIFT_BLOCKED(signal_px, current_px, max_pct)
+    def _twin_small_profit_exit_blocked(gain_pct, round_trip_pct, **kw):
+        if _META.get("no_exit_floor"):
+            return False
+        return _ORIG_SMALL_PROFIT_EXIT_BLOCKED(gain_pct, round_trip_pct, **kw)
+    _guards_mod.entry_drift_blocked = _twin_entry_drift_blocked
+    _guards_mod.small_profit_exit_blocked = _twin_small_profit_exit_blocked
     if live_consts.get("cushion_frac") is not None:
         r6.CUSHION_RISK_FRAC = float(live_consts["cushion_frac"])
     import funded_tournament as ft
@@ -1837,6 +1860,15 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     _sg_mult = float(_sg_gate.get("size_multiplier") or 1.0)
     account["_survival_guard_gate"] = _sg_gate
     account["_survival_guard_preapplied"] = True
+    def _open_position_tracked(pending_obj, bar_obj):
+        _d0 = int(st.get("drift_skipped") or 0)
+        _ok = rl._open_position(st, pending_obj, bar_obj, cfg, profile,
+                                tier_key, tier, account, spreads, now)
+        _d1 = int(st.get("drift_skipped") or 0)
+        if _d1 > _d0:
+            counters["drift_skipped_entries"] = (
+                counters.get("drift_skipped_entries", 0) + (_d1 - _d0))
+        return _ok
     def _count_entry(reg_name, champ_trade=False, pre_1227_push=False, source=None):
         src = str(source or ("champion" if champ_trade else "push"))
         counters["entries"] = counters.get("entries", 0) + 1
@@ -1867,14 +1899,25 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                            float(_META["V"][ci, g]))
                     if float(bar[2]) >= float(cp.get("trigger_px") or 0.0):
                         st["_champ_pending"] = None
-                        ok = rl._open_position(st, dict(cp), bar, cfg, profile,
-                                               tier_key, tier, account, spreads, now)
+                        _cp_call = dict(cp)
+                        if str(_META.get("stop_model") or "exact") != "exact":
+                            # Real-fill twin: champion fills at the trigger bar close.
+                            _cp_fill = float(bar[4])
+                            _cp_call["signal_px"] = _cp_fill
+                            _cp_call["trigger_px"] = _cp_fill
+                            _cp_call["entry_at_close"] = True
+                            _cp_call["signal_ref_px"] = float(
+                                (cp.get("champion") or {}).get("entry_price")
+                                or cp.get("signal_px") or _cp_fill)
+                        ok = _open_position_tracked(_cp_call, bar)
                         if ok:
                             entered = True
                             _count_entry(reg, champ_trade=True, source="champion")
                             if st.get("open"):
                                 _cp_pos = st["open"][-1]
                                 _twin_guard_apply_size(_cp_pos, _sg_mult, tier)
+                                if str(_META.get("stop_model") or "exact") != "exact":
+                                    _cp_pos["entry_fill_source"] = "bar_close"
                                 _cp_pos["_source"] = "champion"
                                 _cp_pos["_cash_before"] = float(st["_cash"])
                                 _cp_doc = cp.get("champion") or {}
@@ -1931,8 +1974,13 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 "strength": float(strength), "trigger_px": _fill_px,
                 "expires_ts": ts_bar, "entry_at_close": True,
             }
-            ok = rl._open_position(st, pending, bar, cfg, profile, tier_key,
-                                   tier, account, spreads, now)
+            if str(_META.get("stop_model") or "exact") != "exact":
+                _pref = float((_META.get("push_ref_by_ci_g") or {}).get(
+                    f"{int(ci)}|{int(g)}") or _sig_px or 0.0)
+                if _pref <= 0.0 or _twin_placeholder_sig(_pref, _fill_px):
+                    _pref = _fill_px
+                pending["signal_ref_px"] = _pref
+            ok = _open_position_tracked(pending, bar)
             if ok:
                 entered = True
                 _count_entry(reg, pre_1227_push=_pre1227, source="push")
@@ -1975,8 +2023,12 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 "strength": float(_rstg), "trigger_px": _rfill_px,
                 "expires_ts": ts_bar, "entry_at_close": True,
             }
-            if rl._open_position(st, _rpending, _rbar, cfg, profile, tier_key,
-                                 tier, account, spreads, now):
+            if str(_META.get("stop_model") or "exact") != "exact":
+                _rref = float(_rsig_px or 0.0)
+                if _rref <= 0.0 or _twin_placeholder_sig(_rref, _rfill_px):
+                    _rref = _rfill_px
+                _rpending["signal_ref_px"] = _rref
+            if _open_position_tracked(_rpending, _rbar):
                 entered = True
                 _count_entry(reg, source="racer")
                 _twin_guard_apply_size(st["open"][-1], _sg_mult, tier)
@@ -2123,6 +2175,31 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     stop_before = float(pos.get("stop_px") or entry * (1.0 - stop_frac))
     if mode == "B":
         stop_before = entry * 0.95
+    stop_model = str(_META.get("stop_model") or "exact")
+    _polled_close_fill = None
+    _polled_lag_used = None
+    _polled_wait = False
+    if stop_model == "polled":
+        _pp = pos.get("_polled_stop_pending")
+        if isinstance(_pp, dict):
+            _det_g = int(_pp.get("detect_g", g))
+            if int(g) >= _det_g:
+                _polled_close_fill = float(sfm.polled_stop_fill_price(cl, stop_before))
+                _polled_lag_used = int(_pp.get("lag_min")
+                                       or (_det_g - int(_pp.get("breach_g", g))))
+            else:
+                _polled_wait = True
+        elif sfm.stop_level_breached(o, l, stop_before):
+            _lag = sfm.polled_lag_minutes(
+                f"{_META.get('tier_key')}|{pos.get('trade_id')}|{ci}|{int(g)}")
+            pos["_polled_stop_pending"] = {
+                "breach_g": int(g), "detect_g": int(g) + int(_lag),
+                "lag_min": int(_lag), "stop_px": float(stop_before),
+            }
+            counters["polled_stop_breaches"] = counters.get("polled_stop_breaches", 0) + 1
+            _polled_wait = True
+        if _polled_wait or _polled_close_fill is not None:
+            skip_noop = False
     if skip_noop and not pos.get("stay_close"):
         # Exact no-op bar skip: call live _advance_open only when a live
         # branch or model boundary can change on this bar.
@@ -2232,7 +2309,22 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     account = _make_account(P, cash)
     forced_kind = None
     forced_fill = None
-    if mode == "B":
+    _spb0 = int(st.get("small_profit_exit_blocked") or 0)
+    if _polled_close_fill is not None:
+        # Polled stop detected late: sell at the detection bar's market close.
+        forced_kind = "stop"
+        forced_fill = float(_polled_close_fill)
+        pos["_stop_lag_min"] = int(_polled_lag_used or 0)
+        try:
+            rl._record_contest_close(pos, pset, now, "stop")
+        except Exception:
+            pass
+        st["open"] = []
+        pos["close_kind"] = "stop"
+    elif _polled_wait:
+        # Polled stop breached; the bot has not looked yet. No decision now.
+        pass
+    elif mode == "B":
         # Dec 16 thrust exit: sell half at +1%, trail second half at 2% below
         # peak (causal: peak uses bars up to this one), hard stop -5%, hold 720m.
         if not pos.get("_b_half_sold") and h >= entry * 1.01:
@@ -2266,6 +2358,10 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
                          push_figure=float(_META["tier"].get("push_usd") or 0.1),
                          trend_exchange=ex, allow_trend=bool(allow_trend),
                          account=account, con=None)
+    _spb1 = int(st.get("small_profit_exit_blocked") or 0)
+    if _spb1 > _spb0:
+        counters["small_profit_exits_blocked"] = (
+            counters.get("small_profit_exits_blocked", 0) + (_spb1 - _spb0))
     # mark queued BUY push as confirmed at end of bar (no phone push).
     pos = _find_pos(st, pos) or pos
     if pos.get("buy_push_queued") and not pos.get("_twin_push_marked"):
@@ -2287,7 +2383,10 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
         if forced_fill is not None:
             fill = float(forced_fill)
         elif kind == "stop":
-            fill = min(o, stop_before)
+            if stop_model == "exchange":
+                fill = float(sfm.exchange_stop_fill_price(o, h, l, cl, stop_before))
+            else:
+                fill = min(o, stop_before)
         else:
             fill = cl
         cash = eq_at(fill)
@@ -2301,6 +2400,16 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
             counters["trades_pre_1227_push"] = counters.get("trades_pre_1227_push", 0) + 1
         if kind == "stop":
             counters["stops"] = counters.get("stops", 0) + 1
+            if stop_model == "polled":
+                _lag = int(pos.get("_stop_lag_min") or 0)
+                counters["stops_polled"] = counters.get("stops_polled", 0) + 1
+                counters["stop_lag_n"] = counters.get("stop_lag_n", 0) + 1
+                counters["stop_lag_sum_min"] = counters.get("stop_lag_sum_min", 0) + _lag
+                counters[f"stop_lag_min_{_lag}"] = counters.get(f"stop_lag_min_{_lag}", 0) + 1
+            elif stop_model == "exchange":
+                counters["stops_exchange"] = counters.get("stops_exchange", 0) + 1
+                counters["stop_lag_n"] = counters.get("stop_lag_n", 0) + 1
+                counters["stop_lag_min_0"] = counters.get("stop_lag_min_0", 0) + 1
         if cash <= floor + EPS:
             counters["floor_hits"] = counters.get("floor_hits", 0) + 1
             return {"outcome": "loss", "fill": fill, "kind": kind, "idx": int(j)}
@@ -2370,6 +2479,8 @@ def _try_skip_open_b(st, j, end_j, idx_map, base_global, ts_base, counters):
     if not st.get("open"):
         return j
     pos = st["open"][0]
+    if pos.get("_polled_stop_pending"):
+        return j
     if pos.get("_b_half_sold"):
         return j
     ci = CI[_pair_db_simple(pos["pair"])]
@@ -2416,6 +2527,8 @@ def _try_skip_open(st, j, end_j, idx_map, base_global, ts_base, ex, counters):
         return j
     ex.cur_local = int(j)
     pos = st["open"][0]
+    if pos.get("_polled_stop_pending"):
+        return j
     ci = CI[_pair_db_simple(pos["pair"])]
     entry = float(pos["entry_price"]); N = float(pos["notional"])
     cash = float(st["_cash"])
@@ -3043,7 +3156,11 @@ def _funded_tier_summary(rows, tier_key, principal):
 
 
 def run_funded_full(tiers, start_days, out_json, exit_mode="A",
-                    no_racer_entries=False, no_guard=False):
+                    no_racer_entries=False, no_guard=False, stop_model="exact",
+                    no_drift_guard=False, no_exit_floor=False):
+    stop_model = str(stop_model or "exact").lower()
+    if stop_model not in STOP_MODELS:
+        raise RuntimeError(f"bad stop model: {stop_model}")
     _check_gate()
     import time as _time
     t0 = _time.time()
@@ -3053,6 +3170,17 @@ def run_funded_full(tiers, start_days, out_json, exit_mode="A",
     prehistory = {CI[c]: meta["prehistory_hourly"].get(c, []) for c in COINS}
     events = meta["events_by_t"]
     regime_by_g = meta["regime_by_g"]
+    push_ref_by_ci_g = {}
+    for _rec in meta.get("push_records") or []:
+        if _rec.get("outcome") != "pushed":
+            continue
+        try:
+            _ci = int(_rec["ci"]); _g = int(_rec["push_g"])
+            _ref = float(_rec.get("pick_price") or 0.0)
+            if _ref > 0.0:
+                push_ref_by_ci_g[f"{_ci}|{_g}"] = _ref
+        except Exception:
+            pass
     if start_days is None:
         start_days = list(range(len(STARTS)))
     rows_out = []
@@ -3072,6 +3200,10 @@ def run_funded_full(tiers, start_days, out_json, exit_mode="A",
         lc["trend_cache_cap"] = N0
         lc["proven_picks_only"] = False
         lc["exit_mode"] = exit_mode
+        lc["stop_model"] = stop_model
+        lc["no_drift_guard"] = bool(no_drift_guard)
+        lc["no_exit_floor"] = bool(no_exit_floor)
+        lc["push_ref_by_ci_g"] = push_ref_by_ci_g
         lc["no_guard"] = bool(no_guard)
         lc["no_racer_entries"] = bool(no_racer_entries)
         lc["champion_schedule"] = meta.get("champion_schedule") or []
@@ -3121,6 +3253,9 @@ def run_funded_full(tiers, start_days, out_json, exit_mode="A",
         "run_wall_seconds": round(_time.time() - t0, 2),
         "mode": "funded_stage_policy_A_clean_twin",
         "exit_mode": exit_mode,
+        "stop_model": stop_model,
+        "no_drift_guard": bool(no_drift_guard),
+        "no_exit_floor": bool(no_exit_floor),
         "no_racer_entries": bool(no_racer_entries),
         "candidate_overrides": {
             "slots": os.environ.get("TWIN_SLOTS_OVERRIDE"),
@@ -3680,6 +3815,10 @@ def _live_consts(tier_key, half_by_coin):
             "champion_active_by_g": _champ_active if _champ_enabled else {},
             "racer_by_t": _racer_by_t,
             "exit_mode": str(os.environ.get("TWIN_EXIT_MODE", "A")),
+            "stop_model": str(os.environ.get("TWIN_STOP_MODEL", "exact")).lower(),
+            "no_drift_guard": bool(os.environ.get("TWIN_NO_DRIFT_GUARD")),
+            "no_exit_floor": bool(os.environ.get("TWIN_NO_EXIT_FLOOR")),
+            "push_ref_by_ci_g": {},
             "proven_picks_only": False}
 
 
@@ -4370,7 +4509,8 @@ def merge_shards(shard_paths, out_json, report_path=None, compare_json=None):
 
 def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=None,
              cushion_frac=None, proven_picks_only=None, exit_mode=None, start_days=None,
-             no_guard=False, no_racer_entries=False, champ_wait_min=None, champ_step_pct=None):
+             no_guard=False, no_racer_entries=False, champ_wait_min=None, champ_step_pct=None,
+             stop_model=None, no_drift_guard=False, no_exit_floor=False):
     check = _check_gate()
     tiers = list(TIERS if tiers is None else tiers)
     paths = sorted(set(int(x) for x in (ALL_PATHS if paths is None else paths)))
@@ -4391,7 +4531,12 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     exit_mode = str(exit_mode or os.environ.get("TWIN_EXIT_MODE", "A")).upper()
     if exit_mode not in ("A", "B", "C", "D", "E"):
         raise RuntimeError(f"bad exit mode: {exit_mode}")
+    stop_model = str(stop_model or os.environ.get("TWIN_STOP_MODEL", "exact")).lower()
+    if stop_model not in STOP_MODELS:
+        raise RuntimeError(f"bad stop model: {stop_model}")
     no_guard = bool(no_guard)
+    no_drift_guard = bool(no_drift_guard)
+    no_exit_floor = bool(no_exit_floor)
     no_racer_entries = bool(no_racer_entries)
     if champ_wait_min is not None:
         champ_wait_min = int(champ_wait_min)
@@ -4425,6 +4570,17 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     prehistory = {CI[c]: meta["prehistory_hourly"].get(c, []) for c in COINS}
     events = meta["events_by_t"]
     regime_by_g = meta["regime_by_g"]
+    push_ref_by_ci_g = {}
+    for _rec in meta.get("push_records") or []:
+        if _rec.get("outcome") != "pushed":
+            continue
+        try:
+            _ci = int(_rec["ci"]); _g = int(_rec["push_g"])
+            _ref = float(_rec.get("pick_price") or 0.0)
+            if _ref > 0.0:
+                push_ref_by_ci_g[f"{_ci}|{_g}"] = _ref
+        except Exception:
+            pass
     prior_settled = json.loads(PRIOR_SETTLED.read_text(encoding="utf-8"))
     prior_solved = {r["tier"]: r for r in prior_settled["funded_solved_rows"]}
     print("FULL: cost mean RT", cost_summary["mean_roundtrip_pct"], "%",
@@ -4462,6 +4618,10 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         lc["trend_cache_cap"] = N0
         lc["proven_picks_only"] = proven_picks_only
         lc["exit_mode"] = exit_mode
+        lc["stop_model"] = stop_model
+        lc["no_drift_guard"] = no_drift_guard
+        lc["no_exit_floor"] = no_exit_floor
+        lc["push_ref_by_ci_g"] = push_ref_by_ci_g
         lc["no_guard"] = no_guard
         lc["no_racer_entries"] = no_racer_entries
         lc["champ_wait_min"] = champ_wait_min
@@ -4711,6 +4871,9 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     summary["starts_per_tier"] = len(start_days)
     for _tk in tiers:
         _c = tier_counters.get(_tk, {})
+        _net_dollars = sum(int(_c.get(f"realized_cents_{_s}", 0))
+                           for _s in ("push", "racer", "champion")) / 100.0
+        _closed_trades = int(_c.get("trades", 0))
         _src_rows = {}
         for _src in ("push", "racer", "champion"):
             _trd = int(_c.get(f"trades_{_src}", 0))
@@ -4723,6 +4886,16 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                 "realized_dollars": round(int(_c.get(f"realized_cents_{_src}", 0)) / 100.0, 2),
             }
         tier_summaries[_tk].update({
+            "stop_model": stop_model,
+            "stops_polled": int(_c.get("stops_polled", 0)),
+            "stops_exchange": int(_c.get("stops_exchange", 0)),
+            "stop_lag": sfm.lag_stats_from_counters(_c),
+            "drift_skipped_entries": int(_c.get("drift_skipped_entries", 0)),
+            "small_profit_exits_blocked": int(_c.get("small_profit_exits_blocked", 0)),
+            "floor_trade_events": int(_c.get("floor_hits", 0)),
+            "net_dollars_realized": round(_net_dollars, 2),
+            "net_dollars_per_trade": (round(_net_dollars / _closed_trades, 6)
+                                      if _closed_trades else None),
             "entries_total": int(_c.get("entries", 0)),
             "entries_push": int(_c.get("entries_push", 0)),
             "entries_racer": int(_c.get("entries_racer", 0)),
@@ -4767,6 +4940,9 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         "created_at_utc": now_iso(),
         "engine": "paper_twin_2026_12_29 live-Scout twin",
         "exit_mode": exit_mode,
+        "stop_model": stop_model,
+        "no_drift_guard": no_drift_guard,
+        "no_exit_floor": no_exit_floor,
         "exit_variant": {
             "A": "live exit: goal +3.022%, stop -2.671%, hold 1127 min, sizes 25/50/20/5",
             "B": "Dec 16 thrust exit: sell half at +1%, trail second half 2% below peak, stop -5%, hold 720 min",
@@ -4863,6 +5039,12 @@ def main():
     ap.add_argument("--cushion-frac", type=float, default=None)
     ap.add_argument("--proven-picks-only", action="store_true")
     ap.add_argument("--exit-mode", default=None, choices=["A", "B", "C", "D", "E"])
+    ap.add_argument("--stop-model", default=None, choices=list(STOP_MODELS),
+                    help="stop fill model: exact (default, old A/B paths), polled lag, or exchange stop-market")
+    ap.add_argument("--no-drift-guard", action="store_true",
+                    help="twin-only: turn the entry drift guard OFF")
+    ap.add_argument("--no-exit-floor", action="store_true",
+                    help="twin-only: turn the small-profit exit floor OFF")
     ap.add_argument("--no-guard", action="store_true", help="disable twin-local survival guard gate")
     ap.add_argument("--no-racer-entries", action="store_true", help="disable racer entries (push/champion unchanged)")
     ap.add_argument("--champ-wait-min", type=int, default=None, help="override champion split wait_min for all tiers")
@@ -4892,7 +5074,10 @@ def main():
             run_funded_full(_ftiers, _fsd, _fout,
                             exit_mode=(args.exit_mode or os.environ.get("TWIN_EXIT_MODE", "A")),
                             no_racer_entries=bool(args.no_racer_entries),
-                            no_guard=bool(args.no_guard))
+                            no_guard=bool(args.no_guard),
+                            stop_model=args.stop_model,
+                            no_drift_guard=bool(args.no_drift_guard),
+                            no_exit_floor=bool(args.no_exit_floor))
         if args.run:
             if args.one_tier:
                 tiers = [args.one_tier.strip()]
@@ -4906,6 +5091,9 @@ def main():
                      cushion_frac=args.cushion_frac,
                      proven_picks_only=args.proven_picks_only,
                      exit_mode=args.exit_mode,
+                     stop_model=args.stop_model,
+                     no_drift_guard=bool(args.no_drift_guard),
+                     no_exit_floor=bool(args.no_exit_floor),
                      no_guard=args.no_guard,
                      no_racer_entries=args.no_racer_entries,
                      champ_wait_min=args.champ_wait_min,

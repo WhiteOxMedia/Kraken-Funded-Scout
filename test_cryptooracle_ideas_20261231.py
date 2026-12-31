@@ -39,6 +39,7 @@ os.environ["SCOUT_EXCHANGE_STOP_EVENTS"] = str(_TD / "exchange_stop_events.jsonl
 
 import entry_exit_guards as guards
 import exchange_stop_backup as xstop
+import stop_fill_models as sfm
 import kraken_api as ka_mod
 import racer_live as rl
 import background_scanner as bs
@@ -235,6 +236,41 @@ check("3.9 racer sell push carries stop price", "Stop price" in sell_txt, sell_t
 buy_txt = bs._buy_push_text("SOL/USD", {"bridge_payload": {"stop_loss": 95.0},
                                        "rules": []})
 check("3.10 scanner buy push carries stop price", "stop 95" in buy_txt, buy_txt)
+
+# ── 4. twin stop-fill models ────────────────────────────────────────────────
+_lags = [sfm.polled_lag_minutes(seed_text=f"twin-lag-{i}") for i in range(300)]
+check("4.1 polled lag uses measured 5-18 min range",
+      min(_lags) >= 5 and max(_lags) <= 18 and set(_lags) <= {5, 18},
+      sorted(set(_lags)))
+check("4.2 polled lag sample median is 18 min",
+      sorted(_lags)[len(_lags) // 2] == 18 and
+      sorted(sfm.POLLED_LAG_SAMPLES_MIN)[len(sfm.POLLED_LAG_SAMPLES_MIN) // 2] == 18,
+      sorted(sfm.POLLED_LAG_SAMPLES_MIN))
+check("4.3 polled lag is deterministic with a seed",
+      sfm.polled_lag_minutes(seed_text="abc") == sfm.polled_lag_minutes(seed_text="abc"))
+check("4.4 polled stop fill is the detection bar close, not the stop price",
+      abs(sfm.polled_stop_fill_price(92.5, 95.0) - 92.5) < 1e-12
+      and not sfm.is_exact_stop_fill(92.5, 95.0))
+_ex = sfm.exchange_stop_fill_price(100.0, 101.0, 94.0, 96.0, 95.0)
+check("4.5 exchange stop-market fill pays slippage below the trigger",
+      _ex < 95.0 and abs(_ex - 95.0 * (1.0 - sfm.EXCHANGE_STOP_SLIPPAGE_PCT / 100.0)) < 1e-12,
+      _ex)
+_gap = sfm.exchange_stop_fill_price(90.0, 91.0, 89.0, 90.5, 95.0)
+check("4.6 exchange stop gap fills from the open minus slippage",
+      _gap < 90.0 and abs(_gap - 90.0 * (1.0 - sfm.EXCHANGE_STOP_SLIPPAGE_PCT / 100.0)) < 1e-12,
+      _gap)
+check("4.7 neither stop model ever assumes an exact stop-price fill",
+      not sfm.is_exact_stop_fill(_ex, 95.0)
+      and not sfm.is_exact_stop_fill(_gap, 95.0)
+      and not sfm.is_exact_stop_fill(sfm.polled_stop_fill_price(95.0, 95.0), 95.0))
+check("4.8 stop breach helper catches open and low breaches",
+      sfm.stop_level_breached(94.0, 96.0, 95.0) is True
+      and sfm.stop_level_breached(100.0, 94.9, 95.0) is True
+      and sfm.stop_level_breached(100.0, 96.0, 95.0) is False)
+_st = sfm.lag_stats_from_counters({"stop_lag_min_5": 1, "stop_lag_min_18": 5})
+check("4.9 stop lag summary reports median 18 min",
+      _st.get("n") == 6 and _st.get("median_min") == 18.0
+      and _st.get("min_min") == 5 and _st.get("max_min") == 18, _st)
 
 print("\n".join(lines))
 print(f"\nRESULT: {PASS} passed, {FAIL} failed")
