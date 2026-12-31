@@ -203,6 +203,7 @@ def main():
         "survival_guard_state.json": root / "survival_guard_state.json",
         "overwatch_gate_rules.json": root / "overwatch_gate_rules.json",
         "knob_log.jsonl": root / "knob_log.jsonl",
+        "contest_combo_scoreboard.json": root / "contest_combo_scoreboard.json",
     }
     before_state = {n: (p.stat().st_mtime_ns, p.stat().st_size)
                     if p.exists() else None
@@ -359,6 +360,140 @@ def main():
               for s in ("_cc_new.on_new_contest", "_cc_loss.on_contest_end",
                         "_cc_win.on_contest_end", "_cc_touch.on_contest_end",
                         "_cc_pay.record_paycheck")))
+
+    # ── 7. Gap 1: profile read-back + changes from own closed trades ──
+    BASE_SETTING = json.loads((root / "racer_config.json").read_text(
+        encoding="utf-8"))["active_setting"]
+    d_base = tmp / "fresh_live_base"
+    d_base.mkdir(parents=True, exist_ok=True)
+    for k, v in _env_for(d_base).items():
+        os.environ[k] = str(v)
+    live_base = ll.effective_regime_profiles(BASE_SETTING, phase="CONTEST",
+                                            state=ll.read_learner_state())
+    d_new = tmp / "fresh_twin"
+    d_new.mkdir(parents=True, exist_ok=True)
+    for k, v in _env_for(d_new).items():
+        os.environ[k] = str(v)
+    fresh = tl.read_back(BASE_SETTING)["profiles"]
+    check("gap1: fresh twin profiles equal the live starting profiles",
+          all(fresh.get(reg) == live_base.get(reg) for reg in fresh),
+          [reg for reg in fresh if fresh.get(reg) != live_base.get(reg)])
+    import market_regime as mr
+    check("gap1: fresh twin profile goals match market_regime baseline",
+          all(fresh[reg].get("goal") == mr.apply_regime_profile(
+              BASE_SETTING, reg, phase="CONTEST").get("goal")
+              for reg in fresh))
+
+    d_learn = tmp / "twin_learning"
+    d_learn.mkdir(parents=True, exist_ok=True)
+    for k, v in _env_for(d_learn).items():
+        os.environ[k] = str(v)
+    _seed_twin(d_learn)
+    t_learn = datetime(2026, 6, 1, 15, 0, tzinfo=timezone.utc).timestamp()
+    tl.init_account(1000.0, 1000.0, now=datetime.fromtimestamp(t_learn, timezone.utc))
+    rb_before = tl.read_back(BASE_SETTING)
+    learn_counters = {}
+    gstate = None
+    lcash = 1000.0
+    for i, net in enumerate((-1.5, -2.0, -1.25, 2.5, 3.0, 4.0)):
+        tsi = t_learn + i * 3600
+        lcash += net
+        g = sg.Guard(cfg=None, path=None, state=gstate)
+        g.on_trade(net, lcash, 1000.0,
+                   now=datetime.fromtimestamp(tsi, timezone.utc),
+                   persist=False)
+        gstate = g.state
+        tl.after_close(ts=tsi, trade_id=f"L{i}", pair="ZEC/USD",
+                       entry=100.0, exit_px=100.0 + net, size=10.0,
+                       net=net, cash=lcash, P=1000.0, closed_by="trend",
+                       goal_pct=3.0, peak=100.0 + max(net, 0),
+                       guard_state=gstate, before=kr.snapshot(),
+                       counters=learn_counters)
+    rb_after = tl.read_back(BASE_SETTING)
+    prof_before = rb_before["profiles"]
+    prof_after = rb_after["profiles"]
+    changed_regimes = [reg for reg in prof_after
+                       if prof_after[reg] != prof_before.get(reg)]
+    check("gap1: twin profiles changed after its own close trades",
+          bool(changed_regimes), changed_regimes)
+    check("gap1: profile goal/size moved with the Overwatch learner",
+          any(prof_after[r].get("goal") != prof_before[r].get("goal")
+              or prof_after[r].get("size_frac") != prof_before[r].get("size_frac")
+              for r in prof_after)
+          and prof_after[changed_regimes[0]]["learner"]["state_present"]
+          and prof_after[changed_regimes[0]]["learner"]["mistake_contexts"] >= 1,
+          {r: prof_after[r].get("learner") for r in changed_regimes})
+    check("gap1: every close refreshed the profile read-back",
+          learn_counters.get("learner_profile_refreshes") == 6
+          and learn_counters.get("learners_close_runs") == 6,
+          learn_counters)
+    tl.finish_contest(1000.0, lcash, "failed",
+                      ts=t_learn + 6 * 3600)
+
+    # ── 8. Gap 2: two runs, fresh process reads run 1's state ─────────
+    live_paths2 = {
+        "overwatch_state.json": root / "overwatch_state.json",
+        "overwatch_learning.json": root / "overwatch_learning.json",
+        "discipline_state.json": root / "discipline_state.json",
+        "profit_guard_state.json": root / "profit_guard_state.json",
+        "meta_layers_state.json": root / "meta_layers_state.json",
+        "survival_guard_state.json": root / "survival_guard_state.json",
+        "overwatch_gate_rules.json": root / "overwatch_gate_rules.json",
+        "knob_log.jsonl": root / "knob_log.jsonl",
+        "contest_combo_scoreboard.json": root / "contest_combo_scoreboard.json",
+    }
+    before_live2 = {n: (p.stat().st_mtime_ns, p.stat().st_size)
+                    if p.exists() else None
+                    for n, p in live_paths2.items()}
+    import subprocess
+    import sys
+    d_two = tmp / "two_run_state"
+    p1 = subprocess.run(
+        [sys.executable, str(root / "prove_twin_learning_20261231.py"),
+         "--phase", "run1", "--state-dir", str(d_two)],
+        cwd=str(root), capture_output=True, text=True)
+    check("gap2: run 1 of the two-run proof ran", p1.returncode == 0,
+          p1.stderr[-400:])
+    run1 = json.loads(p1.stdout) if p1.returncode == 0 else {}
+    p2 = subprocess.run(
+        [sys.executable, str(root / "prove_twin_learning_20261231.py"),
+         "--phase", "run2", "--state-dir", str(d_two)],
+        cwd=str(root), capture_output=True, text=True)
+    check("gap2: run 2 of the two-run proof ran (fresh process)",
+          p2.returncode == 0, p2.stderr[-400:])
+    run2 = json.loads(p2.stdout) if p2.returncode == 0 else {}
+    check("gap2: run 1 wrote overwatch/mistake/guard/combo/knob state",
+          all((run1.get("files") or {}).get(n) for n in (
+              "overwatch_state.json", "overwatch_learning.json",
+              "survival_guard_state.json", "contest_combo_scoreboard.json",
+              "knob_log.jsonl")) and bool(run1.get("final_guard")),
+          run1.get("files"))
+    check("gap2: run 2 started from run 1's Overwatch knobs",
+          run2.get("start_knobs") == run1.get("final_knobs")
+          and bool(run2.get("start_knobs")), run2.get("start_knobs"))
+    check("gap2: run 2 read run 1's mistake memory and guard",
+          run2.get("start_mistake_memory") == run1.get("final_mistake_memory")
+          and bool(run2.get("start_mistake_memory"))
+          and bool(run2.get("start_guard"))
+          and run2.get("start_guard") == run1.get("final_guard"),
+          {"mm2": run2.get("start_mistake_memory"),
+           "guard2": run2.get("start_guard")})
+    started2 = run2.get("started_new_contest") or {}
+    check("gap2: run 2 read the combo scoreboard and started the next combo",
+          bool(run2.get("start_combo"))
+          and ((started2.get("overwatch") or {}).get("combo")
+               not in (None, "A_neutral")), started2.get("overwatch"))
+    after_live2 = {n: (p.stat().st_mtime_ns, p.stat().st_size)
+                   if p.exists() else None for n, p in live_paths2.items()}
+    check("gap2: two-run test touched no live learner state file",
+          before_live2 == after_live2,
+          {k: (before_live2[k], after_live2[k]) for k in before_live2
+           if before_live2[k] != after_live2[k]})
+    pt_src = (root / "paper_twin_2026_12_29.py").read_text(encoding="utf-8")
+    check("gap2: twin worker reads back after close and carries state",
+          "profile_history" in pt_src and "profile_updates" in pt_src
+          and "capture_state_files" in pt_src
+          and "SCOUT_TWIN_STATE_DIR" in pt_src)
 
     for k, v in saved_env.items():
         if v is None:

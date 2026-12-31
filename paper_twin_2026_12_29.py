@@ -1381,34 +1381,37 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     os.environ["SCOUT_CONSOLE_STATE"] = os.path.join(tmp_root, "console_state.json")
     os.environ["SCOUT_TRADE_OPEN_FILE"] = os.path.join(tmp_root, "trade_open.json")
     os.environ["SCOUT_PUSH_SENT_FILE"] = os.path.join(tmp_root, "push_sent.json")
-    os.environ["SCOUT_CONTEST_ACCOUNT_FILE"] = os.path.join(tmp_root, "contest_account.json")
-    os.environ["SCOUT_CONTEST_TRADES_FILE"] = os.path.join(tmp_root, "contest_trades.json")
-    os.environ["SCOUT_LIVE_TRADES_FILE"] = os.path.join(tmp_root, "live_trades.json")
     os.environ["SCOUT_DB_PATH"] = str(LIVE_DB)
     os.environ["SCOUT_REGIME_LOG"] = os.path.join(tmp_root, "regime_log.jsonl")
-    # TWIN ISOLATION (Dec 31): every learner state file resolves into the
-    # worker's own temp folder; the twin never reads or writes live files.
-    os.environ["SCOUT_TWIN_STATE_DIR"] = tmp_root
-    os.environ["SCOUT_OVERWATCH_STATE"] = os.path.join(tmp_root, "overwatch_state.json")
-    os.environ["SCOUT_OVERWATCH_LEARNING"] = os.path.join(tmp_root, "overwatch_learning.json")
-    os.environ["SCOUT_HINDSIGHT_LOG"] = os.path.join(tmp_root, "overwatch_hindsight.jsonl")
-    os.environ["SCOUT_HINDSIGHT_STATE"] = os.path.join(tmp_root, "overwatch_state.json")
-    os.environ["SCOUT_HINDSIGHT_CURSOR"] = os.path.join(tmp_root, "overwatch_hindsight_cursor.json")
-    os.environ["SCOUT_PROFIT_GUARD_STATE"] = os.path.join(tmp_root, "profit_guard_state.json")
-    os.environ["SCOUT_META_STATE"] = os.path.join(tmp_root, "meta_layers_state.json")
-    os.environ["SCOUT_DISCIPLINE_STATE"] = os.path.join(tmp_root, "discipline_state.json")
-    os.environ["SCOUT_DISCIPLINE_SUPPRESSIONS"] = os.path.join(tmp_root, "popup_suppressions.jsonl")
-    os.environ["SCOUT_DISCIPLINE_VOICE"] = os.path.join(tmp_root, "voice_log.jsonl")
-    os.environ["SCOUT_SURVIVAL_GUARD_STATE"] = os.path.join(tmp_root, "survival_guard_state.json")
-    os.environ["SCOUT_GATE_LEARNING_STATE"] = os.path.join(tmp_root, "overwatch_gate_learning.json")
-    os.environ["SCOUT_GATE_DECISIONS"] = os.path.join(tmp_root, "overwatch_gate_decisions.jsonl")
-    os.environ["SCOUT_GATE_RULES"] = os.path.join(tmp_root, "overwatch_gate_rules.json")
-    os.environ["SCOUT_CLIMB_RULES"] = os.path.join(tmp_root, "climb_rules.json")
-    os.environ["SCOUT_GATE_TELEMETRY"] = os.path.join(tmp_root, "gate_telemetry.jsonl")
-    os.environ["SCOUT_GATE_LEDGERS"] = os.path.join(tmp_root, "popup_suppressions.jsonl")
-    os.environ["SCOUT_AUTO_ADJUST_DIR"] = os.path.join(tmp_root, "auto_adjust")
-    os.environ["SCOUT_KNOB_LOG"] = os.path.join(tmp_root, "knob_log.jsonl")
-    os.environ["SCOUT_POPUPS_FILE"] = os.path.join(tmp_root, "popups.jsonl")
+    # TWIN RUN STATE (Dec 31): a caller may give one persistent per-run
+    # learner state folder through SCOUT_TWIN_STATE_DIR; otherwise each
+    # worker keeps its own temp folder. Never the live learner files.
+    _state_root = os.environ.get("SCOUT_TWIN_STATE_DIR") or tmp_root
+    os.environ["SCOUT_TWIN_STATE_DIR"] = _state_root
+    os.environ["SCOUT_CONTEST_ACCOUNT_FILE"] = os.path.join(_state_root, "contest_account.json")
+    os.environ["SCOUT_CONTEST_TRADES_FILE"] = os.path.join(_state_root, "contest_trades.json")
+    os.environ["SCOUT_LIVE_TRADES_FILE"] = os.path.join(_state_root, "live_trades.json")
+    os.environ["SCOUT_OVERWATCH_STATE"] = os.path.join(_state_root, "overwatch_state.json")
+    os.environ["SCOUT_OVERWATCH_LEARNING"] = os.path.join(_state_root, "overwatch_learning.json")
+    os.environ["SCOUT_HINDSIGHT_LOG"] = os.path.join(_state_root, "overwatch_hindsight.jsonl")
+    os.environ["SCOUT_HINDSIGHT_STATE"] = os.path.join(_state_root, "overwatch_state.json")
+    os.environ["SCOUT_HINDSIGHT_CURSOR"] = os.path.join(_state_root, "overwatch_hindsight_cursor.json")
+    os.environ["SCOUT_PROFIT_GUARD_STATE"] = os.path.join(_state_root, "profit_guard_state.json")
+    os.environ["SCOUT_META_STATE"] = os.path.join(_state_root, "meta_layers_state.json")
+    os.environ["SCOUT_DISCIPLINE_STATE"] = os.path.join(_state_root, "discipline_state.json")
+    os.environ["SCOUT_DISCIPLINE_SUPPRESSIONS"] = os.path.join(_state_root, "popup_suppressions.jsonl")
+    os.environ["SCOUT_DISCIPLINE_VOICE"] = os.path.join(_state_root, "voice_log.jsonl")
+    os.environ["SCOUT_SURVIVAL_GUARD_STATE"] = os.path.join(_state_root, "survival_guard_state.json")
+    os.environ["SCOUT_GATE_LEARNING_STATE"] = os.path.join(_state_root, "overwatch_gate_learning.json")
+    os.environ["SCOUT_GATE_DECISIONS"] = os.path.join(_state_root, "overwatch_gate_decisions.jsonl")
+    os.environ["SCOUT_GATE_RULES"] = os.path.join(_state_root, "overwatch_gate_rules.json")
+    os.environ["SCOUT_CLIMB_RULES"] = os.path.join(_state_root, "climb_rules.json")
+    os.environ["SCOUT_GATE_TELEMETRY"] = os.path.join(_state_root, "gate_telemetry.jsonl")
+    os.environ["SCOUT_GATE_LEDGERS"] = os.path.join(_state_root, "popup_suppressions.jsonl")
+    os.environ["SCOUT_AUTO_ADJUST_DIR"] = os.path.join(_state_root, "auto_adjust")
+    os.environ["SCOUT_KNOB_LOG"] = os.path.join(_state_root, "knob_log.jsonl")
+    os.environ["SCOUT_POPUPS_FILE"] = os.path.join(_state_root, "popups.jsonl")
+    os.environ["SCOUT_COMBO_SCOREBOARD"] = os.path.join(_state_root, "contest_combo_scoreboard.json")
     _TMP = tmp_root
     W = {}
     global _SHM
@@ -1450,6 +1453,7 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     }
     _META["champion_schedule_ts"] = [int(w.get("ts") or 0)
                                      for w in _META["champion_schedule"]]
+    _META["state_dir"] = _state_root
     sys.path.insert(0, str(LIVE))
     import racer_live as rl
     import background_scanner as bs
@@ -1669,6 +1673,16 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         import twin_learners as _tl
         _tl.install()
         _META["tl"] = _tl
+        # READ-BACK (Dec 31): start from the exact learner files live reads
+        # (Overwatch knobs, mistake memory, guard, gate rules, combo).
+        _rb = _tl.read_back(base_setting)
+        _META["profiles"] = _rb["profiles"]
+        _META["learner_state"] = _rb["learner_state"]
+        _META["carry_guard_state"] = _rb.get("survival_guard") or {}
+        _META["carry_profiles"] = json.loads(json.dumps(
+            _rb["profiles"], default=str))
+        _META["carry_learner_files"] = _tl.capture_state_files()
+        _META["profile_history"] = []
     except Exception:
         _META["tl"] = None
 
@@ -1752,7 +1766,30 @@ def _r6_empty():
 
 
 def _reset_learner_state():
-    """Clear the twin's learner state files at a new contest attempt."""
+    """Start a contest attempt from the run's carried learner state.
+
+    The carry snapshot is the learner state read at worker start (the
+    previous run's output). Nothing live is read or written.
+    """
+    try:
+        _TWIN_CAD["last_ts"] = None
+    except Exception:
+        pass
+    tl = _META.get("tl")
+    if tl is not None:
+        try:
+            tl.restore_state_files(_META.get("carry_learner_files") or {})
+            rb = tl.read_back(_META["sett"])
+            _META["profiles"] = rb["profiles"]
+            _META["learner_state"] = rb["learner_state"]
+            _META["carry_guard_state"] = rb.get("survival_guard") or {}
+        except Exception:
+            pass
+        try:
+            tl.reset()
+        except Exception:
+            pass
+        return
     for name in ("contest_account.json", "contest_trades.json",
                  "overwatch_state.json", "overwatch_learning.json",
                  "overwatch_hindsight.jsonl", "overwatch_hindsight_cursor.json",
@@ -1761,21 +1798,12 @@ def _reset_learner_state():
                  "voice_log.jsonl", "survival_guard_state.json",
                  "overwatch_gate_learning.json", "overwatch_gate_decisions.jsonl",
                  "overwatch_gate_rules.json", "climb_rules.json",
-                 "gate_telemetry.jsonl", "knob_log.jsonl", "popups.jsonl"):
+                 "gate_telemetry.jsonl", "knob_log.jsonl", "popups.jsonl",
+                 "contest_combo_scoreboard.json"):
         p = Path(_TMP) / name
         try:
             p.unlink()
         except OSError:
-            pass
-    try:
-        _TWIN_CAD["last_ts"] = None
-    except Exception:
-        pass
-    tl = _META.get("tl")
-    if tl is not None:
-        try:
-            tl.reset()
-        except Exception:
             pass
 
 
@@ -1789,6 +1817,18 @@ def _new_racer_state(P):
     if tl is not None:
         try:
             tl.init_account(float(P), float(P))
+            rb = tl.read_back(_META["sett"])
+            _META["profiles"] = rb["profiles"]
+            _META["learner_state"] = rb["learner_state"]
+            _META["carry_guard_state"] = rb.get("survival_guard") or {}
+        except Exception:
+            pass
+        gs = _META.get("carry_guard_state") or {}
+        if isinstance(gs, dict) and gs:
+            st["_sg_state"] = json.loads(json.dumps(gs, default=str))
+    else:
+        try:
+            tl = None
         except Exception:
             pass
     _write_r6_state(_r6_empty())
@@ -2554,6 +2594,35 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
                     peak=float(pos.get("high_px") or entry),
                     guard_state=st.get("_sg_state"), before=_knob_before,
                     counters=counters)
+                # READ-BACK (Dec 31): rebuild the four regime profiles from
+                # this run's just-written learner files. Live re-reads its
+                # learner files every scan; the twin now does the same.
+                _old_prof = _META.get("profiles") or {}
+                _rb = _tl.read_back(_META["sett"])
+                _new_prof = _rb["profiles"]
+                _META["profiles"] = _new_prof
+                _META["learner_state"] = _rb["learner_state"]
+                _META["carry_guard_state"] = _rb.get("survival_guard") or {}
+                _changed = {}
+                for _reg in _new_prof:
+                    _a = _old_prof.get(_reg) or {}
+                    _b = _new_prof.get(_reg) or {}
+                    if _a != _b:
+                        _changed[_reg] = {
+                            "goal": [(_a.get("goal")), (_b.get("goal"))],
+                            "mv": [((_a.get("params") or {}).get("mv")),
+                                   ((_b.get("params") or {}).get("mv"))],
+                            "size_frac": [(_a.get("size_frac")),
+                                          (_b.get("size_frac"))],
+                            "learner": [_a.get("learner"),
+                                        _b.get("learner")],
+                        }
+                if _changed:
+                    counters["profile_updates"] = (
+                        counters.get("profile_updates", 0) + 1)
+                    _hist = _META.setdefault("profile_history", [])
+                    if len(_hist) < 100:
+                        _hist.append({"ts": now, "changed": _changed})
         except Exception:
             pass
         _source_close_stats(pos, cash)
@@ -2885,6 +2954,15 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
             if check_log is not None:
                 check_log.append(("bar", int(j), res))
             if res and res.get("outcome") in ("target", "loss"):
+                try:
+                    _tl_fc = _META.get("tl")
+                    if _tl_fc is not None:
+                        _tl_fc.finish_contest(
+                            P, float(st["_cash"]),
+                            "passed" if res["outcome"] == "target" else "failed",
+                            ts=int(ts_base + int(j) * 60) + 60)
+                except Exception:
+                    pass
                 return {"outcome": res["outcome"], "end_idx": int(j),
                         "balance": float(st["_cash"]), "counters": counters}
             if not st.get("open"):
@@ -3573,7 +3651,9 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
             now = float(ts_bar + 60)
             reg = regimes[(j // 180) % 4] if regime_cycle else \
                 _META["regime_by_g"].get(int(g), "CHOP_RANGE")
-            profile = profiles[reg]
+            profile = ((_META.get("profiles") or {}).get(reg)
+                       or (_META.get("profiles") or {}).get("CHOP_RANGE")
+                       or profiles[reg])
             sit_out = bool(profile.get("regime_sit_out"))
             # exits first (live)
             if st.get("open"):
@@ -3582,6 +3662,15 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                 log.append(("bar", int(j), res))
                 if res and res.get("outcome") in ("target", "loss"):
                     # contest reset (same as twin engine)
+                    try:
+                        _tl_fc = _META.get("tl")
+                        if _tl_fc is not None:
+                            _tl_fc.finish_contest(
+                                P, float(st.get("_cash") or 0.0),
+                                "passed" if res.get("outcome") == "target" else "failed",
+                                ts=int(ts_bar) + 60)
+                    except Exception:
+                        pass
                     st = _new_racer_state(P)
                     counters["resets"] = counters.get("resets", 0) + 1
             # Pushes on this bar use the live gate and the push bar price.
@@ -3742,6 +3831,15 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                                     counters, allow_trend=True)
             log.append(("bar", int(j), res))
             if res and res.get("outcome") in ("target", "loss"):
+                try:
+                    _tl_fc = _META.get("tl")
+                    if _tl_fc is not None:
+                        _tl_fc.finish_contest(
+                            P, float(st.get("_cash") or 0.0),
+                            "passed" if res.get("outcome") == "target" else "failed",
+                            ts=int(ts_bar) + 60)
+                except Exception:
+                    pass
                 st = _new_racer_state(P)
                 counters["resets"] = counters.get("resets", 0) + 1
         # entries from precomputed event map using the SAME regime cycle

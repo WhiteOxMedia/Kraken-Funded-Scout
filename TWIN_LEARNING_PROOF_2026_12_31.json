@@ -1,0 +1,1580 @@
+{
+ "generated_at": "2026-12-31T16:09:59+00:00",
+ "gap1_fresh_run_matches_live_start": true,
+ "gap1_fresh_mismatches": [],
+ "gap1_raw_baseline": {
+  "goal_matches_raw": true,
+  "live_empty_size_mult": 0.7533,
+  "live_empty_confidence": 0.535,
+  "raw_size_frac": {
+   "TREND_UP": 0.5,
+   "CHOP_RANGE": 0.25,
+   "HIGH_VOL": 0.2,
+   "RISK_OFF": 0.0
+  },
+  "fresh_size_frac": {
+   "TREND_UP": 0.37665,
+   "CHOP_RANGE": 0.188325,
+   "HIGH_VOL": 0.15066000000000002,
+   "RISK_OFF": 0.0
+  },
+  "note": "Live scanner applies its ON plate dials at entry even on an empty learner state; twin fresh matches that live baseline."
+ },
+ "gap1_profiles_changed_after_closes": {
+  "TREND_UP": {
+   "goal": [
+    0.03022,
+    0.02972
+   ],
+   "mv": [
+    0.0221085,
+    0.0221085
+   ],
+   "size_frac": [
+    0.37665,
+    0.339
+   ],
+   "learner": [
+    {
+     "confidence_bias_points": 0.535,
+     "goal_bias_pct": 0.0,
+     "size_mult": 0.7533,
+     "gate_bar_shift": 0.0,
+     "mistake_contexts": 0,
+     "mistake_deep": 0,
+     "mistake_blocked": 0,
+     "mistake_probation": 0,
+     "combo": "A_neutral",
+     "combo_starting_knobs": {
+      "confidence_bias_points": 0.0,
+      "goal_bias_pct": 0.0,
+      "size_mult": 1.0
+     },
+     "state_present": true
+    },
+    {
+     "confidence_bias_points": -0.465,
+     "goal_bias_pct": -0.05,
+     "size_mult": 0.678,
+     "gate_bar_shift": 0.0,
+     "mistake_contexts": 1,
+     "mistake_deep": 0,
+     "mistake_blocked": 0,
+     "mistake_probation": 0,
+     "combo": "A_neutral",
+     "combo_starting_knobs": {
+      "confidence_bias_points": 0.0,
+      "goal_bias_pct": 0.0,
+      "size_mult": 1.0
+     },
+     "state_present": true
+    }
+   ]
+  },
+  "CHOP_RANGE": {
+   "goal": [
+    0.022665,
+    0.022165
+   ],
+   "mv": [
+    0.0325125,
+    0.0325125
+   ],
+   "size_frac": [
+    0.188325,
+    0.1695
+   ],
+   "learner": [
+    {
+     "confidence_bias_points": 0.535,
+     "goal_bias_pct": 0.0,
+     "size_mult": 0.7533,
+     "gate_bar_shift": 0.0,
+     "mistake_contexts": 0,
+     "mistake_deep": 0,
+     "mistake_blocked": 0,
+     "mistake_probation": 0,
+     "combo": "A_neutral",
+     "combo_starting_knobs": {
+      "confidence_bias_points": 0.0,
+      "goal_bias_pct": 0.0,
+      "size_mult": 1.0
+     },
+     "state_present": true
+    },
+    {
+     "confidence_bias_points": -0.465,
+     "goal_bias_pct": -0.05,
+     "size_mult": 0.678,
+     "gate_bar_shift": 0.0,
+     "mistake_contexts": 1,
+     "mistake_deep": 0,
+     "mistake_blocked": 0,
+     "mistake_probation": 0,
+     "combo": "A_neutral",
+     "combo_starting_knobs": {
+      "confidence_bias_points": 0.0,
+      "goal_bias_pct": 0.0,
+      "size_mult": 1.0
+     },
+     "state_present": true
+    }
+   ]
+  },
+  "HIGH_VOL": {
+   "goal": [
+    0.024176000000000003,
+    0.023676000000000003
+   ],
+   "mv": [
+    0.039014999999999994,
+    0.039014999999999994
+   ],
+   "size_frac": [
+    0.15066000000000002,
+    0.13560000000000003
+   ],
+   "learner": [
+    {
+     "confidence_bias_points": 0.535,
+     "goal_bias_pct": 0.0,
+     "size_mult": 0.7533,
+     "gate_bar_shift": 0.0,
+     "mistake_contexts": 0,
+     "mistake_deep": 0,
+     "mistake_blocked": 0,
+     "mistake_probation": 0,
+     "combo": "A_neutral",
+     "combo_starting_knobs": {
+      "confidence_bias_points": 0.0,
+      "goal_bias_pct": 0.0,
+      "size_mult": 1.0
+     },
+     "state_present": true
+    },
+    {
+     "confidence_bias_points": -0.465,
+     "goal_bias_pct": -0.05,
+     "size_mult": 0.678,
+     "gate_bar_shift": 0.0,
+     "mistake_contexts": 1,
+     "mistake_deep": 0,
+     "mistake_blocked": 0,
+     "mistake_probation": 0,
+     "combo": "A_neutral",
+     "combo_starting_knobs": {
+      "confidence_bias_points": 0.0,
+      "goal_bias_pct": 0.0,
+      "size_mult": 1.0
+     },
+     "state_present": true
+    }
+   ]
+  },
+  "RISK_OFF": {
+   "goal": [
+    0.018132,
+    0.017632
+   ],
+   "mv": [
+    0.045517499999999995,
+    0.045517499999999995
+   ],
+   "size_frac": [
+    0.0,
+    0.0
+   ],
+   "learner": [
+    {
+     "confidence_bias_points": 0.535,
+     "goal_bias_pct": 0.0,
+     "size_mult": 0.7533,
+     "gate_bar_shift": 0.0,
+     "mistake_contexts": 0,
+     "mistake_deep": 0,
+     "mistake_blocked": 0,
+     "mistake_probation": 0,
+     "combo": "A_neutral",
+     "combo_starting_knobs": {
+      "confidence_bias_points": 0.0,
+      "goal_bias_pct": 0.0,
+      "size_mult": 1.0
+     },
+     "state_present": true
+    },
+    {
+     "confidence_bias_points": -0.465,
+     "goal_bias_pct": -0.05,
+     "size_mult": 0.678,
+     "gate_bar_shift": 0.0,
+     "mistake_contexts": 1,
+     "mistake_deep": 0,
+     "mistake_blocked": 0,
+     "mistake_probation": 0,
+     "combo": "A_neutral",
+     "combo_starting_knobs": {
+      "confidence_bias_points": 0.0,
+      "goal_bias_pct": 0.0,
+      "size_mult": 1.0
+     },
+     "state_present": true
+    }
+   ]
+  }
+ },
+ "gap1_profile_change_regimes": [
+  "CHOP_RANGE",
+  "HIGH_VOL",
+  "RISK_OFF",
+  "TREND_UP"
+ ],
+ "gap2_run1_files": {
+  "overwatch_state.json": true,
+  "overwatch_learning.json": true,
+  "survival_guard_state.json": true,
+  "contest_combo_scoreboard.json": true,
+  "knob_log.jsonl": true,
+  "meta_layers_state.json": true,
+  "profit_guard_state.json": false,
+  "discipline_state.json": false
+ },
+ "gap2_run2_files": {
+  "overwatch_state.json": true,
+  "overwatch_learning.json": true,
+  "survival_guard_state.json": true,
+  "contest_combo_scoreboard.json": true,
+  "knob_log.jsonl": true,
+  "meta_layers_state.json": true,
+  "profit_guard_state.json": false,
+  "discipline_state.json": false
+ },
+ "gap2_run2_started_from_run1": {
+  "knobs_equal": true,
+  "mistake_equal": true,
+  "guard_present": true,
+  "combo_present": true,
+  "run2_knobs": {
+   "overwatch.confidence_bias_points": -1.0,
+   "overwatch.goal_bias_pct": -0.05,
+   "overwatch.size_mult": 0.9,
+   "profit_guard.factor": 1.0,
+   "meta.sal_adjust": 1.05,
+   "meta.discipline_penalty_extra": 0.0,
+   "discipline.weight.missed": 1.0,
+   "discipline.weight.giveback": 0.9,
+   "discipline.weight.missed_exit": 1.25,
+   "discipline.weight.early_exit": 0.5,
+   "discipline.weight.system_burial": 1.0,
+   "survival_guard.loss_streak": 0,
+   "survival_guard.paused": 0,
+   "switch.bones_wired": 1,
+   "switch.burial_alpha_wired": 1,
+   "switch.buried_popups_wired": 1,
+   "switch.cache_strip_wired": 1,
+   "switch.capture_ratio_wired": 1,
+   "switch.gate_quality_wired": 1,
+   "switch.her_words_wired": 1,
+   "switch.light_panel_wired": 1,
+   "switch.mover_ledger_wired": 1,
+   "switch.payer_ratio_wired": 1,
+   "switch.popup_history_wired": 1,
+   "switch.rolling_eta_wired": 1,
+   "switch.setup_eta_wired": 1,
+   "switch.stalled_exit_wired": 1,
+   "switch.suppression_strip_wired": 1,
+   "switch.tide_state_wired": 1,
+   "switch.watchdog_lesson_wired": 1,
+   "switch.weekly_projection_wired": 1
+  },
+  "run2_combo": {
+   "updated_at": "2026-06-01T15:00:00-06:00",
+   "contests_n": 1,
+   "last_contest": {
+    "contest_id": "paper_twin",
+    "combo": "A_neutral",
+    "starting_knobs": {
+     "confidence_bias_points": 0.0,
+     "goal_bias_pct": 0.0,
+     "size_mult": 1.0
+    },
+    "tier": 1000,
+    "start_balance": 1000.0,
+    "started_at": "2026-06-01T15:00:00+00:00",
+    "reason": "twin",
+    "result": "failed",
+    "ended_at": "2026-06-01T15:00:00-06:00",
+    "days_to_pass": null,
+    "net_usd": 4.75,
+    "paychecks": 0,
+    "days": 0.25
+   },
+   "last_combo": "A_neutral",
+   "starting_knobs": {
+    "confidence_bias_points": 0.0,
+    "goal_bias_pct": 0.0,
+    "size_mult": 1.0
+   },
+   "scoreboard": {
+    "updated_at": "2026-06-01T15:00:00-06:00",
+    "combos": [
+     {
+      "combo": "A_neutral",
+      "knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "contests_tried": 1,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 4.75,
+      "paychecks": 0
+     },
+     {
+      "combo": "B_cautious",
+      "knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.05,
+       "size_mult": 0.9
+      },
+      "contests_tried": 0,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 0.0,
+      "paychecks": 0
+     },
+     {
+      "combo": "C_aggressive",
+      "knobs": {
+       "confidence_bias_points": 1.0,
+       "goal_bias_pct": 0.05,
+       "size_mult": 1.1
+      },
+      "contests_tried": 0,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 0.0,
+      "paychecks": 0
+     },
+     {
+      "combo": "D_tight_bank",
+      "knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.1,
+       "size_mult": 1.0
+      },
+      "contests_tried": 0,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 0.0,
+      "paychecks": 0
+     },
+     {
+      "combo": "E_momentum",
+      "knobs": {
+       "confidence_bias_points": 1.0,
+       "goal_bias_pct": 0.1,
+       "size_mult": 0.9
+      },
+      "contests_tried": 0,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 0.0,
+      "paychecks": 0
+     }
+    ],
+    "contests": [
+     {
+      "contest_id": "paper_twin",
+      "combo": "A_neutral",
+      "starting_knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "tier": 1000,
+      "start_balance": 1000.0,
+      "started_at": "2026-06-01T15:00:00+00:00",
+      "reason": "twin",
+      "result": "failed",
+      "ended_at": "2026-06-01T15:00:00-06:00",
+      "days_to_pass": null,
+      "net_usd": 4.75,
+      "paychecks": 0,
+      "days": 0.25
+     }
+    ]
+   }
+  },
+  "run2_guard_loss_streak": 0,
+  "run2_mistake": {
+   "updated_at": "2026-12-31T09:09:55",
+   "contexts_n": 1,
+   "deep_n": 0,
+   "blocked_n": 0,
+   "probation_n": 0,
+   "last_mistake": {
+    "kind": "loss",
+    "pair": "ZEC/USD",
+    "route": "?|?|lo",
+    "net": -1.25,
+    "at": "2026-06-01T11:00:00-06:00"
+   }
+  },
+  "new_contest": {
+   "overwatch": {
+    "confidence_bias_points": 0.035,
+    "goal_bias_pct": -0.05,
+    "size_mult": 0.6102,
+    "state_present": true,
+    "updated_at": "2026-06-02T15:00:00+00:00",
+    "combo": "B_cautious"
+   },
+   "combo": {
+    "updated_at": "2026-06-02T15:00:00+00:00",
+    "contests_n": 2,
+    "last_contest": {
+     "contest_id": "paper_twin",
+     "combo": "B_cautious",
+     "starting_knobs": {
+      "confidence_bias_points": -1.0,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.9
+     },
+     "tier": 1000,
+     "start_balance": 1000.0,
+     "started_at": "2026-06-02T15:00:00+00:00",
+     "reason": "twin",
+     "result": "open",
+     "ended_at": null,
+     "days_to_pass": null,
+     "net_usd": null,
+     "paychecks": 0
+    },
+    "last_combo": "B_cautious",
+    "starting_knobs": {
+     "confidence_bias_points": -1.0,
+     "goal_bias_pct": -0.05,
+     "size_mult": 0.9
+    },
+    "scoreboard": {
+     "updated_at": "2026-06-02T15:00:00+00:00",
+     "combos": [
+      {
+       "combo": "A_neutral",
+       "knobs": {
+        "confidence_bias_points": 0.0,
+        "goal_bias_pct": 0.0,
+        "size_mult": 1.0
+       },
+       "contests_tried": 1,
+       "passed": 0,
+       "days_to_pass": null,
+       "net_usd": 4.75,
+       "paychecks": 0
+      },
+      {
+       "combo": "B_cautious",
+       "knobs": {
+        "confidence_bias_points": -1.0,
+        "goal_bias_pct": -0.05,
+        "size_mult": 0.9
+       },
+       "contests_tried": 0,
+       "passed": 0,
+       "days_to_pass": null,
+       "net_usd": 0.0,
+       "paychecks": 0
+      },
+      {
+       "combo": "C_aggressive",
+       "knobs": {
+        "confidence_bias_points": 1.0,
+        "goal_bias_pct": 0.05,
+        "size_mult": 1.1
+       },
+       "contests_tried": 0,
+       "passed": 0,
+       "days_to_pass": null,
+       "net_usd": 0.0,
+       "paychecks": 0
+      },
+      {
+       "combo": "D_tight_bank",
+       "knobs": {
+        "confidence_bias_points": -1.0,
+        "goal_bias_pct": -0.1,
+        "size_mult": 1.0
+       },
+       "contests_tried": 0,
+       "passed": 0,
+       "days_to_pass": null,
+       "net_usd": 0.0,
+       "paychecks": 0
+      },
+      {
+       "combo": "E_momentum",
+       "knobs": {
+        "confidence_bias_points": 1.0,
+        "goal_bias_pct": 0.1,
+        "size_mult": 0.9
+       },
+       "contests_tried": 0,
+       "passed": 0,
+       "days_to_pass": null,
+       "net_usd": 0.0,
+       "paychecks": 0
+      }
+     ],
+     "contests": [
+      {
+       "contest_id": "paper_twin",
+       "combo": "A_neutral",
+       "starting_knobs": {
+        "confidence_bias_points": 0.0,
+        "goal_bias_pct": 0.0,
+        "size_mult": 1.0
+       },
+       "tier": 1000,
+       "start_balance": 1000.0,
+       "started_at": "2026-06-01T15:00:00+00:00",
+       "reason": "twin",
+       "result": "failed",
+       "ended_at": "2026-06-01T15:00:00-06:00",
+       "days_to_pass": null,
+       "net_usd": 4.75,
+       "paychecks": 0,
+       "days": 0.25
+      },
+      {
+       "contest_id": "paper_twin",
+       "combo": "B_cautious",
+       "starting_knobs": {
+        "confidence_bias_points": -1.0,
+        "goal_bias_pct": -0.05,
+        "size_mult": 0.9
+       },
+       "tier": 1000,
+       "start_balance": 1000.0,
+       "started_at": "2026-06-02T15:00:00+00:00",
+       "reason": "twin",
+       "result": "open",
+       "ended_at": null,
+       "days_to_pass": null,
+       "net_usd": null,
+       "paychecks": 0
+      }
+     ]
+    }
+   },
+   "profiles_after_new_contest": {
+    "TREND_UP": {
+     "goal": 0.02972,
+     "size_frac": 0.3051,
+     "learner": {
+      "confidence_bias_points": 0.035,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.6102,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 1,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "B_cautious",
+      "combo_starting_knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.05,
+       "size_mult": 0.9
+      },
+      "state_present": true
+     }
+    },
+    "CHOP_RANGE": {
+     "goal": 0.022165,
+     "size_frac": 0.15255,
+     "learner": {
+      "confidence_bias_points": 0.035,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.6102,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 1,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "B_cautious",
+      "combo_starting_knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.05,
+       "size_mult": 0.9
+      },
+      "state_present": true
+     }
+    },
+    "HIGH_VOL": {
+     "goal": 0.023676000000000003,
+     "size_frac": 0.12204,
+     "learner": {
+      "confidence_bias_points": 0.035,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.6102,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 1,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "B_cautious",
+      "combo_starting_knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.05,
+       "size_mult": 0.9
+      },
+      "state_present": true
+     }
+    },
+    "RISK_OFF": {
+     "goal": 0.017632,
+     "size_frac": 0.0,
+     "learner": {
+      "confidence_bias_points": 0.035,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.6102,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 1,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "B_cautious",
+      "combo_starting_knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.05,
+       "size_mult": 0.9
+      },
+      "state_present": true
+     }
+    }
+   }
+  }
+ },
+ "run1": {
+  "state_dir": "C:\\Users\\birds\\AppData\\Local\\Temp\\twin_learning_proof_belfub16\\run_state",
+  "profiles_changed_after_closes": {
+   "TREND_UP": {
+    "goal": [
+     0.03022,
+     0.02972
+    ],
+    "mv": [
+     0.0221085,
+     0.0221085
+    ],
+    "size_frac": [
+     0.37665,
+     0.339
+    ],
+    "learner": [
+     {
+      "confidence_bias_points": 0.535,
+      "goal_bias_pct": 0.0,
+      "size_mult": 0.7533,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 0,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "A_neutral",
+      "combo_starting_knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "state_present": true
+     },
+     {
+      "confidence_bias_points": -0.465,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.678,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 1,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "A_neutral",
+      "combo_starting_knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "state_present": true
+     }
+    ]
+   },
+   "CHOP_RANGE": {
+    "goal": [
+     0.022665,
+     0.022165
+    ],
+    "mv": [
+     0.0325125,
+     0.0325125
+    ],
+    "size_frac": [
+     0.188325,
+     0.1695
+    ],
+    "learner": [
+     {
+      "confidence_bias_points": 0.535,
+      "goal_bias_pct": 0.0,
+      "size_mult": 0.7533,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 0,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "A_neutral",
+      "combo_starting_knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "state_present": true
+     },
+     {
+      "confidence_bias_points": -0.465,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.678,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 1,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "A_neutral",
+      "combo_starting_knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "state_present": true
+     }
+    ]
+   },
+   "HIGH_VOL": {
+    "goal": [
+     0.024176000000000003,
+     0.023676000000000003
+    ],
+    "mv": [
+     0.039014999999999994,
+     0.039014999999999994
+    ],
+    "size_frac": [
+     0.15066000000000002,
+     0.13560000000000003
+    ],
+    "learner": [
+     {
+      "confidence_bias_points": 0.535,
+      "goal_bias_pct": 0.0,
+      "size_mult": 0.7533,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 0,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "A_neutral",
+      "combo_starting_knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "state_present": true
+     },
+     {
+      "confidence_bias_points": -0.465,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.678,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 1,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "A_neutral",
+      "combo_starting_knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "state_present": true
+     }
+    ]
+   },
+   "RISK_OFF": {
+    "goal": [
+     0.018132,
+     0.017632
+    ],
+    "mv": [
+     0.045517499999999995,
+     0.045517499999999995
+    ],
+    "size_frac": [
+     0.0,
+     0.0
+    ],
+    "learner": [
+     {
+      "confidence_bias_points": 0.535,
+      "goal_bias_pct": 0.0,
+      "size_mult": 0.7533,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 0,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "A_neutral",
+      "combo_starting_knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "state_present": true
+     },
+     {
+      "confidence_bias_points": -0.465,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.678,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 1,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "A_neutral",
+      "combo_starting_knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "state_present": true
+     }
+    ]
+   }
+  },
+  "files": {
+   "overwatch_state.json": true,
+   "overwatch_learning.json": true,
+   "survival_guard_state.json": true,
+   "contest_combo_scoreboard.json": true,
+   "knob_log.jsonl": true,
+   "meta_layers_state.json": true,
+   "profit_guard_state.json": false,
+   "discipline_state.json": false
+  },
+  "final_cash": 1004.75,
+  "final_knobs": {
+   "overwatch.confidence_bias_points": -1.0,
+   "overwatch.goal_bias_pct": -0.05,
+   "overwatch.size_mult": 0.9,
+   "profit_guard.factor": 1.0,
+   "meta.sal_adjust": 1.05,
+   "meta.discipline_penalty_extra": 0.0,
+   "discipline.weight.missed": 1.0,
+   "discipline.weight.giveback": 0.9,
+   "discipline.weight.missed_exit": 1.25,
+   "discipline.weight.early_exit": 0.5,
+   "discipline.weight.system_burial": 1.0,
+   "survival_guard.loss_streak": 0,
+   "survival_guard.paused": 0,
+   "switch.bones_wired": 1,
+   "switch.burial_alpha_wired": 1,
+   "switch.buried_popups_wired": 1,
+   "switch.cache_strip_wired": 1,
+   "switch.capture_ratio_wired": 1,
+   "switch.gate_quality_wired": 1,
+   "switch.her_words_wired": 1,
+   "switch.light_panel_wired": 1,
+   "switch.mover_ledger_wired": 1,
+   "switch.payer_ratio_wired": 1,
+   "switch.popup_history_wired": 1,
+   "switch.rolling_eta_wired": 1,
+   "switch.setup_eta_wired": 1,
+   "switch.stalled_exit_wired": 1,
+   "switch.suppression_strip_wired": 1,
+   "switch.tide_state_wired": 1,
+   "switch.watchdog_lesson_wired": 1,
+   "switch.weekly_projection_wired": 1
+  },
+  "final_guard": {
+   "version": 1,
+   "loss_streak": 0,
+   "contest_size": 0.0,
+   "contest_high": 1000.75,
+   "peak_balance": 1004.75,
+   "contest_high_at": "2026-12-31T09:09:54.833010-07:00",
+   "contest_id": null,
+   "paused_until": null,
+   "pause_reason": "",
+   "pauses": 0,
+   "trips": {
+    "loss_streak": 0,
+    "drawdown": 0
+   },
+   "probe": false,
+   "migration": [],
+   "reset_history": [],
+   "updated_at": "2026-12-31T16:09:55.036214+00:00"
+  },
+  "final_mistake_memory": {
+   "updated_at": "2026-12-31T09:09:55",
+   "contexts_n": 1,
+   "deep_n": 0,
+   "blocked_n": 0,
+   "probation_n": 0,
+   "last_mistake": {
+    "kind": "loss",
+    "pair": "ZEC/USD",
+    "route": "?|?|lo",
+    "net": -1.25,
+    "at": "2026-06-01T11:00:00-06:00"
+   }
+  },
+  "final_combo": {
+   "updated_at": "2026-06-01T15:00:00-06:00",
+   "contests_n": 1,
+   "last_contest": {
+    "contest_id": "paper_twin",
+    "combo": "A_neutral",
+    "starting_knobs": {
+     "confidence_bias_points": 0.0,
+     "goal_bias_pct": 0.0,
+     "size_mult": 1.0
+    },
+    "tier": 1000,
+    "start_balance": 1000.0,
+    "started_at": "2026-06-01T15:00:00+00:00",
+    "reason": "twin",
+    "result": "failed",
+    "ended_at": "2026-06-01T15:00:00-06:00",
+    "days_to_pass": null,
+    "net_usd": 4.75,
+    "paychecks": 0,
+    "days": 0.25
+   },
+   "last_combo": "A_neutral",
+   "starting_knobs": {
+    "confidence_bias_points": 0.0,
+    "goal_bias_pct": 0.0,
+    "size_mult": 1.0
+   },
+   "scoreboard": {
+    "updated_at": "2026-06-01T15:00:00-06:00",
+    "combos": [
+     {
+      "combo": "A_neutral",
+      "knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "contests_tried": 1,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 4.75,
+      "paychecks": 0
+     },
+     {
+      "combo": "B_cautious",
+      "knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.05,
+       "size_mult": 0.9
+      },
+      "contests_tried": 0,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 0.0,
+      "paychecks": 0
+     },
+     {
+      "combo": "C_aggressive",
+      "knobs": {
+       "confidence_bias_points": 1.0,
+       "goal_bias_pct": 0.05,
+       "size_mult": 1.1
+      },
+      "contests_tried": 0,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 0.0,
+      "paychecks": 0
+     },
+     {
+      "combo": "D_tight_bank",
+      "knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.1,
+       "size_mult": 1.0
+      },
+      "contests_tried": 0,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 0.0,
+      "paychecks": 0
+     },
+     {
+      "combo": "E_momentum",
+      "knobs": {
+       "confidence_bias_points": 1.0,
+       "goal_bias_pct": 0.1,
+       "size_mult": 0.9
+      },
+      "contests_tried": 0,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 0.0,
+      "paychecks": 0
+     }
+    ],
+    "contests": [
+     {
+      "contest_id": "paper_twin",
+      "combo": "A_neutral",
+      "starting_knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "tier": 1000,
+      "start_balance": 1000.0,
+      "started_at": "2026-06-01T15:00:00+00:00",
+      "reason": "twin",
+      "result": "failed",
+      "ended_at": "2026-06-01T15:00:00-06:00",
+      "days_to_pass": null,
+      "net_usd": 4.75,
+      "paychecks": 0,
+      "days": 0.25
+     }
+    ]
+   }
+  }
+ },
+ "run2": {
+  "state_dir": "C:\\Users\\birds\\AppData\\Local\\Temp\\twin_learning_proof_belfub16\\run_state",
+  "start_knobs": {
+   "overwatch.confidence_bias_points": -1.0,
+   "overwatch.goal_bias_pct": -0.05,
+   "overwatch.size_mult": 0.9,
+   "profit_guard.factor": 1.0,
+   "meta.sal_adjust": 1.05,
+   "meta.discipline_penalty_extra": 0.0,
+   "discipline.weight.missed": 1.0,
+   "discipline.weight.giveback": 0.9,
+   "discipline.weight.missed_exit": 1.25,
+   "discipline.weight.early_exit": 0.5,
+   "discipline.weight.system_burial": 1.0,
+   "survival_guard.loss_streak": 0,
+   "survival_guard.paused": 0,
+   "switch.bones_wired": 1,
+   "switch.burial_alpha_wired": 1,
+   "switch.buried_popups_wired": 1,
+   "switch.cache_strip_wired": 1,
+   "switch.capture_ratio_wired": 1,
+   "switch.gate_quality_wired": 1,
+   "switch.her_words_wired": 1,
+   "switch.light_panel_wired": 1,
+   "switch.mover_ledger_wired": 1,
+   "switch.payer_ratio_wired": 1,
+   "switch.popup_history_wired": 1,
+   "switch.rolling_eta_wired": 1,
+   "switch.setup_eta_wired": 1,
+   "switch.stalled_exit_wired": 1,
+   "switch.suppression_strip_wired": 1,
+   "switch.tide_state_wired": 1,
+   "switch.watchdog_lesson_wired": 1,
+   "switch.weekly_projection_wired": 1
+  },
+  "start_guard": {
+   "version": 1,
+   "loss_streak": 0,
+   "contest_size": 0.0,
+   "contest_high": 1000.75,
+   "peak_balance": 1004.75,
+   "contest_high_at": "2026-12-31T09:09:54.833010-07:00",
+   "contest_id": null,
+   "paused_until": null,
+   "pause_reason": "",
+   "pauses": 0,
+   "trips": {
+    "loss_streak": 0,
+    "drawdown": 0
+   },
+   "probe": false,
+   "migration": [],
+   "reset_history": [],
+   "updated_at": "2026-12-31T16:09:55.036214+00:00"
+  },
+  "start_mistake_memory": {
+   "updated_at": "2026-12-31T09:09:55",
+   "contexts_n": 1,
+   "deep_n": 0,
+   "blocked_n": 0,
+   "probation_n": 0,
+   "last_mistake": {
+    "kind": "loss",
+    "pair": "ZEC/USD",
+    "route": "?|?|lo",
+    "net": -1.25,
+    "at": "2026-06-01T11:00:00-06:00"
+   }
+  },
+  "start_combo": {
+   "updated_at": "2026-06-01T15:00:00-06:00",
+   "contests_n": 1,
+   "last_contest": {
+    "contest_id": "paper_twin",
+    "combo": "A_neutral",
+    "starting_knobs": {
+     "confidence_bias_points": 0.0,
+     "goal_bias_pct": 0.0,
+     "size_mult": 1.0
+    },
+    "tier": 1000,
+    "start_balance": 1000.0,
+    "started_at": "2026-06-01T15:00:00+00:00",
+    "reason": "twin",
+    "result": "failed",
+    "ended_at": "2026-06-01T15:00:00-06:00",
+    "days_to_pass": null,
+    "net_usd": 4.75,
+    "paychecks": 0,
+    "days": 0.25
+   },
+   "last_combo": "A_neutral",
+   "starting_knobs": {
+    "confidence_bias_points": 0.0,
+    "goal_bias_pct": 0.0,
+    "size_mult": 1.0
+   },
+   "scoreboard": {
+    "updated_at": "2026-06-01T15:00:00-06:00",
+    "combos": [
+     {
+      "combo": "A_neutral",
+      "knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "contests_tried": 1,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 4.75,
+      "paychecks": 0
+     },
+     {
+      "combo": "B_cautious",
+      "knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.05,
+       "size_mult": 0.9
+      },
+      "contests_tried": 0,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 0.0,
+      "paychecks": 0
+     },
+     {
+      "combo": "C_aggressive",
+      "knobs": {
+       "confidence_bias_points": 1.0,
+       "goal_bias_pct": 0.05,
+       "size_mult": 1.1
+      },
+      "contests_tried": 0,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 0.0,
+      "paychecks": 0
+     },
+     {
+      "combo": "D_tight_bank",
+      "knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.1,
+       "size_mult": 1.0
+      },
+      "contests_tried": 0,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 0.0,
+      "paychecks": 0
+     },
+     {
+      "combo": "E_momentum",
+      "knobs": {
+       "confidence_bias_points": 1.0,
+       "goal_bias_pct": 0.1,
+       "size_mult": 0.9
+      },
+      "contests_tried": 0,
+      "passed": 0,
+      "days_to_pass": null,
+      "net_usd": 0.0,
+      "paychecks": 0
+     }
+    ],
+    "contests": [
+     {
+      "contest_id": "paper_twin",
+      "combo": "A_neutral",
+      "starting_knobs": {
+       "confidence_bias_points": 0.0,
+       "goal_bias_pct": 0.0,
+       "size_mult": 1.0
+      },
+      "tier": 1000,
+      "start_balance": 1000.0,
+      "started_at": "2026-06-01T15:00:00+00:00",
+      "reason": "twin",
+      "result": "failed",
+      "ended_at": "2026-06-01T15:00:00-06:00",
+      "days_to_pass": null,
+      "net_usd": 4.75,
+      "paychecks": 0,
+      "days": 0.25
+     }
+    ]
+   }
+  },
+  "start_profiles": {
+   "TREND_UP": {
+    "goal": 0.02972,
+    "size_frac": 0.3051,
+    "learner": {
+     "confidence_bias_points": 0.035,
+     "goal_bias_pct": -0.05,
+     "size_mult": 0.6102,
+     "gate_bar_shift": 0.0,
+     "mistake_contexts": 1,
+     "mistake_deep": 0,
+     "mistake_blocked": 0,
+     "mistake_probation": 0,
+     "combo": "A_neutral",
+     "combo_starting_knobs": {
+      "confidence_bias_points": 0.0,
+      "goal_bias_pct": 0.0,
+      "size_mult": 1.0
+     },
+     "state_present": true
+    }
+   },
+   "CHOP_RANGE": {
+    "goal": 0.022165,
+    "size_frac": 0.15255,
+    "learner": {
+     "confidence_bias_points": 0.035,
+     "goal_bias_pct": -0.05,
+     "size_mult": 0.6102,
+     "gate_bar_shift": 0.0,
+     "mistake_contexts": 1,
+     "mistake_deep": 0,
+     "mistake_blocked": 0,
+     "mistake_probation": 0,
+     "combo": "A_neutral",
+     "combo_starting_knobs": {
+      "confidence_bias_points": 0.0,
+      "goal_bias_pct": 0.0,
+      "size_mult": 1.0
+     },
+     "state_present": true
+    }
+   },
+   "HIGH_VOL": {
+    "goal": 0.023676000000000003,
+    "size_frac": 0.12204,
+    "learner": {
+     "confidence_bias_points": 0.035,
+     "goal_bias_pct": -0.05,
+     "size_mult": 0.6102,
+     "gate_bar_shift": 0.0,
+     "mistake_contexts": 1,
+     "mistake_deep": 0,
+     "mistake_blocked": 0,
+     "mistake_probation": 0,
+     "combo": "A_neutral",
+     "combo_starting_knobs": {
+      "confidence_bias_points": 0.0,
+      "goal_bias_pct": 0.0,
+      "size_mult": 1.0
+     },
+     "state_present": true
+    }
+   },
+   "RISK_OFF": {
+    "goal": 0.017632,
+    "size_frac": 0.0,
+    "learner": {
+     "confidence_bias_points": 0.035,
+     "goal_bias_pct": -0.05,
+     "size_mult": 0.6102,
+     "gate_bar_shift": 0.0,
+     "mistake_contexts": 1,
+     "mistake_deep": 0,
+     "mistake_blocked": 0,
+     "mistake_probation": 0,
+     "combo": "A_neutral",
+     "combo_starting_knobs": {
+      "confidence_bias_points": 0.0,
+      "goal_bias_pct": 0.0,
+      "size_mult": 1.0
+     },
+     "state_present": true
+    }
+   }
+  },
+  "started_new_contest": {
+   "overwatch": {
+    "confidence_bias_points": 0.035,
+    "goal_bias_pct": -0.05,
+    "size_mult": 0.6102,
+    "state_present": true,
+    "updated_at": "2026-06-02T15:00:00+00:00",
+    "combo": "B_cautious"
+   },
+   "combo": {
+    "updated_at": "2026-06-02T15:00:00+00:00",
+    "contests_n": 2,
+    "last_contest": {
+     "contest_id": "paper_twin",
+     "combo": "B_cautious",
+     "starting_knobs": {
+      "confidence_bias_points": -1.0,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.9
+     },
+     "tier": 1000,
+     "start_balance": 1000.0,
+     "started_at": "2026-06-02T15:00:00+00:00",
+     "reason": "twin",
+     "result": "open",
+     "ended_at": null,
+     "days_to_pass": null,
+     "net_usd": null,
+     "paychecks": 0
+    },
+    "last_combo": "B_cautious",
+    "starting_knobs": {
+     "confidence_bias_points": -1.0,
+     "goal_bias_pct": -0.05,
+     "size_mult": 0.9
+    },
+    "scoreboard": {
+     "updated_at": "2026-06-02T15:00:00+00:00",
+     "combos": [
+      {
+       "combo": "A_neutral",
+       "knobs": {
+        "confidence_bias_points": 0.0,
+        "goal_bias_pct": 0.0,
+        "size_mult": 1.0
+       },
+       "contests_tried": 1,
+       "passed": 0,
+       "days_to_pass": null,
+       "net_usd": 4.75,
+       "paychecks": 0
+      },
+      {
+       "combo": "B_cautious",
+       "knobs": {
+        "confidence_bias_points": -1.0,
+        "goal_bias_pct": -0.05,
+        "size_mult": 0.9
+       },
+       "contests_tried": 0,
+       "passed": 0,
+       "days_to_pass": null,
+       "net_usd": 0.0,
+       "paychecks": 0
+      },
+      {
+       "combo": "C_aggressive",
+       "knobs": {
+        "confidence_bias_points": 1.0,
+        "goal_bias_pct": 0.05,
+        "size_mult": 1.1
+       },
+       "contests_tried": 0,
+       "passed": 0,
+       "days_to_pass": null,
+       "net_usd": 0.0,
+       "paychecks": 0
+      },
+      {
+       "combo": "D_tight_bank",
+       "knobs": {
+        "confidence_bias_points": -1.0,
+        "goal_bias_pct": -0.1,
+        "size_mult": 1.0
+       },
+       "contests_tried": 0,
+       "passed": 0,
+       "days_to_pass": null,
+       "net_usd": 0.0,
+       "paychecks": 0
+      },
+      {
+       "combo": "E_momentum",
+       "knobs": {
+        "confidence_bias_points": 1.0,
+        "goal_bias_pct": 0.1,
+        "size_mult": 0.9
+       },
+       "contests_tried": 0,
+       "passed": 0,
+       "days_to_pass": null,
+       "net_usd": 0.0,
+       "paychecks": 0
+      }
+     ],
+     "contests": [
+      {
+       "contest_id": "paper_twin",
+       "combo": "A_neutral",
+       "starting_knobs": {
+        "confidence_bias_points": 0.0,
+        "goal_bias_pct": 0.0,
+        "size_mult": 1.0
+       },
+       "tier": 1000,
+       "start_balance": 1000.0,
+       "started_at": "2026-06-01T15:00:00+00:00",
+       "reason": "twin",
+       "result": "failed",
+       "ended_at": "2026-06-01T15:00:00-06:00",
+       "days_to_pass": null,
+       "net_usd": 4.75,
+       "paychecks": 0,
+       "days": 0.25
+      },
+      {
+       "contest_id": "paper_twin",
+       "combo": "B_cautious",
+       "starting_knobs": {
+        "confidence_bias_points": -1.0,
+        "goal_bias_pct": -0.05,
+        "size_mult": 0.9
+       },
+       "tier": 1000,
+       "start_balance": 1000.0,
+       "started_at": "2026-06-02T15:00:00+00:00",
+       "reason": "twin",
+       "result": "open",
+       "ended_at": null,
+       "days_to_pass": null,
+       "net_usd": null,
+       "paychecks": 0
+      }
+     ]
+    }
+   },
+   "profiles_after_new_contest": {
+    "TREND_UP": {
+     "goal": 0.02972,
+     "size_frac": 0.3051,
+     "learner": {
+      "confidence_bias_points": 0.035,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.6102,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 1,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "B_cautious",
+      "combo_starting_knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.05,
+       "size_mult": 0.9
+      },
+      "state_present": true
+     }
+    },
+    "CHOP_RANGE": {
+     "goal": 0.022165,
+     "size_frac": 0.15255,
+     "learner": {
+      "confidence_bias_points": 0.035,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.6102,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 1,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "B_cautious",
+      "combo_starting_knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.05,
+       "size_mult": 0.9
+      },
+      "state_present": true
+     }
+    },
+    "HIGH_VOL": {
+     "goal": 0.023676000000000003,
+     "size_frac": 0.12204,
+     "learner": {
+      "confidence_bias_points": 0.035,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.6102,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 1,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "B_cautious",
+      "combo_starting_knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.05,
+       "size_mult": 0.9
+      },
+      "state_present": true
+     }
+    },
+    "RISK_OFF": {
+     "goal": 0.017632,
+     "size_frac": 0.0,
+     "learner": {
+      "confidence_bias_points": 0.035,
+      "goal_bias_pct": -0.05,
+      "size_mult": 0.6102,
+      "gate_bar_shift": 0.0,
+      "mistake_contexts": 1,
+      "mistake_deep": 0,
+      "mistake_blocked": 0,
+      "mistake_probation": 0,
+      "combo": "B_cautious",
+      "combo_starting_knobs": {
+       "confidence_bias_points": -1.0,
+       "goal_bias_pct": -0.05,
+       "size_mult": 0.9
+      },
+      "state_present": true
+     }
+    }
+   }
+  },
+  "files": {
+   "overwatch_state.json": true,
+   "overwatch_learning.json": true,
+   "survival_guard_state.json": true,
+   "contest_combo_scoreboard.json": true,
+   "knob_log.jsonl": true,
+   "meta_layers_state.json": true,
+   "profit_guard_state.json": false,
+   "discipline_state.json": false
+  }
+ }
+}

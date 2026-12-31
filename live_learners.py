@@ -13,6 +13,7 @@ Every step fails soft: a broken learner must never break the money path.
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -43,6 +44,7 @@ _SANDBOX_FILES = {
     "SCOUT_GATE_TELEMETRY": "gate_telemetry.jsonl",
     "SCOUT_AUTO_ADJUST_DIR": "auto_adjust",
     "SCOUT_KNOB_LOG": "knob_log.jsonl",
+    "SCOUT_COMBO_SCOREBOARD": "contest_combo_scoreboard.json",
     "SCOUT_LIVE_TRADES_FILE": "live_trades.jsonl",
     "SCOUT_POPUPS_FILE": "popups.jsonl",
 }
@@ -108,6 +110,176 @@ def _redirect_sandbox(d: Path) -> None:
                 setattr(mod, attr, path)
             except Exception:
                 pass
+
+
+def _read_json(env: str, default_name: str) -> dict:
+    from live_state_guard import resolve_path
+    try:
+        doc = json.loads(resolve_path(env, default_name).read_text(
+            encoding="utf-8"))
+        return doc if isinstance(doc, dict) else {}
+    except Exception:
+        return {}
+
+
+def read_learner_state() -> dict:
+    """Read back every learner state file exactly as the live path reads it.
+
+    Live already calls these readers at entry (background_scanner and
+    racer_live); the twin calls this after every close so its per-regime
+    profiles and guard start from the same persisted learner state.
+    """
+    import json as _json
+    import os as _os
+    from datetime import datetime, timezone
+    ow = {
+        "confidence_bias_points": 0.0, "goal_bias_pct": 0.0,
+        "size_mult": 1.0, "state_present": False,
+    }
+    try:
+        import overwatch_optimizer as _ow
+        doc = _ow._load_prior()
+        ow["confidence_bias_points"] = float(_ow.confidence_bias_points() or 0.0)
+        ow["goal_bias_pct"] = float(_ow.goal_bias_pct() or 0.0)
+        ow["size_mult"] = float(_ow.size_multiplier() or 1.0)
+        ow["state_present"] = bool(isinstance(doc, dict) and doc)
+        if isinstance(doc, dict):
+            ow["updated_at"] = doc.get("updated_at")
+            ow["combo"] = doc.get("combo")
+    except Exception:
+        pass
+    mistake = {}
+    try:
+        import overwatch_learner as _ol
+        doc = _ol._load()
+        contexts = doc.get("contexts") if isinstance(doc, dict) else {}
+        contexts = contexts if isinstance(contexts, dict) else {}
+        mistake = {
+            "updated_at": doc.get("updated_at") if isinstance(doc, dict) else None,
+            "contexts_n": len(contexts),
+            "deep_n": sum(1 for c in contexts.values()
+                          if isinstance(c, dict) and c.get("deep")),
+            "blocked_n": sum(1 for c in contexts.values()
+                             if isinstance(c, dict) and c.get("entry_blocked")),
+            "probation_n": sum(1 for c in contexts.values()
+                               if isinstance(c, dict) and c.get("probation")),
+            "last_mistake": doc.get("last_mistake") if isinstance(doc, dict) else None,
+        }
+    except Exception:
+        pass
+    guard = {}
+    try:
+        import survival_guard as _sg
+        g = _sg.load_guard()
+        guard = g.state
+    except Exception:
+        pass
+    gate_rules = {}
+    try:
+        import wire_health as _wh
+        gr = _wh.gate_rule_tune()
+        if isinstance(gr, dict):
+            gate_rules = {
+                "ok": bool(gr.get("ok")),
+                "bar_shift": float(gr.get("bar_shift") or 0.0),
+                "applied": list(gr.get("applied") or []),
+            }
+    except Exception:
+        pass
+    combo = {}
+    try:
+        import contest_combos as _cc
+        doc = _cc._read()
+        contests = doc.get("contests") if isinstance(doc, dict) else []
+        last = None
+        for c in reversed(contests or []):
+            if isinstance(c, dict) and c.get("result") != "superseded":
+                last = c
+                break
+        combo = {
+            "updated_at": doc.get("updated_at") if isinstance(doc, dict) else None,
+            "contests_n": len(contests or []),
+            "last_contest": last,
+            "last_combo": (last or {}).get("combo"),
+            "starting_knobs": (last or {}).get("starting_knobs"),
+            "scoreboard": _cc.scoreboard_summary(),
+        }
+    except Exception:
+        pass
+    knobs = {}
+    try:
+        import knob_registry as _kr
+        knobs = _kr.snapshot()
+    except Exception:
+        pass
+    return {
+        "read_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "overwatch": ow,
+        "mistake_memory": mistake,
+        "survival_guard": guard,
+        "gate_rules": gate_rules,
+        "combo": combo,
+        "knobs": knobs,
+    }
+
+
+def effective_regime_profiles(setting: dict, phase: str = "CONTEST",
+                              state: dict | None = None) -> dict:
+    """Live regime profiles with the learner read-back applied in one place.
+
+    This is the same profile the live scan path uses after
+    market_regime.apply_regime_profile; the Overwatch goal/size/confidence
+    knobs, gate-rule bar shift, mistake-memory summary and combo scoreboard
+    are the same values live reads from its own files.
+    """
+    import copy
+    import market_regime as mr
+    st = state if isinstance(state, dict) else read_learner_state()
+    ow = dict(st.get("overwatch") or {})
+    combo = dict(st.get("combo") or {})
+    # A combo scoreboard seeds the new contest's starting knobs when the
+    # Overwatch state has not been written yet (contest_combos.on_new_contest).
+    if not ow.get("state_present"):
+        seed = combo.get("starting_knobs")
+        if isinstance(seed, dict):
+            ow["confidence_bias_points"] = float(
+                seed.get("confidence_bias_points") or 0.0)
+            ow["goal_bias_pct"] = float(seed.get("goal_bias_pct") or 0.0)
+            ow["size_mult"] = float(seed.get("size_mult") or 1.0)
+    goal_bias = float(ow.get("goal_bias_pct") or 0.0) / 100.0
+    conf_bias = float(ow.get("confidence_bias_points") or 0.0)
+    size_mult = float(ow.get("size_mult") or 1.0)
+    gate_shift = float((st.get("gate_rules") or {}).get("bar_shift") or 0.0)
+    mist = dict(st.get("mistake_memory") or {})
+    out = {}
+    for reg in mr.REGIMES:
+        p = mr.apply_regime_profile(setting, reg, phase=phase)
+        if p.get("goal") is not None:
+            p["goal"] = max(0.0001, float(p["goal"]) + goal_bias)
+        params = dict(p.get("params") or {})
+        if params.get("mv") is not None and gate_shift:
+            params["mv"] = max(0.0001, float(params["mv"]) *
+                               (1.0 - 0.01 * gate_shift))
+        p["params"] = params
+        if p.get("size_frac") is not None:
+            sf = max(0.0, float(p["size_frac"]) * size_mult)
+            p["size_frac"] = sf
+            p["size_frac_override"] = sf
+        p["learner"] = {
+            "confidence_bias_points": conf_bias,
+            "goal_bias_pct": float(ow.get("goal_bias_pct") or 0.0),
+            "size_mult": size_mult,
+            "gate_bar_shift": gate_shift,
+            "mistake_contexts": int(mist.get("contexts_n") or 0),
+            "mistake_deep": int(mist.get("deep_n") or 0),
+            "mistake_blocked": int(mist.get("blocked_n") or 0),
+            "mistake_probation": int(mist.get("probation_n") or 0),
+            "combo": combo.get("last_combo"),
+            "combo_starting_knobs": copy.deepcopy(combo.get("starting_knobs")),
+            "state_present": bool(ow.get("state_present")),
+        }
+        out[reg] = p
+    return out
 
 
 def after_close(*, trade_id: str, pair: str, net, balance, applied: bool,
@@ -186,4 +358,10 @@ def after_close(*, trade_id: str, pair: str, net, balance, applied: bool,
              "pair": pair},
             before, cur, stages=stages, source=source,
             path=knob_log_path)
-    return {"before": before, "after": cur, "stages": stages}
+    readout = {}
+    try:
+        readout = read_learner_state()
+    except Exception:
+        readout = {}
+    return {"before": before, "after": cur, "stages": stages,
+            "learner_state": readout}

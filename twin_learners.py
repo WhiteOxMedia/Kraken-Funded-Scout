@@ -100,10 +100,23 @@ def install() -> None:
         _STATE["installed"] = True
     except Exception:
         pass
+    try:
+        # Twin cadence reads the twin's own book, never the live book/DB.
+        import _verdict_study as _vs
+        _tp = os.environ.get("SCOUT_CONTEST_TRADES_FILE")
+        if _tp:
+            _vs.TRADES_PATH = Path(_tp)
+        _sp = (os.environ.get("SCOUT_DISCIPLINE_SUPPRESSIONS")
+               or os.environ.get("SCOUT_POPUP_SUPPRESSIONS"))
+        if _sp:
+            _vs.SUPPRESSIONS_PATH = Path(_sp)
+    except Exception:
+        pass
 
 
-def init_account(P: float, cash: float) -> None:
-    """Write the twin contest account (twin folder only)."""
+def init_account(P: float, cash: float, *, new_contest: bool = True,
+                 now=None) -> None:
+    """Write the twin contest account and start a combo-scored contest."""
     path = os.environ.get("SCOUT_CONTEST_ACCOUNT_FILE")
     if not path:
         return
@@ -120,7 +133,83 @@ def init_account(P: float, cash: float) -> None:
             json.dump(doc, fh, indent=1)
         os.replace(tmp, path)
     except OSError:
+        return
+    if new_contest:
+        try:
+            import contest_combos as cc
+            cc.on_new_contest(doc, reason="twin", now=now)
+        except Exception:
+            pass
+
+
+def finish_contest(P: float, cash: float, result: str, ts=None) -> None:
+    """Score one finished twin contest into the combo scoreboard."""
+    try:
+        import contest_combos as cc
+        when = _mst(float(ts)) if ts is not None else None
+        cc.on_contest_end("paper_twin", result, final_balance=float(cash),
+                          start_balance=float(P), now=when)
+    except Exception:
         pass
+
+
+def capture_state_files() -> dict:
+    """Snapshot every per-run learner state file (for a fresh twin run)."""
+    snap = {}
+    for env in LEARNER_STATE_ENVS:
+        path = os.environ.get(env)
+        if not path:
+            continue
+        p = Path(path)
+        try:
+            if p.is_file():
+                snap[str(p)] = p.read_bytes()
+        except OSError:
+            pass
+    return snap
+
+
+def restore_state_files(snap: dict | None) -> None:
+    """Restore a per-run learner snapshot; paths not in it are cleared."""
+    snap = snap or {}
+    seen = set()
+    for env in LEARNER_STATE_ENVS:
+        path = os.environ.get(env)
+        if not path:
+            continue
+        p = Path(path)
+        seen.add(str(p))
+        try:
+            if str(p) in snap:
+                p.parent.mkdir(parents=True, exist_ok=True)
+                tmp = str(p) + f".tmp.{os.getpid()}"
+                Path(tmp).write_bytes(snap[str(p)])
+                os.replace(tmp, p)
+            elif p.is_file():
+                p.unlink()
+        except OSError:
+            pass
+    for key, data in snap.items():
+        if key in seen:
+            continue
+        try:
+            p = Path(key)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(data)
+        except OSError:
+            pass
+
+
+def read_back(base_setting: dict, phase: str = "CONTEST") -> dict:
+    """Read every learner state file back the way live reads its own files."""
+    import live_learners as ll
+    st = ll.read_learner_state()
+    profiles = ll.effective_regime_profiles(base_setting, phase=phase, state=st)
+    return {
+        "profiles": profiles,
+        "learner_state": st,
+        "survival_guard": st.get("survival_guard") or {},
+    }
 
 
 def _update_account(cash: float, P: float, peak=None, ts=None) -> None:
@@ -226,6 +315,11 @@ def after_close(*, ts: float, trade_id: str, pair: str, entry: float,
             guard_cb=lambda: None, before=before,
             knob_log_path=os.environ.get("SCOUT_KNOB_LOG"))
         counters["learners_close_runs"] = counters.get("learners_close_runs", 0) + 1
+        try:
+            counters["learner_profile_refreshes"] = (
+                counters.get("learner_profile_refreshes", 0) + 1)
+        except Exception:
+            pass
         return res
     except Exception:
         counters["learners_close_errors"] = counters.get("learners_close_errors", 0) + 1
@@ -264,6 +358,7 @@ def cadence_between(ts_from: float, ts_to: float, exchange, cash: float,
     ran = []
     if ts_to is None:
         return ran
+    install()
     ts_from = float(ts_from if ts_from is not None else ts_to - 60.0)
     ts_to = float(ts_to)
     if ts_to <= ts_from:
@@ -353,7 +448,7 @@ LEARNER_STATE_ENVS = (
     "SCOUT_GATE_RULES", "SCOUT_CLIMB_RULES", "SCOUT_GATE_TELEMETRY",
     "SCOUT_AUTO_ADJUST_DIR", "SCOUT_KNOB_LOG", "SCOUT_LIVE_TRADES_FILE",
     "SCOUT_CONTEST_TRADES_FILE", "SCOUT_CONTEST_ACCOUNT_FILE",
-    "SCOUT_POPUPS_FILE",
+    "SCOUT_POPUPS_FILE", "SCOUT_COMBO_SCOREBOARD",
 )
 
 
