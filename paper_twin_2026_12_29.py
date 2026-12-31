@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import copy
 import gc
 import hashlib
 import json
@@ -1702,7 +1703,8 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         # READ-BACK (Dec 31): start from the exact learner files live reads
         # (Overwatch knobs, mistake memory, guard, gate rules, combo).
         _rb = _tl.read_back(base_setting)
-        _META["profiles"] = _apply_arm_market_rules(_rb["profiles"], base_setting)
+        _META["profiles"] = _apply_arm_market_rules(
+            _rb["profiles"], base_setting, _rb["learner_state"])
         _META["learner_state"] = _rb["learner_state"]
         _META["carry_guard_state"] = _rb.get("survival_guard") or {}
         _META["carry_profiles"] = json.loads(json.dumps(
@@ -1806,7 +1808,8 @@ def _reset_learner_state():
         try:
             tl.restore_state_files(_META.get("carry_learner_files") or {})
             rb = tl.read_back(_META["sett"])
-            _META["profiles"] = _apply_arm_market_rules(rb["profiles"])
+            _META["profiles"] = _apply_arm_market_rules(
+                rb["profiles"], _META.get("sett"), rb.get("learner_state"))
             _META["learner_state"] = rb["learner_state"]
             _META["carry_guard_state"] = rb.get("survival_guard") or {}
         except Exception:
@@ -1844,7 +1847,8 @@ def _new_racer_state(P):
         try:
             tl.init_account(float(P), float(P))
             rb = tl.read_back(_META["sett"])
-            _META["profiles"] = _apply_arm_market_rules(rb["profiles"])
+            _META["profiles"] = _apply_arm_market_rules(
+                rb["profiles"], _META.get("sett"), rb.get("learner_state"))
             _META["learner_state"] = rb["learner_state"]
             _META["carry_guard_state"] = rb.get("survival_guard") or {}
         except Exception:
@@ -2100,8 +2104,73 @@ def _load_arm_liq(sw):
     return thresholds
 
 
-def _apply_arm_market_rules(profiles, base_setting=None):
-    """Arm A: override the four regime profiles (market-state rules)."""
+def _learner_state_knobs(state):
+    st = state if isinstance(state, dict) else {}
+    ow = dict(st.get("overwatch") or {})
+    combo = dict(st.get("combo") or {})
+    if not ow.get("state_present"):
+        seed = combo.get("starting_knobs")
+        if isinstance(seed, dict):
+            ow["confidence_bias_points"] = float(
+                seed.get("confidence_bias_points") or 0.0)
+            ow["goal_bias_pct"] = float(seed.get("goal_bias_pct") or 0.0)
+            ow["size_mult"] = float(seed.get("size_mult") or 1.0)
+    return {
+        "goal_bias": float(ow.get("goal_bias_pct") or 0.0) / 100.0,
+        "goal_bias_pct": float(ow.get("goal_bias_pct") or 0.0),
+        "conf_bias": float(ow.get("confidence_bias_points") or 0.0),
+        "size_mult": float(ow.get("size_mult") or 1.0),
+        "gate_shift": float((st.get("gate_rules") or {}).get("bar_shift") or 0.0),
+        "mist": dict(st.get("mistake_memory") or {}),
+        "combo": combo,
+        "state_present": bool(ow.get("state_present")),
+    }
+
+
+def _apply_learner_layer(profiles, state):
+    """Apply live_learners.effective_regime_profiles knobs on top of base."""
+    kn = _learner_state_knobs(state)
+    mist = kn["mist"]
+    combo = kn["combo"]
+    out = {}
+    for _reg, _p0 in (profiles or {}).items():
+        _p = copy.deepcopy(_p0)
+        if _p.get("goal") is not None:
+            _p["goal"] = max(0.0001, float(_p["goal"]) + kn["goal_bias"])
+        _params = dict(_p.get("params") or {})
+        if _params.get("mv") is not None and kn["gate_shift"]:
+            _params["mv"] = max(
+                0.0001, float(_params["mv"]) *
+                (1.0 - 0.01 * kn["gate_shift"]))
+        _p["params"] = _params
+        if _p.get("size_frac") is not None:
+            _sf = max(0.0, float(_p["size_frac"]) * kn["size_mult"])
+            _p["size_frac"] = _sf
+            _p["size_frac_override"] = _sf
+        _p["learner"] = {
+            "confidence_bias_points": kn["conf_bias"],
+            "goal_bias_pct": kn["goal_bias_pct"],
+            "size_mult": kn["size_mult"],
+            "gate_bar_shift": kn["gate_shift"],
+            "mistake_contexts": int(mist.get("contexts_n") or 0),
+            "mistake_deep": int(mist.get("deep_n") or 0),
+            "mistake_blocked": int(mist.get("blocked_n") or 0),
+            "mistake_probation": int(mist.get("probation_n") or 0),
+            "combo": combo.get("last_combo"),
+            "combo_starting_knobs": copy.deepcopy(combo.get("starting_knobs")),
+            "state_present": kn["state_present"],
+        }
+        out[_reg] = _p
+    return out
+
+
+def _apply_arm_market_rules(profiles, base_setting=None, learner_state=None):
+    """Arm A: apply the arm's base market rules FIRST, then the learners.
+
+    The arm only replaces the base goal/stop/hold/mv/sit-out. The live
+    learner adjustments (Overwatch goal bias, gate-rule mv shift, size
+    multiplier and mistake metadata) are applied on top exactly like live.
+    """
     if not _META.get("market_rules"):
         return profiles
     bs = base_setting if base_setting is not None else (_META.get("sett") or {})
@@ -2111,11 +2180,23 @@ def _apply_arm_market_rules(profiles, base_setting=None):
     _mr_rules = {
         "TREND_UP": (_bg, _bs, 720, _bmv * 0.85, False),
         "CHOP_RANGE": (_bg * 0.75, _bs * 0.75, 240, _bmv * 1.25, False),
-        "HIGH_VOL": (_bg * 0.80, _bs * 0.75, 180, _bmv * 1.50, False),
+        "HIGH_VOL": (_bg * 0.80, _bs * 1.25, 180, _bmv * 1.50, False),
         "RISK_OFF": (_bg * 0.60, _bs * 0.60, 120, _bmv * 1.75, True),
     }
+    try:
+        import market_regime as _mr
+    except Exception:
+        _mr = None
+    _base_profiles = {}
     for _reg, (_g, _st, _ho, _mv, _so) in _mr_rules.items():
-        _p = dict(profiles.get(_reg) or {})
+        _p = {}
+        if _mr is not None:
+            try:
+                _p = _mr.apply_regime_profile(bs, _reg, phase="CONTEST")
+            except Exception:
+                _p = {}
+        if not _p:
+            _p = copy.deepcopy((profiles or {}).get(_reg) or {})
         _p["goal"] = _g
         _p["stop"] = _st
         _p["hold"] = int(_ho)
@@ -2125,8 +2206,12 @@ def _apply_arm_market_rules(profiles, base_setting=None):
         _p["regime_sit_out"] = bool(_so)
         _p["sit_out"] = bool(_so)
         _p["regime"] = _reg
-        profiles[_reg] = _p
-    return profiles
+        _base_profiles[_reg] = _p
+    _state = (learner_state if learner_state is not None
+              else _META.get("learner_state"))
+    if isinstance(_state, dict) and _state:
+        return _apply_learner_layer(_base_profiles, _state)
+    return _base_profiles
 
 
 def _liq_gate_blocked(ci, g, counters, source):
@@ -2173,11 +2258,18 @@ def _tag_opened_position(st, ci, reg, counters):
     if m is not None:
         try:
             stg = dict(pos.get("setting") or {})
-            stg["goal"] = float(m["goal_pct"]) / 100.0
+            _base_goal = float(m["goal_pct"]) / 100.0
+            _lstate = _META.get("learner_state") or {}
+            _goal_bias = (_learner_state_knobs(_lstate)["goal_bias"]
+                          if _lstate else 0.0)
+            # Coin model is the base; the learner goal bias applies on top.
+            stg["goal"] = max(0.0001, _base_goal + _goal_bias)
             stg["stop"] = float(m["stop_pct"]) / 100.0
             stg["hold"] = int(m["hold_min"])
             pos["setting"] = stg
             pos["stop_px"] = float(pos.get("entry_price") or 0.0) * (1.0 - float(stg["stop"]))
+            pos["_coin_goal_base"] = _base_goal
+            pos["_learner_goal_bias"] = _goal_bias
             counters["coin_model_entries"] = counters.get("coin_model_entries", 0) + 1
         except Exception:
             pass
@@ -2622,6 +2714,12 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
         _src = str(p.get("_source") or "push")
         _before = float(p.get("_cash_before") or cash_after)
         counters[f"trades_{_src}"] = counters.get(f"trades_{_src}", 0) + 1
+        _net_cents = int(round((float(cash_after) - _before) * 100.0))
+        if "worst_trade_cents" in counters:
+            counters["worst_trade_cents"] = min(
+                int(counters["worst_trade_cents"]), _net_cents)
+        else:
+            counters["worst_trade_cents"] = _net_cents
         _won = bool(float(cash_after) > _before + 1e-12)
         _regp = str(p.get("_entry_regime") or "UNKNOWN")
         counters[f"trades_regime_{_regp}"] = counters.get(f"trades_regime_{_regp}", 0) + 1
@@ -2790,7 +2888,9 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
                 # learner files every scan; the twin now does the same.
                 _old_prof = _META.get("profiles") or {}
                 _rb = _tl.read_back(_META["sett"])
-                _new_prof = _apply_arm_market_rules(_rb["profiles"])
+                _new_prof = _apply_arm_market_rules(
+                    _rb["profiles"], _META.get("sett"),
+                    _rb.get("learner_state"))
                 _META["profiles"] = _new_prof
                 _META["learner_state"] = _rb["learner_state"]
                 _META["carry_guard_state"] = _rb.get("survival_guard") or {}
@@ -4348,7 +4448,8 @@ def run_check():
                       "counters", res.get("sim_counters"), flush=True)
         # Add a synthetic rule-scenario comparison (rules 1-6 + auto-tune size)
         # using the same live decision calls on crafted states.
-        scenario = _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin)
+        scenario = _scenario_check(specs, events, regime_by_g, prehistory, N0, E,
+                                   half_by_coin)
     finally:
         _close_shared(handles)
     total_decisions = sum((r.get("decisions_compared") or 0) for r in results) + \
@@ -5382,6 +5483,10 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             "proven_gate_skip_gap": int(_c.get("proven_gate_skip_gap_2026_11_25_to_2026_12_17", 0)),
             "proven_gate_skip_after_last_segment": int(_c.get("proven_gate_skip_after_2026_12_29_15_44", 0)),
             "proven_gate_skip_push_outside_segment": int(_c.get("proven_gate_skip_push_outside_segment", 0)),
+            "learners_close_runs": int(_c.get("learners_close_runs", 0)),
+            "learners_close_errors": int(_c.get("learners_close_errors", 0)),
+            "worst_trade_usd": (round(int(_c.get("worst_trade_cents", 0)) / 100.0, 2)
+                                if _closed_trades else None),
         })
     _cache_blocked = {"total": 0, "before_2026_09_21": 0,
                       "gap_2026_11_25_to_2026_12_17": 0,

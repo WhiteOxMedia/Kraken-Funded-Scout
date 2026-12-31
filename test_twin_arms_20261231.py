@@ -123,9 +123,9 @@ def main():
               and out["CHOP_RANGE"]["hold"] == 240
               and abs(out["CHOP_RANGE"]["params"]["mv"] - 0.05) < 1e-12
               and out["CHOP_RANGE"]["regime_sit_out"] is False)
-        check("arm A on: HIGH_VOL .80/.75, hold 180, mv*1.50",
+        check("arm A on: HIGH_VOL .80/1.25 (live stop_mult), hold 180, mv*1.50",
               abs(out["HIGH_VOL"]["goal"] - 0.032) < 1e-12
-              and abs(out["HIGH_VOL"]["stop"] - 0.0225) < 1e-12
+              and abs(out["HIGH_VOL"]["stop"] - 0.0375) < 1e-12
               and out["HIGH_VOL"]["hold"] == 180
               and abs(out["HIGH_VOL"]["params"]["mv"] - 0.06) < 1e-12)
         check("arm A on: RISK_OFF .60/.60, hold 120, mv*1.75, sit out",
@@ -135,8 +135,33 @@ def main():
               and abs(out["RISK_OFF"]["params"]["mv"] - 0.07) < 1e-12
               and out["RISK_OFF"]["regime_sit_out"] is True
               and out["RISK_OFF"]["sit_out"] is True)
-        check("arm A keeps non-rule profile fields (size_frac)",
-              out["CHOP_RANGE"]["size_frac"] == 0.5)
+        check("arm A keeps non-rule profile fields from the live regime base",
+              out["CHOP_RANGE"]["size_frac"] == 0.25
+              and out["CHOP_RANGE"].get("phase") == "CONTEST")
+
+        # Learner adjustments apply on top of the arm base (never overwritten).
+        lstate = {
+            "overwatch": {"state_present": True, "goal_bias_pct": 0.5,
+                          "confidence_bias_points": 0.0, "size_mult": 1.0},
+            "gate_rules": {"bar_shift": 10.0},
+            "mistake_memory": {"contexts_n": 2},
+            "combo": {},
+        }
+        tw._META = {"market_rules": True, "sett": base}
+        out_l = tw._apply_arm_market_rules({}, base, lstate)
+        check("arm A on: learner goal bias survives on top of the arm base",
+              abs(out_l["CHOP_RANGE"]["goal"] - 0.035) < 1e-12
+              and abs(out_l["HIGH_VOL"]["goal"] - 0.037) < 1e-12
+              and out_l["CHOP_RANGE"]["learner"]["goal_bias_pct"] == 0.5,
+              out_l.get("CHOP_RANGE"))
+        check("arm A on: learner gate mv shift survives on top of the arm base",
+              abs(out_l["CHOP_RANGE"]["params"]["mv"] - 0.045) < 1e-12
+              and abs(out_l["HIGH_VOL"]["params"]["mv"] - 0.054) < 1e-12
+              and out_l["CHOP_RANGE"]["learner"]["gate_bar_shift"] == 10.0,
+              out_l.get("CHOP_RANGE"))
+        check("arm A on: HIGH_VOL stop stays live 1.25 with learners on",
+              abs(out_l["HIGH_VOL"]["stop"] - 0.0375) < 1e-12,
+              out_l.get("HIGH_VOL"))
         tw._META = old_meta if old_meta is not None else {}
 
         # ── 4. arm B: coin model tag on an opened position ──────────────
@@ -167,6 +192,26 @@ def main():
               and c.get("coin_model_entries") == 1, pos.get("stop_px"))
         check("arm B on: entry regime is tagged",
               pos.get("_entry_regime") == "CHOP_RANGE")
+
+        # Arm B per-position: coin base first, learner goal bias on top;
+        # the learner mv shift in the entry profile is not overwritten.
+        tw._META = {"coin_models": models, "market_rules": False,
+                    "learner_state": lstate}
+        pos = {"entry_price": 100.0,
+               "setting": {"goal": 0.03, "stop": 0.02, "hold": 500,
+                           "params": {"mv": 0.045}}}
+        st = {"open": [pos]}
+        c = {}
+        tw._tag_opened_position(st, tw.CI["BTCUSD"], "CHOP_RANGE", c)
+        m = models["BTCUSD"]
+        check("arm B on: learner goal bias survives on the coin goal",
+              abs(pos["setting"]["goal"] -
+                  (m["goal_pct"] / 100.0 + 0.005)) < 1e-12
+              and abs(pos.get("_learner_goal_bias") - 0.005) < 1e-12,
+              pos["setting"])
+        check("arm B on: learner mv shift in the entry profile survives",
+              abs(pos["setting"]["params"]["mv"] - 0.045) < 1e-12,
+              pos["setting"])
 
         # ── 5. arm C: liquidity gate blocks below the threshold ────────
         tw._META = {"liq_mode": "flat2000",
