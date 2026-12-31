@@ -2,7 +2,7 @@
 
 Status: the twin grid did not run on Rainforest.
 Reason: Rainforest memory. The live loops own that machine and free RAM was about 100 MB.
-The twin grid moves to Rambo when its current job ends.
+The twin grid moves to Rambo and Rocky when their current jobs end (split in `docs/WORK_ORDER_2026_12_31_TWIN_GRID.md`).
 No number in this report is estimated or invented.
 
 ## Test setup (planned, not measured here)
@@ -21,6 +21,7 @@ No number in this report is estimated or invented.
 
 Every measurement is MISSING because the grid did not run on Rainforest.
 Reason for every row: Rainforest memory.
+Handoff: Rambo runs 1k and 10k; Rocky runs 25k and 100k. See `docs/WORK_ORDER_2026_12_31_TWIN_GRID.md`.
 
 | Tier | Variant | Pass rate | Net $/trade | Stop-exit lag | Skipped drift entries | Blocked small-profit exits | Floor hits | Reason |
 |---|---|---|---|---|---|---|---|---|
