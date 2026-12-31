@@ -1,0 +1,179 @@
+{
+ "generated_at": "2026-12-31T09:37:23+00:00",
+ "trades": 60,
+ "knobs_compared": 31,
+ "mismatches": [],
+ "limit_violations": [],
+ "live_logged_rows_compared": 0,
+ "knob_moves": [
+  {
+   "trade": 0,
+   "trade_id": "ASTER/USD|2026-12-28T09:23:59.695148-07:00",
+   "pair": "ASTER/USD",
+   "changed": {
+    "meta.sal_adjust": {
+     "from": 1.0,
+     "to": 1.05
+    }
+   }
+  },
+  {
+   "trade": 5,
+   "trade_id": "BUY:PNUT-1798476300",
+   "pair": "PNUT/USD",
+   "changed": {
+    "survival_guard.loss_streak": {
+     "from": 0,
+     "to": 1
+    }
+   }
+  },
+  {
+   "trade": 22,
+   "trade_id": "BUY:PNUT-1798489980",
+   "pair": "PNUT/USD",
+   "changed": {
+    "survival_guard.loss_streak": {
+     "from": 1,
+     "to": 2
+    },
+    "survival_guard.paused": {
+     "from": 0,
+     "to": 1
+    }
+   }
+  },
+  {
+   "trade": 30,
+   "trade_id": "BUY:PUMP-1798492200",
+   "pair": "PUMP/USD",
+   "changed": {
+    "survival_guard.loss_streak": {
+     "from": 2,
+     "to": 0
+    }
+   }
+  },
+  {
+   "trade": 40,
+   "trade_id": "BUY:PENGU-1798547940",
+   "pair": "PENGU/USD",
+   "changed": {
+    "survival_guard.loss_streak": {
+     "from": 0,
+     "to": 1
+    }
+   }
+  },
+  {
+   "trade": 42,
+   "trade_id": "PENGU/USD|2026-12-29T06:15:10.828922-07:00",
+   "pair": "PENGU/USD",
+   "changed": {
+    "survival_guard.loss_streak": {
+     "from": 1,
+     "to": 2
+    }
+   }
+  },
+  {
+   "trade": 43,
+   "trade_id": "PENGU/USD|2026-12-29T06:58:05.729665-07:00",
+   "pair": "PENGU/USD",
+   "changed": {
+    "survival_guard.loss_streak": {
+     "from": 2,
+     "to": 0
+    }
+   }
+  },
+  {
+   "trade": 47,
+   "trade_id": "PENGU/USD|2026-12-29T08:41:16.182711-07:00",
+   "pair": "PENGU/USD",
+   "changed": {
+    "survival_guard.loss_streak": {
+     "from": 0,
+     "to": 1
+    }
+   }
+  },
+  {
+   "trade": 53,
+   "trade_id": "LTC/USD|2026-12-29T10:52:15.000767-07:00",
+   "pair": "LTC/USD",
+   "changed": {
+    "survival_guard.loss_streak": {
+     "from": 1,
+     "to": 2
+    }
+   }
+  },
+  {
+   "trade": 54,
+   "trade_id": "ZEC/USD|2026-12-29T11:32:00.761545-07:00",
+   "pair": "ZEC/USD",
+   "changed": {
+    "survival_guard.loss_streak": {
+     "from": 2,
+     "to": 0
+    }
+   }
+  },
+  {
+   "trade": 58,
+   "trade_id": "HYPE/USD|2026-12-30T07:33:12.826684-07:00",
+   "pair": "HYPE/USD",
+   "changed": {
+    "survival_guard.loss_streak": {
+     "from": 0,
+     "to": 1
+    }
+   }
+  },
+  {
+   "trade": 59,
+   "trade_id": "BUY:ZEC-1798608060",
+   "pair": "ZEC/USD",
+   "changed": {
+    "survival_guard.loss_streak": {
+     "from": 1,
+     "to": 0
+    }
+   }
+  }
+ ],
+ "final_knobs": {
+  "overwatch.confidence_bias_points": 0.0,
+  "overwatch.goal_bias_pct": 0.0,
+  "overwatch.size_mult": 1.0,
+  "profit_guard.factor": 1.0,
+  "meta.sal_adjust": 1.05,
+  "meta.discipline_penalty_extra": 0.0,
+  "discipline.weight.missed": 1.0,
+  "discipline.weight.giveback": 0.9,
+  "discipline.weight.missed_exit": 1.25,
+  "discipline.weight.early_exit": 0.5,
+  "discipline.weight.system_burial": 1.0,
+  "survival_guard.loss_streak": 0,
+  "survival_guard.paused": 1,
+  "switch.bones_wired": 1,
+  "switch.burial_alpha_wired": 1,
+  "switch.buried_popups_wired": 1,
+  "switch.cache_strip_wired": 1,
+  "switch.capture_ratio_wired": 1,
+  "switch.gate_quality_wired": 1,
+  "switch.her_words_wired": 1,
+  "switch.light_panel_wired": 1,
+  "switch.mover_ledger_wired": 1,
+  "switch.payer_ratio_wired": 1,
+  "switch.popup_history_wired": 1,
+  "switch.rolling_eta_wired": 1,
+  "switch.setup_eta_wired": 1,
+  "switch.stalled_exit_wired": 1,
+  "switch.suppression_strip_wired": 1,
+  "switch.tide_state_wired": 1,
+  "switch.watchdog_lesson_wired": 1,
+  "switch.weekly_projection_wired": 1
+ }
+}
