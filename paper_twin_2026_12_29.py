@@ -111,6 +111,77 @@ def flags():
     return {"paper": True, "sent": False, "phone_push": False}
 
 
+# ── Missing-bar repair (zero-OHLC bars) ───────────────────────────────────
+def _bar_is_missing(o, h, l, c):
+    """True when all four OHLC values are zero or negative."""
+    try:
+        return (float(o) <= 0.0 and float(h) <= 0.0
+                and float(l) <= 0.0 and float(c) <= 0.0)
+    except Exception:
+        return False
+
+
+def _last_valid_close(ci, g, fallback=None):
+    """Last positive, non-missing close at or before global bar g."""
+    C = _META["C"]
+    O = _META["O"]
+    H = _META["H"]
+    L = _META["L"]
+    g = int(g)
+    lo = max(0, g - 5000)
+    for gg in range(g, lo - 1, -1):
+        cc = float(C[ci, gg])
+        if cc > 0.0 and not _bar_is_missing(float(O[ci, gg]), float(H[ci, gg]),
+                                            float(L[ci, gg]), cc):
+            return cc
+    if fallback is not None and float(fallback) > 0.0:
+        return float(fallback)
+    return 1.0
+
+
+def _zero_bar_audit(z, meta):
+    """Per-coin count and log of zero-OHLC bars treated as missing."""
+    import numpy as _np
+    import json as _json
+    O = z["O"]; H = z["H"]; L = z["L"]; C = z["C"]
+    bad = ((O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0))
+    start_ts = int(meta.get("START_TS") or base.START_TS)
+    per_coin = {}
+    log_path = SB / "paper_twin_2026_12_29_zero_bar_skips.jsonl"
+    total = 0
+    try:
+        fh = open(log_path, "w", encoding="utf-8")
+    except Exception:
+        fh = None
+    try:
+        for ci, coin in enumerate(COINS):
+            gs = _np.flatnonzero(bad[ci])
+            n = int(len(gs))
+            if n <= 0:
+                continue
+            total += n
+            ts0 = int(start_ts + int(gs[0]) * 60)
+            ts1 = int(start_ts + int(gs[-1]) * 60)
+            per_coin[coin] = {"count": n, "first_g": int(gs[0]),
+                              "last_g": int(gs[-1]),
+                              "first_ts": ts0, "last_ts": ts1,
+                              "first_utc": iso(ts0), "last_utc": iso(ts1)}
+            if fh is not None:
+                for gg in gs:
+                    gg = int(gg)
+                    t = int(start_ts + gg * 60)
+                    fh.write(_json.dumps({"coin": coin, "ci": ci, "g": gg,
+                                          "ts": t, "utc": iso(t),
+                                          "skipped": True}) + "\n")
+    finally:
+        if fh is not None:
+            fh.close()
+    return {"rule": "O=H=L=C<=0 treated as missing; no stop/target/floor fill at 0; position carried",
+            "total_bars": int(total), "coins_with_missing_bars": len(per_coin),
+            "per_coin": per_coin, "log_file": str(log_path),
+            "log_rows": int(total), "paper": True, "sent": False, "phone_push": False}
+
+
 def now_iso():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -1109,9 +1180,12 @@ class TapeExchange:
                 L = self.W["L"][ci, s:e + 1]
                 C = self.W["C"][ci, s:e + 1]
                 V = self.W["V"][ci, s:e + 1]
+                ok = ~((O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0))
+                if not bool(ok.any()):
+                    continue
                 rows.append([(self.start_ts + bb * 3600) * 1000,
-                             float(O[0]), float(H.max()), float(L.min()),
-                             float(C[-1]), float(V.sum())])
+                             float(O[ok][0]), float(H[ok].max()), float(L[ok].min()),
+                             float(C[ok][-1]), float(V[ok].sum())])
             out[ci] = rows
         return out
 
@@ -1121,19 +1195,22 @@ class TapeExchange:
         if self.mode == "bootstrap":
             s = hb * 60
             gi = self.idx_map[s:cur + 1]
-            return [float((self.start_ts + _META["N0"] * 60 + hb * 3600) * 1000),
-                    float(W["O"][ci, gi[0]]), float(W["H"][ci, gi].max()),
-                    float(W["L"][ci, gi].min()), float(W["C"][ci, gi[-1]]),
-                    float(W["V"][ci, gi].sum())]
-        gi = self.base_global + cur
-        s = hb * 60
-        e = gi
-        if e < s:
-            e = s
-        return [float((self.start_ts + hb * 3600) * 1000),
-                float(W["O"][ci, s]), float(W["H"][ci, s:e + 1].max()),
-                float(W["L"][ci, s:e + 1].min()), float(W["C"][ci, e]),
-                float(W["V"][ci, s:e + 1].sum())]
+            ts_ms = float((self.start_ts + _META["N0"] * 60 + hb * 3600) * 1000)
+        else:
+            gi = self.base_global + cur
+            s = hb * 60
+            e = gi
+            if e < s:
+                e = s
+            gi = np.arange(int(s), int(e) + 1, dtype=np.int64)
+            ts_ms = float((self.start_ts + hb * 3600) * 1000)
+        O = W["O"][ci, gi]; H = W["H"][ci, gi]
+        L = W["L"][ci, gi]; C = W["C"][ci, gi]; V = W["V"][ci, gi]
+        ok = ~((O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0))
+        if not bool(ok.any()):
+            return None
+        return [ts_ms, float(O[ok][0]), float(H[ok].max()),
+                float(L[ok].min()), float(C[ok][-1]), float(V[ok].sum())]
 
     def _rows_for_ci(self, ci, cur):
         if self.mode == "bootstrap":
@@ -1151,12 +1228,18 @@ class TapeExchange:
                     s = bb * 60
                     e = min((bb + 1) * 60 - 1, cur)
                     gi = self.idx_map[s:e + 1]
+                    O = self.W["O"][ci, gi]; H = self.W["H"][ci, gi]
+                    L = self.W["L"][ci, gi]; C = self.W["C"][ci, gi]
+                    V = self.W["V"][ci, gi]
+                    ok = ~((O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0))
+                    if not bool(ok.any()):
+                        continue
                     tape_rows.append([float((self.start_ts + _META["N0"] * 60 + bb * 3600) * 1000),
-                                      float(self.W["O"][ci, gi[0]]),
-                                      float(self.W["H"][ci, gi].max()),
-                                      float(self.W["L"][ci, gi].min()),
-                                      float(self.W["C"][ci, gi[-1]]),
-                                      float(self.W["V"][ci, gi].sum())])
+                                      float(O[ok][0]),
+                                      float(H[ok].max()),
+                                      float(L[ok].min()),
+                                      float(C[ok][-1]),
+                                      float(V[ok].sum())])
                 if len(tape_rows) < 199:
                     need = 199 - len(tape_rows)
                     seed_keep = seed[-need:] if need > 0 else []
@@ -1170,7 +1253,10 @@ class TapeExchange:
                 else:
                     base = tape_rows[-199:]
                 self._base_cache[ci] = (hb, base)
-            rows = base[-199:] + [self._hour_row(ci, hb, cur)]
+            hr = self._hour_row(ci, hb, cur)
+            if hr is None:
+                return base[-200:]
+            rows = base[-199:] + [hr]
             return rows[-200:]
         gi = self.base_global + cur
         hb = gi // 60
@@ -1183,12 +1269,18 @@ class TapeExchange:
             for bb in range(lo, hb):
                 s = bb * 60
                 e = (bb + 1) * 60 - 1
+                O = self.W["O"][ci, s:e + 1]; H = self.W["H"][ci, s:e + 1]
+                L = self.W["L"][ci, s:e + 1]; C = self.W["C"][ci, s:e + 1]
+                V = self.W["V"][ci, s:e + 1]
+                ok = ~((O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0))
+                if not bool(ok.any()):
+                    continue
                 tape_rows.append([float((self.start_ts + bb * 3600) * 1000),
-                                  float(self.W["O"][ci, s]),
-                                  float(self.W["H"][ci, s:e + 1].max()),
-                                  float(self.W["L"][ci, s:e + 1].min()),
-                                  float(self.W["C"][ci, e]),
-                                  float(self.W["V"][ci, s:e + 1].sum())])
+                                  float(O[ok][0]),
+                                  float(H[ok].max()),
+                                  float(L[ok].min()),
+                                  float(C[ok][-1]),
+                                  float(V[ok].sum())])
             if len(tape_rows) < 199:
                 pre = self.prehistory.get(ci, [])
                 keep = pre[-(199 - len(tape_rows)):] if len(tape_rows) < 199 else []
@@ -1196,7 +1288,10 @@ class TapeExchange:
             else:
                 base = tape_rows[-199:]
             self._base_cache[ci] = (hb, base)
-        rows = base[-199:] + [self._hour_row(ci, hb, gi)]
+        hr = self._hour_row(ci, hb, gi)
+        if hr is None:
+            return base[-200:]
+        rows = base[-199:] + [hr]
         return rows[-200:]
 
     def trend_key(self, pair):
@@ -1264,9 +1359,12 @@ def _bootstrap_seed_hours():
             L = W["L"][ci, s:e + 1]
             C = W["C"][ci, s:e + 1]
             V = W["V"][ci, s:e + 1]
+            ok = ~((O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0))
+            if not bool(ok.any()):
+                continue
             rows.append([(start_ts + bb * 3600) * 1000,
-                         float(O[0]), float(H.max()), float(L.min()),
-                         float(C[-1]), float(V.sum())])
+                         float(O[ok][0]), float(H[ok].max()), float(L[ok].min()),
+                         float(C[ok][-1]), float(V[ok].sum())])
         out[ci] = rows
     return out
 
@@ -1770,6 +1868,10 @@ def _tick_paper_picks(st, j, idx_map, base_global, ts_base):
         if ci is None:
             continue
         key = (dbp, pid)
+        g_chk = _global_of(j, idx_map, base_global)
+        if _bar_is_missing(float(_META["O"][ci, g_chk]), float(_META["H"][ci, g_chk]),
+                           float(_META["L"][ci, g_chk]), float(_META["C"][ci, g_chk])):
+            continue
         if key not in track:
             # Pick created at current minute: live tick reads DB from picked_ts
             # inclusive, so seed with the current bar's high/low.
@@ -1897,7 +1999,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                     bar = (ts_bar, float(_META["O"][ci, g]), float(_META["H"][ci, g]),
                            float(_META["L"][ci, g]), float(_META["C"][ci, g]),
                            float(_META["V"][ci, g]))
-                    if float(bar[2]) >= float(cp.get("trigger_px") or 0.0):
+                    if _bar_is_missing(bar[1], bar[2], bar[3], bar[4]):
+                        counters["zero_bar_entries_skipped"] = counters.get("zero_bar_entries_skipped", 0) + 1
+                    elif float(bar[2]) >= float(cp.get("trigger_px") or 0.0):
                         st["_champ_pending"] = None
                         _cp_call = dict(cp)
                         if str(_META.get("stop_model") or "exact") != "exact":
@@ -1964,6 +2068,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
             bar = (ts_bar, float(_META["O"][ci, g]), float(_META["H"][ci, g]),
                    float(_META["L"][ci, g]), float(_META["C"][ci, g]),
                    float(_META["V"][ci, g]))
+            if _bar_is_missing(bar[1], bar[2], bar[3], bar[4]):
+                counters["zero_bar_entries_skipped"] = counters.get("zero_bar_entries_skipped", 0) + 1
+                continue
             _sig_px = float(sig_px)
             _fill_px = float(bar[4])  # real bar close, never the signal price
             _ph = _twin_placeholder_sig(_sig_px, _fill_px)
@@ -2013,6 +2120,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
             _rbar = (ts_bar, float(_META["O"][_rci, g]), float(_META["H"][_rci, g]),
                      float(_META["L"][_rci, g]), float(_META["C"][_rci, g]),
                      float(_META["V"][_rci, g]))
+            if _bar_is_missing(_rbar[1], _rbar[2], _rbar[3], _rbar[4]):
+                counters["zero_bar_entries_skipped"] = counters.get("zero_bar_entries_skipped", 0) + 1
+                continue
             _rsig_px = float(_rpx)
             _rfill_px = float(_rbar[4])  # real bar close, never the signal price
             _rph = _twin_placeholder_sig(_rsig_px, _rfill_px)
@@ -2091,6 +2201,10 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 same_pend = isinstance(cp, dict) and str(cp.get("pair") or "") == dbp
                 if not same_open and not same_pend:
                     c_cl = float(_META["C"][ci, g])
+                    if _bar_is_missing(float(_META["O"][ci, g]), float(_META["H"][ci, g]),
+                                       float(_META["L"][ci, g]), c_cl):
+                        counters["zero_bar_entries_skipped"] = counters.get("zero_bar_entries_skipped", 0) + 1
+                        return entered
                     c_entry = float(champ.get("entry_price") or c_cl)
                     champ_doc = {k: champ.get(k) for k in
                                  ("pair", "source", "confidence", "entry_price",
@@ -2154,6 +2268,12 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     l = float(_META["L"][ci, g]); cl = float(_META["C"][ci, g])
     vol = float(_META["V"][ci, g])
     ts_bar = int(ts_base + int(j) * 60)
+    if _bar_is_missing(o, h, l, cl):
+        # Missing bar: carry the position. Never fill stop/floor/target at 0.
+        counters["zero_bars_skipped"] = counters.get("zero_bars_skipped", 0) + 1
+        _zkey = "zero_bars_skipped_" + str(COINS[ci])
+        counters[_zkey] = counters.get(_zkey, 0) + 1
+        return None
     now = float(ts_bar + 60)
     entry = float(pos["entry_price"])
     N = float(pos["notional"])
@@ -2501,7 +2621,9 @@ def _try_skip_open_b(st, j, end_j, idx_map, base_global, ts_base, counters):
         return j
     Hs = _META["H"][ci, gs]
     Ls = _META["L"][ci, gs]
-    ok = (Hs >= entry * 1.01) | (Ls <= entry * 0.95)
+    Os = _META["O"][ci, gs]; Cs = _META["C"][ci, gs]
+    miss = (Os <= 0.0) & (Hs <= 0.0) & (Ls <= 0.0) & (Cs <= 0.0)
+    ok = (Hs >= entry * 1.01) | (Ls <= entry * 0.95) | miss
     hit = np.flatnonzero(ok)
     if len(hit):
         found = int(j) + int(hit[0])
@@ -2582,7 +2704,8 @@ def _try_skip_open(st, j, end_j, idx_map, base_global, ts_base, ex, counters):
             gi = np.arange(int(base_global) + k, int(base_global) + e, dtype=np.int64)
         O = _META["O"][ci, gi]; H = _META["H"][ci, gi]
         L = _META["L"][ci, gi]; C = _META["C"][ci, gi]
-        bad = (L <= low_lvl) | (H >= hi_lvl) | (C >= target_px)
+        miss = (O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0)
+        bad = (L <= low_lvl) | (H >= hi_lvl) | (C >= target_px) | miss
         idx_bad = int(np.argmax(bad)) if bad.any() else -1
         if stay:
             if arr is None:
@@ -2765,6 +2888,9 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
         ci = CI[_pair_db_simple(pos["pair"])]
         gi = _global_of(max(start_j, end_j - 1), idx_map, base_global)
         cl = float(_META["C"][ci, gi])
+        if _bar_is_missing(float(_META["O"][ci, gi]), float(_META["H"][ci, gi]),
+                           float(_META["L"][ci, gi]), cl):
+            cl = _last_valid_close(ci, gi, fallback=float(pos.get("entry_price") or 0.0))
         half = float(_META["half"].get(COINS[ci], 0.0016925))
         entry = float(pos["entry_price"]); N = float(pos["notional"])
         cash = cash + N * ((cl / entry) * (1.0 - half) - 1.0 - half)
@@ -4867,6 +4993,17 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         for tk in tiers}
     _ph["entry_fill_rule"] = "real 1m bar close for push/racer; placeholder signal price never used as fill"
     summary["placeholder_price_audit"] = _ph
+    try:
+        _zbar = _zero_bar_audit(z, meta)
+    except Exception as _zb_exc:
+        _zbar = {"error": str(_zb_exc)}
+    summary["zero_bar_repair"] = _zbar
+    try:
+        _zbar_skips = {tk: {k: int(v) for k, v in (tier_counters.get(tk) or {}).items()
+                            if str(k).startswith("zero_bars_skipped")} for tk in tiers}
+    except Exception:
+        _zbar_skips = {}
+    summary["zero_bars_skipped_by_tier"] = _zbar_skips
     summary["start_days_run"] = list(start_days)
     summary["starts_per_tier"] = len(start_days)
     for _tk in tiers:
@@ -4992,6 +5129,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             "stop": os.environ.get("TWIN_STOP_OVERRIDE"),
         },
         "placeholder_price_audit": _ph,
+        "zero_bar_repair": _zbar,
+        "zero_bars_skipped_by_tier": _zbar_skips,
         "no_guard": no_guard,
         "no_racer_entries": no_racer_entries,
         "champ_wait_min_override": champ_wait_min,
