@@ -165,12 +165,48 @@ def _contest_start(acct):
 
 
 def _read_rows(ca, trades_path=None):
-    """Applied close rows, with a fallback for older contest_account copies."""
+    """Applied close rows from the one canonical live trade feed.
+
+    An explicit trades_path keeps the legacy single-file read (tools/tests);
+    the live path uses the canonical deduped feed instead of reading only
+    contest_trades.jsonl.
+    """
+    if trades_path is not None:
+        if hasattr(ca, "_rolling_trade_rows"):
+            return ca._rolling_trade_rows(trades_path)
+        path = Path(trades_path)
+    else:
+        try:
+            import live_trade_feed as _ltf
+            raw = _ltf.load_closes(applied_only=True)
+            rows = []
+            for row in raw:
+                if not isinstance(row, dict) or row.get("applied") is not True:
+                    continue
+                if row.get("pnl_net") is None or not row.get("sold_at"):
+                    continue
+                ts = datetime.fromisoformat(
+                    str(row["sold_at"]).replace("Z", "+00:00"))
+                if ts.tzinfo is None:
+                    ts = ts.replace(tzinfo=ca.MST)
+                row["_ts"] = ts
+                row["_net"] = float(row["pnl_net"])
+                rows.append(row)
+            return sorted(rows, key=lambda r: r["_ts"])
+        except Exception as exc:
+            try:
+                import wire_health as _wh_ow
+                _wh_ow.raise_alert("live_trades.jsonl",
+                                   f"optimizer feed read failed: {exc}",
+                                   gate="overwatch_optimizer")
+            except Exception:
+                pass
+            return []
     if hasattr(ca, "_rolling_trade_rows"):
         return ca._rolling_trade_rows(trades_path)
-    path = Path(trades_path or getattr(
-        ca, "TRADES_FILE", Path(getattr(ca, "STATE_FILE", "contest_account.json"))
-        .with_name("contest_trades.jsonl")))
+    if trades_path is None:
+        old_state = getattr(ca, "STATE_FILE", "contest_account.json")
+        path = Path(old_state).with_name("contest_trades.jsonl")
     rows = []
     try:
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -1567,8 +1603,13 @@ def _ow_run_script(script, args, job, timeout=1800):
     _ow_log("job_start", job=job, script=script, args=args)
     t0 = time.time()
     try:
-        p = subprocess.run([sys.executable, str(_OW_SANDBOX / script)] + list(args),
-                           cwd=str(_OW_SANDBOX), capture_output=True, text=True,
+        sp = Path(_OW_SANDBOX) / script
+        if not sp.exists():
+            alt = Path(__file__).resolve().parent / "sandbox" / script
+            if alt.exists():
+                sp = alt
+        p = subprocess.run([sys.executable, str(sp)] + list(args),
+                           cwd=str(sp.parent), capture_output=True, text=True,
                            timeout=timeout)
         rc = p.returncode
         out = (p.stdout or "")[-1200:]

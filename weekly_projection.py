@@ -105,25 +105,34 @@ def _state():
 
 
 def _applied_rows():
+    """Applied close rows from the one canonical live trade feed."""
     rows = []
     try:
-        with open(TRADES_FILE, "r", encoding="utf-8", errors="replace") as fh:
-            for line in fh:
-                try:
-                    r = json.loads(line)
-                except (TypeError, ValueError):
-                    continue
-                if not isinstance(r, dict) or r.get("applied") is not True:
-                    continue
-                net = _num(r.get("pnl_net"))
-                ts = _ts(r.get("sold_at"))
-                if net is None or ts is None:
-                    continue
-                r["_ts"] = ts
-                r["_net"] = net
-                r["_size"] = _num(r.get("size")) or 0.0
-                rows.append(r)
-    except OSError:
+        import live_trade_feed as _ltf
+        _root = Path(__file__).resolve().parent
+        if Path(TRADES_FILE) == _root / "contest_trades.jsonl":
+            raw = _ltf.load_closes(applied_only=True)
+        else:
+            raw = _ltf.load_closes(path=TRADES_FILE)
+        for r in raw:
+            if not isinstance(r, dict) or r.get("applied") is not True:
+                continue
+            net = _num(r.get("pnl_net"))
+            ts = _ts(r.get("sold_at"))
+            if net is None or ts is None:
+                continue
+            r["_ts"] = ts
+            r["_net"] = net
+            r["_size"] = _num(r.get("size")) or 0.0
+            rows.append(r)
+    except Exception as exc:
+        try:
+            import wire_health as _wh_wp
+            _wh_wp.raise_alert("live_trades.jsonl",
+                               f"weekly projection feed read failed: {exc}",
+                               gate="weekly_projection")
+        except Exception:
+            pass
         return []
     rows.sort(key=lambda r: r["_ts"])
     return rows

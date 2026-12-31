@@ -654,17 +654,12 @@ def _canary_reconciliation(dial: dict) -> tuple[list[str], dict]:
             pass                     # no popup record yet: all collecting
         fills = []
         try:
-            with open(TRADES_FILE, encoding="utf-8") as f:
-                for ln in f:
-                    try:
-                        r = json.loads(ln)
-                    except ValueError:
-                        continue
-                    fills.append(r)
-        except OSError:
-            pass   # no fills file yet = the early posture; the join
-                   # renders "collecting" (the PRODUCTION CLEAN why:
-                   # the outer except logs anything worse)
+            fills = _live_fill_rows()
+        except Exception as exc:
+            logger.warning("REAL FILLS: canonical live trade feed unreadable "
+                           "(%s) — the join reads what parsed", exc)
+            # no fills yet = the early posture; the join renders
+            # "collecting" (the outer except logs anything worse)
         import pandas as _pd
         rows, payers, graded = [], 0, 0
         # THE JOIN'S INTEGRITY (the commit review's two mediums): a
@@ -849,19 +844,10 @@ def _fired_fills_this_week():
                            "(%s) — the week's counterfactual grades on "
                            "what parsed", exc)
         try:
-            with open(TRADES_FILE, encoding="utf-8") as f:
-                for line in f:
-                    line = line.strip()
-                    if not line:
-                        continue
-                    try:
-                        r = json.loads(line)
-                    except Exception:
-                        continue
-                    if r.get("sold_at") and r.get("pnl_net") is not None:
-                        fills.append(r)
+            fills = [r for r in _live_fill_rows()
+                     if r.get("sold_at") and r.get("pnl_net") is not None]
         except Exception as exc:
-            logger.warning("REAL FILLS: sold-trade records unreadable "
+            logger.warning("REAL FILLS: canonical live trade feed unreadable "
                            "(%s) — the week's realized P&L grades on "
                            "what parsed", exc)
         if not fires:
@@ -1262,15 +1248,55 @@ def _save_flip_events(evs):
 def _save_flips(flips):
     try:
         import os
-        tmp = str(FLIP_FILE) + ".tmp"
+        tmp = str(FLIP_FILE) + f".tmp.{os.getpid()}"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(flips, f, indent=1)
         os.replace(tmp, FLIP_FILE)
+        return True
     except Exception as exc:
         # a lost flips state makes the gate re-evaluate from scratch —
         # the missed-bench risk must be visible
-        logger.warning("FLIPS state write failed (%s) — the gate may "
-                       "re-decide from the ledger next pass", exc)
+        logger.error("TIDE BAR FLIPS WRITE FAILED (%s) — the gate may "
+                     "re-decide from the ledger next pass", exc)
+        try:
+            import wire_health as _wh_tbf
+            _wh_tbf.raise_alert("tide_bar_flips.json",
+                                f"write failed: {exc}",
+                                gate="tidebar_flips")
+        except Exception:
+            pass
+        return False
+
+
+def _status_meta(ok: bool, status: str, reason: str = "",
+                 now=None) -> dict:
+    return {
+        "ok": bool(ok),
+        "status": str(status),
+        "reason": str(reason or ""),
+        "written_at": datetime.fromtimestamp(
+            time.time() if now is None else float(now)).astimezone().isoformat(),
+        "ts": time.time() if now is None else float(now),
+    }
+
+
+def _write_flips_status(flips: dict, ok: bool, status: str,
+                        reason: str = "", now=None) -> bool:
+    doc = dict(flips or {})
+    doc["_status"] = _status_meta(ok, status, reason, now=now)
+    return _save_flips(doc)
+
+
+def _clean_flips(doc):
+    return {k: v for k, v in (doc or {}).items() if k != "_status"}
+
+
+def _live_fill_rows():
+    """The one canonical live trade feed (or an explicit test path)."""
+    import live_trade_feed as _ltf
+    if TRADES_FILE == ROOT / "contest_trades.jsonl":
+        return _ltf.load_closes()
+    return _ltf.load_closes(path=TRADES_FILE)
 
 
 def _week_fit_edge(rec, state):
@@ -1542,6 +1568,7 @@ def report_now():
     """One pass: grade both bars per state on the week's stream, write
     the section (newest first), stamp _last. Never raises."""
     import tide_learn as tl
+    _flips0 = _clean_flips(_load_flips())
     try:
         model = tl.learn()          # TTL-cached; refreshes when stale
         if model.get("err") or not model.get("states"):
@@ -1560,7 +1587,7 @@ def report_now():
             by_state_ts.setdefault(row[0], []).append(tuple(row[1:]))
         scores = tl._funnel_score_quantiles()
         week_tag = time.strftime("%G-W%V", time.gmtime())   # ISO week
-        flips_now = _load_flips()
+        flips_now = _clean_flips(_load_flips())
         summary = {"generated_ts": time.strftime("%Y-%m-%d %H:%M UTC",
                                                  time.gmtime()),
                    "week": week_tag, "cadence": "daily (7-day grade window)",
@@ -1710,9 +1737,14 @@ def report_now():
                     flips_new[st]["since"] = summary["generated_ts"]
         # THE TIDE-BAR STATE WRITER (Dec 30): the weekly pass always writes
         # tide_bar_flips.json, even when no state changed, so the bench and
-        # the tide-bar gate never read a missing file. Atomic swap.
-        _save_flips(flips_new)
-        summary["flips"] = flips_new
+        # the tide-bar gate never read a missing file. Atomic swap with an
+        # explicit pass status (Dec 31) so a dead writer is loud on wire
+        # health instead of looking normal.
+        flips_new["_status"] = _status_meta(True, "ok", "pass complete")
+        if not _save_flips(flips_new):
+            logger.error("TIDE BAR WEEKLY: flip-file write failed; wire "
+                         "health will alert")
+        summary["flips"] = _clean_flips(flips_new)
         # THE AUDIT TRAIL: append-only, deduped on (state, action, week)
         _persist_flip_events(events, week_tag, summary["generated_ts"])
         # THE TREND (Sep 11): the rolling pooled fit-vs-quantile edge
@@ -1847,10 +1879,26 @@ def report_now():
         _grade_wake.set()   # the flip grade re-runs on the fresh ledger
         return summary
     except Exception as exc:
+        _why = str(exc).lower()
+        _st = ("insufficient_history"
+               if any(tok in _why for tok in ("no ", "insufficient",
+                                               "thin", "short", "history"))
+               else "failed")
+        try:
+            _write_flips_status(_flips0, False, _st, str(exc))
+        except Exception:
+            pass
+        try:
+            import wire_health as _wh_tb
+            _wh_tb.raise_alert("tide_bar_flips.json",
+                               f"pass failed: {exc}",
+                               gate="tidebar_flips")
+        except Exception:
+            pass
         with _lock:
             _last.update(ts=time.time(), summary={"err": str(exc)})
-        logger.info("TIDE BAR WEEKLY: pass failed (%s) — the previous "
-                    "report stands", exc)
+        logger.error("TIDE BAR WEEKLY ALERT: pass failed (%s) — the "
+                     "previous report stands", exc)
         return {"err": str(exc)}
 
 
@@ -1982,12 +2030,23 @@ def weekly_driver_loop(stop: threading.Event,
     """The daemon loop: one pass shortly after boot, then daily (the
     grade stays the trailing 7 days). Never raises; dies with the
     scanner."""
+    # Startup writer: stamp the live flip file's status as soon as the
+    # driver starts, before the first full pass.
+    try:
+        _prev = _load_flips()
+        _prev_ok = bool((_prev.get("_status") or {}).get("ok", True))
+        _write_flips_status(
+            _clean_flips(_prev), _prev_ok,
+            "startup" if _prev_ok else "startup_previous_failed",
+            "weekly driver started")
+    except Exception as exc:
+        logger.error("TIDE BAR FLIPS STARTUP WRITE FAILED (%s)", exc)
     stop.wait(first_delay_s)
     while not stop.is_set():
         try:
             report_now()
         except Exception as exc:
-            logger.info("TIDE BAR WEEKLY: pass failed (%s)", exc)
+            logger.error("TIDE BAR WEEKLY ALERT: pass failed (%s)", exc)
         stop.wait(period_s)
 
 

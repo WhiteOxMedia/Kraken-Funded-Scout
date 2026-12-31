@@ -193,6 +193,19 @@ def build_parts(report: dict | None = None, root: Path = ROOT,
                       "status": "PASS" if ok else "FAIL",
                       "detail": str(detail)})
 
+    wire = report.get("wire")
+    if isinstance(wire, dict):
+        failures = wire.get("failures") or []
+        if wire.get("ok"):
+            parts.append({"part": "data:wire_health", "group": "data",
+                          "status": "PASS",
+                          "detail": f"{len(wire.get('inputs') or [])} live wires"})
+        else:
+            for f in failures:
+                parts.append({"part": f"wire:{f.get('name')}",
+                              "group": "wire", "status": "FAIL",
+                              "detail": str(f.get("reason") or "")})
+
     # The bot's repaired plan settings file must be present and readable.
     ps = Path(bot_dir) / "plan_settings.json"
     try:

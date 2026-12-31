@@ -75,31 +75,39 @@ def scout_contest_mover(trades_path: str | Path | None = None) -> dict:
     book = _empty("SCOUT CONTEST", "contest_trades.jsonl",
                   "route contest_mover*")
     book["unit"] = "stamped contest closes"
-    path = Path(trades_path) if trades_path else CONTEST_TRADES_FILE
+    path = Path(trades_path) if trades_path else None
     nets: list[float] = []
     stamps: list[str] = []
     routes: Counter[str] = Counter()
     try:
-        with open(path, "r", encoding="utf-8") as fh:
-            for line in fh:
+        import live_trade_feed as _ltf
+        if path is not None:
+            raw = path.read_text(encoding="utf-8").splitlines()
+            rows = []
+            for line in raw:
                 try:
                     row = json.loads(line)
                 except (TypeError, ValueError):
                     continue
-                if not isinstance(row, dict) or row.get("applied") is not True:
-                    continue
-                if row.get("pnl_net") is None or not row.get("sold_at"):
-                    continue
-                route = _mover_route(row)
-                if not is_scout_mover_route(route):
-                    continue
-                try:
-                    net = float(row["pnl_net"])
-                except (TypeError, ValueError):
-                    continue
-                nets.append(net)
-                stamps.append(str(row["sold_at"]))
-                routes[route] += 1
+                if isinstance(row, dict):
+                    rows.append(row)
+        else:
+            rows = _ltf.load_closes(applied_only=True)
+        for row in rows:
+            if not isinstance(row, dict) or row.get("applied") is not True:
+                continue
+            if row.get("pnl_net") is None or not row.get("sold_at"):
+                continue
+            route = _mover_route(row)
+            if not is_scout_mover_route(route):
+                continue
+            try:
+                net = float(row["pnl_net"])
+            except (TypeError, ValueError):
+                continue
+            nets.append(net)
+            stamps.append(str(row["sold_at"]))
+            routes[route] += 1
     except OSError as exc:
         book["error"] = f"contest ledger unreadable: {exc}"
         return book

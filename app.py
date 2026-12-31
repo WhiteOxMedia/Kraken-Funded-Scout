@@ -640,8 +640,47 @@ def _write_plate_cache_state() -> dict:
         import readout_wiring as _rw
         _rw.write_cache_strip_state(doc)
     except Exception as _exc:
-        logger.debug("plate cache state write skipped: %s", _exc)
+        logger.error("PLATE CACHE STRIP WRITE ALERT: %s", _exc)
+        try:
+            import wire_health as _wh_pc
+            _wh_pc.raise_alert("plate_cache_state.json",
+                               f"cache strip writer failed: {_exc}",
+                               gate="cache_strip")
+        except Exception:
+            pass
     return doc
+
+
+def _render_wire_health() -> None:
+    """Loud live wire-health plate on the MASTER console page."""
+    try:
+        import wire_health as _wh
+        rep = _wh.wire_health_check(alert=True)
+        bad = rep.get("failures") or []
+        if rep.get("ok"):
+            n = len(rep.get("inputs") or [])
+            st.markdown(plate(
+                "🔌 WIRE HEALTH — ALL LIVE",
+                f"<div style='color:#4be38a;font-size:13px;'>{n} live "
+                f"input(s) present, non-empty and fresh · checked "
+                f"{_now_mst().strftime('%H:%M')} MST</div>"),
+                unsafe_allow_html=True)
+            return
+        rows = "".join(
+            f"<div style='color:#ff6b5e;font-size:12px;'>🚨 "
+            f"{f.get('name')} — {f.get('reason')}</div>" for f in bad)
+        st.markdown(plate(
+            f"🚨 WIRE ALERT — {len(bad)} DEAD INPUT(S)",
+            rows + f"<div class='dim' style='font-size:11px;'>"
+            f"checked {_now_mst().strftime('%H:%M')} MST · dead inputs "
+            f"fall back neutral for that gate only; dials stay ON</div>"),
+            unsafe_allow_html=True)
+    except Exception as exc:
+        logger.error("wire health plate failed: %s", exc)
+        try:
+            st.error(f"🚨 WIRE HEALTH CHECK FAILED: {exc}")
+        except Exception:
+            pass
 
 
 def _pick_vs_pick_lines() -> list[str]:
@@ -825,7 +864,14 @@ def _render_master_diagnostics():
     try:
         _write_plate_cache_state()
     except Exception as _exc:
-        logger.debug("plate cache state write failed: %s", _exc)
+        logger.error("plate cache state write failed: %s", _exc)
+        try:
+            import wire_health as _wh_pc2
+            _wh_pc2.raise_alert("plate_cache_state.json",
+                                f"cache strip writer failed: {_exc}",
+                                gate="cache_strip")
+        except Exception:
+            pass
     with st.expander("🧪 CACHE STRIP — per-plate hit/recompute (live "
                      "staleness)", expanded=False):
         st.markdown(plate(
@@ -2402,10 +2448,9 @@ def _boot_facts_voice(block, no_buy, vol) -> str:
         _today = _now_mst().strftime("%Y-%m-%d")
         _real = 0.0
         _any = False
-        for _l in (_Pb(__file__).parent / "contest_trades.jsonl") \
-                .read_text(encoding="utf-8").splitlines():
+        import live_trade_feed as _ltf_boot
+        for _r in _ltf_boot.load_closes(applied_only=True):
             try:
-                _r = _jsonb.loads(_l)
                 if _r.get("applied") and str(_r.get("sold_at", "")).startswith(_today):
                     _real += float(_r.get("pnl_net") or 0.0)
                     _any = True
@@ -3036,6 +3081,15 @@ def render_master(cfg: TradingConfig, kraken):
     @st.fragment(run_every=30)
     def _card_tick():
         _pick_card(cfg, kraken)
+    # Wire health first: a dead input must be loud at the top of MASTER,
+    # never quietly hidden behind a normal-looking plate.
+    _render_wire_health()
+    # The cache-strip writer runs every render cycle (not only when the
+    # diagnostics expander is open), so plate_cache_state.json is live.
+    try:
+        _write_plate_cache_state()
+    except Exception as _pc_exc:
+        logger.error("plate cache state write failed: %s", _pc_exc)
     render_three_books(kraken)
     _card_tick()
     _render_champion_panel()
@@ -5035,6 +5089,26 @@ def _discipline_plate() -> str:
     try:
         import discipline as _disc
         _st = _disc.load_state()
+        _live_txt = ""
+        try:
+            import live_trade_feed as _ltf_d
+            _ls = _ltf_d.today_summary()
+            _live_txt = (f"LIVE FEED · {_ls['count']} close(s) today · "
+                         f"net ${_ls['net']:+,.2f}")
+        except Exception as _ltf_d_exc:
+            _live_txt = f"LIVE FEED unavailable: {_ltf_d_exc}"
+        _wire_txt = ""
+        try:
+            import wire_health as _wh_dp
+            _wchk = _wh_dp.wire_health_check(alert=True)
+            if not _wchk.get("ok"):
+                _wire_txt = ("⚠ WIRE ALERT: " + ", ".join(
+                    f"{f.get('name')} ({f.get('reason')})"
+                    for f in (_wchk.get("failures") or [])))
+        except Exception as _wh_dp_exc:
+            _wire_txt = f"WIRE HEALTH ERROR: {_wh_dp_exc}"
+        _wire_html = (f"<br><span style='color:#ff6b5e;font-size:12px;'>"
+                      f"{_wire_txt}</span>" if _wire_txt else "")
         _h = _st.get("history") or []
         _last = _h[-1] if _h else None
         if not _last:
@@ -5042,7 +5116,9 @@ def _discipline_plate() -> str:
                          "<div class='dim' style='padding:8px 4px;'>"
                          "The first rotation close writes the first score.<br>"
                          "Goals vs reality vs you — graded every 4 hours, "
-                         "learning its own weights.</div>")
+                         "learning its own weights.</div>"
+                         f"<div style='font-size:11px;padding:2px 4px;'>{_live_txt}</div>"
+                         + _wire_html)
         s = float(_last.get("score") or 0)
         _empty = bool(_last.get("empty_fire"))
         _capped = bool(_last.get("capped_zero_zero"))
@@ -5190,7 +5266,9 @@ def _discipline_plate() -> str:
   </div>
 </div>"""
         return plate("🎓 DISCIPLINE — did I leave money on the table?", html
-                     + f"<br><span style='font-size:11px;'>{_fresh.provenance('real', 'score and left-on-table are read by Overwatch/profit guard; other rows display only')}</span>")
+                     + f"<br><span style='font-size:11px;'>{_fresh.provenance('real', 'score and left-on-table are read by Overwatch/profit guard; other rows display only')}</span>"
+                     + f"<br><span style='font-size:11px;'>{_live_txt}</span>"
+                     + _wire_html)
     except Exception as exc:
         logger.debug("discipline plate failed: %s", exc)
         return ""

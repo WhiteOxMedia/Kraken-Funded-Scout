@@ -67,26 +67,38 @@ def state(acct: dict, band_pct: float = BAND_PCT) -> dict:
                     f"line ${hl:,.2f}")}
 
 
+def _ledger_rows(path=None):
+    if path is not None:
+        try:
+            return [json.loads(ln) for ln in
+                    Path(path).read_text(encoding="utf-8").splitlines()
+                    if ln.strip()]
+        except Exception:
+            return []
+    try:
+        import live_trade_feed as _ltf
+        return _ltf.load_closes(applied_only=True)
+    except Exception:
+        return []
+
+
 def tape_worst_adverse_pct(path=None) -> float:
     """The worst REALIZED loss as a percent of the book that carried it."""
     worst = 0.0
     try:
-        with open(str(path or LEDGER), "r", encoding="utf-8") as fh:
-            for line in fh:
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    d = json.loads(line)
-                    pnl = float(d.get("pnl_net"))
-                    after = float(d.get("balance_after"))
-                except (TypeError, ValueError, json.JSONDecodeError):
-                    continue
-                before = after - pnl
-                if before <= 0 or pnl >= 0:
-                    continue
-                worst = max(worst, 100.0 * (-pnl) / before)
-    except OSError:
+        for d in _ledger_rows(path):
+            if not isinstance(d, dict):
+                continue
+            try:
+                pnl = float(d.get("pnl_net"))
+                after = float(d.get("balance_after"))
+            except (TypeError, ValueError):
+                continue
+            before = after - pnl
+            if before <= 0 or pnl >= 0:
+                continue
+            worst = max(worst, 100.0 * (-pnl) / before)
+    except Exception:
         return worst
     return round(worst, 3)
 
@@ -112,23 +124,20 @@ def tape_worst_buffer_frac(anchor=None, path=None) -> float:
     floor = halt_line(anchor)
     worst = 0.0
     try:
-        with open(str(path or LEDGER), "r", encoding="utf-8") as fh:
-            for line in fh:
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    d = json.loads(line)
-                    pnl = float(d.get("pnl_net"))
-                    after = float(d.get("balance_after"))
-                except (TypeError, ValueError, json.JSONDecodeError):
-                    continue
-                before = after - pnl
-                buffer = before - death
-                if pnl >= 0 or buffer <= 0 or before <= floor:
-                    continue
-                worst = max(worst, (-pnl) / buffer)
-    except OSError:
+        for d in _ledger_rows(path):
+            if not isinstance(d, dict):
+                continue
+            try:
+                pnl = float(d.get("pnl_net"))
+                after = float(d.get("balance_after"))
+            except (TypeError, ValueError):
+                continue
+            before = after - pnl
+            buffer = before - death
+            if pnl >= 0 or buffer <= 0 or before <= floor:
+                continue
+            worst = max(worst, (-pnl) / buffer)
+    except Exception:
         return worst
     return round(worst, 4)
 

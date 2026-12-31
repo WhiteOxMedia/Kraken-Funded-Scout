@@ -837,3 +837,54 @@ def propose_from_aggregate(rotation_id: str, B: int, P: int,
     rec["bundle"] = str(d)
     rec["concentration"] = round(conc, 4)
     return rec
+
+
+def append_rotation_telemetry(rotation_id: str, per_gate: list[dict] | None = None,
+                              B: int | None = None, P: int | None = None,
+                              path=None, now=None, status: str = "logged",
+                              reason: str = "scanner_rotation_close") -> dict:
+    """Append one schema-shaped telemetry row at a live rotation close.
+
+    This is the live writer overwatch_gate_learning.compute_weekly_stats
+    reads: the per-gate B/P attribution from discipline's rotation
+    evaluation, a real rotation id and a real timestamp.  It never
+    changes the guard; it only records what the gates buried so the
+    weekly gate learner has fresh evidence.
+    """
+    import telemetry_adjust as ta
+    gates = []
+    for g in (per_gate or []):
+        if not isinstance(g, dict):
+            continue
+        try:
+            bg = int(g.get("B_g") or 0)
+            pg = int(g.get("P_g") or 0)
+        except (TypeError, ValueError):
+            continue
+        gates.append({
+            "gate": str(g.get("gate") or "?"),
+            "B_g": bg,
+            "P_g": pg,
+            "r_g": g.get("r_g") if g.get("r_g") is not None
+            else (round(pg / bg, 4) if bg else None),
+        })
+    if B is None:
+        B = sum(int(g.get("B_g") or 0) for g in gates)
+    if P is None:
+        P = sum(int(g.get("P_g") or 0) for g in gates)
+    before = after = 1.0
+    try:
+        import profit_guard as _pg_t
+        _st = _pg_t.load() if hasattr(_pg_t, "load") else {}
+        if isinstance(_st, dict) and _st.get("factor") is not None:
+            before = after = float(_st["factor"])
+    except Exception:
+        pass
+    ev = ta.make_event(
+        str(rotation_id), before=before, after=after, delta=0.0,
+        B=int(B), P=int(P), per_gate=gates,
+        evidence_checksum=f"live-rotation:{rotation_id}:B{int(B)}:P{int(P)}",
+        cohort="live-scanner", applied_by="rotation_boundary",
+        status=status, reason=reason, now=now)
+    ta.emit(ev, path=Path(path) if path is not None else None)
+    return ev

@@ -490,18 +490,25 @@ def vol_ratio(pair: str) -> float | None:
 
 # ── 5. the asset's own behavior memory ───────────────────────────────────
 def _run_lengths() -> dict[str, float]:
-    """Per-asset mean run length in minutes from the closed-trade book."""
-    f = ROOT / "contest_trades.jsonl"
-    if not f.exists():
+    """Per-asset mean run length in minutes from the canonical live feed."""
+    try:
+        import live_trade_feed as _ltf
+        rows = _ltf.load_closes()
+    except Exception as exc:
+        try:
+            import wire_health as _wh_pg
+            _wh_pg.raise_alert("live_trades.jsonl",
+                               f"profit guard feed read failed: {exc}",
+                               gate="profit_guard")
+        except Exception:
+            pass
+        return {}
+    if not rows:
         return {}
     per: dict[str, list[float]] = {}
     fleet: list[float] = []
-    for ln in f.read_text(encoding="utf-8", errors="replace").splitlines():
-        ln = ln.strip()
-        if not ln:
-            continue
+    for r in rows:
         try:
-            r = json.loads(ln)
             hm = float(r.get("held_min") or 0)
             pair = str(r.get("pair") or "")
             if hm > 0 and pair:
