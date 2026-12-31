@@ -1,14 +1,679 @@
 {
- "generated_at": "2026-12-31T09:37:23+00:00",
+ "generated_at": "2026-12-31T21:41:56+00:00",
  "trades": 60,
  "knobs_compared": 31,
  "mismatches": [],
  "limit_violations": [],
  "live_logged_rows_compared": 0,
+ "rule5_switch_on": true,
+ "rule5_journal_file": "C:\\Users\\birds\\Workspace\\kraken_scout\\contest_rules6_journal.jsonl",
+ "rule5_rows_compared": 30,
+ "rule5_rows_today": 26,
+ "rule5_rows_today_date_utc": "2026-12-31",
+ "rule5_mismatches": [],
+ "rule5_rows": [
+  {
+   "index": 0,
+   "utc": "2026-12-29",
+   "at": "2026-12-29T22:55:42.990337+00:00",
+   "pair": "ZEC/USD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "allow",
+   "twin_decision": "allow",
+   "inputs": {
+    "coin": "ZEC",
+    "judged": 2,
+    "wins": 0,
+    "stops": 0,
+    "losses": 2,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 1,
+   "utc": "2026-12-29",
+   "at": "2026-12-29T22:55:46.228954+00:00",
+   "pair": "ZEC/USD",
+   "action": "btc_trend_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_btc_1h_down",
+   "twin_decision": "skip_btc_1h_down",
+   "inputs": {
+    "available": true,
+    "ema20": 48278.87197085607,
+    "ema50": 48569.246985966245,
+    "bars": 396
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 2,
+   "utc": "2026-12-29",
+   "at": "2026-12-29T23:46:01.213652+00:00",
+   "pair": "ZEC/USD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "allow",
+   "twin_decision": "allow",
+   "inputs": {
+    "coin": "ZEC",
+    "judged": 2,
+    "wins": 0,
+    "stops": 0,
+    "losses": 2,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 3,
+   "utc": "2026-12-29",
+   "at": "2026-12-29T23:46:05.683033+00:00",
+   "pair": "ZEC/USD",
+   "action": "btc_trend_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_btc_1h_down",
+   "twin_decision": "skip_btc_1h_down",
+   "inputs": {
+    "available": true,
+    "ema20": 48262.79844985115,
+    "ema50": 48551.24601381087,
+    "bars": 397
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 4,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:19:01.920835+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 5,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:19:05.917445+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 6,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:20:50.413638+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 7,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:20:56.122150+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 8,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:21:07.256160+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 9,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:21:12.264108+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 10,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:22:51.194171+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 11,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:22:51.576441+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 12,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:23:07.031916+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 13,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:23:07.689988+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 14,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:24:12.318177+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 15,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:24:57.492361+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 16,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:25:05.865484+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 17,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:25:12.725222+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 18,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:26:55.841605+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 19,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:27:11.305788+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 20,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:28:45.105896+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 21,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:28:47.969565+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 22,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:29:00.317756+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 23,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:29:03.216206+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 24,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:30:51.329809+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 25,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:30:58.833575+00:00",
+   "pair": "HBARUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "skip_poor_coin",
+   "twin_decision": "skip_poor_coin",
+   "inputs": {
+    "coin": "HBAR",
+    "judged": 5,
+    "wins": 0,
+    "stops": 0,
+    "losses": 5,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 26,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:40:17.493707+00:00",
+   "pair": "PUMPUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "allow",
+   "twin_decision": "allow",
+   "inputs": {
+    "coin": "PUMP",
+    "judged": 4,
+    "wins": 0,
+    "stops": 0,
+    "losses": 4,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 27,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:40:17.493707+00:00",
+   "pair": "PUMPUSD",
+   "action": "btc_trend_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "allow",
+   "twin_decision": "allow",
+   "inputs": {
+    "available": true,
+    "ema20": 49894.47534541217,
+    "ema50": 49581.66445016363,
+    "bars": 401
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 28,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:41:14.852891+00:00",
+   "pair": "PUMPUSD",
+   "action": "coin_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "allow",
+   "twin_decision": "allow",
+   "inputs": {
+    "coin": "PUMP",
+    "judged": 4,
+    "wins": 0,
+    "stops": 0,
+    "losses": 4,
+    "min_judged": 5
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  },
+  {
+   "index": 29,
+   "utc": "2026-12-31",
+   "at": "2026-12-31T21:41:14.852891+00:00",
+   "pair": "PUMPUSD",
+   "action": "btc_trend_filter",
+   "rule_key": "rule5_filter_on",
+   "rule_name": "coin_market_filter",
+   "live_decision": "allow",
+   "twin_decision": "allow",
+   "inputs": {
+    "available": true,
+    "ema20": 49894.47534541217,
+    "ema50": 49581.66445016363,
+    "bars": 401
+   },
+   "match": true,
+   "fields_ok": true,
+   "labels_ok": true
+  }
+ ],
+ "twin_check": {
+  "decisions_compared": 165378,
+  "mismatch_count": 0,
+  "zero_mismatches": true
+ },
  "knob_moves": [
   {
    "trade": 0,
-   "trade_id": "ASTER/USD|2026-12-28T09:23:59.695148-07:00",
+   "trade_id": "ASTER/USD|2026-12-28T09:49:55.662870-07:00",
    "pair": "ASTER/USD",
    "changed": {
     "meta.sal_adjust": {
@@ -18,7 +683,7 @@
    }
   },
   {
-   "trade": 5,
+   "trade": 2,
    "trade_id": "BUY:PNUT-1798476300",
    "pair": "PNUT/USD",
    "changed": {
@@ -29,7 +694,7 @@
    }
   },
   {
-   "trade": 22,
+   "trade": 19,
    "trade_id": "BUY:PNUT-1798489980",
    "pair": "PNUT/USD",
    "changed": {
@@ -44,7 +709,7 @@
    }
   },
   {
-   "trade": 30,
+   "trade": 27,
    "trade_id": "BUY:PUMP-1798492200",
    "pair": "PUMP/USD",
    "changed": {
@@ -55,7 +720,7 @@
    }
   },
   {
-   "trade": 40,
+   "trade": 37,
    "trade_id": "BUY:PENGU-1798547940",
    "pair": "PENGU/USD",
    "changed": {
@@ -66,7 +731,7 @@
    }
   },
   {
-   "trade": 42,
+   "trade": 39,
    "trade_id": "PENGU/USD|2026-12-29T06:15:10.828922-07:00",
    "pair": "PENGU/USD",
    "changed": {
@@ -77,7 +742,7 @@
    }
   },
   {
-   "trade": 43,
+   "trade": 40,
    "trade_id": "PENGU/USD|2026-12-29T06:58:05.729665-07:00",
    "pair": "PENGU/USD",
    "changed": {
@@ -88,7 +753,7 @@
    }
   },
   {
-   "trade": 47,
+   "trade": 44,
    "trade_id": "PENGU/USD|2026-12-29T08:41:16.182711-07:00",
    "pair": "PENGU/USD",
    "changed": {
@@ -99,7 +764,7 @@
    }
   },
   {
-   "trade": 53,
+   "trade": 50,
    "trade_id": "LTC/USD|2026-12-29T10:52:15.000767-07:00",
    "pair": "LTC/USD",
    "changed": {
@@ -110,7 +775,7 @@
    }
   },
   {
-   "trade": 54,
+   "trade": 51,
    "trade_id": "ZEC/USD|2026-12-29T11:32:00.761545-07:00",
    "pair": "ZEC/USD",
    "changed": {
@@ -121,7 +786,7 @@
    }
   },
   {
-   "trade": 58,
+   "trade": 55,
    "trade_id": "HYPE/USD|2026-12-30T07:33:12.826684-07:00",
    "pair": "HYPE/USD",
    "changed": {
@@ -132,7 +797,7 @@
    }
   },
   {
-   "trade": 59,
+   "trade": 56,
    "trade_id": "BUY:ZEC-1798608060",
    "pair": "ZEC/USD",
    "changed": {
@@ -141,12 +806,57 @@
      "to": 0
     }
    }
+  },
+  {
+   "trade": 57,
+   "trade_id": "BUY:ALGO-1798702560",
+   "pair": "ALGO/USD",
+   "changed": {
+    "survival_guard.loss_streak": {
+     "from": 0,
+     "to": 1
+    }
+   }
+  },
+  {
+   "trade": 58,
+   "trade_id": "BUY:GRASS-1798725000",
+   "pair": "GRASS/USD",
+   "changed": {
+    "survival_guard.loss_streak": {
+     "from": 1,
+     "to": 2
+    }
+   }
+  },
+  {
+   "trade": 59,
+   "trade_id": "BUY:POPCAT-1798734180",
+   "pair": "POPCAT/USD",
+   "changed": {
+    "overwatch.confidence_bias_points": {
+     "from": 0.0,
+     "to": -1.0
+    },
+    "overwatch.goal_bias_pct": {
+     "from": 0.0,
+     "to": -0.05
+    },
+    "overwatch.size_mult": {
+     "from": 1.0,
+     "to": 0.9
+    },
+    "survival_guard.loss_streak": {
+     "from": 2,
+     "to": 3
+    }
+   }
   }
  ],
  "final_knobs": {
-  "overwatch.confidence_bias_points": 0.0,
-  "overwatch.goal_bias_pct": 0.0,
-  "overwatch.size_mult": 1.0,
+  "overwatch.confidence_bias_points": -1.0,
+  "overwatch.goal_bias_pct": -0.05,
+  "overwatch.size_mult": 0.9,
   "profit_guard.factor": 1.0,
   "meta.sal_adjust": 1.05,
   "meta.discipline_penalty_extra": 0.0,
@@ -155,7 +865,7 @@
   "discipline.weight.missed_exit": 1.25,
   "discipline.weight.early_exit": 0.5,
   "discipline.weight.system_burial": 1.0,
-  "survival_guard.loss_streak": 0,
+  "survival_guard.loss_streak": 3,
   "survival_guard.paused": 1,
   "switch.bones_wired": 1,
   "switch.burial_alpha_wired": 1,

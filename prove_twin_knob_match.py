@@ -28,6 +28,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 TRADES_SRC = ROOT / "contest_trades.jsonl"
 LIVE_LOG = ROOT / "knob_log.jsonl"
+RULES6_JOURNAL = ROOT / "contest_rules6_journal.jsonl"
+CONSOLE_STATE = ROOT / "console_state.json"
+DEFAULT_CHECK = ROOT.parent / "scout_sandbox" / "paper_twin_2026_12_29_check.json"
 TMP_ACCOUNT_ID = "2026-01-01T00:00:00-07:00"
 
 
@@ -58,6 +61,116 @@ def load_trades(limit=60):
         return []
     rows.sort(key=lambda r: str(r.get("sold_at")))
     return rows[-int(limit):]
+
+
+def _load_rule5_rows(path: Path):
+    """Real live rule-5 decisions from contest_rules6_journal.jsonl."""
+    rows = []
+    if not path.exists():
+        return rows
+    try:
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(row, dict):
+                continue
+            if str(row.get("rule")) != "5":
+                continue
+            rows.append(row)
+    except OSError:
+        return []
+    rows.sort(key=lambda r: float(r.get("ts") or 0.0))
+    return rows
+
+
+def _read_rule5_switch(path: Path) -> bool:
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    val = doc.get("rule5_filter_on", True) if isinstance(doc, dict) else False
+    if isinstance(val, str):
+        return val.strip().lower() not in ("0", "false", "off", "no", "")
+    return bool(val)
+
+
+def _rule5_utc_date(row: dict) -> str:
+    try:
+        return datetime.fromtimestamp(
+            float(row.get("ts") or 0.0), tz=timezone.utc).strftime("%Y-%m-%d")
+    except Exception:
+        return ""
+
+
+def _check_rule5_rows(rows):
+    """Compare each live rule-5 decision row with the rule-5 twin decision."""
+    import contest_rules6 as r6
+    checked = []
+    mismatches = []
+    for i, row in enumerate(rows):
+        inputs = row.get("inputs") if isinstance(row.get("inputs"), dict) else {}
+        action = str(row.get("action") or "")
+        live_decision = str(row.get("decision") or "")
+        rule_key = str(row.get("rule_key") or "")
+        rule_name = str(row.get("rule_name") or "")
+        if "judged" in inputs or action == "coin_filter":
+            verdict = r6.is_coin_poor(inputs)
+            expected = "skip_poor_coin" if verdict.get("poor") else "allow"
+            fields_ok = all(
+                inputs.get(k) == verdict.get(k) for k in
+                ("coin", "judged", "wins", "stops", "losses", "min_judged"))
+        else:
+            try:
+                e20 = float(inputs.get("ema20"))
+                e50 = float(inputs.get("ema50"))
+            except (TypeError, ValueError):
+                e20 = e50 = None
+            down = bool(inputs.get("available") and e20 is not None
+                        and e50 is not None and e20 < e50)
+            expected = "skip_btc_1h_down" if down else "allow"
+            fields_ok = True
+        labels_ok = (rule_key == "rule5_filter_on"
+                     and rule_name == "coin_market_filter")
+        ok = bool(live_decision == expected and fields_ok and labels_ok)
+        rec = {
+            "index": i,
+            "utc": _rule5_utc_date(row),
+            "at": row.get("at"),
+            "pair": row.get("pair"),
+            "action": action,
+            "rule_key": rule_key,
+            "rule_name": rule_name,
+            "live_decision": live_decision,
+            "twin_decision": expected,
+            "inputs": inputs,
+            "match": ok,
+            "fields_ok": fields_ok,
+            "labels_ok": labels_ok,
+        }
+        checked.append(rec)
+        if not ok:
+            mismatches.append(rec)
+    return checked, mismatches
+
+
+def _load_twin_check(path: Path):
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        tc = doc.get("twin_check") if isinstance(doc, dict) else None
+        if isinstance(tc, dict):
+            return {
+                "decisions_compared": int(tc.get("decisions_compared") or 0),
+                "mismatch_count": int(tc.get("mismatch_count") or 0),
+                "zero_mismatches": bool(tc.get("zero_mismatches")),
+            }
+    except Exception:
+        pass
+    return None
 
 
 def _write_json(path: Path, doc) -> None:
@@ -245,6 +358,9 @@ def main():
     ap.add_argument("--trades-file", default=None)
     ap.add_argument("--out-file", default=None)
     ap.add_argument("--trades", type=int, default=60)
+    ap.add_argument("--rules6-journal", default=str(RULES6_JOURNAL))
+    ap.add_argument("--console-state", default=str(CONSOLE_STATE))
+    ap.add_argument("--twin-check-json", default=str(DEFAULT_CHECK))
     ap.add_argument("--report", default=str(ROOT / "TWIN_KNOB_MATCH_REPORT.md"))
     ap.add_argument("--json", default=str(ROOT / "TWIN_KNOB_MATCH_REPORT.json"))
     args = ap.parse_args()
@@ -298,6 +414,12 @@ def main():
         except Exception:
             live_logged = None
     mismatches, logged_checks = _compare(live_rows, twin_rows, live_logged)
+    rule5_rows = _load_rule5_rows(Path(args.rules6_journal))
+    rule5_checks, rule5_mismatches = _check_rule5_rows(rule5_rows)
+    rule5_switch = _read_rule5_switch(Path(args.console_state))
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    rule5_today = sum(1 for r in rule5_checks if r.get("utc") == today)
+    twin_check = _load_twin_check(Path(args.twin_check_json))
     limit_viol = []
     for side, rows in (("live", live_rows), ("twin", twin_rows)):
         for i, r in enumerate(rows):
@@ -317,6 +439,14 @@ def main():
         f"- mismatches: {len(mismatches)}",
         f"- knob moves outside max step / hard limits: {len(limit_viol)}",
         f"- live knob_log.jsonl rows compared: {logged_checks}",
+        f"- rule 5 switch (live console_state.json): {'ON' if rule5_switch else 'OFF'}",
+        f"- live rule-5 rows source file: {Path(args.rules6_journal).name}",
+        f"- live rule-5 decision rows compared: {len(rule5_checks)}"
+        f" ({rule5_today} written {today})",
+        f"- live rule-5 decision mismatches: {len(rule5_mismatches)}",
+        (f"- twin check decisions compared: {twin_check['decisions_compared']}"
+         f" (mismatches {twin_check['mismatch_count']})"
+         if twin_check else "- twin check decisions compared: MISSING"),
         "",
         "## Per-trade knob comparison",
         "",
@@ -334,6 +464,22 @@ def main():
         lines += ["", "## Mismatches", ""]
         for m in mismatches[:100]:
             lines.append(f"- {json.dumps(m, default=str)}")
+    lines += [
+        "",
+        "## Live rule-5 decisions (contest_rules6_journal.jsonl)",
+        "",
+        "| # | UTC date | pair | action | live decision | twin decision | match |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for r in rule5_checks:
+        lines.append(
+            f"| {r.get('index')} | {r.get('utc')} | {r.get('pair')} | "
+            f"{r.get('action')} | {r.get('live_decision')} | "
+            f"{r.get('twin_decision')} | {'MATCH' if r.get('match') else 'MISMATCH'} |")
+    if rule5_mismatches:
+        lines += ["", "## Rule-5 mismatches", ""]
+        for m in rule5_mismatches[:100]:
+            lines.append(f"- {json.dumps(m, default=str)}")
     if limit_viol:
         lines += ["", "## Limit violations", ""]
         for v in limit_viol[:100]:
@@ -349,6 +495,14 @@ def main():
         "mismatches": mismatches,
         "limit_violations": limit_viol,
         "live_logged_rows_compared": logged_checks,
+        "rule5_switch_on": rule5_switch,
+        "rule5_journal_file": str(Path(args.rules6_journal)),
+        "rule5_rows_compared": len(rule5_checks),
+        "rule5_rows_today": rule5_today,
+        "rule5_rows_today_date_utc": today,
+        "rule5_mismatches": rule5_mismatches,
+        "rule5_rows": rule5_checks,
+        "twin_check": twin_check,
         "knob_moves": moved,
         "final_knobs": live_rows[-1].get("after") if live_rows else {},
     }
@@ -358,8 +512,14 @@ def main():
         "trades": doc["trades"], "knobs_compared": doc["knobs_compared"],
         "mismatches": len(mismatches), "limit_violations": len(limit_viol),
         "live_logged_rows_compared": logged_checks,
+        "rule5_switch_on": rule5_switch,
+        "rule5_rows_compared": len(rule5_checks),
+        "rule5_rows_today": rule5_today,
+        "rule5_mismatches": len(rule5_mismatches),
+        "twin_check_decisions": (twin_check or {}).get("decisions_compared"),
         "knob_moves": len(moved)}, indent=1))
-    return 0 if not mismatches and not limit_viol else 1
+    return 0 if (not mismatches and not limit_viol and not rule5_mismatches
+                 and rule5_switch) else 1
 
 
 if __name__ == "__main__":
