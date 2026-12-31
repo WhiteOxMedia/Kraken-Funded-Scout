@@ -4346,9 +4346,9 @@ def _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin)
                 compared += 1
                 if _read_r6_state().get("paused"):
                     mism.append({"scenario": "rule4_did_not_resume_on_goal"})
-            # rule5 switch state compared (live OFF)
+            # rule5 switch state compared (live ON, Dec 31)
             compared += 1
-            if r6.switches().get(5) is not False:
+            if r6.switches().get(5) is not True:
                 mism.append({"scenario": "rule5_switch_unexpected"})
             # cushion risk constant read by live module
             compared += 1
@@ -4357,7 +4357,7 @@ def _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin)
     return {"name": "rule_scenario", "decisions_compared": compared,
             "mismatch_count": len(mism), "mismatches": mism[:20],
             "note": ("crafted-state comparison across four tiers and four auto-tune "
-                     "regimes covering rules 1-6 + death guard; rule 5 is OFF live"),
+                     "regimes covering rules 1-6 + death guard; all six rules ON live"),
             **flags()}
 
 

@@ -202,9 +202,18 @@ def apply_regime_profile(setting: dict, regime: str,
         out["stop"] = float(out["stop"]) * float(prof["stop_mult"])
     out["hold"] = int(prof["hold_min"])
     funded = str(phase).upper() == "FUNDED"
-    out["size_frac"] = float(prof["funded_slice"] if funded
-                             else prof["contest_slice"])
-    out["size_frac_override"] = out["size_frac"]
+    if funded:
+        out["size_frac"] = float(prof["funded_slice"])
+        out["size_frac_override"] = out["size_frac"]
+    elif str(out.get("sizing_rule") or "").lower() == "solved_slot":
+        # Solved-slot per-tier sizing (Dec 31 approval): one whole slot,
+        # cash-capped, with no regime size-fraction cap. Funded keeps its
+        # funded slice above; exits and regime geometry are unchanged.
+        out["size_frac"] = 0.0
+        out["size_frac_override"] = 0.0
+    else:
+        out["size_frac"] = float(prof["contest_slice"])
+        out["size_frac_override"] = out["size_frac"]
     out["regime"] = regime if regime in REGIME_PROFILES else CHOP_RANGE
     out["regime_profile"] = prof
     out["regime_sit_out"] = bool(prof.get("sit_out"))

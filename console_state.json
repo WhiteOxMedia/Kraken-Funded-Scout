@@ -10,6 +10,6 @@
  "rule2_coast_on": true,
  "rule3_breakeven_on": true,
  "rule4_streak_on": true,
- "rule5_filter_on": false,
+ "rule5_filter_on": true,
  "rule6_one_open_on": true
 }
