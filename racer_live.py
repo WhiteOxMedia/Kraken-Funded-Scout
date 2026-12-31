@@ -1851,14 +1851,24 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                             "ago; holds %.0fs more", pair,
                             max(0.0, _aw_win - _aw_rem), _aw_rem)
                     else:
-                        pos["remaining_frac"] = rem
-                        _record_exit_leg(pos, rem, cl, "trend", now)
-                        _queue_sell_close(state, pos, "trend", cl, now, "trend",
-                                          setting=pset,
-                                          reason=_tt.get("reason"))
-                        rem = 0.0
-                        closed = True
-                        close_kind = "trend"
+                        _gain_pct = (((float(cl) / entry) - 1.0) * 100.0
+                                     if entry else 0.0)
+                        _rt_cost = _exit_floor_rt_pct(pos)
+                        if _guards.small_profit_exit_blocked(
+                                _gain_pct, _rt_cost, exit_kind="trend",
+                                reason=_tt.get("reason")):
+                            _note_small_profit_block(
+                                state, pos, "trend", _gain_pct, _rt_cost,
+                                now, cl)
+                        else:
+                            pos["remaining_frac"] = rem
+                            _record_exit_leg(pos, rem, cl, "trend", now)
+                            _queue_sell_close(state, pos, "trend", cl, now, "trend",
+                                              setting=pset,
+                                              reason=_tt.get("reason"))
+                            rem = 0.0
+                            closed = True
+                            close_kind = "trend"
                 else:
                     logger.info("racer live TREND CONFIRM %s — exit waits for "
                                 "the next confirming pass", pair)
@@ -1870,18 +1880,35 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                     logger.info("racer live TREND CONFIRM RESET %s — trend no "
                                 "longer broken; count cleared", pair)
         elif rem > 1e-9 and time_hit:
-            pos["remaining_frac"] = rem
-            _record_exit_leg(pos, rem, cl, "time", now)
-            _queue_sell_close(state, pos, "time", cl, now, "time", setting=pset)
-            rem = 0.0
-            closed = True
-            close_kind = "time"
+            _gain_pct = (((float(cl) / entry) - 1.0) * 100.0 if entry else 0.0)
+            _rt_cost = _exit_floor_rt_pct(pos)
+            if _guards.small_profit_exit_blocked(
+                    _gain_pct, _rt_cost, exit_kind="time", reason="time"):
+                _note_small_profit_block(state, pos, "time", _gain_pct,
+                                         _rt_cost, now, cl)
+            else:
+                pos["remaining_frac"] = rem
+                _record_exit_leg(pos, rem, cl, "time", now)
+                _queue_sell_close(state, pos, "time", cl, now, "time", setting=pset)
+                rem = 0.0
+                closed = True
+                close_kind = "time"
         else:
             for st in steps:
                 if st["key"] in done or rem <= 1e-9:
                     continue
                 lvl_px = entry * (1.0 + float(st["level"]))
                 if hi >= lvl_px:
+                    _gain_pct = (((float(lvl_px) / entry) - 1.0) * 100.0
+                                 if entry else 0.0)
+                    _rt_cost = _exit_floor_rt_pct(pos)
+                    if _guards.small_profit_exit_blocked(
+                            _gain_pct, _rt_cost, exit_kind="ladder",
+                            reason=str(st.get("key") or "ladder")):
+                        _note_small_profit_block(
+                            state, pos, "ladder", _gain_pct, _rt_cost,
+                            now, lvl_px)
+                        continue
                     frac = min(float(st["frac_of_orig"]), rem)
                     rem_before = rem
                     pos["remaining_frac"] = rem_before

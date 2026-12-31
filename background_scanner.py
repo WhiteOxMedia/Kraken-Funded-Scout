@@ -11837,6 +11837,46 @@ def contest_light(exchange, cfg):
                     dirty = True
             except Exception:
                 pass
+        # SMALL-PROFIT EXIT FLOOR: block a non-stop, non-death-line profit
+        # exit when gain > 0 but below the round-trip cost. Stops, the
+        # death-line watch and exits that cut a loss are never blocked.
+        if should_exit and not _stale_record_only:
+            try:
+                _gain_pct = (((float(live) / float(entry)) - 1.0) * 100.0
+                             if entry else 0.0)
+                _rt_cost = _exit_floor_rt_pct(w)
+                try:
+                    _hs_floor, _ = _hard_stop_breached(w, live)
+                except Exception:
+                    _hs_floor = False
+                _is_stop_exit = bool(_be_stop_hit or _hs_floor)
+                _is_death_exit = bool(
+                    _floor.get("exit_warning")
+                    or "death-line" in str(reason).lower()
+                    or "death line" in str(reason).lower()
+                    or "watch lost" in str(reason).lower())
+                if _guards.small_profit_exit_blocked(
+                        _gain_pct, _rt_cost, exit_kind="",
+                        reason=str(reason), is_stop=_is_stop_exit,
+                        is_death_line=_is_death_exit):
+                    logger.info(
+                        "SMALL-PROFIT EXIT FLOOR blocked %s — gain %+.3f%% "
+                        "is below round-trip cost %.4f%% (%s)",
+                        pair, _gain_pct, _rt_cost, str(reason)[:140])
+                    should_exit = False
+                    reason = ""
+                    try:
+                        if _tf.clear_exit_pending(w):
+                            dirty = True
+                    except Exception:
+                        pass
+                    w["small_profit_blocks"] = int(
+                        w.get("small_profit_blocks") or 0) + 1
+                    w["small_profit_blocked_at"] = _now_mst().isoformat()
+                    dirty = True
+            except Exception as _spf_exc:
+                logger.debug("small-profit exit floor skipped for %s: %s",
+                             pair, _spf_exc)
         if should_exit:
             # ── THE HARD-STOP INDEPENDENT JUDGE (the recovered ordering
             # majors, Sep 29: CR 09:52 on :3842 and 15:18 on :3969): the
