@@ -1,0 +1,2265 @@
+{
+ "kind": "twin_arm_b_coin_models_early_fit_later_test",
+ "paper_only": true,
+ "fit_window": {
+  "start_g": 0,
+  "end_g": 99360,
+  "start_utc": "2026-08-13T00:00:00+00:00",
+  "end_utc": "2026-10-21T00:00:00+00:00"
+ },
+ "test_window": {
+  "start_g": 99360,
+  "end_g": 199811,
+  "start_utc": "2026-10-21T00:00:00+00:00",
+  "end_utc": "2026-12-29T18:11:00+00:00"
+ },
+ "fit_method": "per-coin grid goal 1.5/2/2.5/3/4/5%, stop 1/1.5/2/2.5/3%, hold 90/120/180/240/480/720m; live push entry at bar close; fixed goal/stop/hold exit; per-coin measured round-trip half cost; highest fit net USD.",
+ "grid": {
+  "goals_pct": [
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   4.0,
+   5.0
+  ],
+  "stops_pct": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0
+  ],
+  "holds_min": [
+   90,
+   120,
+   180,
+   240,
+   480,
+   720
+  ]
+ },
+ "base_setting": {
+  "goal_pct": 3.0220000000000002,
+  "stop_pct": 2.6710000000000003,
+  "hold_min": 1127
+ },
+ "models": {
+  "BTCUSD": {
+   "goal_pct": 2.0,
+   "stop_pct": 2.5,
+   "hold_min": 480,
+   "fallback": false,
+   "fit": {
+    "trades": 15,
+    "wins": 10,
+    "win_rate_pct": 66.67,
+    "net_usd": 109.01,
+    "net_pct_per_trade": 0.7267
+   },
+   "test": {
+    "trades": 14,
+    "wins": 2,
+    "win_rate_pct": 14.29,
+    "net_usd": -148.18,
+    "net_pct_per_trade": -1.0584
+   }
+  },
+  "ETHUSD": {
+   "goal_pct": 1.5,
+   "stop_pct": 2.5,
+   "hold_min": 240,
+   "fallback": false,
+   "fit": {
+    "trades": 7,
+    "wins": 4,
+    "win_rate_pct": 57.14,
+    "net_usd": 15.79,
+    "net_pct_per_trade": 0.2255
+   },
+   "test": {
+    "trades": 8,
+    "wins": 4,
+    "win_rate_pct": 50.0,
+    "net_usd": -6.88,
+    "net_pct_per_trade": -0.0861
+   }
+  },
+  "LINKUSD": {
+   "goal_pct": 1.5,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 26,
+    "wins": 15,
+    "win_rate_pct": 57.69,
+    "net_usd": -52.5,
+    "net_pct_per_trade": -0.2019
+   },
+   "test": {
+    "trades": 21,
+    "wins": 8,
+    "win_rate_pct": 38.1,
+    "net_usd": -140.84,
+    "net_pct_per_trade": -0.6707
+   }
+  },
+  "BCHUSD": {
+   "goal_pct": 2.5,
+   "stop_pct": 1.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 7,
+    "wins": 6,
+    "win_rate_pct": 85.71,
+    "net_usd": 85.5,
+    "net_pct_per_trade": 1.2215
+   },
+   "test": {
+    "trades": 13,
+    "wins": 5,
+    "win_rate_pct": 38.46,
+    "net_usd": -16.8,
+    "net_pct_per_trade": -0.1293
+   }
+  },
+  "XDGUSD": {
+   "goal_pct": 4.0,
+   "stop_pct": 3.0,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 34,
+    "wins": 22,
+    "win_rate_pct": 64.71,
+    "net_usd": 208.41,
+    "net_pct_per_trade": 0.613
+   },
+   "test": {
+    "trades": 24,
+    "wins": 5,
+    "win_rate_pct": 20.83,
+    "net_usd": -131.53,
+    "net_pct_per_trade": -0.548
+   }
+  },
+  "ARBUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 480,
+   "fallback": false,
+   "fit": {
+    "trades": 303,
+    "wins": 132,
+    "win_rate_pct": 43.56,
+    "net_usd": 617.18,
+    "net_pct_per_trade": 0.2037
+   },
+   "test": {
+    "trades": 48,
+    "wins": 13,
+    "win_rate_pct": 27.08,
+    "net_usd": -473.41,
+    "net_pct_per_trade": -0.9863
+   }
+  },
+  "AAVEUSD": {
+   "goal_pct": 3.0,
+   "stop_pct": 1.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 18,
+    "wins": 4,
+    "win_rate_pct": 22.22,
+    "net_usd": -107.8,
+    "net_pct_per_trade": -0.5989
+   },
+   "test": {
+    "trades": 11,
+    "wins": 4,
+    "win_rate_pct": 36.36,
+    "net_usd": -39.83,
+    "net_pct_per_trade": -0.3621
+   }
+  },
+  "AVAXUSD": {
+   "goal_pct": 2.5,
+   "stop_pct": 1.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 45,
+    "wins": 16,
+    "win_rate_pct": 35.56,
+    "net_usd": -90.48,
+    "net_pct_per_trade": -0.2011
+   },
+   "test": {
+    "trades": 15,
+    "wins": 2,
+    "win_rate_pct": 13.33,
+    "net_usd": -116.57,
+    "net_pct_per_trade": -0.7771
+   }
+  },
+  "BNBUSD": {
+   "goal_pct": 3.0,
+   "stop_pct": 2.5,
+   "hold_min": 240,
+   "fallback": false,
+   "fit": {
+    "trades": 6,
+    "wins": 3,
+    "win_rate_pct": 50.0,
+    "net_usd": -1.9,
+    "net_pct_per_trade": -0.0317
+   },
+   "test": {
+    "trades": 14,
+    "wins": 3,
+    "win_rate_pct": 21.43,
+    "net_usd": -45.67,
+    "net_pct_per_trade": -0.3262
+   }
+  },
+  "CRVUSD": {
+   "goal_pct": 3.0,
+   "stop_pct": 2.0,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 109,
+    "wins": 56,
+    "win_rate_pct": 51.38,
+    "net_usd": 173.65,
+    "net_pct_per_trade": 0.1593
+   },
+   "test": {
+    "trades": 32,
+    "wins": 16,
+    "win_rate_pct": 50.0,
+    "net_usd": 91.97,
+    "net_pct_per_trade": 0.2874
+   }
+  },
+  "DOTUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 45,
+    "wins": 22,
+    "win_rate_pct": 48.89,
+    "net_usd": 269.82,
+    "net_pct_per_trade": 0.5996
+   },
+   "test": {
+    "trades": 11,
+    "wins": 0,
+    "win_rate_pct": 0.0,
+    "net_usd": -152.46,
+    "net_pct_per_trade": -1.386
+   }
+  },
+  "FILUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 2.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 73,
+    "wins": 27,
+    "win_rate_pct": 36.99,
+    "net_usd": -110.2,
+    "net_pct_per_trade": -0.151
+   },
+   "test": {
+    "trades": 17,
+    "wins": 7,
+    "win_rate_pct": 41.18,
+    "net_usd": -80.67,
+    "net_pct_per_trade": -0.4745
+   }
+  },
+  "GRASSUSD": {
+   "goal_pct": 4.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 42,
+    "wins": 26,
+    "win_rate_pct": 61.9,
+    "net_usd": 456.47,
+    "net_pct_per_trade": 1.0868
+   },
+   "test": {
+    "trades": 33,
+    "wins": 13,
+    "win_rate_pct": 39.39,
+    "net_usd": -123.44,
+    "net_pct_per_trade": -0.3741
+   }
+  },
+  "ADAUSD": {
+   "goal_pct": 1.5,
+   "stop_pct": 3.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 56,
+    "wins": 20,
+    "win_rate_pct": 35.71,
+    "net_usd": -203.93,
+    "net_pct_per_trade": -0.3642
+   },
+   "test": {
+    "trades": 29,
+    "wins": 9,
+    "win_rate_pct": 31.03,
+    "net_usd": -137.17,
+    "net_pct_per_trade": -0.473
+   }
+  },
+  "HBARUSD": {
+   "goal_pct": 2.5,
+   "stop_pct": 2.0,
+   "hold_min": 240,
+   "fallback": false,
+   "fit": {
+    "trades": 54,
+    "wins": 25,
+    "win_rate_pct": 46.3,
+    "net_usd": -11.31,
+    "net_pct_per_trade": -0.0209
+   },
+   "test": {
+    "trades": 18,
+    "wins": 6,
+    "win_rate_pct": 33.33,
+    "net_usd": -37.34,
+    "net_pct_per_trade": -0.2074
+   }
+  },
+  "INJUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 29,
+    "wins": 14,
+    "win_rate_pct": 48.28,
+    "net_usd": 214.5,
+    "net_pct_per_trade": 0.7396
+   },
+   "test": {
+    "trades": 9,
+    "wins": 2,
+    "win_rate_pct": 22.22,
+    "net_usd": -175.19,
+    "net_pct_per_trade": -1.9466
+   }
+  },
+  "KAITOUSD": {
+   "goal_pct": 4.0,
+   "stop_pct": 1.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 56,
+    "wins": 18,
+    "win_rate_pct": 32.14,
+    "net_usd": -160.28,
+    "net_pct_per_trade": -0.2862
+   },
+   "test": {
+    "trades": 31,
+    "wins": 14,
+    "win_rate_pct": 45.16,
+    "net_usd": -62.17,
+    "net_pct_per_trade": -0.2005
+   }
+  },
+  "LDOUSD": {
+   "goal_pct": 1.5,
+   "stop_pct": 2.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 71,
+    "wins": 16,
+    "win_rate_pct": 22.54,
+    "net_usd": -428.77,
+    "net_pct_per_trade": -0.6039
+   },
+   "test": {
+    "trades": 14,
+    "wins": 6,
+    "win_rate_pct": 42.86,
+    "net_usd": -37.24,
+    "net_pct_per_trade": -0.266
+   }
+  },
+  "LTCUSD": {
+   "goal_pct": 2.0,
+   "stop_pct": 1.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 28,
+    "wins": 17,
+    "win_rate_pct": 60.71,
+    "net_usd": 106.82,
+    "net_pct_per_trade": 0.3815
+   },
+   "test": {
+    "trades": 23,
+    "wins": 4,
+    "win_rate_pct": 17.39,
+    "net_usd": -213.58,
+    "net_pct_per_trade": -0.9286
+   }
+  },
+  "MOODENGUSD": {
+   "goal_pct": 3.0,
+   "stop_pct": 1.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 85,
+    "wins": 18,
+    "win_rate_pct": 21.18,
+    "net_usd": -475.23,
+    "net_pct_per_trade": -0.5591
+   },
+   "test": {
+    "trades": 21,
+    "wins": 4,
+    "win_rate_pct": 19.05,
+    "net_usd": -168.1,
+    "net_pct_per_trade": -0.8005
+   }
+  },
+  "NEARUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 2.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 129,
+    "wins": 69,
+    "win_rate_pct": 53.49,
+    "net_usd": 146.12,
+    "net_pct_per_trade": 0.1133
+   },
+   "test": {
+    "trades": 17,
+    "wins": 8,
+    "win_rate_pct": 47.06,
+    "net_usd": 6.12,
+    "net_pct_per_trade": 0.036
+   }
+  },
+  "PNUTUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 2.5,
+   "hold_min": 480,
+   "fallback": false,
+   "fit": {
+    "trades": 40,
+    "wins": 11,
+    "win_rate_pct": 27.5,
+    "net_usd": -1185.77,
+    "net_pct_per_trade": -2.9644
+   },
+   "test": {
+    "trades": 17,
+    "wins": 4,
+    "win_rate_pct": 23.53,
+    "net_usd": -764.51,
+    "net_pct_per_trade": -4.4971
+   }
+  },
+  "SOLUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 1.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 14,
+    "wins": 8,
+    "win_rate_pct": 57.14,
+    "net_usd": 32.62,
+    "net_pct_per_trade": 0.233
+   },
+   "test": {
+    "trades": 16,
+    "wins": 5,
+    "win_rate_pct": 31.25,
+    "net_usd": -174.22,
+    "net_pct_per_trade": -1.0889
+   }
+  },
+  "SUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 62,
+    "wins": 53,
+    "win_rate_pct": 85.48,
+    "net_usd": 2186.14,
+    "net_pct_per_trade": 3.526
+   },
+   "test": {
+    "trades": 50,
+    "wins": 11,
+    "win_rate_pct": 22.0,
+    "net_usd": -414.29,
+    "net_pct_per_trade": -0.8286
+   }
+  },
+  "TRUMPUSD": {
+   "goal_pct": 4.0,
+   "stop_pct": 2.5,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 17,
+    "wins": 10,
+    "win_rate_pct": 58.82,
+    "net_usd": 47.52,
+    "net_pct_per_trade": 0.2795
+   },
+   "test": {
+    "trades": 5,
+    "wins": 4,
+    "win_rate_pct": 80.0,
+    "net_usd": 55.12,
+    "net_pct_per_trade": 1.1025
+   }
+  },
+  "UNIUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 107,
+    "wins": 61,
+    "win_rate_pct": 57.01,
+    "net_usd": 1011.72,
+    "net_pct_per_trade": 0.9455
+   },
+   "test": {
+    "trades": 30,
+    "wins": 6,
+    "win_rate_pct": 20.0,
+    "net_usd": -510.6,
+    "net_pct_per_trade": -1.702
+   }
+  },
+  "WLDUSD": {
+   "goal_pct": 3.0,
+   "stop_pct": 2.5,
+   "hold_min": 480,
+   "fallback": false,
+   "fit": {
+    "trades": 85,
+    "wins": 40,
+    "win_rate_pct": 47.06,
+    "net_usd": -81.44,
+    "net_pct_per_trade": -0.0958
+   },
+   "test": {
+    "trades": 24,
+    "wins": 8,
+    "win_rate_pct": 33.33,
+    "net_usd": -155.1,
+    "net_pct_per_trade": -0.6463
+   }
+  },
+  "XRPUSD": {
+   "goal_pct": 4.0,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 31,
+    "wins": 13,
+    "win_rate_pct": 41.94,
+    "net_usd": 74.18,
+    "net_pct_per_trade": 0.2393
+   },
+   "test": {
+    "trades": 8,
+    "wins": 1,
+    "win_rate_pct": 12.5,
+    "net_usd": -112.76,
+    "net_pct_per_trade": -1.4095
+   }
+  },
+  "ALGOUSD": {
+   "goal_pct": 4.0,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 65,
+    "wins": 36,
+    "win_rate_pct": 55.38,
+    "net_usd": 169.18,
+    "net_pct_per_trade": 0.2603
+   },
+   "test": {
+    "trades": 29,
+    "wins": 8,
+    "win_rate_pct": 27.59,
+    "net_usd": -213.57,
+    "net_pct_per_trade": -0.7364
+   }
+  },
+  "APTUSD": {
+   "goal_pct": 2.5,
+   "stop_pct": 2.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 55,
+    "wins": 27,
+    "win_rate_pct": 49.09,
+    "net_usd": 103.62,
+    "net_pct_per_trade": 0.1884
+   },
+   "test": {
+    "trades": 16,
+    "wins": 6,
+    "win_rate_pct": 37.5,
+    "net_usd": -108.12,
+    "net_pct_per_trade": -0.6757
+   }
+  },
+  "ATOMUSD": {
+   "goal_pct": 4.0,
+   "stop_pct": 1.0,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 18,
+    "wins": 5,
+    "win_rate_pct": 27.78,
+    "net_usd": -42.39,
+    "net_pct_per_trade": -0.2355
+   },
+   "test": {
+    "trades": 9,
+    "wins": 3,
+    "win_rate_pct": 33.33,
+    "net_usd": -27.93,
+    "net_pct_per_trade": -0.3104
+   }
+  },
+  "ETCUSD": {
+   "goal_pct": 3.0,
+   "stop_pct": 1.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 4,
+    "wins": 1,
+    "win_rate_pct": 25.0,
+    "net_usd": -11.62,
+    "net_pct_per_trade": -0.2906
+   },
+   "test": {
+    "trades": 7,
+    "wins": 2,
+    "win_rate_pct": 28.57,
+    "net_usd": -25.06,
+    "net_pct_per_trade": -0.358
+   }
+  },
+  "JTOUSD": {
+   "goal_pct": 1.5,
+   "stop_pct": 1.5,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 29,
+    "wins": 16,
+    "win_rate_pct": 55.17,
+    "net_usd": -115.81,
+    "net_pct_per_trade": -0.3993
+   },
+   "test": {
+    "trades": 41,
+    "wins": 13,
+    "win_rate_pct": 31.71,
+    "net_usd": -395.73,
+    "net_pct_per_trade": -0.9652
+   }
+  },
+  "JUPUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 99,
+    "wins": 50,
+    "win_rate_pct": 50.51,
+    "net_usd": 104.84,
+    "net_pct_per_trade": 0.1059
+   },
+   "test": {
+    "trades": 40,
+    "wins": 12,
+    "win_rate_pct": 30.0,
+    "net_usd": -383.22,
+    "net_pct_per_trade": -0.958
+   }
+  },
+  "ONDOUSD": {
+   "goal_pct": 3.0,
+   "stop_pct": 2.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 52,
+    "wins": 26,
+    "win_rate_pct": 50.0,
+    "net_usd": 172.14,
+    "net_pct_per_trade": 0.331
+   },
+   "test": {
+    "trades": 33,
+    "wins": 13,
+    "win_rate_pct": 39.39,
+    "net_usd": -170.87,
+    "net_pct_per_trade": -0.5178
+   }
+  },
+  "OPUSD": {
+   "goal_pct": 3.0,
+   "stop_pct": 1.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 111,
+    "wins": 36,
+    "win_rate_pct": 32.43,
+    "net_usd": -308.17,
+    "net_pct_per_trade": -0.2776
+   },
+   "test": {
+    "trades": 15,
+    "wins": 1,
+    "win_rate_pct": 6.67,
+    "net_usd": -125.05,
+    "net_pct_per_trade": -0.8336
+   }
+  },
+  "POLUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 50,
+    "wins": 26,
+    "win_rate_pct": 52.0,
+    "net_usd": -19.58,
+    "net_pct_per_trade": -0.0392
+   },
+   "test": {
+    "trades": 29,
+    "wins": 9,
+    "win_rate_pct": 31.03,
+    "net_usd": -7.55,
+    "net_pct_per_trade": -0.026
+   }
+  },
+  "POPCATUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 2.5,
+   "hold_min": 240,
+   "fallback": false,
+   "fit": {
+    "trades": 34,
+    "wins": 16,
+    "win_rate_pct": 47.06,
+    "net_usd": 146.61,
+    "net_pct_per_trade": 0.4312
+   },
+   "test": {
+    "trades": 26,
+    "wins": 4,
+    "win_rate_pct": 15.38,
+    "net_usd": -356.86,
+    "net_pct_per_trade": -1.3726
+   }
+  },
+  "RENDERUSD": {
+   "goal_pct": 1.5,
+   "stop_pct": 3.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 63,
+    "wins": 26,
+    "win_rate_pct": 41.27,
+    "net_usd": -214.03,
+    "net_pct_per_trade": -0.3397
+   },
+   "test": {
+    "trades": 13,
+    "wins": 4,
+    "win_rate_pct": 30.77,
+    "net_usd": -37.7,
+    "net_pct_per_trade": -0.29
+   }
+  },
+  "STXUSD": {
+   "goal_pct": 4.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 52,
+    "wins": 28,
+    "win_rate_pct": 53.85,
+    "net_usd": 238.09,
+    "net_pct_per_trade": 0.4579
+   },
+   "test": {
+    "trades": 31,
+    "wins": 24,
+    "win_rate_pct": 77.42,
+    "net_usd": 551.23,
+    "net_pct_per_trade": 1.7782
+   }
+  },
+  "SUIUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 41,
+    "wins": 19,
+    "win_rate_pct": 46.34,
+    "net_usd": 153.97,
+    "net_pct_per_trade": 0.3755
+   },
+   "test": {
+    "trades": 17,
+    "wins": 6,
+    "win_rate_pct": 35.29,
+    "net_usd": -124.06,
+    "net_pct_per_trade": -0.7298
+   }
+  },
+  "TAOUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 240,
+   "fallback": false,
+   "fit": {
+    "trades": 14,
+    "wins": 8,
+    "win_rate_pct": 57.14,
+    "net_usd": 86.2,
+    "net_pct_per_trade": 0.6157
+   },
+   "test": {
+    "trades": 29,
+    "wins": 12,
+    "win_rate_pct": 41.38,
+    "net_usd": -57.22,
+    "net_pct_per_trade": -0.1973
+   }
+  },
+  "TIAUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 1.5,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 51,
+    "wins": 21,
+    "win_rate_pct": 41.18,
+    "net_usd": 221.43,
+    "net_pct_per_trade": 0.4342
+   },
+   "test": {
+    "trades": 39,
+    "wins": 15,
+    "win_rate_pct": 38.46,
+    "net_usd": -131.83,
+    "net_pct_per_trade": -0.338
+   }
+  },
+  "TRXUSD": {
+   "goal_pct": 3.0,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 12,
+    "wins": 4,
+    "win_rate_pct": 33.33,
+    "net_usd": 5.43,
+    "net_pct_per_trade": 0.0452
+   },
+   "test": {
+    "trades": 15,
+    "wins": 6,
+    "win_rate_pct": 40.0,
+    "net_usd": -10.16,
+    "net_pct_per_trade": -0.0677
+   }
+  },
+  "WIFUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 2.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 79,
+    "wins": 26,
+    "win_rate_pct": 32.91,
+    "net_usd": -311.08,
+    "net_pct_per_trade": -0.3938
+   },
+   "test": {
+    "trades": 18,
+    "wins": 3,
+    "win_rate_pct": 16.67,
+    "net_usd": -129.06,
+    "net_pct_per_trade": -0.717
+   }
+  },
+  "AIXBTUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 1.5,
+   "hold_min": 480,
+   "fallback": false,
+   "fit": {
+    "trades": 49,
+    "wins": 13,
+    "win_rate_pct": 26.53,
+    "net_usd": -394.39,
+    "net_pct_per_trade": -0.8049
+   },
+   "test": {
+    "trades": 33,
+    "wins": 0,
+    "win_rate_pct": 0.0,
+    "net_usd": -780.32,
+    "net_pct_per_trade": -2.3646
+   }
+  },
+  "ASTERUSD": {
+   "goal_pct": 3.0,
+   "stop_pct": 1.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 15,
+    "wins": 2,
+    "win_rate_pct": 13.33,
+    "net_usd": -71.08,
+    "net_pct_per_trade": -0.4739
+   },
+   "test": {
+    "trades": 11,
+    "wins": 5,
+    "win_rate_pct": 45.45,
+    "net_usd": 6.91,
+    "net_pct_per_trade": 0.0628
+   }
+  },
+  "FARTCOINUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 1.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 112,
+    "wins": 60,
+    "win_rate_pct": 53.57,
+    "net_usd": 312.93,
+    "net_pct_per_trade": 0.2794
+   },
+   "test": {
+    "trades": 23,
+    "wins": 10,
+    "win_rate_pct": 43.48,
+    "net_usd": -75.2,
+    "net_pct_per_trade": -0.327
+   }
+  },
+  "HYPEUSD": {
+   "goal_pct": 2.0,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 23,
+    "wins": 14,
+    "win_rate_pct": 60.87,
+    "net_usd": 138.89,
+    "net_pct_per_trade": 0.6039
+   },
+   "test": {
+    "trades": 26,
+    "wins": 6,
+    "win_rate_pct": 23.08,
+    "net_usd": -419.07,
+    "net_pct_per_trade": -1.6118
+   }
+  },
+  "PENGUUSD": {
+   "goal_pct": 1.5,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 57,
+    "wins": 44,
+    "win_rate_pct": 77.19,
+    "net_usd": 154.58,
+    "net_pct_per_trade": 0.2712
+   },
+   "test": {
+    "trades": 35,
+    "wins": 12,
+    "win_rate_pct": 34.29,
+    "net_usd": -425.23,
+    "net_pct_per_trade": -1.2149
+   }
+  },
+  "PUMPUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 1.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 171,
+    "wins": 28,
+    "win_rate_pct": 16.37,
+    "net_usd": -537.39,
+    "net_pct_per_trade": -0.3143
+   },
+   "test": {
+    "trades": 21,
+    "wins": 7,
+    "win_rate_pct": 33.33,
+    "net_usd": 147.29,
+    "net_pct_per_trade": 0.7014
+   }
+  },
+  "VIRTUALUSD": {
+   "goal_pct": 4.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 22,
+    "wins": 10,
+    "win_rate_pct": 45.45,
+    "net_usd": -10.75,
+    "net_pct_per_trade": -0.0489
+   },
+   "test": {
+    "trades": 12,
+    "wins": 1,
+    "win_rate_pct": 8.33,
+    "net_usd": -79.37,
+    "net_pct_per_trade": -0.6614
+   }
+  },
+  "XPLUSD": {
+   "goal_pct": 4.0,
+   "stop_pct": 1.5,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 127,
+    "wins": 36,
+    "win_rate_pct": 28.35,
+    "net_usd": -584.15,
+    "net_pct_per_trade": -0.46
+   },
+   "test": {
+    "trades": 48,
+    "wins": 13,
+    "win_rate_pct": 27.08,
+    "net_usd": -426.91,
+    "net_pct_per_trade": -0.8894
+   }
+  },
+  "ZECUSD": {
+   "goal_pct": 5.0,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 19,
+    "wins": 9,
+    "win_rate_pct": 47.37,
+    "net_usd": 103.39,
+    "net_pct_per_trade": 0.5441
+   },
+   "test": {
+    "trades": 20,
+    "wins": 7,
+    "win_rate_pct": 35.0,
+    "net_usd": -16.64,
+    "net_pct_per_trade": -0.0832
+   }
+  }
+ },
+ "per_coin_table": [
+  {
+   "coin": "BTCUSD",
+   "goal_pct": 2.0,
+   "stop_pct": 2.5,
+   "hold_min": 480,
+   "fallback": false,
+   "fit": {
+    "trades": 15,
+    "wins": 10,
+    "win_rate_pct": 66.67,
+    "net_usd": 109.01,
+    "net_pct_per_trade": 0.7267
+   },
+   "test": {
+    "trades": 14,
+    "wins": 2,
+    "win_rate_pct": 14.29,
+    "net_usd": -148.18,
+    "net_pct_per_trade": -1.0584
+   }
+  },
+  {
+   "coin": "ETHUSD",
+   "goal_pct": 1.5,
+   "stop_pct": 2.5,
+   "hold_min": 240,
+   "fallback": false,
+   "fit": {
+    "trades": 7,
+    "wins": 4,
+    "win_rate_pct": 57.14,
+    "net_usd": 15.79,
+    "net_pct_per_trade": 0.2255
+   },
+   "test": {
+    "trades": 8,
+    "wins": 4,
+    "win_rate_pct": 50.0,
+    "net_usd": -6.88,
+    "net_pct_per_trade": -0.0861
+   }
+  },
+  {
+   "coin": "LINKUSD",
+   "goal_pct": 1.5,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 26,
+    "wins": 15,
+    "win_rate_pct": 57.69,
+    "net_usd": -52.5,
+    "net_pct_per_trade": -0.2019
+   },
+   "test": {
+    "trades": 21,
+    "wins": 8,
+    "win_rate_pct": 38.1,
+    "net_usd": -140.84,
+    "net_pct_per_trade": -0.6707
+   }
+  },
+  {
+   "coin": "BCHUSD",
+   "goal_pct": 2.5,
+   "stop_pct": 1.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 7,
+    "wins": 6,
+    "win_rate_pct": 85.71,
+    "net_usd": 85.5,
+    "net_pct_per_trade": 1.2215
+   },
+   "test": {
+    "trades": 13,
+    "wins": 5,
+    "win_rate_pct": 38.46,
+    "net_usd": -16.8,
+    "net_pct_per_trade": -0.1293
+   }
+  },
+  {
+   "coin": "XDGUSD",
+   "goal_pct": 4.0,
+   "stop_pct": 3.0,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 34,
+    "wins": 22,
+    "win_rate_pct": 64.71,
+    "net_usd": 208.41,
+    "net_pct_per_trade": 0.613
+   },
+   "test": {
+    "trades": 24,
+    "wins": 5,
+    "win_rate_pct": 20.83,
+    "net_usd": -131.53,
+    "net_pct_per_trade": -0.548
+   }
+  },
+  {
+   "coin": "ARBUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 480,
+   "fallback": false,
+   "fit": {
+    "trades": 303,
+    "wins": 132,
+    "win_rate_pct": 43.56,
+    "net_usd": 617.18,
+    "net_pct_per_trade": 0.2037
+   },
+   "test": {
+    "trades": 48,
+    "wins": 13,
+    "win_rate_pct": 27.08,
+    "net_usd": -473.41,
+    "net_pct_per_trade": -0.9863
+   }
+  },
+  {
+   "coin": "AAVEUSD",
+   "goal_pct": 3.0,
+   "stop_pct": 1.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 18,
+    "wins": 4,
+    "win_rate_pct": 22.22,
+    "net_usd": -107.8,
+    "net_pct_per_trade": -0.5989
+   },
+   "test": {
+    "trades": 11,
+    "wins": 4,
+    "win_rate_pct": 36.36,
+    "net_usd": -39.83,
+    "net_pct_per_trade": -0.3621
+   }
+  },
+  {
+   "coin": "AVAXUSD",
+   "goal_pct": 2.5,
+   "stop_pct": 1.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 45,
+    "wins": 16,
+    "win_rate_pct": 35.56,
+    "net_usd": -90.48,
+    "net_pct_per_trade": -0.2011
+   },
+   "test": {
+    "trades": 15,
+    "wins": 2,
+    "win_rate_pct": 13.33,
+    "net_usd": -116.57,
+    "net_pct_per_trade": -0.7771
+   }
+  },
+  {
+   "coin": "BNBUSD",
+   "goal_pct": 3.0,
+   "stop_pct": 2.5,
+   "hold_min": 240,
+   "fallback": false,
+   "fit": {
+    "trades": 6,
+    "wins": 3,
+    "win_rate_pct": 50.0,
+    "net_usd": -1.9,
+    "net_pct_per_trade": -0.0317
+   },
+   "test": {
+    "trades": 14,
+    "wins": 3,
+    "win_rate_pct": 21.43,
+    "net_usd": -45.67,
+    "net_pct_per_trade": -0.3262
+   }
+  },
+  {
+   "coin": "CRVUSD",
+   "goal_pct": 3.0,
+   "stop_pct": 2.0,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 109,
+    "wins": 56,
+    "win_rate_pct": 51.38,
+    "net_usd": 173.65,
+    "net_pct_per_trade": 0.1593
+   },
+   "test": {
+    "trades": 32,
+    "wins": 16,
+    "win_rate_pct": 50.0,
+    "net_usd": 91.97,
+    "net_pct_per_trade": 0.2874
+   }
+  },
+  {
+   "coin": "DOTUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 45,
+    "wins": 22,
+    "win_rate_pct": 48.89,
+    "net_usd": 269.82,
+    "net_pct_per_trade": 0.5996
+   },
+   "test": {
+    "trades": 11,
+    "wins": 0,
+    "win_rate_pct": 0.0,
+    "net_usd": -152.46,
+    "net_pct_per_trade": -1.386
+   }
+  },
+  {
+   "coin": "FILUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 2.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 73,
+    "wins": 27,
+    "win_rate_pct": 36.99,
+    "net_usd": -110.2,
+    "net_pct_per_trade": -0.151
+   },
+   "test": {
+    "trades": 17,
+    "wins": 7,
+    "win_rate_pct": 41.18,
+    "net_usd": -80.67,
+    "net_pct_per_trade": -0.4745
+   }
+  },
+  {
+   "coin": "GRASSUSD",
+   "goal_pct": 4.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 42,
+    "wins": 26,
+    "win_rate_pct": 61.9,
+    "net_usd": 456.47,
+    "net_pct_per_trade": 1.0868
+   },
+   "test": {
+    "trades": 33,
+    "wins": 13,
+    "win_rate_pct": 39.39,
+    "net_usd": -123.44,
+    "net_pct_per_trade": -0.3741
+   }
+  },
+  {
+   "coin": "ADAUSD",
+   "goal_pct": 1.5,
+   "stop_pct": 3.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 56,
+    "wins": 20,
+    "win_rate_pct": 35.71,
+    "net_usd": -203.93,
+    "net_pct_per_trade": -0.3642
+   },
+   "test": {
+    "trades": 29,
+    "wins": 9,
+    "win_rate_pct": 31.03,
+    "net_usd": -137.17,
+    "net_pct_per_trade": -0.473
+   }
+  },
+  {
+   "coin": "HBARUSD",
+   "goal_pct": 2.5,
+   "stop_pct": 2.0,
+   "hold_min": 240,
+   "fallback": false,
+   "fit": {
+    "trades": 54,
+    "wins": 25,
+    "win_rate_pct": 46.3,
+    "net_usd": -11.31,
+    "net_pct_per_trade": -0.0209
+   },
+   "test": {
+    "trades": 18,
+    "wins": 6,
+    "win_rate_pct": 33.33,
+    "net_usd": -37.34,
+    "net_pct_per_trade": -0.2074
+   }
+  },
+  {
+   "coin": "INJUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 29,
+    "wins": 14,
+    "win_rate_pct": 48.28,
+    "net_usd": 214.5,
+    "net_pct_per_trade": 0.7396
+   },
+   "test": {
+    "trades": 9,
+    "wins": 2,
+    "win_rate_pct": 22.22,
+    "net_usd": -175.19,
+    "net_pct_per_trade": -1.9466
+   }
+  },
+  {
+   "coin": "KAITOUSD",
+   "goal_pct": 4.0,
+   "stop_pct": 1.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 56,
+    "wins": 18,
+    "win_rate_pct": 32.14,
+    "net_usd": -160.28,
+    "net_pct_per_trade": -0.2862
+   },
+   "test": {
+    "trades": 31,
+    "wins": 14,
+    "win_rate_pct": 45.16,
+    "net_usd": -62.17,
+    "net_pct_per_trade": -0.2005
+   }
+  },
+  {
+   "coin": "LDOUSD",
+   "goal_pct": 1.5,
+   "stop_pct": 2.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 71,
+    "wins": 16,
+    "win_rate_pct": 22.54,
+    "net_usd": -428.77,
+    "net_pct_per_trade": -0.6039
+   },
+   "test": {
+    "trades": 14,
+    "wins": 6,
+    "win_rate_pct": 42.86,
+    "net_usd": -37.24,
+    "net_pct_per_trade": -0.266
+   }
+  },
+  {
+   "coin": "LTCUSD",
+   "goal_pct": 2.0,
+   "stop_pct": 1.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 28,
+    "wins": 17,
+    "win_rate_pct": 60.71,
+    "net_usd": 106.82,
+    "net_pct_per_trade": 0.3815
+   },
+   "test": {
+    "trades": 23,
+    "wins": 4,
+    "win_rate_pct": 17.39,
+    "net_usd": -213.58,
+    "net_pct_per_trade": -0.9286
+   }
+  },
+  {
+   "coin": "MOODENGUSD",
+   "goal_pct": 3.0,
+   "stop_pct": 1.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 85,
+    "wins": 18,
+    "win_rate_pct": 21.18,
+    "net_usd": -475.23,
+    "net_pct_per_trade": -0.5591
+   },
+   "test": {
+    "trades": 21,
+    "wins": 4,
+    "win_rate_pct": 19.05,
+    "net_usd": -168.1,
+    "net_pct_per_trade": -0.8005
+   }
+  },
+  {
+   "coin": "NEARUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 2.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 129,
+    "wins": 69,
+    "win_rate_pct": 53.49,
+    "net_usd": 146.12,
+    "net_pct_per_trade": 0.1133
+   },
+   "test": {
+    "trades": 17,
+    "wins": 8,
+    "win_rate_pct": 47.06,
+    "net_usd": 6.12,
+    "net_pct_per_trade": 0.036
+   }
+  },
+  {
+   "coin": "PNUTUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 2.5,
+   "hold_min": 480,
+   "fallback": false,
+   "fit": {
+    "trades": 40,
+    "wins": 11,
+    "win_rate_pct": 27.5,
+    "net_usd": -1185.77,
+    "net_pct_per_trade": -2.9644
+   },
+   "test": {
+    "trades": 17,
+    "wins": 4,
+    "win_rate_pct": 23.53,
+    "net_usd": -764.51,
+    "net_pct_per_trade": -4.4971
+   }
+  },
+  {
+   "coin": "SOLUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 1.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 14,
+    "wins": 8,
+    "win_rate_pct": 57.14,
+    "net_usd": 32.62,
+    "net_pct_per_trade": 0.233
+   },
+   "test": {
+    "trades": 16,
+    "wins": 5,
+    "win_rate_pct": 31.25,
+    "net_usd": -174.22,
+    "net_pct_per_trade": -1.0889
+   }
+  },
+  {
+   "coin": "SUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 62,
+    "wins": 53,
+    "win_rate_pct": 85.48,
+    "net_usd": 2186.14,
+    "net_pct_per_trade": 3.526
+   },
+   "test": {
+    "trades": 50,
+    "wins": 11,
+    "win_rate_pct": 22.0,
+    "net_usd": -414.29,
+    "net_pct_per_trade": -0.8286
+   }
+  },
+  {
+   "coin": "TRUMPUSD",
+   "goal_pct": 4.0,
+   "stop_pct": 2.5,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 17,
+    "wins": 10,
+    "win_rate_pct": 58.82,
+    "net_usd": 47.52,
+    "net_pct_per_trade": 0.2795
+   },
+   "test": {
+    "trades": 5,
+    "wins": 4,
+    "win_rate_pct": 80.0,
+    "net_usd": 55.12,
+    "net_pct_per_trade": 1.1025
+   }
+  },
+  {
+   "coin": "UNIUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 107,
+    "wins": 61,
+    "win_rate_pct": 57.01,
+    "net_usd": 1011.72,
+    "net_pct_per_trade": 0.9455
+   },
+   "test": {
+    "trades": 30,
+    "wins": 6,
+    "win_rate_pct": 20.0,
+    "net_usd": -510.6,
+    "net_pct_per_trade": -1.702
+   }
+  },
+  {
+   "coin": "WLDUSD",
+   "goal_pct": 3.0,
+   "stop_pct": 2.5,
+   "hold_min": 480,
+   "fallback": false,
+   "fit": {
+    "trades": 85,
+    "wins": 40,
+    "win_rate_pct": 47.06,
+    "net_usd": -81.44,
+    "net_pct_per_trade": -0.0958
+   },
+   "test": {
+    "trades": 24,
+    "wins": 8,
+    "win_rate_pct": 33.33,
+    "net_usd": -155.1,
+    "net_pct_per_trade": -0.6463
+   }
+  },
+  {
+   "coin": "XRPUSD",
+   "goal_pct": 4.0,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 31,
+    "wins": 13,
+    "win_rate_pct": 41.94,
+    "net_usd": 74.18,
+    "net_pct_per_trade": 0.2393
+   },
+   "test": {
+    "trades": 8,
+    "wins": 1,
+    "win_rate_pct": 12.5,
+    "net_usd": -112.76,
+    "net_pct_per_trade": -1.4095
+   }
+  },
+  {
+   "coin": "ALGOUSD",
+   "goal_pct": 4.0,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 65,
+    "wins": 36,
+    "win_rate_pct": 55.38,
+    "net_usd": 169.18,
+    "net_pct_per_trade": 0.2603
+   },
+   "test": {
+    "trades": 29,
+    "wins": 8,
+    "win_rate_pct": 27.59,
+    "net_usd": -213.57,
+    "net_pct_per_trade": -0.7364
+   }
+  },
+  {
+   "coin": "APTUSD",
+   "goal_pct": 2.5,
+   "stop_pct": 2.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 55,
+    "wins": 27,
+    "win_rate_pct": 49.09,
+    "net_usd": 103.62,
+    "net_pct_per_trade": 0.1884
+   },
+   "test": {
+    "trades": 16,
+    "wins": 6,
+    "win_rate_pct": 37.5,
+    "net_usd": -108.12,
+    "net_pct_per_trade": -0.6757
+   }
+  },
+  {
+   "coin": "ATOMUSD",
+   "goal_pct": 4.0,
+   "stop_pct": 1.0,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 18,
+    "wins": 5,
+    "win_rate_pct": 27.78,
+    "net_usd": -42.39,
+    "net_pct_per_trade": -0.2355
+   },
+   "test": {
+    "trades": 9,
+    "wins": 3,
+    "win_rate_pct": 33.33,
+    "net_usd": -27.93,
+    "net_pct_per_trade": -0.3104
+   }
+  },
+  {
+   "coin": "ETCUSD",
+   "goal_pct": 3.0,
+   "stop_pct": 1.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 4,
+    "wins": 1,
+    "win_rate_pct": 25.0,
+    "net_usd": -11.62,
+    "net_pct_per_trade": -0.2906
+   },
+   "test": {
+    "trades": 7,
+    "wins": 2,
+    "win_rate_pct": 28.57,
+    "net_usd": -25.06,
+    "net_pct_per_trade": -0.358
+   }
+  },
+  {
+   "coin": "JTOUSD",
+   "goal_pct": 1.5,
+   "stop_pct": 1.5,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 29,
+    "wins": 16,
+    "win_rate_pct": 55.17,
+    "net_usd": -115.81,
+    "net_pct_per_trade": -0.3993
+   },
+   "test": {
+    "trades": 41,
+    "wins": 13,
+    "win_rate_pct": 31.71,
+    "net_usd": -395.73,
+    "net_pct_per_trade": -0.9652
+   }
+  },
+  {
+   "coin": "JUPUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 99,
+    "wins": 50,
+    "win_rate_pct": 50.51,
+    "net_usd": 104.84,
+    "net_pct_per_trade": 0.1059
+   },
+   "test": {
+    "trades": 40,
+    "wins": 12,
+    "win_rate_pct": 30.0,
+    "net_usd": -383.22,
+    "net_pct_per_trade": -0.958
+   }
+  },
+  {
+   "coin": "ONDOUSD",
+   "goal_pct": 3.0,
+   "stop_pct": 2.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 52,
+    "wins": 26,
+    "win_rate_pct": 50.0,
+    "net_usd": 172.14,
+    "net_pct_per_trade": 0.331
+   },
+   "test": {
+    "trades": 33,
+    "wins": 13,
+    "win_rate_pct": 39.39,
+    "net_usd": -170.87,
+    "net_pct_per_trade": -0.5178
+   }
+  },
+  {
+   "coin": "OPUSD",
+   "goal_pct": 3.0,
+   "stop_pct": 1.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 111,
+    "wins": 36,
+    "win_rate_pct": 32.43,
+    "net_usd": -308.17,
+    "net_pct_per_trade": -0.2776
+   },
+   "test": {
+    "trades": 15,
+    "wins": 1,
+    "win_rate_pct": 6.67,
+    "net_usd": -125.05,
+    "net_pct_per_trade": -0.8336
+   }
+  },
+  {
+   "coin": "POLUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 50,
+    "wins": 26,
+    "win_rate_pct": 52.0,
+    "net_usd": -19.58,
+    "net_pct_per_trade": -0.0392
+   },
+   "test": {
+    "trades": 29,
+    "wins": 9,
+    "win_rate_pct": 31.03,
+    "net_usd": -7.55,
+    "net_pct_per_trade": -0.026
+   }
+  },
+  {
+   "coin": "POPCATUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 2.5,
+   "hold_min": 240,
+   "fallback": false,
+   "fit": {
+    "trades": 34,
+    "wins": 16,
+    "win_rate_pct": 47.06,
+    "net_usd": 146.61,
+    "net_pct_per_trade": 0.4312
+   },
+   "test": {
+    "trades": 26,
+    "wins": 4,
+    "win_rate_pct": 15.38,
+    "net_usd": -356.86,
+    "net_pct_per_trade": -1.3726
+   }
+  },
+  {
+   "coin": "RENDERUSD",
+   "goal_pct": 1.5,
+   "stop_pct": 3.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 63,
+    "wins": 26,
+    "win_rate_pct": 41.27,
+    "net_usd": -214.03,
+    "net_pct_per_trade": -0.3397
+   },
+   "test": {
+    "trades": 13,
+    "wins": 4,
+    "win_rate_pct": 30.77,
+    "net_usd": -37.7,
+    "net_pct_per_trade": -0.29
+   }
+  },
+  {
+   "coin": "STXUSD",
+   "goal_pct": 4.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 52,
+    "wins": 28,
+    "win_rate_pct": 53.85,
+    "net_usd": 238.09,
+    "net_pct_per_trade": 0.4579
+   },
+   "test": {
+    "trades": 31,
+    "wins": 24,
+    "win_rate_pct": 77.42,
+    "net_usd": 551.23,
+    "net_pct_per_trade": 1.7782
+   }
+  },
+  {
+   "coin": "SUIUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 41,
+    "wins": 19,
+    "win_rate_pct": 46.34,
+    "net_usd": 153.97,
+    "net_pct_per_trade": 0.3755
+   },
+   "test": {
+    "trades": 17,
+    "wins": 6,
+    "win_rate_pct": 35.29,
+    "net_usd": -124.06,
+    "net_pct_per_trade": -0.7298
+   }
+  },
+  {
+   "coin": "TAOUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 3.0,
+   "hold_min": 240,
+   "fallback": false,
+   "fit": {
+    "trades": 14,
+    "wins": 8,
+    "win_rate_pct": 57.14,
+    "net_usd": 86.2,
+    "net_pct_per_trade": 0.6157
+   },
+   "test": {
+    "trades": 29,
+    "wins": 12,
+    "win_rate_pct": 41.38,
+    "net_usd": -57.22,
+    "net_pct_per_trade": -0.1973
+   }
+  },
+  {
+   "coin": "TIAUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 1.5,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 51,
+    "wins": 21,
+    "win_rate_pct": 41.18,
+    "net_usd": 221.43,
+    "net_pct_per_trade": 0.4342
+   },
+   "test": {
+    "trades": 39,
+    "wins": 15,
+    "win_rate_pct": 38.46,
+    "net_usd": -131.83,
+    "net_pct_per_trade": -0.338
+   }
+  },
+  {
+   "coin": "TRXUSD",
+   "goal_pct": 3.0,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 12,
+    "wins": 4,
+    "win_rate_pct": 33.33,
+    "net_usd": 5.43,
+    "net_pct_per_trade": 0.0452
+   },
+   "test": {
+    "trades": 15,
+    "wins": 6,
+    "win_rate_pct": 40.0,
+    "net_usd": -10.16,
+    "net_pct_per_trade": -0.0677
+   }
+  },
+  {
+   "coin": "WIFUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 2.0,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 79,
+    "wins": 26,
+    "win_rate_pct": 32.91,
+    "net_usd": -311.08,
+    "net_pct_per_trade": -0.3938
+   },
+   "test": {
+    "trades": 18,
+    "wins": 3,
+    "win_rate_pct": 16.67,
+    "net_usd": -129.06,
+    "net_pct_per_trade": -0.717
+   }
+  },
+  {
+   "coin": "AIXBTUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 1.5,
+   "hold_min": 480,
+   "fallback": false,
+   "fit": {
+    "trades": 49,
+    "wins": 13,
+    "win_rate_pct": 26.53,
+    "net_usd": -394.39,
+    "net_pct_per_trade": -0.8049
+   },
+   "test": {
+    "trades": 33,
+    "wins": 0,
+    "win_rate_pct": 0.0,
+    "net_usd": -780.32,
+    "net_pct_per_trade": -2.3646
+   }
+  },
+  {
+   "coin": "ASTERUSD",
+   "goal_pct": 3.0,
+   "stop_pct": 1.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 15,
+    "wins": 2,
+    "win_rate_pct": 13.33,
+    "net_usd": -71.08,
+    "net_pct_per_trade": -0.4739
+   },
+   "test": {
+    "trades": 11,
+    "wins": 5,
+    "win_rate_pct": 45.45,
+    "net_usd": 6.91,
+    "net_pct_per_trade": 0.0628
+   }
+  },
+  {
+   "coin": "FARTCOINUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 1.5,
+   "hold_min": 90,
+   "fallback": false,
+   "fit": {
+    "trades": 112,
+    "wins": 60,
+    "win_rate_pct": 53.57,
+    "net_usd": 312.93,
+    "net_pct_per_trade": 0.2794
+   },
+   "test": {
+    "trades": 23,
+    "wins": 10,
+    "win_rate_pct": 43.48,
+    "net_usd": -75.2,
+    "net_pct_per_trade": -0.327
+   }
+  },
+  {
+   "coin": "HYPEUSD",
+   "goal_pct": 2.0,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 23,
+    "wins": 14,
+    "win_rate_pct": 60.87,
+    "net_usd": 138.89,
+    "net_pct_per_trade": 0.6039
+   },
+   "test": {
+    "trades": 26,
+    "wins": 6,
+    "win_rate_pct": 23.08,
+    "net_usd": -419.07,
+    "net_pct_per_trade": -1.6118
+   }
+  },
+  {
+   "coin": "PENGUUSD",
+   "goal_pct": 1.5,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 57,
+    "wins": 44,
+    "win_rate_pct": 77.19,
+    "net_usd": 154.58,
+    "net_pct_per_trade": 0.2712
+   },
+   "test": {
+    "trades": 35,
+    "wins": 12,
+    "win_rate_pct": 34.29,
+    "net_usd": -425.23,
+    "net_pct_per_trade": -1.2149
+   }
+  },
+  {
+   "coin": "PUMPUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 1.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 171,
+    "wins": 28,
+    "win_rate_pct": 16.37,
+    "net_usd": -537.39,
+    "net_pct_per_trade": -0.3143
+   },
+   "test": {
+    "trades": 21,
+    "wins": 7,
+    "win_rate_pct": 33.33,
+    "net_usd": 147.29,
+    "net_pct_per_trade": 0.7014
+   }
+  },
+  {
+   "coin": "VIRTUALUSD",
+   "goal_pct": 4.0,
+   "stop_pct": 3.0,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 22,
+    "wins": 10,
+    "win_rate_pct": 45.45,
+    "net_usd": -10.75,
+    "net_pct_per_trade": -0.0489
+   },
+   "test": {
+    "trades": 12,
+    "wins": 1,
+    "win_rate_pct": 8.33,
+    "net_usd": -79.37,
+    "net_pct_per_trade": -0.6614
+   }
+  },
+  {
+   "coin": "XPLUSD",
+   "goal_pct": 4.0,
+   "stop_pct": 1.5,
+   "hold_min": 180,
+   "fallback": false,
+   "fit": {
+    "trades": 127,
+    "wins": 36,
+    "win_rate_pct": 28.35,
+    "net_usd": -584.15,
+    "net_pct_per_trade": -0.46
+   },
+   "test": {
+    "trades": 48,
+    "wins": 13,
+    "win_rate_pct": 27.08,
+    "net_usd": -426.91,
+    "net_pct_per_trade": -0.8894
+   }
+  },
+  {
+   "coin": "ZECUSD",
+   "goal_pct": 5.0,
+   "stop_pct": 2.5,
+   "hold_min": 720,
+   "fallback": false,
+   "fit": {
+    "trades": 19,
+    "wins": 9,
+    "win_rate_pct": 47.37,
+    "net_usd": 103.39,
+    "net_pct_per_trade": 0.5441
+   },
+   "test": {
+    "trades": 20,
+    "wins": 7,
+    "win_rate_pct": 35.0,
+    "net_usd": -16.64,
+    "net_pct_per_trade": -0.0832
+   }
+  }
+ ]
+}

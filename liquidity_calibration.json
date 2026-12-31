@@ -1,0 +1,868 @@
+{
+ "kind": "twin_arm_c_liquidity_gate_calibration",
+ "paper_only": true,
+ "roll_window_bars": 60,
+ "dollar_volume": "close * volume, summed over trailing 60 one-minute bars",
+ "thresholds": {
+  "BTCUSD": {
+   "p20_usd_per_min": 2404923.905,
+   "p40_usd_per_min": 4585515.2118,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "ETHUSD": {
+   "p20_usd_per_min": 775212.5866,
+   "p40_usd_per_min": 1407710.4143,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "LINKUSD": {
+   "p20_usd_per_min": 44653.9506,
+   "p40_usd_per_min": 82597.2303,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "BCHUSD": {
+   "p20_usd_per_min": 7554.5128,
+   "p40_usd_per_min": 16240.0536,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "XDGUSD": {
+   "p20_usd_per_min": 39360.7638,
+   "p40_usd_per_min": 82205.1146,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "ARBUSD": {
+   "p20_usd_per_min": 7919.7585,
+   "p40_usd_per_min": 21422.0451,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "AAVEUSD": {
+   "p20_usd_per_min": 16488.1826,
+   "p40_usd_per_min": 35589.0893,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "AVAXUSD": {
+   "p20_usd_per_min": 20075.8891,
+   "p40_usd_per_min": 43435.5566,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "BNBUSD": {
+   "p20_usd_per_min": 18537.0357,
+   "p40_usd_per_min": 33057.028,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "CRVUSD": {
+   "p20_usd_per_min": 9635.4014,
+   "p40_usd_per_min": 22605.6774,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "DOTUSD": {
+   "p20_usd_per_min": 8773.5423,
+   "p40_usd_per_min": 16863.8482,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "FILUSD": {
+   "p20_usd_per_min": 3306.9082,
+   "p40_usd_per_min": 7818.3727,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "GRASSUSD": {
+   "p20_usd_per_min": 1527.8939,
+   "p40_usd_per_min": 4831.0993,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "ADAUSD": {
+   "p20_usd_per_min": 55016.8615,
+   "p40_usd_per_min": 109518.5349,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "HBARUSD": {
+   "p20_usd_per_min": 15100.8529,
+   "p40_usd_per_min": 28352.062,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "INJUSD": {
+   "p20_usd_per_min": 16040.2294,
+   "p40_usd_per_min": 34816.1653,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "KAITOUSD": {
+   "p20_usd_per_min": 161.5292,
+   "p40_usd_per_min": 525.3047,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "LDOUSD": {
+   "p20_usd_per_min": 764.7409,
+   "p40_usd_per_min": 2153.804,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "LTCUSD": {
+   "p20_usd_per_min": 59979.9454,
+   "p40_usd_per_min": 90477.709,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "MOODENGUSD": {
+   "p20_usd_per_min": 546.4043,
+   "p40_usd_per_min": 1336.8943,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "NEARUSD": {
+   "p20_usd_per_min": 83747.514,
+   "p40_usd_per_min": 205883.3037,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "PNUTUSD": {
+   "p20_usd_per_min": 231.2681,
+   "p40_usd_per_min": 578.4821,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "SOLUSD": {
+   "p20_usd_per_min": 370118.8561,
+   "p40_usd_per_min": 660364.5583,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "SUSD": {
+   "p20_usd_per_min": 368.7099,
+   "p40_usd_per_min": 1086.9465,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "TRUMPUSD": {
+   "p20_usd_per_min": 6955.7782,
+   "p40_usd_per_min": 13769.2336,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "UNIUSD": {
+   "p20_usd_per_min": 25669.6608,
+   "p40_usd_per_min": 58980.8792,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "WLDUSD": {
+   "p20_usd_per_min": 9530.9751,
+   "p40_usd_per_min": 19840.7102,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "XRPUSD": {
+   "p20_usd_per_min": 351142.3645,
+   "p40_usd_per_min": 749853.0879,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "ALGOUSD": {
+   "p20_usd_per_min": 8775.1008,
+   "p40_usd_per_min": 18691.2161,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "APTUSD": {
+   "p20_usd_per_min": 1891.4758,
+   "p40_usd_per_min": 4857.4167,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "ATOMUSD": {
+   "p20_usd_per_min": 3387.6993,
+   "p40_usd_per_min": 6624.2076,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "ETCUSD": {
+   "p20_usd_per_min": 472.5062,
+   "p40_usd_per_min": 1375.29,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "JTOUSD": {
+   "p20_usd_per_min": 772.9216,
+   "p40_usd_per_min": 1782.3147,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "JUPUSD": {
+   "p20_usd_per_min": 5761.9062,
+   "p40_usd_per_min": 12374.8972,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "ONDOUSD": {
+   "p20_usd_per_min": 12364.9235,
+   "p40_usd_per_min": 26171.774,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "OPUSD": {
+   "p20_usd_per_min": 2504.1572,
+   "p40_usd_per_min": 5959.513,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "POLUSD": {
+   "p20_usd_per_min": 3801.7296,
+   "p40_usd_per_min": 8373.8569,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "POPCATUSD": {
+   "p20_usd_per_min": 540.9368,
+   "p40_usd_per_min": 1507.009,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "RENDERUSD": {
+   "p20_usd_per_min": 5445.5579,
+   "p40_usd_per_min": 11217.5644,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "STXUSD": {
+   "p20_usd_per_min": 3580.0301,
+   "p40_usd_per_min": 7498.4175,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "SUIUSD": {
+   "p20_usd_per_min": 65967.8451,
+   "p40_usd_per_min": 145645.4871,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "TAOUSD": {
+   "p20_usd_per_min": 60812.919,
+   "p40_usd_per_min": 121239.8283,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "TIAUSD": {
+   "p20_usd_per_min": 2705.3383,
+   "p40_usd_per_min": 5797.6321,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "TRXUSD": {
+   "p20_usd_per_min": 17104.1485,
+   "p40_usd_per_min": 29747.8303,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "WIFUSD": {
+   "p20_usd_per_min": 2006.4105,
+   "p40_usd_per_min": 4031.2632,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "AIXBTUSD": {
+   "p20_usd_per_min": 20.7686,
+   "p40_usd_per_min": 85.8083,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "ASTERUSD": {
+   "p20_usd_per_min": 3135.8966,
+   "p40_usd_per_min": 7766.4539,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "FARTCOINUSD": {
+   "p20_usd_per_min": 6150.3072,
+   "p40_usd_per_min": 14370.8217,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "HYPEUSD": {
+   "p20_usd_per_min": 125703.4141,
+   "p40_usd_per_min": 255233.3583,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "PENGUUSD": {
+   "p20_usd_per_min": 6855.8337,
+   "p40_usd_per_min": 14716.105,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "PUMPUSD": {
+   "p20_usd_per_min": 23265.0103,
+   "p40_usd_per_min": 55577.1605,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "VIRTUALUSD": {
+   "p20_usd_per_min": 2098.4942,
+   "p40_usd_per_min": 4947.9746,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "XPLUSD": {
+   "p20_usd_per_min": 3330.253,
+   "p40_usd_per_min": 8446.7403,
+   "flat2000_usd_per_min": 2000.0
+  },
+  "ZECUSD": {
+   "p20_usd_per_min": 298220.8911,
+   "p40_usd_per_min": 615032.5341,
+   "flat2000_usd_per_min": 2000.0
+  }
+ },
+ "gates": {
+  "p20": {
+   "gate": "p20",
+   "all_candidates": {
+    "candidates": 3147,
+    "trades": 3147,
+    "wins": 1187,
+    "win_rate_pct": 37.72,
+    "mean_net_pct": -0.5685,
+    "mean_usd_per_1000": -5.69,
+    "total_usd_per_1000": -17890.73
+   },
+   "skipped": {
+    "candidates": 93,
+    "trades": 93,
+    "wins": 36,
+    "win_rate_pct": 38.71,
+    "mean_net_pct": -0.5155,
+    "mean_usd_per_1000": -5.15,
+    "total_usd_per_1000": -479.39
+   },
+   "skipped_share_pct": 2.96,
+   "by_coin": {
+    "AIXBTUSD": {
+     "skipped": 8,
+     "wins": 0,
+     "net_usd_per_1000": -186.1
+    },
+    "KAITOUSD": {
+     "skipped": 9,
+     "wins": 1,
+     "net_usd_per_1000": -98.6
+    },
+    "JUPUSD": {
+     "skipped": 6,
+     "wins": 0,
+     "net_usd_per_1000": -92.08
+    },
+    "GRASSUSD": {
+     "skipped": 2,
+     "wins": 0,
+     "net_usd_per_1000": -43.37
+    },
+    "ARBUSD": {
+     "skipped": 7,
+     "wins": 3,
+     "net_usd_per_1000": -31.56
+    },
+    "AVAXUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -31.53
+    },
+    "ALGOUSD": {
+     "skipped": 3,
+     "wins": 1,
+     "net_usd_per_1000": -30.68
+    },
+    "BTCUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -30.47
+    },
+    "BNBUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -30.23
+    },
+    "LINKUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -28.63
+    },
+    "POPCATUSD": {
+     "skipped": 8,
+     "wins": 5,
+     "net_usd_per_1000": -27.12
+    },
+    "UNIUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -23.99
+    },
+    "PENGUUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -23.66
+    },
+    "HBARUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -16.29
+    },
+    "XDGUSD": {
+     "skipped": 2,
+     "wins": 0,
+     "net_usd_per_1000": -16.29
+    },
+    "WIFUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -11.19
+    },
+    "AAVEUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -10.89
+    },
+    "LDOUSD": {
+     "skipped": 2,
+     "wins": 1,
+     "net_usd_per_1000": -6.86
+    },
+    "ADAUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -6.81
+    },
+    "SUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -5.94
+    },
+    "HYPEUSD": {
+     "skipped": 3,
+     "wins": 2,
+     "net_usd_per_1000": -4.38
+    },
+    "TRXUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -3.34
+    },
+    "POLUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -2.97
+    },
+    "JTOUSD": {
+     "skipped": 2,
+     "wins": 1,
+     "net_usd_per_1000": -2.4
+    },
+    "SOLUSD": {
+     "skipped": 4,
+     "wins": 3,
+     "net_usd_per_1000": -1.78
+    },
+    "WLDUSD": {
+     "skipped": 2,
+     "wins": 1,
+     "net_usd_per_1000": -1.22
+    },
+    "VIRTUALUSD": {
+     "skipped": 2,
+     "wins": 1,
+     "net_usd_per_1000": -0.94
+    },
+    "LTCUSD": {
+     "skipped": 1,
+     "wins": 1,
+     "net_usd_per_1000": 1.56
+    },
+    "CRVUSD": {
+     "skipped": 1,
+     "wins": 1,
+     "net_usd_per_1000": 2.47
+    },
+    "ONDOUSD": {
+     "skipped": 1,
+     "wins": 1,
+     "net_usd_per_1000": 8.43
+    },
+    "BCHUSD": {
+     "skipped": 1,
+     "wins": 1,
+     "net_usd_per_1000": 12.41
+    },
+    "ZECUSD": {
+     "skipped": 1,
+     "wins": 1,
+     "net_usd_per_1000": 15.69
+    },
+    "SUIUSD": {
+     "skipped": 3,
+     "wins": 2,
+     "net_usd_per_1000": 23.4
+    },
+    "RENDERUSD": {
+     "skipped": 1,
+     "wins": 1,
+     "net_usd_per_1000": 26.77
+    },
+    "ATOMUSD": {
+     "skipped": 1,
+     "wins": 1,
+     "net_usd_per_1000": 26.96
+    },
+    "NEARUSD": {
+     "skipped": 2,
+     "wins": 2,
+     "net_usd_per_1000": 39.41
+    },
+    "PUMPUSD": {
+     "skipped": 2,
+     "wins": 2,
+     "net_usd_per_1000": 55.04
+    },
+    "TAOUSD": {
+     "skipped": 6,
+     "wins": 4,
+     "net_usd_per_1000": 77.79
+    }
+   }
+  },
+  "p40": {
+   "gate": "p40",
+   "all_candidates": {
+    "candidates": 3147,
+    "trades": 3147,
+    "wins": 1187,
+    "win_rate_pct": 37.72,
+    "mean_net_pct": -0.5685,
+    "mean_usd_per_1000": -5.69,
+    "total_usd_per_1000": -17890.73
+   },
+   "skipped": {
+    "candidates": 263,
+    "trades": 263,
+    "wins": 95,
+    "win_rate_pct": 36.12,
+    "mean_net_pct": -0.5552,
+    "mean_usd_per_1000": -5.55,
+    "total_usd_per_1000": -1460.27
+   },
+   "skipped_share_pct": 8.36,
+   "by_coin": {
+    "AIXBTUSD": {
+     "skipped": 18,
+     "wins": 0,
+     "net_usd_per_1000": -413.14
+    },
+    "ZECUSD": {
+     "skipped": 10,
+     "wins": 2,
+     "net_usd_per_1000": -173.45
+    },
+    "KAITOUSD": {
+     "skipped": 13,
+     "wins": 2,
+     "net_usd_per_1000": -150.6
+    },
+    "JUPUSD": {
+     "skipped": 8,
+     "wins": 1,
+     "net_usd_per_1000": -104.96
+    },
+    "WIFUSD": {
+     "skipped": 5,
+     "wins": 0,
+     "net_usd_per_1000": -104.04
+    },
+    "JTOUSD": {
+     "skipped": 9,
+     "wins": 1,
+     "net_usd_per_1000": -102.6
+    },
+    "ARBUSD": {
+     "skipped": 16,
+     "wins": 5,
+     "net_usd_per_1000": -94.32
+    },
+    "TIAUSD": {
+     "skipped": 6,
+     "wins": 1,
+     "net_usd_per_1000": -80.48
+    },
+    "UNIUSD": {
+     "skipped": 3,
+     "wins": 0,
+     "net_usd_per_1000": -70.76
+    },
+    "PENGUUSD": {
+     "skipped": 4,
+     "wins": 0,
+     "net_usd_per_1000": -66.49
+    },
+    "GRASSUSD": {
+     "skipped": 3,
+     "wins": 0,
+     "net_usd_per_1000": -65.44
+    },
+    "POPCATUSD": {
+     "skipped": 11,
+     "wins": 5,
+     "net_usd_per_1000": -56.22
+    },
+    "ALGOUSD": {
+     "skipped": 6,
+     "wins": 1,
+     "net_usd_per_1000": -48.73
+    },
+    "BNBUSD": {
+     "skipped": 2,
+     "wins": 0,
+     "net_usd_per_1000": -46.0
+    },
+    "PNUTUSD": {
+     "skipped": 2,
+     "wins": 0,
+     "net_usd_per_1000": -41.81
+    },
+    "ADAUSD": {
+     "skipped": 3,
+     "wins": 0,
+     "net_usd_per_1000": -38.99
+    },
+    "ONDOUSD": {
+     "skipped": 7,
+     "wins": 2,
+     "net_usd_per_1000": -36.88
+    },
+    "XDGUSD": {
+     "skipped": 4,
+     "wins": 0,
+     "net_usd_per_1000": -35.22
+    },
+    "AAVEUSD": {
+     "skipped": 5,
+     "wins": 2,
+     "net_usd_per_1000": -35.09
+    },
+    "APTUSD": {
+     "skipped": 4,
+     "wins": 1,
+     "net_usd_per_1000": -33.0
+    },
+    "AVAXUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -31.53
+    },
+    "INJUSD": {
+     "skipped": 2,
+     "wins": 0,
+     "net_usd_per_1000": -28.51
+    },
+    "BTCUSD": {
+     "skipped": 5,
+     "wins": 2,
+     "net_usd_per_1000": -26.84
+    },
+    "CRVUSD": {
+     "skipped": 2,
+     "wins": 1,
+     "net_usd_per_1000": -25.91
+    },
+    "MOODENGUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -23.78
+    },
+    "SOLUSD": {
+     "skipped": 6,
+     "wins": 3,
+     "net_usd_per_1000": -18.18
+    },
+    "LINKUSD": {
+     "skipped": 3,
+     "wins": 2,
+     "net_usd_per_1000": -13.24
+    },
+    "LTCUSD": {
+     "skipped": 2,
+     "wins": 1,
+     "net_usd_per_1000": -10.68
+    },
+    "ASTERUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -7.75
+    },
+    "HBARUSD": {
+     "skipped": 3,
+     "wins": 2,
+     "net_usd_per_1000": -6.41
+    },
+    "TRXUSD": {
+     "skipped": 3,
+     "wins": 1,
+     "net_usd_per_1000": -6.2
+    },
+    "XPLUSD": {
+     "skipped": 2,
+     "wins": 1,
+     "net_usd_per_1000": -5.38
+    },
+    "LDOUSD": {
+     "skipped": 3,
+     "wins": 2,
+     "net_usd_per_1000": -4.31
+    },
+    "FARTCOINUSD": {
+     "skipped": 3,
+     "wins": 1,
+     "net_usd_per_1000": -3.77
+    },
+    "POLUSD": {
+     "skipped": 3,
+     "wins": 1,
+     "net_usd_per_1000": -2.89
+    },
+    "VIRTUALUSD": {
+     "skipped": 2,
+     "wins": 1,
+     "net_usd_per_1000": -0.94
+    },
+    "STXUSD": {
+     "skipped": 5,
+     "wins": 2,
+     "net_usd_per_1000": -0.44
+    },
+    "ETHUSD": {
+     "skipped": 2,
+     "wins": 1,
+     "net_usd_per_1000": 0.29
+    },
+    "XRPUSD": {
+     "skipped": 1,
+     "wins": 1,
+     "net_usd_per_1000": 1.36
+    },
+    "DOTUSD": {
+     "skipped": 2,
+     "wins": 1,
+     "net_usd_per_1000": 2.61
+    },
+    "HYPEUSD": {
+     "skipped": 8,
+     "wins": 4,
+     "net_usd_per_1000": 9.05
+    },
+    "FILUSD": {
+     "skipped": 3,
+     "wins": 2,
+     "net_usd_per_1000": 9.25
+    },
+    "PUMPUSD": {
+     "skipped": 8,
+     "wins": 4,
+     "net_usd_per_1000": 11.78
+    },
+    "SUIUSD": {
+     "skipped": 4,
+     "wins": 2,
+     "net_usd_per_1000": 17.23
+    },
+    "TRUMPUSD": {
+     "skipped": 6,
+     "wins": 5,
+     "net_usd_per_1000": 20.7
+    },
+    "ATOMUSD": {
+     "skipped": 1,
+     "wins": 1,
+     "net_usd_per_1000": 26.96
+    },
+    "BCHUSD": {
+     "skipped": 2,
+     "wins": 2,
+     "net_usd_per_1000": 32.77
+    },
+    "RENDERUSD": {
+     "skipped": 7,
+     "wins": 3,
+     "net_usd_per_1000": 48.57
+    },
+    "WLDUSD": {
+     "skipped": 5,
+     "wins": 4,
+     "net_usd_per_1000": 52.7
+    },
+    "NEARUSD": {
+     "skipped": 5,
+     "wins": 4,
+     "net_usd_per_1000": 52.73
+    },
+    "TAOUSD": {
+     "skipped": 11,
+     "wins": 8,
+     "net_usd_per_1000": 85.8
+    },
+    "SUSD": {
+     "skipped": 12,
+     "wins": 10,
+     "net_usd_per_1000": 182.95
+    }
+   }
+  },
+  "flat2000": {
+   "gate": "flat2000",
+   "all_candidates": {
+    "candidates": 3147,
+    "trades": 3147,
+    "wins": 1187,
+    "win_rate_pct": 37.72,
+    "mean_net_pct": -0.5685,
+    "mean_usd_per_1000": -5.69,
+    "total_usd_per_1000": -17890.73
+   },
+   "skipped": {
+    "candidates": 133,
+    "trades": 133,
+    "wins": 35,
+    "win_rate_pct": 26.32,
+    "mean_net_pct": -1.2523,
+    "mean_usd_per_1000": -12.52,
+    "total_usd_per_1000": -1665.57
+   },
+   "skipped_share_pct": 4.23,
+   "by_coin": {
+    "AIXBTUSD": {
+     "skipped": 42,
+     "wins": 0,
+     "net_usd_per_1000": -992.67
+    },
+    "PNUTUSD": {
+     "skipped": 9,
+     "wins": 0,
+     "net_usd_per_1000": -494.29
+    },
+    "KAITOUSD": {
+     "skipped": 21,
+     "wins": 3,
+     "net_usd_per_1000": -297.53
+    },
+    "JTOUSD": {
+     "skipped": 9,
+     "wins": 1,
+     "net_usd_per_1000": -102.6
+    },
+    "POPCATUSD": {
+     "skipped": 11,
+     "wins": 5,
+     "net_usd_per_1000": -56.22
+    },
+    "MOODENGUSD": {
+     "skipped": 2,
+     "wins": 0,
+     "net_usd_per_1000": -51.91
+    },
+    "GRASSUSD": {
+     "skipped": 2,
+     "wins": 0,
+     "net_usd_per_1000": -43.37
+    },
+    "AVAXUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -31.53
+    },
+    "JUPUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -23.07
+    },
+    "WIFUSD": {
+     "skipped": 1,
+     "wins": 0,
+     "net_usd_per_1000": -11.19
+    },
+    "LDOUSD": {
+     "skipped": 3,
+     "wins": 2,
+     "net_usd_per_1000": -4.31
+    },
+    "VIRTUALUSD": {
+     "skipped": 2,
+     "wins": 1,
+     "net_usd_per_1000": -0.94
+    },
+    "SUSD": {
+     "skipped": 29,
+     "wins": 23,
+     "net_usd_per_1000": 444.06
+    }
+   }
+  }
+ },
+ "method": "push candidates only; baseline live regime exit fixed goal/stop/hold; per-coin measured half spread; each blocked candidate priced alone on $1,000 notional; no floor/trend exit."
+}

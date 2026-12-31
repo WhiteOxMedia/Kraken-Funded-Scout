@@ -1450,6 +1450,10 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         "exit_mode": str(live_consts.get("exit_mode") or "A"),
         "no_guard": bool(live_consts.get("no_guard")),
         "no_racer_entries": bool(live_consts.get("no_racer_entries")),
+        "market_rules": bool(live_consts.get("market_rules")),
+        "coin_models": dict(live_consts.get("coin_models") or {}),
+        "liq_mode": str(live_consts.get("liq_mode") or ""),
+        "liq_thresholds": dict(live_consts.get("liq_thresholds") or {}),
     }
     _META["champion_schedule_ts"] = [int(w.get("ts") or 0)
                                      for w in _META["champion_schedule"]]
@@ -1647,6 +1651,7 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     for reg in mr.REGIMES:
         p = mr.apply_regime_profile(base_setting, reg, phase="CONTEST")
         profiles[reg] = p
+    profiles = _apply_arm_market_rules(profiles, base_setting)
     cfg = live_consts["cfg"]
     tier_key = live_consts["tier_key"]
     tier = cfg["tiers"][tier_key]
@@ -1668,6 +1673,27 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     _META["rl"] = rl
     _META["bs"] = bs
     _META["r6"] = r6
+    if live_consts.get("liq_mode"):
+        _lkey = {"p20": "p20_usd_per_min", "p40": "p40_usd_per_min",
+                 "flat2000": "flat2000_usd_per_min"}.get(
+                     str(live_consts.get("liq_mode")), "p40_usd_per_min")
+        _thr_doc = live_consts.get("liq_thresholds") or {}
+        _thr_vec = np.array([
+            float((_thr_doc.get(_c) or {}).get(_lkey) or 0.0)
+            for _c in COINS], dtype=np.float32)
+        _cc = np.asarray(W["C"], dtype=np.float32)
+        _vv = np.asarray(W["V"], dtype=np.float32)
+        _roll = np.zeros((len(COINS), int(_META["N0"])), dtype=np.float32)
+        for _i in range(len(COINS)):
+            _okv = (_cc[_i] > 0) & (_vv[_i] > 0)
+            _dv = np.where(_okv, _cc[_i] * _vv[_i], 0.0).astype(np.float64)
+            _cs = np.concatenate([[0.0], np.cumsum(_dv)])
+            _n = int(_META["N0"])
+            if _n >= 60:
+                _roll[_i, 59:] = (_cs[60:] - _cs[:-60]).astype(np.float32)
+        _META["liq_roll"] = _roll
+        _META["liq_thr_vec"] = _thr_vec
+        _META["liq_mode_key"] = str(live_consts.get("liq_mode"))
     # TWIN LEARNER CHAIN (Dec 31): the live learner modules with twin state.
     try:
         import twin_learners as _tl
@@ -1676,7 +1702,7 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         # READ-BACK (Dec 31): start from the exact learner files live reads
         # (Overwatch knobs, mistake memory, guard, gate rules, combo).
         _rb = _tl.read_back(base_setting)
-        _META["profiles"] = _rb["profiles"]
+        _META["profiles"] = _apply_arm_market_rules(_rb["profiles"], base_setting)
         _META["learner_state"] = _rb["learner_state"]
         _META["carry_guard_state"] = _rb.get("survival_guard") or {}
         _META["carry_profiles"] = json.loads(json.dumps(
@@ -1780,7 +1806,7 @@ def _reset_learner_state():
         try:
             tl.restore_state_files(_META.get("carry_learner_files") or {})
             rb = tl.read_back(_META["sett"])
-            _META["profiles"] = rb["profiles"]
+            _META["profiles"] = _apply_arm_market_rules(rb["profiles"])
             _META["learner_state"] = rb["learner_state"]
             _META["carry_guard_state"] = rb.get("survival_guard") or {}
         except Exception:
@@ -1818,7 +1844,7 @@ def _new_racer_state(P):
         try:
             tl.init_account(float(P), float(P))
             rb = tl.read_back(_META["sett"])
-            _META["profiles"] = rb["profiles"]
+            _META["profiles"] = _apply_arm_market_rules(rb["profiles"])
             _META["learner_state"] = rb["learner_state"]
             _META["carry_guard_state"] = rb.get("survival_guard") or {}
         except Exception:
@@ -2008,6 +2034,155 @@ def _global_of(j, idx_map, base_global):
     return int(base_global) + int(j)
 
 
+# ── TWIN ARMS A / B / C (Dec 31) ──────────────────────────────────────────
+# Paper study only, every arm default OFF. Each arm has its own env switch:
+#   TWIN_ARM_A=1  market-state rules (regime goal/stop/hold/mv/sit-out)
+#   TWIN_ARM_B=1  coin matrix (per-coin goal/stop/hold from coin_models_fit.json)
+#   TWIN_ARM_C=1  liquidity gate (60-bar dollar volume threshold)
+# TWIN_ARM=A|B|C|ABC is a convenience alias. TWIN_LIQ_MODE picks the gate mode
+# (p20, p40 default, flat2000). The data files live next to this twin by
+# default (repo root); TWIN_COIN_MODELS_FILE and TWIN_LIQ_FILE override them.
+# The arms run inside the twin decision path. The learner chain after every
+# close (survival guard, Overwatch refresh/mistake memory, SAL audit, timed
+# learner cadence) is unchanged, so every arm learns from its own closes.
+ARM_DIR = Path(__file__).resolve().parent
+DEFAULT_COIN_MODELS_FILE = ARM_DIR / "coin_models_fit.json"
+DEFAULT_LIQ_FILE = ARM_DIR / "liquidity_calibration.json"
+
+
+def _env_on(name):
+    return str(os.environ.get(name) or "").strip().lower() in (
+        "1", "true", "on", "yes")
+
+
+def _arm_switches():
+    raw = str(os.environ.get("TWIN_ARM") or "").strip().upper()
+    aset = set(raw) if raw in ("A", "B", "C", "ABC") else set()
+    a = _env_on("TWIN_ARM_A") or ("A" in aset)
+    b = _env_on("TWIN_ARM_B") or ("B" in aset)
+    c = _env_on("TWIN_ARM_C") or ("C" in aset)
+    label = "".join(x for x, on in (("A", a), ("B", b), ("C", c)) if on)
+    return {
+        "A": a, "B": b, "C": c,
+        "label": label or "baseline",
+        "liq_mode": (str(os.environ.get("TWIN_LIQ_MODE") or "p40").strip().lower()
+                     if c else ""),
+        "coin_models_file": str(
+            os.environ.get("TWIN_COIN_MODELS_FILE") or DEFAULT_COIN_MODELS_FILE),
+        "liquidity_file": str(
+            os.environ.get("TWIN_LIQ_FILE") or DEFAULT_LIQ_FILE),
+    }
+
+
+def _load_arm_coin_models(sw):
+    path = Path(str(sw.get("coin_models_file") or ""))
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        models = dict(doc.get("models") or {})
+    except Exception as exc:
+        raise RuntimeError(
+            f"arm B is on but coin models are unreadable: {path} ({exc})")
+    if not models:
+        raise RuntimeError(f"arm B is on but coin models are empty: {path}")
+    return models
+
+
+def _load_arm_liq(sw):
+    path = Path(str(sw.get("liquidity_file") or ""))
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        thresholds = dict(doc.get("thresholds") or {})
+    except Exception as exc:
+        raise RuntimeError(
+            f"arm C is on but liquidity data is unreadable: {path} ({exc})")
+    if not thresholds:
+        raise RuntimeError(f"arm C is on but liquidity thresholds are empty: {path}")
+    return thresholds
+
+
+def _apply_arm_market_rules(profiles, base_setting=None):
+    """Arm A: override the four regime profiles (market-state rules)."""
+    if not _META.get("market_rules"):
+        return profiles
+    bs = base_setting if base_setting is not None else (_META.get("sett") or {})
+    _bg = float(bs.get("goal") or 0.0)
+    _bs = float(bs.get("stop") or 0.0)
+    _bmv = float((bs.get("params") or {}).get("mv") or 0.0)
+    _mr_rules = {
+        "TREND_UP": (_bg, _bs, 720, _bmv * 0.85, False),
+        "CHOP_RANGE": (_bg * 0.75, _bs * 0.75, 240, _bmv * 1.25, False),
+        "HIGH_VOL": (_bg * 0.80, _bs * 0.75, 180, _bmv * 1.50, False),
+        "RISK_OFF": (_bg * 0.60, _bs * 0.60, 120, _bmv * 1.75, True),
+    }
+    for _reg, (_g, _st, _ho, _mv, _so) in _mr_rules.items():
+        _p = dict(profiles.get(_reg) or {})
+        _p["goal"] = _g
+        _p["stop"] = _st
+        _p["hold"] = int(_ho)
+        _pp = dict(_p.get("params") or {})
+        _pp["mv"] = _mv
+        _p["params"] = _pp
+        _p["regime_sit_out"] = bool(_so)
+        _p["sit_out"] = bool(_so)
+        _p["regime"] = _reg
+        profiles[_reg] = _p
+    return profiles
+
+
+def _liq_gate_blocked(ci, g, counters, source):
+    if not _META.get("liq_mode"):
+        return False
+    roll = _META.get("liq_roll")
+    if roll is None:
+        return False
+    try:
+        rv = float(roll[int(ci), int(g)])
+    except Exception:
+        return False
+    thr = float(_META["liq_thr_vec"][int(ci)])
+    if not np.isfinite(rv):
+        return False
+    if rv < thr:
+        counters["liq_skipped"] = counters.get("liq_skipped", 0) + 1
+        counters[f"liq_skipped_{source}"] = counters.get(f"liq_skipped_{source}", 0) + 1
+        _ck = "liq_skipped_" + str(COINS[int(ci)])
+        counters[_ck] = counters.get(_ck, 0) + 1
+        return True
+    return False
+
+
+def _coin_model_for(ci):
+    models = _META.get("coin_models") or {}
+    if not models:
+        return None
+    try:
+        coin = COINS[int(ci)]
+    except Exception:
+        return None
+    m = models.get(coin)
+    return m if isinstance(m, dict) else None
+
+
+def _tag_opened_position(st, ci, reg, counters):
+    if not st.get("open"):
+        return
+    pos = st["open"][-1]
+    if _META.get("market_rules") or _META.get("coin_models"):
+        pos["_entry_regime"] = str(reg or "UNKNOWN")
+    m = _coin_model_for(ci)
+    if m is not None:
+        try:
+            stg = dict(pos.get("setting") or {})
+            stg["goal"] = float(m["goal_pct"]) / 100.0
+            stg["stop"] = float(m["stop_pct"]) / 100.0
+            stg["hold"] = int(m["hold_min"])
+            pos["setting"] = stg
+            pos["stop_px"] = float(pos.get("entry_price") or 0.0) * (1.0 - float(stg["stop"]))
+            counters["coin_model_entries"] = counters.get("coin_model_entries", 0) + 1
+        except Exception:
+            pass
+
+
 def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, counters):
     """Process entry attempts at local minute j using live _open_position.
 
@@ -2088,6 +2263,8 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                            float(_META["V"][ci, g]))
                     if _bar_is_missing(bar[1], bar[2], bar[3], bar[4]):
                         counters["zero_bar_entries_skipped"] = counters.get("zero_bar_entries_skipped", 0) + 1
+                    elif _liq_gate_blocked(ci, g, counters, "champion"):
+                        st["_champ_pending"] = None
                     elif float(bar[2]) >= float(cp.get("trigger_px") or 0.0):
                         st["_champ_pending"] = None
                         ok = rl._open_position(st, dict(cp), bar, cfg, profile,
@@ -2112,6 +2289,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                                 _cp_pos["_champ_coin"] = _pair_db_simple(_cp_pos["pair"])
                                 _cp_pos["_champ_source"] = str(_cp_doc.get("source") or "")
                                 _cp_pos["_champ_score"] = float(cp.get("champion_score") or 0.0)
+                                _tag_opened_position(st, ci, reg, counters)
                                 if cp.get("_champ_split"):
                                     counters["champion_split_entries"] = counters.get("champion_split_entries", 0) + 1
                                 if str(_META.get("exit_mode") or "A") == "D":
@@ -2157,6 +2335,8 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 continue
             _sig_px = float(sig_px)
             _fill_px = float(bar[4])  # real bar close, never the signal price
+            if _liq_gate_blocked(ci, g, counters, "push"):
+                continue
             _ph = _twin_placeholder_sig(_sig_px, _fill_px)
             if _ph:
                 counters["placeholder_signal_events_seen"] = counters.get("placeholder_signal_events_seen", 0) + 1
@@ -2177,6 +2357,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                     _pos["entry_fill_source"] = "bar_close"
                     _pos["_source"] = "push"
                     _pos["_cash_before"] = float(st["_cash"])
+                    _tag_opened_position(st, ci, reg, counters)
                     try:
                         _META["tl"].note_entry(
                             now, _pos["pair"],
@@ -2209,6 +2390,8 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
             if _bar_is_missing(_rbar[1], _rbar[2], _rbar[3], _rbar[4]):
                 counters["zero_bar_entries_skipped"] = counters.get("zero_bar_entries_skipped", 0) + 1
                 continue
+            if _liq_gate_blocked(_rci, g, counters, "racer"):
+                continue
             _rsig_px = float(_rpx)
             _rfill_px = float(_rbar[4])  # real bar close, never the signal price
             _rph = _twin_placeholder_sig(_rsig_px, _rfill_px)
@@ -2229,6 +2412,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 _rpos["entry_fill_source"] = "bar_close"
                 _rpos["_source"] = "racer"
                 _rpos["_cash_before"] = float(st["_cash"])
+                _tag_opened_position(st, _rci, reg, counters)
                 try:
                     _META["tl"].note_entry(
                         now, _rpos["pair"],
@@ -2439,6 +2623,13 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
         _before = float(p.get("_cash_before") or cash_after)
         counters[f"trades_{_src}"] = counters.get(f"trades_{_src}", 0) + 1
         _won = bool(float(cash_after) > _before + 1e-12)
+        _regp = str(p.get("_entry_regime") or "UNKNOWN")
+        counters[f"trades_regime_{_regp}"] = counters.get(f"trades_regime_{_regp}", 0) + 1
+        if _won:
+            counters[f"wins_regime_{_regp}"] = counters.get(f"wins_regime_{_regp}", 0) + 1
+        counters[f"realized_cents_regime_{_regp}"] = counters.get(
+            f"realized_cents_regime_{_regp}", 0) + int(
+                round((float(cash_after) - _before) * 100.0))
         if _won:
             counters[f"wins_{_src}"] = counters.get(f"wins_{_src}", 0) + 1
         counters[f"realized_cents_{_src}"] = counters.get(f"realized_cents_{_src}", 0) + \
@@ -2599,7 +2790,7 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
                 # learner files every scan; the twin now does the same.
                 _old_prof = _META.get("profiles") or {}
                 _rb = _tl.read_back(_META["sett"])
-                _new_prof = _rb["profiles"]
+                _new_prof = _apply_arm_market_rules(_rb["profiles"])
                 _META["profiles"] = _new_prof
                 _META["learner_state"] = _rb["learner_state"]
                 _META["carry_guard_state"] = _rb.get("survival_guard") or {}
@@ -4089,6 +4280,9 @@ def _live_consts(tier_key, half_by_coin):
         _racer_by_t = dict(_cm.get("racer_by_t") or {})
     except Exception:
         _champ_active = {}; _racer_by_t = {}
+    _sw = _arm_switches()
+    _coin_models = _load_arm_coin_models(_sw) if _sw["B"] else {}
+    _liq_thr = _load_arm_liq(_sw) if _sw["C"] else {}
     return {"base_setting": setting, "cfg": cfg, "tier_key": tier_key,
             "N0": int(_META_N0_GLOBAL[0] if "_META_N0_GLOBAL" in globals() else 0),
             "T": T, "E": 0, "tourn_mult": tourn_mult,
@@ -4097,7 +4291,11 @@ def _live_consts(tier_key, half_by_coin):
             "champion_active_by_g": _champ_active if _champ_enabled else {},
             "racer_by_t": _racer_by_t,
             "exit_mode": str(os.environ.get("TWIN_EXIT_MODE", "A")),
-            "proven_picks_only": False}
+            "proven_picks_only": False,
+            "market_rules": bool(_sw["A"]),
+            "coin_models": _coin_models,
+            "liq_mode": str(_sw["liq_mode"]),
+            "liq_thresholds": _liq_thr}
 
 
 # Global set by runner for worker init construction
@@ -5207,12 +5405,21 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         old_cushion40 = autop.get("comparison", {}).get("fixed_baselines", {}).get("cushion_40")
     except Exception:
         pass
+    _sw_out = _arm_switches()
     out = {
         "tiers_run": list(tiers), "paths_run": list(paths),
         "max_mult": cap, "check_gate": check,
         "run_wall_seconds": round(time.time() - t0, 3),
         "created_at_utc": now_iso(),
         "engine": "paper_twin_2026_12_29 live-Scout twin",
+        "experiment_arm": _sw_out["label"],
+        "experiment_config": {
+            "market_rules": bool(_sw_out["A"]),
+            "coin_matrix": bool(_sw_out["B"]),
+            "liquidity_gate": str(_sw_out["liq_mode"]),
+            "coin_models_file": (_sw_out["coin_models_file"] if _sw_out["B"] else None),
+            "liquidity_file": (_sw_out["liquidity_file"] if _sw_out["C"] else None),
+        },
         "exit_mode": exit_mode,
         "hold_exit_cost_rt": (HOLD_EXIT_COST_RT if exit_mode == "H" else None),
         "exit_variant": {
