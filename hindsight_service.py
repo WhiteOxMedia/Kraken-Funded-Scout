@@ -310,34 +310,56 @@ def start() -> int:
         return 1
     # the pid contract: record, then VERIFY by cmdline + port
     _pid_file().write_text(str(proc.pid), encoding="utf-8")
-    for _ in range(30):
+    # Give a fast service a beat to boot (or to die), then make ONE probe.
+    # Old code fired ~30 overlapping 1.5s probes at the summary endpoint;
+    # when the endpoint is slow each probe started another full compute,
+    # leaving a CPU-burning listener behind after the timeout. A liveness
+    # failure must be loud AND must not leave a zombie hogging the CPU.
+    for _ in range(4):
         time.sleep(0.5)
+        if proc.poll() is not None:
+            break
+    if proc.poll() is None:
         code, _ = _http_get(_url("api/hindsight/rotation/"
-                                 f"{_now_rot()}/summary"), timeout=1.5)
+                                 f"{_now_rot()}/summary"), timeout=15.0)
         if code == 200:
             _write_health(True, "started and verified",
                           extra={"pid": proc.pid})
             print(json.dumps({"started": True, "pid": proc.pid,
                               "port": port, "verified": True}))
             return 0
-        if proc.poll() is not None:
-            tail = err_log.read_text(encoding="utf-8",
+    if proc.poll() is not None:
+        tail = err_log.read_text(encoding="utf-8",
+                                 errors="replace")[-400:]
+        out_tail = out_log.read_text(encoding="utf-8",
                                      errors="replace")[-400:]
-            out_tail = out_log.read_text(encoding="utf-8",
-                                         errors="replace")[-400:]
-            err = "serve died at boot"
-            if tail.strip():
-                err += f": {tail.strip()}"
-            elif out_tail.strip():
-                err += f": {out_tail.strip()}"
-            _write_health(False, error=err,
-                          extra={"exit": proc.returncode})
-            print(json.dumps({"started": False,
-                              "error": err,
-                              "exit": proc.returncode,
-                              "stderr_tail": tail}))
-            return 1
-    err = f"no HTTP answer within 15s (spawned pid {proc.pid})"
+        err = "serve died at boot"
+        if tail.strip():
+            err += f": {tail.strip()}"
+        elif out_tail.strip():
+            err += f": {out_tail.strip()}"
+        _write_health(False, error=err,
+                      extra={"exit": proc.returncode})
+        print(json.dumps({"started": False,
+                          "error": err,
+                          "exit": proc.returncode,
+                          "stderr_tail": tail}))
+        return 1
+    # live process but not answering: kill the tree before alerting so the
+    # zombie does not keep computing or holding the port
+    try:
+        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+                       capture_output=True, text=True, timeout=10)
+    except Exception:
+        try:
+            proc.kill()
+        except Exception:
+            pass
+    try:
+        _pid_file().unlink()
+    except OSError:
+        pass
+    err = f"no HTTP answer within 15s (spawned pid {proc.pid}); service stopped"
     _write_health(False, error=err, extra={"pid": proc.pid})
     print(json.dumps({"started": False,
                       "error": err,
