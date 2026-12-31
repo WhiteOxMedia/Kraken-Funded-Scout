@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 
 import scout_push as sp
 import contest_rules6 as _rules6
+import entry_exit_guards as _guards
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "racer_config.json"
@@ -56,6 +57,38 @@ SCAN_INTERVAL_S = 15.0
 STALL_AGE_MIN = 240          # fixed age = 4h
 STALL_MIN_FAVORABLE = 0.004  # minimum favorable move = 0.4%
 ROUND_TRIP_COST_PCT = 0.08   # Funded round trip, percent (0.04% a side)
+SPOT_ROUND_TRIP_COST_PCT = _guards.SPOT_ROUND_TRIP_COST_PCT       # 0.3385%
+CONTEST_ROUND_TRIP_COST_PCT = _guards.CONTEST_ROUND_TRIP_COST_PCT  # 0%
+# Entry drift cap in percent points (current price vs signal price).
+# Read live so a sweep/test can override without editing the file.
+DRIFT_MAX_PCT = float(os.environ.get("DRIFT_MAX_PCT") or 3.0)
+
+
+def _drift_max_pct() -> float:
+    try:
+        return float(os.environ.get("DRIFT_MAX_PCT") or DRIFT_MAX_PCT)
+    except (TypeError, ValueError):
+        return float(DRIFT_MAX_PCT)
+
+
+def _exit_floor_rt_pct(pos: dict | None = None) -> float:
+    return _guards.round_trip_cost_pct(pos or {})
+
+
+def _note_small_profit_block(state, pos, kind, gain_pct, rt_pct, now, px):
+    logger.info(
+        "racer live SMALL-PROFIT EXIT FLOOR blocked %s %s — gain %+.3f%% "
+        "is below round-trip cost %.4f%% at=%s price %.8g",
+        kind, pos.get("trade_id") or pos.get("pair") or "?",
+        float(gain_pct), float(rt_pct), _now_iso(now), float(px or 0.0))
+    try:
+        state["small_profit_exit_blocked"] = int(
+            state.get("small_profit_exit_blocked") or 0) + 1
+        pos["small_profit_blocks"] = int(pos.get("small_profit_blocks") or 0) + 1
+        pos["small_profit_blocked_at"] = _now_iso(now)
+        pos["small_profit_gain_pct"] = round(float(gain_pct), 4)
+    except Exception:
+        pass
 # ITEM 5 (tide_state_wired, default OFF): unfavorable tide raises the bar
 # by one step and cuts size into 0.5-1.0.
 TIDE_BAR_STEP = 0.005        # +0.5 percentage point on the thrust bar
@@ -1933,6 +1966,34 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
     ts_bar, op, hi, lo, cl, _vol = bar
     entry = (float(pending["signal_px"]) if pending.get("entry_at_close")
              else max(float(op), float(pending["trigger_px"])))
+    # ENTRY DRIFT GUARD: current price vs signal price; skip only when price
+    # has already moved UP more than DRIFT_MAX_PCT since the signal.
+    # signal_ref_px lets a caller pass the original signal/push price while
+    # signal_px stays the entry fill reference (twin at bar close does this).
+    signal_px = float(pending.get("signal_ref_px")
+                      or pending.get("signal_px") or 0.0)
+    current_px = float(cl) if cl else float(entry)
+    _drift_blocked, _drift_pct = _guards.entry_drift_blocked(
+        signal_px, current_px, _drift_max_pct())
+    if _drift_blocked:
+        logger.info(
+            "racer live DRIFT SKIP %s — current %.8g is +%.2f%% above signal "
+            "%.8g (DRIFT_MAX_PCT %.2f%%) at=%s",
+            display_pair, current_px, float(_drift_pct or 0.0), signal_px,
+            _drift_max_pct(), _now_iso(now))
+        try:
+            state["drift_skipped"] = int(state.get("drift_skipped") or 0) + 1
+            _dlist = list(state.get("drift_skips") or [])
+            _dlist.append({
+                "at": _now_iso(now), "pair": display_pair,
+                "signal_px": signal_px, "current_px": current_px,
+                "drift_pct": round(float(_drift_pct or 0.0), 4),
+                "max_pct": _drift_max_pct(),
+            })
+            state["drift_skips"] = _dlist[-100:]
+        except Exception:
+            pass
+        return False
     balance = float(account.get("current_balance") or tier.get("start") or 0.0)
     if balance <= 0:
         return False
