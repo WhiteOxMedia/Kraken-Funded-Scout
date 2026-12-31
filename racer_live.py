@@ -2117,43 +2117,24 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
     except Exception as _r6_s_exc:
         logger.warning("racer live rules6 sizing failed for %s (%s) — existing size kept",
                        display_pair, _r6_s_exc)
-    # ANTHONY'S HARD PER-TICKET CAP AT THE REAL WALLET (Dec 31): apply after
-    # every multiplier. Live racer reads the console's real spot snapshot;
-    # twin/sandbox callers keep their own cap. A missing/stale snapshot is a
-    # loud alert and leaves the existing caps in force (fail-safe).
-    _wallet_cap = None
-    _is_twin_entry = isinstance(account, dict) and bool(account.get("_twin"))
-    if not _is_twin_entry:
-        try:
-            import ticket_cap as _tc
-            _wcap = _tc.read_real_wallet_cap()
-            if _wcap.get("ok"):
-                _wallet_cap = float(_wcap.get("total") or 0.0)
-                _pre_wcap = float(notional)
-                notional = float(_tc.apply_ticket_cap(notional, _wallet_cap))
-                if notional < _pre_wcap - 1e-9:
-                    _ratio_w = (notional / _pre_wcap) if _pre_wcap > 0 else 0.0
-                    risk_d = float(risk_d) * _ratio_w
-                    logger.info(
-                        "racer live REAL WALLET TICKET CAP %s $%.2f -> $%.2f "
-                        "(real spot total $%.2f)",
-                        display_pair, _pre_wcap, notional, _wallet_cap)
-            else:
-                logger.error(
-                    "racer live REAL WALLET TICKET CAP ALERT %s — %s; "
-                    "existing tier/contest caps stay in force",
-                    display_pair, _wcap.get("reason"))
-                try:
-                    import wire_health as _wh_cap
-                    _wh_cap.raise_alert(
-                        "real_wallet_snapshot",
-                        f"real wallet ticket cap unavailable: {_wcap.get('reason')}",
-                        gate="ticket_cap")
-                except Exception:
-                    pass
-        except Exception as _tc_exc:
-            logger.error("racer live REAL WALLET TICKET CAP ALERT %s — %s",
-                         display_pair, _tc_exc)
+    # CONTEST TICKET CAP: the contest balance and the tier slot are the
+    # ceiling.  The real spot wallet is read-only and never caps a contest
+    # ticket.
+    try:
+        import ticket_cap as _tc
+        _slot_cap = float(tier.get("slot_usd") or tier.get("start") or 0.0)
+        _pre_cap = float(notional)
+        notional = float(_tc.apply_ticket_cap(notional, balance, _slot_cap))
+        if notional < _pre_cap - 1e-9:
+            _ratio_cap = (notional / _pre_cap) if _pre_cap > 0 else 0.0
+            risk_d = float(risk_d) * _ratio_cap
+            logger.info(
+                "racer live CONTEST TICKET CAP %s $%.2f -> $%.2f "
+                "(contest balance $%.2f, slot $%.2f)",
+                display_pair, _pre_cap, notional, balance, _slot_cap)
+    except Exception as _tc_exc:
+        logger.warning("racer live contest ticket cap skipped for %s (%s)",
+                       display_pair, _tc_exc)
     # HARD BUY VETO (Dec 28): the death-line WATCH blocks a new racer entry
     # when equity is at/below the watch or the entry would re-trigger it.
     try:
@@ -2215,7 +2196,6 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         "tier_key": str(tier_key),
         "slot_usd": float(tier.get("slot_usd") or tier.get("start") or notional),
         "size_frac": float(_size_frac or tier.get("size_frac") or 0.0),
-        "wallet_cap_usd": _wallet_cap,
         "champion_reason": (dict(champ) if champ else None),
         "champion_size_mult": float(champion_mult),
         "champion_score_mult": float(champion_score_mult),

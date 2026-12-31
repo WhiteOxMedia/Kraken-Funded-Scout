@@ -1,9 +1,9 @@
-"""Hard per-ticket cap at the real Kraken spot wallet total.
+"""Read-only real spot wallet snapshot and the contest ticket cap.
 
-The console reads the real wallet balance and writes a small snapshot file.
-The console Quick Check path and the live racer read that snapshot and cap
-every ticket at the real wallet total (after every other multiplier).  A
-missing/stale snapshot is an alert, not a silent fallback.
+The console writes real_wallet_snapshot.json from the read-only Kraken spot
+panel.  Missing/stale snapshots raise a loud alert but never cap a contest
+ticket.  Contest tickets are capped only by the contest balance and the tier
+slot (apply_ticket_cap).
 """
 from __future__ import annotations
 
@@ -91,14 +91,22 @@ def read_real_wallet_cap(path=None, max_age_s=DEFAULT_MAX_AGE_S, now=None) -> di
             "reason": "", "source": str(p)}
 
 
-def apply_ticket_cap(proposed_usd, wallet_total) -> float:
-    """The hard per-ticket cap: never more than the real wallet total."""
+def apply_ticket_cap(proposed_usd, contest_balance, slot_usd=None) -> float:
+    """Contest ticket cap: contest balance and tier slot only.
+
+    The real spot wallet is read-only and must never cap a contest ticket.
+    """
     try:
         proposed = max(0.0, float(proposed_usd or 0.0))
     except (TypeError, ValueError):
         proposed = 0.0
     try:
-        cap = max(0.0, float(wallet_total or 0.0))
+        cap = max(0.0, float(contest_balance or 0.0))
     except (TypeError, ValueError):
         cap = 0.0
+    if slot_usd is not None:
+        try:
+            cap = min(cap, max(0.0, float(slot_usd or 0.0)))
+        except (TypeError, ValueError):
+            cap = 0.0
     return min(proposed, cap)

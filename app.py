@@ -8209,6 +8209,26 @@ def render_three_books(kraken):
     """Three true money records. They never add together."""
     import ledger_truth as _lt
     _w = wallet_snapshot(kraken)
+    _spot_alert = ""
+    try:
+        import ticket_cap as _tc_spot
+        _spot_chk = _tc_spot.read_real_wallet_cap()
+        if not _spot_chk.get("ok"):
+            _spot_reason = str(_spot_chk.get("reason") or
+                               "spot snapshot unavailable")
+            _spot_alert = ("<br><span style='color:#ff6b5e;'>"
+                           f"SPOT SNAPSHOT ALERT: {_spot_reason}</span>")
+            logger.error("SPOT SNAPSHOT ALERT: %s", _spot_reason)
+            try:
+                import wire_health as _wh_spot
+                _wh_spot.raise_alert(
+                    "real_wallet_snapshot",
+                    f"real wallet snapshot unavailable: {_spot_reason}",
+                    gate="ticket_cap")
+            except Exception:
+                pass
+    except Exception as _spot_exc:
+        logger.debug("spot snapshot check skipped: %s", _spot_exc)
     _ct = _lt.contest_truth()
     _bt = _lt.bot_truth()
     _sig = _lt.signals_truth()
@@ -8220,7 +8240,8 @@ def render_three_books(kraken):
             led(f"TOTAL ${_w['total']:,.2f}", "g") + "<br>" +
             led(f"CASH ${_w['cash']:,.2f}", "a") + "<br>" +
             led(f"SPOT {_hold}", "a") + "<br>" +
-            "<span class='dim'>Spot only. Read-only. No contest P&L and no order.</span>"
+            "<span class='dim'>Spot only. Read-only. No contest P&L and no order. Never caps a contest ticket.</span>"
+            + _spot_alert
         )), unsafe_allow_html=True)
     with b:
         _ct_f = _fresh.check_account()
@@ -9278,30 +9299,37 @@ def render_quick_check(cfg: TradingConfig, kraken):
                 st.session_state["qc_result"]["chase_pct"] = _chase
                 st.session_state["qc_result"]["trend"] = _trend
                 st.session_state["qc_result"]["carry_usd"] = _carry
-                # ANTHONY'S HARD TICKET CAP: never a ticket larger than the
-                # real Kraken spot wallet total.  Applied after every size
-                # multiplier; unreadable wallet -> ticket 0 (fail-safe).
+                # CONTEST TICKET CAP: the contest balance and the tier slot
+                # are the ceiling.  The real spot wallet is read-only and
+                # never caps a contest ticket.
                 try:
                     import ticket_cap as _tc_qc
-                    _w_tot = float(wallet_snapshot(kraken).get("total") or 0.0)
+                    _ca_cap = {}
+                    try:
+                        import contest_account as _ca_cap_mod
+                        _ca_cap = _ca_cap_mod.load_state() or {}
+                    except Exception:
+                        _ca_cap = {}
+                    _contest_bal = float(
+                        _ca_cap.get("current_balance")
+                        or cfg.challenge_balance or 0.0)
+                    _slot_usd = float(
+                        _ca_cap.get("contest_size")
+                        or _contest_bal or 0.0)
                     _pre_cap = float(_spend_usd or 0.0)
-                    _spend_usd = _tc_qc.apply_ticket_cap(_pre_cap, _w_tot)
-                    st.session_state["qc_result"]["wallet_cap_usd"] = _w_tot
-                    st.session_state["qc_result"]["wallet_capped"] = bool(
-                        _pre_cap > _spend_usd + 1e-9)
-                    if _w_tot <= 0:
-                        st.session_state["qc_result"]["wallet_cap_error"] = (
-                            "real Kraken spot wallet unreadable — ticket capped at $0")
+                    _spend_usd = _tc_qc.apply_ticket_cap(
+                        _pre_cap, _contest_bal, _slot_usd)
+                    st.session_state["qc_result"]["contest_cap_usd"] = _slot_usd
+                    st.session_state["qc_result"]["contest_balance_usd"] = _contest_bal
                     if _pre_cap > _spend_usd + 1e-9:
-                        logger.info("QC TICKET CAP: $%.2f -> $%.2f (real spot total $%.2f)",
-                                    _pre_cap, _spend_usd, _w_tot)
+                        logger.info(
+                            "QC CONTEST TICKET CAP: $%.2f -> $%.2f "
+                            "(contest balance $%.2f, slot $%.2f)",
+                            _pre_cap, _spend_usd, _contest_bal, _slot_usd)
                 except Exception as _tc_qc_exc:
-                    _spend_usd = 0.0
-                    st.session_state["qc_result"]["wallet_cap_usd"] = 0.0
-                    st.session_state["qc_result"]["wallet_capped"] = True
-                    st.session_state["qc_result"]["wallet_cap_error"] = str(_tc_qc_exc)
-                    logger.error("QC real wallet ticket cap failed — ticket $0: %s",
-                                 _tc_qc_exc)
+                    logger.warning(
+                        "QC contest ticket cap failed — existing size kept: %s",
+                        _tc_qc_exc)
                 st.session_state["qc_result"]["spend_usd"] = _spend_usd
                 st.session_state["qc_result"]["tide"] = _tide_state
                 st.session_state["qc_result"]["tide_stale"] = bool(_tide_stale)
@@ -10054,14 +10082,6 @@ def render_quick_check(cfg: TradingConfig, kraken):
         lines.append(f"SIZE <span class='dim'>............</span> ${_shown_size:,.2f}"
                      f"   RISK <span class='dim'>........</span> ${_shown_risk:,.2f}"
                      f"   PROFIT IF TP <span class='dim'>..</span> ${_shown_tp:,.2f}")
-        _wcap = result.get("wallet_cap_usd")
-        if _wcap is not None:
-            _cap_txt = f"TICKET CAP (REAL SPOT) <span class='dim'>..</span> ${float(_wcap or 0):,.2f}"
-            if result.get("wallet_capped"):
-                _cap_txt += " — <span style='color:#ffc36b;'>SPEND CAPPED AT WALLET</span>"
-            if result.get("wallet_cap_error"):
-                _cap_txt += f" — <span style='color:#ff6b5e;'>{result['wallet_cap_error']}</span>"
-            lines.append(_cap_txt)
         _chunk = contest_chunk(_shown_size, cfg.challenge_balance)
         if _chunk:
             lines.append(f"CONTEST BUY <span class='dim'>......</span> "
