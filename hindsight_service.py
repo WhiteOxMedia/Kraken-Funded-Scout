@@ -192,7 +192,7 @@ def _who_serves() -> dict:
     """{listener_pid, http_up, ours} — the service identity from the
     wire and the port, not from a pid file."""
     code, body = _http_get(_url("api/hindsight/rotation/"
-                                f"{_now_rot()}/summary"), timeout=1.5)
+                                f"{_now_rot()}/summary"), timeout=15.0)
     lpid = _listener_pid(_port())
     return {"listener_pid": lpid, "http_up": code == 200,
             "ours": code == 200 and _body_is_ours(body),
@@ -201,7 +201,7 @@ def _who_serves() -> dict:
 
 def status() -> dict:
     code, body = _http_get(_url("api/hindsight/rotation/"
-                                f"{_now_rot()}/summary"), timeout=1.5)
+                                f"{_now_rot()}/summary"), timeout=15.0)
     who = _who_serves()
     return {"port": _port(), "pid_file": _read_pid(),
             "listener_pid": who["listener_pid"], "http_up": who["http_up"],
@@ -229,7 +229,7 @@ def start() -> int:
     port = _port()
     # already up?
     code, _ = _http_get(_url("api/hindsight/rotation/"
-                             f"{_now_rot()}/summary"), timeout=1.5)
+                             f"{_now_rot()}/summary"), timeout=15.0)
     if code == 200:
         _write_health(True, "already up")
         print(json.dumps({"started": False, "already_up": True,
@@ -391,7 +391,7 @@ def stop() -> int:
     deadline = time.time() + 5
     while time.time() < deadline:
         code, _ = _http_get(_url("api/hindsight/rotation/"
-                                 f"{_now_rot()}/summary"), timeout=1.0)
+                                 f"{_now_rot()}/summary"), timeout=5.0)
         if code is None:
             try:
                 _pid_file().unlink()

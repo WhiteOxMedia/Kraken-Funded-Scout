@@ -423,7 +423,24 @@ def write_cache_strip_state(doc: dict, path=None) -> dict:
     tmp = p.with_suffix(p.suffix + f".tmp.{os.getpid()}")
     tmp.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n",
                    encoding="utf-8")
-    os.replace(tmp, p)
+    # Windows refuses os.replace while another process has the target open
+    # (scanner/console read it).  Retry briefly instead of losing the write
+    # or spilling a half-written state file.
+    import time as _time
+    last_exc = None
+    for _ in range(10):
+        try:
+            os.replace(tmp, p)
+            return doc
+        except PermissionError as exc:
+            last_exc = exc
+            _time.sleep(0.1)
+    try:
+        tmp.unlink()
+    except OSError:
+        pass
+    if last_exc is not None:
+        raise last_exc
     return doc
 
 
