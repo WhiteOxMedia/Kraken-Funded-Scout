@@ -40,6 +40,7 @@ import contest_account as ca
 import execution_tiers as xt
 import overwatch_percoin as op
 import overwatch_timing as ot
+import exchange_stop_backup as _xstop
 
 log = logging.getLogger(__name__)
 
@@ -183,14 +184,82 @@ def tick(kraken, config=None) -> dict:
 
         pos = s["positions"].get(pair)
         if pos:
+            old_stop = float(pos.get("stop") or 0.0)
+            # Exchange-held stop backup applies only to positions opened after
+            # deploy (they carry exchange_stop_order_id). Pre-deploy positions
+            # have no id and are never touched here. If the exchange stop has
+            # already filled, the position is closed at the exchange fill; do
+            # not send a second market sell.
+            if not paper and pos.get("exchange_stop_order_id"):
+                try:
+                    _chk = _xstop.check_stop_fill(kraken, pair, pos.get("trade_id"),
+                                                  now=now)
+                except Exception as exc:
+                    _chk = None
+                    log.warning("exchange stop fill check failed for %s: %s", pair, exc)
+                if isinstance(_chk, dict) and str(_chk.get("status")) == "filled":
+                    exit_px = float(_chk.get("fill_price") or c[-1])
+                    net = ot.net_pct(pos["entry"], exit_px)
+                    _sh = _log_percoin_shadow(pair, s, "close")
+                    rec = {"ts": now, "pair": pair, "entry": pos["entry"],
+                           "exit": exit_px, "net_pct": round(net, 4),
+                           "bars": pos["bars"], "reason": "exchange_stop_fill",
+                           "paper": paper,
+                           "overwatch_shadow": ({
+                               "push_move_pct": _sh["push_move_pct"],
+                               "cooldown_min": _sh["cooldown_min"],
+                               "shadow": True, "applied": False}
+                               if _sh else None)}
+                    s["closed"].append(rec)
+                    s["streak"] = s["streak"] + 1 if net <= 0 else 0
+                    del s["positions"][pair]
+                    with open(JOURNAL, "a", encoding="utf-8") as fh:
+                        fh.write(json.dumps(rec) + "\n")
+                    closed += 1
+                    log.info("timing_live CLOSE %s net %+.3f%% (exchange_stop_fill)",
+                             pair, net)
+                    continue
             peak, stop, exit_px, reason = ot.manage(entry=pos["entry"], peak=pos["peak"],
                                                     stop=pos["stop"], bar_high=h[-1],
                                                     bar_low=lo[-1])
             pos["peak"], pos["stop"], pos["bars"] = peak, stop, pos["bars"] + 1
+            if not paper and pos.get("exchange_stop_order_id"):
+                if abs(float(stop) - old_stop) > 1e-12:
+                    try:
+                        _rec = _xstop.replace_for_position(
+                            kraken, pair, pos.get("trade_id"),
+                            float(pos.get("volume") or 0.0), float(stop))
+                        if _rec:
+                            pos["exchange_stop_order_id"] = _rec.get("order_id")
+                            pos["exchange_stop_price"] = _rec.get("stop_price")
+                    except Exception as exc:
+                        log.warning("exchange stop replace failed for %s: %s", pair, exc)
             if exit_px is not None:
                 # exits are risk management: tiered sell never caps, always completes
-                xt.execute_tiered_sell(kraken, pair, pos["volume"], ref_price=c[-1],
-                                       validate=paper)
+                _stop_tracked = bool(not paper and pos.get("exchange_stop_order_id"))
+                if _stop_tracked:
+                    try:
+                        _xstop.cancel_for_position(
+                            kraken, pair, pos.get("trade_id"),
+                            reason=reason or "exit")
+                    except Exception as exc:
+                        log.warning("exchange stop cancel failed for %s: %s", pair, exc)
+                try:
+                    xt.execute_tiered_sell(kraken, pair, pos["volume"], ref_price=c[-1],
+                                           validate=paper)
+                except Exception:
+                    if _stop_tracked:
+                        try:
+                            _rec = _xstop.place_for_new_position(
+                                kraken, pair, pos.get("volume"), pos.get("stop"),
+                                pos.get("trade_id") or pair, now=now)
+                            if _rec:
+                                pos["exchange_stop_order_id"] = _rec.get("order_id")
+                                pos["exchange_stop_price"] = _rec.get("stop_price")
+                        except Exception as _re_exc:
+                            log.warning("exchange stop re-place failed for %s: %s",
+                                        pair, _re_exc)
+                    raise
                 net = ot.net_pct(pos["entry"], exit_px)
                 _sh = _log_percoin_shadow(pair, s, "close")
                 rec = {"ts": now, "pair": pair, "entry": pos["entry"],
@@ -235,10 +304,26 @@ def tick(kraken, config=None) -> dict:
             log.warning("timing_live buy failed %s: %s", pair, exc)
             continue
         fill = _fill_price(order, price)
-        s["positions"][pair] = {"entry": fill, "peak": h[-1],
-                                "stop": ot.initial_stop(fill), "bars": 0,
-                                "opened": now, "volume": volume,
-                                "usd": round(usd, 2), "paper": paper}
+        _trade_id = f"{pair}|{int(now * 1000)}"
+        _pos_new = {"entry": fill, "peak": h[-1],
+                    "stop": ot.initial_stop(fill), "bars": 0,
+                    "opened": now, "volume": volume,
+                    "usd": round(usd, 2), "paper": paper,
+                    "trade_id": _trade_id}
+        # Only a real fill on a new position gets an exchange-held stop.
+        if not paper and not order.get("paper"):
+            try:
+                _filled_vol = float(order.get("filled") or 0.0) or float(volume)
+                _rec = _xstop.place_for_new_position(
+                    kraken, pair, _filled_vol, _pos_new["stop"],
+                    _trade_id, now=now)
+                if _rec:
+                    _pos_new["exchange_stop_order_id"] = _rec.get("order_id")
+                    _pos_new["exchange_stop_price"] = _rec.get("stop_price")
+                    _pos_new["exchange_stop_placed_at"] = _rec.get("placed_at")
+            except Exception as exc:
+                log.warning("exchange stop placement skipped for %s: %s", pair, exc)
+        s["positions"][pair] = _pos_new
         _log_percoin_shadow(pair, s, "open")
         s["placed"] = s.get("placed", 0) + 1
         placed += 1

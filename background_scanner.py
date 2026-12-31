@@ -6349,6 +6349,14 @@ def _buy_push_text(pair: str, pend: dict) -> str:
     why = _buy_push_reason(pair, pend)
     if why:
         out += chr(10) + "why: " + why
+    # Push-only path: the plan text must carry the stop price.
+    try:
+        _bp = pend.get("bridge_payload") or {}
+        _spx = _bp.get("stop_loss")
+        if _spx is not None and float(_spx) > 0:
+            out += chr(10) + f"stop {float(_spx):.8g}"
+    except Exception:
+        pass
     return out
 
 
@@ -7833,6 +7841,9 @@ def _scout_instruction(text: str, is_sell: bool, kind: str) -> str:
                     break
         out += (f"\ngoal +{_goal_pct * 100:.2f}% · hold limit "
                 f"{_hold_min} min · get out now")
+        if entry > 0:
+            _stop_px = entry * (1.0 - _stop_pct)
+            out += f"\nstop {sp.px(_stop_px)} (-{_stop_pct * 100:.2f}%)"
         return out
     except Exception as exc:
         logger.warning("scout instruction fell back to the old text: %s", exc)

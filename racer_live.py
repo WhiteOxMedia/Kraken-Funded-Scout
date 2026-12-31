@@ -968,6 +968,10 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
     rem_usd = notional * max(0.0, remaining_before)
     stop_frac = float(stop if stop is not None else 0.05)
     hold_min = int(hold if hold is not None else 720)
+    _stop_px = (entry * (1.0 - stop_frac)) if entry else None
+    _stop_txt = (f"{sp.px(_stop_px)} (entry +{_pct(-stop_frac)})"
+                 if stop_frac < 0 else
+                 f"{sp.px(_stop_px)} (-{_pct(stop_frac)})") if entry else ""
     if kind in ("stop", "time", "trend", "watch"):
         if kind == "stop":
             if stop_frac < 0:
@@ -984,6 +988,8 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
                 else f"SELL {c} NOW — {word}")
         lines = [head, f"Sell 100% of what is left = {_usd(rem_usd)}",
                  f"100% of your remaining position ({_usd(rem_usd)})"]
+        if _stop_txt:
+            lines.append(f"Stop price {_stop_txt}")
         if last_px:
             lines.append(f"last {sp.px(last_px)}")
     else:
@@ -997,6 +1003,8 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
                  f"Target price {sp.px(entry * (1.0 + pct_level))} (+{_pct(pct_level)} from entry {sp.px(entry)})"
                  + (f" · last {sp.px(last_px)}" if last_px else "")
                  + f" · after this {_usd(notional * rem_after)} left"]
+        if _stop_txt:
+            lines.append(f"Stop price {_stop_txt}")
     if reason:
         lines.append(f"why: {reason}")
     return "\n".join(lines)
@@ -1896,6 +1904,11 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                                    pair, exc)
         else:
             if _be_new_stop is not None:
+                logger.info(
+                    "racer live RULE3 STOP MOVE %s %s %.8g -> %.8g at=%s "
+                    "— push-only path; no exchange stop order placed/replaced",
+                    pair, pos.get("trade_id") or "?", float(stop_px),
+                    float(_be_new_stop), _now_iso(now))
                 pos["stop_px"] = float(_be_new_stop)
                 pos["be_stop"] = True
                 pos["be_stop_ts"] = _now_iso(now)

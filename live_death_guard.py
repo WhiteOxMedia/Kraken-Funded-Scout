@@ -348,6 +348,13 @@ def execute_flatten(kraken: Any, calls: list[dict]) -> dict:
             errors.append({"pair": pair, "reason": "invalid pair/volume"})
             continue
         try:
+            # Cancel a tracked exchange-held stop before a flatten sell. Only
+            # post-deploy positions have a record; pre-deploy rows are untouched.
+            try:
+                import exchange_stop_backup as _xstop
+                _xstop.cancel_for_position(kraken, pair, reason="death_line_flatten")
+            except Exception:
+                pass
             order = sell(pair, volume)
             sold.append({"pair": pair, "volume": volume, "order": order})
         except Exception as exc:
@@ -389,6 +396,11 @@ def auto_flatten(kraken: Any, verdict: Mapping[str, Any],
         volume = float(call.get("volume") or 0.0)
         attempted[key] = {"pair": pair, "volume": volume, "status": "attempting"}
         try:
+            try:
+                import exchange_stop_backup as _xstop
+                _xstop.cancel_for_position(kraken, pair, reason="death_line_flatten")
+            except Exception:
+                pass
             order = sell(pair, volume)
             attempted[key] = {"pair": pair, "volume": volume,
                               "status": "sent", "order": order}
