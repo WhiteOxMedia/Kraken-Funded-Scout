@@ -40,11 +40,20 @@ def _is_test_process() -> bool:
     return False
 
 
+_SANDBOX_ENVS = (
+    "SCOUT_OVERWATCH_STATE", "SCOUT_OVERWATCH_LEARNING",
+    "SCOUT_PROFIT_GUARD_STATE", "SCOUT_META_STATE",
+    "SCOUT_DISCIPLINE_STATE", "SCOUT_SURVIVAL_GUARD_STATE",
+    "SCOUT_KNOB_LOG", "SCOUT_LIVE_TRADES_FILE",
+    "SCOUT_RULES6_STATE", "SCOUT_RULES6_JOURNAL",
+    "SCOUT_HINDSIGHT_LOG", "SCOUT_HINDSIGHT_CURSOR",
+    "SCOUT_HINDSIGHT_STATE", "SCOUT_GATE_LEARNING_STATE",
+    "SCOUT_GATE_RULES", "SCOUT_AUTO_ADJUST_DIR",
+)
+
+
 def sandbox_dir() -> Path | None:
     """Return the sandbox directory for this process, or None for live."""
-    # An explicit learner isolation env means the caller owns every path.
-    if os.environ.get("SCOUT_OVERWATCH_STATE"):
-        return None
     cand: Path | None = None
     envr = os.environ.get("SCOUT_RUNTIME_DIR")
     if envr:
@@ -60,6 +69,20 @@ def sandbox_dir() -> Path | None:
             p = Path(acct).resolve()
             if p.parent != ROOT:
                 cand = p.parent
+        except Exception:
+            pass
+    # Any explicit learner state env outside the repo root also marks a
+    # sandbox (twin, rule71, proof harness, test redirect); modules whose
+    # own env is unset then resolve inside the SAME folder, never live.
+    for envn in _SANDBOX_ENVS:
+        val = os.environ.get(envn)
+        if not val:
+            continue
+        try:
+            p = Path(val).resolve()
+            base = p.parent if p.suffix else p
+            if base != ROOT:
+                cand = cand or base
         except Exception:
             pass
     try:
