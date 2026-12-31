@@ -420,19 +420,21 @@ def write_cache_strip_state(doc: dict, path=None) -> dict:
     """Persist plate cache hits / requests / misses and a timestamp."""
     p = cache_strip_path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_suffix(p.suffix + f".tmp.{os.getpid()}")
+    import time as _time
+    # Unique temp per write: overlapping Streamlit reruns in one process
+    # must never share a temp name or one rename steals the other's file.
+    tmp = p.with_suffix(p.suffix + f".tmp.{os.getpid()}.{_time.time_ns()}")
     tmp.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n",
                    encoding="utf-8")
     # Windows refuses os.replace while another process has the target open
     # (scanner/console read it).  Retry briefly instead of losing the write
     # or spilling a half-written state file.
-    import time as _time
     last_exc = None
     for _ in range(10):
         try:
             os.replace(tmp, p)
             return doc
-        except PermissionError as exc:
+        except (PermissionError, FileNotFoundError) as exc:
             last_exc = exc
             _time.sleep(0.1)
     try:
