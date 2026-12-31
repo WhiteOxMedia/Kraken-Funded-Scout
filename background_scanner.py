@@ -57,11 +57,28 @@ from entry_timing import apply as _entry_timing_apply    # noqa: E402
 from spend_capacity import SPEND_STAMP_VERSION         # noqa: E402
 import timing_feedback as _tf                          # noqa: E402
 import contest_rules6 as _rules6                       # noqa: E402
+import entry_exit_guards as _guards                    # noqa: E402
 
 # the drive asserts these exist on the scanner module (0.1): the seam
 # callable + the guard marker that says the wiring is live
 exit_verdict = _exx.exit_verdict
 exit_extension_guard = True
+
+
+SPOT_ROUND_TRIP_COST_PCT = _guards.SPOT_ROUND_TRIP_COST_PCT       # 0.3385%
+CONTEST_ROUND_TRIP_COST_PCT = _guards.CONTEST_ROUND_TRIP_COST_PCT  # 0%
+DRIFT_MAX_PCT = float(os.environ.get("DRIFT_MAX_PCT") or 3.0)
+
+
+def _drift_max_pct() -> float:
+    try:
+        return float(os.environ.get("DRIFT_MAX_PCT") or DRIFT_MAX_PCT)
+    except (TypeError, ValueError):
+        return float(DRIFT_MAX_PCT)
+
+
+def _exit_floor_rt_pct(row: dict | None = None) -> float:
+    return _guards.round_trip_cost_pct(row or {})
 
 
 def _hard_stop_breached(w: dict, live: float) -> tuple[bool, str]:
@@ -6349,6 +6366,14 @@ def _buy_push_text(pair: str, pend: dict) -> str:
     why = _buy_push_reason(pair, pend)
     if why:
         out += chr(10) + "why: " + why
+    # Push-only path: the plan text must carry the stop price.
+    try:
+        _bp = pend.get("bridge_payload") or {}
+        _spx = _bp.get("stop_loss")
+        if _spx is not None and float(_spx) > 0:
+            out += chr(10) + f"stop {float(_spx):.8g}"
+    except Exception:
+        pass
     return out
 
 
@@ -6443,6 +6468,28 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None,
         except (TypeError, ValueError):
             push_price = None
     asset = pair.split("/")[0]
+    # ENTRY DRIFT GUARD: current price vs the signal price. Skip only when
+    # price has already moved UP more than DRIFT_MAX_PCT since the signal.
+    _drift_sig = float(pend.get("ref_price") or pend.get("pick_price") or 0.0)
+    _drift_blk, _drift_pct = _guards.entry_drift_blocked(
+        _drift_sig, push_price, _drift_max_pct())
+    if _drift_blk:
+        _drift_why = (f"skipped_drift: current {push_price} is "
+                      f"+{float(_drift_pct or 0.0):.2f}% above signal "
+                      f"{_drift_sig} (DRIFT_MAX_PCT {_drift_max_pct():.2f}%)")
+        logger.info("ENTRY DRIFT SKIP %s — %s", pair, _drift_why)
+        _drop_held_buy(pair, _drift_why, force=True)
+        _remove_pick_row(pair)
+        w.pop("pick_pending", None)
+        _PENDING_BUY_HISTORY.append({
+            "pair": pair, "fired": False, "delivery": "skipped_drift",
+            "skipped_drift": True, "signal_px": _drift_sig,
+            "push_price": push_price, "drift_pct": _drift_pct,
+            "armed_at": pend.get("armed_at"),
+            "popup_ts": pend.get("popup_ts") or pend.get("ts"),
+        })
+        _pending_buy_save()
+        return "skipped_drift"
     # HARD BUY VETO (Dec 28): never open a new contest entry when equity is
     # at/below the death-line WATCH, or when the entry would immediately
     # re-trigger it. This breaks the buy-then-instant-sell churn loop.
@@ -6764,6 +6811,8 @@ def _pending_pick_tick(pair: str, w: dict, live, exchange=None, cfg=None) -> str
             return "skipped_anti_whipsaw"
         if _fire_res == "skipped_deathline_watch":
             return "skipped_deathline_watch"
+        if _fire_res == "skipped_drift":
+            return "skipped_drift"
         return "push"
     if time.time() - float(pend.get("epoch") or 0) > _PENDING_BUY_TTL_S:
         _drop_held_buy(
@@ -7833,6 +7882,9 @@ def _scout_instruction(text: str, is_sell: bool, kind: str) -> str:
                     break
         out += (f"\ngoal +{_goal_pct * 100:.2f}% · hold limit "
                 f"{_hold_min} min · get out now")
+        if entry > 0:
+            _stop_px = entry * (1.0 - _stop_pct)
+            out += f"\nstop {sp.px(_stop_px)} (-{_stop_pct * 100:.2f}%)"
         return out
     except Exception as exc:
         logger.warning("scout instruction fell back to the old text: %s", exc)
@@ -11185,7 +11237,7 @@ def contest_light(exchange, cfg):
                 dirty = True
                 if _pk_act in ("expired", "skipped_trend_broken",
                                "skipped_anti_whipsaw",
-                               "skipped_deathline_watch"):
+                               "skipped_deathline_watch", "skipped_drift"):
                     watch[pair] = None
                 continue
             if w.get("pick_pending"):
@@ -11785,6 +11837,46 @@ def contest_light(exchange, cfg):
                     dirty = True
             except Exception:
                 pass
+        # SMALL-PROFIT EXIT FLOOR: block a non-stop, non-death-line profit
+        # exit when gain > 0 but below the round-trip cost. Stops, the
+        # death-line watch and exits that cut a loss are never blocked.
+        if should_exit and not _stale_record_only:
+            try:
+                _gain_pct = (((float(live) / float(entry)) - 1.0) * 100.0
+                             if entry else 0.0)
+                _rt_cost = _exit_floor_rt_pct(w)
+                try:
+                    _hs_floor, _ = _hard_stop_breached(w, live)
+                except Exception:
+                    _hs_floor = False
+                _is_stop_exit = bool(_be_stop_hit or _hs_floor)
+                _is_death_exit = bool(
+                    _floor.get("exit_warning")
+                    or "death-line" in str(reason).lower()
+                    or "death line" in str(reason).lower()
+                    or "watch lost" in str(reason).lower())
+                if _guards.small_profit_exit_blocked(
+                        _gain_pct, _rt_cost, exit_kind="",
+                        reason=str(reason), is_stop=_is_stop_exit,
+                        is_death_line=_is_death_exit):
+                    logger.info(
+                        "SMALL-PROFIT EXIT FLOOR blocked %s — gain %+.3f%% "
+                        "is below round-trip cost %.4f%% (%s)",
+                        pair, _gain_pct, _rt_cost, str(reason)[:140])
+                    should_exit = False
+                    reason = ""
+                    try:
+                        if _tf.clear_exit_pending(w):
+                            dirty = True
+                    except Exception:
+                        pass
+                    w["small_profit_blocks"] = int(
+                        w.get("small_profit_blocks") or 0) + 1
+                    w["small_profit_blocked_at"] = _now_mst().isoformat()
+                    dirty = True
+            except Exception as _spf_exc:
+                logger.debug("small-profit exit floor skipped for %s: %s",
+                             pair, _spf_exc)
         if should_exit:
             # ── THE HARD-STOP INDEPENDENT JUDGE (the recovered ordering
             # majors, Sep 29: CR 09:52 on :3842 and 15:18 on :3969): the

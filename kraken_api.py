@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import logging
 import os
+from datetime import datetime, timezone
 from typing import Any
 
 import ccxt
@@ -204,9 +205,89 @@ class KrakenAPI:
         )
         return order
 
+    @staticmethod
+    def _utc_stamp() -> str:
+        return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    def place_stop_market_sell(
+        self, pair: str, volume: float, stop_price: float, validate: bool = False
+    ) -> dict[str, Any]:
+        """Place a Kraken stop-loss order that triggers a MARKET sell.
+
+        Kraken's ordertype=stop-loss is the stop-market order.  ccxt maps
+        params['stopLossPrice'] to that ordertype and uses it as the trigger
+        price; the order sells the full volume when the last price reaches
+        stop_price.  This is a spot order and is refused on the Funded path.
+        """
+        self._refuse_funded()
+        vol = float(volume)
+        stop = float(stop_price)
+        if vol <= 0 or stop <= 0:
+            raise ValueError("volume and stop_price must be positive")
+        params: dict[str, Any] = {"stopLossPrice": stop}
+        if validate:
+            params["validate"] = True
+        logger.info(
+            "Stop-Market SELL %s volume=%s stop=%s validate=%s at=%s",
+            pair, vol, stop, validate, self._utc_stamp())
+        order = self.exchange.create_order(
+            symbol=pair,
+            type="stop-loss",
+            side="sell",
+            amount=vol,
+            price=stop,
+            params=params,
+        )
+        logger.info(
+            "Stop-Market SELL placed %s id=%s status=%s at=%s",
+            pair, (order or {}).get("id"), (order or {}).get("status"),
+            self._utc_stamp())
+        return order
+
+    def cancel_stop_market_sell(
+        self, order_id: str, pair: str | None = None
+    ) -> dict[str, Any]:
+        """Cancel an exchange-held stop order."""
+        self._refuse_funded()
+        logger.info(
+            "Stop-Market CANCEL id=%s pair=%s at=%s",
+            order_id, pair or "", self._utc_stamp())
+        if pair:
+            res = self.exchange.cancel_order(order_id, pair)
+        else:
+            res = self.exchange.cancel_order(order_id)
+        logger.info(
+            "Stop-Market CANCEL done id=%s at=%s", order_id, self._utc_stamp())
+        return res
+
+    def replace_stop_market_sell(
+        self, old_order_id: str, pair: str, volume: float, stop_price: float,
+        validate: bool = False
+    ) -> dict[str, Any]:
+        """Cancel the old stop and place its replacement (cancel/replace)."""
+        self._refuse_funded()
+        logger.info(
+            "Stop-Market REPLACE %s old_id=%s volume=%s new_stop=%s at=%s",
+            pair, old_order_id, float(volume), float(stop_price),
+            self._utc_stamp())
+        if old_order_id:
+            self.cancel_stop_market_sell(old_order_id, pair)
+        order = self.place_stop_market_sell(pair, volume, stop_price,
+                                            validate=validate)
+        logger.info(
+            "Stop-Market REPLACE done %s old_id=%s new_id=%s at=%s",
+            pair, old_order_id, (order or {}).get("id"), self._utc_stamp())
+        return order
+
     def fetch_order(self, order_id: str, pair: str) -> dict[str, Any]:
         """Fetch order status by id."""
-        return self.exchange.fetch_order(order_id, pair)
+        order = self.exchange.fetch_order(order_id, pair)
+        if isinstance(order, dict) and str(order.get("status") or "").lower() in ("closed", "filled"):
+            logger.info(
+                "Order FILLED id=%s pair=%s filled=%s avg=%s at=%s",
+                order_id, pair, order.get("filled"), order.get("average"),
+                self._utc_stamp())
+        return order
 
     def cancel_order(self, order_id: str) -> dict[str, Any]:
         """Cancel an open order."""
