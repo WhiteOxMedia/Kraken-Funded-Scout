@@ -213,6 +213,25 @@ def main():
               abs(pos["setting"]["params"]["mv"] - 0.045) < 1e-12,
               pos["setting"])
 
+        # Popup entry events use the pick minute and pick record.
+        fake_meta = {"N0": 100, "push_records": [
+            {"db": "BTCUSD", "ci": 0, "pick_g": 10, "pick_ts": 1000,
+             "pick_price": 100.0, "strength": 0.05, "used": "popup_pick",
+             "source": "live_popups_pre_hold", "outcome": "unfilled"},
+            {"db": "BTCUSD", "ci": 0, "pick_g": 10, "pick_ts": 1000,
+             "pick_price": 100.0, "strength": 0.04, "used": "dup",
+             "source": "dup", "outcome": "unfilled"},
+            {"db": "ETHUSD", "ci": 1, "pick_g": 20, "pick_ts": 1200,
+             "pick_price": 200.0, "strength": 0.06, "used": "alert",
+             "source": "live_scout_alert_times", "outcome": "pushed"},
+        ]}
+        pev = tw._popup_events_by_t(fake_meta)
+        check("entry popup: events are built at the pick minute",
+              sorted(int(k) for k in pev) == [10, 20]
+              and pev["10"][0][0] == 0 and pev["20"][0][0] == 1
+              and pev["20"][0][1] == 0.06
+              and len(pev["10"]) == 1 and pev["10"][0][4] == 1000, pev)
+
         # ── 5. arm C: liquidity gate blocks below the threshold ────────
         tw._META = {"liq_mode": "flat2000",
                     "liq_roll": tw.np.array([[100.0, 5000.0]], dtype=tw.np.float32),

@@ -825,7 +825,7 @@ def _champion_schedule_from_logs():
     return writes
 
 
-def build_cache():
+def build_cache(entry_model="push"):
     t0 = time.time()
     cfg = load_live_config()
     setting = cfg["active_setting"]
@@ -1094,7 +1094,9 @@ def build_cache():
         },
         "champion_schedule": champion_schedule,
         "champion_active_by_g": {str(k): v for k, v in sorted(champion_active_by_g.items())},
-        "entry_model": "push",
+        "entry_model": str(entry_model or "push"),
+        "entry_models_available": ["push", "popup"],
+        "entry_model_note": "events_by_t holds push entries; --entry popup builds pick-minute events from push_records at run time",
         "push_gate": "every real push in proven segments is a pushed record: pre-hold BUY popups at pick minute, S2 alert journal exact pushed rows, S2 popup explicit Push rows, S2 push_results Mover rows; unfilled alerts and scanner-log picks are not entered; old outside-overlay picks use _pick_timing_for(pair)[push_move_pct]",
         "push_ttl_seconds": int(float(bs._PENDING_BUY_TTL_S)),
         "push_minutes": len(events_by_t),
@@ -1449,6 +1451,7 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         "champion_split_dials": _dials_eff,
         "racer_by_t": dict(live_consts.get("racer_by_t") or {}),
         "exit_mode": str(live_consts.get("exit_mode") or "A"),
+        "entry_model": str(live_consts.get("entry_model") or "push"),
         "no_guard": bool(live_consts.get("no_guard")),
         "no_racer_entries": bool(live_consts.get("no_racer_entries")),
         "market_rules": bool(live_consts.get("market_rules")),
@@ -2212,6 +2215,41 @@ def _apply_arm_market_rules(profiles, base_setting=None, learner_state=None):
     if isinstance(_state, dict) and _state:
         return _apply_learner_layer(_base_profiles, _state)
     return _base_profiles
+
+
+def _popup_events_by_t(meta):
+    """Entry events at the popup/pick minute for --entry popup."""
+    out = defaultdict(list)
+    picks = {}
+    n0 = int(meta.get("N0") or _META.get("N0") or 0)
+    for _rec in meta.get("push_records") or []:
+        if not isinstance(_rec, dict):
+            continue
+        _pg = _rec.get("pick_g")
+        if _pg is None:
+            continue
+        try:
+            _g = int(_pg)
+            _ci = int(_rec.get("ci"))
+            _ts = int(_rec.get("pick_ts"))
+            _stg = float(_rec.get("strength") or 0.05)
+        except Exception:
+            continue
+        if _g < 0 or (n0 and _g >= n0):
+            continue
+        _key = (_ci, _g)
+        _prev = picks.get(_key)
+        if _prev is not None and float(_prev[1]) >= _stg:
+            continue
+        picks[_key] = [
+            _ci, _stg, float(_rec.get("pick_price") or 0.0),
+            str(_rec.get("used") or "popup_pick"), _ts, _ts,
+            "popup:" + str(_rec.get("source") or "old_detector")]
+    for (_ci, _g), _ev in picks.items():
+        out[_g].append(_ev)
+    for _g in out:
+        out[_g].sort(key=lambda x: x[0])
+    return {str(_g): _v for _g, _v in out.items()}
 
 
 def _liq_gate_blocked(ci, g, counters, source):
@@ -4342,7 +4380,7 @@ def _close_shared(handles):
             pass
 
 
-def _live_consts(tier_key, half_by_coin):
+def _live_consts(tier_key, half_by_coin, entry_model=None):
     cfg = load_live_config()
     cfg = json.loads(json.dumps(cfg))
     setting = cfg["active_setting"]
@@ -4391,6 +4429,7 @@ def _live_consts(tier_key, half_by_coin):
             "champion_active_by_g": _champ_active if _champ_enabled else {},
             "racer_by_t": _racer_by_t,
             "exit_mode": str(os.environ.get("TWIN_EXIT_MODE", "A")),
+            "entry_model": str(entry_model or os.environ.get("TWIN_ENTRY_MODEL", "push")).lower(),
             "proven_picks_only": False,
             "market_rules": bool(_sw["A"]),
             "coin_models": _coin_models,
@@ -5099,7 +5138,8 @@ def merge_shards(shard_paths, out_json, report_path=None, compare_json=None):
 
 def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=None,
              cushion_frac=None, proven_picks_only=None, exit_mode=None, start_days=None,
-             no_guard=False, no_racer_entries=False, champ_wait_min=None, champ_step_pct=None):
+             no_guard=False, no_racer_entries=False, champ_wait_min=None, champ_step_pct=None,
+             entry_model=None):
     check = _check_gate()
     tiers = list(TIERS if tiers is None else tiers)
     paths = sorted(set(int(x) for x in (ALL_PATHS if paths is None else paths)))
@@ -5120,6 +5160,9 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     exit_mode = str(exit_mode or os.environ.get("TWIN_EXIT_MODE", "A")).upper()
     if exit_mode not in ("A", "B", "C", "D", "E", "H"):
         raise RuntimeError(f"bad exit mode: {exit_mode}")
+    entry_model = str(entry_model or os.environ.get("TWIN_ENTRY_MODEL", "push")).strip().lower()
+    if entry_model not in ("push", "popup"):
+        raise RuntimeError(f"bad entry model: {entry_model}")
     no_guard = bool(no_guard)
     no_racer_entries = bool(no_racer_entries)
     if champ_wait_min is not None:
@@ -5153,6 +5196,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     cost_summary, half_by_coin = load_cost_table()
     prehistory = {CI[c]: meta["prehistory_hourly"].get(c, []) for c in COINS}
     events = meta["events_by_t"]
+    if entry_model == "popup":
+        events = _popup_events_by_t(meta)
     regime_by_g = meta["regime_by_g"]
     prior_settled = json.loads(PRIOR_SETTLED.read_text(encoding="utf-8"))
     prior_solved = {r["tier"]: r for r in prior_settled["funded_solved_rows"]}
@@ -5184,7 +5229,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     tier_counters = {}
     # Run each tier: deterministic (parallel) then bootstrap paths (parallel).
     for tier_key in tiers:
-        lc = _live_consts(tier_key, half_by_coin)
+        lc = _live_consts(tier_key, half_by_coin, entry_model=entry_model)
         lc["N0"] = N0; lc["E"] = E
         lc["cushion_frac"] = cushion_frac
         lc["trend_cache_path"] = real_cache_path
@@ -5511,6 +5556,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     except Exception:
         pass
     _sw_out = _arm_switches()
+    summary["entry_model"] = entry_model
     out = {
         "tiers_run": list(tiers), "paths_run": list(paths),
         "max_mult": cap, "check_gate": check,
@@ -5524,7 +5570,9 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             "liquidity_gate": str(_sw_out["liq_mode"]),
             "coin_models_file": (_sw_out["coin_models_file"] if _sw_out["B"] else None),
             "liquidity_file": (_sw_out["liquidity_file"] if _sw_out["C"] else None),
+            "entry_model": entry_model,
         },
+        "entry_model": entry_model,
         "exit_mode": exit_mode,
         "hold_exit_cost_rt": (HOLD_EXIT_COST_RT if exit_mode == "H" else None),
         "exit_variant": {
@@ -5626,6 +5674,8 @@ def main():
     ap.add_argument("--cushion-frac", type=float, default=None)
     ap.add_argument("--proven-picks-only", action="store_true")
     ap.add_argument("--exit-mode", default=None, choices=["A", "B", "C", "D", "E", "H"])
+    ap.add_argument("--entry", default=None, choices=["push", "popup"],
+                    help="entry model: push (default) or popup (pick minute)")
     ap.add_argument("--no-guard", action="store_true", help="disable twin-local survival guard gate")
     ap.add_argument("--no-racer-entries", action="store_true", help="disable racer entries (push/champion unchanged)")
     ap.add_argument("--champ-wait-min", type=int, default=None, help="override champion split wait_min for all tiers")
@@ -5639,7 +5689,7 @@ def main():
     ap.add_argument("--report", default=None)
     args = ap.parse_args()
     if args.build_cache:
-        build_cache()
+        build_cache(entry_model=(args.entry or "push"))
     if args.check:
         run_check()
     try:
@@ -5669,6 +5719,7 @@ def main():
                      cushion_frac=args.cushion_frac,
                      proven_picks_only=args.proven_picks_only,
                      exit_mode=args.exit_mode,
+                     entry_model=args.entry,
                      no_guard=args.no_guard,
                      no_racer_entries=args.no_racer_entries,
                      champ_wait_min=args.champ_wait_min,
