@@ -117,6 +117,9 @@ def _measured_row(doc: dict, label: str) -> dict:
     net_per_trade = ts.get("net_dollars_per_trade")
     if net_per_trade is None and closed:
         net_per_trade = net_dollars / float(closed)
+    worst_trade = ts.get("worst_trade_usd")
+    if worst_trade is None and counters.get("worst_trade_cents") is not None:
+        worst_trade = round(float(counters.get("worst_trade_cents")) / 100.0, 2)
     return {
         "label": label,
         "source": "measured by this run",
@@ -128,6 +131,7 @@ def _measured_row(doc: dict, label: str) -> dict:
         "net_per_trade": net_per_trade,
         "net_dollars": net_dollars,
         "floor_hits": ts.get("floor_hits_total"),
+        "worst_trade": worst_trade,
         "unresolved": ts.get("unresolved_total"),
         "exits": {k: int(v) for k, v in counters.items()
                   if str(k).startswith("exits_") or k in ("stops", "floor_hits", "passes")},
@@ -177,8 +181,8 @@ def build_report(out_dir: Path, hold_json: Path, baseline_json: Path,
         "",
         "## Result table",
         "",
-        "| Arm | Starts | Passes | Pass rate % | Median days to pass | Closed trades | Net $/trade | Net $ | Floor hits | Unresolved | Source |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+        "| Arm | Starts | Passes | Pass rate % | Median days to pass | Closed trades | Net $/trade | Net $ | Floor hits | Worst trade $ | Unresolved | Source |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for r in rows:
         lines.append(
@@ -186,6 +190,7 @@ def build_report(out_dir: Path, hold_json: Path, baseline_json: Path,
             f"{_fmt(r.get('pass_rate_pct'), 4)} | {_fmt(r.get('median_days'), 2)} | "
             f"{_fmt(r.get('trades'))} | {_fmt(r.get('net_per_trade'), 4, sign=True)} | "
             f"{_fmt(r.get('net_dollars'), 2, sign=True)} | {_fmt(r.get('floor_hits'))} | "
+            f"{_fmt(r.get('worst_trade'), 2, sign=True)} | "
             f"{_fmt(r.get('unresolved'))} | {r.get('source')} |"
         )
     lines += [
