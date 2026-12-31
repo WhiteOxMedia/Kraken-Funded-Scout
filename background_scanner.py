@@ -12112,6 +12112,14 @@ def contest_light(exchange, cfg):
                     _applied, _new_bal, _note = _ca_x.apply_pnl(
                         _net, w.get("contest_id"),
                         dedupe_key=f"{pair}|{w.get('added')}|getout")
+                    # PER-TRADE KNOB LOG (Dec 31): snapshot before the
+                    # close learners run, then after each stage.
+                    try:
+                        import knob_registry as _kr_sc
+                        _knob_b0 = _kr_sc.snapshot()
+                    except Exception:
+                        _kr_sc = None
+                        _knob_b0 = {}
                     # THE SURVIVABILITY GUARD sees only REAL bookings: the
                     # guard trips on consecutive losses / drawdown measured
                     # from the booked balance, so a skipped or replayed
@@ -12122,6 +12130,10 @@ def contest_light(exchange, cfg):
                             _sgx.record_close(_net, _new_bal)
                         except Exception as _sgx_e:
                             logger.debug("survival guard record failed: %s", _sgx_e)
+                    try:
+                        _knob_b1 = _kr_sc.snapshot() if _kr_sc else {}
+                    except Exception:
+                        _knob_b1 = {}
                     _held_min = ""
                     _buy_age_tr = _age_minutes_from_iso(w.get("added") or w.get("opened_ts"))
                     try:
@@ -12188,6 +12200,10 @@ def contest_light(exchange, cfg):
                     except Exception as _og_exc:
                         logger.debug("overwatch governor refresh skipped: %s",
                                      _og_exc)
+                    try:
+                        _knob_b2 = _kr_sc.snapshot() if _kr_sc else {}
+                    except Exception:
+                        _knob_b2 = {}
                     # ── THE SELF-AUDIT LAYER (user spec, Sep 22): after
                     # every close, count the rule violations the row can
                     # prove, feed tomorrow's guard (>=3 -> x0.85 + the
@@ -12205,6 +12221,23 @@ def contest_light(exchange, cfg):
                                            "adjusts", pair, _aud["violations"])
                     except Exception as _sal_exc:
                         logger.debug("self-audit failed: %s", _sal_exc)
+                    # PER-TRADE KNOB LOG: the scanner close's knob row.
+                    try:
+                        if _kr_sc is not None:
+                            _knob_b3 = _kr_sc.snapshot()
+                            _kr_sc.log_trade(
+                                str(w.get("trade_id") or w.get("racer_trade_id")
+                                    or pair),
+                                {"net": _net, "balance": _new_bal,
+                                 "applied": bool(_applied), "pair": pair},
+                                _knob_b0, _knob_b3,
+                                stages=[("survival_guard", _knob_b0, _knob_b1),
+                                        ("overwatch_refresh_mistake_memory",
+                                         _knob_b1, _knob_b2),
+                                        ("sal_audit", _knob_b2, _knob_b3)],
+                                source="scanner_close")
+                    except Exception as _kr_sc_e:
+                        logger.debug("knob log write failed: %s", _kr_sc_e)
                     # ── THE POST-EXIT SHADOW TRAIL (user spec, Sep 22):
                     # track what the market does after we leave — the
                     # next high, pullback, breakout, liquidity surge —

@@ -105,6 +105,77 @@ def flags():
     return {"paper": True, "sent": False, "phone_push": False}
 
 
+# ── Missing-bar repair (zero-OHLC bars) ───────────────────────────────────
+def _bar_is_missing(o, h, l, c):
+    """True when all four OHLC values are zero or negative."""
+    try:
+        return (float(o) <= 0.0 and float(h) <= 0.0
+                and float(l) <= 0.0 and float(c) <= 0.0)
+    except Exception:
+        return False
+
+
+def _last_valid_close(ci, g, fallback=None):
+    """Last positive, non-missing close at or before global bar g."""
+    C = _META["C"]
+    O = _META["O"]
+    H = _META["H"]
+    L = _META["L"]
+    g = int(g)
+    lo = max(0, g - 5000)
+    for gg in range(g, lo - 1, -1):
+        cc = float(C[ci, gg])
+        if cc > 0.0 and not _bar_is_missing(float(O[ci, gg]), float(H[ci, gg]),
+                                            float(L[ci, gg]), cc):
+            return cc
+    if fallback is not None and float(fallback) > 0.0:
+        return float(fallback)
+    return 1.0
+
+
+def _zero_bar_audit(z, meta):
+    """Per-coin count and log of zero-OHLC bars treated as missing."""
+    import numpy as _np
+    import json as _json
+    O = z["O"]; H = z["H"]; L = z["L"]; C = z["C"]
+    bad = ((O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0))
+    start_ts = int(meta.get("START_TS") or base.START_TS)
+    per_coin = {}
+    log_path = SB / "paper_twin_2026_12_29_zero_bar_skips.jsonl"
+    total = 0
+    try:
+        fh = open(log_path, "w", encoding="utf-8")
+    except Exception:
+        fh = None
+    try:
+        for ci, coin in enumerate(COINS):
+            gs = _np.flatnonzero(bad[ci])
+            n = int(len(gs))
+            if n <= 0:
+                continue
+            total += n
+            ts0 = int(start_ts + int(gs[0]) * 60)
+            ts1 = int(start_ts + int(gs[-1]) * 60)
+            per_coin[coin] = {"count": n, "first_g": int(gs[0]),
+                              "last_g": int(gs[-1]),
+                              "first_ts": ts0, "last_ts": ts1,
+                              "first_utc": iso(ts0), "last_utc": iso(ts1)}
+            if fh is not None:
+                for gg in gs:
+                    gg = int(gg)
+                    t = int(start_ts + gg * 60)
+                    fh.write(_json.dumps({"coin": coin, "ci": ci, "g": gg,
+                                          "ts": t, "utc": iso(t),
+                                          "skipped": True}) + "\n")
+    finally:
+        if fh is not None:
+            fh.close()
+    return {"rule": "O=H=L=C<=0 treated as missing; no stop/target/floor fill at 0; position carried",
+            "total_bars": int(total), "coins_with_missing_bars": len(per_coin),
+            "per_coin": per_coin, "log_file": str(log_path),
+            "log_rows": int(total), "paper": True, "sent": False, "phone_push": False}
+
+
 def now_iso():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -120,6 +191,10 @@ PROVEN_PICK_SEGMENTS_UTC = (
     ("2026-12-17T16:31:00+00:00", "2026-12-29T15:44:31+00:00"),
 )
 PRE_1227_PUSH_TS = int(datetime.fromisoformat("2026-12-27T00:00:00+00:00").timestamp())
+
+# Hold-winner arm (exit mode H): close only when a bar close is strictly above
+# entry plus the 0.40% round-trip cost; no stop-loss sale at a loss.
+HOLD_EXIT_COST_RT = 0.004
 
 
 def _proven_segments():
@@ -1103,9 +1178,12 @@ class TapeExchange:
                 L = self.W["L"][ci, s:e + 1]
                 C = self.W["C"][ci, s:e + 1]
                 V = self.W["V"][ci, s:e + 1]
+                ok = ~((O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0))
+                if not bool(ok.any()):
+                    continue
                 rows.append([(self.start_ts + bb * 3600) * 1000,
-                             float(O[0]), float(H.max()), float(L.min()),
-                             float(C[-1]), float(V.sum())])
+                             float(O[ok][0]), float(H[ok].max()), float(L[ok].min()),
+                             float(C[ok][-1]), float(V[ok].sum())])
             out[ci] = rows
         return out
 
@@ -1115,19 +1193,22 @@ class TapeExchange:
         if self.mode == "bootstrap":
             s = hb * 60
             gi = self.idx_map[s:cur + 1]
-            return [float((self.start_ts + _META["N0"] * 60 + hb * 3600) * 1000),
-                    float(W["O"][ci, gi[0]]), float(W["H"][ci, gi].max()),
-                    float(W["L"][ci, gi].min()), float(W["C"][ci, gi[-1]]),
-                    float(W["V"][ci, gi].sum())]
-        gi = self.base_global + cur
-        s = hb * 60
-        e = gi
-        if e < s:
-            e = s
-        return [float((self.start_ts + hb * 3600) * 1000),
-                float(W["O"][ci, s]), float(W["H"][ci, s:e + 1].max()),
-                float(W["L"][ci, s:e + 1].min()), float(W["C"][ci, e]),
-                float(W["V"][ci, s:e + 1].sum())]
+            ts_ms = float((self.start_ts + _META["N0"] * 60 + hb * 3600) * 1000)
+        else:
+            gi = self.base_global + cur
+            s = hb * 60
+            e = gi
+            if e < s:
+                e = s
+            gi = np.arange(int(s), int(e) + 1, dtype=np.int64)
+            ts_ms = float((self.start_ts + hb * 3600) * 1000)
+        O = W["O"][ci, gi]; H = W["H"][ci, gi]
+        L = W["L"][ci, gi]; C = W["C"][ci, gi]; V = W["V"][ci, gi]
+        ok = ~((O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0))
+        if not bool(ok.any()):
+            return None
+        return [ts_ms, float(O[ok][0]), float(H[ok].max()),
+                float(L[ok].min()), float(C[ok][-1]), float(V[ok].sum())]
 
     def _rows_for_ci(self, ci, cur):
         if self.mode == "bootstrap":
@@ -1145,12 +1226,18 @@ class TapeExchange:
                     s = bb * 60
                     e = min((bb + 1) * 60 - 1, cur)
                     gi = self.idx_map[s:e + 1]
+                    O = self.W["O"][ci, gi]; H = self.W["H"][ci, gi]
+                    L = self.W["L"][ci, gi]; C = self.W["C"][ci, gi]
+                    V = self.W["V"][ci, gi]
+                    ok = ~((O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0))
+                    if not bool(ok.any()):
+                        continue
                     tape_rows.append([float((self.start_ts + _META["N0"] * 60 + bb * 3600) * 1000),
-                                      float(self.W["O"][ci, gi[0]]),
-                                      float(self.W["H"][ci, gi].max()),
-                                      float(self.W["L"][ci, gi].min()),
-                                      float(self.W["C"][ci, gi[-1]]),
-                                      float(self.W["V"][ci, gi].sum())])
+                                      float(O[ok][0]),
+                                      float(H[ok].max()),
+                                      float(L[ok].min()),
+                                      float(C[ok][-1]),
+                                      float(V[ok].sum())])
                 if len(tape_rows) < 199:
                     need = 199 - len(tape_rows)
                     seed_keep = seed[-need:] if need > 0 else []
@@ -1164,7 +1251,10 @@ class TapeExchange:
                 else:
                     base = tape_rows[-199:]
                 self._base_cache[ci] = (hb, base)
-            rows = base[-199:] + [self._hour_row(ci, hb, cur)]
+            hr = self._hour_row(ci, hb, cur)
+            if hr is None:
+                return base[-200:]
+            rows = base[-199:] + [hr]
             return rows[-200:]
         gi = self.base_global + cur
         hb = gi // 60
@@ -1177,12 +1267,18 @@ class TapeExchange:
             for bb in range(lo, hb):
                 s = bb * 60
                 e = (bb + 1) * 60 - 1
+                O = self.W["O"][ci, s:e + 1]; H = self.W["H"][ci, s:e + 1]
+                L = self.W["L"][ci, s:e + 1]; C = self.W["C"][ci, s:e + 1]
+                V = self.W["V"][ci, s:e + 1]
+                ok = ~((O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0))
+                if not bool(ok.any()):
+                    continue
                 tape_rows.append([float((self.start_ts + bb * 3600) * 1000),
-                                  float(self.W["O"][ci, s]),
-                                  float(self.W["H"][ci, s:e + 1].max()),
-                                  float(self.W["L"][ci, s:e + 1].min()),
-                                  float(self.W["C"][ci, e]),
-                                  float(self.W["V"][ci, s:e + 1].sum())])
+                                  float(O[ok][0]),
+                                  float(H[ok].max()),
+                                  float(L[ok].min()),
+                                  float(C[ok][-1]),
+                                  float(V[ok].sum())])
             if len(tape_rows) < 199:
                 pre = self.prehistory.get(ci, [])
                 keep = pre[-(199 - len(tape_rows)):] if len(tape_rows) < 199 else []
@@ -1190,7 +1286,10 @@ class TapeExchange:
             else:
                 base = tape_rows[-199:]
             self._base_cache[ci] = (hb, base)
-        rows = base[-199:] + [self._hour_row(ci, hb, gi)]
+        hr = self._hour_row(ci, hb, gi)
+        if hr is None:
+            return base[-200:]
+        rows = base[-199:] + [hr]
         return rows[-200:]
 
     def trend_key(self, pair):
@@ -1258,9 +1357,12 @@ def _bootstrap_seed_hours():
             L = W["L"][ci, s:e + 1]
             C = W["C"][ci, s:e + 1]
             V = W["V"][ci, s:e + 1]
+            ok = ~((O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0))
+            if not bool(ok.any()):
+                continue
             rows.append([(start_ts + bb * 3600) * 1000,
-                         float(O[0]), float(H.max()), float(L.min()),
-                         float(C[-1]), float(V.sum())])
+                         float(O[ok][0]), float(H[ok].max()), float(L[ok].min()),
+                         float(C[ok][-1]), float(V[ok].sum())])
         out[ci] = rows
     return out
 
@@ -1279,10 +1381,37 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     os.environ["SCOUT_CONSOLE_STATE"] = os.path.join(tmp_root, "console_state.json")
     os.environ["SCOUT_TRADE_OPEN_FILE"] = os.path.join(tmp_root, "trade_open.json")
     os.environ["SCOUT_PUSH_SENT_FILE"] = os.path.join(tmp_root, "push_sent.json")
-    os.environ["SCOUT_CONTEST_ACCOUNT_FILE"] = os.path.join(tmp_root, "contest_account.json")
-    os.environ["SCOUT_CONTEST_TRADES_FILE"] = os.path.join(tmp_root, "contest_trades.json")
     os.environ["SCOUT_DB_PATH"] = str(LIVE_DB)
     os.environ["SCOUT_REGIME_LOG"] = os.path.join(tmp_root, "regime_log.jsonl")
+    # TWIN RUN STATE (Dec 31): a caller may give one persistent per-run
+    # learner state folder through SCOUT_TWIN_STATE_DIR; otherwise each
+    # worker keeps its own temp folder. Never the live learner files.
+    _state_root = os.environ.get("SCOUT_TWIN_STATE_DIR") or tmp_root
+    os.environ["SCOUT_TWIN_STATE_DIR"] = _state_root
+    os.environ["SCOUT_CONTEST_ACCOUNT_FILE"] = os.path.join(_state_root, "contest_account.json")
+    os.environ["SCOUT_CONTEST_TRADES_FILE"] = os.path.join(_state_root, "contest_trades.json")
+    os.environ["SCOUT_LIVE_TRADES_FILE"] = os.path.join(_state_root, "live_trades.json")
+    os.environ["SCOUT_OVERWATCH_STATE"] = os.path.join(_state_root, "overwatch_state.json")
+    os.environ["SCOUT_OVERWATCH_LEARNING"] = os.path.join(_state_root, "overwatch_learning.json")
+    os.environ["SCOUT_HINDSIGHT_LOG"] = os.path.join(_state_root, "overwatch_hindsight.jsonl")
+    os.environ["SCOUT_HINDSIGHT_STATE"] = os.path.join(_state_root, "overwatch_state.json")
+    os.environ["SCOUT_HINDSIGHT_CURSOR"] = os.path.join(_state_root, "overwatch_hindsight_cursor.json")
+    os.environ["SCOUT_PROFIT_GUARD_STATE"] = os.path.join(_state_root, "profit_guard_state.json")
+    os.environ["SCOUT_META_STATE"] = os.path.join(_state_root, "meta_layers_state.json")
+    os.environ["SCOUT_DISCIPLINE_STATE"] = os.path.join(_state_root, "discipline_state.json")
+    os.environ["SCOUT_DISCIPLINE_SUPPRESSIONS"] = os.path.join(_state_root, "popup_suppressions.jsonl")
+    os.environ["SCOUT_DISCIPLINE_VOICE"] = os.path.join(_state_root, "voice_log.jsonl")
+    os.environ["SCOUT_SURVIVAL_GUARD_STATE"] = os.path.join(_state_root, "survival_guard_state.json")
+    os.environ["SCOUT_GATE_LEARNING_STATE"] = os.path.join(_state_root, "overwatch_gate_learning.json")
+    os.environ["SCOUT_GATE_DECISIONS"] = os.path.join(_state_root, "overwatch_gate_decisions.jsonl")
+    os.environ["SCOUT_GATE_RULES"] = os.path.join(_state_root, "overwatch_gate_rules.json")
+    os.environ["SCOUT_CLIMB_RULES"] = os.path.join(_state_root, "climb_rules.json")
+    os.environ["SCOUT_GATE_TELEMETRY"] = os.path.join(_state_root, "gate_telemetry.jsonl")
+    os.environ["SCOUT_GATE_LEDGERS"] = os.path.join(_state_root, "popup_suppressions.jsonl")
+    os.environ["SCOUT_AUTO_ADJUST_DIR"] = os.path.join(_state_root, "auto_adjust")
+    os.environ["SCOUT_KNOB_LOG"] = os.path.join(_state_root, "knob_log.jsonl")
+    os.environ["SCOUT_POPUPS_FILE"] = os.path.join(_state_root, "popups.jsonl")
+    os.environ["SCOUT_COMBO_SCOREBOARD"] = os.path.join(_state_root, "contest_combo_scoreboard.json")
     _TMP = tmp_root
     W = {}
     global _SHM
@@ -1324,6 +1453,7 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     }
     _META["champion_schedule_ts"] = [int(w.get("ts") or 0)
                                      for w in _META["champion_schedule"]]
+    _META["state_dir"] = _state_root
     sys.path.insert(0, str(LIVE))
     import racer_live as rl
     import background_scanner as bs
@@ -1468,6 +1598,15 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     # contest_account read-only guard: load_state returns a neutral temp/isolated
     # account only when live racer calls it for unused line defaults.
     def safe_load_state():
+        # The twin's own account file (temp folder), never the live one.
+        try:
+            path = os.environ.get("SCOUT_CONTEST_ACCOUNT_FILE")
+            if path:
+                doc = json.loads(Path(path).read_text(encoding="utf-8"))
+                if isinstance(doc, dict) and doc.get("current_balance") is not None:
+                    return doc
+        except Exception:
+            pass
         return {"tier": 1000, "contest_size": 1000.0,
                 "current_balance": 1000.0, "phase": "CONTEST"}
     ca.load_state = safe_load_state
@@ -1529,6 +1668,23 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     _META["rl"] = rl
     _META["bs"] = bs
     _META["r6"] = r6
+    # TWIN LEARNER CHAIN (Dec 31): the live learner modules with twin state.
+    try:
+        import twin_learners as _tl
+        _tl.install()
+        _META["tl"] = _tl
+        # READ-BACK (Dec 31): start from the exact learner files live reads
+        # (Overwatch knobs, mistake memory, guard, gate rules, combo).
+        _rb = _tl.read_back(base_setting)
+        _META["profiles"] = _rb["profiles"]
+        _META["learner_state"] = _rb["learner_state"]
+        _META["carry_guard_state"] = _rb.get("survival_guard") or {}
+        _META["carry_profiles"] = json.loads(json.dumps(
+            _rb["profiles"], default=str))
+        _META["carry_learner_files"] = _tl.capture_state_files()
+        _META["profile_history"] = []
+    except Exception:
+        _META["tl"] = None
 
 
 def _reset_temp_run():
@@ -1609,11 +1765,72 @@ def _r6_empty():
         return {"stop_streak": 0, "paused": False, "paper_picks": []}
 
 
+def _reset_learner_state():
+    """Start a contest attempt from the run's carried learner state.
+
+    The carry snapshot is the learner state read at worker start (the
+    previous run's output). Nothing live is read or written.
+    """
+    try:
+        _TWIN_CAD["last_ts"] = None
+    except Exception:
+        pass
+    tl = _META.get("tl")
+    if tl is not None:
+        try:
+            tl.restore_state_files(_META.get("carry_learner_files") or {})
+            rb = tl.read_back(_META["sett"])
+            _META["profiles"] = rb["profiles"]
+            _META["learner_state"] = rb["learner_state"]
+            _META["carry_guard_state"] = rb.get("survival_guard") or {}
+        except Exception:
+            pass
+        try:
+            tl.reset()
+        except Exception:
+            pass
+        return
+    for name in ("contest_account.json", "contest_trades.json",
+                 "overwatch_state.json", "overwatch_learning.json",
+                 "overwatch_hindsight.jsonl", "overwatch_hindsight_cursor.json",
+                 "profit_guard_state.json", "meta_layers_state.json",
+                 "discipline_state.json", "popup_suppressions.jsonl",
+                 "voice_log.jsonl", "survival_guard_state.json",
+                 "overwatch_gate_learning.json", "overwatch_gate_decisions.jsonl",
+                 "overwatch_gate_rules.json", "climb_rules.json",
+                 "gate_telemetry.jsonl", "knob_log.jsonl", "popups.jsonl",
+                 "contest_combo_scoreboard.json"):
+        p = Path(_TMP) / name
+        try:
+            p.unlink()
+        except OSError:
+            pass
+
+
 def _new_racer_state(P):
     st = _init_racer_state()
     st["_cash"] = float(P)
     st["_picks_track"] = {}
     _reset_temp_run()
+    _reset_learner_state()
+    tl = _META.get("tl")
+    if tl is not None:
+        try:
+            tl.init_account(float(P), float(P))
+            rb = tl.read_back(_META["sett"])
+            _META["profiles"] = rb["profiles"]
+            _META["learner_state"] = rb["learner_state"]
+            _META["carry_guard_state"] = rb.get("survival_guard") or {}
+        except Exception:
+            pass
+        gs = _META.get("carry_guard_state") or {}
+        if isinstance(gs, dict) and gs:
+            st["_sg_state"] = json.loads(json.dumps(gs, default=str))
+    else:
+        try:
+            tl = None
+        except Exception:
+            pass
     _write_r6_state(_r6_empty())
     _META["bs"]._TRADE_OPEN.clear()
     return st
@@ -1747,6 +1964,10 @@ def _tick_paper_picks(st, j, idx_map, base_global, ts_base):
         if ci is None:
             continue
         key = (dbp, pid)
+        g_chk = _global_of(j, idx_map, base_global)
+        if _bar_is_missing(float(_META["O"][ci, g_chk]), float(_META["H"][ci, g_chk]),
+                           float(_META["L"][ci, g_chk]), float(_META["C"][ci, g_chk])):
+            continue
         if key not in track:
             # Pick created at current minute: live tick reads DB from picked_ts
             # inclusive, so seed with the current bar's high/low.
@@ -1865,7 +2086,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                     bar = (ts_bar, float(_META["O"][ci, g]), float(_META["H"][ci, g]),
                            float(_META["L"][ci, g]), float(_META["C"][ci, g]),
                            float(_META["V"][ci, g]))
-                    if float(bar[2]) >= float(cp.get("trigger_px") or 0.0):
+                    if _bar_is_missing(bar[1], bar[2], bar[3], bar[4]):
+                        counters["zero_bar_entries_skipped"] = counters.get("zero_bar_entries_skipped", 0) + 1
+                    elif float(bar[2]) >= float(cp.get("trigger_px") or 0.0):
                         st["_champ_pending"] = None
                         ok = rl._open_position(st, dict(cp), bar, cfg, profile,
                                                tier_key, tier, account, spreads, now)
@@ -1878,6 +2101,14 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                                 _cp_pos["_source"] = "champion"
                                 _cp_pos["_cash_before"] = float(st["_cash"])
                                 _cp_doc = cp.get("champion") or {}
+                                try:
+                                    _META["tl"].note_entry(
+                                        now, _cp_pos["pair"],
+                                        float(_cp_pos.get("entry_price") or 0.0),
+                                        float(_cp_doc.get("confidence") or 0.0),
+                                        _cp_pos.get("goal"))
+                                except Exception:
+                                    pass
                                 _cp_pos["_champ_coin"] = _pair_db_simple(_cp_pos["pair"])
                                 _cp_pos["_champ_source"] = str(_cp_doc.get("source") or "")
                                 _cp_pos["_champ_score"] = float(cp.get("champion_score") or 0.0)
@@ -1921,6 +2152,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
             bar = (ts_bar, float(_META["O"][ci, g]), float(_META["H"][ci, g]),
                    float(_META["L"][ci, g]), float(_META["C"][ci, g]),
                    float(_META["V"][ci, g]))
+            if _bar_is_missing(bar[1], bar[2], bar[3], bar[4]):
+                counters["zero_bar_entries_skipped"] = counters.get("zero_bar_entries_skipped", 0) + 1
+                continue
             _sig_px = float(sig_px)
             _fill_px = float(bar[4])  # real bar close, never the signal price
             _ph = _twin_placeholder_sig(_sig_px, _fill_px)
@@ -1943,6 +2177,13 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                     _pos["entry_fill_source"] = "bar_close"
                     _pos["_source"] = "push"
                     _pos["_cash_before"] = float(st["_cash"])
+                    try:
+                        _META["tl"].note_entry(
+                            now, _pos["pair"],
+                            float(_pos.get("entry_price") or 0.0),
+                            float(strength or 0.0), _pos.get("goal"))
+                    except Exception:
+                        pass
                     if _ph:
                         _pos["placeholder_signal_price"] = True
                         counters["placeholder_price_entries"] = counters.get("placeholder_price_entries", 0) + 1
@@ -1965,6 +2206,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
             _rbar = (ts_bar, float(_META["O"][_rci, g]), float(_META["H"][_rci, g]),
                      float(_META["L"][_rci, g]), float(_META["C"][_rci, g]),
                      float(_META["V"][_rci, g]))
+            if _bar_is_missing(_rbar[1], _rbar[2], _rbar[3], _rbar[4]):
+                counters["zero_bar_entries_skipped"] = counters.get("zero_bar_entries_skipped", 0) + 1
+                continue
             _rsig_px = float(_rpx)
             _rfill_px = float(_rbar[4])  # real bar close, never the signal price
             _rph = _twin_placeholder_sig(_rsig_px, _rfill_px)
@@ -1985,6 +2229,13 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 _rpos["entry_fill_source"] = "bar_close"
                 _rpos["_source"] = "racer"
                 _rpos["_cash_before"] = float(st["_cash"])
+                try:
+                    _META["tl"].note_entry(
+                        now, _rpos["pair"],
+                        float(_rpos.get("entry_price") or 0.0),
+                        float(_rstg or 0.0), _rpos.get("goal"))
+                except Exception:
+                    pass
                 if _rph:
                     _rpos["placeholder_signal_price"] = True
                     counters["placeholder_price_entries"] = counters.get("placeholder_price_entries", 0) + 1
@@ -2039,6 +2290,10 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 same_pend = isinstance(cp, dict) and str(cp.get("pair") or "") == dbp
                 if not same_open and not same_pend:
                     c_cl = float(_META["C"][ci, g])
+                    if _bar_is_missing(float(_META["O"][ci, g]), float(_META["H"][ci, g]),
+                                       float(_META["L"][ci, g]), c_cl):
+                        counters["zero_bar_entries_skipped"] = counters.get("zero_bar_entries_skipped", 0) + 1
+                        return entered
                     c_entry = float(champ.get("entry_price") or c_cl)
                     champ_doc = {k: champ.get(k) for k in
                                  ("pair", "source", "confidence", "entry_price",
@@ -2102,6 +2357,12 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     l = float(_META["L"][ci, g]); cl = float(_META["C"][ci, g])
     vol = float(_META["V"][ci, g])
     ts_bar = int(ts_base + int(j) * 60)
+    if _bar_is_missing(o, h, l, cl):
+        # Missing bar: carry the position. Never fill stop/floor/target at 0.
+        counters["zero_bars_skipped"] = counters.get("zero_bars_skipped", 0) + 1
+        _zkey = "zero_bars_skipped_" + str(COINS[ci])
+        counters[_zkey] = counters.get(_zkey, 0) + 1
+        return None
     now = float(ts_bar + 60)
     entry = float(pos["entry_price"])
     N = float(pos["notional"])
@@ -2111,6 +2372,9 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     src = str(pos.get("_source") or "push")
     mode = str(_META.get("exit_mode") or "A")
     if mode == "B":
+        skip_noop = False
+    if mode == "H":
+        # Mode H has its own exact skip scan and never uses the live stop path.
         skip_noop = False
     pset = rl._pos_setting(pos, sett)
     if mode == "C" and src == "champion":
@@ -2123,6 +2387,9 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     stop_before = float(pos.get("stop_px") or entry * (1.0 - stop_frac))
     if mode == "B":
         stop_before = entry * 0.95
+    if mode == "H":
+        # No stop loss: the contest floor check below is always armed.
+        stop_before = -1.0
     if skip_noop and not pos.get("stay_close"):
         # Exact no-op bar skip: call live _advance_open only when a live
         # branch or model boundary can change on this bar.
@@ -2261,6 +2528,18 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
                 forced_fill = 0.5 * entry * 1.01 + 0.5 * float(forced_fill)
             st["open"] = []
             pos["close_kind"] = forced_kind
+    elif mode == "H":
+        # Hold-winner rule: no stop loss that sells at a loss, no hold clock
+        # and no trend sell. Hold until a bar close is strictly above entry
+        # plus the 0.40% round-trip cost, then close at that close. The
+        # contest floor above still ends the attempt at the $970 death line.
+        pos["high_px"] = max(float(pos.get("high_px") or entry), h)
+        pos["last_bar_ts"] = ts_bar
+        if cl > entry * (1.0 + HOLD_EXIT_COST_RT):
+            forced_kind = "hold_green"
+            forced_fill = cl
+            st["open"] = []
+            pos["close_kind"] = forced_kind
     else:
         rl._advance_open(st, pset, bars_by_pair, ts_bar, now,
                          push_figure=float(_META["tier"].get("push_usd") or 0.1),
@@ -2292,8 +2571,60 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
             fill = cl
         cash = eq_at(fill)
         st["_cash"] = cash
+        # PER-TRADE KNOB LOG: snapshot before the close learners run.
+        try:
+            import knob_registry as _kr_tw
+            _knob_before = _kr_tw.snapshot()
+        except Exception:
+            _knob_before = None
         _twin_guard_record_close(st, P, cash - _twin_cash_before_close,
                                  cash, now)
+        # TWIN LEARNER CHAIN: same learners as live, same order.
+        try:
+            _tl = _META.get("tl")
+            if _tl is not None:
+                _gp = pset.get("goal")
+                _tl.after_close(
+                    ts=now, trade_id=str(pos.get("trade_id") or ""),
+                    pair=str(pos.get("pair") or ""),
+                    entry=entry, exit_px=fill, size=N,
+                    net=cash - _twin_cash_before_close, cash=cash, P=P,
+                    closed_by=kind,
+                    goal_pct=(float(_gp) * 100.0 if _gp is not None else None),
+                    peak=float(pos.get("high_px") or entry),
+                    guard_state=st.get("_sg_state"), before=_knob_before,
+                    counters=counters)
+                # READ-BACK (Dec 31): rebuild the four regime profiles from
+                # this run's just-written learner files. Live re-reads its
+                # learner files every scan; the twin now does the same.
+                _old_prof = _META.get("profiles") or {}
+                _rb = _tl.read_back(_META["sett"])
+                _new_prof = _rb["profiles"]
+                _META["profiles"] = _new_prof
+                _META["learner_state"] = _rb["learner_state"]
+                _META["carry_guard_state"] = _rb.get("survival_guard") or {}
+                _changed = {}
+                for _reg in _new_prof:
+                    _a = _old_prof.get(_reg) or {}
+                    _b = _new_prof.get(_reg) or {}
+                    if _a != _b:
+                        _changed[_reg] = {
+                            "goal": [(_a.get("goal")), (_b.get("goal"))],
+                            "mv": [((_a.get("params") or {}).get("mv")),
+                                   ((_b.get("params") or {}).get("mv"))],
+                            "size_frac": [(_a.get("size_frac")),
+                                          (_b.get("size_frac"))],
+                            "learner": [_a.get("learner"),
+                                        _b.get("learner")],
+                        }
+                if _changed:
+                    counters["profile_updates"] = (
+                        counters.get("profile_updates", 0) + 1)
+                    _hist = _META.setdefault("profile_history", [])
+                    if len(_hist) < 100:
+                        _hist.append({"ts": now, "changed": _changed})
+        except Exception:
+            pass
         _source_close_stats(pos, cash)
         counters[f"exits_{kind}"] = counters.get(f"exits_{kind}", 0) + 1
         counters["trades"] = counters.get("trades", 0) + 1
@@ -2390,7 +2721,9 @@ def _try_skip_open_b(st, j, end_j, idx_map, base_global, ts_base, counters):
         return j
     Hs = _META["H"][ci, gs]
     Ls = _META["L"][ci, gs]
-    ok = (Hs >= entry * 1.01) | (Ls <= entry * 0.95)
+    Os = _META["O"][ci, gs]; Cs = _META["C"][ci, gs]
+    miss = (Os <= 0.0) & (Hs <= 0.0) & (Ls <= 0.0) & (Cs <= 0.0)
+    ok = (Hs >= entry * 1.01) | (Ls <= entry * 0.95) | miss
     hit = np.flatnonzero(ok)
     if len(hit):
         found = int(j) + int(hit[0])
@@ -2421,33 +2754,42 @@ def _try_skip_open(st, j, end_j, idx_map, base_global, ts_base, ex, counters):
     cash = float(st["_cash"])
     half = float(_META["half"].get(COINS[ci], 0.0016925))
     pset = _META["rl"]._pos_setting(pos, _META["sett"])
+    mode_skip = str(_META.get("exit_mode") or "A")
     stop_frac = float(pset.get("stop") or 0.05)
     stop_px = float(pos.get("stop_px") or entry * (1.0 - stop_frac))
     goal = pset.get("goal")
     goal = float(goal) if goal is not None else None
     stay = bool(pos.get("stay_close"))
+    if mode_skip == "H":
+        stay = False
     floor = float(_META["floor"])
     target = float(_META["target"])
     floor_px = entry * (1.0 + half + (floor - cash) / N) / (1.0 - half)
     target_px = entry * (1.0 + half + (target - cash) / N) / (1.0 - half)
+    green_px = entry * (1.0 + HOLD_EXIT_COST_RT)
     low_lvl = max(stop_px, floor_px)
+    if mode_skip == "H":
+        low_lvl = floor_px
     hi_lvl = target_px  # upper bound is only for comparison below
     hi_candidates = []
-    if not stay and goal is not None and goal > 0:
-        hi_candidates.append(entry * (1.0 + goal))
-    if not pos.get("be_stop"):
-        hi_candidates.append(entry * 1.025)
-    if not pos.get("buy_push_queued"):
-        push_fig = float(_META["tier"].get("push_usd") or 0.1)
-        try:
-            _rt = -float(_META["rl"]._net_pnl_at(entry, entry, N, pos["pair"])) / N
-        except Exception:
-            _rt = 2.0 * half
-        hi_candidates.append(entry * (1.0 + _rt + push_fig / N))
-    hi_lvl = min(hi_candidates) if hi_candidates else float("inf")
-    # hold clock (only non-stay trades use it)
+    if mode_skip == "H":
+        hi_lvl = float("inf")
+    else:
+        if not stay and goal is not None and goal > 0:
+            hi_candidates.append(entry * (1.0 + goal))
+        if not pos.get("be_stop"):
+            hi_candidates.append(entry * 1.025)
+        if not pos.get("buy_push_queued"):
+            push_fig = float(_META["tier"].get("push_usd") or 0.1)
+            try:
+                _rt = -float(_META["rl"]._net_pnl_at(entry, entry, N, pos["pair"])) / N
+            except Exception:
+                _rt = 2.0 * half
+            hi_candidates.append(entry * (1.0 + _rt + push_fig / N))
+        hi_lvl = min(hi_candidates) if hi_candidates else float("inf")
+    # hold clock (only non-stay trades use it; mode H has no hold clock)
     hold_j = end_j
-    if not stay:
+    if mode_skip != "H" and not stay:
         hold_min = int(pset.get("hold") or 720)
         t_hit = int(pos.get("entry_ts") or 0) + hold_min * 60
         hold_j = int((t_hit - int(ts_base)) // 60)
@@ -2469,7 +2811,13 @@ def _try_skip_open(st, j, end_j, idx_map, base_global, ts_base, ex, counters):
             gi = np.arange(int(base_global) + k, int(base_global) + e, dtype=np.int64)
         O = _META["O"][ci, gi]; H = _META["H"][ci, gi]
         L = _META["L"][ci, gi]; C = _META["C"][ci, gi]
-        bad = (L <= low_lvl) | (H >= hi_lvl) | (C >= target_px)
+        miss = (O <= 0.0) & (H <= 0.0) & (L <= 0.0) & (C <= 0.0)
+        if mode_skip == "H":
+            # Mode H exits only on a close strictly above entry + 0.40% or on
+            # the contest floor; there is no stop, hold clock or trend exit.
+            bad = (L <= low_lvl) | (C > green_px) | miss
+        else:
+            bad = (L <= low_lvl) | (H >= hi_lvl) | (C >= target_px) | miss
         idx_bad = int(np.argmax(bad)) if bad.any() else -1
         if stay:
             if arr is None:
@@ -2510,6 +2858,40 @@ def _try_skip_open(st, j, end_j, idx_map, base_global, ts_base, ex, counters):
     return found
 
 
+_TWIN_CAD = {"last_ts": None}
+
+
+def _twin_cadence(st, ex, counters, ts_now, j=None, idx_map=None,
+                  base_global=None):
+    """Run the simulated-time learner cadence due up to ts_now."""
+    tl = _META.get("tl")
+    if tl is None:
+        return
+    last = _TWIN_CAD.get("last_ts")
+    ts_from = float(last) if last is not None else float(ts_now) - 60.0
+    unreal = 0.0
+    try:
+        if st.get("open") and j is not None:
+            pos = st["open"][0]
+            ci = CI[_pair_db_simple(pos["pair"])]
+            g = _global_of(j, idx_map, base_global)
+            cl = float(_META["C"][ci, g])
+            en = float(pos["entry_price"])
+            N = float(pos["notional"])
+            hf = float(_META["half"].get(COINS[ci], 0.0016925))
+            if en > 0:
+                unreal = N * ((cl / en) * (1.0 - hf) - 1.0 - hf)
+    except Exception:
+        unreal = 0.0
+    try:
+        tl.cadence_between(ts_from, float(ts_now), ex,
+                           float(st.get("_cash") or 0.0), float(_META["P"]),
+                           unrealized=unreal, counters=counters)
+    except Exception:
+        pass
+    _TWIN_CAD["last_ts"] = float(ts_now)
+
+
 def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
                use_events=True, ext_events=None, counters=None,
                allow_trend=True, check_log=None, skip_noop=True):
@@ -2547,6 +2929,9 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
     j = int(start_j)
     end_j = int(end_j)
     while j < end_j:
+        # TWIN LEARNER CADENCE: simulated-time learners on the live clock.
+        _twin_cadence(st, ex, counters, int(ts_base + int(j) * 60) + 60,
+                      j=j, idx_map=idx_map, base_global=base_global)
         # If open, process every minute bar by bar.
         if st.get("open"):
             if str(_META.get("exit_mode") or "A") == "B" and check_log is None:
@@ -2569,6 +2954,15 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
             if check_log is not None:
                 check_log.append(("bar", int(j), res))
             if res and res.get("outcome") in ("target", "loss"):
+                try:
+                    _tl_fc = _META.get("tl")
+                    if _tl_fc is not None:
+                        _tl_fc.finish_contest(
+                            P, float(st["_cash"]),
+                            "passed" if res["outcome"] == "target" else "failed",
+                            ts=int(ts_base + int(j) * 60) + 60)
+                except Exception:
+                    pass
                 return {"outcome": res["outcome"], "end_idx": int(j),
                         "balance": float(st["_cash"]), "counters": counters}
             if not st.get("open"):
@@ -2652,6 +3046,9 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
         ci = CI[_pair_db_simple(pos["pair"])]
         gi = _global_of(max(start_j, end_j - 1), idx_map, base_global)
         cl = float(_META["C"][ci, gi])
+        if _bar_is_missing(float(_META["O"][ci, gi]), float(_META["H"][ci, gi]),
+                           float(_META["L"][ci, gi]), cl):
+            cl = _last_valid_close(ci, gi, fallback=float(pos.get("entry_price") or 0.0))
         half = float(_META["half"].get(COINS[ci], 0.0016925))
         entry = float(pos["entry_price"]); N = float(pos["notional"])
         cash = cash + N * ((cl / entry) * (1.0 - half) - 1.0 - half)
@@ -3254,7 +3651,9 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
             now = float(ts_bar + 60)
             reg = regimes[(j // 180) % 4] if regime_cycle else \
                 _META["regime_by_g"].get(int(g), "CHOP_RANGE")
-            profile = profiles[reg]
+            profile = ((_META.get("profiles") or {}).get(reg)
+                       or (_META.get("profiles") or {}).get("CHOP_RANGE")
+                       or profiles[reg])
             sit_out = bool(profile.get("regime_sit_out"))
             # exits first (live)
             if st.get("open"):
@@ -3263,6 +3662,15 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                 log.append(("bar", int(j), res))
                 if res and res.get("outcome") in ("target", "loss"):
                     # contest reset (same as twin engine)
+                    try:
+                        _tl_fc = _META.get("tl")
+                        if _tl_fc is not None:
+                            _tl_fc.finish_contest(
+                                P, float(st.get("_cash") or 0.0),
+                                "passed" if res.get("outcome") == "target" else "failed",
+                                ts=int(ts_bar) + 60)
+                    except Exception:
+                        pass
                     st = _new_racer_state(P)
                     counters["resets"] = counters.get("resets", 0) + 1
             # Pushes on this bar use the live gate and the push bar price.
@@ -3423,6 +3831,15 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                                     counters, allow_trend=True)
             log.append(("bar", int(j), res))
             if res and res.get("outcome") in ("target", "loss"):
+                try:
+                    _tl_fc = _META.get("tl")
+                    if _tl_fc is not None:
+                        _tl_fc.finish_contest(
+                            P, float(st.get("_cash") or 0.0),
+                            "passed" if res.get("outcome") == "target" else "failed",
+                            ts=int(ts_bar) + 60)
+                except Exception:
+                    pass
                 st = _new_racer_state(P)
                 counters["resets"] = counters.get("resets", 0) + 1
         # entries from precomputed event map using the SAME regime cycle
@@ -4389,7 +4806,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             cushion_frac = 0.40
     cushion_frac = float(cushion_frac)
     exit_mode = str(exit_mode or os.environ.get("TWIN_EXIT_MODE", "A")).upper()
-    if exit_mode not in ("A", "B", "C", "D", "E"):
+    if exit_mode not in ("A", "B", "C", "D", "E", "H"):
         raise RuntimeError(f"bad exit mode: {exit_mode}")
     no_guard = bool(no_guard)
     no_racer_entries = bool(no_racer_entries)
@@ -4707,6 +5124,17 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         for tk in tiers}
     _ph["entry_fill_rule"] = "real 1m bar close for push/racer; placeholder signal price never used as fill"
     summary["placeholder_price_audit"] = _ph
+    try:
+        _zbar = _zero_bar_audit(z, meta)
+    except Exception as _zb_exc:
+        _zbar = {"error": str(_zb_exc)}
+    summary["zero_bar_repair"] = _zbar
+    try:
+        _zbar_skips = {tk: {k: int(v) for k, v in (tier_counters.get(tk) or {}).items()
+                            if str(k).startswith("zero_bars_skipped")} for tk in tiers}
+    except Exception:
+        _zbar_skips = {}
+    summary["zero_bars_skipped_by_tier"] = _zbar_skips
     summary["start_days_run"] = list(start_days)
     summary["starts_per_tier"] = len(start_days)
     for _tk in tiers:
@@ -4722,7 +5150,13 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                 "win_rate_pct": round(100.0 * _win / _trd, 4) if _trd else None,
                 "realized_dollars": round(int(_c.get(f"realized_cents_{_src}", 0)) / 100.0, 2),
             }
+        _closed_trades = int(_c.get("trades", 0))
+        _net_dollars = sum(int(_c.get(f"realized_cents_{_src}", 0))
+                           for _src in ("push", "racer", "champion")) / 100.0
         tier_summaries[_tk].update({
+            "net_dollars_realized": round(_net_dollars, 2),
+            "net_dollars_per_trade": (round(_net_dollars / _closed_trades, 6)
+                                      if _closed_trades else None),
             "entries_total": int(_c.get("entries", 0)),
             "entries_push": int(_c.get("entries_push", 0)),
             "entries_racer": int(_c.get("entries_racer", 0)),
@@ -4767,12 +5201,14 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         "created_at_utc": now_iso(),
         "engine": "paper_twin_2026_12_29 live-Scout twin",
         "exit_mode": exit_mode,
+        "hold_exit_cost_rt": (HOLD_EXIT_COST_RT if exit_mode == "H" else None),
         "exit_variant": {
             "A": "live exit: goal +3.022%, stop -2.671%, hold 1127 min, sizes 25/50/20/5",
             "B": "Dec 16 thrust exit: sell half at +1%, trail second half 2% below peak, stop -5%, hold 720 min",
             "C": "champion quick exit: champion target +1.0%, stop -1.0%, hold 120 min; push/racer live exit",
             "D": "champion size tilt by own running win rate: <40% 0.5x, 40-60% 1.0x, >=60% 1.5x; live exit",
             "E": "champion split trigger on (per-tier wait_min and step_pct above write price); champion exit live; racer and push live exit",
+            "H": "hold-winner: no stop loss at a loss; close on first bar close strictly above entry + 0.40% round-trip cost; contest $970 floor still applies; entries and sizing live",
         }[exit_mode],
         "proven_picks_only": proven_picks_only,
         "proven_gate": {
@@ -4816,6 +5252,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             "stop": os.environ.get("TWIN_STOP_OVERRIDE"),
         },
         "placeholder_price_audit": _ph,
+        "zero_bar_repair": _zbar,
+        "zero_bars_skipped_by_tier": _zbar_skips,
         "no_guard": no_guard,
         "no_racer_entries": no_racer_entries,
         "champ_wait_min_override": champ_wait_min,
@@ -4862,7 +5300,7 @@ def main():
     ap.add_argument("--max-mult", type=int, default=None)
     ap.add_argument("--cushion-frac", type=float, default=None)
     ap.add_argument("--proven-picks-only", action="store_true")
-    ap.add_argument("--exit-mode", default=None, choices=["A", "B", "C", "D", "E"])
+    ap.add_argument("--exit-mode", default=None, choices=["A", "B", "C", "D", "E", "H"])
     ap.add_argument("--no-guard", action="store_true", help="disable twin-local survival guard gate")
     ap.add_argument("--no-racer-entries", action="store_true", help="disable racer entries (push/champion unchanged)")
     ap.add_argument("--champ-wait-min", type=int, default=None, help="override champion split wait_min for all tiers")

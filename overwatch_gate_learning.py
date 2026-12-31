@@ -42,17 +42,28 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-TELEMETRY_PATH = ROOT / "artifacts" / "auto_adjust" / "telemetry.jsonl"
-LEDGER_PATHS = (
-    ROOT / "popup_suppressions.jsonl",
-    ROOT / "popup_suppressions.archive.jsonl",
-)
-OHLCV_PATH = ROOT / "ohlcv_cache.db"
-STATE_PATH = ROOT / "overwatch_gate_learning.json"
-DECISIONS_PATH = ROOT / "overwatch_gate_decisions.jsonl"
-RULES_PATH = ROOT / "overwatch_gate_rules.json"
-CLIMB_RULES_PATH = ROOT / "climb_rules.json"
-CONSOLE_STATE_PATH = ROOT / "console_state.json"
+# Env overrides keep the twin / paper runners inside their own folder;
+# unset = the live files, unchanged.
+TELEMETRY_PATH = Path(os.environ.get("SCOUT_GATE_TELEMETRY")
+                      or (ROOT / "artifacts" / "auto_adjust" / "telemetry.jsonl"))
+_env_ledgers = os.environ.get("SCOUT_GATE_LEDGERS")
+LEDGER_PATHS = (tuple(Path(x) for x in _env_ledgers.split(os.pathsep) if x)
+                if _env_ledgers else (
+                    ROOT / "popup_suppressions.jsonl",
+                    ROOT / "popup_suppressions.archive.jsonl",
+                ))
+OHLCV_PATH = Path(os.environ.get("SCOUT_GATE_OHLCV")
+                  or (ROOT / "ohlcv_cache.db"))
+STATE_PATH = Path(os.environ.get("SCOUT_GATE_LEARNING_STATE")
+                  or (ROOT / "overwatch_gate_learning.json"))
+DECISIONS_PATH = Path(os.environ.get("SCOUT_GATE_DECISIONS")
+                      or (ROOT / "overwatch_gate_decisions.jsonl"))
+RULES_PATH = Path(os.environ.get("SCOUT_GATE_RULES")
+                  or (ROOT / "overwatch_gate_rules.json"))
+CLIMB_RULES_PATH = Path(os.environ.get("SCOUT_CLIMB_RULES")
+                        or (ROOT / "climb_rules.json"))
+CONSOLE_STATE_PATH = Path(os.environ.get("SCOUT_CONSOLE_STATE")
+                          or (ROOT / "console_state.json"))
 
 # ── the weekly bar (documented, one place) ─────────────────────────────
 LOOKBACK_DAYS = 7

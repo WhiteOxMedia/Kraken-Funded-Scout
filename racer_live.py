@@ -1433,6 +1433,26 @@ def _record_contest_close(pos: dict, setting: dict, now: float,
     )
     pos["contest_closed"] = True
     pos["contest_close_balance"] = res.get("balance")
+    # LIVE LEARNING FEED (Dec 31): every racer close feeds the SAME learners
+    # a scanner close feeds — survival guard, Overwatch refresh + mistake
+    # memory, SAL after-close audit — and the per-trade knob log.
+    try:
+        import live_learners as _ll
+        _ll.after_close(
+            trade_id=str(pos.get("trade_id") or ""),
+            pair=pos["pair"],
+            net=(res.get("row") or {}).get("pnl_net"),
+            balance=res.get("balance"),
+            applied=bool(res.get("applied")),
+            row=dict(res.get("row") or {}),
+            watch={"pair": pos["pair"],
+                   "entry": pos.get("entry_price"),
+                   "high": pos.get("high_px"),
+                   "goal_pct": goal_pct},
+            source="racer_live",
+        )
+    except Exception as _ll_exc:
+        logger.debug("racer live learner feed failed: %s", _ll_exc)
     try:
         _rules6.record_exit(
             path="racer", pair=pos["pair"], closed_by=closed_by,

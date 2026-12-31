@@ -18,10 +18,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LOG_PATH = HERE / "overwatch_hindsight.jsonl"
-NUMBER_PATH = HERE / "contest_account.json"
-STATE_PATH = HERE / "overwatch_state.json"
-CURSOR_PATH = HERE / "overwatch_hindsight_cursor.json"
+# Env overrides keep the twin / paper runners inside their own folder;
+# unset = the live files, unchanged.
+LOG_PATH = Path(os.environ.get("SCOUT_HINDSIGHT_LOG")
+                or (HERE / "overwatch_hindsight.jsonl"))
+NUMBER_PATH = Path(os.environ.get("SCOUT_HINDSIGHT_NUMBER")
+                   or os.environ.get("SCOUT_CONTEST_ACCOUNT_FILE")
+                   or (HERE / "contest_account.json"))
+STATE_PATH = Path(os.environ.get("SCOUT_HINDSIGHT_STATE")
+                  or os.environ.get("SCOUT_OVERWATCH_STATE")
+                  or (HERE / "overwatch_state.json"))
+CURSOR_PATH = Path(os.environ.get("SCOUT_HINDSIGHT_CURSOR")
+                   or (HERE / "overwatch_hindsight_cursor.json"))
 GRADE_AFTER_HOURS = 24.0
 NUMBER_NAME = "contest_balance_usd"
 
@@ -46,10 +54,18 @@ def _now_iso(now=None):
     return dt.isoformat()
 
 
+def _hs_path(env_name: str, default_name: str, explicit=None) -> Path:
+    from live_state_guard import resolve_path
+    return resolve_path(env_name, default_name, explicit=explicit)
+
+
 def current_number(number_path=None):
     """Read the live contest balance (the number changes are judged on)."""
     try:
-        doc = json.loads(Path(number_path or NUMBER_PATH).read_text(encoding="utf-8"))
+        target = (Path(number_path) if number_path else
+                  _hs_path("SCOUT_HINDSIGHT_NUMBER",
+                           "contest_account.json", NUMBER_PATH))
+        doc = json.loads(target.read_text(encoding="utf-8"))
         value = doc.get("current_balance")
         return float(value) if value is not None else None
     except Exception:
@@ -154,7 +170,9 @@ def record_change(*, source, reason, changes=None, at=None, number=None,
                   key=None, log_path=None, number_path=None,
                   grade_after_hours=None):
     """Write ONE change line with its reason and the balance before it."""
-    path = Path(log_path or LOG_PATH)
+    path = (Path(log_path) if log_path else
+            _hs_path("SCOUT_HINDSIGHT_LOG", "overwatch_hindsight.jsonl",
+                     LOG_PATH))
     when = _parse_dt(at) if at is not None else datetime.now(timezone.utc)
     if when is None:
         when = datetime.now(timezone.utc)
@@ -195,7 +213,9 @@ def record_change(*, source, reason, changes=None, at=None, number=None,
 def grade_due(*, now=None, log_path=None, number_path=None,
               grade_after_hours=None):
     """Grade due change lines from what the live contest balance did."""
-    path = Path(log_path or LOG_PATH)
+    path = (Path(log_path) if log_path else
+            _hs_path("SCOUT_HINDSIGHT_LOG", "overwatch_hindsight.jsonl",
+                     LOG_PATH))
     now_dt = _parse_dt(now) if now is not None else datetime.now(timezone.utc)
     if now_dt is None:
         now_dt = datetime.now(timezone.utc)
@@ -300,8 +320,12 @@ def sync_micro_adjustments(*, state_path=None, cursor_path=None,
     so older history already graded in overwatch_state.json is not
     re-recorded with a fresh balance.
     """
-    state = Path(state_path or STATE_PATH)
-    cursor = Path(cursor_path or CURSOR_PATH)
+    state = (Path(state_path) if state_path else
+             _hs_path("SCOUT_HINDSIGHT_STATE", "overwatch_state.json",
+                      STATE_PATH))
+    cursor = (Path(cursor_path) if cursor_path else
+              _hs_path("SCOUT_HINDSIGHT_CURSOR",
+                       "overwatch_hindsight_cursor.json", CURSOR_PATH))
     try:
         doc = json.loads(state.read_text(encoding="utf-8"))
         adjustments = doc.get("adjustments") or []

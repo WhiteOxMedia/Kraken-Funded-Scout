@@ -65,7 +65,13 @@ _BTC_CACHE = {"ts": 0.0, "key": None, "res": None}
 
 # ── paths (env overrides keep tests isolated from live files) ────────────
 def _path(env: str, default: str) -> Path:
-    return Path(os.environ.get(env) or (ROOT / default))
+    # Read-only live inputs keep their live path unless an env pins them:
+    # the ohclv cache and the live console switch file (tests rely on the
+    # live switch defaults; rules6 never writes console_state.json).
+    if default in ("ohlcv_cache.db", "console_state.json"):
+        return Path(os.environ.get(env) or (ROOT / default))
+    from live_state_guard import resolve_path
+    return resolve_path(env, default)
 
 
 def console_state_path() -> Path:

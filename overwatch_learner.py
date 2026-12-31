@@ -21,7 +21,8 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-STATE_FILE = Path(__file__).with_name("overwatch_learning.json")
+STATE_FILE = Path(os.environ.get("SCOUT_OVERWATCH_LEARNING")
+                  or Path(__file__).with_name("overwatch_learning.json"))
 SCHEMA = 1
 MIN_EVIDENCE = 3
 PROBATION_MULT = 0.35
@@ -194,18 +195,25 @@ def _fix_text(top, contexts):
             "positive context earn full size back.")
 
 
+def _state_path() -> Path:
+    from live_state_guard import resolve_path
+    return resolve_path("SCOUT_OVERWATCH_LEARNING",
+                        "overwatch_learning.json", explicit=STATE_FILE)
+
+
 def _load():
     try:
-        doc = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        doc = json.loads(_state_path().read_text(encoding="utf-8"))
         return doc if isinstance(doc, dict) else {}
     except (OSError, ValueError, TypeError):
         return {}
 
 
 def _save(doc):
-    tmp = str(STATE_FILE) + f".tmp.{os.getpid()}"
+    target = _state_path()
+    tmp = str(target) + f".tmp.{os.getpid()}"
     Path(tmp).write_text(json.dumps(doc, indent=1), encoding="utf-8")
-    os.replace(tmp, STATE_FILE)
+    os.replace(tmp, target)
 
 
 def refresh(rows, persist=True):

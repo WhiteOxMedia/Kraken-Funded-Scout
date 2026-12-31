@@ -52,7 +52,10 @@ CAPTURE_RATIO_CONF_STEP = 0.5
 CAPTURE_RATIO_SIZE_FLOOR = 0.8
 RESULT_MIN_CLOSES = 3        # closes after a change before it is graded
 ADJUSTMENTS_KEPT = 500       # the state keeps its whole recent history
-STATE_FILE = Path(__file__).with_name("overwatch_state.json")
+# The state path resolves through SCOUT_OVERWATCH_STATE so the twin and the
+# paper runners keep their own state; unset = the live file, unchanged.
+STATE_FILE = Path(os.environ.get("SCOUT_OVERWATCH_STATE")
+                  or Path(__file__).with_name("overwatch_state.json"))
 DEFAULT_STOP_PCT = 2.5
 DEFAULT_GOAL_PCT = 1.9
 
@@ -108,9 +111,16 @@ def _clamp(value, low, high):
     return max(low, min(high, float(value)))
 
 
+def _state_path() -> Path:
+    from live_state_guard import resolve_path
+    return resolve_path("SCOUT_OVERWATCH_STATE", "overwatch_state.json",
+                        explicit=STATE_FILE)
+
+
 def _load_prior(path=None):
     try:
-        doc = json.loads(Path(path or STATE_FILE).read_text(encoding="utf-8"))
+        target = Path(path) if path else _state_path()
+        doc = json.loads(target.read_text(encoding="utf-8"))
         return doc if isinstance(doc, dict) else {}
     except (OSError, ValueError, TypeError):
         return {}
@@ -132,7 +142,7 @@ def _ow_replace(tmp, target):
 
 
 def _save_prior(doc, path=None):
-    target = Path(path or STATE_FILE)
+    target = Path(path) if path else _state_path()
     tmp = str(target) + f".tmp.{os.getpid()}"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1)

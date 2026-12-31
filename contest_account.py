@@ -1227,6 +1227,13 @@ def score_loss_and_restart(tier: int | None = None, *, cause=None,
         _append_history(record)
     else:
         _write_tally()
+    try:
+        import contest_combos as _cc_loss
+        _cc_loss.on_contest_end(cid, "failed",
+                                final_balance=bal, start_balance=start)
+    except Exception:
+        logging.getLogger(__name__).debug("combo end record failed (loss)",
+                                          exc_info=True)
     new = new_contest(tier_n, contest_size=TIERS[tier_n]["start"],
                       reason="loss")
     return {"lost": record, "new": new, "tally": tally()}
@@ -1261,6 +1268,13 @@ def score_and_restart(tier: int | None = None) -> dict:
         "scored_at": _now_iso(),
     }
     _append_history(record)
+    try:
+        import contest_combos as _cc_win
+        _cc_win.on_contest_end(str(s.get("contest_id") or ""), "passed",
+                               final_balance=_bal, start_balance=_start)
+    except Exception:
+        logging.getLogger(__name__).debug("combo end record failed (win)",
+                                          exc_info=True)
     return new_contest(int(tier or s.get("tier") or DEFAULT_TIER),
                        contest_size=float(s["current_balance"]), reason="win")
 
@@ -1417,6 +1431,12 @@ def settle_funded_win(state: dict | None = None,
     except Exception as _ft_exc:
         logging.getLogger(__name__).warning(
             "funded tournament paycheck observe failed: %s", _ft_exc)
+    try:
+        import contest_combos as _cc_pay
+        _cc_pay.record_paycheck(str(s.get("contest_id") or ""), 1)
+    except Exception:
+        logging.getLogger(__name__).debug("combo paycheck record failed",
+                                          exc_info=True)
     return out
 
 
@@ -1461,6 +1481,13 @@ def reanchor_after_win(state: dict | None = None) -> dict:
         "scored_at": _now_iso(),
     }
     _append_history(record)
+    try:
+        import contest_combos as _cc_touch
+        _cc_touch.on_contest_end(str(s.get("contest_id") or ""), "passed",
+                                 final_balance=_bal, start_balance=_start)
+    except Exception:
+        logging.getLogger(__name__).debug("combo end record failed (touch)",
+                                          exc_info=True)
     out = dict(s)
     out["contest_size"] = float(s["current_balance"])
     # THE MARK RESETS WITH THE WINDOW: the new contest starts at the balance
@@ -1637,6 +1664,14 @@ def new_contest(tier: int, contest_size: float | None = None, *,
         pass  # the watch panel would still show the ghost card -- tappable SOLD
     _remember_selection(s)
     _observer_mark(s, [])
+    # CONTEST COMBO ROTATION (Dec 31): record the starting knob combo and
+    # seed its values into the Overwatch state for this contest.
+    try:
+        import contest_combos as _cc_new
+        _cc_new.on_new_contest(s, reason=reason)
+    except Exception:
+        logging.getLogger(__name__).debug("contest combo record failed",
+                                          exc_info=True)
     return s
 
 

@@ -29,6 +29,8 @@ PAPER_ACCOUNT = OUT / "paper_account.json"
 PAPER_LEDGER = OUT / "paper_trades.jsonl"
 PAPER_EVENTS = OUT / "paper_events.jsonl"
 PAPER_STATUS = OUT / "status.json"
+PAPER_CLOSES = OUT / "contest_trades.jsonl"
+PAPER_KNOB_LOG = OUT / "knob_log.jsonl"
 PAPER_SNAPSHOT = OUT / "rule_snapshot.json"
 PAPER_SUSPEND = OUT / "paper_suspend.json"
 PAPER_PUSH_SENT = OUT / "push_sent.json"
@@ -174,6 +176,44 @@ def _setup() -> None:
     os.environ["SCOUT_RACER_LOG_FILE"] = str(PAPER_LOG)
     os.environ["SCOUT_RACER_HB_FILE"] = str(PAPER_HB)
     os.environ["SCOUT_PUSH_SENT_FILE"] = str(PAPER_PUSH_SENT)
+    # LEARNER + RULES6 ISOLATION (Dec 31): the paper runner used to read the
+    # live rules6 and survival-guard files and wrote no learner state at all.
+    # Every state path now points inside paper_forward/rule71/.
+    os.environ["SCOUT_RULES6_STATE"] = str(OUT / "contest_rules6_state.json")
+    os.environ["SCOUT_RULES6_JOURNAL"] = str(OUT / "contest_rules6_journal.jsonl")
+    os.environ["SCOUT_CONTEST_WATCH_FILE"] = str(OUT / "contest_watch.json")
+    os.environ["SCOUT_TRADE_OPEN_FILE"] = str(OUT / "trade_open.json")
+    os.environ["SCOUT_CONSOLE_STATE"] = str(OUT / "console_state.json")
+    os.environ["SCOUT_SURVIVAL_GUARD_STATE"] = str(OUT / "survival_guard_state.json")
+    os.environ["SCOUT_OVERWATCH_STATE"] = str(OUT / "overwatch_state.json")
+    os.environ["SCOUT_OVERWATCH_LEARNING"] = str(OUT / "overwatch_learning.json")
+    os.environ["SCOUT_HINDSIGHT_LOG"] = str(OUT / "overwatch_hindsight.jsonl")
+    os.environ["SCOUT_HINDSIGHT_CURSOR"] = str(OUT / "overwatch_hindsight_cursor.json")
+    os.environ["SCOUT_PROFIT_GUARD_STATE"] = str(OUT / "profit_guard_state.json")
+    os.environ["SCOUT_META_STATE"] = str(OUT / "meta_layers_state.json")
+    os.environ["SCOUT_DISCIPLINE_STATE"] = str(OUT / "discipline_state.json")
+    os.environ["SCOUT_DISCIPLINE_SUPPRESSIONS"] = str(OUT / "popup_suppressions.jsonl")
+    os.environ["SCOUT_DISCIPLINE_VOICE"] = str(OUT / "voice_log.jsonl")
+    os.environ["SCOUT_GATE_LEARNING_STATE"] = str(OUT / "overwatch_gate_learning.json")
+    os.environ["SCOUT_GATE_DECISIONS"] = str(OUT / "overwatch_gate_decisions.jsonl")
+    os.environ["SCOUT_GATE_RULES"] = str(OUT / "overwatch_gate_rules.json")
+    os.environ["SCOUT_CLIMB_RULES"] = str(OUT / "climb_rules.json")
+    os.environ["SCOUT_GATE_TELEMETRY"] = str(OUT / "gate_telemetry.jsonl")
+    os.environ["SCOUT_GATE_LEDGERS"] = str(OUT / "popup_suppressions.jsonl")
+    os.environ["SCOUT_AUTO_ADJUST_DIR"] = str(OUT / "auto_adjust")
+    os.environ["SCOUT_KNOB_LOG"] = str(PAPER_KNOB_LOG)
+    os.environ["SCOUT_LIVE_TRADES_FILE"] = str(PAPER_CLOSES)
+    os.environ["SCOUT_CONTEST_TRADES_FILE"] = str(PAPER_CLOSES)
+    os.environ["SCOUT_POPUPS_FILE"] = str(OUT / "popups.jsonl")
+    # modules imported before _setup keep their frozen paths: re-pin them
+    ca.STATE_FILE = PAPER_ACCOUNT
+    ca.TRADES_FILE = PAPER_CLOSES
+    gl.STATE_PATH = OUT / "overwatch_gate_learning.json"
+    gl.DECISIONS_PATH = OUT / "overwatch_gate_decisions.jsonl"
+    gl.RULES_PATH = OUT / "overwatch_gate_rules.json"
+    gl.TELEMETRY_PATH = OUT / "gate_telemetry.jsonl"
+    gl.LEDGER_PATHS = (OUT / "popup_suppressions.jsonl",)
+    gl.CLIMB_RULES_PATH = OUT / "climb_rules.json"
     if not PAPER_SUSPEND.exists():
         _write_json(PAPER_SUSPEND, {
             "suspended": False,
@@ -294,7 +334,7 @@ def _paper_record_entry(pos: dict, setting: dict) -> None:
 
 def _paper_record_close(pos: dict, setting: dict, now: float,
                         closed_by: str) -> None:
-    del setting  # signature matches racer_live._record_contest_close
+    setting = setting if isinstance(setting, dict) else {}
     if pos.get("contest_closed"):
         return
     legs = pos.get("exit_legs") or []
@@ -348,6 +388,35 @@ def _paper_record_close(pos: dict, setting: dict, now: float,
     }
     _append_jsonl(PAPER_EVENTS, row)
     _append_jsonl(PAPER_LEDGER, row)
+    # RECORD ITS OWN CLOSE + FEED THE SAME LEARNERS AS LIVE (Dec 31).
+    close_row = {
+        "sold_at": _iso(now), "pair": pos.get("pair"), "entry": entry,
+        "exit": round(exit_px, 10), "size": notional,
+        "pnl_net": round(float(net), 6), "balance_after": round(balance, 6),
+        "applied": True, "closed_by": f"racer_{closed_by}",
+        "exit_reason": f"rule71 paper close ({closed_by})",
+        "goal_pct": (float(setting.get("goal")) * 100.0
+                     if isinstance(setting, dict) and setting.get("goal") is not None
+                     else pos.get("goal_pct")),
+        "source": "rule71_paper",
+    }
+    try:
+        _append_jsonl(PAPER_CLOSES, close_row)
+    except OSError:
+        pass
+    try:
+        import live_learners as _ll
+        _ll.after_close(
+            trade_id=str(pos.get("trade_id") or ""),
+            pair=str(pos.get("pair") or ""), net=float(net),
+            balance=round(balance, 6), applied=True, row=close_row,
+            watch={"pair": pos.get("pair"), "entry": entry,
+                   "high": pos.get("high_px"),
+                   "goal_pct": close_row.get("goal_pct")},
+            source="rule71_paper", contest_size=balance,
+            knob_log_path=PAPER_KNOB_LOG)
+    except Exception as _ll_exc:
+        logging.getLogger().debug("rule71 learner feed failed: %s", _ll_exc)
     pos["contest_closed"] = True
     pos["contest_close_balance"] = round(balance, 6)
     logging.getLogger().info(

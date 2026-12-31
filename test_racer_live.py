@@ -40,6 +40,30 @@ else:
 (_TD / "contest_trades.jsonl").write_text("", encoding="utf-8")
 os.environ["SCOUT_CONTEST_ACCOUNT_FILE"] = str(_TD / "contest_account.json")
 os.environ["SCOUT_CONTEST_TRADES_FILE"] = str(_TD / "contest_trades.jsonl")
+# Dec 31: racer closes now feed the live learners (survival guard, Overwatch
+# refresh + mistake memory, SAL audit, knob log) and the trade feed; pin every
+# learner state file and the feed ledgers to the test folder.
+os.environ["SCOUT_LIVE_TRADES_FILE"] = str(_TD / "live_trades.jsonl")
+os.environ["SCOUT_OVERWATCH_STATE"] = str(_TD / "overwatch_state.json")
+os.environ["SCOUT_OVERWATCH_LEARNING"] = str(_TD / "overwatch_learning.json")
+os.environ["SCOUT_HINDSIGHT_LOG"] = str(_TD / "overwatch_hindsight.jsonl")
+os.environ["SCOUT_HINDSIGHT_CURSOR"] = str(_TD / "overwatch_hindsight_cursor.json")
+os.environ["SCOUT_HINDSIGHT_NUMBER"] = str(_TD / "contest_account.json")
+os.environ["SCOUT_PROFIT_GUARD_STATE"] = str(_TD / "profit_guard_state.json")
+os.environ["SCOUT_META_STATE"] = str(_TD / "meta_layers_state.json")
+os.environ["SCOUT_DISCIPLINE_STATE"] = str(_TD / "discipline_state.json")
+os.environ["SCOUT_DISCIPLINE_SUPPRESSIONS"] = str(_TD / "popup_suppressions.jsonl")
+os.environ["SCOUT_DISCIPLINE_VOICE"] = str(_TD / "voice_log.jsonl")
+os.environ["SCOUT_SURVIVAL_GUARD_STATE"] = str(_TD / "survival_guard_state.json")
+os.environ["SCOUT_GATE_LEARNING_STATE"] = str(_TD / "overwatch_gate_learning.json")
+os.environ["SCOUT_GATE_DECISIONS"] = str(_TD / "overwatch_gate_decisions.jsonl")
+os.environ["SCOUT_GATE_RULES"] = str(_TD / "overwatch_gate_rules.json")
+os.environ["SCOUT_CLIMB_RULES"] = str(_TD / "climb_rules.json")
+os.environ["SCOUT_GATE_TELEMETRY"] = str(_TD / "gate_telemetry.jsonl")
+os.environ["SCOUT_AUTO_ADJUST_DIR"] = str(_TD / "auto_adjust")
+os.environ["SCOUT_KNOB_LOG"] = str(_TD / "knob_log.jsonl")
+os.environ["SCOUT_RULES6_STATE"] = str(_TD / "contest_rules6_state.json")
+os.environ["SCOUT_RULES6_JOURNAL"] = str(_TD / "contest_rules6_journal.jsonl")
 
 import racer_live as rl
 
