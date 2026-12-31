@@ -55,7 +55,12 @@ LEDGERS = {
 # Lazily-written ledgers: a reader creates them on first use, so their
 # ABSENCE is the healthy shape until the machinery first fires. A finding
 # only when present-but-corrupt (check_ledgers) — never for missing.
-EXPECTED_ABSENT = set()
+EXPECTED_ABSENT = {
+    # execution_tiers writes this only when a gate fires (blacklist, slippage
+    # strike, scale-in queue). Missing means no gates fired; full_audit and
+    # ready_check already treat FileNotFoundError as clean.
+    "execution_state.json",
+}
 
 _pid_cache = {}
 _cmdline_cache = {}
