@@ -55,9 +55,14 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 MST = ZoneInfo("America/Denver")
-STATE_FILE = Path(__file__).parent / "discipline_state.json"
-SUPPRESSION_FILE = Path(__file__).parent / "popup_suppressions.jsonl"
-VOICE_FILE = Path(__file__).parent / "voice_log.jsonl"
+# State paths resolve through env overrides so the twin and paper runners
+# keep their own learner state; unset = the live files, unchanged.
+STATE_FILE = Path(os.environ.get("SCOUT_DISCIPLINE_STATE")
+                  or (Path(__file__).parent / "discipline_state.json"))
+SUPPRESSION_FILE = Path(os.environ.get("SCOUT_DISCIPLINE_SUPPRESSIONS")
+                        or (Path(__file__).parent / "popup_suppressions.jsonl"))
+VOICE_FILE = Path(os.environ.get("SCOUT_DISCIPLINE_VOICE")
+                  or (Path(__file__).parent / "voice_log.jsonl"))
 
 
 def _read_trade_rows(trades_file=None) -> list[dict]:

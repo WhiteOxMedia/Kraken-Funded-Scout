@@ -781,6 +781,9 @@ def _state_file() -> Path:
     sf = globals().get("STATE_FILE")
     if sf is not None:
         return Path(sf)          # an explicit pin (the LIVE probes) wins
+    env = os.environ.get("SCOUT_PROFIT_GUARD_STATE")
+    if env:
+        return Path(env)         # the twin / paper runner's own state
     return ROOT / "profit_guard_state.json"   # resolved NOW, not at import
 
 
@@ -963,6 +966,16 @@ def self_adjust(now: datetime | None = None) -> dict | None:
     # every night, and the 2-day freshness check could never expire.
     if not res.get("readable") or res.get("carried_from"):
         return None    # nothing freshly computed — try again next cycle, no stamp
+    # ONE STEP PER UPDATE (Dec 31): the daily self-adjust moves the guard
+    # factor by at most 0.10 and never leaves its hard rails (0.5 .. 2.0).
+    try:
+        import knob_registry as _kr_pg
+        _prev_f = st.get("factor")
+        _prev_f = float(_prev_f) if isinstance(_prev_f, (int, float)) else 1.0
+        res["factor"] = _kr_pg.enforce_step(
+            "profit_guard.factor", _prev_f, res["factor"])
+    except Exception:
+        pass
     row = {"adjusted_on": today, "factor": res["factor"], "parts": {
         k: res.get(k) for k in ("env", "disc_mod", "mlt_corr", "vol_mod",
                                 "asset_mem", "funding_mod", "decay_mod")},

@@ -52,7 +52,10 @@ CAPTURE_RATIO_CONF_STEP = 0.5
 CAPTURE_RATIO_SIZE_FLOOR = 0.8
 RESULT_MIN_CLOSES = 3        # closes after a change before it is graded
 ADJUSTMENTS_KEPT = 500       # the state keeps its whole recent history
-STATE_FILE = Path(__file__).with_name("overwatch_state.json")
+# The state path resolves through SCOUT_OVERWATCH_STATE so the twin and the
+# paper runners keep their own state; unset = the live file, unchanged.
+STATE_FILE = Path(os.environ.get("SCOUT_OVERWATCH_STATE")
+                  or Path(__file__).with_name("overwatch_state.json"))
 DEFAULT_STOP_PCT = 2.5
 DEFAULT_GOAL_PCT = 1.9
 

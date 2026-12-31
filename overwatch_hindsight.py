@@ -18,10 +18,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LOG_PATH = HERE / "overwatch_hindsight.jsonl"
-NUMBER_PATH = HERE / "contest_account.json"
-STATE_PATH = HERE / "overwatch_state.json"
-CURSOR_PATH = HERE / "overwatch_hindsight_cursor.json"
+# Env overrides keep the twin / paper runners inside their own folder;
+# unset = the live files, unchanged.
+LOG_PATH = Path(os.environ.get("SCOUT_HINDSIGHT_LOG")
+                or (HERE / "overwatch_hindsight.jsonl"))
+NUMBER_PATH = Path(os.environ.get("SCOUT_HINDSIGHT_NUMBER")
+                   or os.environ.get("SCOUT_CONTEST_ACCOUNT_FILE")
+                   or (HERE / "contest_account.json"))
+STATE_PATH = Path(os.environ.get("SCOUT_HINDSIGHT_STATE")
+                  or os.environ.get("SCOUT_OVERWATCH_STATE")
+                  or (HERE / "overwatch_state.json"))
+CURSOR_PATH = Path(os.environ.get("SCOUT_HINDSIGHT_CURSOR")
+                   or (HERE / "overwatch_hindsight_cursor.json"))
 GRADE_AFTER_HOURS = 24.0
 NUMBER_NAME = "contest_balance_usd"
 

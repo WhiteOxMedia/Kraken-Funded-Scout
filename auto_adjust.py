@@ -30,6 +30,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import subprocess
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -62,7 +63,9 @@ def scale_alpha_for_fills(alpha: float, capture_ratio: float) -> float:
     c = max(FILL_CAPTURE_FLOOR, min(1.0, float(capture_ratio or 0.0)))
     return alpha * c
 
-EVIDENCE_DIR = ROOT / "artifacts" / "auto_adjust"
+# Env override keeps twin / paper runner evidence inside their folder.
+EVIDENCE_DIR = Path(os.environ.get("SCOUT_AUTO_ADJUST_DIR")
+                    or (ROOT / "artifacts" / "auto_adjust"))
 
 
 # ── the rule, pure ──────────────────────────────────────────────────

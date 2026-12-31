@@ -21,7 +21,8 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-STATE_FILE = Path(__file__).with_name("overwatch_learning.json")
+STATE_FILE = Path(os.environ.get("SCOUT_OVERWATCH_LEARNING")
+                  or Path(__file__).with_name("overwatch_learning.json"))
 SCHEMA = 1
 MIN_EVIDENCE = 3
 PROBATION_MULT = 0.35

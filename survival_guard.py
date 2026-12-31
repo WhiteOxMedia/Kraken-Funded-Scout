@@ -39,7 +39,10 @@ import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-STATE_FILE = Path(__file__).parent / "survival_guard_state.json"
+# State path resolves through SCOUT_SURVIVAL_GUARD_STATE so the twin and
+# paper runners keep their own guard state; unset = the live file.
+STATE_FILE = Path(os.environ.get("SCOUT_SURVIVAL_GUARD_STATE")
+                  or (Path(__file__).parent / "survival_guard_state.json"))
 STATE_VERSION = 1
 
 # Defaults mirror config.TradingConfig's survival_guard_* fields; config wins
@@ -349,8 +352,17 @@ def _parse(value) -> datetime:
         return _now() - timedelta(days=1)  # unreadable = expired, never a latch
 
 
+def _resolve_path(path):
+    """Resolve the env override at call time (the twin / paper runner's
+    own state); the live default stays the live file."""
+    env = os.environ.get("SCOUT_SURVIVAL_GUARD_STATE")
+    if env and path is STATE_FILE:
+        return Path(env)
+    return path
+
+
 def load_guard(cfg=None, path: Path | None = STATE_FILE) -> Guard:
-    return Guard(cfg=cfg, path=path)
+    return Guard(cfg=cfg, path=_resolve_path(path))
 
 
 def entry_gate(acct: dict | None = None, cfg=None, path: Path | None = STATE_FILE,
@@ -366,6 +378,7 @@ def entry_gate(acct: dict | None = None, cfg=None, path: Path | None = STATE_FIL
             acct = _ca.load_state()
         except Exception:
             acct = None
+    path = _resolve_path(path)
     g = guard or load_guard(cfg=cfg, path=path)
     if acct:
         _cid = str(acct.get("contest_id") or "")
@@ -391,6 +404,7 @@ def record_close(net: float, balance: float, contest_size: float | None = None,
             contest_size = float(_ca.load_state()["contest_size"])
         except Exception:
             contest_size = 0.0
+    path = _resolve_path(path)
     g = load_guard(cfg=cfg, path=path)
     try:
         return g.on_trade(net, balance, contest_size, now=now)

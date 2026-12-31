@@ -35,7 +35,10 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-STATE_FILE = ROOT / "meta_layers_state.json"
+# The state path resolves through SCOUT_META_STATE so the twin / paper
+# runners keep their own SAL state; unset = the live file, unchanged.
+STATE_FILE = Path(os.environ.get("SCOUT_META_STATE")
+                  or (ROOT / "meta_layers_state.json"))
 
 # ── dials ────────────────────────────────────────────────────────────────
 MISMATCH_NORMAL = 0.3
@@ -572,16 +575,44 @@ def audit_close(row: dict, watch: dict | None = None,
     # accumulation above stays the >=3 multiplier flip's input).
     if violations > 0:
         _prev_dock = float(st.get("discipline_penalty_extra", 0.0))
-        st["discipline_penalty_extra"] = round(
+        _new_dock = round(
             min(_prev_dock + SAL_PENALTY_WEIGHT * int(violations), 3.0), 3)
+        try:
+            import knob_registry as _kr_ml
+            _new_dock = _kr_ml.enforce_step(
+                "meta.discipline_penalty_extra", _prev_dock, _new_dock)
+        except Exception:
+            pass
+        st["discipline_penalty_extra"] = _new_dock
     if rec["violations"] >= 3:
-        st["sal_adjust"] = SAL_BAD_MULT
+        _prev_sal = float(st.get("sal_adjust", 1.0) or 1.0)
+        _new_sal = SAL_BAD_MULT
+        try:
+            import knob_registry as _kr_ml
+            _new_sal = _kr_ml.enforce_step("meta.sal_adjust", _prev_sal, _new_sal)
+        except Exception:
+            pass
+        st["sal_adjust"] = _new_sal
         st["confidence_dock"] = {"rotation": -1, "tide": -1,
                                  "from": today}
     elif violations == 0:
-        st["sal_adjust"] = SAL_GOOD_MULT
+        _prev_sal = float(st.get("sal_adjust", 1.0) or 1.0)
+        _new_sal = SAL_GOOD_MULT
+        try:
+            import knob_registry as _kr_ml
+            _new_sal = _kr_ml.enforce_step("meta.sal_adjust", _prev_sal, _new_sal)
+        except Exception:
+            pass
+        st["sal_adjust"] = _new_sal
         prev_pen = float(st.get("discipline_penalty_extra", 0.0))
-        st["discipline_penalty_extra"] = round(prev_pen * 0.9, 3)
+        _new_pen = round(prev_pen * 0.9, 3)
+        try:
+            import knob_registry as _kr_ml
+            _new_pen = _kr_ml.enforce_step(
+                "meta.discipline_penalty_extra", prev_pen, _new_pen)
+        except Exception:
+            pass
+        st["discipline_penalty_extra"] = _new_pen
     _save(st)
     return st["sal_last"]
 
