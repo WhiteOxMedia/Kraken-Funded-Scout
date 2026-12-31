@@ -2107,6 +2107,23 @@ def _load_arm_liq(sw):
     return thresholds
 
 
+def _set_arm_choice(choice):
+    """Set the arm switches from the CLI --arm value (env vars are aliases)."""
+    raw = str(choice or "off").strip().lower()
+    mapping = {"off": "", "market": "A", "coin": "B",
+               "liquidity": "C", "combo": "ABC"}
+    if raw not in mapping:
+        raise RuntimeError(f"bad arm choice: {choice}")
+    for _key in ("TWIN_ARM_A", "TWIN_ARM_B", "TWIN_ARM_C"):
+        os.environ.pop(_key, None)
+    _label = mapping[raw]
+    if _label:
+        os.environ["TWIN_ARM"] = _label
+    else:
+        os.environ.pop("TWIN_ARM", None)
+    return raw
+
+
 def _learner_state_knobs(state):
     st = state if isinstance(state, dict) else {}
     ow = dict(st.get("overwatch") or {})
@@ -5676,6 +5693,9 @@ def main():
     ap.add_argument("--exit-mode", default=None, choices=["A", "B", "C", "D", "E", "H"])
     ap.add_argument("--entry", default=None, choices=["push", "popup"],
                     help="entry model: push (default) or popup (pick minute)")
+    ap.add_argument("--arm", default=None,
+                    choices=["off", "market", "coin", "liquidity", "combo"],
+                    help="twin experiment arm (env TWIN_ARM_A/B/C stay aliases)")
     ap.add_argument("--no-guard", action="store_true", help="disable twin-local survival guard gate")
     ap.add_argument("--no-racer-entries", action="store_true", help="disable racer entries (push/champion unchanged)")
     ap.add_argument("--champ-wait-min", type=int, default=None, help="override champion split wait_min for all tiers")
@@ -5688,6 +5708,8 @@ def main():
     ap.add_argument("--compare-json", default=None)
     ap.add_argument("--report", default=None)
     args = ap.parse_args()
+    if args.arm is not None:
+        _set_arm_choice(args.arm)
     if args.build_cache:
         build_cache(entry_model=(args.entry or "push"))
     if args.check:

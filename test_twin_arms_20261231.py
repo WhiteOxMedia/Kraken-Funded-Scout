@@ -213,6 +213,17 @@ def main():
               abs(pos["setting"]["params"]["mv"] - 0.045) < 1e-12,
               pos["setting"])
 
+        # CLI arm mapping keeps env vars as aliases.
+        _clear_arm_env(saved)
+        check("_set_arm_choice combo turns on A, B and C",
+              tw._set_arm_choice("combo") == "combo"
+              and tw._arm_switches()["label"] == "ABC", tw._arm_switches())
+        check("_set_arm_choice off clears all arms",
+              tw._set_arm_choice("off") == "off"
+              and tw._arm_switches()["label"] == "baseline",
+              tw._arm_switches())
+        _clear_arm_env(saved)
+
         # Popup entry events use the pick minute and pick record.
         fake_meta = {"N0": 100, "push_records": [
             {"db": "BTCUSD", "ci": 0, "pick_g": 10, "pick_ts": 1000,
