@@ -66,6 +66,12 @@ PAPER_BOOK_RETIRED = (
     "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h60",
     "watchpath_avax_dip_w15_x2p5_p0p625_g5_s2_h90",
 )
+# One-off two-book forward tracker (paper only).  Its writer,
+# paper_forward_s25_livestack_2026_12_29.py, uses its own tally name instead
+# of paper_forward_<book key>_tally.json, so it is listed here by tally name.
+PAPER_BOOK_EXTRA_TALLIES = (
+    "paper_forward_s25_livestack_2026_12_29_tally.json",
+)
 MST = ZoneInfo("America/Denver")
 
 
@@ -167,7 +173,9 @@ def paper_book_keys(sandbox: Path | None = None) -> tuple[list[str], list[str]]:
 
 def paper_book_expected(sandbox: Path | None = None) -> list[str]:
     keys, _ = paper_book_keys(sandbox)
-    return [f"paper_forward_{k}_tally.json" for k in keys]
+    names = [f"paper_forward_{k}_tally.json" for k in keys]
+    names.extend(PAPER_BOOK_EXTRA_TALLIES)
+    return names
 
 
 def _paper_tally_files(sandbox: Path | None = None) -> list[Path]:
@@ -248,7 +256,8 @@ def build_parts(report: dict | None = None, root: Path = ROOT,
     # may appear on disk.
     found = {p.name for p in _paper_tally_files()}
     keys, source_errors = paper_book_keys()
-    expected = {f"paper_forward_{k}_tally.json" for k in keys}
+    expected = ({f"paper_forward_{k}_tally.json" for k in keys}
+                | set(PAPER_BOOK_EXTRA_TALLIES))
     missing = sorted(expected - found)
     unexpected = sorted(found - expected)
     if not source_errors and not missing and not unexpected:
