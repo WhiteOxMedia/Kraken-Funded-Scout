@@ -1681,6 +1681,7 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         "no_guard": bool(live_consts.get("no_guard")),
         "no_racer_entries": bool(live_consts.get("no_racer_entries")),
         "slot_guard": bool(live_consts.get("slot_guard")),
+        "slot_gap_min": int(live_consts.get("slot_gap_min") or 0),
         "market_rules": bool(live_consts.get("market_rules")),
         "coin_models": dict(live_consts.get("coin_models") or {}),
         "liq_mode": str(live_consts.get("liq_mode") or ""),
@@ -2627,6 +2628,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                         or _META.get("open_limit") or tier.get("slots") or 1))
     _single = _slots <= 1
     _slot_guard = bool(_META.get("slot_guard"))
+    _slot_gap_min = max(0, int(_META.get("slot_gap_min") or 0))
     ts_bar = int(ts_base + int(j) * 60)
 
     def _room():
@@ -2639,21 +2641,28 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
         return s
 
     def _slot_guard_ok(dbp):
-        if not _slot_guard or not (st.get("open") or []):
+        if not (st.get("open") or []):
             return True
         try:
+            _latest = max(int(_p.get("entry_ts") or 0)
+                          for _p in (st.get("open") or []))
+            _gap_req = max(180 if _slot_guard else 0, _slot_gap_min * 60)
+            if _gap_req > 0 and int(ts_bar) - _latest < _gap_req:
+                if _slot_guard and _slot_gap_min * 60 <= 180:
+                    counters["slot_guard_min_gap_skip"] = (
+                        counters.get("slot_guard_min_gap_skip", 0) + 1)
+                else:
+                    counters["slot_gap_min_skip"] = (
+                        counters.get("slot_gap_min_skip", 0) + 1)
+                return False
+            if not _slot_guard:
+                return True
             ck = _coin_guard_key(dbp)
             for _p in st.get("open") or []:
                 if _coin_guard_key(_p.get("pair")) == ck:
                     counters["slot_guard_same_coin_skip"] = (
                         counters.get("slot_guard_same_coin_skip", 0) + 1)
                     return False
-            _latest = max(int(_p.get("entry_ts") or 0)
-                          for _p in (st.get("open") or []))
-            if int(ts_bar) - _latest < 180:
-                counters["slot_guard_min_gap_skip"] = (
-                    counters.get("slot_guard_min_gap_skip", 0) + 1)
-                return False
         except Exception:
             pass
         return True
@@ -2776,7 +2785,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                     elif float(bar[2]) >= float(cp.get("trigger_px") or 0.0):
                         st["_champ_pending"] = None
                         _sg_ok = _slot_guard_ok(dbp)
-                        if not _sg_ok:
+                        if not _sg_ok and _slot_guard:
                             counters["slot_guard_champion_skip"] = (
                                 counters.get("slot_guard_champion_skip", 0) + 1)
                         ok = False
@@ -2840,8 +2849,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
             dbp = COINS[int(ci)]
             disp = _pair_display_from_db(dbp)
             if not _slot_guard_ok(dbp):
-                counters["slot_guard_push_skip"] = (
-                    counters.get("slot_guard_push_skip", 0) + 1)
+                if _slot_guard:
+                    counters["slot_guard_push_skip"] = (
+                        counters.get("slot_guard_push_skip", 0) + 1)
                 continue
             if not rl._cooldown_ok(st, dbp, ts_bar, profile):
                 counters["cooldown_skip"] = counters.get("cooldown_skip", 0) + 1
@@ -2903,8 +2913,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 continue
             _rdbp = COINS[_rci]
             if not _slot_guard_ok(_rdbp):
-                counters["slot_guard_racer_skip"] = (
-                    counters.get("slot_guard_racer_skip", 0) + 1)
+                if _slot_guard:
+                    counters["slot_guard_racer_skip"] = (
+                        counters.get("slot_guard_racer_skip", 0) + 1)
                 continue
             if not rl._cooldown_ok(st, _rdbp, ts_bar, profile):
                 counters["racer_cooldown_skip"] = counters.get("racer_cooldown_skip", 0) + 1
@@ -5004,6 +5015,8 @@ def run_funded_full(tiers, start_days, out_json, exit_mode="A",
             "stop": os.environ.get("TWIN_STOP_OVERRIDE"),
             "slot_guard": str(os.environ.get("TWIN_SLOT_GUARD") or "").strip().lower()
             in ("1", "true", "yes", "on"),
+            "money_cap_usd": os.environ.get("SCOUT_TIER_MONEY_CAP_USD"),
+            "slot_gap_min": os.environ.get("TWIN_SLOT_GAP_MIN"),
         },
         "tiers": list(tiers),
         "start_days_run": list(start_days),
@@ -5584,6 +5597,13 @@ def _live_consts(tier_key, half_by_coin, entry_model=None, learners_on=True):
     # Optional paper-study overrides still win (env only).
     _tc = cfg["tiers"][tier_key]
     _apply_saved_tier_sizing(tier_key, _tc)
+    if str(os.environ.get("SCOUT_TIER_MONEY_CAP_USD") or "").strip():
+        try:
+            _cap_ov = float(os.environ["SCOUT_TIER_MONEY_CAP_USD"])
+            if _cap_ov > 0:
+                _tc["money_cap_usd"] = _cap_ov
+        except (TypeError, ValueError):
+            pass
     if os.environ.get("TWIN_SLOTS_OVERRIDE"):
         _tc["slots"] = int(os.environ["TWIN_SLOTS_OVERRIDE"])
     if os.environ.get("TWIN_SLOT_USD_OVERRIDE"):
@@ -5621,9 +5641,14 @@ def _live_consts(tier_key, half_by_coin, entry_model=None, learners_on=True):
     _liq_thr = _load_arm_liq(_sw) if _sw["C"] else {}
     _slot_guard = str(os.environ.get("TWIN_SLOT_GUARD") or "").strip().lower() in (
         "1", "true", "yes", "on")
+    try:
+        _slot_gap_min = max(0, int(float(os.environ.get("TWIN_SLOT_GAP_MIN") or 0)))
+    except (TypeError, ValueError):
+        _slot_gap_min = 0
     return {"base_setting": setting, "cfg": cfg, "tier_key": tier_key,
             "open_limit": max(1, int(_tc.get("slots") or 1)),
             "slot_guard": bool(_slot_guard),
+            "slot_gap_min": int(_slot_gap_min),
             "N0": int(_META_N0_GLOBAL[0] if "_META_N0_GLOBAL" in globals() else 0),
             "T": T, "E": 0, "tourn_mult": tourn_mult,
             "suspended": susp, "half_by_coin": half_by_coin,
@@ -6938,6 +6963,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             "stop": os.environ.get("TWIN_STOP_OVERRIDE"),
             "slot_guard": str(os.environ.get("TWIN_SLOT_GUARD") or "").strip().lower()
             in ("1", "true", "yes", "on"),
+            "money_cap_usd": os.environ.get("SCOUT_TIER_MONEY_CAP_USD"),
+            "slot_gap_min": os.environ.get("TWIN_SLOT_GAP_MIN"),
         },
         "placeholder_price_audit": _ph,
         "zero_bar_repair": _zbar,
@@ -7026,6 +7053,10 @@ def main():
     ap.add_argument("--slot-guard", action="store_true",
                     help="twin study variant: second slot only on a different coin, "
                          ">=3 min after the last open, combined exposure <= slots x slot size")
+    ap.add_argument("--slot-gap-min", type=int, default=None,
+                    help="twin study variant: second slot only >= N minutes after the last open")
+    ap.add_argument("--money-cap-usd", type=float, default=None,
+                    help="twin study variant: override non-1k combined open exposure cap (USD)")
     ap.add_argument("--no-racer-entries", action="store_true", help="disable racer entries (push/champion unchanged)")
     ap.add_argument("--champ-wait-min", type=int, default=None, help="override champion split wait_min for all tiers")
     ap.add_argument("--champ-step-pct", type=float, default=None, help="override champion split step_pct for all tiers")
@@ -7042,6 +7073,10 @@ def main():
         _set_arm_choice(args.arm)
     if args.slot_guard:
         os.environ["TWIN_SLOT_GUARD"] = "1"
+    if args.slot_gap_min is not None:
+        os.environ["TWIN_SLOT_GAP_MIN"] = str(int(args.slot_gap_min))
+    if args.money_cap_usd is not None:
+        os.environ["SCOUT_TIER_MONEY_CAP_USD"] = str(float(args.money_cap_usd))
     if args.build_cache:
         build_cache(entry_model=(args.entry or "push"))
     if args.check:

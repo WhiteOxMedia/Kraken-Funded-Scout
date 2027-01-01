@@ -214,6 +214,16 @@ def slot_shape_for_tier(tier, path=None, balance=None) -> dict:
     cap = sizing.get("money_cap_usd")
     if cap is None:
         cap = slots * slot_usd
+    # Paper-study dial only: an explicit env cap (USD) applies to non-1k
+    # tiers.  The settled 1k switch shapes are never changed by this dial.
+    _cap_ov = str(os.environ.get("SCOUT_TIER_MONEY_CAP_USD") or "").strip()
+    if _cap_ov:
+        try:
+            _cap_val = float(_cap_ov)
+            if _cap_val > 0:
+                cap = _cap_val
+        except (TypeError, ValueError):
+            pass
     return {"tier": key, "slots": slots, "slot_count": slots,
             "slot_usd": slot_usd, "money_cap_usd": float(cap),
             "max_slots": slots, "spread_cap_pct": SPREAD_CAP_PCT,

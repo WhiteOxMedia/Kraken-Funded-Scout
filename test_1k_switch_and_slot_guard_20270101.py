@@ -307,7 +307,8 @@ def test_twin_1k_uses_switch_balance_and_ticket_sizes(monkeypatch):
 
 # ── Task 2: twin two-slot variant guard, diagnostics, exposure cap ───────
 def _twin_env_events(monkeypatch, events_by_t, nbars=8, slot_guard=False,
-                     balance=10000.0, drop_at=None, spread=None):
+                     balance=10000.0, drop_at=None, spread=None,
+                     slot_gap_min=0):
     import numpy as np
     import background_scanner as bs
     import paper_twin_2026_12_29 as tw
@@ -345,6 +346,7 @@ def _twin_env_events(monkeypatch, events_by_t, nbars=8, slot_guard=False,
         "market_rules": False, "coin_models": {}, "learners_on": False,
         "tl": None, "entry_mode": "live", "exit_mode": "A",
         "open_limit": 2, "slot_guard": bool(slot_guard),
+        "slot_gap_min": int(slot_gap_min),
         "O": O, "H": H, "L": L, "C": C, "V": V,
     }
     monkeypatch.setattr(tw, "_META", meta)
@@ -463,9 +465,56 @@ def test_combined_exposure_cap_clips_second_ticket_never_more_than_slots_times_s
 def test_variant_is_twin_only_flag_and_default_off():
     src = (ROOT / "paper_twin_2026_12_29.py").read_text(encoding="utf-8")
     assert "--slot-guard" in src
-    assert 'TWIN_SLOT_GUARD' in src
+    assert "--slot-gap-min" in src and "--money-cap-usd" in src
+    assert 'TWIN_SLOT_GUARD' in src and 'TWIN_SLOT_GAP_MIN' in src
+    assert 'SCOUT_TIER_MONEY_CAP_USD' in src
     assert '"slot_guard": bool(_slot_guard)' in src
     assert 'if not _slot_guard' in src and '_slot_guard_ok' in src
     # Live open position has no same-coin/3-minute variant gate.
     live = (ROOT / "racer_live.py").read_text(encoding="utf-8")
     assert "slot_guard" not in live
+
+
+def test_money_cap_override_7500_clips_second_ticket_to_2500(monkeypatch):
+    monkeypatch.setenv("SCOUT_TIER_MONEY_CAP_USD", "7500")
+    t10 = _tier("10k", 10000.0)
+    assert t10["slots"] == 2 and t10["slot_usd"] == 5000.0
+    assert t10["money_cap_usd"] == 7500.0
+    # The settled 1k switch shape is not touched by the non-1k study dial.
+    assert ts.one_k_shape(balance=1070.0)["money_cap_usd"] == 1000.0
+
+    s = _cfg()["active_setting"]
+    ts_bar = 1_800_000_000
+    _patch_live(monkeypatch, 10000.0, tier=10000)
+    st = {"open": [{"pair": "BTC/USD", "notional": 5000.0,
+                    "entry_ts": ts_bar - 600}],
+          "coin_last_entry": {}}
+    acc = {"tier": 10000, "current_balance": 10000.0}
+    spreads = {"ETH": {"avg_pct": 0.5}}
+    assert rl._open_position(st, _pending("ETHUSD", ts_bar), _bar(ts_bar), {},
+                             s, "10k", t10, acc, spreads, ts_bar + 60)
+    assert len(st["open"]) == 2
+    assert round(float(st["open"][1]["notional"]), 2) == 2500.0
+    assert round(sum(float(p["notional"]) for p in st["open"]), 2) == 7500.0
+
+
+def test_twin_slot_gap_60_blocks_until_60_minutes_then_opens(monkeypatch):
+    events = {
+        0: [(0, 0.03, 100.0, 0)],
+        59: [(1, 0.03, 100.0, 0)],
+        60: [(1, 0.03, 100.0, 0)],
+    }
+    tw, st = _twin_env_events(monkeypatch, events, nbars=61, slot_gap_min=60)
+    counters = {}
+    ts_base = 1_800_000_000
+    tw._step_flat_entries(st, None, 0, None, 0, ts_base, counters)
+    assert len(st["open"]) == 1
+    tw._step_flat_entries(st, None, 59, None, 0, ts_base, counters)
+    assert len(st["open"]) == 1
+    assert counters.get("slot_gap_min_skip", 0) >= 1
+    tw._step_flat_entries(st, None, 60, None, 0, ts_base, counters)
+    assert len(st["open"]) == 2
+    assert [round(float(p["notional"]), 2) for p in st["open"]] == [5000.0, 5000.0]
+    assert counters.get("overlap_opens") == 1
+    assert counters.get("overlap_open_gap_s_sum") == 3600
+    assert counters.get("max_open_exposure_cents") == 1_000_000
