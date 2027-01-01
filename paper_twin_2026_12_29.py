@@ -198,6 +198,26 @@ PRE_1227_PUSH_TS = int(datetime.fromisoformat("2026-12-27T00:00:00+00:00").times
 # entry plus the 0.40% round-trip cost; no stop-loss sale at a loss.
 HOLD_EXIT_COST_RT = 0.004
 
+# Crash-bid paper mode (Jan 1 2027): port of origin/feat/crash-bid
+# crash_bid/passive_bid_paper.py into the twin. Paper only: no live file,
+# no live order, no live setting.
+CRASH_BID_COINS = ("ADAUSD", "AVAXUSD", "BTCUSD", "ETHUSD", "HYPEUSD",
+                   "NEARUSD", "SOLUSD", "SUIUSD", "TAOUSD", "TRXUSD",
+                   "UNIUSD", "XRPUSD", "ZECUSD")
+# Kraken AssetPairs tick_size, same table as the crash-bid branch.
+CRASH_BID_TICKS = {
+    "ADAUSD": 0.000001, "AVAXUSD": 0.001, "BTCUSD": 0.1, "ETHUSD": 0.01,
+    "HYPEUSD": 0.01, "NEARUSD": 0.0001, "SOLUSD": 0.01, "SUIUSD": 0.0001,
+    "TAOUSD": 0.0001, "TRXUSD": 0.000001, "UNIUSD": 0.0001,
+    "XRPUSD": 0.00001, "ZECUSD": 0.01,
+}
+CRASH_BID_DEFAULTS = {"x_pct": 3.0, "target_pct": 2.0, "hold_min": 480,
+                      "ticket_usd": 100.0}
+# Branch grid reports fees at 0.80% (bot) and 0.40% (contest) round trip.
+# The twin is a contest account: charge the contest 0.40% round trip, half
+# on entry and half on exit.
+CRASH_BID_FEE_RT_PCT = 0.40
+
 
 def _proven_segments():
     out = []
@@ -1453,6 +1473,8 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         "racer_by_t": dict(live_consts.get("racer_by_t") or {}),
         "exit_mode": str(live_consts.get("exit_mode") or "A"),
         "entry_model": str(live_consts.get("entry_model") or "push"),
+        "entry_mode": str(live_consts.get("entry_mode") or "live"),
+        "crash_bid": dict(live_consts.get("crash_bid") or {}),
         "learners_on": bool(live_consts.get("learners_on", True)),
         "no_guard": bool(live_consts.get("no_guard")),
         "no_racer_entries": bool(live_consts.get("no_racer_entries")),
@@ -3743,12 +3765,285 @@ def _twin_cadence(st, ex, counters, ts_now, j=None, idx_map=None,
     _TWIN_CAD["last_ts"] = float(ts_now)
 
 
+# ── CRASH-BID PAPER MODE (Jan 1 2027) ────────────────────────────────────
+# Same rules as origin/feat/crash-bid crash_bid/passive_bid_paper.py.
+
+def _resolve_entry_mode(entry_mode=None):
+    mode = str(entry_mode or os.environ.get("TWIN_ENTRY_MODE", "live")).strip().lower()
+    if mode in ("", "live", "off", "none"):
+        return "live"
+    if mode in ("crash-bid", "crash_bid"):
+        return "crash-bid"
+    raise RuntimeError(f"bad entry mode: {entry_mode}")
+
+
+def _crash_bid_params(x_pct=None, target_pct=None, hold_min=None, ticket_usd=None):
+    d = CRASH_BID_DEFAULTS
+    x = float(d["x_pct"] if x_pct is None else x_pct)
+    t = float(d["target_pct"] if target_pct is None else target_pct)
+    h = int(d["hold_min"] if hold_min is None else hold_min)
+    u = float(d["ticket_usd"] if ticket_usd is None else ticket_usd)
+    if not (x > 0.0):
+        raise RuntimeError(f"bad crash-bid X: {x}")
+    if not (t > 0.0):
+        raise RuntimeError(f"bad crash-bid target: {t}")
+    if not (h >= 1):
+        raise RuntimeError(f"bad crash-bid hold: {h}")
+    if not (u > 0.0):
+        raise RuntimeError(f"bad crash-bid ticket: {u}")
+    return {"x_pct": x, "target_pct": t, "hold_min": h, "ticket_usd": u,
+            "fee_rt_pct": CRASH_BID_FEE_RT_PCT}
+
+
+def _crash_bid_bid(prev_close, x_pct, tick):
+    """Buy limit bid X% below the previous close, rounded down to the tick."""
+    raw = float(prev_close) * (1.0 - float(x_pct) / 100.0)
+    return float(math.floor(raw / float(tick) + 1e-9) * float(tick))
+
+
+def _crash_bid_fill(prev_close, o, h, l, c, x_pct, tick):
+    """Fill price or None. The next minute low must trade at least one tick
+    through the bid (low <= bid - tick); a mere touch does not fill. The buy
+    fills at min(open, bid)."""
+    if _bar_is_missing(o, h, l, c):
+        return None
+    bid = _crash_bid_bid(prev_close, x_pct, tick)
+    tol = 1e-12 * max(1.0, abs(bid))
+    if float(l) <= bid - float(tick) + tol:
+        return float(min(float(o), bid))
+    return None
+
+
+def _run_crash_bid_window(st, start_j, end_j, idx_map, base_global, ts_base,
+                          counters):
+    """Run crash-bid minutes [start_j, end_j) on the twin tape.
+
+    Rule (same as crash_bid/passive_bid_paper.py):
+      * While flat, a buy limit bid rests on every coin at X% below the
+        previous 1-minute close (rounded down to the tick). A fill needs the
+        next minute low to trade at least one tick through the bid; the buy
+        fills at min(open, bid). First fill in coin order is taken; one
+        position at a time.
+      * Fixed ticket size (default $100). Fee 0.40% round trip (contest),
+        half on entry and half on exit.
+      * Sell limit at entry * (1 + target%), checked from the minute after
+        entry, fills at max(open, target). If not hit, sell at the close of
+        the minute `hold` minutes after entry. No stop loss.
+      * The twin contest account rules still apply: +12% pass line and -3%
+        death line on close marks (and the death line on the bar low).
+    """
+    counters = counters if counters is not None else {}
+    cb = _META.get("crash_bid") or {}
+    x_pct = float(cb.get("x_pct", CRASH_BID_DEFAULTS["x_pct"]))
+    target_pct = float(cb.get("target_pct", CRASH_BID_DEFAULTS["target_pct"]))
+    hold_min = int(cb.get("hold_min", CRASH_BID_DEFAULTS["hold_min"]))
+    ticket = float(cb.get("ticket_usd", CRASH_BID_DEFAULTS["ticket_usd"]))
+    fee_half = float(cb.get("fee_rt_pct", CRASH_BID_FEE_RT_PCT)) / 200.0
+    P = float(_META.get("P") or st.get("_cash") or 0.0)
+    floor = float(_META["floor"])
+    target = float(_META["target"])
+    O = _META["O"]; H = _META["H"]; L = _META["L"]; C = _META["C"]
+    coin_ci = [CI[c] for c in CRASH_BID_COINS]
+    ticks = [float(CRASH_BID_TICKS[c]) for c in CRASH_BID_COINS]
+    pairs = [c[:-3] + "/USD" for c in CRASH_BID_COINS]
+    cb_name = {ci: CRASH_BID_COINS[k] for k, ci in enumerate(coin_ci)}
+    ncoin = len(coin_ci)
+    start_j = int(start_j)
+    end_j = int(end_j)
+    cash = float(st.get("_cash") or P)
+    if st.get("open"):
+        pos = st["open"][0]
+    else:
+        pos = None
+        st["open"] = []
+    prev_close = [None] * ncoin
+    g_first = int(_global_of(start_j, idx_map, base_global))
+    g_prev = (int(_global_of(start_j - 1, idx_map, base_global))
+              if start_j > 0 else g_first - 1)
+    for k, ci in enumerate(coin_ci):
+        if g_prev >= 0:
+            oc = float(O[ci, g_prev]); oh = float(H[ci, g_prev])
+            ol = float(L[ci, g_prev]); oc2 = float(C[ci, g_prev])
+            if oc2 > 0.0 and not _bar_is_missing(oc, oh, ol, oc2):
+                prev_close[k] = oc2
+            else:
+                prev_close[k] = _last_valid_close(ci, g_prev, fallback=None)
+
+    def _refresh_prev(g):
+        for k, ci in enumerate(coin_ci):
+            oc = float(O[ci, g]); oh = float(H[ci, g])
+            ol = float(L[ci, g]); oc2 = float(C[ci, g])
+            if oc2 > 0.0 and not _bar_is_missing(oc, oh, ol, oc2):
+                prev_close[k] = oc2
+
+    def _close_trade(px, kind, j):
+        nonlocal pos, cash
+        qty = float(pos["qty"])
+        before = float(pos["_cash_before"])
+        cash = cash + qty * float(px) * (1.0 - fee_half)
+        st["_cash"] = cash
+        st["open"] = []
+        net_cents = int(round((cash - before) * 100.0))
+        if "worst_trade_cents" in counters:
+            counters["worst_trade_cents"] = min(
+                int(counters["worst_trade_cents"]), net_cents)
+        else:
+            counters["worst_trade_cents"] = net_cents
+        counters["trades"] = counters.get("trades", 0) + 1
+        counters["trades_crash_bid"] = counters.get("trades_crash_bid", 0) + 1
+        if net_cents > 0:
+            counters["wins_crash_bid"] = counters.get("wins_crash_bid", 0) + 1
+        counters["realized_cents_crash_bid"] = (
+            counters.get("realized_cents_crash_bid", 0) + net_cents)
+        counters["exits_" + kind] = counters.get("exits_" + kind, 0) + 1
+        pos = None
+
+    j = start_j
+    while j < end_j:
+        g = int(_global_of(j, idx_map, base_global))
+        if pos is not None:
+            ci = int(pos["ci"])
+            o = float(O[ci, g]); h = float(H[ci, g])
+            l = float(L[ci, g]); cl = float(C[ci, g])
+            if _bar_is_missing(o, h, l, cl):
+                counters["zero_bars_skipped"] = counters.get(
+                    "zero_bars_skipped", 0) + 1
+                _zk = "zero_bars_skipped_" + str(cb_name.get(ci, ""))
+                counters[_zk] = counters.get(_zk, 0) + 1
+                j += 1
+                continue
+            entry = float(pos["entry_price"])
+            qty = float(pos["qty"])
+            entry_j = int(pos["entry_j"])
+
+            def eq_at(px):
+                return cash + qty * float(px) * (1.0 - fee_half)
+
+            # contest death line: open gap through the floor
+            if eq_at(o) <= floor + EPS:
+                _close_trade(o, "contest_floor", j)
+                counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+                return {"outcome": "loss", "end_idx": int(j),
+                        "balance": cash, "counters": counters}
+            # death line touched on the bar low
+            floor_px = ((floor - cash) / (qty * (1.0 - fee_half))
+                        if qty > 0 else 0.0)
+            if floor_px > 0.0 and l <= floor_px:
+                _close_trade(min(o, floor_px), "contest_floor", j)
+                counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+                return {"outcome": "loss", "end_idx": int(j),
+                        "balance": cash, "counters": counters}
+            # crash-bid exit, from the minute after entry
+            if j > entry_j:
+                tgt_px = entry * (1.0 + target_pct / 100.0)
+                tol = 1e-12 * max(1.0, abs(tgt_px))
+                if h >= tgt_px - tol:
+                    _close_trade(max(o, tgt_px), "target", j)
+                elif j >= entry_j + hold_min:
+                    _close_trade(cl, "time", j)
+                if pos is None:
+                    if cash >= target - EPS:
+                        counters["passes"] = counters.get("passes", 0) + 1
+                        return {"outcome": "target", "end_idx": int(j),
+                                "balance": cash, "counters": counters}
+                    if (cash <= floor + EPS or
+                            round(cash, 2) <= round(floor, 2) + 1e-9):
+                        counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+                        counters["floor_guard_cents"] = counters.get(
+                            "floor_guard_cents", 0) + 1
+                        return {"outcome": "loss", "end_idx": int(j),
+                                "balance": cash, "counters": counters}
+                    _refresh_prev(g)
+                    j += 1
+                    continue
+            # still open: pass line / death line on the close mark
+            eqc = eq_at(cl)
+            if eqc >= target - EPS:
+                _close_trade(cl, "target_mark", j)
+                counters["passes"] = counters.get("passes", 0) + 1
+                counters["target_marks"] = counters.get("target_marks", 0) + 1
+                return {"outcome": "target", "end_idx": int(j),
+                        "balance": cash, "counters": counters}
+            if eqc <= floor + EPS:
+                _close_trade(cl, "contest_floor", j)
+                counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+                return {"outcome": "loss", "end_idx": int(j),
+                        "balance": cash, "counters": counters}
+            _refresh_prev(g)
+            j += 1
+            continue
+        # flat
+        if (cash <= floor + EPS or
+                round(cash, 2) <= round(floor, 2) + 1e-9):
+            counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+            counters["floor_guard_cents"] = counters.get(
+                "floor_guard_cents", 0) + 1
+            return {"outcome": "loss", "end_idx": int(j),
+                    "balance": cash, "counters": counters}
+        fill_k = -1
+        fill_px = 0.0
+        for k, ci in enumerate(coin_ci):
+            pc = prev_close[k]
+            if pc is None or pc <= 0.0:
+                continue
+            px = _crash_bid_fill(pc, float(O[ci, g]), float(H[ci, g]),
+                                 float(L[ci, g]), float(C[ci, g]),
+                                 x_pct, ticks[k])
+            if px is not None:
+                fill_k = k
+                fill_px = px
+                break
+        if fill_k >= 0:
+            if cash < ticket * (1.0 + fee_half) - 1e-12:
+                counters["crash_bid_insufficient_cash"] = counters.get(
+                    "crash_bid_insufficient_cash", 0) + 1
+            else:
+                before = cash
+                cash = cash - ticket * (1.0 + fee_half)
+                st["_cash"] = cash
+                fill_ci = coin_ci[fill_k]
+                pos = {
+                    "pair": pairs[fill_k], "ci": int(fill_ci),
+                    "entry_price": float(fill_px),
+                    "qty": float(ticket / fill_px),
+                    "notional": float(ticket), "entry_j": int(j),
+                    "entry_ts": int(ts_base + j * 60),
+                    "_cash_before": float(before),
+                    "_source": "crash_bid",
+                    "entry_fill_source": "crash_bid_limit",
+                }
+                st["open"] = [pos]
+                counters["entries"] = counters.get("entries", 0) + 1
+                counters["entries_crash_bid"] = counters.get(
+                    "entries_crash_bid", 0) + 1
+                _ek = "entries_crash_bid_" + CRASH_BID_COINS[fill_k]
+                counters[_ek] = counters.get(_ek, 0) + 1
+        _refresh_prev(g)
+        j += 1
+    # end of window: unresolved; mark an open position at the last close
+    bal = cash
+    if pos is not None:
+        ci = int(pos["ci"])
+        gi = int(_global_of(max(start_j, end_j - 1), idx_map, base_global))
+        cl = float(C[ci, gi])
+        if _bar_is_missing(float(O[ci, gi]), float(H[ci, gi]),
+                           float(L[ci, gi]), cl):
+            cl = _last_valid_close(ci, gi,
+                                   fallback=float(pos.get("entry_price") or 0.0))
+        bal = cash + float(pos["qty"]) * cl * (1.0 - fee_half)
+    return {"outcome": "unresolved", "end_idx": int(end_j) - 1,
+            "balance": bal, "counters": counters}
+
+
 def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
                use_events=True, ext_events=None, counters=None,
                allow_trend=True, check_log=None, skip_noop=True):
     """Run one live-rule window over local minutes [start_j, end_j)."""
-    rl = _META["rl"]
     counters = counters if counters is not None else {}
+    if str(_META.get("entry_mode") or "live") == "crash-bid":
+        return _run_crash_bid_window(st, start_j, end_j, idx_map,
+                                     base_global, ts_base, counters)
+    rl = _META["rl"]
     P = _META["P"]
     ex = TapeExchange(_W, mode=("bootstrap" if idx_map is not None else "real"),
                       idx_map=idx_map, base_global=base_global,
@@ -5806,9 +6101,15 @@ def merge_shards(shard_paths, out_json, report_path=None, compare_json=None):
 def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=None,
              cushion_frac=None, proven_picks_only=None, exit_mode=None, start_days=None,
              no_guard=False, no_racer_entries=False, champ_wait_min=None, champ_step_pct=None,
-             entry_model=None, learners_on=True):
+             entry_model=None, learners_on=True, entry_mode=None,
+             crash_bid_x=None, crash_bid_target=None, crash_bid_hold=None,
+             crash_bid_ticket=None):
     check = _check_gate()
+    entry_mode = _resolve_entry_mode(entry_mode)
     learners_on = bool(learners_on)
+    if entry_mode == "crash-bid":
+        # Crash-bid is a fixed rule; the learner chain is not part of it.
+        learners_on = False
     if learners_on:
         import twin_learners as _tl_pre
         _tl_pre.install()
@@ -5831,6 +6132,11 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     exit_mode = str(exit_mode or os.environ.get("TWIN_EXIT_MODE", "A")).upper()
     if exit_mode not in ("A", "B", "C", "D", "E", "H"):
         raise RuntimeError(f"bad exit mode: {exit_mode}")
+    if entry_mode == "crash-bid" and exit_mode != "A":
+        raise RuntimeError("crash-bid has its own exit; use exit mode A (default) with --entry-mode crash-bid")
+    cb_params = (_crash_bid_params(crash_bid_x, crash_bid_target,
+                                   crash_bid_hold, crash_bid_ticket)
+                 if entry_mode == "crash-bid" else None)
     entry_model = str(entry_model or os.environ.get("TWIN_ENTRY_MODEL", "push")).strip().lower()
     if entry_model not in ("push", "popup"):
         raise RuntimeError(f"bad entry model: {entry_model}")
@@ -5908,6 +6214,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         lc["trend_cache_cap"] = N0
         lc["proven_picks_only"] = proven_picks_only
         lc["exit_mode"] = exit_mode
+        lc["entry_mode"] = entry_mode
+        lc["crash_bid"] = cb_params
         lc["no_guard"] = no_guard
         lc["no_racer_entries"] = no_racer_entries
         lc["champ_wait_min"] = champ_wait_min
@@ -6169,7 +6477,10 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     for _tk in tiers:
         _c = tier_counters.get(_tk, {})
         _src_rows = {}
-        for _src in ("push", "racer", "champion"):
+        _sources = (("push", "racer", "champion", "crash_bid")
+                    if entry_mode == "crash-bid"
+                    else ("push", "racer", "champion"))
+        for _src in _sources:
             _trd = int(_c.get(f"trades_{_src}", 0))
             _win = int(_c.get(f"wins_{_src}", 0))
             _src_rows[_src] = {
@@ -6260,15 +6571,21 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         "learners_close_runs": _lcr,
         "learners_close_errors": _lce,
         "exit_mode": exit_mode,
+        "entry_mode": entry_mode,
+        "crash_bid": cb_params,
         "hold_exit_cost_rt": (HOLD_EXIT_COST_RT if exit_mode == "H" else None),
-        "exit_variant": {
+        "exit_variant": ((
+            "crash-bid: buy limit bid X% below the previous 1m close, fill "
+            "needs low <= bid - 1 tick, buy at min(open, bid), sell limit at "
+            "+target% checked from the next minute, else close at hold "
+            "minutes; no stop; one position at a time; fixed ticket") if entry_mode == "crash-bid" else {
             "A": "live exit: goal +3.022%, stop -2.671%, hold 1127 min, sizes 25/50/20/5",
             "B": "Dec 16 thrust exit: sell half at +1%, trail second half 2% below peak, stop -5%, hold 720 min",
             "C": "champion quick exit: champion target +1.0%, stop -1.0%, hold 120 min; push/racer live exit",
             "D": "champion size tilt by own running win rate: <40% 0.5x, 40-60% 1.0x, >=60% 1.5x; live exit",
             "E": "champion split trigger on (per-tier wait_min and step_pct above write price); champion exit live; racer and push live exit",
             "H": "hold-winner: no stop loss at a loss; close on first bar close strictly above entry + 0.40% round-trip cost; contest $970 floor still applies; entries and sizing live",
-        }[exit_mode],
+        }[exit_mode]),
         "proven_picks_only": proven_picks_only,
         "proven_gate": {
             "enabled": proven_picks_only,
@@ -6341,6 +6658,14 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         },
         **flags(),
     }
+    if entry_mode == "crash-bid":
+        out["one_source_of_truth"] = {
+            "entry_pick": "while flat, a buy limit bid rests on every coin at X% below the previous 1-minute close (tick rounded down); fill needs low <= bid - 1 tick; buy at min(open, bid); first fill in coin order; one position at a time",
+            "size_decision": "fixed ticket size (default $100)",
+            "exit_goal_stop_hold": "sell limit at entry*(1+target%) checked from the next minute (fills at max(open, target)); else close at the close of hold minutes after entry; no stop loss",
+            "contest_account": "same twin contest account: +12% pass line, -3% death line",
+            "modeled_only": "paper fills on 1m bars; contest fee 0.40% round trip charged half on entry and half on exit; no live change",
+        }
     out_json.write_text(json.dumps(out, indent=1), encoding="utf-8")
     if write_report:
         _write_md_report(out, OUT_REPORT)
@@ -6362,6 +6687,16 @@ def main():
     ap.add_argument("--exit-mode", default=None, choices=["A", "B", "C", "D", "E", "H"])
     ap.add_argument("--entry", default=None, choices=["push", "popup"],
                     help="entry model: push (default) or popup (pick minute)")
+    ap.add_argument("--entry-mode", default=None, choices=["live", "crash-bid"],
+                    help="entry mode: live (default) or crash-bid paper mode")
+    ap.add_argument("--crash-bid-x", type=float, default=None,
+                    help="crash-bid buy bid X%% below the previous close (default 3.0)")
+    ap.add_argument("--crash-bid-target", type=float, default=None,
+                    help="crash-bid sell limit target percent (default 2.0)")
+    ap.add_argument("--crash-bid-hold", type=int, default=None,
+                    help="crash-bid time exit minutes after fill (default 480)")
+    ap.add_argument("--crash-bid-ticket", type=float, default=None,
+                    help="crash-bid fixed ticket USD (default 100.0)")
     ap.add_argument("--arm", default=None,
                     choices=["off", "market", "coin", "liquidity", "combo",
                              "tides", "tide", "rotation", "rotate",
@@ -6418,6 +6753,11 @@ def main():
                      exit_mode=args.exit_mode,
                      entry_model=args.entry,
                      learners_on=learners_on,
+                     entry_mode=args.entry_mode,
+                     crash_bid_x=args.crash_bid_x,
+                     crash_bid_target=args.crash_bid_target,
+                     crash_bid_hold=args.crash_bid_hold,
+                     crash_bid_ticket=args.crash_bid_ticket,
                      no_guard=args.no_guard,
                      no_racer_entries=args.no_racer_entries,
                      champ_wait_min=args.champ_wait_min,
