@@ -2707,8 +2707,6 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     except Exception:
         pass
     now = float(ts_bar + 60)
-    if len(st.get("open") or []) >= _slots:
-        return False
     g = _global_of(j, idx_map, base_global)
     events = _META["events_by_t"].get(int(g)) or []
     racer_sigs = [] if _META.get("no_racer_entries") else ((_META.get("racer_by_t") or {}).get(str(int(g))) or [])
