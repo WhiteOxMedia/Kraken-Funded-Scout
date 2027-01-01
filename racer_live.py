@@ -23,7 +23,6 @@ from zoneinfo import ZoneInfo
 import scout_push as sp
 import contest_rules6 as _rules6
 import entry_exit_guards as _guards
-import trendline_exit as _trendline
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "racer_config.json"
@@ -628,37 +627,6 @@ def _bar_at(con: sqlite3.Connection, pair: str, ts: int):
     ).fetchone()
 
 
-def _trendline_rows(con: sqlite3.Connection, pair: str, ts_bar: int,
-                    lookback_bars: int = 500):
-    """1m rows for the trendline exit: up to ts_bar, last lookback_bars 5m."""
-    if con is None:
-        return []
-    lo = int(ts_bar) - int(lookback_bars) * 300
-    return con.execute(
-        "SELECT ts, open, high, low, close FROM ohlcv1m "
-        "WHERE pair=? AND ts>? AND ts<=? ORDER BY ts",
-        (pair, lo, int(ts_bar)),
-    ).fetchall()
-
-
-def _trendline_exit_fire(con: sqlite3.Connection | None, pair: str,
-                         entry_ts: int, ts_bar: int):
-    """Trendline exit seam: fires on a 5m close below line x 0.998.
-
-    Called from _advance_open for each open position.  Returns the break
-    details dict when the 5m candle closing at ts_bar is below the uptrend
-    line's lower zone edge, else None.  The twin patches this seam to read
-    its own tape with the same trendline_exit algorithm.
-    """
-    ts_bar = int(ts_bar)
-    if (ts_bar + 60) % 300 != 0:
-        return None
-    if con is None:
-        return None
-    rows = _trendline_rows(con, pair, ts_bar)
-    return _trendline.trendline_break_on_1m_rows(rows, ts_bar, int(entry_ts))
-
-
 def _last_trade_bar(con: sqlite3.Connection, pair: str, ts: int):
     """Latest real trade bar at or before ts; fall back to any priced bar."""
     row = con.execute(
@@ -1037,7 +1005,7 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
     _stop_txt = (f"{sp.px(_stop_px)} (entry +{_pct(-stop_frac)})"
                  if stop_frac < 0 else
                  f"{sp.px(_stop_px)} (-{_pct(stop_frac)})") if entry else ""
-    if kind in ("stop", "time", "trend", "watch", "trendline"):
+    if kind in ("stop", "time", "trend", "watch"):
         if kind == "stop":
             if stop_frac < 0:
                 word = f"STOP HIT (entry +{_pct(-stop_frac)})"
@@ -1047,12 +1015,9 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
             word = f"HOLD LIMIT {hold_min / 60:g}H ({hold_min} min)"
         elif kind == "watch":
             word = "DEATH-LINE WATCH TRIPPED"
-        elif kind == "trendline":
-            word = "TRENDLINE BREAK (5m close < line x 0.998)"
         else:
             word = "TREND BROKE"
-        head = (f"GET OUT NOW — SELL {c}: {word}"
-                if kind in ("trend", "watch", "trendline")
+        head = (f"GET OUT NOW — SELL {c}: {word}" if kind in ("trend", "watch")
                 else f"SELL {c} NOW — {word}")
         lines = [head, f"Sell 100% of what is left = {_usd(rem_usd)}",
                  f"100% of your remaining position ({_usd(rem_usd)})"]
@@ -1372,10 +1337,6 @@ def _queue_sell_close(state: dict, pos: dict, why: str, last_px: float,
             why_txt = f"the -{_pct(stop_frac)} stop was hit"
     elif kind == "trend":
         why_txt = reason or ("the trend turned — the scanner's trend exit")
-    elif kind == "trendline":
-        why_txt = reason or (
-            "the 5m candle closed below the uptrend line's lower zone edge "
-            "(line x 0.998)")
     elif kind == "watch":
         why_txt = reason or ("the death-line watch tripped — flattening open exposure once")
     else:
@@ -1812,15 +1773,6 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
         time_hit = ts_bar >= int(pos["entry_ts"]) + hold_min * 60
         closed = False
         close_kind = None
-        _tl_fire = None
-        if rem > 1e-9 and (int(ts_bar) + 60) % 300 == 0:
-            try:
-                _tl_fire = _trendline_exit_fire(
-                    con, db_pair, int(pos.get("entry_ts") or 0), int(ts_bar))
-            except Exception as _tl_exc:
-                logger.warning("racer live TRENDLINE EXIT read failed for %s: %s",
-                               pair, _tl_exc)
-                _tl_fire = None
         if rem > 1e-9 and lo <= stop_px:
             pos["remaining_frac"] = rem
             if pos.get("stop_px") and entry and stop_px > entry:
@@ -1850,28 +1802,6 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
             rem = 0.0
             closed = True
             close_kind = "watch"
-        elif rem > 1e-9 and _tl_fire:
-            # TRENDLINE EXIT (Dec 31): a 5m candle closed below the uptrend
-            # line's lower zone edge (line x 0.998).  The whole remaining
-            # position sells through the normal exit path.
-            _tl_edge = _tl_fire.get("edge")
-            _tl_line = _tl_fire.get("line")
-            _tl_close = float(_tl_fire.get("close") or cl)
-            _tl_why = (
-                "the 5m candle closed below the uptrend line's lower zone "
-                f"edge (line x 0.998: close {sp.px(_tl_close)} < "
-                f"{sp.px(_tl_edge) if _tl_edge is not None else 'edge'}"
-                + (f", line {sp.px(_tl_line)}"
-                   if _tl_line is not None else "") + ")")
-            pos["remaining_frac"] = rem
-            _record_exit_leg(pos, rem, cl, "trendline", now)
-            _queue_sell_close(state, pos, "trendline", cl, now, "trendline",
-                              setting=pset, reason=_tl_why)
-            logger.info("racer live TRENDLINE EXIT %s %s — %s",
-                        pair, pos.get("trade_id") or "?", _tl_why)
-            rem = 0.0
-            closed = True
-            close_kind = "trendline"
         elif (rem > 1e-9 and not pos.get("stay_close")
               and goal is not None and hi >= goal_px):
             # GOAL HIT = STAY CLOSE. No sell, no exit leg, no close row:
