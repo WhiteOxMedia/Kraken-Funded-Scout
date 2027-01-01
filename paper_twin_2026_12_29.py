@@ -270,6 +270,181 @@ def load_live_config():
     return cfg
 
 
+# ── FREEZE LIVE DIR (Jan 1 2027) ────────────────────────────────────────
+# Optional --freeze-live-dir: copy the live folder once into a run-owned
+# folder and point the twin path lookup at that copy. Off by default; when
+# off the twin reads the live folder exactly as before.
+LIVE_FREEZE_MARKER = ".freeze_live_dir.json"
+LIVE_FREEZE = {"enabled": False, "copied_at_utc": None,
+               "source_path": None, "copy_path": None}
+_FREEZE_SKIP_EXT = {".db", ".db-wal", ".db-shm", ".tar", ".gz", ".zip",
+                    ".npz", ".npy", ".log", ".out", ".pkl", ".pyc",
+                    ".pid", ".lock", ".sqlite", ".sqlite3", ".bak"}
+_FREEZE_MAX_FILE_BYTES = 32 * 1024 * 1024
+_FREEZE_SANDBOX_ITEMS = ("racer_config.json", "holdout_fresh_freeze.json",
+                         "funded_tournament")
+
+
+def _freeze_skip_file(name):
+    ext = os.path.splitext(str(name))[1].lower()
+    if ext in _FREEZE_SKIP_EXT or ".bak" in str(name):
+        return True
+    # timestamped backup copies like foo.json.2026-12-28
+    return bool(re.search(r"\.\d{4}-\d{2}-\d{2}", str(name)))
+
+
+def _live_freeze_copy_tree(src, dest):
+    """Copy the live folder's code, config and small state files to dest.
+
+    Bulk data (market database, archives, logs, backups) is not copied; the
+    twin reads its tape from the sandbox cache, not from the live database.
+    """
+    src = Path(src)
+    dest = Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    files = 0
+    total = 0
+    for entry in os.scandir(src):
+        name = entry.name
+        if _freeze_skip_file(name):
+            continue
+        if entry.is_file(follow_symlinks=False):
+            try:
+                size = entry.stat().st_size
+            except OSError:
+                continue
+            if size > _FREEZE_MAX_FILE_BYTES:
+                continue
+            shutil.copy2(entry.path, dest / name)
+            files += 1
+            total += size
+        elif entry.is_dir(follow_symlinks=False) and name == "sandbox":
+            for item in _FREEZE_SANDBOX_ITEMS:
+                sp = Path(entry.path) / item
+                if sp.is_file():
+                    try:
+                        size = sp.stat().st_size
+                    except OSError:
+                        continue
+                    if size > _FREEZE_MAX_FILE_BYTES:
+                        continue
+                    (dest / "sandbox").mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(sp, dest / "sandbox" / item)
+                    files += 1
+                    total += size
+                elif sp.is_dir():
+                    shutil.copytree(sp, dest / "sandbox" / item,
+                                    dirs_exist_ok=True)
+                    for _r, _d, _fs in os.walk(sp):
+                        for _f in _fs:
+                            try:
+                                total += os.path.getsize(os.path.join(_r, _f))
+                                files += 1
+                            except OSError:
+                                pass
+    return files, total
+
+
+def _point_twin_at_live_copy(copy_dir, info=None, source=None):
+    """Point the twin path lookup and loaded live modules at the copy."""
+    global LIVE, LIVE_CFG_PATH, LIVE_DB, LIVE_ALERT_TIMES, LIVE_POPUPS
+    old = Path(source or LIVE).resolve()
+    new = Path(copy_dir).resolve()
+    LIVE = new
+    LIVE_CFG_PATH = new / "racer_config.json"
+    LIVE_DB = new / "ohlcv_cache.db"
+    LIVE_ALERT_TIMES = new / "scout_alert_times.jsonl"
+    LIVE_POPUPS = new / "popups.jsonl"
+    os.environ["SCOUT_LIVE_DIR"] = str(new)
+    if not sys.path or sys.path[0] != str(new):
+        sys.path.insert(0, str(new))
+    old_p = str(old)
+    for mod in list(sys.modules.values()):
+        mf = getattr(mod, "__file__", None)
+        if not mf:
+            continue
+        try:
+            if not str(Path(mf).resolve()).startswith(old_p + os.sep):
+                continue
+        except Exception:
+            continue
+        for name, val in list(vars(mod).items()):
+            if not isinstance(val, Path):
+                continue
+            try:
+                sv = str(val.resolve())
+            except Exception:
+                sv = str(val)
+            if sv == old_p:
+                setattr(mod, name, new)
+            elif sv.startswith(old_p + os.sep):
+                setattr(mod, name,
+                        Path(new, os.path.relpath(sv, old_p)))
+    if info is not None:
+        LIVE_FREEZE.update(info)
+
+
+def _freeze_live_dir(freeze_dir=None, source=None):
+    """Copy the live folder once and point the twin path lookup at it.
+
+    A second call reuses the existing copy (marked by
+    LIVE_FREEZE_MARKER); it never re-copies.
+    """
+    if LIVE_FREEZE.get("enabled") and LIVE_FREEZE.get("copy_path"):
+        return dict(LIVE_FREEZE)
+    src = Path(source or scout_paths.live_dir()).resolve()
+    dest = Path(freeze_dir).resolve() if freeze_dir else None
+    if dest is None:
+        env_live = os.environ.get("SCOUT_LIVE_DIR")
+        if env_live:
+            dest = Path(env_live).resolve()
+    if dest is not None:
+        marker = dest / LIVE_FREEZE_MARKER
+        if marker.is_file():
+            try:
+                doc = json.loads(marker.read_text(encoding="utf-8"))
+            except Exception:
+                doc = {}
+            if (doc.get("source_path")
+                    and Path(str(doc["source_path"])).resolve() == src):
+                info = {"enabled": True,
+                        "copied_at_utc": doc.get("copied_at_utc"),
+                        "source_path": str(src),
+                        "copy_path": str(dest),
+                        "files_copied": int(doc.get("files_copied") or 0),
+                        "bytes_copied": int(doc.get("bytes_copied") or 0)}
+                _point_twin_at_live_copy(dest, info, source=src)
+                return dict(info)
+    if dest is None:
+        dest = Path(tempfile.mkdtemp(prefix="paper_twin_live_frozen_"))
+    files, total = _live_freeze_copy_tree(src, dest)
+    info = {"enabled": True,
+            "copied_at_utc": datetime.now(timezone.utc).isoformat(
+                timespec="seconds"),
+            "source_path": str(src),
+            "copy_path": str(dest),
+            "files_copied": int(files),
+            "bytes_copied": int(total)}
+    (dest / LIVE_FREEZE_MARKER).write_text(json.dumps(info, indent=1),
+                                          encoding="utf-8")
+    _point_twin_at_live_copy(dest, info, source=src)
+    return dict(info)
+
+
+def _apply_freeze_live_dir(flag, freeze_dir=None):
+    """Enable the frozen live copy when flag is on; no-op when off."""
+    if not bool(flag):
+        return None
+    return _freeze_live_dir(freeze_dir=freeze_dir)
+
+
+def _freeze_live_dir_json(out, freeze_info):
+    """Add the freeze copy details to a run JSON when the option was on."""
+    if freeze_info is not None:
+        out["freeze_live_dir"] = dict(freeze_info)
+    return out
+
+
 def load_cost_table():
     old = json.loads(OLD_COST_JSON.read_text(encoding="utf-8"))
     table = old["exact_cost_table_used"]
@@ -5590,7 +5765,9 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
              no_guard=False, no_racer_entries=False, champ_wait_min=None, champ_step_pct=None,
              entry_model=None, learners_on=True, entry_mode=None,
              crash_bid_x=None, crash_bid_target=None, crash_bid_hold=None,
-             crash_bid_ticket=None, crash_bid_stop=None):
+             crash_bid_ticket=None, crash_bid_stop=None,
+             freeze_live_dir=False):
+    freeze_info = _apply_freeze_live_dir(freeze_live_dir)
     check = _check_gate()
     entry_mode = _resolve_entry_mode(entry_mode)
     learners_on = bool(learners_on)
@@ -6156,6 +6333,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             "contest_account": "same twin contest account: +12% pass line, -3% death line",
             "modeled_only": "paper fills on 1m bars; contest fee 0.40% round trip charged half on entry and half on exit; no live change",
         }
+    _freeze_live_dir_json(out, freeze_info)
     out_json.write_text(json.dumps(out, indent=1), encoding="utf-8")
     if write_report:
         _write_md_report(out, OUT_REPORT)
@@ -6189,6 +6367,8 @@ def main():
                     help="crash-bid fixed ticket USD (default 100.0)")
     ap.add_argument("--crash-bid-stop", type=float, default=None,
                     help="crash-bid stop percent below entry (default 0.0 = no stop)")
+    ap.add_argument("--freeze-live-dir", action="store_true",
+                    help="copy the live folder once and read that frozen copy for this run")
     ap.add_argument("--arm", default=None,
                     choices=["off", "market", "coin", "liquidity", "combo"],
                     help="twin experiment arm (env TWIN_ARM_A/B/C stay aliases)")
@@ -6249,6 +6429,7 @@ def main():
                      crash_bid_hold=args.crash_bid_hold,
                      crash_bid_ticket=args.crash_bid_ticket,
                      crash_bid_stop=args.crash_bid_stop,
+                     freeze_live_dir=args.freeze_live_dir,
                      no_guard=args.no_guard,
                      no_racer_entries=args.no_racer_entries,
                      champ_wait_min=args.champ_wait_min,
