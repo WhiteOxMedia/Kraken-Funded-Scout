@@ -2100,7 +2100,8 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
     if balance <= 0:
         return False
     # OPEN LIMIT (Jan 1 2027): the tier's saved slot count for THIS balance.
-    # $10k is two $5,000 slots.  $1k is one $700 slot below the switch
+    # The saved tier block holds the approved shape (10k 1x$5,000, 25k
+    # 2x$6,000, 100k 8x$7,500).  $1k is one $700 slot below the switch
     # balance and two $500 slots from it, both able to be open at once.
     tier = _saved_tier_shape(tier_key, tier, balance=balance)
     slots = int(tier.get("slots") or tier.get("n_slots") or 1)
@@ -2374,8 +2375,8 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         logger.warning("racer live contest ticket cap skipped for %s (%s)",
                        display_pair, _tc_exc)
     # COMBINED OPEN EXPOSURE CAP (Jan 1 2027): all slots together never
-    # exceed the tier money cap (two $500 at $1k from the switch, two $5,000
-    # at $10k).  This only shrinks the new ticket to the room left.
+    # exceed the tier money cap (slots x slot size; $1k switch cap $1,000).
+    # This only shrinks the new ticket to the room left.
     try:
         _money_cap = float(tier.get("money_cap_usd")
                            or (slots * float(tier.get("slot_usd") or 0.0)))

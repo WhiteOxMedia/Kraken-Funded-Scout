@@ -1457,7 +1457,7 @@ def _tier_settings_path() -> Path:
 
 
 def _contest_slot_size_usd(acct: dict | None) -> float:
-    """Per-ticket slot size for the account tier ($10k = two $5,000 slots;
+    """Per-ticket slot size for the account tier (from the saved tier block;
     $1k = $700 below the switch balance, $500 from it)."""
     acct = acct or {}
     contest_size = float(acct.get("contest_size") or acct.get("current_balance") or 0.0)

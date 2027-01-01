@@ -165,9 +165,9 @@ def test_missing_10k_block_is_created_from_live_values(tmp_path):
     assert block["worth_floor"] == 0.0
     assert block["floor"] == 9700.0
     assert block["sizing"]["rule"] == "solved_slot"
-    assert block["sizing"]["slots"] == 2
+    assert block["sizing"]["slots"] == 1
     assert block["sizing"]["slot_usd"] == 5000.0
-    assert block["sizing"]["money_cap_usd"] == 10000.0
+    assert block["sizing"]["money_cap_usd"] == 5000.0
     assert block["exit_choice"]["mode"] == "A"
     assert ts.get_block("10k", path=path) == block
 
@@ -226,10 +226,10 @@ def test_committed_10k_block_uses_current_live_values():
     block = doc["blocks"]["10k"]
     assert all(block[k] is True for k in ts.RULE_KEYS)
     assert block["sizing"]["rule"] == "solved_slot"
-    assert block["sizing"]["slots"] == 2
-    assert block["sizing"]["slot_count"] == 2
+    assert block["sizing"]["slots"] == 1
+    assert block["sizing"]["slot_count"] == 1
     assert block["sizing"]["slot_usd"] == 5000.0
-    assert block["sizing"]["money_cap_usd"] == 10000.0
+    assert block["sizing"]["money_cap_usd"] == 5000.0
     assert block["exit_choice"]["mode"] == "A"
     assert block["exit_choice"]["family"] == "thrust"
     assert block["exit_choice"]["goal"] == 0.03022
@@ -239,6 +239,36 @@ def test_committed_10k_block_uses_current_live_values():
     assert block["worth_floor"] == 0.0
     assert block["floor"] == 9700.0
     assert block["set_at"]
+
+
+def test_committed_25k_100k_and_1k_blocks_match_approved_rows():
+    path = ROOT / "console_tier_settings.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    assert doc["blocks"]["25k"]["sizing"]["slots"] == 2
+    assert doc["blocks"]["25k"]["sizing"]["slot_count"] == 2
+    assert doc["blocks"]["25k"]["sizing"]["slot_usd"] == 6000.0
+    assert doc["blocks"]["25k"]["sizing"]["money_cap_usd"] == 12000.0
+    assert doc["blocks"]["100k"]["sizing"]["slots"] == 8
+    assert doc["blocks"]["100k"]["sizing"]["slot_count"] == 8
+    assert doc["blocks"]["100k"]["sizing"]["slot_usd"] == 7500.0
+    assert doc["blocks"]["100k"]["sizing"]["money_cap_usd"] == 60000.0
+    # $1k stays as settled: one $700 below $1,070, two $500 from $1,070.
+    s1 = doc["blocks"]["1k"]["sizing"]
+    assert s1["slots"] == 2 and s1["slot_count"] == 2
+    assert s1["slot_usd"] == 500.0 and s1["money_cap_usd"] == 1000.0
+    assert s1["slot_switch_balance_usd"] == 1070.0
+    low = ts.one_k_shape(balance=1069.99)
+    high = ts.one_k_shape(balance=1070.0)
+    assert low["slots"] == 1 and low["slot_usd"] == 700.0
+    assert high["slots"] == 2 and high["slot_usd"] == 500.0
+    # racer_config.json carries the same live slot shapes.
+    rcfg = json.loads((ROOT / "racer_config.json").read_text(encoding="utf-8"))
+    assert rcfg["tiers"]["10k"]["slots"] == 1
+    assert rcfg["tiers"]["10k"]["slot_usd"] == 5000.0
+    assert rcfg["tiers"]["25k"]["slots"] == 2
+    assert rcfg["tiers"]["25k"]["slot_usd"] == 6000.0
+    assert rcfg["tiers"]["100k"]["slots"] == 8
+    assert rcfg["tiers"]["100k"]["slot_usd"] == 7500.0
 
 
 def test_app_wires_tier_settings_and_readout():
@@ -251,31 +281,46 @@ def test_app_wires_tier_settings_and_readout():
     assert "_slot_usd = _contest_slot_size_usd(_ca_cap)" in src
 
 
-def test_10k_saved_shape_is_two_5000_slots(tmp_path):
+def test_saved_shapes_match_approved_rows_and_seed_without_hand_edits(tmp_path):
     path = tmp_path / "console_tier_settings.json"
-    shape = ts.slot_shape_for_tier("10k", path=ROOT / "console_tier_settings.json")
-    assert shape["slots"] == 2 and shape["slot_count"] == 2
-    assert shape["slot_usd"] == 5000.0
-    assert shape["money_cap_usd"] == 10000.0
-    # A seeded 10k block takes the two-slot shape even when live config says 1.
+    expected = {
+        "10k": (1, 5000.0, 5000.0),
+        "25k": (2, 6000.0, 12000.0),
+        "100k": (8, 7500.0, 60000.0),
+    }
+    for key, (slots, slot_usd, cap) in expected.items():
+        shape = ts.slot_shape_for_tier(key, path=ROOT / "console_tier_settings.json")
+        assert shape["slots"] == slots and shape["slot_count"] == slots
+        assert shape["slot_usd"] == slot_usd
+        assert shape["money_cap_usd"] == cap
+    # A seeded block takes the approved shape even when live config says 1x5000.
     live = _live_state()
     cfg = _racer_cfg()
-    cfg["tiers"]["10k"]["slots"] = 1
-    block, _ = ts.ensure_block("10k", console_state=live, path=path,
-                               racer_config=cfg)
-    assert block["sizing"]["slots"] == 2
-    assert block["sizing"]["slot_usd"] == 5000.0
-    assert block["sizing"]["money_cap_usd"] == 10000.0
+    for key, (slots, slot_usd, cap) in expected.items():
+        cfg["tiers"][key]["slots"] = 1
+        cfg["tiers"][key]["slot_usd"] = 5000
+        block, _ = ts.ensure_block(key, console_state=live, path=path,
+                                   racer_config=cfg)
+        assert block["sizing"]["slots"] == slots
+        assert block["sizing"]["slot_count"] == slots
+        assert block["sizing"]["slot_usd"] == slot_usd
+        assert block["sizing"]["money_cap_usd"] == cap
 
 
-def test_twin_reads_10k_two_slot_saved_shape():
+def test_twin_reads_saved_tier_shapes():
     import paper_twin_2026_12_29 as pt
-    tier = {"start": 10000, "slots": 1, "slot_usd": 5000.0,
-            "size_frac": 0.0}
-    got = pt._apply_saved_tier_sizing("10k", tier)
-    assert got["slots"] == 2
-    assert got["slot_usd"] == 5000.0
-    assert got["start"] == 10000
+    for key, start, slots, slot_usd, cap in (
+        ("10k", 10000, 1, 5000.0, 5000.0),
+        ("25k", 25000, 2, 6000.0, 12000.0),
+        ("100k", 100000, 8, 7500.0, 60000.0),
+    ):
+        tier = {"start": start, "slots": 1, "slot_usd": 5000.0,
+                "size_frac": 0.0}
+        got = pt._apply_saved_tier_sizing(key, tier)
+        assert got["slots"] == slots
+        assert got["slot_usd"] == slot_usd
+        assert got["money_cap_usd"] == cap
+        assert got["start"] == start
     # $1k saved shape is the high branch (two $500 slots); the switch is
     # applied per balance in slot_shape_for_tier / racer_live._open_position.
     one_k = {"start": 1000, "slots": 1, "slot_usd": 5000.0,

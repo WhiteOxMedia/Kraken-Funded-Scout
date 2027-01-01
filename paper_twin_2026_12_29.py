@@ -3552,7 +3552,7 @@ def _advance_bar_multi(st, j, idx_map, base_global, ts_base, ex, counters,
                        allow_trend=True):
     """Advance EVERY open position one bar with live _advance_open.
 
-    Multi-slot tiers only ($10k is two $5,000 slots).  Each position is
+    Multi-slot tiers only (saved slot shapes: $25k 2x$6,000; $100k 8x$7,500).  Each position is
     advanced with the same live exit/stop/hold/rule-3 code, while contest
     target and floor are checked on the combined equity of all open slots.
     """
@@ -5558,8 +5558,9 @@ def _saved_tier_sizing(tier_key):
 
 
 def _apply_saved_tier_sizing(tier_key, tier_cfg):
-    """Apply the saved tier shape: $10k two $5,000 slots; $1k the saved
-    balance switch (one $700 slot below it, two $500 slots from it)."""
+    """Apply the saved tier shape: $10k 1x$5,000; $25k 2x$6,000; $100k
+    8x$7,500; $1k the saved balance switch (one $700 below it, two $500
+    slots from it)."""
     saved = _saved_tier_sizing(tier_key)
     for key in ("slots",):
         if saved.get(key) is not None:
@@ -5593,7 +5594,7 @@ def _live_consts(tier_key, half_by_coin, entry_model=None, learners_on=True):
     cfg = load_live_config()
     cfg = json.loads(json.dumps(cfg))
     setting = cfg["active_setting"]
-    # The saved tier block sets the $10k two-slot shape ($5,000 per slot).
+    # The saved tier block sets each tier's approved slot shape.
     # Optional paper-study overrides still win (env only).
     _tc = cfg["tiers"][tier_key]
     _apply_saved_tier_sizing(tier_key, _tc)
@@ -5884,35 +5885,35 @@ def _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin,
                     # may not pause if one stop only; record informational
                     pass
                 # rule 6: open count follows the tier's saved slot shape
-                # (10k two slots; 1k one $700 slot at the 1k start; others 1).
+                # (10k 1x$5,000; 25k 2x$6,000; 100k 8x$7,500; 1k switch).
                 _lim = max(1, int(rl._saved_tier_shape(
                     tier_key, _META["tier"], balance=P).get("slots") or 1))
                 st3 = _new_racer_state(P)
-                rl._open_position(st3, pending, bar, cfg, prof, tier_key,
-                                  _META["tier"], acc, _META["spreads"], float(ts_bar + 60))
-                pending2 = dict(pending); pending2["pair"] = COINS[1]
                 bar2 = bar
-                ok_second = rl._open_position(st3, pending2, bar2, cfg, prof,
-                                              tier_key, _META["tier"], acc,
-                                              _META["spreads"], float(ts_bar + 60))
                 compared += 1
+                for _i in range(_lim):
+                    _pi = dict(pending)
+                    _pi["pair"] = COINS[_i % len(COINS)]
+                    _oki = rl._open_position(
+                        st3, _pi, bar2, cfg, prof, tier_key, _META["tier"],
+                        acc, _META["spreads"], float(ts_bar + 60))
+                    if not _oki:
+                        mism.append({"scenario": "rule6_failed",
+                                     "tier": tier_key, "at": _i})
+                        break
                 _opened = len(st3.get("open") or [])
-                if _lim <= 1:
-                    if ok_second and _opened > 1:
-                        mism.append({"scenario": "rule6_failed", "tier": tier_key})
-                else:
-                    if not ok_second or _opened != _lim:
-                        mism.append({"scenario": "rule6_failed", "tier": tier_key})
-                    else:
-                        pending3 = dict(pending); pending3["pair"] = COINS[2]
-                        ok_third = rl._open_position(
-                            st3, pending3, bar, cfg, prof, tier_key,
-                            _META["tier"], acc, _META["spreads"],
-                            float(ts_bar + 60))
-                        compared += 1
-                        if ok_third and len(st3.get("open") or []) > _lim:
-                            mism.append({"scenario": "rule6_over_limit",
-                                         "tier": tier_key})
+                if _opened != _lim:
+                    mism.append({"scenario": "rule6_failed", "tier": tier_key,
+                                 "opened": _opened, "want": _lim})
+                _pextra = dict(pending)
+                _pextra["pair"] = COINS[_lim % len(COINS)]
+                compared += 1
+                _ok_extra = rl._open_position(
+                    st3, _pextra, bar2, cfg, prof, tier_key, _META["tier"],
+                    acc, _META["spreads"], float(ts_bar + 60))
+                if _ok_extra or len(st3.get("open") or []) > _lim:
+                    mism.append({"scenario": "rule6_over_limit",
+                                 "tier": tier_key})
             # rule4 streak pause + paper pick goal resume
             _write_r6_state(_r6_empty())
             r6.record_exit(path="racer", pair="BTC/USD", closed_by="stop",

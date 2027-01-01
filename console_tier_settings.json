@@ -12,10 +12,10 @@
    "rule6_one_open_on": true,
    "sizing": {
     "rule": "solved_slot",
-    "slots": 2,
-    "slot_count": 2,
+    "slots": 1,
+    "slot_count": 1,
     "slot_usd": 5000.0,
-    "money_cap_usd": 10000.0,
+    "money_cap_usd": 5000.0,
     "size_frac": 0.0,
     "risk_mode": "percent",
     "risk_value": 0.05,
@@ -35,7 +35,7 @@
    "push_move_pct": 0.05,
    "floor": 9700.0,
    "worth_floor": 0.0,
-   "set_at": "2027-01-01T15:48:52+00:00"
+   "set_at": "2027-01-01T22:27:31+00:00"
   },
   "1k": {
    "tier": "1k",
@@ -85,11 +85,14 @@
    "rule6_one_open_on": true,
    "sizing": {
     "rule": "solved_slot",
-    "slot_usd": 5000.0,
+    "slot_usd": 6000.0,
     "size_frac": 0.0,
     "risk_mode": "percent",
     "risk_value": 0.05,
-    "climb_strictness": 1.0
+    "climb_strictness": 1.0,
+    "slots": 2,
+    "slot_count": 2,
+    "money_cap_usd": 12000.0
    },
    "exit_choice": {
     "mode": "A",
@@ -105,7 +108,7 @@
    "push_move_pct": 0.05,
    "floor": 24250.0,
    "worth_floor": 0.0,
-   "set_at": "2027-01-01T15:51:33+00:00"
+   "set_at": "2027-01-01T22:27:31+00:00"
   },
   "100k": {
    "tier": "100k",
@@ -118,11 +121,14 @@
    "rule6_one_open_on": true,
    "sizing": {
     "rule": "solved_slot",
-    "slot_usd": 5000.0,
+    "slot_usd": 7500.0,
     "size_frac": 0.0,
     "risk_mode": "percent",
     "risk_value": 0.05,
-    "climb_strictness": 1.0
+    "climb_strictness": 1.0,
+    "slots": 8,
+    "slot_count": 8,
+    "money_cap_usd": 60000.0
    },
    "exit_choice": {
     "mode": "A",
@@ -138,7 +144,7 @@
    "push_move_pct": 0.05,
    "floor": 97000.0,
    "worth_floor": 0.0,
-   "set_at": "2027-01-01T15:51:33+00:00"
+   "set_at": "2027-01-01T22:27:31+00:00"
   }
  }
 }

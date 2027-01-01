@@ -19,7 +19,7 @@
       "target": 11200,
       "floor": 9700,
       "slots": 1,
-      "slot_usd": 5000,
+      "slot_usd": 5000.0,
       "size_frac": 0.0,
       "push_usd": 0.5,
       "depth_usd": 25000
@@ -28,8 +28,8 @@
       "start": 25000,
       "target": 28000,
       "floor": 24250,
-      "slots": 1,
-      "slot_usd": 5000,
+      "slots": 2,
+      "slot_usd": 6000.0,
       "size_frac": 0.0,
       "push_usd": 1.25,
       "depth_usd": 25000
@@ -38,8 +38,8 @@
       "start": 100000,
       "target": 112000,
       "floor": 97000,
-      "slots": 1,
-      "slot_usd": 5000,
+      "slots": 8,
+      "slot_usd": 7500.0,
       "size_frac": 0.0,
       "push_usd": 5.0,
       "depth_usd": 25000

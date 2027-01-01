@@ -668,8 +668,8 @@ def open_trade_count(ignore_watch_pair: str | None = None) -> int:
 def current_open_limit() -> int:
     """Open-trade limit for the current contest tier (its saved slot count).
 
-    $10k saves two $5,000 slots, so rule 6 counts up to 2 across scanner and
-    racer; $1k and other one-slot tiers keep the limit at 1.
+    Saved shapes: $10k one slot; $25k two slots; $100k eight slots; $1k
+    switches one/two by balance.  Rule 6 counts across scanner and racer.
     """
     key = None
     bal = None

@@ -47,14 +47,19 @@ TIER_BY_AMOUNT = {
     25000: "25k",
     100000: "100k",
 }
-# THE $10k SHAPE (Anthony, Jan 1 2027): Kraken Funded has no $5,000 tier.
-# The $10,000 tier is two $5,000 slots.  A single $10,000 full-book trade is
-# the rare case (about once a month), so two $5,000 slots is the normal shape.
-TWO_SLOT_SHAPE = {
-    "slots": 2,
-    "slot_count": 2,
-    "slot_usd": 5000.0,
-    "money_cap_usd": 10000.0,
+# FIXED TIER SHAPES (Anthony approved Jan 1 2027 from the frozen-twin rows on
+# Rambo, worktree e66ac39):
+#   $10k:  one $5,000 slot (the two-slot $10k test failed and stays out of live)
+#   $25k:  two $6,000 slots; row: 2,187 passes of 2,760, 573 floor hits, +$29.44/trade
+#   $100k: eight $7,500 slots; row: 1,755 passes of 2,760, 706 floor hits, +$29.85/trade
+# $1k is the balance-switched shape below.
+TIER_FIXED_SHAPES = {
+    "10k": {"slots": 1, "slot_count": 1, "slot_usd": 5000.0,
+            "money_cap_usd": 5000.0},
+    "25k": {"slots": 2, "slot_count": 2, "slot_usd": 6000.0,
+            "money_cap_usd": 12000.0},
+    "100k": {"slots": 8, "slot_count": 8, "slot_usd": 7500.0,
+             "money_cap_usd": 60000.0},
 }
 # THE $1k SHAPE (Anthony, Jan 1 2027): below the switch balance one trade
 # at a time with the tested $700 ticket; from the switch balance two $500
@@ -144,9 +149,9 @@ def _read_racer_config(racer_config=None, racer_config_path=None) -> dict:
 
 
 def _apply_saved_tier_shape(key: str, sizing: dict) -> dict:
-    """The $10k and $1k saved blocks always hold their own slot shape."""
-    if key == "10k":
-        sizing.update(copy.deepcopy(TWO_SLOT_SHAPE))
+    """Saved blocks always hold their tier's approved slot shape."""
+    if key in TIER_FIXED_SHAPES:
+        sizing.update(copy.deepcopy(TIER_FIXED_SHAPES[key]))
     elif key == "1k":
         try:
             switch = float(sizing.get("slot_switch_balance_usd")
@@ -194,10 +199,10 @@ def one_k_shape(balance=None, switch_usd=None, path=None) -> dict:
 def slot_shape_for_tier(tier, path=None, balance=None) -> dict:
     """Return a tier's slot shape from its saved block.
 
-    The $10k tier is two $5,000 slots (money cap $10,000).  The $1k tier
-    switches on balance: one $700 slot below the saved switch balance
-    (default $1,070), two $500 slots from it.  Other tiers keep one slot and
-    their saved slot size.
+    $10k: one $5,000 slot; $25k: two $6,000 slots (cap $12,000); $100k:
+    eight $7,500 slots (cap $60,000).  The $1k tier switches on balance:
+    one $700 slot below the saved switch balance (default $1,070), two
+    $500 slots from it with a $1,000 cap.
     """
     key = tier_key(tier)
     if key == "1k":
@@ -205,15 +210,14 @@ def slot_shape_for_tier(tier, path=None, balance=None) -> dict:
     block = get_block(key, path=path)
     sizing = (block or {}).get("sizing") if isinstance(block, dict) else {}
     sizing = sizing if isinstance(sizing, dict) else {}
-    slots = int(sizing.get("slots") or sizing.get("slot_count") or 1)
-    if key == "10k" and slots < 2:
-        slots = 2
-    slot_usd = float(sizing.get("slot_usd") or DEFAULT_SIZING["slot_usd"])
-    if key == "10k" and slot_usd <= 0:
-        slot_usd = float(TWO_SLOT_SHAPE["slot_usd"])
+    _fixed = TIER_FIXED_SHAPES.get(key, {})
+    slots = int(sizing.get("slots") or sizing.get("slot_count")
+                or _fixed.get("slots") or 1)
+    slot_usd = float(sizing.get("slot_usd")
+                     or _fixed.get("slot_usd") or DEFAULT_SIZING["slot_usd"])
     cap = sizing.get("money_cap_usd")
     if cap is None:
-        cap = slots * slot_usd
+        cap = _fixed.get("money_cap_usd", slots * slot_usd)
     # Paper-study dial only: an explicit env cap (USD) applies to non-1k
     # tiers.  The settled 1k switch shapes are never changed by this dial.
     _cap_ov = str(os.environ.get("SCOUT_TIER_MONEY_CAP_USD") or "").strip()

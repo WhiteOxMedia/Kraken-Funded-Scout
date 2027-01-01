@@ -1,8 +1,10 @@
-"""Two-slot open limit (Jan 1 2027, Anthony's Stay Twins change).
+"""Tier open limits and slot shapes (approved Jan 1 2027).
 
 The open-position limit is the tier's saved slot count:
-  $1k  -> balance switch: one $700 slot below ~$1,070; two $500 slots from it
-  $10k -> 2 slots -> two $5,000 positions at once
+  $1k  -> balance switch: one $700 slot below $1,070; two $500 slots from it
+  $10k -> one $5,000 slot (two-slot $10k test failed and stays out of live)
+  $25k -> two $6,000 slots (combined cap $12,000)
+  $100k -> eight $7,500 slots (combined cap $60,000)
 The live racer and the paper twin use the same limit and the same rule 6
 count.  Paper and tests only; no live file or process is touched here.
 """
@@ -79,33 +81,65 @@ def _bar(ts_bar, op=100.0, hi=101.0, lo=99.0, cl=100.0):
     return (ts_bar, op, hi, lo, cl, 1000.0)
 
 
-def test_live_racer_10k_opens_two_5k_slots_and_1k_opens_one(monkeypatch):
+def test_live_racer_25k_100k_10k_and_1k_shapes(monkeypatch):
     s = _cfg()["active_setting"]
     ts_bar = 1_800_000_000
-    spreads = {"BTC": {"avg_pct": 0.5}, "ETH": {"avg_pct": 0.5}}
+    syms = ["BTC", "ETH", "SOL", "ADA", "XRP", "DOGE", "DOT", "LINK", "AVAX"]
+    pairs = [x + "USD" for x in syms]
+    spreads = {sym: {"avg_pct": 0.5} for sym in syms}
 
-    # $10k saved shape: two $5,000 slots.
+    # $25k: two $6,000 slots, combined cap $12,000.
+    t25 = _tier("25k")
+    sh25 = ts.slot_shape_for_tier("25k")
+    assert sh25["slots"] == 2 and sh25["slot_usd"] == 6000.0
+    assert sh25["money_cap_usd"] == 12000.0
+    assert t25["slots"] == 2 and t25["slot_usd"] == 6000.0
+    _patch_live(monkeypatch, 25000.0)
+    st25 = {"open": [], "coin_last_entry": {}}
+    acc25 = {"tier": 25000, "current_balance": 25000.0}
+    for p in pairs[:2]:
+        assert rl._open_position(st25, _pending(p, ts_bar), _bar(ts_bar), {},
+                                 s, "25k", t25, acc25, spreads, ts_bar + 60), p
+    assert len(st25["open"]) == 2
+    assert [round(float(p["notional"]), 2) for p in st25["open"]] == [6000.0, 6000.0]
+    assert all(float(p["slot_usd"]) == 6000.0 for p in st25["open"])
+    assert not rl._open_position(st25, _pending(pairs[2], ts_bar), _bar(ts_bar), {},
+                                s, "25k", t25, acc25, spreads, ts_bar + 60)
+    assert len(st25["open"]) == 2
+
+    # $100k: eight $7,500 slots, combined cap $60,000.
+    t100 = _tier("100k")
+    sh100 = ts.slot_shape_for_tier("100k")
+    assert sh100["slots"] == 8 and sh100["slot_usd"] == 7500.0
+    assert sh100["money_cap_usd"] == 60000.0
+    assert t100["slots"] == 8 and t100["slot_usd"] == 7500.0
+    _patch_live(monkeypatch, 100000.0)
+    st100 = {"open": [], "coin_last_entry": {}}
+    acc100 = {"tier": 100000, "current_balance": 100000.0}
+    for p in pairs[:8]:
+        assert rl._open_position(st100, _pending(p, ts_bar), _bar(ts_bar), {},
+                                 s, "100k", t100, acc100, spreads, ts_bar + 60), p
+    assert len(st100["open"]) == 8
+    assert all(round(float(p["notional"]), 2) == 7500.0 for p in st100["open"])
+    assert round(sum(float(p["notional"]) for p in st100["open"]), 2) == 60000.0
+    assert not rl._open_position(st100, _pending(pairs[8], ts_bar), _bar(ts_bar), {},
+                                s, "100k", t100, acc100, spreads, ts_bar + 60)
+    assert len(st100["open"]) == 8
+
+    # $10k: one $5,000 slot only.
     t10 = _tier("10k")
-    assert ts.slot_shape_for_tier("10k")["slots"] == 2
-    assert t10["slots"] == 2 and t10["slot_usd"] == 5000.0
-
+    sh10 = ts.slot_shape_for_tier("10k")
+    assert sh10["slots"] == 1 and sh10["slot_usd"] == 5000.0
+    assert sh10["money_cap_usd"] == 5000.0
     _patch_live(monkeypatch, 10000.0)
-    st = {"open": [], "coin_last_entry": {}}
-    acc = {"current_balance": 10000.0}
-    ok1 = rl._open_position(st, _pending("BTCUSD", ts_bar), _bar(ts_bar), {},
-                            s, "10k", t10, acc, spreads, ts_bar + 60)
-    assert ok1 and len(st["open"]) == 1
-    ok2 = rl._open_position(st, _pending("ETHUSD", ts_bar), _bar(ts_bar), {},
-                            s, "10k", t10, acc, spreads, ts_bar + 60)
-    assert ok2, "the second $5,000 slot must open while the first is open"
-    assert len(st["open"]) == 2
-    assert [round(float(p["notional"]), 2) for p in st["open"]] == [5000.0, 5000.0]
-    assert all(float(p["slot_usd"]) == 5000.0 for p in st["open"])
-    # A third position is refused (limit is the tier slot count).
-    assert not rl._open_position(
-        st, _pending("SOLUSD", ts_bar), _bar(ts_bar), {}, s, "10k", t10,
-        acc, {"SOL": {"avg_pct": 0.5}}, ts_bar + 60)
-    assert len(st["open"]) == 2
+    st10 = {"open": [], "coin_last_entry": {}}
+    acc10 = {"tier": 10000, "current_balance": 10000.0}
+    assert rl._open_position(st10, _pending(pairs[0], ts_bar), _bar(ts_bar), {},
+                             s, "10k", t10, acc10, spreads, ts_bar + 60)
+    assert not rl._open_position(st10, _pending(pairs[1], ts_bar), _bar(ts_bar), {},
+                                 s, "10k", t10, acc10, spreads, ts_bar + 60)
+    assert len(st10["open"]) == 1
+    assert round(float(st10["open"][0]["notional"]), 2) == 5000.0
 
     # $1k below the switch balance: one $700 position at a time.
     t1 = _tier("1k")
@@ -113,10 +147,10 @@ def test_live_racer_10k_opens_two_5k_slots_and_1k_opens_one(monkeypatch):
     _patch_live(monkeypatch, 1000.0)
     st1 = {"open": [], "coin_last_entry": {}}
     acc1 = {"tier": 1000, "current_balance": 1000.0}
-    assert rl._open_position(st1, _pending("BTCUSD", ts_bar), _bar(ts_bar), {},
+    assert rl._open_position(st1, _pending(pairs[0], ts_bar), _bar(ts_bar), {},
                              s, "1k", t1, acc1, spreads, ts_bar + 60)
     assert not rl._open_position(
-        st1, _pending("ETHUSD", ts_bar), _bar(ts_bar), {}, s, "1k", t1,
+        st1, _pending(pairs[1], ts_bar), _bar(ts_bar), {}, s, "1k", t1,
         acc1, spreads, ts_bar + 60)
     assert len(st1["open"]) == 1
     assert round(float(st1["open"][0]["notional"]), 2) == 700.0
@@ -130,10 +164,16 @@ def test_rule6_limit_is_the_tier_slot_count(monkeypatch):
     cs["rule6_one_open_on"] = True
     cs_path.write_text(json.dumps(cs), encoding="utf-8")
 
-    # $10k -> limit 2; $1k -> limit 1.
+    # $10k -> 1; $25k -> 2; $100k -> 8; $1k -> 1.
     monkeypatch.setattr(ca, "load_state", lambda: {"tier": 10000})
-    assert ts.slot_shape_for_tier("10k")["slots"] == 2
+    assert ts.slot_shape_for_tier("10k")["slots"] == 1
+    assert r6.current_open_limit() == 1
+    monkeypatch.setattr(ca, "load_state", lambda: {"tier": 25000})
+    assert ts.slot_shape_for_tier("25k")["slots"] == 2
     assert r6.current_open_limit() == 2
+    monkeypatch.setattr(ca, "load_state", lambda: {"tier": 100000})
+    assert ts.slot_shape_for_tier("100k")["slots"] == 8
+    assert r6.current_open_limit() == 8
     monkeypatch.setattr(ca, "load_state", lambda: {"tier": 1000})
     assert r6.current_open_limit() == 1
 
@@ -169,7 +209,8 @@ def test_console_rule6_label_reads_the_tier_slot_limit():
     assert "max_open=int(slots)" in (ROOT / "racer_live.py").read_text(encoding="utf-8")
 
 
-def _twin_env(monkeypatch, balance, tier_key, slots):
+def _twin_env(monkeypatch, balance, tier_key, slots, ncoins_used=2,
+              events_by_t=None):
     import numpy as np
     import paper_twin_2026_12_29 as tw
     import racer_live as rl_mod
@@ -186,7 +227,7 @@ def _twin_env(monkeypatch, balance, tier_key, slots):
     L = np.zeros((ncoins, nbars), dtype=np.float32)
     C = np.zeros((ncoins, nbars), dtype=np.float32)
     V = np.zeros((ncoins, nbars), dtype=np.float32)
-    for ci in (0, 1):
+    for ci in range(ncoins_used):
         O[ci, 0], H[ci, 0], L[ci, 0], C[ci, 0], V[ci, 0] = 100, 101, 99, 100, 1000
         # j=1: low 98.5 crosses the -1% stop; both slots close on the same bar.
         O[ci, 1], H[ci, 1], L[ci, 1], C[ci, 1], V[ci, 1] = 100, 100.2, 98.5, 98.8, 1000
@@ -195,18 +236,20 @@ def _twin_env(monkeypatch, balance, tier_key, slots):
     tier = rl._saved_tier_shape(tier_key, cfg["tiers"][tier_key],
                                 balance=float(balance))
     assert int(tier["slots"]) == slots
+    if events_by_t is None:
+        events_by_t = {0: [(0, 0.03, 100.0, 0), (1, 0.03, 100.0, 0)]}
     meta = {
         "rl": rl_mod, "bs": bs, "r6": r6_mod,
         "cfg": cfg, "sett": setting,
         "profiles": {"CHOP_RANGE": setting},
         "regime_by_g": {0: "CHOP_RANGE", 1: "CHOP_RANGE"},
-        "events_by_t": {0: [(0, 0.03, 100.0, 0), (1, 0.03, 100.0, 0)]},
+        "events_by_t": events_by_t,
         "racer_by_t": {}, "no_racer_entries": True,
         "champion_path_enabled": False, "champion_active_by_g": {},
         "tier_key": tier_key, "tier": tier,
         "P": float(balance), "target": float(balance) * 1.12,
         "floor": float(balance) * 0.97,
-        "half": {tw.COINS[0]: 0.0016925, tw.COINS[1]: 0.0016925},
+        "half": {tw.COINS[i]: 0.0016925 for i in range(ncoins_used)},
         "spreads": {}, "suspended": None, "proven_picks_only": False,
         "no_guard": True, "liq_mode": "", "liq_thresholds": {},
         "market_rules": False, "coin_models": {}, "learners_on": False,
@@ -223,18 +266,18 @@ def _twin_env(monkeypatch, balance, tier_key, slots):
     return tw, st, tier, setting
 
 
-def test_twin_10k_opens_two_5k_slots_and_closes_both_same_bar(monkeypatch):
-    tw, st, tier, _setting = _twin_env(monkeypatch, 10000.0, "10k", 2)
+def test_twin_25k_opens_two_6k_slots_and_closes_both_same_bar(monkeypatch):
+    tw, st, tier, _setting = _twin_env(monkeypatch, 25000.0, "25k", 2)
     counters = {}
     ts_base = 1_800_000_000
     entered = tw._step_flat_entries(st, None, 0, None, 0, ts_base, counters)
     assert entered
-    assert len(st["open"]) == 2, "twin must hold two positions at once at $10k"
-    assert [round(float(p["notional"]), 2) for p in st["open"]] == [5000.0, 5000.0]
-    assert all(float(p["slot_usd"]) == 5000.0 for p in st["open"])
+    assert len(st["open"]) == 2, "twin must hold two positions at once at $25k"
+    assert [round(float(p["notional"]), 2) for p in st["open"]] == [6000.0, 6000.0]
+    assert all(float(p["slot_usd"]) == 6000.0 for p in st["open"])
     assert counters.get("entries") == 2
     assert counters.get("entries_push") == 2
-    # Both positions are live in state and each is capped at one $5,000 slot.
+    # Both positions are live in state and each is capped at one $6,000 slot.
     pairs = sorted(p["pair"] for p in st["open"])
     assert pairs == ["BTCUSD", "ETHUSD"]
 
@@ -247,8 +290,34 @@ def test_twin_10k_opens_two_5k_slots_and_closes_both_same_bar(monkeypatch):
     assert counters.get("stops") == 2
     # Realized cash is the two modeled slot losses, not one.
     loss_one = tw._pos_pnl_dollars(
-        {"pair": "BTC/USD", "entry_price": 100.0, "notional": 5000.0}, 99.0)
-    assert abs(float(st["_cash"]) - (10000.0 + 2.0 * loss_one)) < 1e-6
+        {"pair": "BTC/USD", "entry_price": 100.0, "notional": 6000.0}, 99.0)
+    assert abs(float(st["_cash"]) - (25000.0 + 2.0 * loss_one)) < 1e-6
+
+
+def test_twin_10k_opens_only_one_5k_slot(monkeypatch):
+    tw, st, tier, _setting = _twin_env(monkeypatch, 10000.0, "10k", 1)
+    counters = {}
+    ts_base = 1_800_000_000
+    entered = tw._step_flat_entries(st, None, 0, None, 0, ts_base, counters)
+    assert entered
+    assert len(st["open"]) == 1, "$10k stays at one $5,000 slot"
+    assert round(float(st["open"][0]["notional"]), 2) == 5000.0
+    assert round(float(st["open"][0]["slot_usd"]), 2) == 5000.0
+    assert counters.get("entries") == 1
+
+
+def test_twin_100k_opens_eight_7_5k_slots(monkeypatch):
+    events = {0: [(i, 0.03, 100.0, 0) for i in range(8)]}
+    tw, st, tier, _setting = _twin_env(
+        monkeypatch, 100000.0, "100k", 8, ncoins_used=8, events_by_t=events)
+    counters = {}
+    ts_base = 1_800_000_000
+    entered = tw._step_flat_entries(st, None, 0, None, 0, ts_base, counters)
+    assert entered
+    assert len(st["open"]) == 8
+    assert [round(float(p["notional"]), 2) for p in st["open"]] == [7500.0] * 8
+    assert sum(float(p["notional"]) for p in st["open"]) == 60000.0
+    assert counters.get("entries") == 8
 
 
 def test_twin_1k_opens_only_one_position(monkeypatch):
