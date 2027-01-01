@@ -42,6 +42,20 @@ def main():
     ap.add_argument("--proven-picks-only", action="store_true")
     ap.add_argument("--exit-mode", default=None,
                     choices=["A", "B", "C", "D", "E", "H"])
+    ap.add_argument("--entry-mode", default=None, choices=["live", "crash-bid"],
+                    help="entry mode: live (default) or crash-bid paper mode")
+    ap.add_argument("--crash-bid-x", type=float, default=None,
+                    help="crash-bid buy bid X%% below the previous close (default 3.0)")
+    ap.add_argument("--crash-bid-target", type=float, default=None,
+                    help="crash-bid sell limit target percent (default 2.0)")
+    ap.add_argument("--crash-bid-hold", type=int, default=None,
+                    help="crash-bid time exit minutes after fill (default 480)")
+    ap.add_argument("--crash-bid-ticket", type=float, default=None,
+                    help="crash-bid fixed ticket USD (default 100.0)")
+    ap.add_argument("--crash-bid-stop", type=float, default=None,
+                    help="crash-bid stop percent below entry (default 0.0 = no stop)")
+    ap.add_argument("--freeze-live-dir", action="store_true",
+                    help="copy the live folder once and read that frozen copy for this run")
     ap.add_argument("--arm", default=None,
                     choices=["off", "market", "coin", "liquidity", "combo"])
     ap.add_argument("--entry", default="push", choices=["push", "popup"])
@@ -71,6 +85,13 @@ def main():
                      exit_mode=args.exit_mode,
                      entry_model=args.entry,
                      learners_on=learners_on,
+                     entry_mode=args.entry_mode,
+                     crash_bid_x=args.crash_bid_x,
+                     crash_bid_target=args.crash_bid_target,
+                     crash_bid_hold=args.crash_bid_hold,
+                     crash_bid_ticket=args.crash_bid_ticket,
+                     crash_bid_stop=args.crash_bid_stop,
+                     freeze_live_dir=args.freeze_live_dir,
                      start_days=start_days)
         else:
             ap.error("use --run or --merge")
