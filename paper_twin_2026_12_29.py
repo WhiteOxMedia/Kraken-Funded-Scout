@@ -5848,6 +5848,107 @@ def _check_gate():
     }
 
 
+def _realized_source_names(counters, entry_mode=None):
+    """Sources the net dollars field adds: the three live sources plus every
+    source that has a realized_cents_<source> counter (and crash_bid when the
+    run is in crash-bid mode or has crash-bid counters)."""
+    names = ["push", "racer", "champion"]
+    extras = []
+    for k in counters:
+        ks = str(k)
+        if not ks.startswith("realized_cents_"):
+            continue
+        src = ks[len("realized_cents_"):]
+        if not src or src == "regime" or src.startswith("regime_"):
+            continue
+        if src not in names and src not in extras:
+            extras.append(src)
+    if (entry_mode == "crash-bid" or any(
+            k in counters for k in ("realized_cents_crash_bid",
+                                    "trades_crash_bid",
+                                    "entries_crash_bid"))):
+        if "crash_bid" not in names and "crash_bid" not in extras:
+            extras.append("crash_bid")
+    for src in sorted(extras):
+        if src not in names:
+            names.append(src)
+    return tuple(names)
+
+
+def _summarize_sources(counters, entry_mode=None):
+    sources = _realized_source_names(counters, entry_mode)
+    src_rows = {}
+    for src in sources:
+        trd = int(counters.get(f"trades_{src}", 0))
+        win = int(counters.get(f"wins_{src}", 0))
+        src_rows[src] = {
+            "entries": int(counters.get(f"entries_{src}", 0)),
+            "trades_closed": trd,
+            "wins": win,
+            "win_rate_pct": round(100.0 * win / trd, 4) if trd else None,
+            "realized_dollars": round(
+                int(counters.get(f"realized_cents_{src}", 0)) / 100.0, 2),
+        }
+    closed_trades = int(counters.get("trades", 0))
+    net_cents = sum(int(counters.get(f"realized_cents_{src}", 0))
+                    for src in sources)
+    net_dollars = net_cents / 100.0
+    return {
+        "sources": list(sources),
+        "source_stats": src_rows,
+        "net_dollars_realized": round(net_dollars, 2),
+        "net_dollars_per_trade": (round(net_dollars / closed_trades, 6)
+                                  if closed_trades else None),
+        "net_dollars_sources": list(sources),
+    }
+
+
+def _merge_tier_counters(*result_lists):
+    """Add counters across runs. worst_trade_cents is the smallest single
+    trade across runs, so take the minimum, not the sum."""
+    agg = Counter()
+    worst = None
+    for results in result_lists:
+        for r in results:
+            for k, v in (r.get("counters") or {}).items():
+                if not isinstance(v, (int, float)) or isinstance(v, bool):
+                    continue
+                if k == "worst_trade_cents":
+                    iv = int(v)
+                    worst = iv if worst is None else min(worst, iv)
+                else:
+                    agg[k] += int(v)
+    if worst is not None:
+        agg["worst_trade_cents"] = worst
+    return dict(agg)
+
+
+def _tier_start_counts(rows):
+    """Count real starts and copied path rows. A fast-mode copy row repeats
+    a deterministic run; it is labelled a copy, not a new start."""
+    real_rows = [r for r in rows if not r.get("is_copy")]
+    copy_rows = [r for r in rows if r.get("is_copy")]
+    starts_real = sum(int(r.get("starts") or 0) for r in real_rows)
+    starts_copies = sum(int(r.get("starts") or 0) for r in copy_rows)
+    return {
+        "starts_total": starts_real,
+        "starts_copies_total": starts_copies,
+        "starts_total_with_copies": starts_real + starts_copies,
+        "paths_counted": len(real_rows),
+        "paths_copied": len(copy_rows),
+    }
+
+
+def _path_copy_label(pidx, paths, fast_mode):
+    if not fast_mode or int(pidx) == int(paths[0]):
+        return {"is_copy": False, "copy_of_path": None,
+                "counts_as_new_start": True, "copy_note": None}
+    return {"is_copy": True, "copy_of_path": int(paths[0]),
+            "counts_as_new_start": False,
+            "copy_note": (f"fast mode no bootstrap: copy of path "
+                          f"{int(paths[0])}; not extra starts")}
+
+
 def _build_ladder_summary(detail_rows, tiers, paths, prior_solved, prior_ladder6):
     Npay_map = {"1k": 96.0, "10k": 960.0, "25k": 2400.0, "100k": 9600.0}
     FEES = {"1k": 20.0, "10k": 90.0, "25k": 250.0, "100k": 1000.0}
@@ -5938,10 +6039,12 @@ def _build_ladder_summary(detail_rows, tiers, paths, prior_solved, prior_ladder6
         meds = [r["median_days_to_pass"] for r in rows]
         caps = [r["cap_unresolved_pct"] for r in rows]
         surv = [r["floor_survival_pct"] for r in rows]
-        starts_total = sum(int(r.get("starts") or 0) for r in rows)
+        _start_counts = _tier_start_counts(rows)
+        starts_total = _start_counts["starts_total"]
+        starts_total_with_copies = _start_counts["starts_total_with_copies"]
         cap_total = sum(int(r.get("cap_unresolved") or 0) for r in rows)
         unfinished_total = sum(int(r.get("unfinished_at_tape_end") or 0) for r in rows)
-        cap_weighted = (cap_total / starts_total) if starts_total else 0.0
+        cap_weighted = (cap_total / starts_total_with_copies) if starts_total_with_copies else 0.0
         ps = prior_solved[tier_key]
         Npay = float(Npay_map[tier_key]); fee = float(FEES[tier_key])
         F = float(ps["funded_paychecks_per_attempt_F"])
@@ -5972,12 +6075,16 @@ def _build_ladder_summary(detail_rows, tiers, paths, prior_solved, prior_ladder6
             "cap_unresolved_total": cap_total,
             "unfinished_at_tape_end_total": unfinished_total,
             "starts_total": starts_total,
+            "starts_copies_total": _start_counts["starts_copies_total"],
+            "starts_total_with_copies": starts_total_with_copies,
+            "paths_counted": _start_counts["paths_counted"],
+            "paths_copied": _start_counts["paths_copied"],
             "passes_total": sum(int(r.get("passes") or 0) for r in rows),
             "resolved_total": sum(int(r.get("passes") or 0) + int(r.get("losses") or 0) for r in rows),
             "floor_hits_total": sum(int(r.get("losses") or 0) for r in rows),
             "unresolved_total": cap_total,
-            "pass_rate_all_starts_pct": round((sum(int(r.get("passes") or 0) for r in rows) / starts_total) * 100.0, 4)
-            if starts_total else None,
+            "pass_rate_all_starts_pct": round((sum(int(r.get("passes") or 0) for r in rows) / starts_total_with_copies) * 100.0, 4)
+            if starts_total_with_copies else None,
             "pass_rate_resolved_only_pct": round((sum(int(r.get("passes") or 0) for r in rows) /
                                                   sum(int(r.get("passes") or 0) + int(r.get("losses") or 0) for r in rows)) * 100.0, 4)
             if sum(int(r.get("passes") or 0) + int(r.get("losses") or 0) for r in rows) else None,
@@ -6041,11 +6148,11 @@ def _write_md_report(out, path):
     a("")
     a("## Days to pass each tier")
     a("")
-    a("| Tier | Starts | Resolved | Passes | Floor hits | Unresolved | Pass % all starts | Pass % resolved | In-tape median days | In-tape mean days | Extended median days | Extended mean days | Entries push | Entries racer | Entries champion |")
-    a("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    a("| Tier | Starts | Starts copied (not new runs) | Resolved | Passes | Floor hits | Unresolved | Pass % all starts | Pass % resolved | In-tape median days | In-tape mean days | Extended median days | Extended mean days | Entries push | Entries racer | Entries champion |")
+    a("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for t in out.get("summary", {}).get("tiers") or []:
         ts = (out.get("tier_summaries") or {}).get(t) or {}
-        a(f"| {t} | {ts.get('starts_total')} | {ts.get('resolved_total')} | {ts.get('passes_total')} | "
+        a(f"| {t} | {ts.get('starts_total')} | {ts.get('starts_copies_total')} | {ts.get('resolved_total')} | {ts.get('passes_total')} | "
           f"{ts.get('floor_hits_total')} | {ts.get('unresolved_total')} | {ts.get('pass_rate_all_starts_pct')} | "
           f"{ts.get('pass_rate_resolved_only_pct')} | {ts.get('in_tape_median_days_to_pass_median')} | "
           f"{ts.get('in_tape_mean_days_to_pass_mean')} | {ts.get('extended_median_days_to_pass_median')} | "
@@ -6445,6 +6552,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                                   "done": done_g, "total": len(group_tasks)})
             boot_results = [r for r in boot_results if r.get("outcome") != "error"]
             # Per-path summaries
+            fast_mode_no_boot = bool(os.environ.get("TWIN_NO_BOOT"))
             path_rows = []
             for pidx in paths:
                 pass_days = []
@@ -6509,6 +6617,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                 _uc = [float(b.get("end_cash") or 0.0) for b in _unf if b.get("end_cash") is not None]
                 path_row = {
                     "tier": tier_key, "path": pidx, "starts": n,
+                    **_path_copy_label(pidx, paths, fast_mode_no_boot),
                     "boot_worker_seconds_sum": round(sum(_boot_p), 3),
                     "boot_wall_seconds_est": round(sum(_boot_p) / max(1, nw2), 3) if boot_tasks else 0.0,
                     "unfinished_open_at_cap": sum(1 for b in _unf if b.get("open_at_end")),
@@ -6548,14 +6657,11 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                 jlog({"kind": "path_tier", **path_row})
             detail_rows.extend(path_rows)
             # Tier bootstrap/event counters aggregate from deterministic + boot
-            agg = Counter()
-            for r in det_results + boot_results:
-                for k, v in (r.get("counters") or {}).items():
-                    if isinstance(v, (int, float)):
-                        agg[k] += int(v)
-            tier_counters[tier_key] = dict(agg)
+            # (worst_trade_cents takes the minimum single trade, not a sum).
+            _agg = _merge_tier_counters(det_results, boot_results)
+            tier_counters[tier_key] = _agg
             jlog({"kind": "tier_counters", "tier": tier_key,
-                  "counters": dict(agg), **flags()})
+                  "counters": dict(_agg), **flags()})
             print("TIER DONE", tier_key, "paths", len(path_rows),
                   "elapsed", round(time.time() - t0, 1), flush=True)
     pass
@@ -6597,27 +6703,13 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     summary["starts_per_tier"] = len(start_days)
     for _tk in tiers:
         _c = tier_counters.get(_tk, {})
-        _src_rows = {}
-        _sources = (("push", "racer", "champion", "crash_bid")
-                    if entry_mode == "crash-bid"
-                    else ("push", "racer", "champion"))
-        for _src in _sources:
-            _trd = int(_c.get(f"trades_{_src}", 0))
-            _win = int(_c.get(f"wins_{_src}", 0))
-            _src_rows[_src] = {
-                "entries": int(_c.get(f"entries_{_src}", 0)),
-                "trades_closed": _trd,
-                "wins": _win,
-                "win_rate_pct": round(100.0 * _win / _trd, 4) if _trd else None,
-                "realized_dollars": round(int(_c.get(f"realized_cents_{_src}", 0)) / 100.0, 2),
-            }
+        _sum_src = _summarize_sources(_c, entry_mode=entry_mode)
+        _src_rows = _sum_src["source_stats"]
         _closed_trades = int(_c.get("trades", 0))
-        _net_dollars = sum(int(_c.get(f"realized_cents_{_src}", 0))
-                           for _src in ("push", "racer", "champion")) / 100.0
         tier_summaries[_tk].update({
-            "net_dollars_realized": round(_net_dollars, 2),
-            "net_dollars_per_trade": (round(_net_dollars / _closed_trades, 6)
-                                      if _closed_trades else None),
+            "net_dollars_realized": _sum_src["net_dollars_realized"],
+            "net_dollars_per_trade": _sum_src["net_dollars_per_trade"],
+            "net_dollars_sources": _sum_src["net_dollars_sources"],
             "entries_total": int(_c.get("entries", 0)),
             "entries_push": int(_c.get("entries_push", 0)),
             "entries_racer": int(_c.get("entries_racer", 0)),
