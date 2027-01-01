@@ -1987,6 +1987,16 @@ def _state_cash_from(state):
     return float(state.get("_cash") or 0.0)
 
 
+def _note_peak_balance(st, cash):
+    """Track the highest contest balance seen in this run."""
+    try:
+        c = float(cash)
+        if c > float(st.get("_peak_balance") or 0.0):
+            st["_peak_balance"] = c
+    except Exception:
+        pass
+
+
 def _make_account(P, cash):
     return {"tier": int(P), "contest_size": float(P), "_twin": True,
             "current_balance": float(cash), "phase": "CONTEST",
@@ -2010,6 +2020,7 @@ def _restore_state(snap):
     _reset_temp_run()
     st = json.loads(json.dumps(snap.get("racer") or _init_racer_state()))
     st["_cash"] = float(snap.get("cash") or _META["P"])
+    _note_peak_balance(st, st["_cash"])
     st["_picks_track"] = dict(snap.get("picks_track") or {})
     _write_r6_state(snap.get("r6_state") or _r6_empty())
     _META["bs"]._TRADE_OPEN.clear()
@@ -2071,6 +2082,7 @@ def _reset_learner_state():
 def _new_racer_state(P):
     st = _init_racer_state()
     st["_cash"] = float(P)
+    st["_peak_balance"] = float(P)
     st["_picks_track"] = {}
     _reset_temp_run()
     _reset_learner_state()
@@ -3043,6 +3055,7 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     if eq_at(o) <= floor + EPS:
         cash = eq_at(o)
         st["_cash"] = cash
+        _note_peak_balance(st, cash)
         pos["close_kind"] = "contest_floor"
         _source_close_stats(pos, cash)
         _fake_close_floor(pos, now)
@@ -3055,6 +3068,7 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
         fill = min(o, floor_px)
         cash = eq_at(fill)
         st["_cash"] = cash
+        _note_peak_balance(st, cash)
         pos["close_kind"] = "contest_floor"
         _source_close_stats(pos, cash)
         _fake_close_floor(pos, now, fill_px=fill)
@@ -3144,6 +3158,7 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
             fill = cl
         cash = eq_at(fill)
         st["_cash"] = cash
+        _note_peak_balance(st, cash)
         # PER-TRADE KNOB LOG: snapshot before the close learners run.
         try:
             import knob_registry as _kr_tw
@@ -3227,6 +3242,7 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     if eqc >= target - EPS:
         cash = eqc
         st["_cash"] = cash
+        _note_peak_balance(st, cash)
         pos["close_kind"] = "target_mark"
         _source_close_stats(pos, cash)
         _fake_close_floor(pos, now, fill_px=cl)
@@ -3237,6 +3253,7 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     if eqc <= floor + EPS:
         cash = eqc
         st["_cash"] = cash
+        _note_peak_balance(st, cash)
         pos["close_kind"] = "contest_floor"
         _source_close_stats(pos, cash)
         _fake_close_floor(pos, now, fill_px=cl)
@@ -3935,7 +3952,9 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
                 except Exception:
                     pass
                 return {"outcome": res["outcome"], "end_idx": int(j),
-                        "balance": float(st["_cash"]), "counters": counters}
+                        "balance": float(st["_cash"]),
+                        "peak_balance": float(st.get("_peak_balance") or st["_cash"]),
+                        "counters": counters}
             if not st.get("open"):
                 # live scan checks new signals on the same bar after an exit
                 g_now = _global_of(j, idx_map, base_global)
@@ -3956,6 +3975,7 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
             counters["floor_hits"] = counters.get("floor_hits", 0) + 1
             counters["floor_guard_cents"] = counters.get("floor_guard_cents", 0) + 1
             return {"outcome": "loss", "end_idx": int(j), "balance": _cf,
+                    "peak_balance": float(st.get("_peak_balance") or _cf),
                     "counters": counters}
 
         # Flat: tick any open paper picks each minute if paused picks exist.
@@ -4023,8 +4043,11 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
         half = float(_META["half"].get(COINS[ci], 0.0016925))
         entry = float(pos["entry_price"]); N = float(pos["notional"])
         cash = cash + N * ((cl / entry) * (1.0 - half) - 1.0 - half)
+    _note_peak_balance(st, cash)
     return {"outcome": "unresolved", "end_idx": int(end_j) - 1,
-            "balance": cash, "counters": counters}
+            "balance": cash,
+            "peak_balance": float(st.get("_peak_balance") or cash),
+            "counters": counters}
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -4130,7 +4153,9 @@ def worker_det_pair(task):
                     "outcome": resT["outcome"], "phase": "orig",
                     "end_idx": resT["end_idx"],
                     "days": (resT["end_idx"] - st_idx) / 1440.0,
-                    "balance": resT["balance"], "counters": counters, **flags()}
+                    "balance": resT["balance"],
+                    "peak_balance": float(resT.get("peak_balance") or resT["balance"]),
+                    "counters": counters, **flags()}
         snap = _export_state(st, float(st["_cash"]))
         # extension
         st2 = _restore_state(snap)
@@ -4143,12 +4168,17 @@ def worker_det_pair(task):
                     "outcome": resE["outcome"], "phase": "ext",
                     "end_idx": T + resE["end_idx"],
                     "days": (T + resE["end_idx"] - st_idx) / 1440.0,
-                    "balance": resE["balance"], "counters": counters, **flags()}
+                    "balance": resE["balance"],
+                    "peak_balance": float(max(resT.get("peak_balance") or 0.0,
+                                              resE.get("peak_balance") or resE["balance"])),
+                    "counters": counters, **flags()}
         return {"tier": tier_key, "start_day": int(start_day),
                 "outcome": "unresolved", "phase": "ext",
                 "end_idx": _META["N0"] - 1,
                 "days": (_META["N0"] - 1 - st_idx) / 1440.0,
                 "balance": resE["balance"],
+                "peak_balance": float(max(resT.get("peak_balance") or 0.0,
+                                           resE.get("peak_balance") or resE["balance"])),
                 "state_snap": _export_state(st2, float(st2["_cash"])),
                 "counters": counters, **flags()}
     except Exception:
@@ -4198,6 +4228,7 @@ def worker_bootstrap(task):
                     "end_idx": end_idx,
                     "runtime_sec": round(_time.time() - _t_boot0, 4),
                     "end_cash": round(_cash0, 4), "open_at_end": False,
+                    "peak_balance": round(_cash0, 4),
                     "counters": {"floor_blocked_short_circuit": 1,
                                  "floor_hits": 1}, **flags()}
         res = run_window(st, 0, int(allowed), idx_map, 0,
@@ -4229,6 +4260,7 @@ def worker_bootstrap(task):
                 "at_cap": bool(at_cap), "allowed_minutes": int(allowed),
                 "end_idx": end_idx, "runtime_sec": round(_time.time() - _t_boot0, 4),
                 "end_cash": round(float(st.get("_cash") or 0.0), 4),
+                "peak_balance": round(float(st.get("_peak_balance") or st.get("_cash") or 0.0), 4),
                 "open_at_end": bool(st.get("open")),
                 "counters": counters, **flags()}
     except Exception:
@@ -5026,12 +5058,48 @@ def _close_shared(handles):
             pass
 
 
+def _saved_tier_sizing(tier_key):
+    """Read one tier's saved sizing block (same file the console uses)."""
+    p = Path(os.environ.get("SCOUT_TIER_SETTINGS_FILE")
+             or (Path(__file__).resolve().parent / "console_tier_settings.json"))
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        blk = ((doc.get("blocks") or {}).get(str(tier_key))) or {}
+        sz = blk.get("sizing") if isinstance(blk, dict) else None
+        return sz if isinstance(sz, dict) else {}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def _apply_saved_tier_sizing(tier_key, tier_cfg):
+    """Apply the saved tier shape: $10k is two $5,000 slots."""
+    saved = _saved_tier_sizing(tier_key)
+    if saved.get("slots") is not None:
+        try:
+            tier_cfg["slots"] = int(saved["slots"])
+        except (TypeError, ValueError):
+            pass
+    if saved.get("slot_usd") is not None:
+        try:
+            tier_cfg["slot_usd"] = float(saved["slot_usd"])
+        except (TypeError, ValueError):
+            pass
+    if saved.get("size_frac") is not None:
+        try:
+            tier_cfg["size_frac"] = float(saved["size_frac"])
+        except (TypeError, ValueError):
+            pass
+    return tier_cfg
+
+
 def _live_consts(tier_key, half_by_coin, entry_model=None, learners_on=True):
     cfg = load_live_config()
     cfg = json.loads(json.dumps(cfg))
     setting = cfg["active_setting"]
-    # Optional paper-study overrides (default off; env only).
+    # The saved tier block sets the $10k two-slot shape ($5,000 per slot).
+    # Optional paper-study overrides still win (env only).
     _tc = cfg["tiers"][tier_key]
+    _apply_saved_tier_sizing(tier_key, _tc)
     if os.environ.get("TWIN_SLOTS_OVERRIDE"):
         _tc["slots"] = int(os.environ["TWIN_SLOTS_OVERRIDE"])
     if os.environ.get("TWIN_SLOT_USD_OVERRIDE"):
@@ -5894,10 +5962,20 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     detail_rows = []
     boot_rows = []
     tier_counters = {}
+    tier_peak_balance = {}
+    tier_worst_trade = {}
+    tier_cfg_run = {}
     # Run each tier: deterministic (parallel) then bootstrap paths (parallel).
     for tier_key in tiers:
         lc = _live_consts(tier_key, half_by_coin,
                           entry_model=entry_model, learners_on=learners_on)
+        _tc_run = lc["cfg"]["tiers"][tier_key]
+        tier_cfg_run[tier_key] = {
+            "slots": int(_tc_run.get("slots") or _tc_run.get("n_slots") or 1),
+            "slot_usd": float(_tc_run.get("slot_usd") or 0.0),
+            "size_frac": float(_tc_run.get("size_frac") or 0.0),
+            "start": float(_tc_run.get("start") or 0.0),
+        }
         lc["N0"] = N0; lc["E"] = E
         lc["cushion_frac"] = cushion_frac
         lc["trend_cache_path"] = real_cache_path
@@ -6017,6 +6095,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             path_rows = []
             for pidx in paths:
                 pass_days = []
+                passing_start_days = []
                 in_tape_pass_days = []
                 ext_pass_days = []
                 loss_days = []
@@ -6029,6 +6108,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                         continue
                     if r["outcome"] == "target":
                         passes += 1
+                        passing_start_days.append(int(d))
                         pass_days.append(float(r["days"]))
                         if str(r.get("phase") or "orig") == "orig":
                             in_tape_pass_days.append(float(r["days"]))
@@ -6048,6 +6128,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                                 unresolved_days.append(float(r.get("days") or 0.0))
                         elif br["outcome"] == "target":
                             passes += 1
+                            passing_start_days.append(int(d))
                             pass_days.append(float(br["days_total"]))
                             ext_pass_days.append(float(br["days_total"]))
                         elif br["outcome"] == "loss":
@@ -6108,6 +6189,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                     "median_days_to_pass_extended": round(med_ext, 6) if med_ext is not None else None,
                     "mean_days_to_pass_extended": round(mean_ext, 6) if mean_ext is not None else None,
                     "flagged_cap_unresolved_over_1pct": bool(cap_share > 0.01),
+                    "passing_start_days": sorted(set(passing_start_days)),
                     "pass_days_all": [round(x, 4) for x in pass_days],
                     "loss_days_all": [round(x, 4) for x in loss_days],
                     "unresolved_days_all": [round(x, 4) for x in unresolved_days],
@@ -6123,6 +6205,15 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                     if isinstance(v, (int, float)):
                         agg[k] += int(v)
             tier_counters[tier_key] = dict(agg)
+            _all_res = [r for r in (det_results + boot_results)
+                        if isinstance(r, dict) and r.get("outcome") != "error"]
+            _peak_vals = [float(r.get("peak_balance") or r.get("balance") or 0.0)
+                          for r in _all_res]
+            tier_peak_balance[tier_key] = max(_peak_vals) if _peak_vals else 0.0
+            _worst_vals = [int((r.get("counters") or {}).get("worst_trade_cents"))
+                           for r in _all_res
+                           if (r.get("counters") or {}).get("worst_trade_cents") is not None]
+            tier_worst_trade[tier_key] = min(_worst_vals) if _worst_vals else None
             jlog({"kind": "tier_counters", "tier": tier_key,
                   "counters": dict(agg), **flags()})
             print("TIER DONE", tier_key, "paths", len(path_rows),
@@ -6139,6 +6230,21 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     prior_settled_local = prior_settled
     ladder_paths, summary, tier_summaries = _build_ladder_summary(
         detail_rows, tiers, paths, prior_solved, None)
+    for _tk in tiers:
+        _uniq = set()
+        for _pr in detail_rows:
+            if _pr.get("tier") == _tk:
+                _uniq.update(int(x) for x in (_pr.get("passing_start_days") or []))
+        _raw = sum(int(_pr.get("passes") or 0) for _pr in detail_rows
+                   if _pr.get("tier") == _tk)
+        tier_summaries[_tk]["pass_raw_count"] = _raw
+        tier_summaries[_tk]["unique_passes"] = len(_uniq)
+        tier_summaries[_tk]["highest_balance_usd"] = round(
+            float(tier_peak_balance.get(_tk) or 0.0), 2)
+        _wt = tier_worst_trade.get(_tk)
+        tier_summaries[_tk]["worst_trade_usd"] = (
+            round(float(_wt) / 100.0, 2) if _wt is not None else None)
+    summary["tier_configs_run"] = tier_cfg_run
     try:
         _ph = _placeholder_cache_audit(meta, z["C"])
     except Exception:
@@ -6259,6 +6365,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         "learners_close_errors": _lce,
         "exit_mode": exit_mode,
         "entry_mode": entry_mode,
+        "tier_configs_run": tier_cfg_run,
         "crash_bid": cb_params,
         "hold_exit_cost_rt": (HOLD_EXIT_COST_RT if exit_mode == "H" else None),
         "exit_variant": ((
