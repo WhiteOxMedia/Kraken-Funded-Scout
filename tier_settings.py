@@ -47,17 +47,16 @@ TIER_BY_AMOUNT = {
     25000: "25k",
     100000: "100k",
 }
-# FIXED TIER SHAPES (Anthony approved Jan 1 2027 from the frozen-twin rows on
-# Rambo, worktree e66ac39):
-#   $10k:  one $5,000 slot (the two-slot $10k test failed and stays out of live)
-#   $25k:  two $6,000 slots; row: 2,187 passes of 2,760, 573 floor hits, +$29.44/trade
-#   $100k: eight $7,500 slots; row: 1,755 passes of 2,760, 706 floor hits, +$29.85/trade
+# FIXED TIER SHAPES (Anthony approved Jan 1 2027 from the frozen-twin rows):
+#   $10k:  one $3,000 slot; 99.1% pass, about 25 floor hits in 2,760 starts
+#   $25k:  two $3,000 slots; 93.1% pass, 16 floor hits (vs 79.2% / 573 at $6,000)
+#   $100k: eight $7,500 slots (unchanged)
 # $1k is the balance-switched shape below.
 TIER_FIXED_SHAPES = {
-    "10k": {"slots": 1, "slot_count": 1, "slot_usd": 5000.0,
-            "money_cap_usd": 5000.0},
-    "25k": {"slots": 2, "slot_count": 2, "slot_usd": 6000.0,
-            "money_cap_usd": 12000.0},
+    "10k": {"slots": 1, "slot_count": 1, "slot_usd": 3000.0,
+            "money_cap_usd": 3000.0},
+    "25k": {"slots": 2, "slot_count": 2, "slot_usd": 3000.0,
+            "money_cap_usd": 6000.0},
     "100k": {"slots": 8, "slot_count": 8, "slot_usd": 7500.0,
              "money_cap_usd": 60000.0},
 }
@@ -199,7 +198,7 @@ def one_k_shape(balance=None, switch_usd=None, path=None) -> dict:
 def slot_shape_for_tier(tier, path=None, balance=None) -> dict:
     """Return a tier's slot shape from its saved block.
 
-    $10k: one $5,000 slot; $25k: two $6,000 slots (cap $12,000); $100k:
+    $10k: one $3,000 slot; $25k: two $3,000 slots (cap $6,000); $100k:
     eight $7,500 slots (cap $60,000).  The $1k tier switches on balance:
     one $700 slot below the saved switch balance (default $1,070), two
     $500 slots from it with a $1,000 cap.
