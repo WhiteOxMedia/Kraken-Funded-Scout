@@ -10,7 +10,10 @@ Covers:
   3. fee rule (0.40% round trip, half on entry and half on exit);
   4. target sell limit from the next minute, time exit at hold, no stop;
   5. one position at a time and coin order (ADAUSD first);
-  6. the new mode runs through run_window and the CLI exposes the flags.
+  6. the new mode runs through run_window and the CLI exposes the flags;
+  7. optional stop (--crash-bid-stop, default 0 = off): stop off matches
+     today, stop fires at the minute low, gap through the stop fills at
+     the worse price, target hit before the stop sells at the target.
 """
 from __future__ import annotations
 
@@ -42,7 +45,7 @@ def check(name, cond, detail=""):
 
 
 def _meta(bars_by_coin, n_min, x=3.0, target=2.0, hold=480, ticket=100.0,
-          P=1000.0, floor=970.0, pass_target=1120.0):
+          P=1000.0, floor=970.0, pass_target=1120.0, stop=None):
     O = np.zeros((len(tw.COINS), n_min), dtype=np.float64)
     H = np.zeros_like(O)
     L = np.zeros_like(O)
@@ -54,13 +57,15 @@ def _meta(bars_by_coin, n_min, x=3.0, target=2.0, hold=480, ticket=100.0,
             H[ci, mi] = h
             L[ci, mi] = l
             C[ci, mi] = c
+    cb = {"x_pct": x, "target_pct": target, "hold_min": hold,
+          "ticket_usd": ticket, "fee_rt_pct": tw.CRASH_BID_FEE_RT_PCT}
+    if stop is not None:
+        cb["stop_pct"] = stop
     return {
         "O": O, "H": H, "L": L, "C": C, "V": np.zeros_like(O),
         "P": P, "floor": floor, "target": pass_target,
         "entry_mode": "crash-bid",
-        "crash_bid": {"x_pct": x, "target_pct": target, "hold_min": hold,
-                      "ticket_usd": ticket,
-                      "fee_rt_pct": tw.CRASH_BID_FEE_RT_PCT},
+        "crash_bid": cb,
     }
 
 
@@ -260,6 +265,92 @@ def main():
           and int(p_open.get("entry_ts") or 0) == 1800000000 + 4 * 60,
           p_open)
 
+    # ── 5b. optional stop (default off) ──────────────────────────────────
+    p_def = tw._crash_bid_params()
+    p_stop = tw._crash_bid_params(stop_pct=2.0)
+    bad_stop = False
+    try:
+        tw._crash_bid_params(stop_pct=-1.0)
+    except RuntimeError:
+        bad_stop = True
+    check("stop: default stop is 0 (off)", p_def.get("stop_pct") == 0.0, p_def)
+    check("stop: stop percent can be set above 0",
+          p_stop.get("stop_pct") == 2.0, p_stop)
+    check("stop: a negative stop is refused", bad_stop)
+
+    # Stop off: explicitly 0 gives exactly the same result as no stop key.
+    bars = _flat_bars(8)
+    bars[1] = (98.0, 98.5, 96.9, 97.5)      # fill at 97.0
+    bars[2] = (97.0, 97.5, 90.0, 91.0)      # -6% drop
+    bars[3] = (91.0, 91.5, 90.5, 91.0)
+    bars[4] = (91.0, 91.5, 90.8, 91.2)      # hold=3 -> time exit at close
+    bars[5] = (91.2, 91.2, 91.2, 91.2)
+    m_off_a = _meta({"BTCUSD": bars}, 8, hold=3)
+    m_off_b = _meta({"BTCUSD": bars}, 8, hold=3, stop=0.0)
+    st_a, c_a, res_a = _run(m_off_a, 8)
+    st_b, c_b, res_b = _run(m_off_b, 8)
+    check("stop off: stop_pct 0 matches today exactly",
+          abs(float(st_a["_cash"]) - float(st_b["_cash"])) < 1e-12
+          and c_a == c_b and c_a.get("stops", 0) == 0
+          and c_a.get("exits_stop", 0) == 0
+          and res_a.get("outcome") == res_b.get("outcome"), (c_a, c_b))
+
+    # Stop fires: entry 97.0, stop 2% -> stop line 95.06; minute 2 opens
+    # 97.0 above the line and trades 94.0. Close at the minute low 94.0.
+    bars = _flat_bars(6)
+    bars[1] = (98.0, 98.5, 96.9, 97.5)      # fill at 97.0
+    bars[2] = (97.0, 97.5, 94.0, 96.0)      # low 94.0 <= 95.06 -> stop
+    bars[3] = (96.0, 96.5, 95.5, 96.0)
+    m_st = _meta({"BTCUSD": bars}, 6, hold=480, stop=2.0)
+    st_s, c_s, res_s = _run(m_st, 6)
+    exp_s = cash_entry + (100.0 / entry) * 94.0 * (1.0 - fh)
+    check("stop fires: closes at the minute low with the 0.40% fee",
+          c_s.get("exits_stop") == 1 and c_s.get("stops") == 1
+          and c_s.get("exits_target", 0) == 0
+          and c_s.get("exits_time", 0) == 0
+          and abs(float(st_s["_cash"]) - exp_s) < 1e-9,
+          (c_s, st_s["_cash"], exp_s))
+    net_s = int(round((exp_s - 1000.0) * 100.0))
+    check("stop fires: trade, loss and realized cents are booked",
+          c_s.get("trades_crash_bid") == 1
+          and c_s.get("wins_crash_bid", 0) == 0
+          and c_s.get("realized_cents_crash_bid") == net_s
+          and c_s.get("worst_trade_cents") == net_s,
+          (c_s.get("realized_cents_crash_bid"), net_s))
+
+    # Gap through the stop: minute 2 opens 92.0, below the 95.06 stop line,
+    # and trades 91.0. The worse price (the low 91.0) is used.
+    bars = _flat_bars(6)
+    bars[1] = (98.0, 98.5, 96.9, 97.5)      # fill at 97.0
+    bars[2] = (92.0, 93.0, 91.0, 92.5)      # gap below the stop
+    bars[3] = (92.5, 93.0, 92.0, 92.5)
+    m_gap = _meta({"BTCUSD": bars}, 6, hold=480, stop=2.0)
+    st_g, c_g, res_g = _run(m_gap, 6)
+    exp_g = cash_entry + (100.0 / entry) * 91.0 * (1.0 - fh)
+    check("gap through stop: fills at the worse price (the minute low)",
+          c_g.get("exits_stop") == 1 and c_g.get("stops") == 1
+          and abs(float(st_g["_cash"]) - exp_g) < 1e-9,
+          (c_g, st_g["_cash"], exp_g))
+    check("gap through stop: gap fill is below both open and stop price",
+          91.0 <= min(92.0, 97.0 * (1.0 - 2.0 / 100.0))
+          and st_g["_cash"] < cash_entry + (100.0 / entry) * 92.0 * (1.0 - fh),
+          st_g["_cash"])
+
+    # Target hit before the stop: minute 2 low 96.0 is above the 95.06 stop
+    # line and high 99.0 hits the 98.94 target. Sell at the target limit.
+    bars = _flat_bars(6)
+    bars[1] = (98.0, 98.5, 96.9, 97.5)      # fill at 97.0
+    bars[2] = (97.0, 99.0, 96.0, 98.9)      # target 98.94 hit, stop untouched
+    bars[3] = (98.9, 99.0, 96.0, 97.0)
+    m_ts = _meta({"BTCUSD": bars}, 6, hold=480, stop=2.0)
+    st_t, c_t, res_t = _run(m_ts, 6)
+    exp_t = cash_entry + (100.0 / entry) * 98.94 * (1.0 - fh)
+    check("target before stop: target exit wins, stop does not fire",
+          c_t.get("exits_target") == 1 and c_t.get("exits_stop", 0) == 0
+          and c_t.get("stops", 0) == 0
+          and abs(float(st_t["_cash"]) - exp_t) < 1e-9,
+          (c_t, st_t["_cash"], exp_t))
+
     # ── 6. the new mode runs and the CLI exposes the options ─────────────
     bars = _flat_bars(6)
     bars[1] = (98.0, 98.5, 96.9, 97.5)
@@ -277,7 +368,8 @@ def main():
     check("cli: twin exposes --entry-mode crash-bid and its defaults",
           hp.returncode == 0 and "--entry-mode" in out
           and "--crash-bid-x" in out and "--crash-bid-target" in out
-          and "--crash-bid-hold" in out and "--crash-bid-ticket" in out,
+          and "--crash-bid-hold" in out and "--crash-bid-ticket" in out
+          and "--crash-bid-stop" in out,
           out[-400:])
     hs = subprocess.run(
         [sys.executable, "-X", "utf8",
@@ -286,7 +378,8 @@ def main():
     outs = hs.stdout + hs.stderr
     check("cli: shard runner exposes --entry-mode and the crash-bid options",
           hs.returncode == 0 and "--entry-mode" in outs
-          and "--crash-bid-x" in outs and "--crash-bid-ticket" in outs,
+          and "--crash-bid-x" in outs and "--crash-bid-ticket" in outs
+          and "--crash-bid-stop" in outs,
           outs[-400:])
 
     print(f"\n{PASS} pass, {FAIL} fail")
