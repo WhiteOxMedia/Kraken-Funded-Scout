@@ -1,0 +1,390 @@
+"""Per-tier saved console settings (Jan 1 2027, Anthony's rule).
+
+One saved block per funded tier ($1k, $10k, $25k, $100k).  A block holds
+that tier's six rule switches, sizing, exit choice, push move percent,
+floor and worth floor.  A tier change loads the target tier's block; if
+the tier has no block yet, the block is seeded from the live console
+values (with safe defaults for any missing value), written under that
+tier only, and never written over another tier's block.
+
+The blocks live in console_tier_settings.json (or SCOUT_TIER_SETTINGS_FILE).
+This module never writes console_state.json: the console keeps that file's
+single-writer contract and saves the loaded state through its own saver.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+TIER_KEYS = ("1k", "10k", "25k", "100k")
+TIER_LABELS = {
+    "1k": "$1,000",
+    "10k": "$10,000",
+    "25k": "$25,000",
+    "100k": "$100,000",
+}
+RULE_KEYS = (
+    "rule1_cushion_on",
+    "rule2_coast_on",
+    "rule3_breakeven_on",
+    "rule4_streak_on",
+    "rule5_filter_on",
+    "rule6_one_open_on",
+)
+FLOORS = {
+    "1k": 970.0,
+    "10k": 9700.0,
+    "25k": 24250.0,
+    "100k": 97000.0,
+}
+TIER_BY_AMOUNT = {
+    1000: "1k",
+    10000: "10k",
+    25000: "25k",
+    100000: "100k",
+}
+_ALIASES = {
+    "1k": "1k", "1000": "1k", "1": "1k",
+    "10k": "10k", "10000": "10k", "10": "10k",
+    "25k": "25k", "25000": "25k", "25": "25k",
+    "100k": "100k", "100000": "100k", "100": "100k",
+}
+DEFAULT_SIZING = {
+    "rule": "solved_slot",
+    "slot_usd": 5000.0,
+    "size_frac": 0.0,
+    "risk_mode": "percent",
+    "risk_value": 0.05,
+    "climb_strictness": 1.0,
+}
+DEFAULT_EXIT_CHOICE = {
+    "mode": "A",
+    "family": "thrust",
+    "goal": 0.03022,
+    "stop": 0.02671,
+    "hold": 1127,
+    "partial": "none",
+    "ladder": "none",
+    "trail": None,
+    "exit_checks": 4,
+}
+DEFAULT_PUSH_MOVE_PCT = 0.05
+DEFAULT_WORTH_FLOOR = 0.0
+
+
+def tier_key(value) -> str:
+    """Turn a tier amount, label or short key into '1k'/'10k'/'25k'/'100k'."""
+    if isinstance(value, bool) or value is None:
+        raise ValueError(f"unknown tier {value!r}")
+    if isinstance(value, (int, float)):
+        key = TIER_BY_AMOUNT.get(int(value))
+        if key:
+            return key
+    raw = str(value).strip().lower().replace("$", "").replace(",", "")
+    raw = raw.replace("_", "").replace(" ", "")
+    if raw in _ALIASES:
+        return _ALIASES[raw]
+    raise ValueError(f"unknown tier {value!r}")
+
+
+def _store_path(path=None) -> Path:
+    if path is not None:
+        return Path(path)
+    env = os.environ.get("SCOUT_TIER_SETTINGS_FILE")
+    return Path(env) if env else ROOT / "console_tier_settings.json"
+
+
+def _read_racer_config(racer_config=None, racer_config_path=None) -> dict:
+    if isinstance(racer_config, dict):
+        return racer_config
+    p = (Path(racer_config_path) if racer_config_path
+         else ROOT / "racer_config.json")
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        return doc if isinstance(doc, dict) else {}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def default_block(tier) -> dict:
+    """Defaults for a tier that has no block and no live state to seed from."""
+    key = tier_key(tier)
+    block = {
+        "tier": key,
+        "label": TIER_LABELS[key],
+        **{rule_key: True for rule_key in RULE_KEYS},
+        "sizing": copy.deepcopy(DEFAULT_SIZING),
+        "exit_choice": copy.deepcopy(DEFAULT_EXIT_CHOICE),
+        "push_move_pct": DEFAULT_PUSH_MOVE_PCT,
+        "floor": float(FLOORS[key]),
+        "worth_floor": DEFAULT_WORTH_FLOOR,
+        "set_at": None,
+    }
+    return block
+
+
+def snapshot_live_values(tier, console_state=None, *, racer_config=None,
+                         racer_config_path=None) -> dict:
+    """Build a block from the current live console/config values."""
+    key = tier_key(tier)
+    cs = console_state if isinstance(console_state, dict) else {}
+    block = default_block(key)
+    for rule_key in RULE_KEYS:
+        block[rule_key] = bool(cs.get(rule_key, True))
+    try:
+        if cs.get("push_move_pct") is not None:
+            block["push_move_pct"] = round(float(cs["push_move_pct"]), 3)
+    except (TypeError, ValueError):
+        pass
+    worth = cs.get("worth_floor_frac", cs.get("worth_floor"))
+    if worth is not None:
+        try:
+            block["worth_floor"] = float(worth)
+        except (TypeError, ValueError):
+            pass
+
+    cfg = _read_racer_config(racer_config, racer_config_path)
+    tiers = cfg.get("tiers") if isinstance(cfg.get("tiers"), dict) else {}
+    tcfg = tiers.get(key) if isinstance(tiers.get(key), dict) else {}
+    active = (cfg.get("active_setting")
+              if isinstance(cfg.get("active_setting"), dict) else {})
+
+    if tcfg.get("floor") is not None:
+        try:
+            block["floor"] = float(tcfg["floor"])
+        except (TypeError, ValueError):
+            pass
+    sizing = block["sizing"]
+    if active.get("sizing_rule"):
+        sizing["rule"] = str(active["sizing_rule"])
+    for src_key, dst_key in (("slot_usd", "slot_usd"),
+                             ("size_frac", "size_frac")):
+        if tcfg.get(src_key) is not None:
+            try:
+                sizing[dst_key] = float(tcfg[src_key])
+            except (TypeError, ValueError):
+                pass
+    for src_key in ("risk_mode", "risk_value"):
+        if active.get(src_key) is not None:
+            sizing[src_key] = active[src_key]
+    if cs.get("climb_strictness") is not None:
+        try:
+            sizing["climb_strictness"] = float(cs["climb_strictness"])
+        except (TypeError, ValueError):
+            pass
+
+    exit_choice = block["exit_choice"]
+    if active.get("family"):
+        exit_choice["family"] = str(active["family"])
+    for field in ("goal", "stop", "hold", "partial", "ladder", "trail"):
+        if field in active:
+            exit_choice[field] = active[field]
+    if cs.get("exit_checks") is not None:
+        try:
+            exit_choice["exit_checks"] = int(cs["exit_checks"])
+        except (TypeError, ValueError):
+            pass
+    return block
+
+
+def load_store(path=None) -> dict:
+    """Read the saved tier blocks; missing/corrupt data yields an empty store."""
+    p = _store_path(path)
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        doc = {}
+    if not isinstance(doc, dict):
+        doc = {}
+    blocks = doc.get("blocks")
+    if not isinstance(blocks, dict):
+        # Also accept a legacy flat {"1k": {...}} shape.
+        blocks = {k: v for k, v in doc.items()
+                  if k in TIER_KEYS and isinstance(v, dict)}
+    clean = {str(k): copy.deepcopy(v) for k, v in blocks.items()
+             if isinstance(v, dict)}
+    return {"version": 1, "blocks": clean}
+
+
+def save_store(doc: dict, path=None) -> None:
+    """Atomically write the tier blocks file."""
+    p = _store_path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(p.name + f".tmp.{os.getpid()}")
+    tmp.write_text(json.dumps(doc, indent=1, sort_keys=False),
+                   encoding="utf-8")
+    os.replace(tmp, p)
+
+
+def get_block(tier, path=None) -> dict | None:
+    """Return a copy of one tier's block, or None when it has no block."""
+    try:
+        key = tier_key(tier)
+    except ValueError:
+        return None
+    store = load_store(path)
+    block = store["blocks"].get(key)
+    return copy.deepcopy(block) if isinstance(block, dict) else None
+
+
+def ensure_block(tier, *, console_state=None, path=None, racer_config=None,
+                 racer_config_path=None, now=None, write=True):
+    """Return (block, created).
+
+    An existing block is returned unchanged.  A missing block is seeded
+    from the live console values (never from blank defaults when live
+    values exist), stamped, and written under THIS tier key only; every
+    other tier's block is left exactly as it was.
+    """
+    key = tier_key(tier)
+    store = load_store(path)
+    blocks = store["blocks"]
+    existing = blocks.get(key)
+    if isinstance(existing, dict) and existing:
+        return copy.deepcopy(existing), False
+    block = snapshot_live_values(
+        key, console_state=console_state, racer_config=racer_config,
+        racer_config_path=racer_config_path)
+    stamp = now if now is not None else datetime.now(timezone.utc)
+    if isinstance(stamp, datetime):
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+        stamp = stamp.astimezone(timezone.utc).isoformat(timespec="seconds")
+    block["set_at"] = str(stamp)
+    blocks[key] = copy.deepcopy(block)
+    if write:
+        save_store(store, path)
+    return copy.deepcopy(block), True
+
+
+def update_block_from_state(tier, console_state, *, path=None, now=None) -> dict:
+    """Save changed live dials into the current tier's own block only."""
+    key = tier_key(tier)
+    cs = console_state if isinstance(console_state, dict) else {}
+    store = load_store(path)
+    block = store["blocks"].get(key)
+    if not isinstance(block, dict):
+        block = snapshot_live_values(key, console_state=cs)
+    for rule_key in RULE_KEYS:
+        if rule_key in cs:
+            block[rule_key] = bool(cs[rule_key])
+    if cs.get("push_move_pct") is not None:
+        try:
+            block["push_move_pct"] = round(float(cs["push_move_pct"]), 3)
+        except (TypeError, ValueError):
+            pass
+    if cs.get("worth_floor_frac") is not None:
+        try:
+            block["worth_floor"] = float(cs["worth_floor_frac"])
+        except (TypeError, ValueError):
+            pass
+    sizing = dict(block.get("sizing") or DEFAULT_SIZING)
+    if cs.get("climb_strictness") is not None:
+        try:
+            sizing["climb_strictness"] = float(cs["climb_strictness"])
+        except (TypeError, ValueError):
+            pass
+    block["sizing"] = sizing
+    exit_choice = dict(block.get("exit_choice") or DEFAULT_EXIT_CHOICE)
+    if cs.get("exit_checks") is not None:
+        try:
+            exit_choice["exit_checks"] = int(cs["exit_checks"])
+        except (TypeError, ValueError):
+            pass
+    block["exit_choice"] = exit_choice
+    stamp = now if now is not None else datetime.now(timezone.utc)
+    if isinstance(stamp, datetime):
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+        stamp = stamp.astimezone(timezone.utc).isoformat(timespec="seconds")
+    block["set_at"] = str(stamp)
+    block["tier"] = key
+    block["label"] = TIER_LABELS[key]
+    store["blocks"][key] = copy.deepcopy(block)
+    save_store(store, path)
+    return copy.deepcopy(block)
+
+
+def apply_block(block: dict, console_state=None, *, tier_key=None) -> dict:
+    """Return a console_state copy with the block's settings applied."""
+    out = copy.deepcopy(console_state) if isinstance(console_state, dict) else {}
+    key = None
+    if tier_key is not None:
+        try:
+            key = globals()["tier_key"](tier_key)
+        except ValueError:
+            key = None
+    if key is None and block.get("tier"):
+        try:
+            key = globals()["tier_key"](block["tier"])
+        except ValueError:
+            key = None
+    if key is not None:
+        out["tier"] = TIER_LABELS[key]
+    for rule_key in RULE_KEYS:
+        if rule_key in block:
+            out[rule_key] = bool(block[rule_key])
+    if block.get("push_move_pct") is not None:
+        try:
+            out["push_move_pct"] = round(float(block["push_move_pct"]), 3)
+        except (TypeError, ValueError):
+            pass
+    if "worth_floor" in block:
+        try:
+            out["worth_floor_frac"] = float(block["worth_floor"])
+        except (TypeError, ValueError):
+            pass
+    elif block.get("worth_floor_frac") is not None:
+        try:
+            out["worth_floor_frac"] = float(block["worth_floor_frac"])
+        except (TypeError, ValueError):
+            pass
+    if block.get("floor") is not None:
+        try:
+            out["floor"] = float(block["floor"])
+        except (TypeError, ValueError):
+            pass
+    if isinstance(block.get("sizing"), dict):
+        out["sizing"] = copy.deepcopy(block["sizing"])
+        if block["sizing"].get("climb_strictness") is not None:
+            try:
+                out["climb_strictness"] = float(
+                    block["sizing"]["climb_strictness"])
+            except (TypeError, ValueError):
+                pass
+    if isinstance(block.get("exit_choice"), dict):
+        out["exit_choice"] = copy.deepcopy(block["exit_choice"])
+        if block["exit_choice"].get("exit_checks") is not None:
+            try:
+                out["exit_checks"] = int(block["exit_choice"]["exit_checks"])
+            except (TypeError, ValueError):
+                pass
+    return out
+
+
+def activate_tier(tier, *, console_state=None, path=None, racer_config=None,
+                  racer_config_path=None, now=None, write=True):
+    """Load a tier's block (seeding it from live values when missing).
+
+    Returns (new_console_state, block, created).  This function writes
+    the blocks file only; the caller saves console_state through its
+    single owner.
+    """
+    key = tier_key(tier)
+    block, created = ensure_block(
+        key, console_state=console_state, path=path,
+        racer_config=racer_config, racer_config_path=racer_config_path,
+        now=now, write=write)
+    return apply_block(block, console_state, tier_key=key), block, created
+
+
+def readout(tier, block=None) -> str:
+    """Small one-line readout: current tier and when its block was last set."""
+    key = tier_key(tier)
+    when = (block or {}).get("set_at") if isinstance(block, dict) else None
+    when_txt = str(when) if when else "not set yet"
+    return f"Tier {TIER_LABELS[key]} — settings block last set {when_txt}"

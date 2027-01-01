@@ -293,14 +293,49 @@ def _freeze_skip_file(name):
     return bool(re.search(r"\.\d{4}-\d{2}-\d{2}", str(name)))
 
 
+def _freeze_source_dir(source=None):
+    """Resolve the live folder to copy (never a path that does not exist)."""
+    if source is not None:
+        cand = Path(source).resolve()
+        if not cand.is_dir():
+            raise FileNotFoundError(f"freeze source folder not found: {cand}")
+        return cand
+    candidates = []
+    env_live = os.environ.get("SCOUT_LIVE_DIR")
+    if env_live:
+        candidates.append(Path(env_live))
+    candidates.append(scout_paths.live_dir())
+    candidates.append(Path(__file__).resolve().parent)
+    for cand in candidates:
+        try:
+            path = Path(cand).resolve()
+        except Exception:
+            continue
+        if path.is_dir():
+            return path
+    raise FileNotFoundError("no live folder found for --freeze-live-dir")
+
+
+def _freeze_copy_dir(src, freeze_dir=None):
+    """Resolve the copy target; never SCOUT_LIVE_DIR and never the source."""
+    src = Path(src).resolve()
+    if freeze_dir is not None:
+        dest = Path(freeze_dir).resolve()
+        if dest != src and src not in dest.parents:
+            return dest
+    return Path(tempfile.mkdtemp(prefix="paper_twin_live_frozen_"))
+
+
 def _live_freeze_copy_tree(src, dest):
     """Copy the live folder's code, config and small state files to dest.
 
     Bulk data (market database, archives, logs, backups) is not copied; the
     twin reads its tape from the sandbox cache, not from the live database.
     """
-    src = Path(src)
-    dest = Path(dest)
+    src = Path(src).resolve()
+    dest = Path(dest).resolve()
+    if dest == src or src in dest.parents:
+        raise ValueError("freeze copy target must be a new folder, not the live source")
     dest.mkdir(parents=True, exist_ok=True)
     files = 0
     total = 0
@@ -392,31 +427,24 @@ def _freeze_live_dir(freeze_dir=None, source=None):
     """
     if LIVE_FREEZE.get("enabled") and LIVE_FREEZE.get("copy_path"):
         return dict(LIVE_FREEZE)
-    src = Path(source or scout_paths.live_dir()).resolve()
-    dest = Path(freeze_dir).resolve() if freeze_dir else None
-    if dest is None:
-        env_live = os.environ.get("SCOUT_LIVE_DIR")
-        if env_live:
-            dest = Path(env_live).resolve()
-    if dest is not None:
-        marker = dest / LIVE_FREEZE_MARKER
-        if marker.is_file():
-            try:
-                doc = json.loads(marker.read_text(encoding="utf-8"))
-            except Exception:
-                doc = {}
-            if (doc.get("source_path")
-                    and Path(str(doc["source_path"])).resolve() == src):
-                info = {"enabled": True,
-                        "copied_at_utc": doc.get("copied_at_utc"),
-                        "source_path": str(src),
-                        "copy_path": str(dest),
-                        "files_copied": int(doc.get("files_copied") or 0),
-                        "bytes_copied": int(doc.get("bytes_copied") or 0)}
-                _point_twin_at_live_copy(dest, info, source=src)
-                return dict(info)
-    if dest is None:
-        dest = Path(tempfile.mkdtemp(prefix="paper_twin_live_frozen_"))
+    src = _freeze_source_dir(source)
+    dest = _freeze_copy_dir(src, freeze_dir)
+    marker = dest / LIVE_FREEZE_MARKER
+    if marker.is_file():
+        try:
+            doc = json.loads(marker.read_text(encoding="utf-8"))
+        except Exception:
+            doc = {}
+        if (doc.get("source_path")
+                and Path(str(doc["source_path"])).resolve() == src):
+            info = {"enabled": True,
+                    "copied_at_utc": doc.get("copied_at_utc"),
+                    "source_path": str(src),
+                    "copy_path": str(dest),
+                    "files_copied": int(doc.get("files_copied") or 0),
+                    "bytes_copied": int(doc.get("bytes_copied") or 0)}
+            _point_twin_at_live_copy(dest, info, source=src)
+            return dict(info)
     files, total = _live_freeze_copy_tree(src, dest)
     info = {"enabled": True,
             "copied_at_utc": datetime.now(timezone.utc).isoformat(

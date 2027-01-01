@@ -1450,6 +1450,12 @@ def _read_goal_pct(recorded, pair: str) -> float:
 STATE_FILE = Path(__file__).parent / "console_state.json"
 
 
+def _tier_settings_path() -> Path:
+    """Saved per-tier settings blocks (one block per funded tier)."""
+    return Path(os.environ.get("SCOUT_TIER_SETTINGS_FILE")
+                or (Path(__file__).parent / "console_tier_settings.json"))
+
+
 # ── THE PREFS MIRROR (Sep 12): her console choices — the audit trail's
 # show-sims toggle and the verdict filter — survive closing the browser
 # tab, not just Streamlit reruns: each on_change callback mirrors the
@@ -11441,6 +11447,7 @@ def render_auto_watch(cfg: TradingConfig, kraken):
     if abs(float(push_move_pct) - float(_cs.get(_pm_key, 0.05))) > 1e-9:
         _cs[_pm_key] = round(float(push_move_pct), 3)
         _save_console_state(_cs)
+        _remember_current_tier_settings(_cs)
     # ⏱ THE PICK TIMING LESSON (Dec 27): the applied per-coin pick timing the
     # scanner learned from the pop-up -> push gaps and unfilled picks (a coin
     # picked early waits longer before its pop-up and needs a larger move
@@ -11521,6 +11528,7 @@ def render_auto_watch(cfg: TradingConfig, kraken):
             if bool(_r6_val) != bool(_cs.get(_r6_key, True)):
                 _cs[_r6_key] = bool(_r6_val)
                 _save_console_state(_cs)
+                _remember_current_tier_settings(_cs)
         _r6_on = [str(_r6_label.split(".", 1)[0])
                   for _r6_key, _r6_label in _r6_defs
                   if bool(_cs.get(_r6_key, True))]
@@ -12379,6 +12387,56 @@ def render_exit_check(cfg: TradingConfig, kraken):
 #  MAIN
 # ════════════════════════════════════════════════════════════════════════
 
+def _current_tier_key_for_settings(cs: dict | None = None) -> str | None:
+    """Resolve the console's current funded tier key for the saved block."""
+    try:
+        import tier_settings as _ts
+        try:
+            return _ts.tier_key((cs or {}).get("tier"))
+        except ValueError:
+            import contest_account as _ca_cur
+            return _ts.tier_key(int(_ca_cur.load_state().get("tier")))
+    except Exception:
+        return None
+
+
+def _remember_current_tier_settings(cs: dict | None = None) -> None:
+    """Persist a live dial change into the current tier's own block only."""
+    try:
+        _key = _current_tier_key_for_settings(cs)
+        if not _key:
+            return
+        import tier_settings as _ts
+        _ts.update_block_from_state(_key, cs or _load_console_state(),
+                                    path=_tier_settings_path())
+    except Exception as _rem_exc:
+        logger.debug("tier settings remember skipped: %s", _rem_exc)
+
+
+def _apply_saved_tier_settings(tier_value: int) -> dict:
+    """Load the target tier's saved block (seed from live values if missing)
+    and write the loaded settings into console_state."""
+    import contest_account as _ca_ts
+    import tier_settings as _ts
+    _tkey = _ts.tier_key(int(tier_value))
+    _cs_now = _load_console_state()
+    _blk, _created = _ts.ensure_block(
+        _tkey, console_state=_cs_now, path=_tier_settings_path(),
+        racer_config_path=Path(__file__).parent / "racer_config.json")
+    _cs_new = _ts.apply_block(_blk, _cs_now, tier_key=_tkey)
+    _cs_new["tier"] = _ca_ts.TIERS[int(tier_value)]["label"]
+    _save_console_state(_cs_new)
+    # Drop cached widget values so the next rerun shows this tier's block.
+    try:
+        for _wk in list(st.session_state.keys()):
+            if (str(_wk).startswith("_ui_rule")
+                    or _wk in ("push_move_pct", "climb_strictness_dial")):
+                st.session_state.pop(_wk, None)
+    except Exception:
+        pass
+    return _cs_new
+
+
 def _on_tier_change(key: str, seen_contest: str | None = None):
     """(Sep 9) the tier select's on_change: a NEW CONTEST starts -- the
     only path that resets the balance to the tier's starting amount.
@@ -12392,9 +12450,9 @@ def _on_tier_change(key: str, seen_contest: str | None = None):
         _t = int(str(st.session_state.get(key, "")).replace("$", "").replace(",", ""))
     except (TypeError, ValueError):
         return
-    if _t not in (1000, 5000, 10000):
-        return
     import contest_account as _ca_t
+    if _t not in _ca_t.FUNDED_TIERS:
+        return
     # THE STALE-WIDGET GUARD (Nov 11): the select's key carries the contest
     # id, so a reset remounts the widget; a change event delivered for a
     # contest that no longer exists used to start ANOTHER contest, whose new
@@ -12422,9 +12480,7 @@ def _on_tier_change(key: str, seen_contest: str | None = None):
         except Exception as exc:
             logger.debug("tier-busy toast failed: %s", exc)
         return
-    _cs_t = _load_console_state()
-    _cs_t["tier"] = _ca_t.TIERS[_t]["label"]
-    _save_console_state(_cs_t)
+    _apply_saved_tier_settings(_t)
     try:
         st.toast(f"🆕 New {_ca_t.TIERS[_t]['label']} contest started -- "
                  f"balance ${_ca_t.TIERS[_t]['start']:,.0f}, fresh death "
@@ -12599,6 +12655,16 @@ def main():
     _acct = _ca.load_state()
     _acct_f = _fresh.check_account(_acct)
     tier = _ca.TIERS[int(_acct["tier"])]["label"]
+    # Ensure the current tier has its own saved block (seed from live values
+    # if missing).  Read-only for console_state; only the block file is added.
+    try:
+        import tier_settings as _ts_cur
+        _tkey_cur = _ts_cur.tier_key(int(_acct["tier"]))
+        _ts_cur.ensure_block(
+            _tkey_cur, console_state=_cs, path=_tier_settings_path(),
+            racer_config_path=Path(__file__).parent / "racer_config.json")
+    except Exception as _ts_cur_exc:
+        logger.debug("tier settings ensure skipped: %s", _ts_cur_exc)
     _line = _ca.death_line(_acct)
     _buf = _ca.buffer(_acct)
     # ── THE CONTEST SELECTOR (back, Dec 11, by Anthony's rule) ───────
@@ -12629,6 +12695,7 @@ def main():
                 if tier == int(_ca.load_state().get("tier") or 0):
                     return                  # same contest — nothing to start
                 _csel.select(tier)
+                _apply_saved_tier_settings(tier)
             except Exception as _pick_exc:  # noqa: BLE001 - never kill the page
                 logger.warning("contest select failed: %s", _pick_exc)
 
@@ -12643,6 +12710,13 @@ def main():
                  "resumes this contest with the same ledger and high.")
     except Exception as _sel_exc:
         logger.debug("contest selector skipped: %s", _sel_exc)
+    try:
+        import tier_settings as _ts_ro
+        _ro_key = _ts_ro.tier_key(int(_acct["tier"]))
+        _ro_blk = _ts_ro.get_block(_ro_key, path=_tier_settings_path())
+        st.sidebar.caption(_ts_ro.readout(_ro_key, _ro_blk))
+    except Exception as _ts_ro_exc:
+        logger.debug("tier settings readout skipped: %s", _ts_ro_exc)
     _acct_note = (led("CONTEST " + _acct_f["note"], "r") + "<br>"
                   if _acct_f.get("stale") else "")
     _top_body = (
@@ -12878,6 +12952,7 @@ def main():
     if abs(float(_cstr_new) - _cstr) > 1e-9:
         _cs["climb_strictness"] = float(_cstr_new)
         _save_console_state(_cs)
+        _remember_current_tier_settings(_cs)
         _cstr = float(_cstr_new)
     try:
         from hindsight_scorer import BRAIN_SIZE_TABLE

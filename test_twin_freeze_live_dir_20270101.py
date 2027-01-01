@@ -144,6 +144,37 @@ def main():
               and not (dest / "new_file_after_freeze.json").exists(),
               info3)
 
+        # The self-copy bug: with SCOUT_LIVE_DIR set, the copy target must be
+        # a new run-owned temp folder, never the live source itself.
+        os.environ["SCOUT_LIVE_DIR"] = str(src)
+        tw.LIVE_FREEZE.update({"enabled": False, "copied_at_utc": None,
+                               "source_path": None, "copy_path": None})
+        info4 = tw._apply_freeze_live_dir(True)
+        copy4 = Path(str(info4.get("copy_path") or "")).resolve()
+        check("freeze: SCOUT_LIVE_DIR set -> copy path is a new temp folder, never the source",
+              copy4 != src.resolve()
+              and src.resolve() not in copy4.parents
+              and copy4.is_dir()
+              and (copy4 / "racer_config.json").is_file()
+              and not (src / tw.LIVE_FREEZE_MARKER).exists()
+              and (src / "racer_config.json").is_file(),
+              (info4, copy4, src))
+        shutil.rmtree(copy4, ignore_errors=True)
+
+        # Even an explicit target equal to the source must redirect to a new
+        # temp folder, never copy the live source onto itself.
+        tw.LIVE_FREEZE.update({"enabled": False, "copied_at_utc": None,
+                               "source_path": None, "copy_path": None})
+        info5 = tw._freeze_live_dir(freeze_dir=src, source=src)
+        copy5 = Path(str(info5.get("copy_path") or "")).resolve()
+        check("freeze: explicit source target is redirected to a new temp folder",
+              copy5 != src.resolve()
+              and src.resolve() not in copy5.parents
+              and copy5.is_dir()
+              and not (src / tw.LIVE_FREEZE_MARKER).exists(),
+              (info5, copy5, src))
+        shutil.rmtree(copy5, ignore_errors=True)
+
         out = tw._freeze_live_dir_json({}, info1)
         blk = out.get("freeze_live_dir") or {}
         check("json: copy time, source path and copy path land in the run JSON",
@@ -191,6 +222,23 @@ def main():
           and scout_paths.live_dir() == tw.LIVE
           and not tw.LIVE_FREEZE.get("enabled"),
           (off, tw.LIVE, os.environ.get("SCOUT_LIVE_DIR")))
+
+    # When SCOUT_LIVE_DIR is unset, the source must fall back to a real live
+    # folder instead of a path that does not exist.
+    saved_default = scout_paths.DEFAULT_LIVE_DIR
+    try:
+        os.environ.pop("SCOUT_LIVE_DIR", None)
+        scout_paths.DEFAULT_LIVE_DIR = str(tmp / "no_such_live_folder")
+        fallback = tw._freeze_source_dir()
+        check("freeze: SCOUT_LIVE_DIR unset -> real live folder fallback",
+              fallback.is_dir() and fallback == ROOT.resolve(),
+              (fallback, ROOT.resolve()))
+    finally:
+        scout_paths.DEFAULT_LIVE_DIR = saved_default
+        if saved_env is None:
+            os.environ.pop("SCOUT_LIVE_DIR", None)
+        else:
+            os.environ["SCOUT_LIVE_DIR"] = saved_env
 
     hp = subprocess.run(
         [sys.executable, "-X", "utf8",
