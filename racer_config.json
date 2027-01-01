@@ -68,7 +68,7 @@
       "avg_1h": "above",
       "trend_5m": "down",
       "spread_cap_pct": 2.5,
-      "cooldown_min": 14,
+      "cooldown_min": 60,
       "hour_start": 0,
       "hour_len": 24
     }
@@ -104,23 +104,25 @@
     "families": [
       "thrust"
     ],
-    "last_week_passed_rows": 1
+    "last_week_passed_rows": 0
   },
   "state_file": "racer_state.json",
   "ledger_file": "racer_ledger.jsonl",
   "lesson_file": "racer_lessons.jsonl",
-  "change_log": "sandbox/racer_changes.jsonl",
+  "change_log": "../scout_sandbox/racer_changes.jsonl",
   "sweep_results": "race_grid_results.jsonl",
   "sweep_shard_plan": "race_grid_shards.json",
   "last_change": {
-    "at": "2026-12-25T00:00:31.321436+00:00",
+    "at": "2026-12-28T02:08:47.445890+00:00",
+    "by": "owner_instruction_2026_12_27",
+    "reason": "Owner instruction 2026-12-27 (Anthony approved the winning stack): same-coin racer cooldown 14 -> 60 min. New pushes only; open pushes keep their own goal, stop and hold. Exits unchanged (goal +3.022%, stop -2.671%, hold 1127 min).",
     "from": {
       "family": "thrust",
       "params": {
         "mins": 24,
         "mv": 0.02601
       },
-      "push_usd": 1.25,
+      "push_usd": 0.5,
       "goal": 0.03022,
       "stop": 0.02671,
       "trail": null,
@@ -163,53 +165,21 @@
         "avg_1h": "above",
         "trend_5m": "down",
         "spread_cap_pct": 2.5,
-        "cooldown_min": 14,
+        "cooldown_min": 60,
         "hour_start": 0,
         "hour_len": 24
       }
     },
-    "reason": "daily score improved inside proven ranges: push_usd 1.25 -> 0.5",
     "changes": [
       {
-        "field": "push_usd",
-        "from": 1.25,
-        "to": 0.5,
-        "reason": "tier-1 contest improved inside proven range [0.5, 0.5]: passes 1 -> 1, best days 6.184 -> 6.184; all-tier pass_n 2 -> 2",
-        "pass_n_before": 2,
-        "pass_n_after": 2,
-        "worst_bal_before": 100000.0,
-        "worst_bal_after": 100000.0,
-        "tier1_before": {
-          "pass_n": 1,
-          "best_days": 6.184,
-          "median_days": 6.184,
-          "worst_bal": 945.19,
-          "worst_passing_bal": 979.03,
-          "first_pass_attempt": 2
-        },
-        "tier1_after": {
-          "pass_n": 1,
-          "best_days": 6.184,
-          "median_days": 6.184,
-          "worst_bal": 942.84,
-          "worst_passing_bal": 979.03,
-          "first_pass_attempt": 2
-        }
+        "field": "filters.cooldown_min",
+        "from": 14,
+        "to": 60
       }
-    ],
-    "pass_n": 2,
-    "worst_bal": 100000.0,
-    "tier1_contest": {
-      "pass_n": 1,
-      "best_days": 6.184,
-      "median_days": 6.184,
-      "worst_bal": 942.84,
-      "worst_passing_bal": 979.03,
-      "first_pass_attempt": 2
-    }
+    ]
   },
   "last_controller_write": {
-    "at": "2026-12-27T10:46:08.729211+00:00",
+    "at": "2026-12-28T07:01:27.699538+00:00",
     "by": "overwatch_optimizer",
     "pid": 34132,
     "source": "racer_learn.weekly",
@@ -966,9 +936,9 @@
   "live_rule_lock": {
     "locked": false,
     "by": "anthony",
-    "at": "2026-12-24T22:46:40.066678+00:00",
-    "reason": "Owner instruction 2026-12-24 (Anthony approved go live): apply the rank 1 contest setting to the live contest Scout rule \u2014 entry momentum >= 2.601% over 24 min, price above 1h average, 5m trend down, spread <= 2.50%, same-coin cooldown 14 min, all hours; exit goal +3.022%, stop -2.671%, hold 1127 min; 54 contest pairs from config.py. New pushes only; open pushes keep their own goal, stop and hold.",
-    "setting_sha256": "4ceb58119a59a6c7d97c7e3d31f6080c1c9aedd05b95e5ffdd3e79a2e7d6a52b",
+    "at": "2026-12-28T02:08:47.445890+00:00",
+    "reason": "Owner instruction 2026-12-27 (Anthony approved the winning stack): same-coin racer cooldown 14 -> 60 min. New pushes only; open pushes keep their own goal, stop and hold. Exits unchanged (goal +3.022%, stop -2.671%, hold 1127 min).",
+    "setting_sha256": "bd6508a6c2b10d0748d55ff14ccf3d0e8ec61b07e95bb17370253b384f16b22e",
     "suspended": {
       "rule": 71,
       "at": "2026-12-20T21:21:05.589023+00:00",
