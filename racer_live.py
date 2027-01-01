@@ -132,6 +132,27 @@ def _config_path() -> Path:
     return Path(os.environ.get("SCOUT_RACER_CONFIG") or CONFIG_PATH)
 
 
+def _saved_tier_shape(tier_key: str, tier: dict | None) -> dict:
+    """Tier dict with the saved per-tier slot shape applied.
+
+    The saved tier block (tier_settings.slot_shape_for_tier) sets the open
+    position limit (slots) and the per-ticket slot size.  Tiers without a
+    saved block keep their racer_config slots.  $1k stays one slot.
+    """
+    out = dict(tier or {})
+    try:
+        import tier_settings as _ts_shape
+        shape = _ts_shape.slot_shape_for_tier(tier_key)
+        if shape.get("slots"):
+            out["slots"] = max(1, int(shape["slots"]))
+        if shape.get("slot_usd"):
+            out["slot_usd"] = float(shape["slot_usd"])
+    except Exception:
+        pass
+    out["slots"] = max(1, int(out.get("slots") or out.get("n_slots") or 1))
+    return out
+
+
 def _plate_dial_on(name: str) -> bool:
     try:
         import plate_wiring
@@ -2013,9 +2034,11 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
                    account: dict, spreads: dict, now: float) -> bool:
     pair = pending["pair"]
     display_pair = _pair_display(pair)
+    # OPEN LIMIT (Jan 1 2027): the tier's saved slot count.  $1k keeps one
+    # position at a time; $10k is two $5,000 slots, so up to two open
+    # positions, each sized as one slot.  The old rank-1 filter block is gone;
+    # the slot gate below is the one limit for every tier.
     slots = int(tier.get("slots") or tier.get("n_slots") or 1)
-    if _entry_filters(setting) and len(state.get("open") or []) >= 1:
-        return False  # rank 1 rule: one position at a time
     if len(state.get("open") or []) >= slots:
         return False  # no_rotate: skip new signal while all slots are full
     ts_bar, op, hi, lo, cl, _vol = bar
@@ -2067,7 +2090,8 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
             goal_pct=float(setting.get("goal") or 0.05) * 100.0,
             stop_pct=float(setting.get("stop") or 0.05) * 100.0,
             hold_min=float(setting.get("hold") or 720),
-            trade_id=f"BUY:{_coin_short(pair)}-{int(ts_bar)}", now=now)
+            trade_id=f"BUY:{_coin_short(pair)}-{int(ts_bar)}", now=now,
+            max_open=int(slots))
         if not _r6_gate.get("allowed"):
             logger.info("racer live RULES6 GATE skip %s — %s",
                         display_pair, _r6_gate.get("reason"))
@@ -2417,7 +2441,8 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
         except Exception:
             _ca = None
         tier_key = _tier_key(cfg, account)
-        tier = (cfg.get("tiers") or {}).get(tier_key) or {}
+        tier = _saved_tier_shape(tier_key,
+                                 (cfg.get("tiers") or {}).get(tier_key) or {})
         spreads = _load_spreads()
         rule_hash = _setting_hash(setting)
         susp = _suspend_state(rule_hash)

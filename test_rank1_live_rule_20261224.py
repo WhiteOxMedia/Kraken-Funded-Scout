@@ -260,11 +260,18 @@ def test_filtered_rule_enters_at_signal_close():
         bs.racer_watch_open = orig_w_open
     assert ok
     assert called["entry"] == (102.8, 3.022, 0.03022)
-    # One position at a time even in a multi-slot tier.
+    # The tier slot count is the open-position limit (Jan 1 2027): a one-slot
+    # tier still holds one position at a time; a multi-slot tier can open
+    # another position up to its slot count.
     assert not rl._open_position(
+        state, pending, (1_800_000_060, 102.8, 103.0, 102.0, 102.9, 100.0),
+        {}, s, "25k", tier, account,
+        {"AKE": {"avg_pct": 0.5}}, 1_800_000_120)
+    assert rl._open_position(
         state, pending, (1_800_000_060, 102.8, 103.0, 102.0, 102.9, 100.0),
         {}, s, "25k", dict(tier, slots=5), account,
         {"AKE": {"avg_pct": 0.5}}, 1_800_000_120)
+    assert len(state["open"]) == 2
     assert called["watch_open"][1] == 0.03022 * 100.0
     assert called["watch_open"][2] == 1127
     assert state["coin_last_entry"]["AKEUSD"] == 1_800_000_000

@@ -665,11 +665,37 @@ def open_trade_count(ignore_watch_pair: str | None = None) -> int:
     return len(open_trades(ignore_watch_pair=ignore_watch_pair))
 
 
+def current_open_limit() -> int:
+    """Open-trade limit for the current contest tier (its saved slot count).
+
+    $10k saves two $5,000 slots, so rule 6 counts up to 2 across scanner and
+    racer; $1k and other one-slot tiers keep the limit at 1.
+    """
+    key = None
+    try:
+        import tier_settings as _ts
+        try:
+            import contest_account as _ca
+            key = _ts.tier_key(_ca.load_state().get("tier"))
+        except Exception:
+            try:
+                raw = console_state_path().read_text(encoding="utf-8")
+                key = _ts.tier_key((json.loads(raw) or {}).get("tier"))
+            except Exception:
+                key = None
+        if key is not None:
+            return max(1, int(_ts.slot_shape_for_tier(key).get("slots") or 1))
+    except Exception:
+        pass
+    return 1
+
+
 # ── entry gate (rules 5, 4, 6) ───────────────────────────────────────────
 def entry_gate(*, path: str, pair: str, price: float, goal_pct: float,
                stop_pct: float, hold_min: float = 240.0,
                trade_id: str | None = None, now: float | None = None,
-               ignore_watch_pair: str | None = None) -> dict:
+               ignore_watch_pair: str | None = None,
+               max_open: int | None = None) -> dict:
     """Gate a new real entry.  Returns allowed/reason/paper_tracked."""
     sw = switches()
     out: dict = {"allowed": True, "reason": None, "rule": None,
@@ -739,16 +765,22 @@ def entry_gate(*, path: str, pair: str, price: float, goal_pct: float,
             return out
 
     if sw.get(6):
+        limit = max(1, int(max_open if max_open is not None
+                           else current_open_limit()))
         opens = open_trades(ignore_watch_pair=ignore_watch_pair)
         cnt = len(opens)
         log_decision(6, "one_open_check", path=path, pair=pair,
                      trade_id=trade_id,
-                     inputs={"open_count": cnt, "open": opens[:5]},
-                     decision=("skip_one_open" if cnt > 0 else "allow"),
+                     inputs={"open_count": cnt, "open_limit": limit,
+                             "open": opens[:5]},
+                     decision=("skip_one_open" if cnt >= limit else "allow"),
                      now=now)
-        if cnt > 0:
-            out.update(allowed=False, rule=6,
-                       reason=f"rule 6: {cnt} open trade(s) across scanner+racer")
+        if cnt >= limit:
+            reason = (f"rule 6: {cnt} open trade(s) across scanner+racer"
+                      if limit <= 1 else
+                      f"rule 6: {cnt} open trade(s) at limit {limit} "
+                      f"across scanner+racer")
+            out.update(allowed=False, rule=6, reason=reason)
             return out
     return out
 

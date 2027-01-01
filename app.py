@@ -11525,13 +11525,23 @@ def render_auto_watch(cfg: TradingConfig, kraken):
             _r6_cush_pct = int(round(float(_r6_cush_frac) * 100.0))
         except Exception:
             _r6_cush_pct = 40
+        try:
+            import tier_settings as _ts_r6lbl
+            _r6_tkey = _current_tier_key_for_settings(_cs)
+            _r6_lim = (int(_ts_r6lbl.slot_shape_for_tier(_r6_tkey).get("slots") or 1)
+                       if _r6_tkey else 1)
+        except Exception:
+            _r6_lim = 1
+        _r6_lim = max(1, int(_r6_lim))
         _r6_defs = [
             ("rule1_cushion_on", f"1. Cushion sizing — risk {_r6_cush_pct}% of equity above floor"),
             ("rule2_coast_on", "2. Coast near finish — size just to reach target"),
             ("rule3_breakeven_on", "3. Break-even stop — stop to entry +0.34% after +2.5%"),
             ("rule4_streak_on", "4. Losing-streak breaker — pause after 2 stops, paper-track"),
             ("rule5_filter_on", "5. Coin + BTC 1h filter — skip poor coins / BTC downtrend"),
-            ("rule6_one_open_on", "6. Max 1 open trade across scanner + racer"),
+            ("rule6_one_open_on",
+             f"6. Max {_r6_lim} open trade{'s' if _r6_lim != 1 else ''} "
+             "across scanner + racer"),
         ]
         for _r6_key, _r6_label in _r6_defs:
             _r6_sess = f"_ui_{_r6_key}"
