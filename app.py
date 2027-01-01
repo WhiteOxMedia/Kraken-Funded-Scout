@@ -1456,6 +1456,21 @@ def _tier_settings_path() -> Path:
                 or (Path(__file__).parent / "console_tier_settings.json"))
 
 
+def _contest_slot_size_usd(acct: dict | None) -> float:
+    """Per-ticket slot size for the account tier ($10k = two $5,000 slots)."""
+    acct = acct or {}
+    contest_size = float(acct.get("contest_size") or acct.get("current_balance") or 0.0)
+    try:
+        import tier_settings as _ts_slot
+        key = _ts_slot.tier_key(acct.get("tier"))
+        if key == "10k":
+            return float(_ts_slot.slot_shape_for_tier(
+                "10k", path=_tier_settings_path())["slot_usd"])
+    except Exception:
+        pass
+    return contest_size
+
+
 # ── THE PREFS MIRROR (Sep 12): her console choices — the audit trail's
 # show-sims toggle and the verdict filter — survive closing the browser
 # tab, not just Streamlit reruns: each on_change callback mirrors the
@@ -8741,7 +8756,7 @@ def render_tournament(cfg: TradingConfig, scan_cfg: TradingConfig, kraken):
         _acct_pick = _ca_pick.load_state()
         _est_pick = _ca_pick.estimate_entry_usd(
             float(cfg.challenge_balance), f"{asset}/USD",
-            contest_size=float(_acct_pick.get("contest_size") or 0.0),
+            contest_size=_contest_slot_size_usd(_acct_pick),
             size_frac=float(getattr(cfg, "contest_size_frac", 9.0) or 9.0) / 100.0,
             confidence=float(sig.confidence),
             volatility_rank=float(sig.volatility_rank or 0.0))
@@ -9319,9 +9334,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                     _contest_bal = float(
                         _ca_cap.get("current_balance")
                         or cfg.challenge_balance or 0.0)
-                    _slot_usd = float(
-                        _ca_cap.get("contest_size")
-                        or _contest_bal or 0.0)
+                    _slot_usd = _contest_slot_size_usd(_ca_cap)
                     _pre_cap = float(_spend_usd or 0.0)
                     _spend_usd = _tc_qc.apply_ticket_cap(
                         _pre_cap, _contest_bal, _slot_usd)
@@ -10219,7 +10232,7 @@ def render_quick_check(cfg: TradingConfig, kraken):
                        if snap.get("ok") else None)
             _est_qc = _ca_qc.estimate_entry_usd(
                 max(float(spend_usd or 0.0), 0.0), pair, book_ask_tob=_ask_qc,
-                contest_size=float(_acct_qc.get("contest_size") or 0.0),
+                contest_size=_contest_slot_size_usd(_acct_qc),
                 size_frac=float(getattr(cfg, "contest_size_frac", 9.0) or 9.0) / 100.0,
                 confidence=float(sig.confidence),
                 volatility_rank=float(sig.volatility_rank or 0.0))

@@ -162,6 +162,9 @@ def test_missing_10k_block_is_created_from_live_values(tmp_path):
     assert block["worth_floor"] == 0.0
     assert block["floor"] == 9700.0
     assert block["sizing"]["rule"] == "solved_slot"
+    assert block["sizing"]["slots"] == 2
+    assert block["sizing"]["slot_usd"] == 5000.0
+    assert block["sizing"]["money_cap_usd"] == 10000.0
     assert block["exit_choice"]["mode"] == "A"
     assert ts.get_block("10k", path=path) == block
 
@@ -220,7 +223,10 @@ def test_committed_10k_block_uses_current_live_values():
     block = doc["blocks"]["10k"]
     assert all(block[k] is True for k in ts.RULE_KEYS)
     assert block["sizing"]["rule"] == "solved_slot"
+    assert block["sizing"]["slots"] == 2
+    assert block["sizing"]["slot_count"] == 2
     assert block["sizing"]["slot_usd"] == 5000.0
+    assert block["sizing"]["money_cap_usd"] == 10000.0
     assert block["exit_choice"]["mode"] == "A"
     assert block["exit_choice"]["family"] == "thrust"
     assert block["exit_choice"]["goal"] == 0.03022
@@ -238,6 +244,41 @@ def test_app_wires_tier_settings_and_readout():
     assert "_remember_current_tier_settings(_cs)" in src
     assert "ensure_block(" in src
     assert "st.sidebar.caption(_ts_ro.readout" in src
+    assert "_contest_slot_size_usd" in src
+    assert "_slot_usd = _contest_slot_size_usd(_ca_cap)" in src
+
+
+def test_10k_saved_shape_is_two_5000_slots(tmp_path):
+    path = tmp_path / "console_tier_settings.json"
+    shape = ts.slot_shape_for_tier("10k", path=ROOT / "console_tier_settings.json")
+    assert shape["slots"] == 2 and shape["slot_count"] == 2
+    assert shape["slot_usd"] == 5000.0
+    assert shape["money_cap_usd"] == 10000.0
+    # A seeded 10k block takes the two-slot shape even when live config says 1.
+    live = _live_state()
+    cfg = _racer_cfg()
+    cfg["tiers"]["10k"]["slots"] = 1
+    block, _ = ts.ensure_block("10k", console_state=live, path=path,
+                               racer_config=cfg)
+    assert block["sizing"]["slots"] == 2
+    assert block["sizing"]["slot_usd"] == 5000.0
+    assert block["sizing"]["money_cap_usd"] == 10000.0
+
+
+def test_twin_reads_10k_two_slot_saved_shape():
+    import paper_twin_2026_12_29 as pt
+    tier = {"start": 10000, "slots": 1, "slot_usd": 5000.0,
+            "size_frac": 0.0}
+    got = pt._apply_saved_tier_sizing("10k", tier)
+    assert got["slots"] == 2
+    assert got["slot_usd"] == 5000.0
+    assert got["start"] == 10000
+    # Other tiers keep their own slot shape.
+    one_k = {"start": 1000, "slots": 1, "slot_usd": 5000.0,
+             "size_frac": 0.0}
+    got1 = pt._apply_saved_tier_sizing("1k", one_k)
+    assert got1["slots"] == 1
+    assert got1["slot_usd"] == 5000.0
 
 
 def test_update_block_from_state_updates_only_current_tier(tmp_path):

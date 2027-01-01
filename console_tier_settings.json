@@ -12,7 +12,10 @@
    "rule6_one_open_on": true,
    "sizing": {
     "rule": "solved_slot",
+    "slots": 2,
+    "slot_count": 2,
     "slot_usd": 5000.0,
+    "money_cap_usd": 10000.0,
     "size_frac": 0.0,
     "risk_mode": "percent",
     "risk_value": 0.05,

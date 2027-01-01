@@ -47,6 +47,15 @@ TIER_BY_AMOUNT = {
     25000: "25k",
     100000: "100k",
 }
+# THE $10k SHAPE (Anthony, Jan 1 2027): Kraken Funded has no $5,000 tier.
+# The $10,000 tier is two $5,000 slots.  A single $10,000 full-book trade is
+# the rare case (about once a month), so two $5,000 slots is the normal shape.
+TWO_SLOT_SHAPE = {
+    "slots": 2,
+    "slot_count": 2,
+    "slot_usd": 5000.0,
+    "money_cap_usd": 10000.0,
+}
 _ALIASES = {
     "1k": "1k", "1000": "1k", "1": "1k",
     "10k": "10k", "10000": "10k", "10": "10k",
@@ -110,6 +119,36 @@ def _read_racer_config(racer_config=None, racer_config_path=None) -> dict:
         return {}
 
 
+def _apply_saved_tier_shape(key: str, sizing: dict) -> dict:
+    """The $10k saved block always holds its own two-slot shape."""
+    if key == "10k":
+        sizing.update(copy.deepcopy(TWO_SLOT_SHAPE))
+    return sizing
+
+
+def slot_shape_for_tier(tier, path=None) -> dict:
+    """Return a tier's slot shape from its saved block.
+
+    The $10k tier is two $5,000 slots (money cap $10,000).  Other tiers
+    keep one slot and their saved slot size.
+    """
+    key = tier_key(tier)
+    block = get_block(key, path=path)
+    sizing = (block or {}).get("sizing") if isinstance(block, dict) else {}
+    sizing = sizing if isinstance(sizing, dict) else {}
+    slots = int(sizing.get("slots") or sizing.get("slot_count") or 1)
+    if key == "10k" and slots < 2:
+        slots = 2
+    slot_usd = float(sizing.get("slot_usd") or DEFAULT_SIZING["slot_usd"])
+    if key == "10k" and slot_usd <= 0:
+        slot_usd = float(TWO_SLOT_SHAPE["slot_usd"])
+    cap = sizing.get("money_cap_usd")
+    if cap is None:
+        cap = slots * slot_usd
+    return {"tier": key, "slots": slots, "slot_count": slots,
+            "slot_usd": slot_usd, "money_cap_usd": float(cap)}
+
+
 def default_block(tier) -> dict:
     """Defaults for a tier that has no block and no live state to seed from."""
     key = tier_key(tier)
@@ -117,7 +156,7 @@ def default_block(tier) -> dict:
         "tier": key,
         "label": TIER_LABELS[key],
         **{rule_key: True for rule_key in RULE_KEYS},
-        "sizing": copy.deepcopy(DEFAULT_SIZING),
+        "sizing": _apply_saved_tier_shape(key, copy.deepcopy(DEFAULT_SIZING)),
         "exit_choice": copy.deepcopy(DEFAULT_EXIT_CHOICE),
         "push_move_pct": DEFAULT_PUSH_MOVE_PCT,
         "floor": float(FLOORS[key]),
@@ -168,6 +207,7 @@ def snapshot_live_values(tier, console_state=None, *, racer_config=None,
                 sizing[dst_key] = float(tcfg[src_key])
             except (TypeError, ValueError):
                 pass
+    _apply_saved_tier_shape(key, sizing)
     for src_key in ("risk_mode", "risk_value"):
         if active.get(src_key) is not None:
             sizing[src_key] = active[src_key]
