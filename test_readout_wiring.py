@@ -52,6 +52,12 @@ os.environ["SCOUT_PENDING_BUYS_FILE"] = str(TD / "pending.json")
 os.environ["SCOUT_CONTEST_ACCOUNT_FILE"] = str(TD / "contest_account.json")
 os.environ["SCOUT_CONTEST_TRADES_FILE"] = str(TD / "contest_trades.jsonl")
 os.environ["SCOUT_PUSH_DRY_RUN"] = "1"
+_rules_off = TD / "rules_console_state.json"
+_rules_off.write_text('{"rule1_cushion_on": false, "rule2_coast_on": false, "rule3_breakeven_on": false, "rule4_streak_on": false, "rule5_filter_on": false, "rule6_one_open_on": false}', encoding="utf-8")
+os.environ["SCOUT_CONSOLE_STATE"] = str(_rules_off)
+os.environ["SCOUT_RULES6_JOURNAL"] = str(TD / "rules6_journal.jsonl")
+os.environ["SCOUT_RULES6_STATE"] = str(TD / "rules6_state.json")
+os.environ["SCOUT_RACER_STATE_FILE"] = str(TD / "racer_state.json")
 
 import plate_wiring as pw
 import readout_wiring as rw
@@ -439,7 +445,7 @@ rl._record_contest_entry = lambda pos, setting: pos.update(
 bs.racer_trade_open = lambda *a, **k: None
 bs.racer_watch_open = lambda *a, **k: None
 _old_mult = ow.size_multiplier
-ow.size_multiplier = lambda: 1.2
+ow.size_multiplier = lambda: 0.8
 try:
     pending = {
         "pair": "TRXUSD", "signal_ts": 1800000000, "signal_px": 99.0,
@@ -453,14 +459,15 @@ try:
     ok = rl._open_position(state, pending, bar, {}, SETTING, "1k", TIER,
                            ACCOUNT, {}, 1800000060.0)
     pos = state["open"][0] if state["open"] else {}
-    base_notional = rl._risk_values(SETTING, TIER, 1000.0)[1]
+    _tier_eff = rl._saved_tier_shape("1k", TIER, balance=1010.0)
+    base_notional = rl._risk_values(SETTING, _tier_eff, 1010.0)[1]
     check("racer opens the chosen champion as an extra entry reason",
           ok and "CHAMPION (BOUNCE) TRX/USD 92%" in pos.get("buy_reason", "")
           and pos.get("champion_reason", {}).get("pair") == "TRX/USD",
           pos.get("buy_reason"))
     check("tuner weighs the champion entry with size_multiplier",
-          abs(float(pos.get("notional") or 0) - base_notional * 1.2) < 1e-6
-          and float(pos.get("champion_size_mult") or 0) == 1.2,
+          abs(float(pos.get("notional") or 0) - base_notional * 0.8) < 1e-6
+          and float(pos.get("champion_size_mult") or 0) == 0.8,
           (pos.get("notional"), base_notional))
     # Own signal (no champion metadata) keeps its normal size and reason.
     own_state = {"open": [], "plan_announced": True}
@@ -504,7 +511,8 @@ with tempfile.TemporaryDirectory() as td:
     con.commit()
     champ_file = td / "champ.json"
     cs.save_champion("TRX/USD", fake_sig, source="BOUNCE", reason="test",
-                     now=T + 61, path_override=champ_file)
+                     now=T + 61, path_override=champ_file,
+                     dials={"wait_min": 0, "step_pct": 0.0})
     old_champ_env = os.environ.get("SCOUT_CHAMPION_FILE")
     os.environ["SCOUT_CHAMPION_FILE"] = str(champ_file)
     old_mult2 = ow.size_multiplier

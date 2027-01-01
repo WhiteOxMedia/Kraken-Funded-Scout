@@ -52,6 +52,13 @@ os.environ["SCOUT_CONTEST_ACCOUNT_FILE"] = str(TD / "contest_account.json")
 os.environ["SCOUT_CONTEST_TRADES_FILE"] = str(TD / "contest_trades.jsonl")
 os.environ["SCOUT_PUSH_DRY_RUN"] = "1"
 
+_rules_off = TD / "rules_console_state.json"
+_rules_off.write_text('{"rule1_cushion_on": false, "rule2_coast_on": false, "rule3_breakeven_on": false, "rule4_streak_on": false, "rule5_filter_on": false, "rule6_one_open_on": false}', encoding="utf-8")
+os.environ["SCOUT_CONSOLE_STATE"] = str(_rules_off)
+os.environ["SCOUT_RULES6_JOURNAL"] = str(TD / "rules6_journal.jsonl")
+os.environ["SCOUT_RULES6_STATE"] = str(TD / "rules6_state.json")
+os.environ["SCOUT_RACER_STATE_FILE"] = str(TD / "racer_state.json")
+
 import plate_wiring as pw
 import racer_live as rl
 
@@ -187,9 +194,10 @@ def _open_with_tide(state_out, dial):
         os.environ.pop("TIDE_STATE_WIRED", None)
 
 
-_exp_notional = rl._risk_values(SETTING, {"start": 1000, "slot_usd": 1000,
-                                          "slots": 1, "risk_value": 0.05},
-                                1000.0)[1]
+_tier_eff = rl._saved_tier_shape(
+    "1k", {"start": 1000, "slot_usd": 1000, "slots": 1, "risk_value": 0.05},
+    balance=1000.0)
+_exp_notional = rl._risk_values(SETTING, _tier_eff, 1000.0)[1]
 _ok_off, _p_off = _open_with_tide("OUT", dial=False)
 _ok_on, _p_on = _open_with_tide("OUT", dial=True)
 _ok_norm, _p_norm = _open_with_tide("FLAT", dial=True)

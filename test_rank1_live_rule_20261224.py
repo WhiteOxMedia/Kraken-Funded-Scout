@@ -55,7 +55,7 @@ def test_config_matches_approved_rank1():
     assert f["avg_1h"] == "above"
     assert f["trend_5m"] == "down"
     assert f["spread_cap_pct"] == 2.5
-    assert f["cooldown_min"] == 60
+    assert f["cooldown_min"] == 14
     assert f["hour_len"] == 24
     assert s["goal"] == 0.03022
     assert s["stop"] == 0.02671
@@ -116,7 +116,7 @@ def test_push_text_carries_exact_levels():
     assert "price above 1h avg" in text, text
     assert "5m trend down" in text, text
     assert "spread <= 2.5%" in text, text
-    assert "cooldown 60m" in text, text
+    assert "cooldown 14m" in text, text
     assert "54 contest coins" in text, text
     # Old open trade keeps its own old push levels.
     old = {"family": "thrust", "params": {"mins": 24, "mv": 0.025},
@@ -201,10 +201,10 @@ def test_filters_and_cooldown_semantics():
     _add_minutes(con, pair, start - 3600, ts_b, px_high_avg)
     assert _signal(con, pair, ts_b, f, spreads) is None
 
-    # cooldown: 59m since last entry fails, 60m passes.
-    state = {"coin_last_entry": {pair: ts_b - 59 * 60}}
+    # cooldown: 13m since last entry fails, 14m passes.
+    state = {"coin_last_entry": {pair: ts_b - 13 * 60}}
     assert not rl._cooldown_ok(state, pair, ts_b, s)
-    state = {"coin_last_entry": {pair: ts_b - 60 * 60}}
+    state = {"coin_last_entry": {pair: ts_b - 14 * 60}}
     assert rl._cooldown_ok(state, pair, ts_b, s)
 
     # Old unfiltered rule still requires a green bar and uses no cooldown.
@@ -260,11 +260,18 @@ def test_filtered_rule_enters_at_signal_close():
         bs.racer_watch_open = orig_w_open
     assert ok
     assert called["entry"] == (102.8, 3.022, 0.03022)
-    # One position at a time even in a multi-slot tier.
+    # The tier's saved slot count is the open-position limit (Jan 1 2027):
+    # $25k has two $6,000 slots, and a third position is refused.
+    assert rl._open_position(
+        state, pending, (1_800_000_060, 102.8, 103.0, 102.0, 102.9, 100.0),
+        {}, s, "25k", tier, account,
+        {"AKE": {"avg_pct": 0.5}}, 1_800_000_120)
+    assert len(state["open"]) == 2
     assert not rl._open_position(
         state, pending, (1_800_000_060, 102.8, 103.0, 102.0, 102.9, 100.0),
-        {}, s, "25k", dict(tier, slots=5), account,
-        {"AKE": {"avg_pct": 0.5}}, 1_800_000_120)
+        {}, s, "25k", tier, account,
+        {"AKE": {"avg_pct": 0.5}}, 1_800_000_180)
+    assert len(state["open"]) == 2
     assert called["watch_open"][1] == 0.03022 * 100.0
     assert called["watch_open"][2] == 1127
     assert state["coin_last_entry"]["AKEUSD"] == 1_800_000_000
@@ -273,20 +280,25 @@ def test_filtered_rule_enters_at_signal_close():
     assert pos["setting"] == s
 
 
-def test_one_k_entry_is_25pct_of_book():
+def test_one_k_entry_follows_the_saved_slot_shape():
     cfg = _cfg()
     s = cfg["active_setting"]
     tier = cfg["tiers"]["1k"]
-    assert tier.get("size_frac") == 0.25, tier
-    for bal in (1000.0, 1031.5, 1120.0):
-        _, notional, _ = rl._risk_values(s, tier, bal)
-        assert abs(notional - 0.25 * bal) < 1e-9, (bal, notional)
+    assert tier.get("size_frac") == 0.0, tier
+    # $1k approved saved shape: one $700 slot below $1,070; two $500 slots
+    # from $1,070.
+    for bal, want in ((1000.0, 700.0), (1031.5, 700.0), (1069.0, 700.0),
+                      (1070.0, 500.0), (1120.0, 500.0)):
+        t_eff = rl._saved_tier_shape("1k", tier, balance=bal)
+        _, notional, _ = rl._risk_values(s, t_eff, bal)
+        assert abs(notional - want) < 1e-9, (bal, notional, want)
     for key in ("10k", "25k", "100k"):
         t = cfg["tiers"][key]
         assert not t.get("size_frac"), t
         _, notional, _ = rl._risk_values(s, t, float(t["start"]))
         assert abs(notional - float(t["slot_usd"])) < 1e-9, (key, notional)
-    # New entry through _open_position computes 25% of the live balance.
+    # New entry through _open_position uses the saved $1k slot size ($700
+    # below the $1,070 switch).
     import contest_account as ca
     import background_scanner as bs
     state = {"open": [], "coin_last_entry": {}}
@@ -299,6 +311,7 @@ def test_one_k_entry_is_25pct_of_book():
     bar = (1_800_000_000, 103.5, 104.0, 102.5, 102.8, 100.0)
     orig_entry = ca.record_racer_entry
     orig_t_open, orig_w_open = bs.racer_trade_open, bs.racer_watch_open
+    orig_veto = bs.death_line_watch_veto
     called = {}
 
     def rec_entry(**kw):
@@ -308,6 +321,7 @@ def test_one_k_entry_is_25pct_of_book():
     ca.record_racer_entry = rec_entry
     bs.racer_trade_open = lambda *a, **kw: None
     bs.racer_watch_open = lambda *a, **kw: None
+    bs.death_line_watch_veto = lambda *a, **kw: {"blocked": False}
     try:
         ok = rl._open_position(
             state, pending, bar, {}, s, "1k", tier,
@@ -317,12 +331,13 @@ def test_one_k_entry_is_25pct_of_book():
         ca.record_racer_entry = orig_entry
         bs.racer_trade_open = orig_t_open
         bs.racer_watch_open = orig_w_open
+        bs.death_line_watch_veto = orig_veto
     assert ok and state["open"], state
     pos = state["open"][0]
-    assert abs(float(pos["notional"]) - 0.25 * 1031.5) < 1e-9, pos["notional"]
-    assert abs(float(called["size"]) - 0.25 * 1031.5) < 1e-9, called
-    assert pos.get("size_frac") == 0.25, pos.get("size_frac")
-    # The 25% cap stays on after a champion size multiplier.
+    assert abs(float(pos["notional"]) - 700.0) < 1e-9, pos["notional"]
+    assert abs(float(called["size"]) - 700.0) < 1e-9, called
+    assert float(pos.get("size_frac") or 0.0) == 0.0, pos.get("size_frac")
+    # The slot cap stays on after a champion size multiplier.
     import overwatch_optimizer as ow
     state2 = {"open": [], "coin_last_entry": {}}
     pending2 = dict(pending, champion={"source": "BOUNCE", "pair": "AKE/USD",
@@ -332,6 +347,7 @@ def test_one_k_entry_is_25pct_of_book():
     ca.record_racer_entry = rec_entry
     bs.racer_trade_open = lambda *a, **kw: None
     bs.racer_watch_open = lambda *a, **kw: None
+    bs.death_line_watch_veto = lambda *a, **kw: {"blocked": False}
     try:
         ok2 = rl._open_position(
             state2, pending2, bar, {}, s, "1k", tier,
@@ -342,10 +358,11 @@ def test_one_k_entry_is_25pct_of_book():
         ca.record_racer_entry = orig_entry
         bs.racer_trade_open = orig_t_open
         bs.racer_watch_open = orig_w_open
+        bs.death_line_watch_veto = orig_veto
     assert ok2 and state2["open"], state2
     pos2 = state2["open"][0]
-    assert abs(float(pos2["notional"]) - 0.25 * 1031.5) < 1e-9, pos2["notional"]
-    assert abs(float(pos2["risk_usd"]) - 0.05 * 1031.5) < 1e-9, pos2["risk_usd"]
+    assert abs(float(pos2["notional"]) - 700.0) < 1e-9, pos2["notional"]
+    assert float(pos2["notional"]) <= 700.0 + 1e-9
 
 
 def main():
@@ -355,7 +372,7 @@ def main():
     test_push_text_carries_exact_levels()
     test_filters_and_cooldown_semantics()
     test_filtered_rule_enters_at_signal_close()
-    test_one_k_entry_is_25pct_of_book()
+    test_one_k_entry_follows_the_saved_slot_shape()
     print("PASS rank1 live rule tests")
 
 
