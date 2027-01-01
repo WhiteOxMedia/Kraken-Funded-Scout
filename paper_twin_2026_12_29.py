@@ -1565,6 +1565,33 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         res = _orig_trend_exit(pos, live, trend_exchange=trend_exchange, diag=diag)
         return res
     rl._stay_close_trend_exit = cached_trend_exit
+    import trendline_exit as _tle
+    def _twin_trendline_fire(con, pair, entry_ts, ts_bar):
+        """Trendline exit from the twin tape, same algorithm as live."""
+        try:
+            ts_bar = int(ts_bar)
+            if (ts_bar + 60) % 300 != 0:
+                return None
+            W = _W
+            if W is None:
+                return None
+            ci = CI[_pair_db_simple(str(pair))]
+            start_ts = int(base.START_TS)
+            g_end = (ts_bar - start_ts) // 60
+            if g_end < 0:
+                return None
+            g0 = max(0, g_end - 500 * 5 + 1)
+            gs = np.arange(g0, g_end + 1, dtype=np.int64)
+            O = W["O"][ci, gs]; H = W["H"][ci, gs]
+            L = W["L"][ci, gs]; C = W["C"][ci, gs]
+            ts = start_ts + gs * 60
+            rows = [(int(t), float(o), float(h), float(l), float(c))
+                    for t, o, h, l, c in zip(ts, O, H, L, C)]
+            return _tle.trendline_break_on_1m_rows(rows, ts_bar,
+                                                   int(entry_ts))
+        except Exception:
+            return None
+    rl._trendline_exit_fire = _twin_trendline_fire
     _META["trend_cache"] = _trend_cache
     rl._record_contest_entry = lambda pos, setting: None
     def fake_close(pos, setting, now, closed_by):
@@ -2741,7 +2768,7 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
                 (not pos.get("be_stop") and h >= be_trig) or
                 (not pos.get("buy_push_queued") and net_hi >= push_fig) or
                 ts_bar >= int(pos.get("entry_ts") or 0) + hold_min * 60 or
-                h >= target_px)
+                h >= target_px or ((int(ts_bar) + 60) % 300 == 0))
         if not need:
             return None
     if skip_noop and pos.get("stay_close"):
@@ -2756,7 +2783,8 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
         need = (l <= stop_before or (not pos.get("be_stop") and h >= be_trig) or
                 h >= target_px or eqc0 >= _META["target"] - EPS or
                 eqc0 <= _META["floor"] + EPS or
-                bool(pos.get("trend_confirm_count")))
+                bool(pos.get("trend_confirm_count")) or
+                ((int(ts_bar) + 60) % 300 == 0))
         if not need and not pos.get("buy_push_queued"):
             push_fig = float(_META["tier"].get("push_usd") or 0.1)
             net_hi = rl._net_pnl_at(entry, max(h, entry), N, pos["pair"])
@@ -3145,6 +3173,11 @@ def _try_skip_open(st, j, end_j, idx_map, base_global, ts_base, ex, counters):
         hold_j = int((t_hit - int(ts_base)) // 60)
         if hold_j < j:
             hold_j = j
+    if mode_skip != "H":
+        # The trendline exit checks every 5m close; never skip past one.
+        _to5 = (int(ts_base) + 60 * int(j) + 60) % 300
+        _delta = 0 if _to5 == 0 else (300 - _to5) // 60
+        hold_j = min(int(hold_j), int(j) + int(_delta))
     limit = min(int(end_j), int(hold_j))
     # scan in chunks
     k = int(j)
