@@ -1,7 +1,7 @@
 """Two-slot open limit (Jan 1 2027, Anthony's Stay Twins change).
 
 The open-position limit is the tier's saved slot count:
-  $1k  -> 1 slot  -> one position at a time (unchanged)
+  $1k  -> balance switch: one $700 slot below ~$1,070; two $500 slots from it
   $10k -> 2 slots -> two $5,000 positions at once
 The live racer and the paper twin use the same limit and the same rule 6
 count.  Paper and tests only; no live file or process is touched here.
@@ -107,18 +107,19 @@ def test_live_racer_10k_opens_two_5k_slots_and_1k_opens_one(monkeypatch):
         acc, {"SOL": {"avg_pct": 0.5}}, ts_bar + 60)
     assert len(st["open"]) == 2
 
-    # $1k keeps one position at a time.
+    # $1k below the switch balance: one $700 position at a time.
     t1 = _tier("1k")
-    assert t1["slots"] == 1
+    assert t1["slots"] == 1 and t1["slot_usd"] == 700.0
     _patch_live(monkeypatch, 1000.0)
     st1 = {"open": [], "coin_last_entry": {}}
-    acc1 = {"current_balance": 1000.0}
+    acc1 = {"tier": 1000, "current_balance": 1000.0}
     assert rl._open_position(st1, _pending("BTCUSD", ts_bar), _bar(ts_bar), {},
                              s, "1k", t1, acc1, spreads, ts_bar + 60)
     assert not rl._open_position(
         st1, _pending("ETHUSD", ts_bar), _bar(ts_bar), {}, s, "1k", t1,
         acc1, spreads, ts_bar + 60)
     assert len(st1["open"]) == 1
+    assert round(float(st1["open"][0]["notional"]), 2) == 700.0
 
 
 def test_rule6_limit_is_the_tier_slot_count(monkeypatch):
@@ -191,7 +192,8 @@ def _twin_env(monkeypatch, balance, tier_key, slots):
         O[ci, 1], H[ci, 1], L[ci, 1], C[ci, 1], V[ci, 1] = 100, 100.2, 98.5, 98.8, 1000
         for j in range(2, nbars):
             O[ci, j], H[ci, j], L[ci, j], C[ci, j], V[ci, j] = 98.8, 99.0, 98.0, 98.8, 1000
-    tier = _tier(tier_key)
+    tier = rl._saved_tier_shape(tier_key, cfg["tiers"][tier_key],
+                                balance=float(balance))
     assert int(tier["slots"]) == slots
     meta = {
         "rl": rl_mod, "bs": bs, "r6": r6_mod,

@@ -1680,6 +1680,7 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
         "learners_on": bool(live_consts.get("learners_on", True)),
         "no_guard": bool(live_consts.get("no_guard")),
         "no_racer_entries": bool(live_consts.get("no_racer_entries")),
+        "slot_guard": bool(live_consts.get("slot_guard")),
         "market_rules": bool(live_consts.get("market_rules")),
         "coin_models": dict(live_consts.get("coin_models") or {}),
         "liq_mode": str(live_consts.get("liq_mode") or ""),
@@ -2615,17 +2616,99 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     tier = _META["tier"]
     spreads = _META["spreads"]
     P = _META["P"]
-    _slots = max(1, int(_META.get("open_limit") or tier.get("slots") or 1))
+    cash = float(st["_cash"])
+    _eq_now = _twin_equity(st)
+    _tier_eff = tier
+    try:
+        _tier_eff = rl._saved_tier_shape(tier_key, tier, balance=_eq_now)
+    except Exception:
+        _tier_eff = tier
+    _slots = max(1, int(_tier_eff.get("slots")
+                        or _META.get("open_limit") or tier.get("slots") or 1))
     _single = _slots <= 1
+    _slot_guard = bool(_META.get("slot_guard"))
+    ts_bar = int(ts_base + int(j) * 60)
 
     def _room():
         return (not _single) and len(st.get("open") or []) < _slots
 
-    cash = float(st["_cash"])
-    _eq_now = _twin_equity(st)
+    def _coin_guard_key(x):
+        s = str(x or "").upper().replace("/", "").replace("-", "")
+        if s.endswith("USD"):
+            s = s[:-3]
+        return s
+
+    def _slot_guard_ok(dbp):
+        if not _slot_guard or not (st.get("open") or []):
+            return True
+        try:
+            ck = _coin_guard_key(dbp)
+            for _p in st.get("open") or []:
+                if _coin_guard_key(_p.get("pair")) == ck:
+                    counters["slot_guard_same_coin_skip"] = (
+                        counters.get("slot_guard_same_coin_skip", 0) + 1)
+                    return False
+            _latest = max(int(_p.get("entry_ts") or 0)
+                          for _p in (st.get("open") or []))
+            if int(ts_bar) - _latest < 180:
+                counters["slot_guard_min_gap_skip"] = (
+                    counters.get("slot_guard_min_gap_skip", 0) + 1)
+                return False
+        except Exception:
+            pass
+        return True
+
+    def _note_overlap_open(pos):
+        try:
+            prev = [p for p in (st.get("open") or []) if p is not pos]
+            if not prev:
+                return
+            now_ts = int(pos.get("entry_ts") or ts_bar)
+            prev_ts = [int(p.get("entry_ts") or 0) for p in prev]
+            gap = now_ts - max(prev_ts) if prev_ts else 0
+            same_min = gap <= 0
+            same_coin = any(_coin_guard_key(p.get("pair"))
+                            == _coin_guard_key(pos.get("pair")) for p in prev)
+            exp_usd = sum(float(p.get("notional") or 0.0)
+                          for p in (st.get("open") or []))
+            counters["overlap_opens"] = counters.get("overlap_opens", 0) + 1
+            counters["overlap_open_gap_lt3m"] = (
+                counters.get("overlap_open_gap_lt3m", 0) + (1 if gap < 180 else 0))
+            counters["overlap_open_gap_s_sum"] = (
+                counters.get("overlap_open_gap_s_sum", 0) + max(0, gap))
+            if same_min:
+                counters["overlap_same_minute_opens"] = (
+                    counters.get("overlap_same_minute_opens", 0) + 1)
+            if same_coin:
+                counters["overlap_same_coin_opens"] = (
+                    counters.get("overlap_same_coin_opens", 0) + 1)
+            counters["max_open_exposure_cents"] = max(
+                int(counters.get("max_open_exposure_cents", 0)),
+                int(round(exp_usd * 100.0)))
+            pos["_overlap_gap_s"] = gap
+            pos["_overlap_same_minute"] = bool(same_min)
+            pos["_overlap_same_coin"] = bool(same_coin)
+            pos["_overlap_exposure_usd"] = exp_usd
+            pos["_was_overlapped"] = True
+            if same_min:
+                pos["_was_same_minute_overlap"] = True
+            for p in prev:
+                p["_was_overlapped"] = True
+                if same_min:
+                    p["_was_same_minute_overlap"] = True
+        except Exception:
+            pass
+
     account = _make_account(P, _eq_now)
-    ts_bar = int(ts_base + int(j) * 60)
+    try:
+        account["_spread_clearing_by_pair"] = {
+            str(c): float(v) * 2.0 * 100.0
+            for c, v in (_META.get("half") or {}).items()}
+    except Exception:
+        pass
     now = float(ts_bar + 60)
+    if len(st.get("open") or []) >= _slots:
+        return False
     g = _global_of(j, idx_map, base_global)
     events = _META["events_by_t"].get(int(g)) or []
     racer_sigs = [] if _META.get("no_racer_entries") else ((_META.get("racer_by_t") or {}).get(str(int(g))) or [])
@@ -2694,14 +2777,20 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                         st["_champ_pending"] = None
                     elif float(bar[2]) >= float(cp.get("trigger_px") or 0.0):
                         st["_champ_pending"] = None
-                        ok = rl._open_position(st, dict(cp), bar, cfg, profile,
-                                               tier_key, tier, account, spreads, now)
+                        _sg_ok = _slot_guard_ok(dbp)
+                        if not _sg_ok:
+                            counters["slot_guard_champion_skip"] = (
+                                counters.get("slot_guard_champion_skip", 0) + 1)
+                        ok = False
+                        if _sg_ok:
+                            ok = rl._open_position(st, dict(cp), bar, cfg, profile,
+                                                   tier_key, _tier_eff, account, spreads, now)
                         if ok:
                             entered = True
                             _count_entry(reg, champ_trade=True, source="champion")
                             if st.get("open"):
                                 _cp_pos = st["open"][-1]
-                                _twin_guard_apply_size(_cp_pos, _sg_mult, tier)
+                                _twin_guard_apply_size(_cp_pos, _sg_mult, _tier_eff)
                                 _cp_pos["_source"] = "champion"
                                 _cp_pos["_cash_before"] = float(st["_cash"])
                                 _cp_doc = cp.get("champion") or {}
@@ -2725,9 +2814,10 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                                     _cwr = (_cw / _ct) if _ct > 0 else 0.5
                                     _fac = 0.5 if _cwr < 0.40 else (1.5 if _cwr >= 0.60 else 1.0)
                                     _cp_pos["notional"] = float(_cp_pos["notional"]) * _fac
-                                    _twin_apply_slot_cap(_cp_pos, tier)
+                                    _twin_apply_slot_cap(_cp_pos, _tier_eff)
                                     counters["d_size_mult_" + str(_fac).replace(".", "_")] = \
                                         counters.get("d_size_mult_" + str(_fac).replace(".", "_"), 0) + 1
+                                _note_overlap_open(_cp_pos)
                         else:
                             counters["champion_entry_rejected"] = counters.get("champion_entry_rejected", 0) + 1
     # 2) normal pick push entry events
@@ -2751,6 +2841,10 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 continue
             dbp = COINS[int(ci)]
             disp = _pair_display_from_db(dbp)
+            if not _slot_guard_ok(dbp):
+                counters["slot_guard_push_skip"] = (
+                    counters.get("slot_guard_push_skip", 0) + 1)
+                continue
             if not rl._cooldown_ok(st, dbp, ts_bar, profile):
                 counters["cooldown_skip"] = counters.get("cooldown_skip", 0) + 1
                 continue
@@ -2773,12 +2867,12 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 "expires_ts": ts_bar, "entry_at_close": True,
             }
             ok = rl._open_position(st, pending, bar, cfg, profile, tier_key,
-                                   tier, account, spreads, now)
+                                   _tier_eff, account, spreads, now)
             if ok:
                 entered = True
                 _count_entry(reg, pre_1227_push=_pre1227, source="push")
                 if st.get("open"):
-                    _twin_guard_apply_size(st["open"][-1], _sg_mult, tier)
+                    _twin_guard_apply_size(st["open"][-1], _sg_mult, _tier_eff)
                     _pos = st["open"][-1]
                     _pos["signal_px"] = _sig_px
                     _pos["entry_fill_source"] = "bar_close"
@@ -2797,6 +2891,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                         counters["placeholder_price_entries"] = counters.get("placeholder_price_entries", 0) + 1
                     if _pre1227:
                         _pos["_pre_1227_push"] = True
+                    _note_overlap_open(_pos)
                 if _single or not _room():
                     break
             else:
@@ -2809,6 +2904,10 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 counters["racer_threshold_skip"] = counters.get("racer_threshold_skip", 0) + 1
                 continue
             _rdbp = COINS[_rci]
+            if not _slot_guard_ok(_rdbp):
+                counters["slot_guard_racer_skip"] = (
+                    counters.get("slot_guard_racer_skip", 0) + 1)
+                continue
             if not rl._cooldown_ok(st, _rdbp, ts_bar, profile):
                 counters["racer_cooldown_skip"] = counters.get("racer_cooldown_skip", 0) + 1
                 continue
@@ -2831,10 +2930,10 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 "expires_ts": ts_bar, "entry_at_close": True,
             }
             if rl._open_position(st, _rpending, _rbar, cfg, profile, tier_key,
-                                 tier, account, spreads, now):
+                                 _tier_eff, account, spreads, now):
                 entered = True
                 _count_entry(reg, source="racer")
-                _twin_guard_apply_size(st["open"][-1], _sg_mult, tier)
+                _twin_guard_apply_size(st["open"][-1], _sg_mult, _tier_eff)
                 _rpos = st["open"][-1]
                 _rpos["signal_px"] = _rsig_px
                 _rpos["entry_fill_source"] = "bar_close"
@@ -2852,6 +2951,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                     _rpos["placeholder_signal_price"] = True
                     counters["placeholder_price_entries"] = counters.get("placeholder_price_entries", 0) + 1
                 counters["racer_entries_filled"] = counters.get("racer_entries_filled", 0) + 1
+                _note_overlap_open(_rpos)
                 if _single or not _room():
                     break
             else:
@@ -3383,6 +3483,53 @@ def _multi_realize_close(st, pos, fill, kind, counters, pset, P, now):
     except Exception:
         pass
     _source_close_stats_multi(st, pos, pnl, counters)
+    _net_c = int(round(float(pnl) * 100.0))
+    if pos.get("_was_overlapped"):
+        counters["overlap_trades"] = counters.get("overlap_trades", 0) + 1
+        counters["overlap_realized_cents"] = (
+            counters.get("overlap_realized_cents", 0) + _net_c)
+        if _net_c < 0:
+            counters["overlap_losing_trades"] = (
+                counters.get("overlap_losing_trades", 0) + 1)
+            counters["overlap_worst_trade_cents"] = min(
+                int(counters.get("overlap_worst_trade_cents", 0)), _net_c)
+    else:
+        counters["solo_trades"] = counters.get("solo_trades", 0) + 1
+        counters["solo_realized_cents"] = (
+            counters.get("solo_realized_cents", 0) + _net_c)
+    if pos.get("_was_same_minute_overlap"):
+        counters["same_minute_overlap_trades"] = (
+            counters.get("same_minute_overlap_trades", 0) + 1)
+        counters["same_minute_overlap_realized_cents"] = (
+            counters.get("same_minute_overlap_realized_cents", 0) + _net_c)
+        if _net_c < 0:
+            counters["same_minute_overlap_losing_trades"] = (
+                counters.get("same_minute_overlap_losing_trades", 0) + 1)
+    try:
+        _tlog = os.environ.get("TWIN_TRADE_LOG")
+        if _tlog:
+            _rec = {
+                "tier": str(_META.get("tier_key") or ""),
+                "pair": str(pos.get("pair") or ""),
+                "trade_id": str(pos.get("trade_id") or ""),
+                "source": str(pos.get("_source") or ""),
+                "entry_ts": int(pos.get("entry_ts") or 0),
+                "exit_ts": int(float(now)),
+                "entry_price": float(entry),
+                "fill": float(fill),
+                "notional": float(N),
+                "pnl": round(float(pnl), 4),
+                "kind": str(kind),
+                "was_overlapped": bool(pos.get("_was_overlapped")),
+                "same_minute_overlap": bool(pos.get("_was_same_minute_overlap")),
+                "overlap_gap_s": pos.get("_overlap_gap_s"),
+                "overlap_same_coin": pos.get("_overlap_same_coin"),
+                "overlap_exposure_usd": pos.get("_overlap_exposure_usd"),
+            }
+            with open(_tlog, "a", encoding="utf-8") as _fh:
+                _fh.write(json.dumps(_rec, separators=(",", ":")) + "\n")
+    except Exception:
+        pass
     counters[f"exits_{kind}"] = counters.get(f"exits_{kind}", 0) + 1
     counters["trades"] = counters.get("trades", 0) + 1
     if pos.get("_pre_1227_push"):
@@ -4857,6 +5004,8 @@ def run_funded_full(tiers, start_days, out_json, exit_mode="A",
             "slot_usd": os.environ.get("TWIN_SLOT_USD_OVERRIDE"),
             "size_frac": os.environ.get("TWIN_SIZE_FRAC_OVERRIDE"),
             "stop": os.environ.get("TWIN_STOP_OVERRIDE"),
+            "slot_guard": str(os.environ.get("TWIN_SLOT_GUARD") or "").strip().lower()
+            in ("1", "true", "yes", "on"),
         },
         "tiers": list(tiers),
         "start_days_run": list(start_days),
@@ -5398,22 +5547,33 @@ def _saved_tier_sizing(tier_key):
 
 
 def _apply_saved_tier_sizing(tier_key, tier_cfg):
-    """Apply the saved tier shape: $10k is two $5,000 slots."""
+    """Apply the saved tier shape: $10k two $5,000 slots; $1k the saved
+    balance switch (one $700 slot below it, two $500 slots from it)."""
     saved = _saved_tier_sizing(tier_key)
-    if saved.get("slots") is not None:
+    for key in ("slots",):
+        if saved.get(key) is not None:
+            try:
+                tier_cfg[key] = int(saved[key])
+            except (TypeError, ValueError):
+                pass
+    for key in ("slot_usd", "size_frac", "money_cap_usd",
+                "slot_switch_balance_usd"):
+        if saved.get(key) is not None:
+            try:
+                tier_cfg[key] = float(saved[key])
+            except (TypeError, ValueError):
+                pass
+    if tier_key == "1k":
         try:
-            tier_cfg["slots"] = int(saved["slots"])
-        except (TypeError, ValueError):
-            pass
-    if saved.get("slot_usd") is not None:
-        try:
-            tier_cfg["slot_usd"] = float(saved["slot_usd"])
-        except (TypeError, ValueError):
-            pass
-    if saved.get("size_frac") is not None:
-        try:
-            tier_cfg["size_frac"] = float(saved["size_frac"])
-        except (TypeError, ValueError):
+            import tier_settings as _ts_tw
+            shape = _ts_tw.one_k_shape(balance=None)
+            tier_cfg["slots"] = int(shape.get("max_slots") or 2)
+            tier_cfg["slot_usd"] = float(shape.get("high_slot_usd") or 500.0)
+            tier_cfg["money_cap_usd"] = float(
+                _ts_tw.ONE_K_HIGH_SHAPE.get("money_cap_usd") or 1000.0)
+            tier_cfg["slot_switch_balance_usd"] = float(
+                shape.get("slot_switch_balance_usd") or _ts_tw.ONE_K_SWITCH_USD)
+        except Exception:
             pass
     return tier_cfg
 
@@ -5461,8 +5621,11 @@ def _live_consts(tier_key, half_by_coin, entry_model=None, learners_on=True):
     _sw = _arm_switches()
     _coin_models = _load_arm_coin_models(_sw) if _sw["B"] else {}
     _liq_thr = _load_arm_liq(_sw) if _sw["C"] else {}
+    _slot_guard = str(os.environ.get("TWIN_SLOT_GUARD") or "").strip().lower() in (
+        "1", "true", "yes", "on")
     return {"base_setting": setting, "cfg": cfg, "tier_key": tier_key,
             "open_limit": max(1, int(_tc.get("slots") or 1)),
+            "slot_guard": bool(_slot_guard),
             "N0": int(_META_N0_GLOBAL[0] if "_META_N0_GLOBAL" in globals() else 0),
             "T": T, "E": 0, "tourn_mult": tourn_mult,
             "suspended": susp, "half_by_coin": half_by_coin,
@@ -5697,7 +5860,10 @@ def _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin,
                 if not _read_r6_state().get("paused"):
                     # may not pause if one stop only; record informational
                     pass
-                # rule 6: one open blocks second entry
+                # rule 6: open count follows the tier's saved slot shape
+                # (10k two slots; 1k one $700 slot at the 1k start; others 1).
+                _lim = max(1, int(rl._saved_tier_shape(
+                    tier_key, _META["tier"], balance=P).get("slots") or 1))
                 st3 = _new_racer_state(P)
                 rl._open_position(st3, pending, bar, cfg, prof, tier_key,
                                   _META["tier"], acc, _META["spreads"], float(ts_bar + 60))
@@ -5707,8 +5873,23 @@ def _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin,
                                               tier_key, _META["tier"], acc,
                                               _META["spreads"], float(ts_bar + 60))
                 compared += 1
-                if ok_second and len(st3.get("open") or []) > 1:
-                    mism.append({"scenario": "rule6_failed", "tier": tier_key})
+                _opened = len(st3.get("open") or [])
+                if _lim <= 1:
+                    if ok_second and _opened > 1:
+                        mism.append({"scenario": "rule6_failed", "tier": tier_key})
+                else:
+                    if not ok_second or _opened != _lim:
+                        mism.append({"scenario": "rule6_failed", "tier": tier_key})
+                    else:
+                        pending3 = dict(pending); pending3["pair"] = COINS[2]
+                        ok_third = rl._open_position(
+                            st3, pending3, bar, cfg, prof, tier_key,
+                            _META["tier"], acc, _META["spreads"],
+                            float(ts_bar + 60))
+                        compared += 1
+                        if ok_third and len(st3.get("open") or []) > _lim:
+                            mism.append({"scenario": "rule6_over_limit",
+                                         "tier": tier_key})
             # rule4 streak pause + paper pick goal resume
             _write_r6_state(_r6_empty())
             r6.record_exit(path="racer", pair="BTC/USD", closed_by="stop",
@@ -6757,6 +6938,8 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             "slot_usd": os.environ.get("TWIN_SLOT_USD_OVERRIDE"),
             "size_frac": os.environ.get("TWIN_SIZE_FRAC_OVERRIDE"),
             "stop": os.environ.get("TWIN_STOP_OVERRIDE"),
+            "slot_guard": str(os.environ.get("TWIN_SLOT_GUARD") or "").strip().lower()
+            in ("1", "true", "yes", "on"),
         },
         "placeholder_price_audit": _ph,
         "zero_bar_repair": _zbar,
@@ -6842,6 +7025,9 @@ def main():
     ap.add_argument("--learners", default="on", choices=["on", "off"],
                     help="learner chain: on (default); off is the only way to disable")
     ap.add_argument("--no-guard", action="store_true", help="disable twin-local survival guard gate")
+    ap.add_argument("--slot-guard", action="store_true",
+                    help="twin study variant: second slot only on a different coin, "
+                         ">=3 min after the last open, combined exposure <= slots x slot size")
     ap.add_argument("--no-racer-entries", action="store_true", help="disable racer entries (push/champion unchanged)")
     ap.add_argument("--champ-wait-min", type=int, default=None, help="override champion split wait_min for all tiers")
     ap.add_argument("--champ-step-pct", type=float, default=None, help="override champion split step_pct for all tiers")
@@ -6856,6 +7042,8 @@ def main():
     learners_on = str(args.learners).lower() != "off"
     if args.arm is not None:
         _set_arm_choice(args.arm)
+    if args.slot_guard:
+        os.environ["TWIN_SLOT_GUARD"] = "1"
     if args.build_cache:
         build_cache(entry_model=(args.entry or "push"))
     if args.check:

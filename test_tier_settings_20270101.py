@@ -137,7 +137,10 @@ def test_fresh_tier_seeds_from_live_values_not_empty_defaults(tmp_path):
     assert saved["floor"] == 970.0
     assert saved["sizing"]["climb_strictness"] == 1.4
     assert saved["sizing"]["rule"] == "solved_slot"
-    assert saved["sizing"]["slot_usd"] == 5000.0
+    assert saved["sizing"]["slots"] == 2
+    assert saved["sizing"]["slot_usd"] == 500.0
+    assert saved["sizing"]["money_cap_usd"] == 1000.0
+    assert saved["sizing"]["slot_switch_balance_usd"] == 1070.0
     assert saved["exit_choice"]["mode"] == "A"
     assert saved["exit_choice"]["family"] == "thrust"
     assert saved["exit_choice"]["exit_checks"] == 7
@@ -273,12 +276,15 @@ def test_twin_reads_10k_two_slot_saved_shape():
     assert got["slots"] == 2
     assert got["slot_usd"] == 5000.0
     assert got["start"] == 10000
-    # Other tiers keep their own slot shape.
+    # $1k saved shape is the high branch (two $500 slots); the switch is
+    # applied per balance in slot_shape_for_tier / racer_live._open_position.
     one_k = {"start": 1000, "slots": 1, "slot_usd": 5000.0,
              "size_frac": 0.0}
     got1 = pt._apply_saved_tier_sizing("1k", one_k)
-    assert got1["slots"] == 1
-    assert got1["slot_usd"] == 5000.0
+    assert got1["slots"] == 2
+    assert got1["slot_usd"] == 500.0
+    assert got1["money_cap_usd"] == 1000.0
+    assert got1["slot_switch_balance_usd"] == 1070.0
 
 
 def test_update_block_from_state_updates_only_current_tier(tmp_path):

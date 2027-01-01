@@ -56,6 +56,30 @@ TWO_SLOT_SHAPE = {
     "slot_usd": 5000.0,
     "money_cap_usd": 10000.0,
 }
+# THE $1k SHAPE (Anthony, Jan 1 2027): below the switch balance one trade
+# at a time with the tested $700 ticket; from the switch balance two $500
+# slots, both able to be open at once ($1,000 exposure, $70 buffer at the
+# default $1,070 switch).  The switch balance is the one dial Anthony can
+# correct; the two shapes stay fixed.
+ONE_K_SWITCH_USD = 1070.0
+ONE_K_LOW_SHAPE = {
+    "slots": 1,
+    "slot_count": 1,
+    "slot_usd": 700.0,
+    "money_cap_usd": 700.0,
+}
+ONE_K_HIGH_SHAPE = {
+    "slots": 2,
+    "slot_count": 2,
+    "slot_usd": 500.0,
+    "money_cap_usd": 1000.0,
+}
+# The existing bot order floor ($50) and the spread cap (2.5%) stay as they
+# are.  A proposed ticket below the spread-clearing floor at the pair's own
+# spread is never opened (racer_live._open_position).
+MIN_TICKET_USD = 50.0
+SPREAD_CAP_PCT = 2.5
+ONE_K_PUSH_FIGURE_USD = 0.10
 _ALIASES = {
     "1k": "1k", "1000": "1k", "1": "1k",
     "10k": "10k", "10000": "10k", "10": "10k",
@@ -120,19 +144,64 @@ def _read_racer_config(racer_config=None, racer_config_path=None) -> dict:
 
 
 def _apply_saved_tier_shape(key: str, sizing: dict) -> dict:
-    """The $10k saved block always holds its own two-slot shape."""
+    """The $10k and $1k saved blocks always hold their own slot shape."""
     if key == "10k":
         sizing.update(copy.deepcopy(TWO_SLOT_SHAPE))
+    elif key == "1k":
+        try:
+            switch = float(sizing.get("slot_switch_balance_usd")
+                           or ONE_K_SWITCH_USD)
+        except (TypeError, ValueError):
+            switch = ONE_K_SWITCH_USD
+        sizing.update(copy.deepcopy(ONE_K_HIGH_SHAPE))
+        sizing["slot_switch_balance_usd"] = switch
     return sizing
 
 
-def slot_shape_for_tier(tier, path=None) -> dict:
+def one_k_shape(balance=None, switch_usd=None, path=None) -> dict:
+    """The $1k active slot shape for one balance.
+
+    Below the switch balance: one slot at the $700 crash-bid ticket.  From
+    the switch balance: two $500 slots, $1,000 combined cap.  With no
+    balance the start (low) shape is returned.  The saved block can change
+    only the switch balance.
+    """
+    sw = ONE_K_SWITCH_USD if switch_usd is None else float(switch_usd)
+    if switch_usd is None:
+        block = get_block("1k", path=path) or {}
+        sizing = block.get("sizing") if isinstance(block, dict) else {}
+        if isinstance(sizing, dict) and sizing.get("slot_switch_balance_usd") is not None:
+            try:
+                sw = float(sizing["slot_switch_balance_usd"])
+            except (TypeError, ValueError):
+                sw = ONE_K_SWITCH_USD
+    try:
+        bal = float(balance) if balance is not None else None
+    except (TypeError, ValueError):
+        bal = None
+    active = ONE_K_HIGH_SHAPE if (bal is not None and bal >= sw) else ONE_K_LOW_SHAPE
+    return {"tier": "1k", **copy.deepcopy(active),
+            "slot_switch_balance_usd": sw,
+            "low_slots": ONE_K_LOW_SHAPE["slots"],
+            "low_slot_usd": ONE_K_LOW_SHAPE["slot_usd"],
+            "high_slots": ONE_K_HIGH_SHAPE["slots"],
+            "high_slot_usd": ONE_K_HIGH_SHAPE["slot_usd"],
+            "max_slots": ONE_K_HIGH_SHAPE["slots"],
+            "spread_cap_pct": SPREAD_CAP_PCT,
+            "min_ticket_usd": MIN_TICKET_USD}
+
+
+def slot_shape_for_tier(tier, path=None, balance=None) -> dict:
     """Return a tier's slot shape from its saved block.
 
-    The $10k tier is two $5,000 slots (money cap $10,000).  Other tiers
-    keep one slot and their saved slot size.
+    The $10k tier is two $5,000 slots (money cap $10,000).  The $1k tier
+    switches on balance: one $700 slot below the saved switch balance
+    (default $1,070), two $500 slots from it.  Other tiers keep one slot and
+    their saved slot size.
     """
     key = tier_key(tier)
+    if key == "1k":
+        return one_k_shape(balance=balance, path=path)
     block = get_block(key, path=path)
     sizing = (block or {}).get("sizing") if isinstance(block, dict) else {}
     sizing = sizing if isinstance(sizing, dict) else {}
@@ -146,7 +215,9 @@ def slot_shape_for_tier(tier, path=None) -> dict:
     if cap is None:
         cap = slots * slot_usd
     return {"tier": key, "slots": slots, "slot_count": slots,
-            "slot_usd": slot_usd, "money_cap_usd": float(cap)}
+            "slot_usd": slot_usd, "money_cap_usd": float(cap),
+            "max_slots": slots, "spread_cap_pct": SPREAD_CAP_PCT,
+            "min_ticket_usd": MIN_TICKET_USD}
 
 
 def default_block(tier) -> dict:

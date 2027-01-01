@@ -672,11 +672,15 @@ def current_open_limit() -> int:
     racer; $1k and other one-slot tiers keep the limit at 1.
     """
     key = None
+    bal = None
     try:
         import tier_settings as _ts
         try:
             import contest_account as _ca
-            key = _ts.tier_key(_ca.load_state().get("tier"))
+            _acct = _ca.load_state() or {}
+            key = _ts.tier_key(_acct.get("tier"))
+            _b = _acct.get("current_balance") or _acct.get("contest_size")
+            bal = float(_b) if _b is not None else None
         except Exception:
             try:
                 raw = console_state_path().read_text(encoding="utf-8")
@@ -684,7 +688,8 @@ def current_open_limit() -> int:
             except Exception:
                 key = None
         if key is not None:
-            return max(1, int(_ts.slot_shape_for_tier(key).get("slots") or 1))
+            return max(1, int(_ts.slot_shape_for_tier(
+                key, balance=bal).get("slots") or 1))
     except Exception:
         pass
     return 1

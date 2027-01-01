@@ -1457,15 +1457,17 @@ def _tier_settings_path() -> Path:
 
 
 def _contest_slot_size_usd(acct: dict | None) -> float:
-    """Per-ticket slot size for the account tier ($10k = two $5,000 slots)."""
+    """Per-ticket slot size for the account tier ($10k = two $5,000 slots;
+    $1k = $700 below the switch balance, $500 from it)."""
     acct = acct or {}
     contest_size = float(acct.get("contest_size") or acct.get("current_balance") or 0.0)
     try:
         import tier_settings as _ts_slot
         key = _ts_slot.tier_key(acct.get("tier"))
-        if key == "10k":
+        balance = float(acct.get("current_balance") or contest_size or 0.0)
+        if key in ("10k", "1k"):
             return float(_ts_slot.slot_shape_for_tier(
-                "10k", path=_tier_settings_path())["slot_usd"])
+                key, path=_tier_settings_path(), balance=balance)["slot_usd"])
     except Exception:
         pass
     return contest_size
@@ -11530,6 +11532,15 @@ def render_auto_watch(cfg: TradingConfig, kraken):
             _r6_tkey = _current_tier_key_for_settings(_cs)
             _r6_lim = (int(_ts_r6lbl.slot_shape_for_tier(_r6_tkey).get("slots") or 1)
                        if _r6_tkey else 1)
+            if _r6_tkey == "1k":
+                try:
+                    import contest_account as _ca_r6lbl
+                    _r6_bal = float((_ca_r6lbl.load_state() or {}).get(
+                        "current_balance") or 0.0)
+                    _r6_lim = int(_ts_r6lbl.slot_shape_for_tier(
+                        _r6_tkey, balance=_r6_bal or None).get("slots") or 1)
+                except Exception:
+                    pass
         except Exception:
             _r6_lim = 1
         _r6_lim = max(1, int(_r6_lim))

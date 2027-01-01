@@ -132,21 +132,27 @@ def _config_path() -> Path:
     return Path(os.environ.get("SCOUT_RACER_CONFIG") or CONFIG_PATH)
 
 
-def _saved_tier_shape(tier_key: str, tier: dict | None) -> dict:
-    """Tier dict with the saved per-tier slot shape applied.
+def _saved_tier_shape(tier_key: str, tier: dict | None, balance: float | None = None) -> dict:
+    """Tier dict with the saved per-tier slot shape applied for one balance.
 
     The saved tier block (tier_settings.slot_shape_for_tier) sets the open
-    position limit (slots) and the per-ticket slot size.  Tiers without a
-    saved block keep their racer_config slots.  $1k stays one slot.
+    position limit (slots), the per-ticket slot size and the combined
+    exposure cap.  $1k switches on balance: one $700 slot below the saved
+    switch balance (default $1,070), two $500 slots from it.  Tiers without
+    a saved block keep their racer_config slots.
     """
     out = dict(tier or {})
     try:
         import tier_settings as _ts_shape
-        shape = _ts_shape.slot_shape_for_tier(tier_key)
+        shape = _ts_shape.slot_shape_for_tier(tier_key, balance=balance)
         if shape.get("slots"):
             out["slots"] = max(1, int(shape["slots"]))
         if shape.get("slot_usd"):
             out["slot_usd"] = float(shape["slot_usd"])
+        if shape.get("money_cap_usd") is not None:
+            out["money_cap_usd"] = float(shape["money_cap_usd"])
+        if shape.get("slot_switch_balance_usd") is not None:
+            out["slot_switch_balance_usd"] = float(shape["slot_switch_balance_usd"])
     except Exception:
         pass
     out["slots"] = max(1, int(out.get("slots") or out.get("n_slots") or 1))
@@ -519,6 +525,62 @@ def _spread_pct(spreads: dict, pair: str) -> float:
         return float(ent.get("avg_pct") or 0.08)
     except (TypeError, ValueError):
         return 0.08
+
+
+def _floor_spread_pct(spreads: dict, pair: str, account: dict | None = None) -> float:
+    """Measured round-trip spread for the spread-clearing floor.
+
+    Live uses spread_table through `spreads`.  The twin passes its tape
+    cost table per pair on the account so its floor reads the tape's own
+    measured spreads without changing the live spread-cap filter.
+    """
+    try:
+        ov = (account or {}).get("_spread_clearing_by_pair") if isinstance(account, dict) else None
+        if isinstance(ov, dict):
+            key = _coin_short(pair)
+            if ov.get(key) is not None:
+                return float(ov[key])
+            if ov.get(pair) is not None:
+                return float(ov[pair])
+    except Exception:
+        pass
+    return _spread_pct(spreads, pair)
+
+
+def spread_clearing_floor_usd(goal_frac: float, spread_pct: float,
+                              push_usd: float = 0.10,
+                              spread_cap_pct: float | None = 2.5,
+                              min_ticket_usd: float = 50.0) -> tuple[float | None, str]:
+    """Smallest ticket whose net goal profit clears the pair's spread.
+
+    The take at the goal must pay the pair's measured round-trip spread and
+    still leave at least the tier's smallest net win (the phone-push figure;
+    $0.10 at $1k).  The existing $50 order floor is a lower bound.  If the
+    spread cap is exceeded or the spread is at/above the goal, no ticket
+    clears it.  Returns (floor_usd or None, why).
+    """
+    try:
+        goal = float(goal_frac or 0.0)
+        sp = float(spread_pct or 0.0)
+    except (TypeError, ValueError):
+        return None, "goal or spread is unreadable"
+    if spread_cap_pct is not None and sp > float(spread_cap_pct) + 1e-12:
+        return None, (f"spread {sp:.3f}% is over the {float(spread_cap_pct):g}% "
+                      "spread cap")
+    edge = goal - sp / 100.0
+    if edge <= 1e-12:
+        return None, (f"spread {sp:.3f}% equals or exceeds the "
+                      f"{goal * 100.0:.3f}% goal — no ticket clears it")
+    try:
+        fig = max(0.0, float(push_usd or 0.0))
+    except (TypeError, ValueError):
+        fig = 0.10
+    need = (fig / edge) if fig > 0.0 else 0.0
+    floor_min = max(50.0, float(min_ticket_usd or 0.0))
+    floor = max(floor_min, need)
+    return float(floor), (f"ticket >= ${floor:,.2f} clears spread {sp:.3f}% "
+                          f"at goal {goal * 100.0:.3f}% with ${fig:.2f} net "
+                          f"(order floor ${floor_min:,.0f})")
 
 
 def _entry_filters(setting: dict) -> dict:
@@ -2034,10 +2096,13 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
                    account: dict, spreads: dict, now: float) -> bool:
     pair = pending["pair"]
     display_pair = _pair_display(pair)
-    # OPEN LIMIT (Jan 1 2027): the tier's saved slot count.  $1k keeps one
-    # position at a time; $10k is two $5,000 slots, so up to two open
-    # positions, each sized as one slot.  The old rank-1 filter block is gone;
-    # the slot gate below is the one limit for every tier.
+    balance = float(account.get("current_balance") or tier.get("start") or 0.0)
+    if balance <= 0:
+        return False
+    # OPEN LIMIT (Jan 1 2027): the tier's saved slot count for THIS balance.
+    # $10k is two $5,000 slots.  $1k is one $700 slot below the switch
+    # balance and two $500 slots from it, both able to be open at once.
+    tier = _saved_tier_shape(tier_key, tier, balance=balance)
     slots = int(tier.get("slots") or tier.get("n_slots") or 1)
     if len(state.get("open") or []) >= slots:
         return False  # no_rotate: skip new signal while all slots are full
@@ -2078,9 +2143,6 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
             state["drift_skips"] = _dlist[-100:]
         except Exception:
             pass
-        return False
-    balance = float(account.get("current_balance") or tier.get("start") or 0.0)
-    if balance <= 0:
         return False
     # ── RULES 4+5+6 (Dec 29): streak pause, coin/BTC filter, one open across
     # scanner + racer.
@@ -2311,6 +2373,68 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
     except Exception as _tc_exc:
         logger.warning("racer live contest ticket cap skipped for %s (%s)",
                        display_pair, _tc_exc)
+    # COMBINED OPEN EXPOSURE CAP (Jan 1 2027): all slots together never
+    # exceed the tier money cap (two $500 at $1k from the switch, two $5,000
+    # at $10k).  This only shrinks the new ticket to the room left.
+    try:
+        _money_cap = float(tier.get("money_cap_usd")
+                           or (slots * float(tier.get("slot_usd") or 0.0)))
+        _used = sum(float(p.get("notional") or 0.0)
+                    for p in (state.get("open") or []) if isinstance(p, dict))
+        _room = max(0.0, _money_cap - _used)
+        if notional > _room + 1e-9:
+            _ratio_exp = (_room / float(notional)) if notional > 0 else 0.0
+            logger.info(
+                "racer live EXPOSURE CAP %s $%.2f -> $%.2f "
+                "(open $%.2f, cap $%.2f)",
+                display_pair, float(notional), _room, _used, _money_cap)
+            notional = _room
+            risk_d = float(risk_d) * _ratio_exp
+    except Exception as _exp_exc:
+        logger.warning("racer live exposure cap skipped for %s (%s)",
+                       display_pair, _exp_exc)
+    if notional <= 0.0:
+        return False
+    # SPREAD-CLEARING FLOOR (Jan 1 2027): never open a ticket that cannot
+    # clear the pair's measured spread at the goal.  The existing $50 order
+    # floor and the spread cap stay as they are.  A proposed ticket under
+    # the floor is refused and named, never silently shrunk.
+    _sc_floor_usd = 50.0
+    _sc_spread_pct = 0.08
+    try:
+        _sc_spread_pct = _floor_spread_pct(spreads, display_pair, account)
+        _sc_cap = _entry_filters(setting).get("spread_cap_pct")
+        _sc_cap = 2.5 if _sc_cap is None else float(_sc_cap)
+        try:
+            _sc_fig = float(_tier_push_figure(account))
+        except Exception:
+            _sc_fig = 0.10
+        _sc_floor_usd, _sc_why = spread_clearing_floor_usd(
+            float(setting.get("goal") or 0.0), _sc_spread_pct,
+            push_usd=_sc_fig, spread_cap_pct=_sc_cap, min_ticket_usd=50.0)
+        if _sc_floor_usd is None or float(notional) < _sc_floor_usd - 1e-9:
+            _sc_ref = (f"proposed ${float(notional):,.2f} is under "
+                       f"{_sc_why}") if _sc_floor_usd is not None else _sc_why
+            logger.info("racer live SPREAD FLOOR skip %s — %s",
+                        display_pair, _sc_ref)
+            _refusal_log.log_refusal(
+                coin=_coin_short(pair), action="buy",
+                guard="spread_clearing_floor", reason=_sc_ref,
+                values={"notional": float(notional),
+                        "floor_usd": _sc_floor_usd,
+                        "spread_pct": float(_sc_spread_pct),
+                        "goal": float(setting.get("goal") or 0.0),
+                        "spread_cap_pct": _sc_cap})
+            try:
+                state["spread_floor_skips"] = int(
+                    state.get("spread_floor_skips") or 0) + 1
+            except Exception:
+                pass
+            return False
+    except Exception as _sc_exc:
+        logger.warning("racer live spread floor check failed for %s (%s) — fail closed",
+                       display_pair, _sc_exc)
+        return False
     # HARD BUY VETO (Dec 28): the death-line WATCH blocks a new racer entry
     # when equity is at/below the watch or the entry would re-trigger it.
     try:
@@ -2343,6 +2467,8 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         "strength": float(pending.get("strength") or 0.0),
         "notional": float(notional),
         "risk_usd": float(risk_d),
+        "spread_clearing_floor_usd": float(_sc_floor_usd),
+        "spread_pct": float(_sc_spread_pct),
         "balance_at_entry": balance,
         "remaining_frac": 1.0,
         "steps_done": [],
@@ -2442,7 +2568,10 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
             _ca = None
         tier_key = _tier_key(cfg, account)
         tier = _saved_tier_shape(tier_key,
-                                 (cfg.get("tiers") or {}).get(tier_key) or {})
+                                 (cfg.get("tiers") or {}).get(tier_key) or {},
+                                 balance=float(account.get("current_balance") or 0.0)
+                                 or float(account.get("contest_size") or 0.0)
+                                 or None)
         spreads = _load_spreads()
         rule_hash = _setting_hash(setting)
         susp = _suspend_state(rule_hash)
