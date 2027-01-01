@@ -19,7 +19,7 @@
       "target": 11200,
       "floor": 9700,
       "slots": 1,
-      "slot_usd": 5000,
+      "slot_usd": 5000.0,
       "size_frac": 0.0,
       "push_usd": 0.5,
       "depth_usd": 25000
@@ -28,8 +28,8 @@
       "start": 25000,
       "target": 28000,
       "floor": 24250,
-      "slots": 1,
-      "slot_usd": 5000,
+      "slots": 2,
+      "slot_usd": 6000.0,
       "size_frac": 0.0,
       "push_usd": 1.25,
       "depth_usd": 25000
@@ -38,8 +38,8 @@
       "start": 100000,
       "target": 112000,
       "floor": 97000,
-      "slots": 1,
-      "slot_usd": 5000,
+      "slots": 8,
+      "slot_usd": 7500.0,
       "size_frac": 0.0,
       "push_usd": 5.0,
       "depth_usd": 25000
@@ -968,7 +968,7 @@
     "by": "anthony",
     "at": "2026-12-24T22:46:40.066678+00:00",
     "reason": "Owner instruction 2026-12-24 (Anthony approved go live): apply the rank 1 contest setting to the live contest Scout rule \u2014 entry momentum >= 2.601% over 24 min, price above 1h average, 5m trend down, spread <= 2.50%, same-coin cooldown 14 min, all hours; exit goal +3.022%, stop -2.671%, hold 1127 min; 54 contest pairs from config.py. New pushes only; open pushes keep their own goal, stop and hold.",
-    "setting_sha256": "4ceb58119a59a6c7d97c7e3d31f6080c1c9aedd05b95e5ffdd3e79a2e7d6a52b",
+    "setting_sha256": "460dc2ed7918c4636ed15e8fd643afcca19ce8c90f178a1bef84e0ca94541524",
     "suspended": {
       "rule": 71,
       "at": "2026-12-20T21:21:05.589023+00:00",

@@ -1667,6 +1667,8 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     _META["sett"] = base_setting
     _META["tier_key"] = tier_key
     _META["tier"] = tier
+    _META["open_limit"] = max(1, int(live_consts.get("open_limit")
+                                    or tier.get("slots") or 1))
     _META["P"] = P
     _META["target"] = P * 1.12
     _META["floor"] = P * 0.97
@@ -1762,10 +1764,48 @@ def _state_cash_from(state):
     return float(state.get("_cash") or 0.0)
 
 
+def _note_peak_balance(st, cash):
+    """Track the highest contest balance seen in this run."""
+    try:
+        c = float(cash)
+        if c > float(st.get("_peak_balance") or 0.0):
+            st["_peak_balance"] = c
+    except Exception:
+        pass
+
+
 def _make_account(P, cash):
     return {"tier": int(P), "contest_size": float(P), "_twin": True,
             "current_balance": float(cash), "phase": "CONTEST",
             "contest_id": "paper_twin"}
+
+
+def _pos_pnl_dollars(pos, px):
+    """Modeled net dollars of one position at price px (same cost model)."""
+    try:
+        entry = float(pos.get("entry_price") or 0.0)
+        N = float(pos.get("notional") or 0.0)
+        if entry <= 0.0 or N <= 0.0 or px is None or float(px) <= 0.0:
+            return 0.0
+        ci = CI.get(_pair_db_simple(pos.get("pair")))
+        half = (float((_META.get("half") or {}).get(COINS[ci], 0.0016925))
+                if ci is not None else 0.0016925)
+        return N * ((float(px) / entry) * (1.0 - half) - 1.0 - half)
+    except Exception:
+        return 0.0
+
+
+def _twin_equity(st, marks=None):
+    """Contest equity: realized cash plus unrealized PnL of all open positions."""
+    eq = float(st.get("_cash") or 0.0)
+    for p in st.get("open") or []:
+        px = None
+        if marks:
+            px = marks.get(id(p))
+        if px is None:
+            px = p.get("last_px") or p.get("entry_price")
+        eq += _pos_pnl_dollars(p, px)
+    return eq
 
 
 def _export_state(state, cash):
@@ -2349,7 +2389,26 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     spreads = _META["spreads"]
     P = _META["P"]
     cash = float(st["_cash"])
-    account = _make_account(P, cash)
+    _eq_now = _twin_equity(st)
+    _tier_eff = tier
+    try:
+        _tier_eff = rl._saved_tier_shape(tier_key, tier, balance=_eq_now)
+    except Exception:
+        _tier_eff = tier
+    _slots = max(1, int(_tier_eff.get("slots")
+                        or _META.get("open_limit") or tier.get("slots") or 1))
+    _single = _slots <= 1
+
+    def _room():
+        return (not _single) and len(st.get("open") or []) < _slots
+
+    account = _make_account(P, _eq_now)
+    try:
+        account["_spread_clearing_by_pair"] = {
+            str(c): float(v) * 2.0 * 100.0
+            for c, v in (_META.get("half") or {}).items()}
+    except Exception:
+        pass
     ts_bar = int(ts_base + int(j) * 60)
     now = float(ts_bar + 60)
     g = _global_of(j, idx_map, base_global)
@@ -2377,7 +2436,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     entered = False
     # The scanner's survival guard read: paused = no scanner entry; otherwise
     # the probe multiplier sizes the scanner entry. Same gate and figure as live.
-    _sg_gate = _twin_guard_gate(st, P, float(st.get("_cash") or P), ts_bar + 60)
+    _sg_gate = _twin_guard_gate(
+        st, P, float(_eq_now if st.get("open") else (st.get("_cash") or P)),
+        ts_bar + 60)
     _sg_blocked = bool(_sg_gate.get("blocked"))
     if _sg_blocked:
         counters["survival_guard_blocked"] = counters.get("survival_guard_blocked", 0) + 1
@@ -2419,13 +2480,13 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                     elif float(bar[2]) >= float(cp.get("trigger_px") or 0.0):
                         st["_champ_pending"] = None
                         ok = rl._open_position(st, dict(cp), bar, cfg, profile,
-                                               tier_key, tier, account, spreads, now)
+                                               tier_key, _tier_eff, account, spreads, now)
                         if ok:
                             entered = True
                             _count_entry(reg, champ_trade=True, source="champion")
                             if st.get("open"):
                                 _cp_pos = st["open"][-1]
-                                _twin_guard_apply_size(_cp_pos, _sg_mult, tier)
+                                _twin_guard_apply_size(_cp_pos, _sg_mult, _tier_eff)
                                 _cp_pos["_source"] = "champion"
                                 _cp_pos["_cash_before"] = float(st["_cash"])
                                 _cp_doc = cp.get("champion") or {}
@@ -2449,13 +2510,13 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                                     _cwr = (_cw / _ct) if _ct > 0 else 0.5
                                     _fac = 0.5 if _cwr < 0.40 else (1.5 if _cwr >= 0.60 else 1.0)
                                     _cp_pos["notional"] = float(_cp_pos["notional"]) * _fac
-                                    _twin_apply_slot_cap(_cp_pos, tier)
+                                    _twin_apply_slot_cap(_cp_pos, _tier_eff)
                                     counters["d_size_mult_" + str(_fac).replace(".", "_")] = \
                                         counters.get("d_size_mult_" + str(_fac).replace(".", "_"), 0) + 1
                         else:
                             counters["champion_entry_rejected"] = counters.get("champion_entry_rejected", 0) + 1
     # 2) normal pick push entry events
-    if not entered and not _sg_blocked:
+    if (not entered or _room()) and not _sg_blocked:
         for ev in events:
             if proven_only:
                 _pk = int(ev[4]) if len(ev) > 4 else None
@@ -2502,7 +2563,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 entered = True
                 _count_entry(reg, pre_1227_push=_pre1227, source="push")
                 if st.get("open"):
-                    _twin_guard_apply_size(st["open"][-1], _sg_mult, tier)
+                    _twin_guard_apply_size(st["open"][-1], _sg_mult, _tier_eff)
                     _pos = st["open"][-1]
                     _pos["signal_px"] = _sig_px
                     _pos["entry_fill_source"] = "bar_close"
@@ -2521,11 +2582,12 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                         counters["placeholder_price_entries"] = counters.get("placeholder_price_entries", 0) + 1
                     if _pre1227:
                         _pos["_pre_1227_push"] = True
-                break
+                if _single or not _room():
+                    break
             else:
                 counters["entry_rejected"] = counters.get("entry_rejected", 0) + 1
     # 2b) live racer filtered-signal entries (same live _open_position path)
-    if not entered and racer_sigs and not sit_out and not _sg_blocked:
+    if (not entered or _room()) and racer_sigs and not sit_out and not _sg_blocked:
         for _rs in sorted(racer_sigs, key=lambda x: int(x[0])):
             _rci = int(_rs[0]); _rstg = float(_rs[1]); _rpx = float(_rs[2])
             if _rstg < mv_eff:
@@ -2557,7 +2619,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                                  tier, account, spreads, now):
                 entered = True
                 _count_entry(reg, source="racer")
-                _twin_guard_apply_size(st["open"][-1], _sg_mult, tier)
+                _twin_guard_apply_size(st["open"][-1], _sg_mult, _tier_eff)
                 _rpos = st["open"][-1]
                 _rpos["signal_px"] = _rsig_px
                 _rpos["entry_fill_source"] = "bar_close"
@@ -2575,11 +2637,12 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                     _rpos["placeholder_signal_price"] = True
                     counters["placeholder_price_entries"] = counters.get("placeholder_price_entries", 0) + 1
                 counters["racer_entries_filled"] = counters.get("racer_entries_filled", 0) + 1
-                break
+                if _single or not _room():
+                    break
             else:
                 counters["racer_entry_rejected"] = counters.get("racer_entry_rejected", 0) + 1
     # 3) champion-only entry reason arm (live racer lines 2411-2435)
-    if not entered and champ_enabled and not sit_out and not _sg_blocked:
+    if (not entered or _room()) and champ_enabled and not sit_out and not _sg_blocked:
         mode_now = str(_META.get("exit_mode") or "A")
         champ = (_META.get("champion_active_by_g") or {}).get(int(g))
         champ_score = float((champ or {}).get("confidence") or 0.0) / 100.0 if isinstance(champ, dict) else 0.0
@@ -3023,6 +3086,258 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
     return None
 
 
+def _source_close_stats_multi(st, p, pnl_dollars, counters):
+    """Per-position close stats for the multi-slot twin (same counters)."""
+    _src = str(p.get("_source") or "push")
+    _net_cents = int(round(float(pnl_dollars) * 100.0))
+    if "worst_trade_cents" in counters:
+        counters["worst_trade_cents"] = min(
+            int(counters["worst_trade_cents"]), _net_cents)
+    else:
+        counters["worst_trade_cents"] = _net_cents
+    _won = bool(float(pnl_dollars) > 1e-12)
+    _regp = str(p.get("_entry_regime") or "UNKNOWN")
+    counters[f"trades_regime_{_regp}"] = counters.get(f"trades_regime_{_regp}", 0) + 1
+    if _won:
+        counters[f"wins_regime_{_regp}"] = counters.get(f"wins_regime_{_regp}", 0) + 1
+    counters[f"realized_cents_regime_{_regp}"] = counters.get(
+        f"realized_cents_regime_{_regp}", 0) + _net_cents
+    if _won:
+        counters[f"wins_{_src}"] = counters.get(f"wins_{_src}", 0) + 1
+    counters[f"realized_cents_{_src}"] = counters.get(f"realized_cents_{_src}", 0) + _net_cents
+    if _src == "champion":
+        st["_champ_trades"] = int(st.get("_champ_trades", 0)) + 1
+        if _won:
+            st["_champ_wins"] = int(st.get("_champ_wins", 0)) + 1
+        _coin = str(p.get("_champ_coin") or _pair_db_simple(p.get("pair")))
+        _sour = str(p.get("_champ_source") or "")
+        for _map_key, _stat_key in (("_champ_coin_stats", _coin),
+                                    ("_champ_source_stats", _sour)):
+            if not _stat_key:
+                continue
+            _mp = st.setdefault(_map_key, {})
+            _rec = _mp.get(_stat_key) or [0, 0]
+            _rec[0] = int(_rec[0]) + 1
+            if _won:
+                _rec[1] = int(_rec[1]) + 1
+            _mp[_stat_key] = _rec
+
+
+def _multi_realize_close(st, pos, fill, kind, counters, pset, P, now):
+    """Book one closed position in the multi-slot twin (same learner chain)."""
+    entry = float(pos.get("entry_price") or 0.0)
+    N = float(pos.get("notional") or 0.0)
+    pnl = _pos_pnl_dollars(pos, fill)
+    st["_cash"] = float(st.get("_cash") or 0.0) + pnl
+    eq_after = _twin_equity(st)
+    _note_peak_balance(st, max(float(st.get("_cash") or 0.0), eq_after))
+    try:
+        import knob_registry as _kr_tw
+        _knob_before = _kr_tw.snapshot()
+    except Exception:
+        _knob_before = None
+    _twin_guard_record_close(st, P, pnl, eq_after, now)
+    try:
+        _tl = _META.get("tl")
+        if _tl is not None:
+            _gp = pset.get("goal") if isinstance(pset, dict) else None
+            _tl.after_close(
+                ts=now, trade_id=str(pos.get("trade_id") or ""),
+                pair=str(pos.get("pair") or ""),
+                entry=entry, exit_px=float(fill), size=N,
+                net=pnl, cash=eq_after, P=P, closed_by=kind,
+                goal_pct=(float(_gp) * 100.0 if _gp is not None else None),
+                peak=float(pos.get("high_px") or entry),
+                guard_state=st.get("_sg_state"), before=_knob_before,
+                counters=counters)
+            _old_prof = _META.get("profiles") or {}
+            _rb = _tl.read_back(_META["sett"])
+            _new_prof = _apply_arm_market_rules(
+                _rb["profiles"], _META.get("sett"), _rb.get("learner_state"))
+            _META["profiles"] = _new_prof
+            _META["learner_state"] = _rb["learner_state"]
+            _META["carry_guard_state"] = _rb.get("survival_guard") or {}
+            if _old_prof != _new_prof:
+                counters["profile_updates"] = (
+                    counters.get("profile_updates", 0) + 1)
+    except Exception:
+        pass
+    _source_close_stats_multi(st, pos, pnl, counters)
+    counters[f"exits_{kind}"] = counters.get(f"exits_{kind}", 0) + 1
+    counters["trades"] = counters.get("trades", 0) + 1
+    if pos.get("_pre_1227_push"):
+        counters["trades_pre_1227_push"] = counters.get("trades_pre_1227_push", 0) + 1
+    if kind == "stop":
+        counters["stops"] = counters.get("stops", 0) + 1
+    return pnl
+
+
+def _advance_bar_multi(st, j, idx_map, base_global, ts_base, ex, counters,
+                       allow_trend=True):
+    """Advance EVERY open position one bar with live _advance_open.
+
+    Multi-slot tiers only ($25k two $6,000 slots, $100k eight $7,500 slots,
+    and $1k two $500 slots from the saved switch balance).  Each position is
+    advanced with the same live exit/stop/hold/rule-3 code, while contest
+    target and floor are checked on the combined equity of all open slots.
+    """
+    rl = _META["rl"]
+    sett = _META["sett"]
+    P = _META["P"]
+    target = _META["target"]
+    floor = _META["floor"]
+    half_by_coin = _META["half"]
+    if not st.get("open"):
+        return None
+    g = _global_of(j, idx_map, base_global)
+    ts_bar = int(ts_base + int(j) * 60)
+    now = float(ts_bar + 60)
+    ex.cur_local = int(j)
+    marks_before = {}
+    for p in st.get("open") or []:
+        px = p.get("last_px") or p.get("entry_price") or 0.0
+        marks_before[id(p)] = float(px)
+
+    def _liquidate_all(fills, kind):
+        for p in list(st.get("open") or []):
+            mfill = float(fills.get(id(p)) if fills.get(id(p)) is not None
+                          else (marks_before.get(id(p)) or p.get("entry_price") or 0.0))
+            pset_p = rl._pos_setting(p, sett)
+            _multi_realize_close(st, p, mfill, kind, counters, pset_p, P, now)
+            _fake_close_floor(p, now, fill_px=mfill)
+        st["open"] = []
+        st["push_queue"] = []
+
+    for pos in list(st.get("open") or []):
+        if _find_pos(st, pos) is None:
+            continue
+        ci = CI.get(_pair_db_simple(pos.get("pair")))
+        if ci is None:
+            continue
+        o = float(_META["O"][ci, g]); h = float(_META["H"][ci, g])
+        l = float(_META["L"][ci, g]); cl = float(_META["C"][ci, g])
+        vol = float(_META["V"][ci, g])
+        if _bar_is_missing(o, h, l, cl):
+            counters["zero_bars_skipped"] = counters.get("zero_bars_skipped", 0) + 1
+            _zkey = "zero_bars_skipped_" + str(COINS[ci])
+            counters[_zkey] = counters.get(_zkey, 0) + 1
+            continue
+        if ts_bar <= int(pos.get("entry_ts") or 0):
+            continue
+        entry = float(pos.get("entry_price") or 0.0)
+        N = float(pos.get("notional") or 0.0)
+        if entry <= 0.0 or N <= 0.0:
+            continue
+        half = float(half_by_coin.get(COINS[ci], 0.0016925))
+        pset = rl._pos_setting(pos, sett)
+        stop_frac = float(pset.get("stop") or 0.05)
+        stop_before = float(pos.get("stop_px") or entry * (1.0 - stop_frac))
+        others = [p for p in (st.get("open") or []) if p is not pos]
+        other_pnl = sum(_pos_pnl_dollars(p, marks_before.get(id(p), p.get("entry_price")))
+                        for p in others)
+        cash_real = float(st.get("_cash") or 0.0)
+
+        def eq_at(px):
+            return (cash_real + other_pnl
+                    + N * ((float(px) / entry) * (1.0 - half) - 1.0 - half))
+
+        # 1) open gap through the contest floor: the whole contest dies.
+        if eq_at(o) <= floor + EPS:
+            fills = {id(p): (o if p is pos else marks_before.get(id(p)))
+                     for p in (st.get("open") or [])}
+            _liquidate_all(fills, "contest_floor")
+            counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+            return {"outcome": "loss", "fill": o, "kind": "contest_floor",
+                    "idx": int(j)}
+        # 2) floor level on combined equity.
+        floor_px = entry * (1.0 + half + (floor - cash_real - other_pnl) / N) / (1.0 - half)
+        if floor_px >= stop_before - 1e-12 and l <= floor_px:
+            fill = min(o, floor_px)
+            fills = {id(p): (fill if p is pos else marks_before.get(id(p)))
+                     for p in (st.get("open") or [])}
+            _liquidate_all(fills, "contest_floor")
+            counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+            return {"outcome": "loss", "fill": fill, "kind": "contest_floor",
+                    "idx": int(j)}
+        # 3) live advance for this one position (same live _advance_open).
+        dbp = _pair_db_simple(pos["pair"])
+        bar = (ts_bar, o, h, l, cl, vol)
+        bars_by_pair = {dbp: bar, pos["pair"]: bar}
+        equity_mark = cash_real + sum(
+            _pos_pnl_dollars(p, marks_before.get(id(p), p.get("entry_price")))
+            for p in (st.get("open") or []))
+        account = _make_account(P, equity_mark)
+        sub = dict(st)
+        sub["open"] = [pos]
+        sub["push_queue"] = list(st.get("push_queue") or [])
+        rl._advance_open(sub, pset, bars_by_pair, ts_bar, now,
+                         push_figure=float(_META["tier"].get("push_usd") or 0.1),
+                         trend_exchange=ex, allow_trend=bool(allow_trend),
+                         account=account, con=None)
+        if pos.get("buy_push_queued") and not pos.get("_twin_push_marked"):
+            pos["_twin_push_marked"] = True
+            try:
+                coin = rl._coin_short(dbp)
+                rec = _META["bs"]._TRADE_OPEN.get("BUY:" + coin)
+                if isinstance(rec, dict):
+                    rec["pushed"] = True
+                    rec["pushed_at"] = iso(now)
+                    rec["id"] = rec.get("id") or pos.get("trade_id")
+            except Exception:
+                pass
+        st["push_queue"] = []
+        if [p for p in (sub.get("open") or []) if p is pos]:
+            continue  # still open; live mutated this pos in place
+        kind = str(pos.get("close_kind") or "close")
+        fill = min(o, stop_before) if kind == "stop" else cl
+        _multi_realize_close(st, pos, fill, kind, counters, pset, P, now)
+        st["open"] = [p for p in (st.get("open") or []) if p is not pos]
+        if float(st.get("_cash") or 0.0) <= floor + EPS:
+            counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+            for p in list(st.get("open") or []):
+                pset_p = rl._pos_setting(p, sett)
+                mfill = marks_before.get(id(p), p.get("last_px") or p.get("entry_price"))
+                _multi_realize_close(st, p, mfill, "contest_floor", counters, pset_p, P, now)
+                _fake_close_floor(p, now, fill_px=mfill)
+            st["open"] = []
+            return {"outcome": "loss", "fill": fill, "kind": kind, "idx": int(j)}
+
+    remaining = list(st.get("open") or [])
+    if not remaining:
+        cash = float(st.get("_cash") or 0.0)
+        _note_peak_balance(st, cash)
+        if cash >= target - EPS:
+            counters["passes"] = counters.get("passes", 0) + 1
+            counters["target_marks"] = counters.get("target_marks", 0) + 1
+            return {"outcome": "target", "fill": cash, "kind": "target_mark",
+                    "idx": int(j)}
+        return None
+    # Combined equity at bar close marks: contest target / floor on all slots.
+    eqc = _twin_equity(st)
+    if eqc >= target - EPS:
+        for p in remaining:
+            pset_p = rl._pos_setting(p, sett)
+            fill = p.get("last_px") or p.get("entry_price")
+            _multi_realize_close(st, p, fill, "target_mark", counters, pset_p, P, now)
+            _fake_close_floor(p, now, fill_px=fill)
+        st["open"] = []
+        counters["passes"] = counters.get("passes", 0) + 1
+        counters["target_marks"] = counters.get("target_marks", 0) + 1
+        return {"outcome": "target", "fill": float(eqc), "kind": "target_mark",
+                "idx": int(j)}
+    if eqc <= floor + EPS:
+        for p in remaining:
+            pset_p = rl._pos_setting(p, sett)
+            fill = p.get("last_px") or p.get("entry_price")
+            _multi_realize_close(st, p, fill, "contest_floor", counters, pset_p, P, now)
+            _fake_close_floor(p, now, fill_px=fill)
+        st["open"] = []
+        counters["floor_hits"] = counters.get("floor_hits", 0) + 1
+        return {"outcome": "loss", "fill": float(eqc), "kind": "contest_floor",
+                "idx": int(j)}
+    return None
+
+
 def _fake_close_floor(pos, now, fill_px=None):
     import contest_rules6 as r6
     try:
@@ -3222,15 +3537,15 @@ def _twin_cadence(st, ex, counters, ts_now, j=None, idx_map=None,
     unreal = 0.0
     try:
         if st.get("open") and j is not None:
-            pos = st["open"][0]
-            ci = CI[_pair_db_simple(pos["pair"])]
             g = _global_of(j, idx_map, base_global)
-            cl = float(_META["C"][ci, g])
-            en = float(pos["entry_price"])
-            N = float(pos["notional"])
-            hf = float(_META["half"].get(COINS[ci], 0.0016925))
-            if en > 0:
-                unreal = N * ((cl / en) * (1.0 - hf) - 1.0 - hf)
+            for pos in st.get("open") or []:
+                ci = CI[_pair_db_simple(pos["pair"])]
+                cl = float(_META["C"][ci, g])
+                en = float(pos["entry_price"])
+                N = float(pos["notional"])
+                hf = float(_META["half"].get(COINS[ci], 0.0016925))
+                if en > 0:
+                    unreal += N * ((cl / en) * (1.0 - hf) - 1.0 - hf)
     except Exception:
         unreal = 0.0
     try:
@@ -3278,12 +3593,46 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
     ev_pos = 0
     j = int(start_j)
     end_j = int(end_j)
+    _open_limit = max(1, int(_META.get("open_limit")
+                             or (_META.get("tier") or {}).get("slots") or 1))
+    _multi_mode = (_open_limit > 1
+                   and str(_META.get("exit_mode") or "A") == "A"
+                   and str(_META.get("entry_mode") or "live") != "crash-bid")
     while j < end_j:
         # TWIN LEARNER CADENCE: simulated-time learners on the live clock.
         _twin_cadence(st, ex, counters, int(ts_base + int(j) * 60) + 60,
                       j=j, idx_map=idx_map, base_global=base_global)
         # If open, process every minute bar by bar.
         if st.get("open"):
+            if _multi_mode and check_log is None:
+                res = _advance_bar_multi(st, j, idx_map, base_global, ts_base,
+                                         ex, counters, allow_trend=allow_trend)
+                if res and res.get("outcome") in ("target", "loss"):
+                    try:
+                        _tl_fc = _META.get("tl")
+                        if _tl_fc is not None:
+                            _tl_fc.finish_contest(
+                                P, float(st.get("_cash") or 0.0),
+                                "passed" if res["outcome"] == "target" else "failed",
+                                ts=int(ts_base + int(j) * 60) + 60)
+                    except Exception:
+                        pass
+                    return {"outcome": res["outcome"], "end_idx": int(j),
+                            "balance": float(st.get("_cash") or 0.0),
+                            "peak_balance": float(st.get("_peak_balance") or st.get("_cash") or 0.0),
+                            "counters": counters}
+                if len(st.get("open") or []) < _open_limit:
+                    g_now = _global_of(j, idx_map, base_global)
+                    if (_META["events_by_t"].get(int(g_now))
+                            or ((not _META.get("no_racer_entries"))
+                                and ((_META.get("racer_by_t") or {}).get(str(int(g_now)))))
+                            or (_META.get("champion_path_enabled")
+                                and int(g_now) in (_META.get("champion_active_by_g") or {}))):
+                        _step_flat_entries(st, None, j, idx_map, base_global,
+                                           ts_base, counters)
+                        _tick_paper_picks(st, j, idx_map, base_global, ts_base)
+                j += 1
+                continue
             if str(_META.get("exit_mode") or "A") == "B" and check_log is None:
                 nj = _try_skip_open_b(st, j, end_j, idx_map, base_global, ts_base, counters)
                 if nj > j:
@@ -3392,16 +3741,17 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
     # End of window unresolved: mark balance with current close if open.
     cash = float(st["_cash"])
     if st.get("open"):
-        pos = st["open"][0]
-        ci = CI[_pair_db_simple(pos["pair"])]
         gi = _global_of(max(start_j, end_j - 1), idx_map, base_global)
-        cl = float(_META["C"][ci, gi])
-        if _bar_is_missing(float(_META["O"][ci, gi]), float(_META["H"][ci, gi]),
-                           float(_META["L"][ci, gi]), cl):
-            cl = _last_valid_close(ci, gi, fallback=float(pos.get("entry_price") or 0.0))
-        half = float(_META["half"].get(COINS[ci], 0.0016925))
-        entry = float(pos["entry_price"]); N = float(pos["notional"])
-        cash = cash + N * ((cl / entry) * (1.0 - half) - 1.0 - half)
+        for pos in st.get("open") or []:
+            ci = CI[_pair_db_simple(pos["pair"])]
+            cl = float(_META["C"][ci, gi])
+            if _bar_is_missing(float(_META["O"][ci, gi]), float(_META["H"][ci, gi]),
+                               float(_META["L"][ci, gi]), cl):
+                cl = _last_valid_close(ci, gi, fallback=float(pos.get("entry_price") or 0.0))
+            half = float(_META["half"].get(COINS[ci], 0.0016925))
+            entry = float(pos["entry_price"]); N = float(pos["notional"])
+            cash = cash + N * ((cl / entry) * (1.0 - half) - 1.0 - half)
+    _note_peak_balance(st, cash)
     return {"outcome": "unresolved", "end_idx": int(end_j) - 1,
             "balance": cash, "counters": counters}
 
@@ -4405,12 +4755,61 @@ def _close_shared(handles):
             pass
 
 
+def _saved_tier_sizing(tier_key):
+    """Read one tier's saved sizing block (same file the console uses)."""
+    p = Path(os.environ.get("SCOUT_TIER_SETTINGS_FILE")
+             or (Path(__file__).resolve().parent / "console_tier_settings.json"))
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        blk = ((doc.get("blocks") or {}).get(str(tier_key))) or {}
+        sz = blk.get("sizing") if isinstance(blk, dict) else None
+        return sz if isinstance(sz, dict) else {}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def _apply_saved_tier_sizing(tier_key, tier_cfg):
+    """Apply the saved tier shape: $10k 1x$5,000; $25k 2x$6,000; $100k
+    8x$7,500; $1k the saved balance switch (one $700 below it, two $500
+    slots from it).  Same saved file lite/live reads via tier_settings."""
+    saved = _saved_tier_sizing(tier_key)
+    if saved.get("slots") is not None:
+        try:
+            tier_cfg["slots"] = int(saved["slots"])
+        except (TypeError, ValueError):
+            pass
+    for key in ("slot_usd", "size_frac", "money_cap_usd",
+                "slot_switch_balance_usd"):
+        if saved.get(key) is not None:
+            try:
+                tier_cfg[key] = float(saved[key])
+            except (TypeError, ValueError):
+                pass
+    if tier_key == "1k":
+        try:
+            import tier_settings as _ts_tw
+            low = _ts_tw.slot_shape_for_tier("1k", balance=None)
+            hi = _ts_tw.slot_shape_for_tier("1k", balance=1e18)
+            tier_cfg["slots"] = int(hi.get("max_slots") or hi.get("slots") or 2)
+            tier_cfg["slot_usd"] = float(low.get("low_slot_usd")
+                                         or low.get("slot_usd") or 700.0)
+            tier_cfg["money_cap_usd"] = float(
+                low.get("money_cap_usd") or 700.0)
+            tier_cfg["slot_switch_balance_usd"] = float(
+                low.get("slot_switch_balance_usd") or 1070.0)
+        except Exception:
+            pass
+    return tier_cfg
+
+
 def _live_consts(tier_key, half_by_coin, entry_model=None, learners_on=True):
     cfg = load_live_config()
     cfg = json.loads(json.dumps(cfg))
     setting = cfg["active_setting"]
-    # Optional paper-study overrides (default off; env only).
+    # The saved tier block sets each tier's approved slot shape.
+    # Optional paper-study overrides still win (env only).
     _tc = cfg["tiers"][tier_key]
+    _apply_saved_tier_sizing(tier_key, _tc)
     if os.environ.get("TWIN_SLOTS_OVERRIDE"):
         _tc["slots"] = int(os.environ["TWIN_SLOTS_OVERRIDE"])
     if os.environ.get("TWIN_SLOT_USD_OVERRIDE"):
@@ -4447,6 +4846,7 @@ def _live_consts(tier_key, half_by_coin, entry_model=None, learners_on=True):
     _coin_models = _load_arm_coin_models(_sw) if _sw["B"] else {}
     _liq_thr = _load_arm_liq(_sw) if _sw["C"] else {}
     return {"base_setting": setting, "cfg": cfg, "tier_key": tier_key,
+            "open_limit": max(1, int(_tc.get("slots") or 1)),
             "N0": int(_META_N0_GLOBAL[0] if "_META_N0_GLOBAL" in globals() else 0),
             "T": T, "E": 0, "tourn_mult": tourn_mult,
             "suspended": susp, "half_by_coin": half_by_coin,
@@ -4495,7 +4895,10 @@ def run_check(learners_on=True):
     # Real replay windows chosen to include actual live entries and exits:
     # day 29 has a live entry late in the day; day 137 (2026-12-28, proven
     # segment) has entries and exits under the live pick overlay.
-    for tier_key in ("1k", "10k"):
+    # A real pass day (2026-12-27) runs first: entry and exit inside 12 hours,
+    # so the gate always sees real entries and exits in a fresh process.
+    for tier_key in ("10k", "1k"):
+        tasks.append((tier_key, 136, 12, tier_key))
         tasks.append((tier_key, top_days[0], 13, tier_key))
         tasks.append((tier_key, 137, 12, tier_key))
     results = []
@@ -4505,7 +4908,9 @@ def run_check(learners_on=True):
             lc["N0"] = N0
             lc["E"] = E
             with tempfile.TemporaryDirectory(prefix="twin_check_") as td:
-                # single process run for clean determinism
+                # single process run for clean determinism; each task gets its
+                # own fresh twin state folder (no carry-over between replays)
+                os.environ.pop("SCOUT_TWIN_STATE_DIR", None)
                 _worker_init(specs, events, regime_by_g, prehistory, td, lc)
                 # set tier in meta (worker_init sets from lc)
                 res = worker_check((day, hours, tier_key))
@@ -4676,18 +5081,36 @@ def _scenario_check(specs, events, regime_by_g, prehistory, N0, E, half_by_coin,
                 if not _read_r6_state().get("paused"):
                     # may not pause if one stop only; record informational
                     pass
-                # rule 6: one open blocks second entry
+                # rule 6: open count follows the tier's saved slot shape
+                # (10k 1x$5,000; 25k 2x$6,000; 100k 8x$7,500; 1k switch).
+                _lim = max(1, int(rl._saved_tier_shape(
+                    tier_key, _META["tier"], balance=P).get("slots") or 1))
                 st3 = _new_racer_state(P)
-                rl._open_position(st3, pending, bar, cfg, prof, tier_key,
-                                  _META["tier"], acc, _META["spreads"], float(ts_bar + 60))
-                pending2 = dict(pending); pending2["pair"] = COINS[1]
                 bar2 = bar
-                ok_second = rl._open_position(st3, pending2, bar2, cfg, prof,
-                                              tier_key, _META["tier"], acc,
-                                              _META["spreads"], float(ts_bar + 60))
                 compared += 1
-                if ok_second and len(st3.get("open") or []) > 1:
-                    mism.append({"scenario": "rule6_failed", "tier": tier_key})
+                for _i in range(_lim):
+                    _pi = dict(pending)
+                    _pi["pair"] = COINS[_i % len(COINS)]
+                    _oki = rl._open_position(
+                        st3, _pi, bar2, cfg, prof, tier_key, _META["tier"],
+                        acc, _META["spreads"], float(ts_bar + 60))
+                    if not _oki:
+                        mism.append({"scenario": "rule6_failed",
+                                     "tier": tier_key, "at": _i})
+                        break
+                _opened = len(st3.get("open") or [])
+                if _opened != _lim:
+                    mism.append({"scenario": "rule6_failed", "tier": tier_key,
+                                 "opened": _opened, "want": _lim})
+                _pextra = dict(pending)
+                _pextra["pair"] = COINS[_lim % len(COINS)]
+                compared += 1
+                _ok_extra = rl._open_position(
+                    st3, _pextra, bar2, cfg, prof, tier_key, _META["tier"],
+                    acc, _META["spreads"], float(ts_bar + 60))
+                if _ok_extra or len(st3.get("open") or []) > _lim:
+                    mism.append({"scenario": "rule6_over_limit",
+                                 "tier": tier_key})
             # rule4 streak pause + paper pick goal resume
             _write_r6_state(_r6_empty())
             r6.record_exit(path="racer", pair="BTC/USD", closed_by="stop",

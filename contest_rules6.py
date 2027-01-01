@@ -17,7 +17,8 @@ the console:
   5. coin_market       skip coins with poor results after 5+ judged picks in
                        the coin matrix; skip new entries while BTC's 1h trend
                        is down (EMA20 < EMA50 on hourly closes).
-  6. one_open          at most 1 open trade at a time across scanner + racer.
+  6. one_open          up to the tier's saved slot count open at once across
+                       scanner + racer (10k 1, 25k 2, 100k 8; 1k switch).
 
 Every decision is appended to contest_rules6_journal.jsonl with the rule, the
 path and trade/pick, the numbers used, and what it decided, so Hindsight can
@@ -665,11 +666,42 @@ def open_trade_count(ignore_watch_pair: str | None = None) -> int:
     return len(open_trades(ignore_watch_pair=ignore_watch_pair))
 
 
+def current_open_limit() -> int:
+    """Open-trade limit for the current contest tier (its saved slot count).
+
+    Saved shapes: $10k one slot; $25k two slots; $100k eight slots; $1k
+    switches one/two by balance.  Rule 6 counts across scanner and racer.
+    """
+    key = None
+    bal = None
+    try:
+        import tier_settings as _ts
+        try:
+            import contest_account as _ca
+            _acct = _ca.load_state() or {}
+            key = _ts.tier_key(_acct.get("tier"))
+            _b = _acct.get("current_balance") or _acct.get("contest_size")
+            bal = float(_b) if _b is not None else None
+        except Exception:
+            try:
+                raw = console_state_path().read_text(encoding="utf-8")
+                key = _ts.tier_key((json.loads(raw) or {}).get("tier"))
+            except Exception:
+                key = None
+        if key is not None:
+            return max(1, int(_ts.slot_shape_for_tier(
+                key, balance=bal).get("slots") or 1))
+    except Exception:
+        pass
+    return 1
+
+
 # ── entry gate (rules 5, 4, 6) ───────────────────────────────────────────
 def entry_gate(*, path: str, pair: str, price: float, goal_pct: float,
                stop_pct: float, hold_min: float = 240.0,
                trade_id: str | None = None, now: float | None = None,
-               ignore_watch_pair: str | None = None) -> dict:
+               ignore_watch_pair: str | None = None,
+               max_open: int | None = None) -> dict:
     """Gate a new real entry.  Returns allowed/reason/paper_tracked."""
     sw = switches()
     out: dict = {"allowed": True, "reason": None, "rule": None,
@@ -739,16 +771,22 @@ def entry_gate(*, path: str, pair: str, price: float, goal_pct: float,
             return out
 
     if sw.get(6):
+        limit = max(1, int(max_open if max_open is not None
+                           else current_open_limit()))
         opens = open_trades(ignore_watch_pair=ignore_watch_pair)
         cnt = len(opens)
         log_decision(6, "one_open_check", path=path, pair=pair,
                      trade_id=trade_id,
-                     inputs={"open_count": cnt, "open": opens[:5]},
-                     decision=("skip_one_open" if cnt > 0 else "allow"),
+                     inputs={"open_count": cnt, "open_limit": limit,
+                             "open": opens[:5]},
+                     decision=("skip_one_open" if cnt >= limit else "allow"),
                      now=now)
-        if cnt > 0:
-            out.update(allowed=False, rule=6,
-                       reason=f"rule 6: {cnt} open trade(s) across scanner+racer")
+        if cnt >= limit:
+            reason = (f"rule 6: {cnt} open trade(s) across scanner+racer"
+                      if limit <= 1 else
+                      f"rule 6: {cnt} open trade(s) at limit {limit} "
+                      f"across scanner+racer")
+            out.update(allowed=False, rule=6, reason=reason)
             return out
     return out
 

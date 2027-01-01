@@ -55,7 +55,7 @@ def test_guard_resets_on_new_contest(tmp_path):
 def test_guard_cycle_log_says_advisory():
     src = Path("background_scanner.py").read_text(encoding="utf-8")
     assert "no fire may be raised" not in src
-    assert "ADVISORY: a fire still lands at 10% size" in src.split(
+    assert "entry REFUSED: the guard drives the spend decision" in src.split(
         "SURVIVABILITY GUARD: PAUSED", 1)[1][:400]
 
 

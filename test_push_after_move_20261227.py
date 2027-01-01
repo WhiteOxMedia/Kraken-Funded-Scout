@@ -32,6 +32,13 @@ os.environ["SCOUT_PUSH_QUALIFICATIONS_FILE"] = str(TD / "q.jsonl")
 os.environ["SCOUT_PENDING_BUYS_FILE"] = str(TD / "pending.json")
 os.environ["SCOUT_ALERT_TIMES_FILE"] = str(TD / "alert_times.jsonl")
 os.environ.pop("SCOUT_PUSH_MOVE_PCT", None)
+# Hermetic contest-rules switches so this drive tests its own path, not live console state.
+_rules_off = TD / "rules_console_state.json"
+_rules_off.write_text('{"rule1_cushion_on": false, "rule2_coast_on": false, "rule3_breakeven_on": false, "rule4_streak_on": false, "rule5_filter_on": false, "rule6_one_open_on": false}', encoding="utf-8")
+os.environ["SCOUT_CONSOLE_STATE"] = str(_rules_off)
+os.environ["SCOUT_RULES6_JOURNAL"] = str(TD / "rules6_journal.jsonl")
+os.environ["SCOUT_RULES6_STATE"] = str(TD / "rules6_state.json")
+os.environ["SCOUT_RACER_STATE_FILE"] = str(TD / "racer_state.json")
 
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
