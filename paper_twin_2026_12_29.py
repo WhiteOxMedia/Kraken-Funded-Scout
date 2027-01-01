@@ -5963,6 +5963,7 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
     boot_rows = []
     tier_counters = {}
     tier_peak_balance = {}
+    tier_worst_trade = {}
     tier_cfg_run = {}
     # Run each tier: deterministic (parallel) then bootstrap paths (parallel).
     for tier_key in tiers:
@@ -6204,10 +6205,15 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
                     if isinstance(v, (int, float)):
                         agg[k] += int(v)
             tier_counters[tier_key] = dict(agg)
+            _all_res = [r for r in (det_results + boot_results)
+                        if isinstance(r, dict) and r.get("outcome") != "error"]
             _peak_vals = [float(r.get("peak_balance") or r.get("balance") or 0.0)
-                          for r in (det_results + boot_results)
-                          if isinstance(r, dict) and r.get("outcome") != "error"]
+                          for r in _all_res]
             tier_peak_balance[tier_key] = max(_peak_vals) if _peak_vals else 0.0
+            _worst_vals = [int((r.get("counters") or {}).get("worst_trade_cents"))
+                           for r in _all_res
+                           if (r.get("counters") or {}).get("worst_trade_cents") is not None]
+            tier_worst_trade[tier_key] = min(_worst_vals) if _worst_vals else None
             jlog({"kind": "tier_counters", "tier": tier_key,
                   "counters": dict(agg), **flags()})
             print("TIER DONE", tier_key, "paths", len(path_rows),
@@ -6235,6 +6241,9 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
         tier_summaries[_tk]["unique_passes"] = len(_uniq)
         tier_summaries[_tk]["highest_balance_usd"] = round(
             float(tier_peak_balance.get(_tk) or 0.0), 2)
+        _wt = tier_worst_trade.get(_tk)
+        tier_summaries[_tk]["worst_trade_usd"] = (
+            round(float(_wt) / 100.0, 2) if _wt is not None else None)
     summary["tier_configs_run"] = tier_cfg_run
     try:
         _ph = _placeholder_cache_audit(meta, z["C"])
