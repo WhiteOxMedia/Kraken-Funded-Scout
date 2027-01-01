@@ -9830,12 +9830,41 @@ def render_quick_check(cfg: TradingConfig, kraken):
     px = result["px"]
     pair = f"{asset}/USD"
 
-    # liquidity check (same rule as tournament)
+    # ── LIVE LED READ (every console refresh) ───────────────────────────
+    # Every warning LED reads the live state it is named for on this
+    # refresh, never the old scan snapshot. A missing/unreadable source
+    # gives a clear UNKNOWN state instead of an old value. Read-only: no
+    # guard, size or exit decision changes here.
     try:
-        qv = float((df["volume"].tail(24) * df["close"].tail(24)).sum())
-    except Exception:
+        import qc_leds as _qcl
+        _live = _qcl.live_state(kraken, pair, cfg, asset,
+                                fetch_df_fn=fetch_df)
+    except Exception as _qcl_exc:
+        logger.debug("quick-check live LED read failed: %s", _qcl_exc)
+        _live = {}
+
+    def _lpiece(name: str) -> dict:
+        return (_live.get(name) or {}) if isinstance(_live, dict) else {}
+
+    _candles = _lpiece("candles")
+    _tide_l = _lpiece("tide")
+    _rot_l = _lpiece("rotation")
+    _yest_l = _lpiece("yesterday")
+    _tb_l = _lpiece("tidebar")
+    _goal_l = _lpiece("goal")
+    _move_l = _lpiece("raw_move")
+    _carry_l = _lpiece("carry")
+    _chase_l = _lpiece("chase")
+    _trend_l = _lpiece("trend")
+    _lw_l = _lpiece("lone_wolf")
+
+    candles_known = bool(_candles.get("known"))
+    if candles_known:
+        qv = float(_candles.get("volume_usd") or 0.0)
+        px = float(_candles.get("px") or px or 0.0)
+    else:
         qv = 0.0
-    liquid = qv >= cfg.min_volume_usd_24h
+    liquid = candles_known and qv >= cfg.min_volume_usd_24h
 
     # green = green, everything else = red (yellow is counted as red)
     col = {"buy": "#4be38a"}.get(sig.action, "#ff6b5e")
@@ -9848,41 +9877,51 @@ def render_quick_check(cfg: TradingConfig, kraken):
     # PUMP (paid $20 x3) and passed 100% BTC (negative all day). Replay:
     # the bar predicts nothing for scalps.
     pace_h = result.get("pace_h")
-    chase_pct = result.get("chase_pct", 0.0)
-    trend = result.get("trend", "UP")
-    carry_usd = result.get("carry_usd")
     spend_usd = float(result.get("spend_usd") or 0.0)
-    tide_state = result.get("tide")
+    trend_known = bool(_trend_l.get("known")) and bool(_trend_l.get("trend"))
+    trend = str(_trend_l.get("trend")) if trend_known else None
+    chase_known = bool(_chase_l.get("known")) and _chase_l.get("chase_pct") is not None
+    chase_pct = (float(_chase_l.get("chase_pct")) if chase_known else None)
+    carry_known = bool(_carry_l.get("known")) and _carry_l.get("carry_usd") is not None
+    carry_usd = (float(_carry_l.get("carry_usd")) if carry_known else None)
+    tide_known = bool(_tide_l.get("known")) and bool(_tide_l.get("state"))
+    tide_state = (_tide_l.get("state") if tide_known else None)
+    tide_stale = not tide_known
+    _tide_stale = tide_stale
+    tide_age_min = _tide_l.get("age_min")
+    tide_why = str(_tide_l.get("reason") or "")
     # THE GOAL (Sep 1): the coin's raw expected move must reach the 1%
     # goal floor. The $20-pace check retired with the scalp game.
-    goal_pct = _read_goal_pct(result.get("goal_pct"), pair)
-    raw_move = result.get("raw_move")
-    goal_ok = raw_move is None or float(raw_move) >= 1.0
+    goal_known = bool(_goal_l.get("known")) and _goal_l.get("goal_pct") is not None
+    goal_pct = (float(_goal_l.get("goal_pct")) if goal_known else None)
+    raw_move_known = bool(_move_l.get("known")) and _move_l.get("raw_move") is not None
+    raw_move = (float(_move_l.get("raw_move")) if raw_move_known else None)
+    goal_ok = bool(goal_known and raw_move_known and raw_move >= 1.0)
     # HARD gates (ADVISORY BRAIN, Sep 5): the goal gate + no downward trend
     # + book carries your size + tide isn't OUT + rotation not locked + this
     # hour didn't blow off yesterday (+ cooldown in the handler). The
     # brain's NUMBER sized the spend — it no longer greens or reds.
     # Chase/payout warn.
-    rot_ok = result.get("rotation_ok", True)
-    rot_reason = result.get("rotation_reason", "")
-    is_reentry = result.get("reentry", False)
-    fine_usd = result.get("fine", 0.0)
-    yesterday = result.get("yesterday") or {}
+    rotation_known = bool(_rot_l.get("known"))
+    rot_ok = bool(_rot_l.get("allowed")) if rotation_known else False
+    rot_reason = (str(_rot_l.get("reason") or "") if rotation_known
+                  else str(_rot_l.get("reason") or "rotation source missing"))
+    is_reentry = bool(_rot_l.get("reentry")) if rotation_known else False
+    fine_usd = float(_rot_l.get("fine") or 0.0) if rotation_known else 0.0
+    yesterday_known = bool(_yest_l.get("known"))
+    yesterday = (_yest_l.get("context") or {}) if yesterday_known else {}
     # LONE WOLF (user rule, Aug 31): the same context the alert funnel uses —
     # a coin moving on her own in a FLAT tide. The number no longer gates
     # (Sep 5); the LED still shows the shape so she's never in the dark
     # about WHY the system likes this coin.
-    lw_pts = result.get("lone_wolf_pts", 0) or 0
-    lw_note = result.get("lone_wolf_note", "") or ""
+    lw_known = bool(_lw_l.get("known"))
+    lw_pts = int(_lw_l.get("pts") or 0) if lw_known else 0
+    lw_note = str(_lw_l.get("note") or "") if lw_known else ""
     # THE LEARNED OUT BAR (Sep 10): the QC mirrors the alert path — a
     # quick score that clears the tide's learned bar passes OUT, so the
     # verdict text and the LED show the same mercy the scanner shows.
     tide_learned_pass = bool(result.get("tide_learned_pass"))
     tide_learned_why = str(result.get("tide_learned_why", "") or "")
-    tide_stale = bool(result.get("tide_stale"))
-    tide_age_min = result.get("tide_age_min")
-    tide_why = str(result.get("tide_reason", "") or "")
-    yshape = yesterday.get("shape")
     thin_book = bool(result.get("thin_book"))
     # the ALERT's former floor — context only (Sep 5: the popup floor
     # RETIRED — the brain sizes, it never blocks; this is what the rail
@@ -9890,30 +9929,30 @@ def render_quick_check(cfg: TradingConfig, kraken):
     champ_floor = float(result.get("champ_floor", 89.0) or 89.0)
     momentum_capped = any("momentum ceiling" in r.lower() for r in sig.reasons)
     # DEC 30 QUICK CHECK GATES: the lights shown here are the gates used.
-    liquid = qv >= cfg.min_volume_usd_24h
+    # DEC 31: each gate reads its live source on every refresh.
     vol_ok = float(sig.volatility_rank or 0.0) <= QC_VOL_MAX
     rr_ok = float(sig.risk_reward or 0.0) >= QC_MIN_RR
-    chase_ok = float(chase_pct or 0.0) <= QC_CHASE_PCT
-    tb_flipped = bool(result.get("tb_flipped"))
-    try:
-        import tidebar_weekly as _tbw_v
-        _tb_flips_v = _tbw_v._load_flips() or {}
-    except Exception:
-        _tb_flips_v = {}
-    tb_known = (not tide_state) or bool(_tb_flips_v.get(tide_state))
+    chase_ok = bool(chase_known and chase_pct <= QC_CHASE_PCT)
+    tidebar_known = bool(_tb_l.get("known"))
+    tb_flipped = bool(_tb_l.get("flipped")) if tidebar_known else False
+    tb_known = tidebar_known
+    yshape = yesterday.get("shape") if yesterday_known else None
     passes = (sig.action == "buy" and not no_buy
-              and not tide_stale
+              and tide_known
+              and goal_known and raw_move_known
               and goal_ok
-              and trend != "FALLING"
+              and trend_known and trend != "FALLING"
               and (tide_state != "OUT" or lw_pts > 0)
               and spend_usd > 0
-              and liquid
-              and chase_ok
+              and candles_known and liquid
+              and chase_known and chase_ok
               and not momentum_capped
               and vol_ok
               and rr_ok
               and tb_known
-              and rot_ok
+              and rotation_known and rot_ok
+              and yesterday_known
+              and carry_known
               and yshape != "blowoff")
 
     k = (
@@ -9924,9 +9963,21 @@ def render_quick_check(cfg: TradingConfig, kraken):
     )
     st.markdown(plate(f"Quick Check — {asset}", f'<div class="knob-row">{k}</div>'), unsafe_allow_html=True)
 
-    _pace_txt = (f"GOAL +{goal_pct:.1f}% · ENGINE EXPECTS "
-                 f"{float(raw_move):.1f}%" if raw_move is not None
-                 else f"GOAL +{goal_pct:.1f}% · WINDOW ~{goal_pct:.0f}H")
+    if goal_known and raw_move_known:
+        _pace_txt = f"GOAL +{goal_pct:.1f}% · ENGINE EXPECTS {raw_move:.1f}%"
+        _pace_col = "g" if goal_ok else "r"
+    elif goal_known:
+        _pace_txt = (f"GOAL +{goal_pct:.1f}% · ENGINE UNKNOWN — "
+                     f"{_move_l.get('reason') or 'source unavailable'}")
+        _pace_col = "off"
+    elif raw_move_known:
+        _pace_txt = (f"GOAL UNKNOWN — {_goal_l.get('reason') or 'source unavailable'}"
+                     f" · ENGINE EXPECTS {raw_move:.1f}%")
+        _pace_col = "off"
+    else:
+        _pace_txt = ("GOAL UNKNOWN · ENGINE UNKNOWN — source unavailable")
+        _pace_col = "off"
+
     def _qc_green_text() -> str:
         """The QC's verdict line — flat, in the rejection order (ALREADY
         RAN → DUMPED YESTERDAY → TIDE OUT → TOO THIN → AT THE LINE →
@@ -9953,17 +10004,42 @@ def render_quick_check(cfg: TradingConfig, kraken):
         if tide_stale:
             _age_txt = (f"latest candle {float(tide_age_min):.0f} min old"
                         if isinstance(tide_age_min, (int, float)) else "")
-            _why_txt = tide_why or _age_txt or "no fresh tide data"
+            _why_txt = tide_why or _age_txt or "source unavailable"
             if _age_txt and _age_txt not in _why_txt:
                 _why_txt = f"{_age_txt}; {_why_txt}"
+            if any(tok in _why_txt.lower() for tok in
+                   ("missing", "unreadable", "unavailable", "failed")):
+                return f"NO GREEN — TIDE UNKNOWN ({_why_txt})"
             return f"NO GREEN — TIDE STALE ({_why_txt})"
+        if not rotation_known:
+            return f"NO GREEN — ROTATION UNKNOWN ({rot_reason})"
+        if not yesterday_known:
+            return ("NO GREEN — YESTERDAY UNKNOWN "
+                    f"({_yest_l.get('reason') or 'source missing'})")
+        if not tidebar_known:
+            return ("NO GREEN — TIDE BAR UNKNOWN "
+                    f"({_tb_l.get('reason') or 'source missing'})")
+        if not (goal_known and raw_move_known):
+            return "NO GREEN — GOAL/ENGINE UNKNOWN (source unavailable)"
+        if not candles_known:
+            return ("NO GREEN — LIQUID UNKNOWN "
+                    f"({_candles.get('reason') or 'candles missing'})")
+        if not trend_known:
+            return ("NO GREEN — TREND UNKNOWN "
+                    f"({_trend_l.get('reason') or 'candles missing'})")
+        if not chase_known:
+            return ("NO GREEN — CHASE UNKNOWN "
+                    f"({_chase_l.get('reason') or '15m candles missing'})")
+        if not carry_known:
+            return ("NO GREEN — BOOK CARRY UNKNOWN "
+                    f"({_carry_l.get('reason') or 'book unavailable'})")
         if not rot_ok:  # dead since the lock's retirement (Sep 10)
             return "NO GREEN — ALREADY RAN THIS ROTATION"
         if yshape == "blowoff":
             return "NO GREEN — THIS HOUR DUMPED YESTERDAY"
         if tide_state == "OUT" and not lw_pts and not tide_learned_pass:
             return "NO GREEN — TIDE'S OUT"
-        if (result.get("spend_usd", 1) or 0) <= 0:
+        if (spend_usd or 0) <= 0:
             return "NO GREEN — TOO THIN"
         if (result.get("risk_cap", 1) or 0) <= 0:
             return ("SCALP GREEN LIGHT — ☠ DEATH-LINE WATCH "
@@ -9980,7 +10056,11 @@ def render_quick_check(cfg: TradingConfig, kraken):
         # sized it — advisory, Sep 5); this line is the safety net
         return "SCALP GREEN LIGHT"
     _green_txt = _qc_green_text()
-    if carry_usd is not None:
+    if not carry_known:
+        _carry_txt, _carry_col = (
+            f"BOOK CARRY UNKNOWN — {_carry_l.get('reason') or 'book unavailable'}",
+            "off")
+    elif carry_usd is not None:
         if spend_usd >= float(cfg.challenge_balance):
             _carry_txt, _carry_col = "BOOK CARRIES ALL-IN", "g"
         elif spend_usd > 0:
@@ -9992,25 +10072,22 @@ def render_quick_check(cfg: TradingConfig, kraken):
         else:
             _carry_txt, _carry_col = "TOO THIN — YOUR MONEY IS THE MARKET", "r"
     else:
-        _carry_txt, _carry_col = "BOOK UNREADABLE — SPEND YOUR CALL", "a"
+        _carry_txt, _carry_col = "BOOK CARRY UNKNOWN — BOOK UNAVAILABLE", "off"
     # OUT is red — EXCEPT the lone-wolf carve-out (amber: the solo runner
-    # passes; the 🐺 LED explains why). STALE is always red (fail closed).
-    _tcol2 = ("r" if tide_stale
-              else "g" if tide_state == "RISING"
-              else "a" if tide_state == "FLAT"
-              else "a" if (tide_state == "OUT" and (lw_pts or tide_learned_pass))
-              else "r" if tide_state == "OUT"
-              else "a")
-    if tide_stale:
-        _age_txt = (f"latest candle {float(tide_age_min):.0f} min old"
-                    if isinstance(tide_age_min, (int, float)) else "")
-        _why_led = tide_why or _age_txt or "no fresh tide data"
-        if _age_txt and _age_txt not in _why_led:
-            _why_led = f"{_age_txt}; {_why_led}"
-        _tide_led = led(f"TIDE STALE — {_why_led}", "r")
+    # passes; the 🐺 LED explains why). Unknown is always grey with UNKNOWN.
+    if not _tide_stale:
+        _tcol2 = ("g" if tide_state == "RISING"
+                  else "a" if tide_state == "FLAT"
+                  else "a" if (tide_state == "OUT" and (lw_pts or tide_learned_pass))
+                  else "r" if tide_state == "OUT"
+                  else "a")
+        _tide_led = led(f"TIDE {tide_state}", _tcol2)
     else:
-        _tide_led = led(f"TIDE {tide_state}" if tide_state else "TIDE: NO DATA", _tcol2)
-    if yshape == "blowoff":
+        _tide_led = led(f"TIDE UNKNOWN — {tide_why or 'source unavailable'}", "off")
+    if not yesterday_known:
+        _yled, _ytxt = ("off", "YESTERDAY THIS HOUR: UNKNOWN — "
+                        + str(_yest_l.get("reason") or "source missing"))
+    elif yshape == "blowoff":
         _yled, _ytxt = "r", f"⚠ YESTERDAY THIS HOUR: BLEW OFF — {yesterday.get('detail', '')}"
     elif yshape == "trend":
         _yled, _ytxt = "g", f"YESTERDAY THIS HOUR: {yesterday.get('detail', '')}"
@@ -10022,7 +10099,9 @@ def render_quick_check(cfg: TradingConfig, kraken):
     # alert the user is holding — this QC run is CONFIRMING that green
     # light, not asking for a new one. Shows instead of the cold rejection.
     _confirming = str(rot_reason or "").startswith("confirmation window")
-    if _confirming:
+    if not rotation_known:
+        _fine_led, _fine_txt = "off", f"ENTRY STATUS UNKNOWN — {rot_reason}"
+    elif _confirming:
         _fine_led, _fine_txt = "a", ("🔁 CONFIRMING THE ALERT — "
                                      + str(rot_reason).replace("confirmation window — ", ""))
     elif is_reentry:
@@ -10031,32 +10110,64 @@ def render_quick_check(cfg: TradingConfig, kraken):
         _fine_led, _fine_txt = "a", "RE-ENTRY (fired earlier today)"
     else:
         _fine_led, _fine_txt = "g", "FRESH — FIRST FIRE TODAY"
+    if candles_known:
+        _liq_txt = ("LIQUID" if liquid
+                    else f"ILLIQUID < ${cfg.min_volume_usd_24h/1e6:.0f}M")
+        _liq_col = "g" if liquid else "r"
+    else:
+        _liq_txt = f"LIQUID UNKNOWN — {_candles.get('reason') or 'candles missing'}"
+        _liq_col = "off"
+    if not rotation_known:
+        _rot_led = led(f"ROTATION UNKNOWN — {rot_reason}", "off")
+    elif not rot_ok:
+        _rot_led = led("ROTATION LOCK — " + (rot_reason or "cold until the boundary"), "r")
+    else:
+        _rot_led = led("ROTATION: FRESH — GO ALLOWED", "g")
+    if not chase_known:
+        _chase_led = led(f"CHASE UNKNOWN — {_chase_l.get('reason') or '15m candles missing'}", "off")
+    else:
+        _chase_led = led(
+            f"{chase_pct:+.1f}% OFF BASE" if chase_pct <= QC_CHASE_PCT
+            else f"⚠ CHASED +{chase_pct:.1f}% — pricier entry",
+            "g" if chase_pct <= QC_CHASE_PCT else "a")
+    if not trend_known:
+        _trend_led = led(f"TREND UNKNOWN — {_trend_l.get('reason') or 'candles missing'}", "off")
+    else:
+        _trend_led = led(
+            f"TREND {trend}" + (" — NO PICKS IN DOWNTRENDS" if trend == "FALLING" else ""),
+            "g" if trend == "UP" else ("r" if trend == "FALLING" else "a"))
+    if not tidebar_known:
+        _tb_led = led(f"TIDE BAR UNKNOWN — {_tb_l.get('reason') or 'source missing'}", "off")
+    elif tb_flipped:
+        _tb_led = led("TIDE BAR QUANTILE — " + str(tide_state or "?"), "a")
+    else:
+        _tb_led = led("TIDE BAR FIT — " + str(tide_state or "?"), "g")
+    if not lw_known:
+        _lw_led = led(f"🐺 LONE WOLF UNKNOWN — {_lw_l.get('reason') or 'source unavailable'}", "off")
+    elif lw_pts:
+        _lw_led = led(f"🐺 LONE WOLF — {lw_note}", "a")
+    else:
+        _lw_led = ""
     status_leds = (
-        led("LIQUID" if liquid else f"ILLIQUID < ${cfg.min_volume_usd_24h/1e6:.0f}M", "g" if liquid else "r") +
-        led(_pace_txt, "g" if goal_ok else "r") +
+        led(_liq_txt, _liq_col) +
+        led(_pace_txt, _pace_col) +
         _tide_led +
-        (led(f"🐺 LONE WOLF — {lw_note}", "a") if lw_pts else "") +
+        _lw_led +
         (led("🌊 TIDE BAR PAID — " + (tide_learned_why or "the learned OUT bar"), "a")
          if tide_learned_pass else "") +
         led(_carry_txt, _carry_col) +
-        led(("ROTATION LOCK — " + (rot_reason or "cold until the boundary")) if not rot_ok
-            else "ROTATION: FRESH — GO ALLOWED", "r" if not rot_ok else "g") +
+        _rot_led +
         led(_ytxt, _yled) +
         led(_fine_txt, _fine_led) +
-        led(f"{chase_pct:+.1f}% OFF BASE" if chase_pct <= QC_CHASE_PCT
-            else f"⚠ CHASED +{chase_pct:.1f}% — pricier entry",
-            "g" if chase_pct <= QC_CHASE_PCT else "a") +
-        led(f"TREND {trend}" + (" — NO PICKS IN DOWNTRENDS" if trend == "FALLING" else ""),
-            "g" if trend == "UP" else ("r" if trend == "FALLING" else "a")) +
+        _chase_led +
+        _trend_led +
         led(_green_txt, "g" if passes else "r") +
         led("MOMENTUM CEILING BLOCK" if momentum_capped else "ENTRY ALLOWED", "r" if momentum_capped else "g") +
         led(f"VOLATILITY {float(sig.volatility_rank or 0.0):.0f} " + ("OK" if vol_ok else f"> {QC_VOL_MAX:.0f} — REFUSED"),
             "g" if vol_ok else "r") +
         led(f"R:R 1:{float(sig.risk_reward or 0.0):.1f} " + ("OK" if rr_ok else f"< 1:{QC_MIN_RR:.1f} — REFUSED"),
             "g" if rr_ok else "r") +
-        led(("TIDE BAR QUANTILE — " + str(tide_state or "?")) if tb_flipped
-            else ("TIDE BAR FIT — " + str(tide_state or "?")) if tb_known
-            else "TIDE BAR STATE MISSING — REFUSED", "a" if tb_flipped else ("g" if tb_known else "r"))
+        _tb_led
     )
 
     lines = [
