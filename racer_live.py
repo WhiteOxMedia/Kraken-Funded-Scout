@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 import scout_push as sp
 import contest_rules6 as _rules6
 import entry_exit_guards as _guards
+import refusal_log as _refusal_log
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "racer_config.json"
@@ -89,6 +90,13 @@ def _note_small_profit_block(state, pos, kind, gain_pct, rt_pct, now, px):
         pos["small_profit_gain_pct"] = round(float(gain_pct), 4)
     except Exception:
         pass
+    _refusal_log.log_refusal(
+        coin=pos.get("coin") or str(pos.get("pair") or "?").split("/")[0],
+        action="exit", guard="small_profit_exit_floor",
+        reason=(f"{kind} exit blocked: gain is below round-trip cost"),
+        values={"gain_pct": float(gain_pct), "round_trip_pct": float(rt_pct),
+                "exit_kind": kind, "price": float(px or 0.0),
+                "trade_id": pos.get("trade_id"), "pair": pos.get("pair")})
 # ITEM 5 (tide_state_wired, default OFF): unfavorable tide raises the bar
 # by one step and cuts size into 0.5-1.0.
 TIDE_BAR_STEP = 0.005        # +0.5 percentage point on the thrust bar
@@ -2028,6 +2036,13 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
             "%.8g (DRIFT_MAX_PCT %.2f%%) at=%s",
             display_pair, current_px, float(_drift_pct or 0.0), signal_px,
             _drift_max_pct(), _now_iso(now))
+        _refusal_log.log_refusal(
+            coin=_coin_short(pair), action="buy", guard="entry_drift_guard",
+            reason=("current price is more than the drift cap above the "
+                    "signal price"),
+            values={"signal_px": signal_px, "current_px": current_px,
+                    "drift_pct": round(float(_drift_pct or 0.0), 4),
+                    "max_pct": _drift_max_pct()})
         try:
             state["drift_skipped"] = int(state.get("drift_skipped") or 0) + 1
             _dlist = list(state.get("drift_skips") or [])
@@ -2056,6 +2071,11 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
         if not _r6_gate.get("allowed"):
             logger.info("racer live RULES6 GATE skip %s — %s",
                         display_pair, _r6_gate.get("reason"))
+            _refusal_log.log_refusal(
+                coin=_coin_short(pair), action="buy",
+                guard="contest_rules6.entry_gate",
+                reason=str(_r6_gate.get("reason") or "rule blocked"),
+                values=dict(_r6_gate))
             return False
     except Exception as _r6_g_exc:
         logger.warning("racer live rules6 gate failed for %s (%s) — entry proceeds",
@@ -2121,6 +2141,11 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
             state["survival_guard"] = {**dict(guard_used),
                                        "pair": display_pair,
                                        "at": _now_iso(now)}
+            _refusal_log.log_refusal(
+                coin=_coin_short(pair), action="buy",
+                guard="survival_guard.entry_gate",
+                reason=str(guard_used.get("reason") or "guard paused"),
+                values=dict(guard_used))
             return False
         guard_used["decision"] = ("probe"
                                   if guard_mult < 1.0 else "clear")
@@ -2227,6 +2252,12 @@ def _open_position(state: dict, pending: dict, bar: tuple, cfg: dict,
             size=float(notional), now=now)
         if _r6_sz.get("blocked") or float(_r6_sz.get("size") or 0.0) <= 0.0:
             logger.info("racer live RULES6 sizing blocked %s", display_pair)
+            _refusal_log.log_refusal(
+                coin=_coin_short(pair), action="buy",
+                guard="contest_rules6.apply_entry_sizing",
+                reason=str(_r6_sz.get("reason") or _r6_sz.get("action")
+                           or "rule sizing blocked the entry"),
+                values=dict(_r6_sz))
             return False
         _r6_new = float(_r6_sz.get("size") or 0.0)
         if _r6_new < float(notional) - 1e-9:

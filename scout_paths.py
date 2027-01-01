@@ -27,7 +27,16 @@ def sandbox_dir() -> Path:
 
 
 def live_dir() -> Path:
-    return _resolve("SCOUT_LIVE_DIR", DEFAULT_LIVE_DIR)
+    value = os.environ.get("SCOUT_LIVE_DIR")
+    if value:
+        return Path(value)
+    default = Path(DEFAULT_LIVE_DIR)
+    if default.exists():
+        return default
+    here = Path(__file__).resolve().parent
+    if here.exists():
+        return here
+    return default
 
 
 def live_file(rel: str) -> Path:

@@ -1,3 +1,5 @@
+> Note (2027-01-01): twin rows started before `--freeze-live-dir` read the live folder (`racer_config.json`, `console_state.json`) while running, so live bot activity can disturb their numbers. Rows started after it record which folder they read in their run JSON (`freeze_live_dir`: `copied_at_utc`, `source_path`, `copy_path`).
+
 # Twin scoreboard
 
 | arm | exit mode | entry | tier | learners | learners_close_runs | contests | passes | pass rate % | median days to pass | net $/trade | total net $ | floor hits | worst trade $ | commit | date |

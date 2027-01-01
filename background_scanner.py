@@ -38,6 +38,8 @@ from typing import Any
 
 from zoneinfo import ZoneInfo
 
+import refusal_log as _refusal_log
+
 # ── THE PROTECTED 24H EXTENSION (Sep 27, exit_extension.py): the seam the
 # exit branch consults before closing a cut-class book. The DIAL is
 # SCHEDULER-style — env keys read LIVE on every verdict (no import-time
@@ -1604,6 +1606,18 @@ def death_line_watch_veto(asset: str, acct=None, watch=None, marks=None,
                 float(_v.get("projected_with_new_equity") or 0.0),
                 float(_v.get("extra_risk_usd") or 0.0),
                 _v.get("reason"))
+            _refusal_log.log_refusal(
+                coin=str(asset or "?").split("/")[0], action="buy",
+                guard="death_line_watch_veto",
+                reason=str(_v.get("reason") or "death-line watch hot"),
+                values={
+                    "equity": _v.get("equity"),
+                    "watch_threshold": _v.get("watch_threshold"),
+                    "real_death_line": _v.get("real_death_line"),
+                    "projected_with_new_equity": _v.get("projected_with_new_equity"),
+                    "extra_risk_usd": _v.get("extra_risk_usd"),
+                    "extra_size_usd": extra_size_usd,
+                })
         return _v
     except Exception as _dw_exc:
         logger.warning("death-line watch hard veto read failed for %s (%s) "
@@ -6478,6 +6492,14 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None,
                       f"+{float(_drift_pct or 0.0):.2f}% above signal "
                       f"{_drift_sig} (DRIFT_MAX_PCT {_drift_max_pct():.2f}%)")
         logger.info("ENTRY DRIFT SKIP %s — %s", pair, _drift_why)
+        _refusal_log.log_refusal(
+            coin=str(asset or "?").split("/")[0], action="buy",
+            guard="entry_drift_guard",
+            reason=("current price is more than the drift cap above the "
+                    "signal price"),
+            values={"signal_px": _drift_sig, "push_price": push_price,
+                    "drift_pct": _drift_pct,
+                    "max_pct": _drift_max_pct()})
         _drop_held_buy(pair, _drift_why, force=True)
         _remove_pick_row(pair)
         w.pop("pick_pending", None)
@@ -6537,6 +6559,13 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None,
             pair, _pb_info.get("coin"), _pb_margin_txt,
             float(CONTEST_SELL_BAR), _pb_info.get("action"),
             _pb_info.get("confidence"), _pb_reason)
+        _refusal_log.log_refusal(
+            coin=(_pb_info.get("coin") or str(asset or "?").split("/")[0]),
+            action="buy", guard="pre_buy_trend_gate", reason=_pb_reason,
+            values={"margin": _pb_margin, "sell_bar": CONTEST_SELL_BAR,
+                    "action": _pb_info.get("action"),
+                    "confidence": _pb_info.get("confidence"),
+                    "reason": _pb_reason})
         _drop_held_buy(
             pair,
             f"skipped_trend_broken: coin={_pb_info.get('coin')} "
@@ -6577,6 +6606,10 @@ def _fire_pending_buy(pair: str, w: dict, stamp: dict, live=None,
             _pb_gate_reason = str(_pb_gate.get("reason") or "rule blocked")
             logger.info("PUSH CONFIRM RULES6 SKIP %s — %s",
                         pair, _pb_gate_reason)
+            _refusal_log.log_refusal(
+                coin=str(asset or "?").split("/")[0], action="buy",
+                guard="contest_rules6.entry_gate", reason=_pb_gate_reason,
+                values=dict(_pb_gate))
             _drop_held_buy(pair, f"skipped_rules6: {_pb_gate_reason}",
                            force=True)
             _remove_pick_row(pair)
@@ -11863,6 +11896,16 @@ def contest_light(exchange, cfg):
                         "SMALL-PROFIT EXIT FLOOR blocked %s — gain %+.3f%% "
                         "is below round-trip cost %.4f%% (%s)",
                         pair, _gain_pct, _rt_cost, str(reason)[:140])
+                    _refusal_log.log_refusal(
+                        coin=str(pair or "?").split("/")[0], action="exit",
+                        guard="small_profit_exit_floor",
+                        reason=("exit blocked: gain is below round-trip cost"),
+                        values={"gain_pct": _gain_pct,
+                                "round_trip_pct": _rt_cost,
+                                "entry": entry, "live": live,
+                                "exit_reason": str(reason)[:200],
+                                "is_stop": _is_stop_exit,
+                                "is_death_line": _is_death_exit})
                     should_exit = False
                     reason = ""
                     try:
@@ -14397,6 +14440,10 @@ def main():
                 logger.info("  SURVIVABILITY GUARD: %s — entry REFUSED "
                             "(the guard drives the spend decision)",
                             _sg_reason)
+                _refusal_log.log_refusal(
+                    coin=str(pair or "?").split("/")[0], action="buy",
+                    guard="survival_guard.entry_gate", reason=_sg_reason,
+                    values=dict(_sg_gate))
                 _log_suppression(pair, "survival-guard",
                                  f"the guard blocked the entry: {_sg_reason}",
                                  quick=float(signal.confidence),
@@ -15140,6 +15187,11 @@ def main():
                 if not _r6_gate.get("allowed"):
                     logger.info("  RULES6 GATE: %s skipped — %s",
                                 pair, _r6_gate.get("reason"))
+                    _refusal_log.log_refusal(
+                        coin=str(pair or "?").split("/")[0], action="buy",
+                        guard="contest_rules6.entry_gate",
+                        reason=str(_r6_gate.get("reason") or "rule blocked"),
+                        values=dict(_r6_gate))
                     _log_suppression(pair, "rules6",
                                      str(_r6_gate.get("reason") or "rule blocked"),
                                      quick=float(signal.confidence))
