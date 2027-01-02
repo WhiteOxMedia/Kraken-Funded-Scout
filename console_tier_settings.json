@@ -105,10 +105,24 @@
     "trail": null,
     "exit_checks": 4
    },
+   "entry_mode": "crash-bid",
+   "crash_bid": {
+    "x_pct": 4.0,
+    "target_pct": 2.0,
+    "hold_min": 240,
+    "ticket_usd": 3000.0,
+    "stop_pct": 0.0,
+    "fee_rt_pct": 0.4
+   },
+   "tide_slot_table": {
+    "RISING": 2,
+    "FLAT": 1,
+    "OUT": 1
+   },
    "push_move_pct": 0.05,
    "floor": 24250.0,
    "worth_floor": 0.0,
-   "set_at": "2027-01-01T22:27:31+00:00"
+   "set_at": "2027-01-02T00:00:00+00:00"
   },
   "100k": {
    "tier": "100k",

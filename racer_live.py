@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 import scout_push as sp
 import contest_rules6 as _rules6
 import entry_exit_guards as _guards
+import crash_bid_mode as _cbm
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "racer_config.json"
@@ -149,6 +150,198 @@ def _saved_tier_shape(tier_key: str, tier: dict | None, balance: float | None = 
         pass
     out["slots"] = max(1, int(out.get("slots") or out.get("n_slots") or 1))
     return out
+
+
+def _saved_crash_bid(tier_key: str) -> dict | None:
+    """Saved crash-bid settings for the $25k tier only (fail closed)."""
+    try:
+        import tier_settings as _ts_cb
+        return _ts_cb.crash_bid_for_tier(tier_key)
+    except Exception:
+        return None
+
+
+def _crash_bid_limit(tier_key: str, tier: dict | None, tide_state,
+                     table: dict | None = None) -> int:
+    """Tier slots capped by the shared tide slot table."""
+    base = max(1, int((tier or {}).get("slots") or 1))
+    tbl = table
+    if isinstance(tbl, dict) and tbl and not any(
+            k in tbl for k in ("1k", "10k", "25k", "100k")):
+        tbl = {str(tier_key): tbl}
+    return _cbm.effective_slots(tier_key, tide_state, base, tbl)
+
+
+def _previous_close(con: sqlite3.Connection | None, pair: str, ts_bar: int):
+    """Last valid 1m close strictly before this bar (causal prev close)."""
+    if con is None:
+        return None
+    try:
+        row = con.execute(
+            "SELECT close FROM ohlcv1m WHERE pair=? AND ts<? AND close>0 "
+            "ORDER BY ts DESC LIMIT 1", (str(pair), int(ts_bar))).fetchone()
+        return float(row[0]) if row and row[0] is not None else None
+    except Exception:
+        return None
+
+
+def _open_crash_bid_position(state: dict, cb_cfg: dict, coin: str,
+                             ts_bar: int, fill_px: float, cfg: dict,
+                             setting: dict, tier_key: str, tier: dict,
+                             account: dict, now: float,
+                             tide_state=None, slots_limit=None) -> bool:
+    """Open one fixed-ticket crash-bid paper position at the fill price."""
+    params = dict(cb_cfg.get("crash_bid") or {})
+    ticket = float(params.get("ticket_usd") or 0.0)
+    target_pct = float(params.get("target_pct") or 0.0)
+    hold_min = int(params.get("hold_min") or 0)
+    if ticket <= 0.0 or target_pct <= 0.0 or hold_min <= 0 or fill_px <= 0.0:
+        return False
+    pair = str(coin[:-3] + "/USD") if str(coin).endswith("USD") else str(coin)
+    if any(_pair_db(p.get("pair")) == str(coin)
+           for p in (state.get("open") or []) if isinstance(p, dict)):
+        return False
+    balance = float(account.get("current_balance") or tier.get("start") or 0.0)
+    cb_setting = {
+        "family": "crash-bid",
+        "entry_mode": "crash-bid",
+        "params": {},
+        "push_usd": float(setting.get("push_usd") or 0.0),
+        "goal": target_pct / 100.0,
+        "stop": 0.0,
+        "hold": hold_min,
+        "trail": None,
+        "partial": "none",
+        "ladder": "none",
+        "risk_mode": "dollar",
+        "risk_value": 0.0,
+        "gate": "none",
+        "floor_lock": "none",
+        "no_rotate": True,
+        "filters": {},
+    }
+    pos = {
+        "pair": pair,
+        "coin": _coin_short(pair),
+        "entry_ts": int(ts_bar),
+        "entry_price": float(fill_px),
+        "signal_ts": int(ts_bar),
+        "signal_px": float(fill_px),
+        "strength": 0.0,
+        "notional": float(ticket),
+        "risk_usd": 0.0,
+        "balance_at_entry": balance,
+        "remaining_frac": 1.0,
+        "steps_done": [],
+        "exit_legs": [],
+        "trade_id": f"BUY:{_coin_short(pair)}-{int(ts_bar)}",
+        "plan": [],
+        "setting": json.loads(json.dumps(cb_setting)),
+        "opened_at": _now_iso(now),
+        "tide_size_mult": 1.0,
+        "tide_state": tide_state,
+        "slots_limit": (int(slots_limit) if slots_limit is not None else None),
+        "phase": str(setting.get("phase") or cfg.get("active_phase")
+                     or _phase_tag(account)),
+        "regime": str(setting.get("regime") or cfg.get("active_regime") or ""),
+        "buy_push_queued": False,
+        "buy_reason": (f"CRASH-BID — buy limit {float(params.get('x_pct') or 0.0):g}% "
+                       f"under the previous 1m close, fill {sp.px(float(fill_px))}"),
+        "tier_key": str(tier_key),
+        "slot_usd": float(tier.get("slot_usd") or ticket),
+        "size_frac": 0.0,
+        "champion_reason": None,
+        "champion_size_mult": 1.0,
+        "champion_score_mult": 1.0,
+        "champion_pvp_score": {},
+        "guard_size_mult": 1.0,
+        "guard_blocked": False,
+        "guard_reason": "crash-bid fixed ticket",
+        "guard_drawdown_pct": 0.0,
+        "survival_guard": {"blocked": False, "decision": "crash-bid fixed ticket"},
+        "entry_mode": "crash-bid",
+        "crash_bid": dict(params),
+        "fee_rt_pct": float(params.get("fee_rt_pct") or _cbm.CRASH_BID_FEE_RT_PCT),
+        "_source": "crash_bid",
+        "entry_fill_source": "crash_bid_limit",
+    }
+    state.setdefault("open", []).append(pos)
+    try:
+        _record_contest_entry(pos, cb_setting)
+    except Exception as exc:
+        logger.error("racer live CRASH-BID CONTEST LEDGER ENTRY FAILED %s: %s",
+                     _coin_short(pair), exc)
+        state["open"] = [p for p in state.get("open", []) if p is not pos]
+        raise
+    try:
+        import background_scanner as bs
+        bs.racer_trade_open(pair, pos["trade_id"], float(fill_px),
+                            ts=float(ts_bar))
+        bs.racer_watch_open(pair, float(fill_px), float(ticket),
+                            target_pct, hold_min, pos["trade_id"],
+                            why=f"RACER crash-bid paper entry — {pos['buy_reason']}",
+                            added=pos.get("opened_at"))
+    except Exception as exc:
+        logger.warning("racer live crash-bid trade-open/watch failed for %s: %s",
+                       pair, exc)
+    logger.info(
+        "racer live CRASH-BID ENTRY %s fill %.8g ticket $%.2f target +%.2f%% "
+        "hold %d min tide %s limit %s",
+        _coin_short(pair), float(fill_px), ticket, target_pct, hold_min,
+        tide_state, slots_limit)
+    return True
+
+
+def _crash_bid_entries_for_bar(state: dict, cb_cfg: dict, bars_here: dict,
+                               ts_bar: int, past: bool, cfg: dict,
+                               setting: dict, tier_key: str, tier: dict,
+                               account: dict, con: sqlite3.Connection | None,
+                               now: float, counters: dict | None = None,
+                               block_entries: bool = False) -> int:
+    """Scan the 13 crash-bid coins at one closed bar and fill signals."""
+    if block_entries or past:
+        return 0
+    params = dict(cb_cfg.get("crash_bid") or {})
+    x_pct = float(params.get("x_pct") or 0.0)
+    if x_pct <= 0.0:
+        return 0
+    table = cb_cfg.get("tide_slot_table")
+    tide_state = _tide_state_now()
+    limit = _crash_bid_limit(tier_key, tier, tide_state, table)
+    if len(state.get("open") or []) >= limit:
+        return 0
+    open_coins = {_pair_db(p.get("pair"))
+                  for p in (state.get("open") or []) if isinstance(p, dict)}
+    opened = 0
+    for coin in _cbm.CRASH_BID_COINS:
+        if len(state.get("open") or []) >= limit:
+            break
+        if coin in open_coins:
+            continue
+        bar = bars_here.get(coin)
+        if bar is None:
+            continue
+        ts_b, op, hi, lo, cl, _vol = bar
+        if int(ts_b) != int(ts_bar):
+            continue
+        prev_close = _previous_close(con, coin, int(ts_bar))
+        if prev_close is None or prev_close <= 0.0:
+            continue
+        fill_px = _cbm.crash_bid_fill(
+            prev_close, float(op), float(hi), float(lo), float(cl),
+            x_pct, float(_cbm.CRASH_BID_TICKS[coin]))
+        if fill_px is None:
+            continue
+        if _open_crash_bid_position(
+                state, cb_cfg, coin, int(ts_bar), float(fill_px), cfg,
+                setting, tier_key, tier, account, now,
+                tide_state=tide_state, slots_limit=limit):
+            opened += 1
+            open_coins.add(coin)
+    if opened and counters is not None:
+        counters["crash_bid_entries"] = (
+            counters.get("crash_bid_entries", 0) + opened)
+    return opened
 
 
 def _plate_dial_on(name: str) -> bool:
@@ -1003,6 +1196,9 @@ def _risk_values(setting: dict, tier: dict, balance: float) -> tuple[float, floa
 
 def _entry_rule_text(setting: dict) -> str:
     params = setting.get("params") or {}
+    if str(setting.get("entry_mode") or "") == "crash-bid":
+        return ("Crash-bid — buy limit 4.0% under the previous 1m close "
+                "(fill at min(open, bid), one tick through the bid)")
     if str(setting.get("family") or "") == "hump":
         th = float(params.get("threshold") or 0.02)
         return (f"Hump — +{_pct(th)} rise from the swing low on any of the 13 coins")
@@ -1020,6 +1216,19 @@ def format_plan_lines(setting: dict, tier_key: str, tier: dict,
                       entry: float | None = None) -> list[str]:
     stop = float(setting.get("stop") or 0.05)
     hold = int(setting.get("hold") or 720)
+    if str(setting.get("entry_mode") or "") == "crash-bid":
+        goal = setting.get("goal")
+        target_txt = (f"+{_pct(float(goal))} sell limit"
+                      if goal is not None else "sell target")
+        return [
+            f"FULL PLAN — ${tier_key} crash-bid · fixed ticket",
+            f"Entry: {_entry_rule_text(setting)}",
+            f"Size: {_usd(notional)} (tier slot cap {_usd(float(tier.get('slot_usd') or 0))})",
+            f"1. {target_txt} — sell 100% of the position",
+            "Stop: none (crash-bid has no stop)",
+            f"Hold limit: {hold} min ({hold / 60:g} h) — sell 100% of what is left",
+            "Costs: 0.40% round trip (twin charge)",
+        ]
     steps = plan_steps(setting)
     lines = [
         f"FULL PLAN — ${tier_key} contest · risk {_pct(float(setting.get('risk_value') or 0.05))} per trade = {_usd(risk_d)}",
@@ -1054,11 +1263,18 @@ def format_buy_push(pair: str, entry: float, notional: float, risk_d: float,
     out_by = at + timedelta(minutes=hold)
     goal_txt = ("none — sell half at +1%, then 3-step ladder +1%/+3%/+6%"
                 if goal is None else f"+{_pct(float(goal))}")
+    if str(setting.get("entry_mode") or "") == "crash-bid":
+        stop_txt = "none"
+        risk_txt = "fixed ticket"
+    else:
+        stop_txt = sp.px(entry * (1.0 - stop))
+        risk_txt = (f"{_pct(float(setting.get('risk_value') or 0.05))} "
+                    f"({_usd(risk_d)})")
     lines = [
         f"Buy {c} Now — {_usd(notional)}",
         f"Phase: {phase_txt}",
-        f"in {sp.px(entry)} · stop {sp.px(entry * (1.0 - stop))} · goal {goal_txt}",
-        f"get out by {out_by:%H:%M} MST ({hold} min) · risk {_pct(float(setting.get('risk_value') or 0.05))} ({_usd(risk_d)})",
+        f"in {sp.px(entry)} · stop {stop_txt} · goal {goal_txt}",
+        f"get out by {out_by:%H:%M} MST ({hold} min) · risk {risk_txt}",
         f"why: {reasons}",
     ]
     if full_plan:
@@ -1088,7 +1304,7 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
     _stop_txt = (f"{sp.px(_stop_px)} (entry +{_pct(-stop_frac)})"
                  if stop_frac < 0 else
                  f"{sp.px(_stop_px)} (-{_pct(stop_frac)})") if entry else ""
-    if kind in ("stop", "time", "trend", "watch"):
+    if kind in ("stop", "time", "trend", "watch", "target"):
         if kind == "stop":
             if stop_frac < 0:
                 word = f"STOP HIT (entry +{_pct(-stop_frac)})"
@@ -1098,13 +1314,16 @@ def format_sell_step_push(pair: str, entry: float, notional: float,
             word = f"HOLD LIMIT {hold_min / 60:g}H ({hold_min} min)"
         elif kind == "watch":
             word = "DEATH-LINE WATCH TRIPPED"
+        elif kind == "target":
+            word = (f"TARGET HIT (+{_pct(float(goal))})"
+                    if goal is not None else "TARGET HIT")
         else:
             word = "TREND BROKE"
         head = (f"GET OUT NOW — SELL {c}: {word}" if kind in ("trend", "watch")
                 else f"SELL {c} NOW — {word}")
         lines = [head, f"Sell 100% of what is left = {_usd(rem_usd)}",
                  f"100% of your remaining position ({_usd(rem_usd)})"]
-        if _stop_txt:
+        if _stop_txt and (stop_frac > 0 or kind == "stop"):
             lines.append(f"Stop price {_stop_txt}")
         if last_px:
             lines.append(f"last {sp.px(last_px)}")
@@ -1422,6 +1641,8 @@ def _queue_sell_close(state: dict, pos: dict, why: str, last_px: float,
         why_txt = reason or ("the trend turned — the scanner's trend exit")
     elif kind == "watch":
         why_txt = reason or ("the death-line watch tripped — flattening open exposure once")
+    elif kind == "target":
+        why_txt = reason or (f"the +{_pct(float(goal or 0.0))} sell limit was hit")
     else:
         why_txt = f"the {hold_min} min hold limit was reached"
     text = format_sell_step_push(
@@ -1500,6 +1721,10 @@ def _record_contest_close(pos: dict, setting: dict, now: float,
             "prices are racer push prices")
     if abs(total_frac - 1.0) > 1e-6:
         note += f" (exit legs sum {total_frac:.6f})"
+    _exit_kw = {}
+    if str(pos.get("entry_mode") or "") == "crash-bid":
+        _exit_kw["fee_rt_pct"] = float(pos.get("fee_rt_pct") or 0.40)
+        _exit_kw["entry_source"] = "racer_live_crash_bid_limit"
     res = ca.record_racer_exit(
         key=str(pos.get("trade_id") or ""), pair=pos["pair"],
         entry=float(pos["entry_price"]), exit=float(exit_px),
@@ -1513,6 +1738,7 @@ def _record_contest_close(pos: dict, setting: dict, now: float,
         regime=str(pos.get("regime") or setting.get("regime") or ""),
         note=note,
         dedupe_key=f"{pos['pair']}|{sold_at}|racer_{closed_by}",
+        **_exit_kw,
     )
     pos["contest_closed"] = True
     pos["contest_close_balance"] = res.get("balance")
@@ -1806,6 +2032,66 @@ def _advance_open(state: dict, setting: dict, bars_by_pair: dict, ts: int,
                                  float(pos.get("notional") or 0.0), pair)
             if net_hi >= fig:
                 _queue_buy_push(state, pos, pset, now, net_hi, fig)
+        if (str(pos.get("entry_mode") or "") == "crash-bid"
+                or str(pos.get("_source") or "") == "crash_bid"):
+            _cbp = pos.get("crash_bid") or {}
+            _cb_tgt = float(_cbp.get("target_pct",
+                                     float(pset.get("goal") or 0.02) * 100.0))
+            _cb_hold = int(_cbp.get("hold_min", pset.get("hold") or 240))
+            _cb_stop = float(_cbp.get("stop_pct") or 0.0)
+            _cb_rem = float(pos.get("remaining_frac")
+                            if pos.get("remaining_frac") is not None else 1.0)
+            _cb_rem = max(0.0, min(1.0, _cb_rem))
+            pos["high_px"] = max(float(pos.get("high_px") or entry), float(hi))
+            _cb_closed = False
+            _cb_kind = None
+            _cb_ex = _cbm.crash_bid_exit(
+                entry, int(pos["entry_ts"]) // 60, int(ts_bar) // 60,
+                op, hi, lo, cl, _cb_tgt, _cb_hold, _cb_stop)
+            if _cb_rem > 1e-9 and _cb_ex is not None:
+                _cb_kind, _cb_px = _cb_ex
+                pos["remaining_frac"] = _cb_rem
+                _record_exit_leg(pos, _cb_rem, float(_cb_px), _cb_kind, now)
+                _queue_sell_close(state, pos, _cb_kind, float(_cb_px), now,
+                                  _cb_kind, goal=_cb_tgt / 100.0,
+                                  setting=pset, stop_override=0.0)
+                _cb_rem = 0.0
+                _cb_closed = True
+            elif _cb_rem > 1e-9 and _watch_trip is not None:
+                pos["remaining_frac"] = _cb_rem
+                _w_why = (f"death-line watch tripped: equity "
+                          f"${float(_watch_trip.get('equity') or 0.0):,.2f} <= "
+                          f"watch ${float(_watch_trip.get('watch_threshold') or 0.0):,.2f}")
+                _record_exit_leg(pos, _cb_rem, cl, "watch", now)
+                _queue_sell_close(state, pos, "watch", cl, now, "watch",
+                                  setting=pset, reason=_w_why,
+                                  stop_override=0.0)
+                _cb_rem = 0.0
+                _cb_closed = True
+                _cb_kind = "watch"
+            if _cb_closed:
+                pos["remaining_frac"] = 0.0
+                pos["closed_at"] = _now_iso(now)
+                pos["close_kind"] = _cb_kind
+                try:
+                    _record_contest_close(pos, pset, now, _cb_kind or "close")
+                except Exception as exc:
+                    logger.error("racer live CONTEST LEDGER EXIT WRITE FAILED %s: %s",
+                                 pair, exc)
+                    raise
+                finally:
+                    try:
+                        import background_scanner as _bs_watch
+                        _bs_watch.racer_watch_close(pair, pos.get("trade_id"))
+                    except Exception as exc:
+                        logger.warning("racer live watch close failed for %s: %s",
+                                       pair, exc)
+            else:
+                pos["remaining_frac"] = _cb_rem
+                keep_open.append(pos)
+            pos["last_bar_ts"] = ts_bar
+            pos["last_px"] = cl
+            continue
         done = set(pos.get("steps_done") or [])
         steps = pos.get("plan") or plan_steps(pset)
         rem = float(pos.get("remaining_frac") if pos.get("remaining_frac") is not None else 1.0)
@@ -2542,6 +2828,7 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
             tier_key, (cfg.get("tiers") or {}).get(tier_key) or {},
             balance=float(account.get("current_balance") or 0.0)
             or float(account.get("contest_size") or 0.0) or None)
+        cb_cfg = _saved_crash_bid(tier_key)
         spreads = _load_spreads()
         rule_hash = _setting_hash(setting)
         susp = _suspend_state(rule_hash)
@@ -2567,6 +2854,28 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                     logger.error("racer live %s", msg)
                     _last_rule_block_log.update(ts=ts_now, key=msg)
                 return _load_state()
+            _prev_cb_cfg = state.get("crash_bid_settings")
+            state["tier_key"] = tier_key
+            state["tier_slots"] = int(tier.get("slots") or 1)
+            state["entry_mode"] = "crash-bid" if cb_cfg else "live"
+            state["crash_bid_settings"] = (dict(cb_cfg) if cb_cfg else None)
+            state["crash_bid"] = (dict(cb_cfg.get("crash_bid") or {})
+                                  if cb_cfg else None)
+            state["tide_slot_table"] = (dict(cb_cfg.get("tide_slot_table") or {})
+                                        if cb_cfg else None)
+            if cb_cfg and _prev_cb_cfg != cb_cfg:
+                _cbp_log = cb_cfg.get("crash_bid") or {}
+                logger.info(
+                    "racer live TIER %s CRASH-BID active — bid %.2f%% under "
+                    "previous 1m close, target +%.2f%%, hold %d min, ticket "
+                    "$%.2f, stop %.2f%%, fee %.2f%% RT, tide slots %s",
+                    tier_key, float(_cbp_log.get("x_pct") or 0.0),
+                    float(_cbp_log.get("target_pct") or 0.0),
+                    int(_cbp_log.get("hold_min") or 0),
+                    float(_cbp_log.get("ticket_usd") or 0.0),
+                    float(_cbp_log.get("stop_pct") or 0.0),
+                    float(_cbp_log.get("fee_rt_pct") or 0.0),
+                    cb_cfg.get("tide_slot_table"))
             # ── LIVE REGIME READER (wired to entries, sizing and sit-out) ──
             # Production (no explicit test paths) reads live Kraken data by
             # default; tests/explicit config paths must opt in with
@@ -2752,15 +3061,29 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                 past = int(ts_bar) < int(cutoff)
                 no_buy = _master_cooldown_no_buy(float(ts_bar) + 60.0)
                 last_no_buy = no_buy
+                _open_ids_before = {str(p.get("trade_id") or p.get("pair"))
+                                    for p in (state.get("open") or [])
+                                    if isinstance(p, dict)}
                 # 1) exits first (risk management still runs on missed bars)
                 _advance_open(state, setting, bars_here, ts_bar, ts_now,
                               push_figure=push_figure,
                               trend_exchange=trend_exchange,
                               allow_trend=not past, account=account,
                               con=con)
+                _open_ids_after = {str(p.get("trade_id") or p.get("pair"))
+                                   for p in (state.get("open") or [])
+                                   if isinstance(p, dict)}
+                _closed_this_bar = bool(_open_ids_before - _open_ids_after)
                 # Fresh after any watch flatten close so a same-bar entry
                 # cannot use a stale pre-close balance for its hard veto.
                 account = _account_state()
+                if cb_cfg is not None:
+                    if susp is None:
+                        _crash_bid_entries_for_bar(
+                            state, cb_cfg, bars_here, ts_bar, past, cfg,
+                            setting, tier_key, tier, account, con, ts_now,
+                            counters=counters,
+                            block_entries=_closed_this_bar)
                 if pvp_state is not None:
                     try:
                         pvp_bars = {p: b for p, b in bars_here.items()
@@ -2772,7 +3095,7 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                         logger.warning("racer live pick_vs_pick advance failed: %s",
                                        _pvp_exc)
                 # 2) expire old pending signals
-                pend = []
+                pend = [] if cb_cfg is None else []
                 for p in state.get("pending_signals") or []:
                     if ts_bar > int(p.get("expires_ts") or 0):
                         if p.get("champion") or p.get("champion_only"):
@@ -2821,7 +3144,7 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                         remaining_pend.append(p)
                 # 4) new signals from this closed bar (thrust or hump)
                 for pair, bar in bars_here.items():
-                    if pair not in entry_pairs:
+                    if cb_cfg is not None or pair not in entry_pairs:
                         continue
                     if susp is not None or sit_out or no_buy:
                         continue
@@ -2915,8 +3238,8 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
                     remaining_pend.append(_pend)
                 # Champion-only entry reason: keep own signals untouched, add
                 # the chosen champion as a second path when no entry is armed.
-                if (champ and champ_db and susp is None and not sit_out
-                        and not no_buy
+                if (champ and champ_db and cb_cfg is None and susp is None
+                        and not sit_out and not no_buy
                         and champ_db in bars_here and not past
                         and not any(p.get("pair") == champ_db for p in remaining_pend)
                         and not any(p.get("pair") == champ_db
@@ -2991,6 +3314,14 @@ def scan_once(config_path: Path | None = None, state_path: Path | None = None,
             except Exception as _r6_p_e:
                 logger.debug("racer live rules6 paper tick skipped: %s", _r6_p_e)
             state["last_scan_at"] = _now_iso(ts_now)
+            state["tier_key"] = tier_key
+            state["tier_slots"] = int(tier.get("slots") or 1)
+            state["entry_mode"] = "crash-bid" if cb_cfg else "live"
+            state["crash_bid_settings"] = (dict(cb_cfg) if cb_cfg else None)
+            state["crash_bid"] = (dict(cb_cfg.get("crash_bid") or {})
+                                  if cb_cfg else None)
+            state["tide_slot_table"] = (dict(cb_cfg.get("tide_slot_table") or {})
+                                        if cb_cfg else None)
             _save_state(state)
             _save_cursor(state, ts_now)
             return state
