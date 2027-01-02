@@ -111,6 +111,16 @@ DEFAULT_EXIT_CHOICE = {
 }
 DEFAULT_PUSH_MOVE_PCT = 0.05
 DEFAULT_WORTH_FLOOR = 0.0
+# The crash-bid saved-settings switch is allowed on the $25k tier only.
+CRASH_BID_TIERS = ("25k",)
+CRASH_BID_DEFAULTS = {
+    "x_pct": 4.0,
+    "target_pct": 2.0,
+    "hold_min": 240,
+    "ticket_usd": 3000.0,
+    "stop_pct": 0.0,
+}
+CRASH_BID_TIDE_TABLE = {"RISING": 2, "FLAT": 1, "OUT": 1}
 
 
 def tier_key(value) -> str:
@@ -343,6 +353,59 @@ def get_block(tier, path=None) -> dict | None:
     store = load_store(path)
     block = store["blocks"].get(key)
     return copy.deepcopy(block) if isinstance(block, dict) else None
+
+
+def crash_bid_for_tier(tier, block=None, path=None) -> dict | None:
+    """Saved crash-bid settings for the $25k tier only, else None.
+
+    The switch lives in that tier's saved block: entry_mode must be
+    crash-bid and the block carries the crash-bid parameters and the tide
+    slot table.  No other tier can pick it up, even if a block were edited
+    to contain the same keys.
+    """
+    try:
+        key = tier_key(tier)
+    except ValueError:
+        return None
+    if key not in CRASH_BID_TIERS:
+        return None
+    if block is None:
+        block = get_block(key, path=path)
+    if not isinstance(block, dict) or not block:
+        return None
+    mode = str(block.get("entry_mode") or "").strip().lower()
+    raw = block.get("crash_bid")
+    if mode not in ("crash-bid", "crash_bid"):
+        return None
+    raw = raw if isinstance(raw, dict) else {}
+    try:
+        import crash_bid_mode as _cbm
+        params = _cbm.crash_bid_params(
+            raw.get("x_pct", CRASH_BID_DEFAULTS["x_pct"]),
+            raw.get("target_pct", CRASH_BID_DEFAULTS["target_pct"]),
+            raw.get("hold_min", CRASH_BID_DEFAULTS["hold_min"]),
+            raw.get("ticket_usd", CRASH_BID_DEFAULTS["ticket_usd"]),
+            raw.get("stop_pct", CRASH_BID_DEFAULTS["stop_pct"]),
+        )
+    except Exception:
+        return None
+    table = block.get("tide_slot_table")
+    clean_table = {}
+    if isinstance(table, dict):
+        for state in ("RISING", "FLAT", "OUT"):
+            try:
+                clean_table[state] = max(1, int(table.get(state)
+                                              or CRASH_BID_TIDE_TABLE[state]))
+            except (TypeError, ValueError):
+                clean_table[state] = int(CRASH_BID_TIDE_TABLE[state])
+    else:
+        clean_table = dict(CRASH_BID_TIDE_TABLE)
+    return {
+        "tier": key,
+        "entry_mode": "crash-bid",
+        "crash_bid": params,
+        "tide_slot_table": clean_table,
+    }
 
 
 def ensure_block(tier, *, console_state=None, path=None, racer_config=None,

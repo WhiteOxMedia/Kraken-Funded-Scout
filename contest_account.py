@@ -2198,7 +2198,8 @@ def realized_pnl_today(state: dict | None = None, now=None) -> float:
 
 
 def pnl_net_usd(entry_price: float, exit_price: float, size_usd: float,
-                pair: str | None = None) -> tuple[float, float, float]:
+                pair: str | None = None,
+                fee_rt_pct: float | None = None) -> tuple[float, float, float]:
     """(pnl_gross, cost_rt, pnl_net) for one closed contest round trip.
 
     The cost is the PAIR'S OWN measured round trip (spread_table), falling
@@ -2210,7 +2211,10 @@ def pnl_net_usd(entry_price: float, exit_price: float, size_usd: float,
     when the button is pushed")."""
     import spread_table as _st
     gross = float(size_usd) * (float(exit_price) / float(entry_price) - 1.0)
-    cost = float(size_usd) * _st.roundtrip_pct(pair) / 100.0
+    if fee_rt_pct is not None:
+        cost = float(size_usd) * float(fee_rt_pct) / 100.0
+    else:
+        cost = float(size_usd) * _st.roundtrip_pct(pair) / 100.0
     return gross, cost, gross - cost
 
 
@@ -2401,7 +2405,8 @@ def record_racer_exit(*, key: str | None = None, pair: str,
                       lag_sec: float | None = None,
                       cache_path=None,
                       phase: str | None = None,
-                      regime: str | None = None) -> dict:
+                      regime: str | None = None,
+                      fee_rt_pct: float | None = None) -> dict:
     """Write one racer close to contest_trades.jsonl and move the balance.
 
     Called once per closed racer trade (exit). The row is appended under the
@@ -2415,7 +2420,8 @@ def record_racer_exit(*, key: str | None = None, pair: str,
     manual = manual_click_fill(pair, raw_exit_push, "sell",
                                push_ts=(push_ts or sold_at),
                                lag_sec=lag_sec, cache_path=cache_path)
-    gross, cost, net = pnl_net_usd(entry, exit, size, pair)
+    gross, cost, net = pnl_net_usd(entry, exit, size, pair,
+                                   fee_rt_pct=fee_rt_pct)
     with _StateLock() as _lk:
         if not _lk.held:
             raise RuntimeError("account state busy -- racer exit not recorded")
