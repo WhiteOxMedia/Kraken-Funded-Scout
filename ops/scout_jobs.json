@@ -248,6 +248,20 @@
       "stuck_s": 180,
       "restart": false,
       "enabled": true
+    },
+    "whale_recorder": {
+      "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
+      "python": "C:\\Users\\birds\\Workspace\\kraken_scout\\.venv\\Scripts\\python.exe",
+      "script": "whale_recorder.py",
+      "args": [
+        "--loop"
+      ],
+      "heartbeat": "logs/whale_recorder.hb",
+      "pid": "whale_recorder.pid",
+      "log": "logs/whale_recorder.log",
+      "err": "logs/whale_recorder.err",
+      "stuck_s": 120,
+      "enabled": true
     }
   }
 }
