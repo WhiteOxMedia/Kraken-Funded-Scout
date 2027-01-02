@@ -470,7 +470,10 @@ class WhaleRecorder:
 def _claim_pid() -> bool:
     try:
         old = int(PID_FILE.read_text(encoding="ascii").strip())
-        if old and old != os.getpid():
+        # A venv/trampoline parent can be written into the pid file by the
+        # launcher before this child starts; it is our own parent, not a
+        # competing recorder.
+        if old and old != os.getpid() and old != os.getppid():
             out = os.popen(f'tasklist /FI "PID eq {old}" /NH').read().lower()
             if str(old) in out and "python" in out:
                 log(f"another whale recorder is running (pid {old}); exiting")
