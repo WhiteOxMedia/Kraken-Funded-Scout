@@ -212,3 +212,6 @@ fleet_timings.jsonl
 wallet*
 seed*
 *xmr_wallet*
+# read-only whale recorder runtime data (never committed, never deleted)
+whale_data/
+whale_recorder.pid
