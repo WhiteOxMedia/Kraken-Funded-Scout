@@ -240,6 +240,7 @@ def test_job_wiring_and_isolation():
     check("5.1 whale_recorder is an enabled Scout job with --loop",
           job.get("enabled") is True and job.get("script") == "whale_recorder.py"
           and "--loop" in (job.get("args") or [])
+          and job.get("python") == "C:\\Python314\\python.exe"
           and job.get("heartbeat") == "logs/whale_recorder.hb"
           and bool(job.get("pid")), job)
     job_name = "whale_recorder"

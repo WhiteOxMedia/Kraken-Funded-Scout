@@ -251,7 +251,7 @@
     },
     "whale_recorder": {
       "cwd": "C:\\Users\\birds\\Workspace\\kraken_scout",
-      "python": "C:\\Users\\birds\\Workspace\\kraken_scout\\.venv\\Scripts\\python.exe",
+      "python": "C:\\Python314\\python.exe",
       "script": "whale_recorder.py",
       "args": [
         "--loop"
