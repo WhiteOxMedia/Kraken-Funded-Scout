@@ -5848,10 +5848,15 @@ def _check_gate():
     }
 
 
+_TIDE_SOURCE_ALIASES = frozenset({"tide_FLAT", "tide_OUT", "tide_RISING"})
+
+
 def _realized_source_names(counters, entry_mode=None):
     """Sources the net dollars field adds: the three live sources plus every
     source that has a realized_cents_<source> counter (and crash_bid when the
-    run is in crash-bid mode or has crash-bid counters)."""
+    run is in crash-bid mode or has crash-bid counters).  Arm T tide aliases
+    mirror closes already booked under their real source, so leave them out
+    of the net to count each close once."""
     names = ["push", "racer", "champion"]
     extras = []
     for k in counters:
@@ -5860,6 +5865,8 @@ def _realized_source_names(counters, entry_mode=None):
             continue
         src = ks[len("realized_cents_"):]
         if not src or src == "regime" or src.startswith("regime_"):
+            continue
+        if src in _TIDE_SOURCE_ALIASES:
             continue
         if src not in names and src not in extras:
             extras.append(src)

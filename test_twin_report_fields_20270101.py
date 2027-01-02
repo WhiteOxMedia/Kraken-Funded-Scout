@@ -44,21 +44,33 @@ def main():
         "realized_cents_champion": 25,
         "realized_cents_crash_bid": 500,
         "realized_cents_made_up": -75,
+        "realized_cents_tide_FLAT": 100,
+        "realized_cents_tide_OUT": -50,
+        "realized_cents_tide_RISING": 500,
         "trades_push": 1,
         "trades_racer": 1,
         "trades_champion": 1,
         "trades_crash_bid": 2,
         "trades_made_up": 1,
+        "trades_tide_FLAT": 1,
+        "trades_tide_OUT": 1,
+        "trades_tide_RISING": 1,
         "entries_push": 1,
         "entries_racer": 1,
         "entries_champion": 1,
         "entries_crash_bid": 2,
         "entries_made_up": 1,
+        "entries_tide_FLAT": 1,
+        "entries_tide_OUT": 1,
+        "entries_tide_RISING": 1,
         "trades": 6,
     }
     s = tw._summarize_sources(counters)
     check("net: sums push, racer, champion, crash_bid and made-up source",
           s["net_dollars_realized"] == 5.0, s)
+    check("net: Arm T tide aliases are not counted twice",
+          s["net_dollars_realized"] != 10.5 and s["net_dollars_realized"] != 15.5,
+          s)
     check("net: per trade uses all closed trades",
           s["net_dollars_per_trade"] == round(5.0 / 6, 6), s)
     check("net: names every source it adds",
@@ -67,6 +79,19 @@ def main():
     check("net: source_stats keeps every source row",
           list(s["source_stats"]) ==
           ["push", "racer", "champion", "crash_bid", "made_up"], s)
+    s_alias = tw._summarize_sources({
+        "realized_cents_push": 100,
+        "realized_cents_tide_FLAT": 100,
+        "realized_cents_tide_OUT": 100,
+        "realized_cents_tide_RISING": 100,
+        "trades_push": 1,
+        "trades": 1,
+    })
+    check("net: one push close plus three tide aliases counts once",
+          s_alias["net_dollars_realized"] == 1.0
+          and s_alias["net_dollars_per_trade"] == 1.0
+          and s_alias["net_dollars_sources"] ==
+          ["push", "racer", "champion"], s_alias)
     check("net: crash_bid row holds its real money",
           s["source_stats"]["crash_bid"]["realized_dollars"] == 5.0, s)
     # crash_bid in mode with no closes still gets a row and is named.
