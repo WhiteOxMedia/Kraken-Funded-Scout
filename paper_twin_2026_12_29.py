@@ -1850,6 +1850,21 @@ def _reset_learner_state():
         _TWIN_CAD["last_ts"] = None
     except Exception:
         pass
+    for name in ("contest_account.json", "contest_trades.json",
+                 "overwatch_state.json", "overwatch_learning.json",
+                 "overwatch_hindsight.jsonl", "overwatch_hindsight_cursor.json",
+                 "profit_guard_state.json", "meta_layers_state.json",
+                 "discipline_state.json", "popup_suppressions.jsonl",
+                 "voice_log.jsonl", "survival_guard_state.json",
+                 "overwatch_gate_learning.json", "overwatch_gate_decisions.jsonl",
+                 "overwatch_gate_rules.json", "climb_rules.json",
+                 "gate_telemetry.jsonl", "knob_log.jsonl", "popups.jsonl",
+                 "contest_combo_scoreboard.json"):
+        p = Path(_TMP) / name
+        try:
+            p.unlink()
+        except OSError:
+            pass
     tl = _META.get("tl")
     if tl is not None:
         try:
@@ -1866,21 +1881,6 @@ def _reset_learner_state():
         except Exception:
             pass
         return
-    for name in ("contest_account.json", "contest_trades.json",
-                 "overwatch_state.json", "overwatch_learning.json",
-                 "overwatch_hindsight.jsonl", "overwatch_hindsight_cursor.json",
-                 "profit_guard_state.json", "meta_layers_state.json",
-                 "discipline_state.json", "popup_suppressions.jsonl",
-                 "voice_log.jsonl", "survival_guard_state.json",
-                 "overwatch_gate_learning.json", "overwatch_gate_decisions.jsonl",
-                 "overwatch_gate_rules.json", "climb_rules.json",
-                 "gate_telemetry.jsonl", "knob_log.jsonl", "popups.jsonl",
-                 "contest_combo_scoreboard.json"):
-        p = Path(_TMP) / name
-        try:
-            p.unlink()
-        except OSError:
-            pass
 
 
 def _new_racer_state(P):
@@ -4245,9 +4245,20 @@ def run_funded_full(tiers, start_days, out_json, exit_mode="A",
 # Twin check: real replay vs live decision path
 # ──────────────────────────────────────────────────────────────────────────
 
+def _reset_replay_caches():
+    """Clear per-run caches that must not leak between twin check replays."""
+    try:
+        _r6c = _META.get("r6")
+        if _r6c is not None:
+            _r6c._BTC_CACHE.update(ts=0.0, key=None, res=None)
+    except Exception:
+        pass
+
+
 def _ref_replay(tier_key, day, hours, regime_cycle=True):
     """Independent live-decision replay, minute by minute, scanning all coins
     through racer_live.signal_strength on the live read-only DB."""
+    _reset_replay_caches()
     rl = _META["rl"]
     cfg = _META["cfg"]
     sett = _META["sett"]
@@ -4515,6 +4526,7 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
 
 def _sim_replay(tier_key, day, hours, regime_cycle=True):
     """Run the sim engine over the same index/minutes, minute by minute."""
+    _reset_replay_caches()
     rl = _META["rl"]
     P = _META["P"]
     st = _new_racer_state(P)
@@ -4769,9 +4781,9 @@ def _saved_tier_sizing(tier_key):
 
 
 def _apply_saved_tier_sizing(tier_key, tier_cfg):
-    """Apply the saved tier shape: $10k 1x$5,000; $25k 2x$6,000; $100k
+    """Apply the saved tier shape: $10k 1x$3,000; $25k 2x$3,000; $100k
     8x$7,500; $1k the saved balance switch (one $700 below it, two $500
-    slots from it).  Same saved file lite/live reads via tier_settings."""
+    slots from it).  Same saved file live reads via tier_settings."""
     saved = _saved_tier_sizing(tier_key)
     if saved.get("slots") is not None:
         try:

@@ -88,12 +88,12 @@ def test_live_racer_25k_100k_10k_and_1k_shapes(monkeypatch):
     pairs = [x + "USD" for x in syms]
     spreads = {sym: {"avg_pct": 0.5} for sym in syms}
 
-    # $25k: two $6,000 slots, combined cap $12,000.
+    # $25k: two $3,000 slots, combined cap $6,000.
     t25 = _tier("25k")
     sh25 = ts.slot_shape_for_tier("25k")
-    assert sh25["slots"] == 2 and sh25["slot_usd"] == 6000.0
-    assert sh25["money_cap_usd"] == 12000.0
-    assert t25["slots"] == 2 and t25["slot_usd"] == 6000.0
+    assert sh25["slots"] == 2 and sh25["slot_usd"] == 3000.0
+    assert sh25["money_cap_usd"] == 6000.0
+    assert t25["slots"] == 2 and t25["slot_usd"] == 3000.0
     _patch_live(monkeypatch, 25000.0)
     st25 = {"open": [], "coin_last_entry": {}}
     acc25 = {"tier": 25000, "current_balance": 25000.0}
@@ -101,8 +101,8 @@ def test_live_racer_25k_100k_10k_and_1k_shapes(monkeypatch):
         assert rl._open_position(st25, _pending(p, ts_bar), _bar(ts_bar), {},
                                  s, "25k", t25, acc25, spreads, ts_bar + 60), p
     assert len(st25["open"]) == 2
-    assert [round(float(p["notional"]), 2) for p in st25["open"]] == [6000.0, 6000.0]
-    assert all(float(p["slot_usd"]) == 6000.0 for p in st25["open"])
+    assert [round(float(p["notional"]), 2) for p in st25["open"]] == [3000.0, 3000.0]
+    assert all(float(p["slot_usd"]) == 3000.0 for p in st25["open"])
     assert not rl._open_position(st25, _pending(pairs[2], ts_bar), _bar(ts_bar), {},
                                 s, "25k", t25, acc25, spreads, ts_bar + 60)
     assert len(st25["open"]) == 2
@@ -126,11 +126,11 @@ def test_live_racer_25k_100k_10k_and_1k_shapes(monkeypatch):
                                 s, "100k", t100, acc100, spreads, ts_bar + 60)
     assert len(st100["open"]) == 8
 
-    # $10k: one $5,000 slot only.
+    # $10k: one $3,000 slot only.
     t10 = _tier("10k")
     sh10 = ts.slot_shape_for_tier("10k")
-    assert sh10["slots"] == 1 and sh10["slot_usd"] == 5000.0
-    assert sh10["money_cap_usd"] == 5000.0
+    assert sh10["slots"] == 1 and sh10["slot_usd"] == 3000.0
+    assert sh10["money_cap_usd"] == 3000.0
     _patch_live(monkeypatch, 10000.0)
     st10 = {"open": [], "coin_last_entry": {}}
     acc10 = {"tier": 10000, "current_balance": 10000.0}
@@ -139,7 +139,7 @@ def test_live_racer_25k_100k_10k_and_1k_shapes(monkeypatch):
     assert not rl._open_position(st10, _pending(pairs[1], ts_bar), _bar(ts_bar), {},
                                  s, "10k", t10, acc10, spreads, ts_bar + 60)
     assert len(st10["open"]) == 1
-    assert round(float(st10["open"][0]["notional"]), 2) == 5000.0
+    assert round(float(st10["open"][0]["notional"]), 2) == 3000.0
 
     # $1k below the switch balance: one $700 position at a time.
     t1 = _tier("1k")
@@ -280,18 +280,18 @@ def _twin_env(monkeypatch, balance, tier_key, slots, ncoins_used=2,
     return tw, st, tier, setting
 
 
-def test_twin_25k_opens_two_6k_slots_and_closes_both_same_bar(monkeypatch):
+def test_twin_25k_opens_two_3k_slots_and_closes_both_same_bar(monkeypatch):
     tw, st, tier, _setting = _twin_env(monkeypatch, 25000.0, "25k", 2)
     counters = {}
     ts_base = 1_800_000_000
     entered = tw._step_flat_entries(st, None, 0, None, 0, ts_base, counters)
     assert entered
     assert len(st["open"]) == 2, "twin must hold two positions at once at $25k"
-    assert [round(float(p["notional"]), 2) for p in st["open"]] == [6000.0, 6000.0]
-    assert all(float(p["slot_usd"]) == 6000.0 for p in st["open"])
+    assert [round(float(p["notional"]), 2) for p in st["open"]] == [3000.0, 3000.0]
+    assert all(float(p["slot_usd"]) == 3000.0 for p in st["open"])
     assert counters.get("entries") == 2
     assert counters.get("entries_push") == 2
-    # Both positions are live in state and each is capped at one $6,000 slot.
+    # Both positions are live in state and each is capped at one $3,000 slot.
     pairs = sorted(p["pair"] for p in st["open"])
     assert pairs == ["BTCUSD", "ETHUSD"]
 
@@ -304,19 +304,19 @@ def test_twin_25k_opens_two_6k_slots_and_closes_both_same_bar(monkeypatch):
     assert counters.get("stops") == 2
     # Realized cash is the two modeled slot losses, not one.
     loss_one = tw._pos_pnl_dollars(
-        {"pair": "BTC/USD", "entry_price": 100.0, "notional": 6000.0}, 99.0)
+        {"pair": "BTC/USD", "entry_price": 100.0, "notional": 3000.0}, 99.0)
     assert abs(float(st["_cash"]) - (25000.0 + 2.0 * loss_one)) < 1e-6
 
 
-def test_twin_10k_opens_only_one_5k_slot(monkeypatch):
+def test_twin_10k_opens_only_one_3k_slot(monkeypatch):
     tw, st, tier, _setting = _twin_env(monkeypatch, 10000.0, "10k", 1)
     counters = {}
     ts_base = 1_800_000_000
     entered = tw._step_flat_entries(st, None, 0, None, 0, ts_base, counters)
     assert entered
-    assert len(st["open"]) == 1, "$10k stays at one $5,000 slot"
-    assert round(float(st["open"][0]["notional"]), 2) == 5000.0
-    assert round(float(st["open"][0]["slot_usd"]), 2) == 5000.0
+    assert len(st["open"]) == 1, "$10k stays at one $3,000 slot"
+    assert round(float(st["open"][0]["notional"]), 2) == 3000.0
+    assert round(float(st["open"][0]["slot_usd"]), 2) == 3000.0
     assert counters.get("entries") == 1
 
 
