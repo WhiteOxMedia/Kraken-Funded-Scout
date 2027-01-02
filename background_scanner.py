@@ -58,6 +58,7 @@ from spend_capacity import SPEND_STAMP_VERSION         # noqa: E402
 import timing_feedback as _tf                          # noqa: E402
 import contest_rules6 as _rules6                       # noqa: E402
 import entry_exit_guards as _guards                    # noqa: E402
+import fleet_tide as _fleet_tide_lib                   # noqa: E402
 
 # the drive asserts these exist on the scanner module (0.1): the seam
 # callable + the guard marker that says the wiring is live
@@ -2174,12 +2175,8 @@ _tide_behind_log = {"ts": 0.0}
 
 
 def _tide_class(pct: float) -> str:
-    """RISING / FLAT / OUT by fleet breadth."""
-    if pct >= TIDE_RISING_MIN:
-        return "RISING"
-    if pct <= TIDE_OUT_MAX:
-        return "OUT"
-    return "FLAT"
+    """RISING / FLAT / OUT by fleet breadth (shared fleet_tide rule)."""
+    return _fleet_tide_lib.tide_state(float(pct))
 
 
 def _tide_stale_reason(age_min) -> str:
@@ -2271,18 +2268,11 @@ def _fleet_tide_status(max_age_s: int = 300, db_path: str | None = None,
         _series = {}
         for _p, _ts, _c in _rows:
             _series.setdefault(_p, []).append(_c)
-        _above = _total = 0
-        for _p, _closes in _series.items():
-            if len(_closes) < 25:
-                continue
-            _trend = float(_ema(_pd.Series(_closes), 21).iloc[-1])
-            _total += 1
-            if _closes[-1] > _trend:
-                _above += 1
-        if _total < 10:
-            raise ValueError(f"only {_total} pairs (need >= 10)")
-        _pct = 100.0 * _above / _total
-        _state = _tide_class(_pct)
+        _reading = _fleet_tide_lib.compute_tide(_series)
+        if not _reading.get("fresh"):
+            raise ValueError(str(_reading.get("reason") or "tide read failed"))
+        _pct = float(_reading["pct"])
+        _state = str(_reading["state"])
         _st = {"pct": _pct, "state": _state, "fresh": True,
                "age_min": round(_age_min, 1), "candle_ts": _max_s,
                "reason": ""}

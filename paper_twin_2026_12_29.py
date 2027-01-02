@@ -56,6 +56,7 @@ sys.path.insert(0, str(LIVE))
 import paper_extension_bootstrap_2026_12_29 as base  # noqa: E402
 import paper_extension_bootstrap_liverule_2026_12_29 as lr  # noqa: E402
 import paper_ladder_rules6_2026_12_29 as lr6  # noqa: E402
+import fleet_tide  # noqa: E402
 
 # Live modules are imported lazily inside workers after the temp env is set.
 OUT_JSON = SB / "paper_twin_2026_12_29.json"
@@ -1462,6 +1463,10 @@ def _worker_init(specs, meta_events, regime_by_g, prehistory, tmp_root, live_con
     }
     _META["champion_schedule_ts"] = [int(w.get("ts") or 0)
                                      for w in _META["champion_schedule"]]
+    _arm_sw = _arm_switches()
+    _META["arm_T"] = bool(_arm_sw["T"])
+    _META["arm_R"] = bool(_arm_sw["R"])
+    _META["arm_label"] = _arm_sw["label"]
     _META["state_dir"] = _state_root
     sys.path.insert(0, str(LIVE))
     import racer_live as rl
@@ -1887,6 +1892,7 @@ def _new_racer_state(P):
     st = _init_racer_state()
     st["_cash"] = float(P)
     st["_picks_track"] = {}
+    st["_arm_r_start"] = 0
     _reset_temp_run()
     _reset_learner_state()
     tl = _META.get("tl")
@@ -2085,20 +2091,34 @@ def _global_of(j, idx_map, base_global):
     return int(base_global) + int(j)
 
 
-# ── TWIN ARMS A / B / C (Dec 31) ──────────────────────────────────────────
+# ── TWIN ARMS A / B / C / T / R (Dec 31 / Jan 2) ─────────────────────────
 # Paper study only, every arm default OFF. Each arm has its own env switch:
 #   TWIN_ARM_A=1  market-state rules (regime goal/stop/hold/mv/sit-out)
 #   TWIN_ARM_B=1  coin matrix (per-coin goal/stop/hold from coin_models_fit.json)
 #   TWIN_ARM_C=1  liquidity gate (60-bar dollar volume threshold)
-# TWIN_ARM=A|B|C|ABC is a convenience alias. TWIN_LIQ_MODE picks the gate mode
-# (p20, p40 default, flat2000). The data files live next to this twin by
-# default (repo root); TWIN_COIN_MODELS_FILE and TWIN_LIQ_FILE override them.
-# The arms run inside the twin decision path. The learner chain after every
-# close (survival guard, Overwatch refresh/mistake memory, SAL audit, timed
-# learner cadence) is unchanged, so every arm learns from its own closes.
+#   TWIN_ARM_T=1  tide slots (open-slot limit from fleet tide at the bid minute)
+#   TWIN_ARM_R=1  rotation (scan starts after the last closed coin; no duplicate coin)
+# TWIN_ARM=A|B|C|T|R|TR|ABC is a convenience alias. TWIN_LIQ_MODE picks the
+# gate mode (p20, p40 default, flat2000). The data files live next to this
+# twin by default (repo root); TWIN_COIN_MODELS_FILE and TWIN_LIQ_FILE
+# override them. The arms run inside the twin decision path. The learner
+# chain after every close (survival guard, Overwatch refresh/mistake memory,
+# SAL audit, timed learner cadence) is unchanged, so every arm learns from
+# its own closes.
 ARM_DIR = Path(__file__).resolve().parent
 DEFAULT_COIN_MODELS_FILE = ARM_DIR / "coin_models_fit.json"
 DEFAULT_LIQ_FILE = ARM_DIR / "liquidity_calibration.json"
+
+# Arm T tide-slot table: slots allowed per tide state.  Rows stay within the
+# tier's saved slot shape.  $25k is the approved example: 2 RISING, 1 FLAT,
+# 1 OUT.  Other rows keep the approved slot count until a study row changes
+# them.
+TIDE_SLOT_TABLE = {
+    "1k": {"RISING": 2, "FLAT": 1, "OUT": 1},
+    "10k": {"RISING": 1, "FLAT": 1, "OUT": 1},
+    "25k": {"RISING": 2, "FLAT": 1, "OUT": 1},
+    "100k": {"RISING": 8, "FLAT": 8, "OUT": 8},
+}
 
 
 def _env_on(name):
@@ -2108,13 +2128,17 @@ def _env_on(name):
 
 def _arm_switches():
     raw = str(os.environ.get("TWIN_ARM") or "").strip().upper()
-    aset = set(raw) if raw in ("A", "B", "C", "ABC") else set()
+    raw = raw.replace("+", "").replace(",", "").replace(" ", "")
+    aset = set(raw) if raw and set(raw) <= set("ABCRT") else set()
     a = _env_on("TWIN_ARM_A") or ("A" in aset)
     b = _env_on("TWIN_ARM_B") or ("B" in aset)
     c = _env_on("TWIN_ARM_C") or ("C" in aset)
-    label = "".join(x for x, on in (("A", a), ("B", b), ("C", c)) if on)
+    t = _env_on("TWIN_ARM_T") or ("T" in aset)
+    r = _env_on("TWIN_ARM_R") or ("R" in aset)
+    label = "".join(x for x, on in (
+        ("A", a), ("B", b), ("C", c), ("T", t), ("R", r)) if on)
     return {
-        "A": a, "B": b, "C": c,
+        "A": a, "B": b, "C": c, "T": t, "R": r,
         "label": label or "baseline",
         "liq_mode": (str(os.environ.get("TWIN_LIQ_MODE") or "p40").strip().lower()
                      if c else ""),
@@ -2155,10 +2179,15 @@ def _set_arm_choice(choice):
     """Set the arm switches from the CLI --arm value (env vars are aliases)."""
     raw = str(choice or "off").strip().lower()
     mapping = {"off": "", "market": "A", "coin": "B",
-               "liquidity": "C", "combo": "ABC"}
+               "liquidity": "C", "combo": "ABC",
+               "tides": "T", "tide": "T", "tide slots": "T",
+               "rotation": "R", "rotate": "R",
+               "tides+rotation": "TR", "tide slots+rotation": "TR",
+               "tr": "TR", "both": "TR"}
     if raw not in mapping:
         raise RuntimeError(f"bad arm choice: {choice}")
-    for _key in ("TWIN_ARM_A", "TWIN_ARM_B", "TWIN_ARM_C"):
+    for _key in ("TWIN_ARM_A", "TWIN_ARM_B", "TWIN_ARM_C",
+                 "TWIN_ARM_T", "TWIN_ARM_R"):
         os.environ.pop(_key, None)
     _label = mapping[raw]
     if _label:
@@ -2166,6 +2195,149 @@ def _set_arm_choice(choice):
     else:
         os.environ.pop("TWIN_ARM", None)
     return raw
+
+
+def _twin_tide_slots(tier_key, state):
+    """Slots for one tier and tide state from the small arm T table."""
+    row = TIDE_SLOT_TABLE.get(str(tier_key)) or {}
+    st = str(state or "FLAT").upper()
+    try:
+        return max(1, int(row.get(st, row.get("FLAT", 1)) or 1))
+    except (TypeError, ValueError):
+        return 1
+
+
+def _twin_tide_hourly():
+    """Build hourly closes from the tape's 1m closes (last valid close/hour)."""
+    cached = _META.get("_tide_hourly")
+    if cached is not None:
+        return cached
+    C = _META["C"]
+    n0 = int(_META.get("N0") or C.shape[1])
+    n_h = max(1, (n0 + 59) // 60)
+    out = {}
+    for ci, coin in enumerate(COINS):
+        arr = np.asarray(C[ci, :min(n0, C.shape[1])], dtype=np.float64)
+        if len(arr) < n_h * 60:
+            arr = np.concatenate([
+                arr, np.zeros(n_h * 60 - len(arr), dtype=np.float64)])
+        mat = arr[:n_h * 60].reshape(n_h, 60)
+        rev = (mat > 0.0)[:, ::-1]
+        has = rev.any(axis=1)
+        last_pos = 59 - np.argmax(rev, axis=1)
+        closes = np.zeros(n_h, dtype=np.float64)
+        rows = np.nonzero(has)[0]
+        if len(rows):
+            closes[rows] = mat[rows, last_pos[rows]]
+        out[coin] = closes.tolist()
+    _META["_tide_hourly"] = out
+    return out
+
+
+def _twin_tide_at(g):
+    """Shared fleet tide at the bid minute (latest completed 1h closes)."""
+    h = (int(g) + 1) // 60
+    if h <= 0:
+        return {"pct": None, "state": None, "fresh": False,
+                "reason": "no completed hourly closes"}
+    cache = _META.setdefault("_tide_read_cache", {})
+    if h in cache:
+        return cache[h]
+    hourly = _twin_tide_hourly()
+    reading = fleet_tide.compute_tide(
+        {coin: closes[:h] for coin, closes in hourly.items()})
+    cache[h] = reading
+    return reading
+
+
+def _twin_effective_slots(st, tier_key, tier, g, base_slots=None):
+    """Twin open-slot limit after arm T (saved tier shape caps the table)."""
+    if base_slots is None:
+        try:
+            rl = _META["rl"]
+            eq = _twin_equity(st)
+            base_slots = int(rl._saved_tier_shape(
+                tier_key, tier, balance=eq).get("slots") or 1)
+        except Exception:
+            base_slots = int((tier or {}).get("slots")
+                             or _META.get("open_limit") or 1)
+    base = max(1, int(base_slots))
+    if not _META.get("arm_T"):
+        return base
+    try:
+        rd = _twin_tide_at(g)
+        lim = _twin_tide_slots(tier_key, rd.get("state"))
+        return max(1, min(base, int(lim)))
+    except Exception:
+        return 1
+
+
+def _arm_r_start(st):
+    if not _META.get("arm_R"):
+        return 0
+    try:
+        return int((st or {}).get("_arm_r_start") or 0) % max(1, len(COINS))
+    except Exception:
+        return 0
+
+
+def _arm_r_pair_open(st, pair):
+    if not _META.get("arm_R"):
+        return False
+    key = _pair_db_simple(pair or "")
+    for p in (st or {}).get("open") or []:
+        if _pair_db_simple(p.get("pair") or "") == key:
+            return True
+    return False
+
+
+def _arm_r_note_close(st, pos):
+    """Arm R: next new-bid scan starts after the coin that just closed."""
+    if not _META.get("arm_R"):
+        return
+    try:
+        ci = CI.get(_pair_db_simple((pos or {}).get("pair") or ""))
+        if ci is not None:
+            st["_arm_r_start"] = (int(ci) + 1) % max(1, len(COINS))
+    except Exception:
+        pass
+
+
+def _arm_r_order(items, st):
+    """Order entry candidates from the arm R cursor, wrapping around."""
+    seq = list(items or [])
+    if not _META.get("arm_R") or not seq:
+        return seq
+    start = _arm_r_start(st)
+    n = max(1, len(COINS))
+
+    def _ci_of(it):
+        if isinstance(it, dict):
+            if it.get("ci") is not None:
+                try:
+                    return int(it.get("ci"))
+                except (TypeError, ValueError):
+                    pass
+            return int(CI.get(_pair_db_simple(it.get("pair") or "")) or 0)
+        try:
+            return int(it[0])
+        except (TypeError, ValueError, IndexError, KeyError):
+            return 0
+
+    return sorted(seq, key=lambda it: (int(_ci_of(it)) - start) % n)
+
+
+def _twin_open_position_arm(st, pending, bar, cfg, profile, tier_key, tier,
+                            account, spreads, now, g=None):
+    """Twin-only arm guard in front of live _open_position (arms off = pass)."""
+    if _META.get("arm_R") and _arm_r_pair_open(st, pending.get("pair")):
+        return False
+    if _META.get("arm_T") and g is not None:
+        limit = _twin_effective_slots(st, tier_key, tier, g)
+        if len((st or {}).get("open") or []) >= limit:
+            return False
+    return _META["rl"]._open_position(
+        st, pending, bar, cfg, profile, tier_key, tier, account, spreads, now)
 
 
 def _learner_state_knobs(state):
@@ -2397,6 +2569,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
         _tier_eff = tier
     _slots = max(1, int(_tier_eff.get("slots")
                         or _META.get("open_limit") or tier.get("slots") or 1))
+    _g_arm = _global_of(j, idx_map, base_global)
+    _slots = _twin_effective_slots(st, tier_key, tier, _g_arm,
+                                   base_slots=_slots)
     _single = _slots <= 1
 
     def _room():
@@ -2413,7 +2588,13 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
     now = float(ts_bar + 60)
     g = _global_of(j, idx_map, base_global)
     events = _META["events_by_t"].get(int(g)) or []
-    racer_sigs = [] if _META.get("no_racer_entries") else ((_META.get("racer_by_t") or {}).get(str(int(g))) or [])
+    racer_sigs = sorted(
+        ([] if _META.get("no_racer_entries")
+         else ((_META.get("racer_by_t") or {}).get(str(int(g))) or [])),
+        key=lambda x: int(x[0]))
+    if _META.get("arm_R"):
+        events = _arm_r_order(events, st)
+        racer_sigs = _arm_r_order(racer_sigs, st)
     champ_enabled = bool(_META.get("champion_path_enabled"))
     proven_only = bool(_META.get("proven_picks_only"))
     # ITEM 3 (Dec 30): same master cooldown no-buy read as live racer.
@@ -2479,8 +2660,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                         st["_champ_pending"] = None
                     elif float(bar[2]) >= float(cp.get("trigger_px") or 0.0):
                         st["_champ_pending"] = None
-                        ok = rl._open_position(st, dict(cp), bar, cfg, profile,
-                                               tier_key, _tier_eff, account, spreads, now)
+                        ok = _twin_open_position_arm(
+                            st, dict(cp), bar, cfg, profile,
+                            tier_key, _tier_eff, account, spreads, now, g=g)
                         if ok:
                             entered = True
                             _count_entry(reg, champ_trade=True, source="champion")
@@ -2557,8 +2739,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 "strength": float(strength), "trigger_px": _fill_px,
                 "expires_ts": ts_bar, "entry_at_close": True,
             }
-            ok = rl._open_position(st, pending, bar, cfg, profile, tier_key,
-                                   tier, account, spreads, now)
+            ok = _twin_open_position_arm(
+                st, pending, bar, cfg, profile, tier_key,
+                tier, account, spreads, now, g=g)
             if ok:
                 entered = True
                 _count_entry(reg, pre_1227_push=_pre1227, source="push")
@@ -2588,7 +2771,7 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 counters["entry_rejected"] = counters.get("entry_rejected", 0) + 1
     # 2b) live racer filtered-signal entries (same live _open_position path)
     if (not entered or _room()) and racer_sigs and not sit_out and not _sg_blocked:
-        for _rs in sorted(racer_sigs, key=lambda x: int(x[0])):
+        for _rs in racer_sigs:
             _rci = int(_rs[0]); _rstg = float(_rs[1]); _rpx = float(_rs[2])
             if _rstg < mv_eff:
                 counters["racer_threshold_skip"] = counters.get("racer_threshold_skip", 0) + 1
@@ -2615,8 +2798,9 @@ def _step_flat_entries(st, locals_events, j, idx_map, base_global, ts_base, coun
                 "strength": float(_rstg), "trigger_px": _rfill_px,
                 "expires_ts": ts_bar, "entry_at_close": True,
             }
-            if rl._open_position(st, _rpending, _rbar, cfg, profile, tier_key,
-                                 tier, account, spreads, now):
+            if _twin_open_position_arm(
+                    st, _rpending, _rbar, cfg, profile, tier_key,
+                    tier, account, spreads, now, g=g):
                 entered = True
                 _count_entry(reg, source="racer")
                 _twin_guard_apply_size(st["open"][-1], _sg_mult, _tier_eff)
@@ -2833,6 +3017,7 @@ def _advance_bar_live(st, j, idx_map, base_global, ts_base, ex, counters,
             return None
 
     def _source_close_stats(p, cash_after):
+        _arm_r_note_close(st, p)
         _src = str(p.get("_source") or "push")
         _before = float(p.get("_cash_before") or cash_after)
         counters[f"trades_{_src}"] = counters.get(f"trades_{_src}", 0) + 1
@@ -3125,6 +3310,7 @@ def _source_close_stats_multi(st, p, pnl_dollars, counters):
 
 def _multi_realize_close(st, pos, fill, kind, counters, pset, P, now):
     """Book one closed position in the multi-slot twin (same learner chain)."""
+    _arm_r_note_close(st, pos)
     entry = float(pos.get("entry_price") or 0.0)
     N = float(pos.get("notional") or 0.0)
     pnl = _pos_pnl_dollars(pos, fill)
@@ -3621,8 +3807,11 @@ def run_window(st, start_j, end_j, idx_map, base_global, ts_base,
                             "balance": float(st.get("_cash") or 0.0),
                             "peak_balance": float(st.get("_peak_balance") or st.get("_cash") or 0.0),
                             "counters": counters}
-                if len(st.get("open") or []) < _open_limit:
-                    g_now = _global_of(j, idx_map, base_global)
+                g_now = _global_of(j, idx_map, base_global)
+                _lim_now = _twin_effective_slots(
+                    st, _META["tier_key"], _META["tier"], g_now,
+                    base_slots=_open_limit)
+                if len(st.get("open") or []) < _lim_now:
                     if (_META["events_by_t"].get(int(g_now))
                             or ((not _META.get("no_racer_entries"))
                                 and ((_META.get("racer_by_t") or {}).get(str(int(g_now)))))
@@ -4422,6 +4611,7 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
             no_buy = bool(rl._master_cooldown_no_buy(float(now)))
             if fired_pushes and not st.get("open") and not no_buy:
                 fired_pushes.sort(key=lambda x: (int(x["ci"]), int(x["pick_g"])))
+                fired_pushes = _arm_r_order(fired_pushes, st)
                 account = _make_account(P, float(st["_cash"]))
                 mv_eff = float((profile.get("params") or {}).get("mv") or 0.0)
                 for p in fired_pushes:
@@ -4449,8 +4639,9 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                     if _sg_gate.get("blocked"):
                         counters["survival_guard_blocked"] = counters.get("survival_guard_blocked", 0) + 1
                         continue
-                    if rl._open_position(st, pending, bar, cfg, profile, tier_key,
-                                         tier, account, spreads, now):
+                    if _twin_open_position_arm(
+                            st, pending, bar, cfg, profile, tier_key,
+                            tier, account, spreads, now, g=int(j)):
                         pos = st["open"][-1]
                         _twin_guard_apply_size(pos, float(_sg_gate.get("size_multiplier") or 1.0), _META["tier"])
                         log.append(("entry", int(j), {
@@ -4466,6 +4657,8 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
             if not st.get("open") and not sit_out and not no_buy:
                 _rsigs = (_META.get("racer_by_t") or {}).get(str(int(g))) or []
                 if _rsigs:
+                    _rsigs = _arm_r_order(
+                        sorted(_rsigs, key=lambda x: int(x[0])), st)
                     _mv = float((profile.get("params") or {}).get("mv") or 0.0)
                     account = _make_account(P, float(st["_cash"]))
                     _sg_gate = _twin_guard_gate(st, P, float(st.get("_cash") or P), ts_bar + 60)
@@ -4474,7 +4667,7 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                     if _sg_gate.get("blocked"):
                         counters["survival_guard_blocked"] = counters.get("survival_guard_blocked", 0) + 1
                         _rsigs = []
-                    for _rs in sorted(_rsigs, key=lambda x: int(x[0])):
+                    for _rs in _rsigs:
                         _rci = int(_rs[0]); _rstg = float(_rs[1]); _rpx = float(_rs[2])
                         if _rstg < _mv:
                             continue
@@ -4489,8 +4682,9 @@ def _ref_replay(tier_key, day, hours, regime_cycle=True):
                                    "signal_px": _rfill_px, "strength": float(_rstg),
                                    "trigger_px": _rfill_px, "expires_ts": ts_bar,
                                    "entry_at_close": True}
-                        if rl._open_position(st, pending, bar, cfg, profile, tier_key,
-                                             tier, account, spreads, now):
+                        if _twin_open_position_arm(
+                                st, pending, bar, cfg, profile, tier_key,
+                                tier, account, spreads, now, g=int(j)):
                             pos = st["open"][-1]
                             _twin_guard_apply_size(pos, float(_sg_gate.get("size_multiplier") or 1.0), _META["tier"])
                             log.append(("entry", int(j), {
@@ -4563,6 +4757,8 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
             events = _META["events_by_t"].get(int(g)) or []
             if no_buy:
                 events = []
+            if _META.get("arm_R"):
+                events = _arm_r_order(events, st)
             if events:
                 reg = regimes[(j // 180) % 4] if regime_cycle else \
                     _META["regime_by_g"].get(int(g), "CHOP_RANGE")
@@ -4592,9 +4788,11 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                                "signal_px": _fill_px,
                                "strength": float(strength), "trigger_px": _fill_px,
                                "expires_ts": ts_bar, "entry_at_close": True}
-                    if rl._open_position(st, pending, bar, _META["cfg"], profile,
-                                         _META["tier_key"], _META["tier"],
-                                         account, _META["spreads"], float(ts_bar + 60)):
+                    if _twin_open_position_arm(
+                            st, pending, bar, _META["cfg"], profile,
+                            _META["tier_key"], _META["tier"],
+                            account, _META["spreads"], float(ts_bar + 60),
+                            g=int(g)):
                         pos = st["open"][-1]
                         _twin_guard_apply_size(pos, _sg_mult, _META["tier"])
                         log.append(("entry", int(j), {
@@ -4609,6 +4807,8 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
         if not st.get("open"):
             _rsigs = (_META.get("racer_by_t") or {}).get(str(int(g))) or []
             if _rsigs:
+                _rsigs = _arm_r_order(
+                    sorted(_rsigs, key=lambda x: int(x[0])), st)
                 reg = regimes[(j // 180) % 4] if regime_cycle else \
                     _META["regime_by_g"].get(int(g), "CHOP_RANGE")
                 profile = _META["profiles"][reg]
@@ -4624,7 +4824,7 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                 account["_survival_guard_gate"] = _sg_gate
                 account["_survival_guard_preapplied"] = True
                 if not sit_out and not no_buy and not _sg_blocked:
-                    for _rs in sorted(_rsigs, key=lambda x: int(x[0])):
+                    for _rs in _rsigs:
                         _rci = int(_rs[0]); _rstg = float(_rs[1]); _rpx = float(_rs[2])
                         if _rstg < _mv:
                             continue
@@ -4639,9 +4839,10 @@ def _sim_replay(tier_key, day, hours, regime_cycle=True):
                                    "signal_px": _rfill_px, "strength": float(_rstg),
                                    "trigger_px": _rfill_px, "expires_ts": ts_bar,
                                    "entry_at_close": True}
-                        if rl._open_position(st, pending, bar, _META["cfg"], profile,
-                                             _META["tier_key"], _META["tier"],
-                                             account, _META["spreads"], now):
+                        if _twin_open_position_arm(
+                                st, pending, bar, _META["cfg"], profile,
+                                _META["tier_key"], _META["tier"],
+                                account, _META["spreads"], now, g=int(g)):
                             pos = st["open"][-1]
                             _twin_guard_apply_size(pos, float(_sg_gate.get("size_multiplier") or 1.0), _META["tier"])
                             log.append(("entry", int(j), {
@@ -6046,6 +6247,9 @@ def run_full(tiers=None, paths=None, out_json=None, max_mult=None, write_report=
             "market_rules": bool(_sw_out["A"]),
             "coin_matrix": bool(_sw_out["B"]),
             "liquidity_gate": str(_sw_out["liq_mode"]),
+            "tide_slots": bool(_sw_out["T"]),
+            "rotation": bool(_sw_out["R"]),
+            "tide_slot_table": (TIDE_SLOT_TABLE if _sw_out["T"] else None),
             "coin_models_file": (_sw_out["coin_models_file"] if _sw_out["B"] else None),
             "liquidity_file": (_sw_out["liquidity_file"] if _sw_out["C"] else None),
             "entry_model": entry_model,
@@ -6159,8 +6363,10 @@ def main():
     ap.add_argument("--entry", default=None, choices=["push", "popup"],
                     help="entry model: push (default) or popup (pick minute)")
     ap.add_argument("--arm", default=None,
-                    choices=["off", "market", "coin", "liquidity", "combo"],
-                    help="twin experiment arm (env TWIN_ARM_A/B/C stay aliases)")
+                    choices=["off", "market", "coin", "liquidity", "combo",
+                             "tides", "tide", "rotation", "rotate",
+                             "tides+rotation", "tr", "both"],
+                    help="twin experiment arm (env TWIN_ARM_A/B/C/T/R stay aliases)")
     ap.add_argument("--learners", default="on", choices=["on", "off"],
                     help="learner chain: on (default); off is the only way to disable")
     ap.add_argument("--no-guard", action="store_true", help="disable twin-local survival guard gate")
