@@ -1,0 +1,5 @@
+*.npz
+*.log
+__pycache__/
+*.pyc
+rows_v2/test_whale/
