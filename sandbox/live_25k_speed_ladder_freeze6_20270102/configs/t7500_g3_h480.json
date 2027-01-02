@@ -1,0 +1,164 @@
+{
+ "version": 1,
+ "blocks": {
+  "10k": {
+   "tier": "10k",
+   "label": "$10,000",
+   "rule1_cushion_on": true,
+   "rule2_coast_on": true,
+   "rule3_breakeven_on": true,
+   "rule4_streak_on": true,
+   "rule5_filter_on": true,
+   "rule6_one_open_on": true,
+   "sizing": {
+    "rule": "solved_slot",
+    "slots": 1,
+    "slot_count": 1,
+    "slot_usd": 3000.0,
+    "money_cap_usd": 3000.0,
+    "size_frac": 0.0,
+    "risk_mode": "percent",
+    "risk_value": 0.05,
+    "climb_strictness": 1.0
+   },
+   "exit_choice": {
+    "mode": "A",
+    "family": "thrust",
+    "goal": 0.03022,
+    "stop": 0.02671,
+    "hold": 1127,
+    "partial": "none",
+    "ladder": "none",
+    "trail": null,
+    "exit_checks": 4
+   },
+   "push_move_pct": 0.05,
+   "floor": 9700.0,
+   "worth_floor": 0.0,
+   "set_at": "2027-01-01T22:27:31+00:00"
+  },
+  "1k": {
+   "tier": "1k",
+   "label": "$1,000",
+   "rule1_cushion_on": true,
+   "rule2_coast_on": true,
+   "rule3_breakeven_on": true,
+   "rule4_streak_on": true,
+   "rule5_filter_on": true,
+   "rule6_one_open_on": true,
+   "sizing": {
+    "rule": "solved_slot",
+    "slot_usd": 500.0,
+    "size_frac": 0.0,
+    "risk_mode": "percent",
+    "risk_value": 0.05,
+    "climb_strictness": 1.0,
+    "slots": 2,
+    "slot_count": 2,
+    "money_cap_usd": 1000.0,
+    "slot_switch_balance_usd": 1070.0
+   },
+   "exit_choice": {
+    "mode": "A",
+    "family": "thrust",
+    "goal": 0.03022,
+    "stop": 0.02671,
+    "hold": 1127,
+    "partial": "none",
+    "ladder": "none",
+    "trail": null,
+    "exit_checks": 4
+   },
+   "push_move_pct": 0.05,
+   "floor": 970.0,
+   "worth_floor": 0.0,
+   "set_at": "2027-01-01T15:51:33+00:00"
+  },
+  "25k": {
+   "tier": "25k",
+   "label": "$25,000",
+   "rule1_cushion_on": true,
+   "rule2_coast_on": true,
+   "rule3_breakeven_on": true,
+   "rule4_streak_on": true,
+   "rule5_filter_on": true,
+   "rule6_one_open_on": true,
+   "sizing": {
+    "rule": "solved_slot",
+    "slot_usd": 7500.0,
+    "size_frac": 0.0,
+    "risk_mode": "percent",
+    "risk_value": 0.05,
+    "climb_strictness": 1.0,
+    "slots": 2,
+    "slot_count": 2,
+    "money_cap_usd": 15000.0
+   },
+   "exit_choice": {
+    "mode": "A",
+    "family": "thrust",
+    "goal": 0.03022,
+    "stop": 0.02671,
+    "hold": 1127,
+    "partial": "none",
+    "ladder": "none",
+    "trail": null,
+    "exit_checks": 4
+   },
+   "entry_mode": "crash-bid",
+   "crash_bid": {
+    "x_pct": 4.0,
+    "target_pct": 3.0,
+    "hold_min": 480,
+    "ticket_usd": 7500.0,
+    "stop_pct": 0.0,
+    "fee_rt_pct": 0.4
+   },
+   "tide_slot_table": {
+    "RISING": 2,
+    "FLAT": 1,
+    "OUT": 1
+   },
+   "push_move_pct": 0.05,
+   "floor": 24250.0,
+   "worth_floor": 0.0,
+   "set_at": "2027-01-02T00:00:00+00:00"
+  },
+  "100k": {
+   "tier": "100k",
+   "label": "$100,000",
+   "rule1_cushion_on": true,
+   "rule2_coast_on": true,
+   "rule3_breakeven_on": true,
+   "rule4_streak_on": true,
+   "rule5_filter_on": true,
+   "rule6_one_open_on": true,
+   "sizing": {
+    "rule": "solved_slot",
+    "slot_usd": 7500.0,
+    "size_frac": 0.0,
+    "risk_mode": "percent",
+    "risk_value": 0.05,
+    "climb_strictness": 1.0,
+    "slots": 8,
+    "slot_count": 8,
+    "money_cap_usd": 60000.0
+   },
+   "exit_choice": {
+    "mode": "A",
+    "family": "thrust",
+    "goal": 0.03022,
+    "stop": 0.02671,
+    "hold": 1127,
+    "partial": "none",
+    "ladder": "none",
+    "trail": null,
+    "exit_checks": 4
+   },
+   "push_move_pct": 0.05,
+   "floor": 97000.0,
+   "worth_floor": 0.0,
+   "set_at": "2027-01-01T22:27:31+00:00"
+  }
+ }
+}
